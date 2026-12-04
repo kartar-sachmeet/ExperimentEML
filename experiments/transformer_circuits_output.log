@@ -1,0 +1,19 @@
+Checking Python-to-Lean bindings...
+Checking zero transformer block...
+Zero block: {'status': 'passed', 'max_abs_error': 1.4062515571137073e-67, 'precision_digits': 60, 'inputs': 44, 'input_kind': 'activation and weight input leaves'}
+GELU (tanh form)                         arithmetic=compact add=real      272 gates    1 inputs  err 1.8e-16  ball 7e-54  cut 8 (principal, on axis)  eval 0.3 ms/trial
+GELU (tanh form)                         arithmetic=compact add=total     272 gates    1 inputs  err 1.8e-16  ball 7e-54  cut 8 (principal, on axis)  eval 0.25 ms/trial
+GELU (tanh form)                         arithmetic=total   add=total     769 gates    1 inputs  err 1.8e-16  ball 4e-41  cut 0  eval 19.84 ms/trial
+softmax, n = 4                           arithmetic=compact add=real       51 gates    4 inputs  err 1.1e-16  ball 6e-55  cut 6  eval 0.26 ms/trial
+softmax, n = 4                           arithmetic=compact add=total      57 gates    4 inputs  err 1.1e-16  ball 2e-54  cut 0  eval 0.31 ms/trial
+softmax, n = 4                           arithmetic=total   add=total     165 gates    4 inputs  err 1.1e-16  ball 3e-50  cut 0  eval 0.84 ms/trial
+layer norm, n = 4                        arithmetic=compact add=real      357 gates   12 inputs  err 2.4e-16  ball 3e-53  cut 32 (principal, on axis)  eval 1.16 ms/trial
+layer norm, n = 4                        arithmetic=compact add=total     354 gates   12 inputs  err 2.4e-16  ball 2e-52  cut 28 (principal, on axis)  eval 1.35 ms/trial
+layer norm, n = 4                        arithmetic=total   add=total    1079 gates   12 inputs  err 2.4e-16  ball 2e-94  cut 0  eval 16.17 ms/trial
+attention, seq 3, d 2                    arithmetic=compact add=real     1035 gates   22 inputs  err 1.1e-16  ball 1e-53  cut 188 (principal, on axis)  eval 4.72 ms/trial
+attention, seq 3, d 2                    arithmetic=compact add=total    1040 gates   22 inputs  err 1.1e-16  ball 2e-51  cut 188 (principal, on axis)  eval 5.1 ms/trial
+attention, seq 3, d 2                    arithmetic=total   add=total    5925 gates   22 inputs  err 1.1e-16  ball 9e-95  cut 0  eval 71.1 ms/trial
+transformer block, seq 2, d 2, d_ff 4    arithmetic=compact add=real     1971 gates   44 inputs  err 3.3e-16  ball 1e-48  cut 318 (principal, on axis)  eval 8.3 ms/trial
+transformer block, seq 2, d 2, d_ff 4    arithmetic=compact add=total    1967 gates   44 inputs  err 3.3e-16  ball 4e-43  cut 312 (principal, on axis)  eval 8.59 ms/trial
+transformer block, seq 2, d 2, d_ff 4    arithmetic=total   add=total   10613 gates   44 inputs  err 3.3e-16  ball 6e-44  cut 0  eval 99.75 ms/trial
+wrote /home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/transformer_circuits_summary.json

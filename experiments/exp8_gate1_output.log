@@ -1,0 +1,76 @@
+  level 1: 4 trees
+  level 2: 16 trees
+  level 3: 80 trees
+  level 4: 448 trees
+  level 5: 2,688 trees
+  level 6: 16,896 trees
+20,134 trees through 6 internals over leaves ('1', 'x')
+  860 candidate pairs
+  judged 27 / 860
+  judged 54 / 860
+  judged 81 / 860
+  judged 108 / 860
+  judged 135 / 860
+  judged 162 / 860
+  judged 189 / 860
+  judged 216 / 860
+  judged 243 / 860
+  judged 270 / 860
+  judged 297 / 860
+  judged 324 / 860
+  judged 351 / 860
+  judged 378 / 860
+  judged 405 / 860
+  judged 432 / 860
+  judged 459 / 860
+  judged 486 / 860
+  judged 513 / 860
+  judged 540 / 860
+  judged 567 / 860
+  judged 594 / 860
+  judged 621 / 860
+  judged 648 / 860
+  judged 675 / 860
+  judged 702 / 860
+  judged 729 / 860
+  judged 756 / 860
+  judged 783 / 860
+  judged 810 / 860
+  judged 837 / 860
+  judged 860 / 860
+860 candidates, 785 survive the filters (55s)
+  size 3: 2 rules, 0 derived
+  size 4: 14 rules, 3 derived
+  size 5: 46 rules, 64 derived
+  size 6: 228 rules, 557 derived
+212 basis rules, 573 derived
+  623 schema candidates; judging 623
+  size 3: 2 rules, 0 derived
+  size 4: 11 rules, 8 derived
+  size 5: 18 rules, 132 derived
+  size 6: 23 rules, 1186 derived
+schemas: 424 valid of 623 candidates; basis with schemas 17 (12 schemas)
+Lean: {'proved': 107, 'conjecture': 105} exp-lifted: {'proved': 100}
+
+== known_laws: PASS
+  ok  K1 exp(L x) = x: global
+  ok  K2 L(exp x) = x: strip
+  ok  K3 exp(L(exp x)) = exp x: global
+  ok  K4 exp(L 1) = 1: global
+  ok  K5 L(e) = 1: global
+
+== gadgets: PASS
+  ok  x - 1 = eml(L x, e)  [decTree, global]: {'generic': 'holds', 'strip': 'holds', 'right_half': 'holds', 'pos_real': 'holds', 'neg_real': 'holds', 'imag_axis': 'holds'}
+  ok  -Log x  [negLogTree, global]: {'generic': 'holds', 'strip': 'holds', 'right_half': 'holds', 'pos_real': 'holds', 'neg_real': 'holds', 'imag_axis': 'holds'}
+  ok  exp x = eml(x, 1)  [global]: {'generic': 'holds', 'strip': 'holds', 'right_half': 'holds', 'pos_real': 'holds', 'neg_real': 'holds', 'imag_axis': 'holds'}
+  ok  Log x = L(x)  [off the negative axis: Im Log < pi]: {'generic': 'holds', 'strip': 'holds', 'right_half': 'holds', 'pos_real': 'holds', 'neg_real': 'fails: signature', 'imag_axis': 'holds'}
+  ok  e - x = eml(1, exp x)  [strip]: {'generic': 'fails: signature', 'strip': 'holds', 'right_half': 'fails: signature', 'pos_real': 'holds', 'neg_real': 'holds', 'imag_axis': 'fails: signature'}
+  ok  -x  [negTree, strip only]: {'generic': 'fails: signature', 'strip': 'holds', 'right_half': 'fails: signature', 'pos_real': 'holds', 'neg_real': 'holds', 'imag_axis': 'fails: signature'}
+  ok  -x  [negGlobalTree, global]: {'generic': 'holds', 'strip': 'holds', 'right_half': 'holds', 'pos_real': 'unchecked', 'neg_real': 'holds', 'imag_axis': 'holds'}
+
+== impostors: PASS
+  ok  9-internal -0.6931471762 vs -ln 2 (14): ['signature']
+  ok  e - e^e vs e^e - e: ['signature']
+  ok  near-miss 1/x - eps (eps ~ 1.04e-12) vs 1/x: ['mpmath']
+
+Gate 1: PASS

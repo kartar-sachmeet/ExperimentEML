@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "exhaustive_x_cubed",
+  "target": "x^3",
+  "domain": "x != 0; log x, 2 log x != e",
+  "lean_theorem": "EML.Compact.x_cubed_twelve",
+  "tree_hex": "ffff00ffffff00ffff00ffff00ffff00ff0001000100010000",
+  "node_count": 25,
+  "internals": 12,
+  "depth": 12,
+  "proof": {
+    "status": "verified",
+    "target": "exhaustive_x_cubed",
+    "domain": "x != 0; log x, 2 log x != e",
+    "tree_hex": "ffff00ffffff00ffff00ffff00ffff00ff0001000100010000",
+    "source_sha256": "803e0a7330c68c30bc0beada4e54ed0994b13ef0d61c03cd0611d1026eed4382",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.var 0))) Tree.one)) (Tree.var 0)) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = powTree xTree 2 := by rfl\n#check @x_cubed_twelve\n#print axioms binding\n#print axioms x_cubed_twelve\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "x_cubed_twelve : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.exp 1 - Complex.log (env 0) \u2260 0 \u2192\n      Complex.exp 1 - 2 * Complex.log (env 0) \u2260 0 \u2192\n        (powTree xTree 2).Defined env \u2227 (powTree xTree 2).eval env = env 0 ^ 3\n'binding' depends on axioms: [propext]\n'EML.Compact.x_cubed_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T14:45:35.003909+00:00"
+}

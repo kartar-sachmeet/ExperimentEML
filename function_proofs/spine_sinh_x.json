@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_sinh_x",
+  "target": "sinh x",
+  "domain": "x not in i*pi*Z; log(2 exp x) != e",
+  "lean_theorem": "EML.Compact.sinh_x",
+  "tree_hex": "ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff00000000",
+  "node_count": 91,
+  "internals": 45,
+  "depth": 22,
+  "proof": {
+    "status": "verified",
+    "target": "spine_sinh_x",
+    "domain": "x not in i*pi*Z; log(2 exp x) != e",
+    "tree_hex": "ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff00000000",
+    "source_sha256": "febeeb09cf0d2bc7417a9505059889ac2692a61fb667414e12216da40c0071a4",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.var 0) Tree.one)) Tree.one)) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.var 0)) Tree.one)) Tree.one) (Tree.eml Tree.one Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = sinhTree xTree := by rfl\n#check @sinh_x\n#print axioms binding\n#print axioms sinh_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "sinh_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.exp (2 * env 0) - 1 \u2260 0 \u2192\n      Complex.exp 1 - Complex.log (2 * Complex.exp (env 0)) \u2260 0 \u2192\n        (sinhTree xTree).Defined env \u2227 (sinhTree xTree).eval env = Complex.sinh (env 0)\n'binding' depends on axioms: [propext]\n'EML.Compact.sinh_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T13:01:43.806278+00:00"
+}

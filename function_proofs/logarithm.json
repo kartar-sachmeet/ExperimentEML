@@ -1,0 +1,25 @@
+{
+  "kind": "eml_function_construction",
+  "label": "logarithm",
+  "target": "Real.log r",
+  "domain": "positive_real",
+  "tree_hex": "ff00ffff000100",
+  "node_count": 7,
+  "depth": 3,
+  "proof": {
+    "status": "verified",
+    "target": "logarithm",
+    "domain": "positive_real",
+    "tree_hex": "ff00ffff000100",
+    "source_sha256": "cc27f95ffa72f3d3c22b7bbd258efa2ce71ccb3f41df551f9baf61cfb2ce38a4",
+    "source": "import EML.ElementaryReal\nset_option maxRecDepth 10000\nset_option maxHeartbeats 2000000\nopen EML\ndef constructed_tree : Tree := (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 0)) Tree.one))\ntheorem function_identity (env : Env) (r : \u211d) (hr : env 0 = (r : \u2102)) (hpr : 0 < r) :\n    constructed_tree.Defined env \u2227 constructed_tree.eval env = ((Real.log r : \u211d) : \u2102) := by\n  have binding : constructed_tree = EML.ElementaryReal.logPositiveTree (.var 0) := by rfl\n  rw [binding]\n  exact \u27e8EML.ElementaryReal.logPositiveTree_defined (.var 0) env r (by trivial) hr hpr,\n    EML.ElementaryReal.logPositiveTree_eval (.var 0) env r (by trivial) hr hpr\u27e9\n#print axioms function_identity\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "'function_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-03T13:34:11.488602+00:00"
+}

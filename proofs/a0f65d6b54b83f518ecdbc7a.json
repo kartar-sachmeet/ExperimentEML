@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "target": "1",
+  "domain": "all_complex",
+  "tree_hex": "00",
+  "source_sha256": "0f8d7fc21a75099910ba2d8aecd7e2841d690199ec6268c63696bbe26caecb82",
+  "source": "import EML.Substitution\nset_option warningAsError true\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\nset_option maxHeartbeats 200000\nopen EML\n\ndef candidate_tree : Tree := Tree.one\n\ntheorem candidate_identity : \u2200 env : Env, (True) \u2192\n    candidate_tree.Defined env \u2227 (True) \u2227 candidate_tree.eval env = (1) := by\n  intro env hdomain\n  let subtree_0 : Tree := Tree.one\n  have cert_0 : subtree_0.Defined env \u2227 subtree_0.eval env = (1 : \u2102) := by\n    simp [subtree_0, Tree.Defined, Tree.eval]\n  constructor\n  \u00b7 exact cert_0.1\n  \u00b7 constructor\n    \u00b7 simp [eml, Complex.exp_ne_zero]\n    \u00b7 change subtree_0.eval env = (1)\n      rw [cert_0.2]\n      all_goals simp [eml, Complex.exp_log]\n\n#print axioms candidate_identity\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "diagnostics": "'candidate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "obligations": [],
+  "token_id": "0",
+  "depth": 0,
+  "node_count": 1,
+  "created_at": "2026-10-02T21:37:51.879029+00:00",
+  "producer": "eml.certify_registry"
+}

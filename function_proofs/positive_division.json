@@ -1,0 +1,25 @@
+{
+  "kind": "eml_function_construction",
+  "label": "positive_division",
+  "target": "r / s",
+  "domain": "positive_real",
+  "tree_hex": "ffffff00ffff00ffff00ffff0001000000ffffff00ffff00ffff00ffff00ffff00ffff0001000000ffff00ffff0001000000ffff00ffff00ffffff00ffff00ffff00ffff00ffff00ffff0002000000ffff00ffff0002000000ffffff00ffff00020000000000000000",
+  "node_count": 105,
+  "depth": 21,
+  "proof": {
+    "status": "verified",
+    "target": "positive_division",
+    "domain": "positive_real",
+    "tree_hex": "ffffff00ffff00ffff00ffff0001000000ffffff00ffff00ffff00ffff00ffff00ffff0001000000ffff00ffff0001000000ffff00ffff00ffffff00ffff00ffff00ffff00ffff00ffff0002000000ffff00ffff0002000000ffffff00ffff00020000000000000000",
+    "source_sha256": "6e7c84b4d7b20fbf0e1a743a88200adddb1605894c7c14eb50b54e98ab35536d",
+    "source": "import EML.RealArithmetic\nset_option maxRecDepth 10000\nset_option maxHeartbeats 2000000\nopen EML\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 0)) Tree.one)) Tree.one)) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 0)) Tree.one)) Tree.one)) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 0)) Tree.one)) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 1)) Tree.one)) Tree.one)) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 1)) Tree.one)) Tree.one))) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 1)) Tree.one)) Tree.one) Tree.one)) Tree.one)) Tree.one)) Tree.one)) Tree.one)) Tree.one)\ntheorem function_identity (env : Env) (r : \u211d) (s : \u211d) (hr : env 0 = (r : \u2102)) (hs : env 1 = (s : \u2102)) (hpr : 0 < r) (hps : 0 < s) :\n    constructed_tree.Defined env \u2227 constructed_tree.eval env = ((r / s : \u211d) : \u2102) := by\n  have binding : constructed_tree = EML.RealArithmetic.dividePositiveTree (.var 0) (.var 1) := by rfl\n  rw [binding]\n  exact \u27e8EML.RealArithmetic.dividePositiveTree_defined (.var 0) (.var 1) env r s (by trivial) (by trivial) hr hs hpr hps,\n    EML.RealArithmetic.dividePositiveTree_eval (.var 0) (.var 1) env r s (by trivial) (by trivial) hr hs hpr hps\u27e9\n#print axioms function_identity\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "'function_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-02T22:57:39.995785+00:00"
+}

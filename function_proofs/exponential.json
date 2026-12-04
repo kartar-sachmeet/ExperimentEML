@@ -1,0 +1,25 @@
+{
+  "kind": "eml_function_construction",
+  "label": "exponential",
+  "target": "Real.exp r",
+  "domain": "all_real_including_zero",
+  "tree_hex": "ff0100",
+  "node_count": 3,
+  "depth": 1,
+  "proof": {
+    "status": "verified",
+    "target": "exponential",
+    "domain": "all_real_including_zero",
+    "tree_hex": "ff0100",
+    "source_sha256": "a45dc62ae5e1f36bc4f04a87013161201828446d3c285f1f1db53f0a81d82a0c",
+    "source": "import EML.ElementaryReal\nset_option maxRecDepth 10000\nset_option maxHeartbeats 2000000\nopen EML\ndef constructed_tree : Tree := (Tree.eml (Tree.var 0) Tree.one)\ntheorem function_identity (env : Env) (r : \u211d) (hr : env 0 = (r : \u2102)) :\n    constructed_tree.Defined env \u2227 constructed_tree.eval env = ((Real.exp r : \u211d) : \u2102) := by\n  have binding : constructed_tree = EML.ElementaryReal.expRealTree (.var 0) := by rfl\n  rw [binding]\n  exact \u27e8EML.ElementaryReal.expRealTree_defined (.var 0) env r (by trivial) hr,\n    EML.ElementaryReal.expRealTree_eval (.var 0) env r (by trivial) hr\u27e9\n#print axioms function_identity\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "'function_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-03T13:34:09.484343+00:00"
+}

@@ -1,0 +1,287 @@
+{
+  "differential_physics": [
+    {
+      "domain": "ODE_Riccati",
+      "statement": "d/dx[tanh(x)] = 1 - tanh(x)^2",
+      "arb_256b_passed": true,
+      "arb_max_err": 4.333170866894615e-68,
+      "eml_gates": 407
+    },
+    {
+      "domain": "ODE_Riccati",
+      "statement": "d/dx[coth(x)] = 1 - coth(x)^2",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.632171449749553e-67,
+      "eml_gates": 407
+    },
+    {
+      "domain": "ODE_Riccati",
+      "statement": "d/dx[tan(x)] = 1 + (1)*tan(x)^2",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.5265671436630023e-72,
+      "eml_gates": 173
+    },
+    {
+      "domain": "ODE_Riccati",
+      "statement": "d/dx[cot(x)] = -1 - cot(x)^2",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.8351345575742903e-71,
+      "eml_gates": 307
+    },
+    {
+      "domain": "Quantum_Harmonic_Oscillator",
+      "statement": "n=0 (ground): (-d\u00b2/dx\u00b2 + x\u00b2) \u03c8 = 1 \u03c8",
+      "eigenvalue": 1,
+      "arb_256b_passed": true,
+      "arb_max_err": 1.4267706759954405e-65,
+      "eml_gates": 473
+    },
+    {
+      "domain": "Quantum_Harmonic_Oscillator",
+      "statement": "n=1 (1st excited): (-d\u00b2/dx\u00b2 + x\u00b2) \u03c8 = 3 \u03c8",
+      "eigenvalue": 3,
+      "arb_256b_passed": true,
+      "arb_max_err": 2.4443455248101063e-61,
+      "eml_gates": 837
+    },
+    {
+      "domain": "Quantum_Harmonic_Oscillator",
+      "statement": "n=2 (2nd excited): (-d\u00b2/dx\u00b2 + x\u00b2) \u03c8 = 5 \u03c8",
+      "eigenvalue": 5,
+      "arb_256b_passed": true,
+      "arb_max_err": 3.734591626518659e-62,
+      "eml_gates": 1011
+    },
+    {
+      "domain": "ODE_Sturm_Liouville",
+      "statement": "(1 + x\u00b2) d\u00b2/dx\u00b2[arsinh(x)] + x d/dx[arsinh(x)] = 0",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.7440624580822273e-72,
+      "eml_gates": 1077
+    },
+    {
+      "domain": "Spacetime_PDE_Cl(1,3)",
+      "statement": "(\u03b3^\u03bc \u2202_\u03bc)\u00b2 \u03c8 = \u25a1 \u03c8 = -m\u00b2 \u03c8 on E=\u221a(p\u00b2+m\u00b2) plane wave",
+      "arb_256b_passed": true,
+      "arb_max_err": 2.321689836733469e-57,
+      "eml_gates": 2372
+    }
+  ],
+  "special_function_pslq": [
+    {
+      "family": "PolyLog_Li2",
+      "pslq_coeffs": [
+        -12,
+        1,
+        -6
+      ],
+      "basis": [
+        "Li_2(1/2)",
+        "\u03c0\u00b2",
+        "ln\u00b2(2)"
+      ],
+      "discovered_identity": "-12\u00b7Li_2(1/2) + (1)\u00b7\u03c0\u00b2 + (-6)\u00b7ln\u00b2(2) = 0",
+      "pslq_dps": 100,
+      "arb_256b_verified": true
+    },
+    {
+      "family": "PolyLog_Li3",
+      "pslq_coeffs": [
+        -24,
+        21,
+        -2,
+        4
+      ],
+      "basis": [
+        "Li_3(1/2)",
+        "\u03b6(3)",
+        "\u03c0\u00b2 ln(2)",
+        "ln\u00b3(2)"
+      ],
+      "discovered_identity": "-24\u00b7Li_3(1/2) + (21)\u00b7\u03b6(3) + (-2)\u00b7\u03c0\u00b2ln(2) + (4)\u00b7ln\u00b3(2) = 0",
+      "pslq_dps": 100,
+      "arb_256b_verified": true
+    },
+    {
+      "family": "Euler_Arctan",
+      "pslq_coeffs": [
+        1,
+        -1,
+        -1
+      ],
+      "basis": [
+        "\u03c0/4",
+        "arctan(1/2)",
+        "arctan(1/3)"
+      ],
+      "discovered_identity": "1\u00b7(\u03c0/4) + -1*arctan(1/2) + -1*arctan(1/3) = 0",
+      "pslq_dps": 100,
+      "arb_256b_verified": true,
+      "arb_err_euler": 1.7192596747237733e-72
+    },
+    {
+      "family": "Machin_Arctan",
+      "pslq_coeffs": [
+        1,
+        -4,
+        1
+      ],
+      "basis": [
+        "\u03c0/4",
+        "arctan(1/5)",
+        "arctan(1/239)"
+      ],
+      "discovered_identity": "1\u00b7(\u03c0/4) + -4*arctan(1/5) + 1*arctan(1/239) = 0",
+      "pslq_dps": 100,
+      "arb_256b_verified": true
+    },
+    {
+      "family": "Legendre_Elliptic",
+      "pslq_coeffs": [
+        2,
+        -1
+      ],
+      "basis": [
+        "E(1/3)K(2/3)+E(2/3)K(1/3)-K(1/3)K(2/3)",
+        "\u03c0"
+      ],
+      "discovered_identity": "2\u00b7[E(m)K(1-m)+E(1-m)K(m)-K(m)K(1-m)] + (-1)\u00b7\u03c0 = 0",
+      "pslq_dps": 100,
+      "arb_256b_verified": true
+    },
+    {
+      "family": "Catalan_PolyLog",
+      "pslq_coeffs": [
+        1,
+        -1
+      ],
+      "basis": [
+        "Im(Li_2(i))",
+        "G"
+      ],
+      "discovered_identity": "1\u00b7Im(Li_2(i)) + (-1)\u00b7G = 0",
+      "pslq_dps": 100,
+      "arb_256b_verified": true
+    }
+  ],
+  "fast_bilinear_algorithms": [
+    {
+      "algebra": "Complex (a0 + a1*i) * (b0 + b1*i)",
+      "naive_mults": 4,
+      "discovered_mults": 3,
+      "saving_pct": 25.0,
+      "formulas": [
+        "m1 = (a0) * (b0 +b1)",
+        "m2 = (a0 +a1) * (-b1)",
+        "m3 = (-a0 +a1) * (-b0)"
+      ],
+      "arb_256b_passed": true,
+      "arb_max_err": 1.0300916044438716e-71,
+      "eml_gates": 518
+    },
+    {
+      "algebra": "Split-Complex Cl(1,0) (a0 + a1*e0) * (b0 + b1*e0)",
+      "naive_mults": 4,
+      "discovered_mults": 2,
+      "saving_pct": 50.0,
+      "formulas": [
+        "m1 = (-a0 -a1) * (b0 +b1)",
+        "m2 = (a0 -a1) * (-b0 +b1)"
+      ],
+      "arb_256b_passed": true,
+      "arb_max_err": 4.004404770689385e-68,
+      "eml_gates": 671
+    },
+    {
+      "algebra": "2x2 Matrix Multiplication (Strassen exponent log2(7) \u2248 2.807)",
+      "naive_mults": 8,
+      "discovered_mults": 7,
+      "saving_pct": 12.5,
+      "formulas": [
+        "m1 = (-a01 -a11) * (-b11)",
+        "m2 = (a00 +a01) * (-b10)",
+        "m3 = (a00 +a10) * (-b01)",
+        "m4 = (a11) * (b00 -b01 -b10 +b11)",
+        "m5 = (-a10 -a11) * (-b00 +b01)",
+        "m6 = (a00 -a11) * (-b00 +b01 +b10)",
+        "m7 = (-a00) * (-b00 +b10)"
+      ],
+      "arb_256b_passed": true,
+      "arb_max_err": 5.502645499764091e-71,
+      "eml_gates": 1184
+    }
+  ],
+  "lie_and_multivar": [
+    {
+      "family": "Lie_Casimir_su(2)",
+      "lhs": "\u03a3_{a=1}^3 (\u03bb_a/2)\u00b2",
+      "rhs": "(3/4) \u00b7 I_2",
+      "variables": "dim=3",
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "family": "Lie_Casimir_su(3)",
+      "lhs": "\u03a3_{a=1}^8 (\u03bb_a/2)\u00b2",
+      "rhs": "(4/3) \u00b7 I_3",
+      "variables": "dim=8",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.0803807953892959e-67,
+      "eml_gates": 297
+    },
+    {
+      "family": "4Var_Brahmagupta_Fibonacci",
+      "lhs": "(x\u00b2+y\u00b2)(z\u00b2+w\u00b2)",
+      "rhs": "(xz-yw)\u00b2 + (xw+yz)\u00b2",
+      "variables": "norm multiplicativity over Z[i]",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.516621297333026e-68,
+      "eml_gates": 725
+    },
+    {
+      "family": "4Var_Lagrange_Norm",
+      "lhs": "(xy - zw)\u00b2 + (xw + yz)\u00b2",
+      "rhs": "(x\u00b2 + z\u00b2)(y\u00b2 + w\u00b2)",
+      "variables": "4-variable bilinear norm identity",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.211233678602643e-68,
+      "eml_gates": 725
+    },
+    {
+      "family": "Bivar_CoshAddition",
+      "lhs": "cosh(x + y)",
+      "rhs": "cosh(x)cosh(y) + sinh(x)sinh(y)",
+      "variables": "all complex x, y",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.6452141479809043e-69,
+      "eml_gates": 440
+    },
+    {
+      "family": "Bivar_SinhAddition",
+      "lhs": "sinh(x + y)",
+      "rhs": "sinh(x)cosh(y) + cosh(x)sinh(y)",
+      "variables": "all complex x, y",
+      "arb_256b_passed": true,
+      "arb_max_err": 2.1712666871803587e-69,
+      "eml_gates": 440
+    },
+    {
+      "family": "Bivar_CosAddition",
+      "lhs": "cos(x + y)",
+      "rhs": "cos(x)cos(y) - sin(x)sin(y)",
+      "variables": "all complex x, y",
+      "arb_256b_passed": true,
+      "arb_max_err": 1.8900040651867972e-70,
+      "eml_gates": 841
+    }
+  ],
+  "counts": {
+    "differential_physics": 9,
+    "special_function_pslq": 6,
+    "fast_bilinear_algorithms": 3,
+    "lie_and_multivar": 7,
+    "total": 25
+  },
+  "seconds": 4.733
+}

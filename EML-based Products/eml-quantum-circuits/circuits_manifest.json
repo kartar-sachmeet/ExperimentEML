@@ -1,0 +1,92 @@
+{
+  "tool": "eml-quantum-circuits",
+  "epistemic_grade": "CERTIFIED_ARB_256B",
+  "exact_query_speedups_certified": [
+    {
+      "name": "n3: NAE_3",
+      "n_bits": 3,
+      "classical_det_D": 3,
+      "speedup": 1.5,
+      "anf": "x0 \u2295 x1 \u2295 x0\u00b7x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+      "willow_native_cz": 1,
+      "willow_depth": 4,
+      "quantum_queries": 2,
+      "hilbert_dim": 4,
+      "arb_256b_certified": true,
+      "arb_max_err": 1.8150427205373328e-66,
+      "eml_gates": 484
+    },
+    {
+      "name": "n3: MAJ_3",
+      "n_bits": 3,
+      "classical_det_D": 3,
+      "speedup": 1.5,
+      "anf": "x0\u00b7x1 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+      "willow_native_cz": 3,
+      "willow_depth": 5,
+      "quantum_queries": 2,
+      "hilbert_dim": 5,
+      "arb_256b_certified": true,
+      "arb_max_err": 4.259210068342583e-66,
+      "eml_gates": 1164
+    },
+    {
+      "name": "n4: (x0^x1)&(x2^x3)",
+      "n_bits": 4,
+      "classical_det_D": 4,
+      "speedup": 2.0,
+      "anf": "x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3",
+      "willow_native_cz": 3,
+      "willow_depth": 5,
+      "quantum_queries": 2,
+      "hilbert_dim": 5,
+      "arb_256b_certified": true,
+      "arb_max_err": 1.6072475378570476e-66,
+      "eml_gates": 796
+    },
+    {
+      "name": "n4: (x0^x1)|(x2^x3)",
+      "n_bits": 4,
+      "classical_det_D": 4,
+      "speedup": 2.0,
+      "anf": "x0 \u2295 x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x3 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3",
+      "willow_native_cz": 3,
+      "willow_depth": 5,
+      "quantum_queries": 2,
+      "hilbert_dim": 5,
+      "arb_256b_certified": true,
+      "arb_max_err": 1.6072475378570476e-66,
+      "eml_gates": 812
+    },
+    {
+      "name": "n5: ((x0^x1)&(x2^x3))^x4",
+      "n_bits": 5,
+      "classical_det_D": 5,
+      "speedup": 1.667,
+      "anf": "x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3 \u2295 x4",
+      "willow_native_cz": 10,
+      "willow_depth": 18,
+      "quantum_queries": 3,
+      "hilbert_dim": 8,
+      "arb_256b_certified": true,
+      "arb_max_err": 8.972770692344364e-63,
+      "eml_gates": 3177
+    }
+  ],
+  "bell_attention_kernel": {
+    "logical_qubits": 4,
+    "willow_native_cz": 11,
+    "willow_depth": 23,
+    "cnot_reduction_vs_cswap_pct": 87.5,
+    "arb_256b_err": 0.0,
+    "qasm_file": "openqasm3/bell_attention_kernel_4q.qasm"
+  },
+  "e2e_qsvt_attention_64q": {
+    "n_tokens": 4,
+    "logical_qubits": 64,
+    "willow_native_cz": 199,
+    "willow_depth": 46,
+    "cosine_sim_vs_classical": 0.9989657804048483,
+    "qasm_file": "openqasm3/qsvt_attention_64q_willow_preview.qasm"
+  }
+}

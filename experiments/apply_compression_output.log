@@ -1,0 +1,20 @@
+Ramanujan's series (sum): one term-ratio step
+   pi_2: 15.19 digits (before 15.19); description 565 (step 477, 1 apply) vs before 357 structural / 497 compiler; executed 639; expanded flat 553
+   pi_6: 47.32 digits (before 47.32); description 568 (step 477, 4 apply) vs before 775 structural / 4,187 compiler; executed 1,067; expanded flat 956
+   pi_30: 239.24 digits (before 239.24); description 572 (step 477, 8 apply) vs before 3,335 structural / 135,333 compiler; executed 3,635; expanded flat 3,428
+Riemann / Lagarias: sigma by a floor indicator, H_n, one step for every n
+   n=4: L_n = 0.977982899505052 (matches True); description 476 vs previous G_n circuit 520; executed 1,273
+   n=8: L_n = 2.86331817674148 (matches True); description 477 vs previous G_n circuit 1,710; executed 2,329
+   n=16: L_n = 8.18310183764354 (matches True); description 478 vs previous G_n circuit 6,250; executed 4,441
+   n=32: L_n = 22.1475061462217 (matches True); description 479 vs previous G_n circuit 23,970; executed 8,665
+   n=64: L_n = 56.5961999298757 (matches True); description 480 vs previous G_n circuit 93,970; executed 17,113
+Gamma: the certified recurrent step (ladder.gamma_step)
+   7 steps: 0.815371982887 (Gamma(2.5) = 1.329340388179, rel 3.9e-01; = gammaSeq(8) to 0.0e+00); description 74 vs flat gammaSeq 161,397; executed 376
+   32 steps: 1.168774576500 (Gamma(2.5) = 1.329340388179, rel 1.2e-01; = gammaSeq(33) to 2.2e-16); description 75 vs flat gammaSeq about 5 n! = 4.34e+37 gates (not built); executed 1,601
+   128 steps: 1.285346219866 (Gamma(2.5) = 1.329340388179, rel 3.3e-02; = gammaSeq(129) to 0.0e+00); description 77 vs flat gammaSeq about 5 n! = 2.49e+218 gates (not built); executed 6,305
+   1024 steps: 1.323683970521 (Gamma(2.5) = 1.329340388179, rel 4.3e-03; = gammaSeq(1025) to 2.2e-16); description 80 vs flat gammaSeq about 5 n! = 2.78e+2643 gates (not built); executed 50,209
+Integration: composite Simpson for exp(-x^2) on [0, 1]
+   N=8: 0.74682612052746655262 (error vs sqrt(pi)/2 erf(1): 2.0e-06); description 449 vs flat 1,459; executed 1,535
+   N=32: 0.7468241406069850985 (error vs sqrt(pi)/2 erf(1): 7.8e-09); description 461 vs flat 5,619; executed 5,703
+   N=128: 0.74682413284288118316 (error vs sqrt(pi)/2 erf(1): 3.0e-11); description 473 vs flat 22,235; executed 22,327
+wrote /home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/apply_compression_summary.json (10.0 s)

@@ -1,0 +1,130 @@
+{
+  "evaluator_checks": {
+    "L(-1) = -pi*i (11)": {
+      "exact_eval_error": "0.0",
+      "ok": true
+    },
+    "-i (29)": {
+      "exact_eval_error": "3.45e-51",
+      "ok": true
+    },
+    "i (33)": {
+      "exact_eval_error": "6.22e-51",
+      "ok": true
+    },
+    "pi (48)": {
+      "exact_eval_error": "8.4e-51",
+      "ok": true
+    },
+    "random_trees": {
+      "agree_off_cut": 9473,
+      "disagree_off_cut": 0,
+      "examples": [],
+      "trees_with_exact_cut_sites": 4,
+      "skipped": 523
+    }
+  },
+  "evaluator_audit": {
+    "L(-1) = -pi*i (11)": {
+      "cmath": "WRONG (-4.44e-16+3.14j)",
+      "numpy": "WRONG (-4.44e-16+3.14j)",
+      "numpy + constlib snap": "ok",
+      "mpmath 50 (plain)": "ok",
+      "exact_eval": "ok"
+    },
+    "-i (29)": {
+      "cmath": "WRONG (+6.12e-17+1j)",
+      "numpy": "WRONG (+6.12e-17+1j)",
+      "numpy + constlib snap": "ok",
+      "mpmath 50 (plain)": "ok",
+      "exact_eval": "ok"
+    },
+    "i (33)": {
+      "cmath": "WRONG (+9.49e-16-1j)",
+      "numpy": "WRONG (+9.49e-16-1j)",
+      "numpy + constlib snap": "ok",
+      "mpmath 50 (plain)": "ok",
+      "exact_eval": "ok"
+    },
+    "pi (48)": {
+      "cmath": "ok",
+      "numpy": "ok",
+      "numpy + constlib snap": "ok",
+      "mpmath 50 (plain)": "ok",
+      "exact_eval": "ok"
+    }
+  },
+  "constants": {
+    "changes": {},
+    "ambiguous_level_sizes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      17,
+      99,
+      463,
+      2049,
+      8528,
+      34396
+    ]
+  },
+  "bounds": {
+    "changes": {},
+    "lower_bounds": {
+      "x_minus_1": 5,
+      "x_plus_1": 13,
+      "neg_x": 13,
+      "inv_x": 8,
+      "x_squared": 8,
+      "exp_neg_x": 9,
+      "two_x": 13,
+      "half_x": 13,
+      "x_minus_2": 10,
+      "x_plus_2": 13,
+      "exp_x_plus_1": 10,
+      "neg_ln_x": 7,
+      "ln_x": 3,
+      "sqrt_x": 13,
+      "ln_x_plus_1": 13,
+      "x_cubed": 12,
+      "x_pow_x": 12,
+      "sinh_x": 13,
+      "cosh_x": 13
+    },
+    "library_ambiguous_sizes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      152,
+      1248,
+      9268,
+      66598,
+      472842
+    ],
+    "library_level_sizes": [
+      2,
+      4,
+      16,
+      80,
+      402,
+      2235,
+      12901,
+      77500,
+      477468,
+      3003383,
+      19199386
+    ]
+  }
+}

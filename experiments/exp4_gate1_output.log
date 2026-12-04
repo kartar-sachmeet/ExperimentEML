@@ -1,0 +1,11 @@
+shape                           depth  nodes               godel_id  bits fits64
+--------------------------------------------------------------------------------
+right_skewed(d=5, leaf=2)           5     11             2978108354    32    YES
+left_skewed(d=5, leaf=2)            5     11             2809913162    32    YES
+right_skewed(d=6, leaf=2)           6     13          5111195188941    43    YES
+left_skewed(d=6, leaf=2)            6     13           180880376124    38    YES
+balanced(d=4, leaf=2)               4     31 3233802552211031314221350525    92     NO
+balanced(d=5, leaf=2)               5     63 256208234097415541383643924231833194939118112924401748717   188     NO
+
+WARNING: at least one worst-case shape overflows int64.
+Canonical-tree representatives are generally much smaller than balanced monster shapes, but the runtime assertion in Registry.mint must catch any violator. If depth-5/6 enumeration produces a minted token with godel_id > 2**63 - 1, stop and run experiments/exp4_schema_migration.py.

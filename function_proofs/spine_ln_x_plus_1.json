@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_ln_x_plus_1",
+  "target": "log(x+1) (principal)",
+  "domain": "x != 0, -1; log(x+1) != e",
+  "lean_theorem": "EML.Compact.ln_x_plus_one",
+  "tree_hex": "ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000ffff00ffff00ff00ffff00ffff000100ffffff00ffff00ff00ff000000ffff0000000000ffff0000000000",
+  "node_count": 73,
+  "internals": 36,
+  "depth": 17,
+  "proof": {
+    "status": "verified",
+    "target": "spine_ln_x_plus_1",
+    "domain": "x != 0, -1; log(x+1) != e",
+    "tree_hex": "ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000ffff00ffff00ff00ffff00ffff000100ffffff00ffff00ff00ff000000ffff0000000000ffff0000000000",
+    "source_sha256": "b037f8c4e3ff2d90977d76024c9cc32c4cc9e15f21a848874bd1da69d561da82",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.var 0)) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = lnTree (plusOneTree xTree) := by rfl\n#check @ln_x_plus_one\n#print axioms binding\n#print axioms ln_x_plus_one\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "ln_x_plus_one : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    env 0 + 1 \u2260 0 \u2192\n      Complex.exp 1 - Complex.log (env 0 + 1) \u2260 0 \u2192\n        (lnTree (plusOneTree xTree)).Defined env \u2227 (lnTree (plusOneTree xTree)).eval env = Complex.log (env 0 + 1)\n'binding' depends on axioms: [propext]\n'EML.Compact.ln_x_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:31:09.108015+00:00"
+}

@@ -1,0 +1,2683 @@
+{
+  "budget": {
+    "body_ops": 3,
+    "closed_ops": 4,
+    "signature_n": 15,
+    "verify_n": 60
+  },
+  "bodies": 2706,
+  "k_dependent_bodies": 2287,
+  "matches": 591,
+  "verified": 590,
+  "nontrivial": 115,
+  "classes": {
+    "sum/polynomial": 55,
+    "prod/exp": 10,
+    "sum/rational": 24,
+    "prod/rational": 7,
+    "sum/log": 7,
+    "sum/exp": 12
+  },
+  "lean": {
+    "proved": 112,
+    "conjecture": 3
+  },
+  "eml_check": {
+    "all agree": 93,
+    "gadget exception": 22
+  },
+  "closed_form_gap": {
+    "sum": 0.9571491036292086,
+    "prod": 0.9925666812418015,
+    "k_bodies_with_sum_closed_form": 98,
+    "k_bodies_with_prod_closed_form": 17
+  },
+  "laws": [
+    {
+      "name": "family_0",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) k = n*(1 + n)/2",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 1684,
+            "dag": 147
+          },
+          "closed_side": {
+            "internals": 128,
+            "dag": 65
+          }
+        }
+      }
+    },
+    {
+      "name": "family_1",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp(k) = exp(n*(1 + n)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 145,
+            "dag": 80
+          },
+          "closed_side": {
+            "internals": 129,
+            "dag": 66
+          }
+        }
+      }
+    },
+    {
+      "name": "family_2",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + k) = (n + n*n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5089,
+            "dag": 255
+          },
+          "closed_side": {
+            "internals": 161,
+            "dag": 53
+          }
+        }
+      }
+    },
+    {
+      "name": "family_3",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + k) = (n + n*(1 + n)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4519,
+            "dag": 245
+          },
+          "closed_side": {
+            "internals": 223,
+            "dag": 83
+          }
+        }
+      }
+    },
+    {
+      "name": "family_4",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 + k) = n*(2 + (1 + n)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5149,
+            "dag": 245
+          },
+          "closed_side": {
+            "internals": 183,
+            "dag": 83
+          }
+        }
+      }
+    },
+    {
+      "name": "family_5",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - 1) = n*(n - 1)/2",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 2251,
+            "dag": 172
+          },
+          "closed_side": {
+            "internals": 92,
+            "dag": 48
+          }
+        }
+      }
+    },
+    {
+      "name": "family_6",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - 2) = (n*(n - 1)/2 - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 2566,
+            "dag": 172
+          },
+          "closed_side": {
+            "internals": 126,
+            "dag": 53
+          }
+        }
+      }
+    },
+    {
+      "name": "family_7",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 - k) = n*(1 - n)/2",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 2251,
+            "dag": 162
+          },
+          "closed_side": {
+            "internals": 92,
+            "dag": 49
+          }
+        }
+      }
+    },
+    {
+      "name": "family_8",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 - k) = (n + n*(1 - n)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 2566,
+            "dag": 162
+          },
+          "closed_side": {
+            "internals": 187,
+            "dag": 70
+          }
+        }
+      }
+    },
+    {
+      "name": "family_9",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) k/2 = n*(1 + n)/(2 + 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 2755,
+            "dag": 174
+          },
+          "closed_side": {
+            "internals": 183,
+            "dag": 83
+          }
+        }
+      }
+    },
+    {
+      "name": "family_10",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k + k)) = exp((n + n*n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 565,
+            "dag": 191
+          },
+          "closed_side": {
+            "internals": 162,
+            "dag": 54
+          }
+        }
+      }
+    },
+    {
+      "name": "family_11",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k - 1)) = exp(n*(n - 1)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 199,
+            "dag": 105
+          },
+          "closed_side": {
+            "internals": 93,
+            "dag": 49
+          }
+        }
+      }
+    },
+    {
+      "name": "family_12",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k + k)) = (1 + n)*(n + n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8494,
+            "dag": 351
+          },
+          "closed_side": {
+            "internals": 223,
+            "dag": 86
+          }
+        }
+      }
+    },
+    {
+      "name": "family_13",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (1 + k)) = n*(2 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7924,
+            "dag": 351
+          },
+          "closed_side": {
+            "internals": 121,
+            "dag": 55
+          }
+        }
+      }
+    },
+    {
+      "name": "family_14",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (2 + k)) = (n + n*(2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8554,
+            "dag": 351
+          },
+          "closed_side": {
+            "internals": 216,
+            "dag": 73
+          }
+        }
+      }
+    },
+    {
+      "name": "family_15",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k - 1)) = n*n",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5656,
+            "dag": 298
+          },
+          "closed_side": {
+            "internals": 66,
+            "dag": 32
+          }
+        }
+      }
+    },
+    {
+      "name": "family_16",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k - 2)) = (n*n - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5971,
+            "dag": 298
+          },
+          "closed_side": {
+            "internals": 100,
+            "dag": 37
+          }
+        }
+      }
+    },
+    {
+      "name": "family_17",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + 1/2) = (n + n*n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5875,
+            "dag": 262
+          },
+          "closed_side": {
+            "internals": 178,
+            "dag": 62
+          }
+        }
+      }
+    },
+    {
+      "name": "family_18",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + (2 - k)) = n*(2 + (1 - n)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5401,
+            "dag": 264
+          },
+          "closed_side": {
+            "internals": 147,
+            "dag": 70
+          }
+        }
+      }
+    },
+    {
+      "name": "family_19",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) (1 + 1/k) = (1 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 481,
+            "dag": 212
+          },
+          "closed_side": {
+            "internals": 74,
+            "dag": 51
+          }
+        }
+      }
+    },
+    {
+      "name": "family_20",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) (1 + 2/k) = (1 + n)*(1 + n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 511,
+            "dag": 212
+          },
+          "closed_side": {
+            "internals": 173,
+            "dag": 84
+          }
+        }
+      }
+    },
+    {
+      "name": "family_21",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - (k + k)) = (n*(1 - n)/2 - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5941,
+            "dag": 279
+          },
+          "closed_side": {
+            "internals": 126,
+            "dag": 53
+          }
+        }
+      }
+    },
+    {
+      "name": "family_22",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - (1 + 2)) = n*((n - 1)/2 - 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 1,
+        "gadget_exception": 5,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5401,
+            "dag": 192
+          },
+          "closed_side": {
+            "internals": 106,
+            "dag": 53
+          }
+        }
+      }
+    },
+    {
+      "name": "family_23",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - (2 + k)) = (n - (n + (n + n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6001,
+            "dag": 269
+          },
+          "closed_side": {
+            "internals": 253,
+            "dag": 65
+          }
+        }
+      }
+    },
+    {
+      "name": "family_24",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k - 1/2) = n*n/2",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3322,
+            "dag": 177
+          },
+          "closed_side": {
+            "internals": 83,
+            "dag": 41
+          }
+        }
+      }
+    },
+    {
+      "name": "family_25",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 - (k + k)) = (n - (n + n*n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5656,
+            "dag": 269
+          },
+          "closed_side": {
+            "internals": 195,
+            "dag": 57
+          }
+        }
+      }
+    },
+    {
+      "name": "family_26",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 - (2 + k)) = n*((1 - n)/2 - 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5716,
+            "dag": 259
+          },
+          "closed_side": {
+            "internals": 106,
+            "dag": 54
+          }
+        }
+      }
+    },
+    {
+      "name": "family_27",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 - (k + k)) = (n - n*n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 1,
+        "gadget_exception": 5,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5971,
+            "dag": 269
+          },
+          "closed_side": {
+            "internals": 100,
+            "dag": 36
+          }
+        }
+      }
+    },
+    {
+      "name": "family_28",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1/2 - k) = n*(n/2 - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3322,
+            "dag": 170
+          },
+          "closed_side": {
+            "internals": 117,
+            "dag": 46
+          }
+        }
+      }
+    },
+    {
+      "name": "family_29",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) k*(2 + 2) = n*(n + (2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6220,
+            "dag": 209
+          },
+          "closed_side": {
+            "internals": 216,
+            "dag": 73
+          }
+        }
+      }
+    },
+    {
+      "name": "family_30",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*(2 + k) = (n + n*(n + (2 + 2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6220,
+            "dag": 269
+          },
+          "closed_side": {
+            "internals": 291,
+            "dag": 89
+          }
+        }
+      }
+    },
+    {
+      "name": "family_31",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*(k - 2) = (n*(n - 2) - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3637,
+            "dag": 199
+          },
+          "closed_side": {
+            "internals": 114,
+            "dag": 43
+          }
+        }
+      }
+    },
+    {
+      "name": "family_32",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*(2 - k) = (n + n*(2 - n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3637,
+            "dag": 189
+          },
+          "closed_side": {
+            "internals": 175,
+            "dag": 60
+          }
+        }
+      }
+    },
+    {
+      "name": "family_33",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) k/(1 + k) = 1/(1 + n)",
+      "verified_to": 60,
+      "lean": "conjecture",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 556,
+            "dag": 217
+          },
+          "closed_side": {
+            "internals": 86,
+            "dag": 58
+          }
+        }
+      }
+    },
+    {
+      "name": "family_34",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) k/(2 + k) = 2/(1 + n)*(2 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 616,
+            "dag": 217
+          },
+          "closed_side": {
+            "internals": 183,
+            "dag": 86
+          }
+        }
+      }
+    },
+    {
+      "name": "family_35",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k - 1)/2 = n*(n - 1)/(2 + 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3322,
+            "dag": 199
+          },
+          "closed_side": {
+            "internals": 147,
+            "dag": 69
+          }
+        }
+      }
+    },
+    {
+      "name": "family_36",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1 - k)/2 = n*(1 - n)/(2 + 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3322,
+            "dag": 190
+          },
+          "closed_side": {
+            "internals": 147,
+            "dag": 70
+          }
+        }
+      }
+    },
+    {
+      "name": "family_37",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k + (1 + k))) = exp(n*(2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 835,
+            "dag": 287
+          },
+          "closed_side": {
+            "internals": 122,
+            "dag": 56
+          }
+        }
+      }
+    },
+    {
+      "name": "family_38",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k + (2 + k))) = exp((n + n*(2 + n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 895,
+            "dag": 287
+          },
+          "closed_side": {
+            "internals": 217,
+            "dag": 74
+          }
+        }
+      }
+    },
+    {
+      "name": "family_39",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k + (k - 1))) = exp(n*n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 619,
+            "dag": 234
+          },
+          "closed_side": {
+            "internals": 67,
+            "dag": 33
+          }
+        }
+      }
+    },
+    {
+      "name": "family_40",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k + (k - 2))) = exp((n*n - n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 649,
+            "dag": 234
+          },
+          "closed_side": {
+            "internals": 101,
+            "dag": 38
+          }
+        }
+      }
+    },
+    {
+      "name": "family_41",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k + 1/2)) = exp((n + n*n/2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 592,
+            "dag": 198
+          },
+          "closed_side": {
+            "internals": 179,
+            "dag": 63
+          }
+        }
+      }
+    },
+    {
+      "name": "family_42",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp((k - 1/2)) = exp(n*n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 301,
+            "dag": 110
+          },
+          "closed_side": {
+            "internals": 84,
+            "dag": 42
+          }
+        }
+      }
+    },
+    {
+      "name": "family_43",
+      "kind": "prod",
+      "class": "exp",
+      "law": "\u03a0_(k=1..n) exp(2*(k - 2)) = exp((n*(n - 2) - n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 331,
+            "dag": 132
+          },
+          "closed_side": {
+            "internals": 115,
+            "dag": 44
+          }
+        }
+      }
+    },
+    {
+      "name": "family_44",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) log((1 + 1/k)) = log((1 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6724,
+            "dag": 340
+          },
+          "closed_side": {
+            "internals": 97,
+            "dag": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "family_45",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) log(k/(1 + k)) = log(1/(1 + n))",
+      "verified_to": 60,
+      "lean": "conjecture",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7009,
+            "dag": 345
+          },
+          "closed_side": {
+            "internals": 109,
+            "dag": 71
+          }
+        }
+      }
+    },
+    {
+      "name": "family_46",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (k + (k + exp(1))) = (n + n*(n + exp(1)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8272,
+            "dag": 356
+          },
+          "closed_side": {
+            "internals": 232,
+            "dag": 72
+          }
+        }
+      }
+    },
+    {
+      "name": "family_47",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (k + (k + exp(2))) = (n + n*(n + exp(2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8587,
+            "dag": 356
+          },
+          "closed_side": {
+            "internals": 237,
+            "dag": 72
+          }
+        }
+      }
+    },
+    {
+      "name": "family_48",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) (k + (k + log(2))) = (n + n*(n + log(2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9973,
+            "dag": 363
+          },
+          "closed_side": {
+            "internals": 259,
+            "dag": 84
+          }
+        }
+      }
+    },
+    {
+      "name": "family_49",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k + (1 + 2))) = n*(n + (2 + 2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 11359,
+            "dag": 367
+          },
+          "closed_side": {
+            "internals": 196,
+            "dag": 73
+          }
+        }
+      }
+    },
+    {
+      "name": "family_50",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k + (k - 1))) = n*(n + (1 + n)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9061,
+            "dag": 394
+          },
+          "closed_side": {
+            "internals": 223,
+            "dag": 83
+          }
+        }
+      }
+    },
+    {
+      "name": "family_51",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k + (k - 2))) = n*(n + (n - 1)/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9376,
+            "dag": 394
+          },
+          "closed_side": {
+            "internals": 187,
+            "dag": 69
+          }
+        }
+      }
+    },
+    {
+      "name": "family_52",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + (k + 1/2)) = (n + (n/2 + n*n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9280,
+            "dag": 358
+          },
+          "closed_side": {
+            "internals": 290,
+            "dag": 84
+          }
+        }
+      }
+    },
+    {
+      "name": "family_53",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + (1 + 1/2)) = n*(2 + n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8710,
+            "dag": 278
+          },
+          "closed_side": {
+            "internals": 138,
+            "dag": 62
+          }
+        }
+      }
+    },
+    {
+      "name": "family_54",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + (2 + 1/2)) = (n + n*(2 + n/2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9340,
+            "dag": 278
+          },
+          "closed_side": {
+            "internals": 233,
+            "dag": 80
+          }
+        }
+      }
+    },
+    {
+      "name": "family_55",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (k + (k - exp(1))) = (n + n*(n - exp(1)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5719,
+            "dag": 299
+          },
+          "closed_side": {
+            "internals": 171,
+            "dag": 60
+          }
+        }
+      }
+    },
+    {
+      "name": "family_56",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (k + (k - exp(2))) = (n + n*(n - exp(2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6034,
+            "dag": 299
+          },
+          "closed_side": {
+            "internals": 176,
+            "dag": 60
+          }
+        }
+      }
+    },
+    {
+      "name": "family_57",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) (k + (k - log(2))) = (n + n*(n - log(2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7420,
+            "dag": 306
+          },
+          "closed_side": {
+            "internals": 198,
+            "dag": 72
+          }
+        }
+      }
+    },
+    {
+      "name": "family_58",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k + (k - (1 + 2))) = n*(n - 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 2,
+        "gadget_exception": 4,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8806,
+            "dag": 310
+          },
+          "closed_side": {
+            "internals": 80,
+            "dag": 38
+          }
+        }
+      }
+    },
+    {
+      "name": "family_59",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + (k - 1/2)) = (n/2 + n*n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6727,
+            "dag": 300
+          },
+          "closed_side": {
+            "internals": 195,
+            "dag": 66
+          }
+        }
+      }
+    },
+    {
+      "name": "family_60",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + (1/2 - 2)) = (n*n/2 - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6757,
+            "dag": 267
+          },
+          "closed_side": {
+            "internals": 117,
+            "dag": 46
+          }
+        }
+      }
+    },
+    {
+      "name": "family_61",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + (2 - (k + k))) = n*(2 - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 8806,
+            "dag": 365
+          },
+          "closed_side": {
+            "internals": 80,
+            "dag": 39
+          }
+        }
+      }
+    },
+    {
+      "name": "family_62",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1 + (1/2 - k)) = (n - n*n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6157,
+            "dag": 271
+          },
+          "closed_side": {
+            "internals": 117,
+            "dag": 44
+          }
+        }
+      }
+    },
+    {
+      "name": "family_63",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + k*(2 + 2)) = (n + n*(n + (2 + n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9055,
+            "dag": 307
+          },
+          "closed_side": {
+            "internals": 311,
+            "dag": 89
+          }
+        }
+      }
+    },
+    {
+      "name": "family_64",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + 2*(2 + k)) = n*(n + (2 + (2 + 2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9055,
+            "dag": 367
+          },
+          "closed_side": {
+            "internals": 251,
+            "dag": 89
+          }
+        }
+      }
+    },
+    {
+      "name": "family_65",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + 2*(2 - k)) = n*(2 + (2 - n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6472,
+            "dag": 291
+          },
+          "closed_side": {
+            "internals": 135,
+            "dag": 63
+          }
+        }
+      }
+    },
+    {
+      "name": "family_66",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) (1 + 1/(1 + k)) = (1 + n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 751,
+            "dag": 308
+          },
+          "closed_side": {
+            "internals": 91,
+            "dag": 61
+          }
+        }
+      }
+    },
+    {
+      "name": "family_67",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) (1 + 1/(2 + k)) = (1 + n/(1 + 2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 811,
+            "dag": 310
+          },
+          "closed_side": {
+            "internals": 136,
+            "dag": 77
+          }
+        }
+      }
+    },
+    {
+      "name": "family_68",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (2 + (1/2 - k)) = n*(2 - n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 268
+          },
+          "closed_side": {
+            "internals": 97,
+            "dag": 45
+          }
+        }
+      }
+    },
+    {
+      "name": "family_69",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 + k*(2 + 2)) = n*2*(2 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9685,
+            "dag": 305
+          },
+          "closed_side": {
+            "internals": 138,
+            "dag": 59
+          }
+        }
+      }
+    },
+    {
+      "name": "family_70",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 + 2*(2 - k)) = (n + n*(2 + (2 - n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7102,
+            "dag": 287
+          },
+          "closed_side": {
+            "internals": 230,
+            "dag": 81
+          }
+        }
+      }
+    },
+    {
+      "name": "family_71",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (k - (k + exp(1))) = (n - (n + n*exp(1)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5719,
+            "dag": 284
+          },
+          "closed_side": {
+            "internals": 171,
+            "dag": 60
+          }
+        }
+      }
+    },
+    {
+      "name": "family_72",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (k - (k + exp(2))) = (n - (n + n*exp(2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6034,
+            "dag": 284
+          },
+          "closed_side": {
+            "internals": 176,
+            "dag": 60
+          }
+        }
+      }
+    },
+    {
+      "name": "family_73",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - (k + (k + k))) = (n - n*(2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9346,
+            "dag": 375
+          },
+          "closed_side": {
+            "internals": 155,
+            "dag": 59
+          }
+        }
+      }
+    },
+    {
+      "name": "family_74",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k - (k + (2 + 2))) = (n - (n + n*(2 + 2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9436,
+            "dag": 295
+          },
+          "closed_side": {
+            "internals": 230,
+            "dag": 77
+          }
+        }
+      }
+    },
+    {
+      "name": "family_75",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k - (2 + 1/2)) = n*(n/2 - 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 195
+          },
+          "closed_side": {
+            "internals": 97,
+            "dag": 46
+          }
+        }
+      }
+    },
+    {
+      "name": "family_76",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k - k/(1 + 2)) = n*(1 + n)/(1 + 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6442,
+            "dag": 213
+          },
+          "closed_side": {
+            "internals": 173,
+            "dag": 81
+          }
+        }
+      }
+    },
+    {
+      "name": "family_77",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k - 1/(2 + 2)) = n*(n + 1/2)/2",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 195
+          },
+          "closed_side": {
+            "internals": 170,
+            "dag": 69
+          }
+        }
+      }
+    },
+    {
+      "name": "family_78",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 - (k + (2 + k))) = (n - (n + n*(2 + n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9121,
+            "dag": 365
+          },
+          "closed_side": {
+            "internals": 250,
+            "dag": 77
+          }
+        }
+      }
+    },
+    {
+      "name": "family_79",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 - k*(2 + 2)) = (n - n*(n + (2 + n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 223
+          },
+          "closed_side": {
+            "internals": 250,
+            "dag": 77
+          }
+        }
+      }
+    },
+    {
+      "name": "family_80",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 - 2*(2 + k)) = n*(n - 2*(2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 283
+          },
+          "closed_side": {
+            "internals": 172,
+            "dag": 63
+          }
+        }
+      }
+    },
+    {
+      "name": "family_81",
+      "kind": "prod",
+      "class": "rational",
+      "law": "\u03a0_(k=1..n) (1 - 1/(2 + k)) = 2/(2 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 595,
+            "dag": 225
+          },
+          "closed_side": {
+            "internals": 101,
+            "dag": 58
+          }
+        }
+      }
+    },
+    {
+      "name": "family_82",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 - (k + (k + k))) = n*((1 - n)/2 - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 5,
+        "gadget_exception": 1,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9376,
+            "dag": 365
+          },
+          "closed_side": {
+            "internals": 126,
+            "dag": 53
+          }
+        }
+      }
+    },
+    {
+      "name": "family_83",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 - k*(2 + 2)) = (n - (n + n*(n + n)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7102,
+            "dag": 223
+          },
+          "closed_side": {
+            "internals": 290,
+            "dag": 69
+          }
+        }
+      }
+    },
+    {
+      "name": "family_84",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2 - 2*(2 + k)) = (n - n*(n + (2 + 2)))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7102,
+            "dag": 283
+          },
+          "closed_side": {
+            "internals": 230,
+            "dag": 77
+          }
+        }
+      }
+    },
+    {
+      "name": "family_85",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (exp(1) - (k + k)) = (n*(exp(1) - n) - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5719,
+            "dag": 271
+          },
+          "closed_side": {
+            "internals": 110,
+            "dag": 44
+          }
+        }
+      }
+    },
+    {
+      "name": "family_86",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) (exp(2) - (k + k)) = (n*(exp(2) - n) - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6034,
+            "dag": 271
+          },
+          "closed_side": {
+            "internals": 115,
+            "dag": 44
+          }
+        }
+      }
+    },
+    {
+      "name": "family_87",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) (log(2) - (k + k)) = (n*(log(2) - n) - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7420,
+            "dag": 278
+          },
+          "closed_side": {
+            "internals": 137,
+            "dag": 58
+          }
+        }
+      }
+    },
+    {
+      "name": "family_88",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1/2 - (k + k)) = (n/2 - (n + n*n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6727,
+            "dag": 273
+          },
+          "closed_side": {
+            "internals": 212,
+            "dag": 67
+          }
+        }
+      }
+    },
+    {
+      "name": "family_89",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1/2 - (1 + k)) = (n - n*(2 + n/2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6157,
+            "dag": 263
+          },
+          "closed_side": {
+            "internals": 172,
+            "dag": 65
+          }
+        }
+      }
+    },
+    {
+      "name": "family_90",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1/2 - (2 + k)) = n*(n/2 - (2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 263
+          },
+          "closed_side": {
+            "internals": 172,
+            "dag": 63
+          }
+        }
+      }
+    },
+    {
+      "name": "family_91",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k*(2 + 2) - 1) = (n + n*(n + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6787,
+            "dag": 234
+          },
+          "closed_side": {
+            "internals": 256,
+            "dag": 65
+          }
+        }
+      }
+    },
+    {
+      "name": "family_92",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (k*(2 + 2) - 2) = n*(n + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7102,
+            "dag": 234
+          },
+          "closed_side": {
+            "internals": 161,
+            "dag": 49
+          }
+        }
+      }
+    },
+    {
+      "name": "family_93",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2*(k - 2) - 1) = n*(n - (2 + 2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4204,
+            "dag": 224
+          },
+          "closed_side": {
+            "internals": 135,
+            "dag": 59
+          }
+        }
+      }
+    },
+    {
+      "name": "family_94",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (2*(k - 2) - 2) = (n*(n - (2 + 2)) - n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4519,
+            "dag": 223
+          },
+          "closed_side": {
+            "internals": 169,
+            "dag": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "family_95",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) k*log((2 + 2)) = n*(1 + n)*log(2)",
+      "verified_to": 60,
+      "lean": "conjecture",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7669,
+            "dag": 222
+          },
+          "closed_side": {
+            "internals": 151,
+            "dag": 78
+          }
+        }
+      }
+    },
+    {
+      "name": "family_96",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) k*(2 + (2 + 2)) = n*(1 + 2)*(1 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9685,
+            "dag": 225
+          },
+          "closed_side": {
+            "internals": 173,
+            "dag": 81
+          }
+        }
+      }
+    },
+    {
+      "name": "family_97",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) k*2*exp(1) = n*(1 + n)*exp(1)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3574,
+            "dag": 200
+          },
+          "closed_side": {
+            "internals": 124,
+            "dag": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "family_98",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) k*2*exp(2) = n*(1 + n)*exp(2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3889,
+            "dag": 200
+          },
+          "closed_side": {
+            "internals": 129,
+            "dag": 66
+          }
+        }
+      }
+    },
+    {
+      "name": "family_99",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) k*2*(2 + 2) = n*2*(n + (2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7291,
+            "dag": 213
+          },
+          "closed_side": {
+            "internals": 233,
+            "dag": 77
+          }
+        }
+      }
+    },
+    {
+      "name": "family_100",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) k*2/exp(1) = n*(1 + n)/exp(1)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3574,
+            "dag": 203
+          },
+          "closed_side": {
+            "internals": 124,
+            "dag": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "family_101",
+      "kind": "sum",
+      "class": "exp",
+      "law": "\u03a3_(k=1..n) k*2/exp(2) = n*(1 + n)/exp(2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 3889,
+            "dag": 203
+          },
+          "closed_side": {
+            "internals": 129,
+            "dag": 66
+          }
+        }
+      }
+    },
+    {
+      "name": "family_102",
+      "kind": "sum",
+      "class": "log",
+      "law": "\u03a3_(k=1..n) k*2/log(2) = n*(1 + n)/log(2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 5275,
+            "dag": 211
+          },
+          "closed_side": {
+            "internals": 151,
+            "dag": 78
+          }
+        }
+      }
+    },
+    {
+      "name": "family_103",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*(k + (2 + k)) = n*(2 + 2*(2 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 9625,
+            "dag": 375
+          },
+          "closed_side": {
+            "internals": 193,
+            "dag": 75
+          }
+        }
+      }
+    },
+    {
+      "name": "family_104",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*(k + (k - 2)) = n*(n + (n - 2))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7042,
+            "dag": 322
+          },
+          "closed_side": {
+            "internals": 175,
+            "dag": 59
+          }
+        }
+      }
+    },
+    {
+      "name": "family_105",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*(2 - (k + k)) = n*(2 - (n + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7042,
+            "dag": 293
+          },
+          "closed_side": {
+            "internals": 175,
+            "dag": 56
+          }
+        }
+      }
+    },
+    {
+      "name": "family_106",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*2*(k - 2) = n*(2*(n - 2) - 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4708,
+            "dag": 223
+          },
+          "closed_side": {
+            "internals": 111,
+            "dag": 50
+          }
+        }
+      }
+    },
+    {
+      "name": "family_107",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) 2*2*(2 - k) = n*(2 + 2*(2 - n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4708,
+            "dag": 213
+          },
+          "closed_side": {
+            "internals": 152,
+            "dag": 67
+          }
+        }
+      }
+    },
+    {
+      "name": "family_108",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + 2)*(k - 1) = (n - 1)*(n + n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6157,
+            "dag": 220
+          },
+          "closed_side": {
+            "internals": 187,
+            "dag": 71
+          }
+        }
+      }
+    },
+    {
+      "name": "family_109",
+      "kind": "sum",
+      "class": "polynomial",
+      "law": "\u03a3_(k=1..n) (1 + 2)*(1 - k) = (1 - n)*(n + n/2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 0,
+        "gadget_exception": 6,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6157,
+            "dag": 211
+          },
+          "closed_side": {
+            "internals": 187,
+            "dag": 73
+          }
+        }
+      }
+    },
+    {
+      "name": "family_110",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) 1/(k + k*k) = n/(1 + n)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6886,
+            "dag": 340
+          },
+          "closed_side": {
+            "internals": 111,
+            "dag": 58
+          }
+        }
+      }
+    },
+    {
+      "name": "family_111",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) 2/(k + k*k) = (2 - 2/(1 + n))",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 7201,
+            "dag": 340
+          },
+          "closed_side": {
+            "internals": 105,
+            "dag": 64
+          }
+        }
+      }
+    },
+    {
+      "name": "family_112",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k + 1/2)/2 = n*(2 + n)/(2 + 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 6946,
+            "dag": 286
+          },
+          "closed_side": {
+            "internals": 193,
+            "dag": 75
+          }
+        }
+      }
+    },
+    {
+      "name": "family_113",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (k - 1/2)/2 = n*n/(2 + 2)",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4393,
+            "dag": 201
+          },
+          "closed_side": {
+            "internals": 138,
+            "dag": 62
+          }
+        }
+      }
+    },
+    {
+      "name": "family_114",
+      "kind": "sum",
+      "class": "rational",
+      "law": "\u03a3_(k=1..n) (1/2 - k)/2 = n*(n/2 - n)/2",
+      "verified_to": 60,
+      "lean": "proved",
+      "eml": {
+        "agree": 6,
+        "gadget_exception": 0,
+        "differ": 0,
+        "sizes_n6": {
+          "sum_side": {
+            "internals": 4393,
+            "dag": 194
+          },
+          "closed_side": {
+            "internals": 134,
+            "dag": 50
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 24.5
+}

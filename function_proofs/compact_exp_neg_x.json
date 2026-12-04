@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_exp_neg_x",
+  "target": "exp(-x)",
+  "domain": "x not in e + 2*pi*i*Z",
+  "lean_theorem": "EML.Compact.exp_neg_x",
+  "tree_hex": "ffffff00ffff00ff00ff010000ffff00000000",
+  "node_count": 19,
+  "internals": 9,
+  "depth": 7,
+  "proof": {
+    "status": "verified",
+    "target": "compact_exp_neg_x",
+    "domain": "x not in e + 2*pi*i*Z",
+    "tree_hex": "ffffff00ffff00ff00ff010000ffff00000000",
+    "source_sha256": "3eae07fef803d1951d264491b7872e227a2fbf1f19424d61be5e3ad8d0e0446a",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.var 0) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = expNegTree xTree := by rfl\n#check @exp_neg_x\n#print axioms binding\n#print axioms exp_neg_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "exp_neg_x : \u2200 (env : Env),\n  Complex.exp 1 - Complex.log (Complex.exp (env 0)) \u2260 0 \u2192\n    (expNegTree xTree).Defined env \u2227 (expNegTree xTree).eval env = Complex.exp (-env 0)\n'binding' depends on axioms: [propext]\n'EML.Compact.exp_neg_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:18.459263+00:00"
+}

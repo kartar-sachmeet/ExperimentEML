@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "const_three",
+  "target": "3",
+  "domain": "constant (minimal: 14)",
+  "lean_theorem": "EML.Compact.three_fourteen",
+  "tree_hex": "ff00ffffff00ffff00ffff00ffff00ff00ff000000ff000000ff000000",
+  "node_count": 29,
+  "internals": 14,
+  "depth": 12,
+  "proof": {
+    "status": "verified",
+    "target": "const_three",
+    "domain": "constant (minimal: 14)",
+    "tree_hex": "ff00ffffff00ffff00ffff00ffff00ff00ff000000ff000000ff000000",
+    "source_sha256": "b40b20a954256a0bb72a320dc3d8c072d5b3ef6d56acef95c52bd16ac5ce48fb",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one))\ntheorem binding : constructed_tree = natTree 3 := by rfl\n#check @three_fourteen\n#print axioms binding\n#print axioms three_fourteen\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "three_fourteen : \u2200 (env : Env), (natTree 3).Defined env \u2227 (natTree 3).eval env = 3\n'binding' does not depend on any axioms\n'EML.Compact.three_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T13:14:43.806716+00:00"
+}

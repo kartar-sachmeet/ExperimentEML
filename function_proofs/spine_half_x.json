@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_half_x",
+  "target": "x/2",
+  "domain": "x != 0",
+  "lean_theorem": "EML.Compact.half_x",
+  "tree_hex": "ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00010000",
+  "node_count": 35,
+  "internals": 17,
+  "depth": 14,
+  "proof": {
+    "status": "verified",
+    "target": "spine_half_x",
+    "domain": "x != 0",
+    "tree_hex": "ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00010000",
+    "source_sha256": "a51fdb88c1e9d9d2901eaa8132228f8d7aa421d13ccd49d3c0a1a4f8edba66c0",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.var 0)) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = divTree xTree twoNineTree := by rfl\n#check @half_x\n#print axioms binding\n#print axioms half_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "half_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192 (divTree xTree twoNineTree).Defined env \u2227 (divTree xTree twoNineTree).eval env = env 0 / 2\n'binding' depends on axioms: [propext]\n'EML.Compact.half_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:45.499739+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_half",
+  "target": "1/2",
+  "domain": "constant",
+  "lean_theorem": "EML.Compact.half",
+  "tree_hex": "ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00000000",
+  "node_count": 35,
+  "internals": 17,
+  "depth": 14,
+  "proof": {
+    "status": "verified",
+    "target": "spine_half",
+    "domain": "constant",
+    "tree_hex": "ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00000000",
+    "source_sha256": "3fcbfd6b7f037e5d569d579ae3a37028eb3616e6f401814b14d81459aeeebdf3",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = halfTree := by rfl\n#check @half\n#print axioms binding\n#print axioms half\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "half : \u2200 (env : Env), halfTree.Defined env \u2227 halfTree.eval env = 2\u207b\u00b9\n'binding' does not depend on any axioms\n'EML.Compact.half' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:40.162608+00:00"
+}

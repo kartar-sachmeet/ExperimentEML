@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "const_i",
+  "target": "i",
+  "domain": "constant (33; lower bound 20)",
+  "lean_theorem": "EML.Compact.i_thirty_three",
+  "tree_hex": "ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000",
+  "node_count": 67,
+  "internals": 33,
+  "depth": 17,
+  "proof": {
+    "status": "verified",
+    "target": "const_i",
+    "domain": "constant (33; lower bound 20)",
+    "tree_hex": "ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000",
+    "source_sha256": "148b6dbf1804adbb465e1851048f910079eb0bf6ea2c2a33b3298cadc5e83e05",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one))) Tree.one)) Tree.one) Tree.one)\ntheorem binding : constructed_tree = iCompactTree := by rfl\n#check @i_thirty_three\n#print axioms binding\n#print axioms i_thirty_three\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "i_thirty_three : \u2200 (env : Env), iCompactTree.Defined env \u2227 iCompactTree.eval env = Complex.I\n'binding' does not depend on any axioms\n'EML.Compact.i_thirty_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T16:37:57.584527+00:00"
+}

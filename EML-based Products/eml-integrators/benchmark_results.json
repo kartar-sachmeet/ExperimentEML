@@ -1,0 +1,212 @@
+{
+  "arb_256b_rkn_4s_cert": {
+    "scheme": "EML-RKN-4S",
+    "free_param": "a0 = 47/250",
+    "arb_256b_order4_residual": 5.986912500397716e-77,
+    "arb_256b_certified": true,
+    "epistemic_grade": "CERTIFIED_ARB_256B"
+  },
+  "float64_order_checks": {
+    "EML-4S": {
+      "order_residual_f64": 5.551115123125783e-17,
+      "leading_error_l2": 0.00689361126749231
+    },
+    "EML-RKN-4S": {
+      "order_residual_f64": 5.551115123125783e-17,
+      "leading_error_l2": 0.008675895291861137
+    },
+    "EML-5S": {
+      "order_residual_f64": 1.1102230246251565e-16,
+      "leading_error_l2": 0.002146618935762815
+    },
+    "EML-6S": {
+      "order_residual_f64": 5.551115123125783e-17,
+      "leading_error_l2": 0.0018019102910929842
+    },
+    "EML-O6-9S": {
+      "order_residual_f64": 1.1102230246251565e-16,
+      "leading_error_l2": 0.004766128673911987
+    }
+  },
+  "kepler_e06_equal_cost": [
+    {
+      "scheme": "VERLET",
+      "order": 2,
+      "stages": 1,
+      "dt": 0.008333,
+      "force_evals": 12000,
+      "max_rel_energy_err": 8.896314521700255e-05
+    },
+    {
+      "scheme": "YOSHIDA-4",
+      "order": 4,
+      "stages": 3,
+      "dt": 0.025,
+      "force_evals": 12000,
+      "max_rel_energy_err": 1.5817662977535285e-05
+    },
+    {
+      "scheme": "SUZUKI-4",
+      "order": 4,
+      "stages": 5,
+      "dt": 0.041667,
+      "force_evals": 12000,
+      "max_rel_energy_err": 3.2886940575238555e-06
+    },
+    {
+      "scheme": "PEFRL",
+      "order": 4,
+      "stages": 4,
+      "dt": 0.033333,
+      "force_evals": 12000,
+      "max_rel_energy_err": 5.731470135827976e-06
+    },
+    {
+      "scheme": "EML-4S",
+      "order": 4,
+      "stages": 4,
+      "dt": 0.033333,
+      "force_evals": 12000,
+      "max_rel_energy_err": 8.67266385728982e-06
+    },
+    {
+      "scheme": "EML-RKN-4S",
+      "order": 4,
+      "stages": 4,
+      "dt": 0.033333,
+      "force_evals": 12000,
+      "max_rel_energy_err": 4.245449930273537e-06
+    },
+    {
+      "scheme": "EML-5S",
+      "order": 4,
+      "stages": 5,
+      "dt": 0.041667,
+      "force_evals": 12000,
+      "max_rel_energy_err": 3.248325618709913e-06
+    },
+    {
+      "scheme": "YOSHIDA-6",
+      "order": 6,
+      "stages": 7,
+      "dt": 0.058343,
+      "force_evals": 11998,
+      "max_rel_energy_err": 1.3622150840664204e-06
+    },
+    {
+      "scheme": "EML-O6-9S",
+      "order": 6,
+      "stages": 9,
+      "dt": 0.075019,
+      "force_evals": 11997,
+      "max_rel_energy_err": 6.689282852079259e-07
+    }
+  ],
+  "hmc_20d_equal_cost": [
+    {
+      "scheme": "VERLET",
+      "stages": 1,
+      "grad_evals_per_traj": 20,
+      "accept_rate": 0.985,
+      "mean_abs_dH": 0.04533129097983193
+    },
+    {
+      "scheme": "YOSHIDA-4",
+      "stages": 3,
+      "grad_evals_per_traj": 18,
+      "accept_rate": 0.04,
+      "mean_abs_dH": 85.86084606374247
+    },
+    {
+      "scheme": "SUZUKI-4",
+      "stages": 5,
+      "grad_evals_per_traj": 20,
+      "accept_rate": 0.88,
+      "mean_abs_dH": 0.2443295954872438
+    },
+    {
+      "scheme": "PEFRL",
+      "stages": 4,
+      "grad_evals_per_traj": 20,
+      "accept_rate": 0.995,
+      "mean_abs_dH": 0.025761130248192793
+    },
+    {
+      "scheme": "EML-4S",
+      "stages": 4,
+      "grad_evals_per_traj": 20,
+      "accept_rate": 0.995,
+      "mean_abs_dH": 0.02423548374236983
+    },
+    {
+      "scheme": "EML-RKN-4S",
+      "stages": 4,
+      "grad_evals_per_traj": 20,
+      "accept_rate": 0.995,
+      "mean_abs_dH": 0.028086755653827053
+    },
+    {
+      "scheme": "EML-5S",
+      "stages": 5,
+      "grad_evals_per_traj": 20,
+      "accept_rate": 1.0,
+      "mean_abs_dH": 0.02088700683388355
+    }
+  ],
+  "tfim_8q_2d_single_step": [
+    {
+      "scheme": "VERLET",
+      "order": 2,
+      "b_stages": 1,
+      "spectral_norm_err": 0.1903745537461499
+    },
+    {
+      "scheme": "YOSHIDA-4",
+      "order": 4,
+      "b_stages": 3,
+      "spectral_norm_err": 0.05467009537739179
+    },
+    {
+      "scheme": "SUZUKI-4",
+      "order": 4,
+      "b_stages": 5,
+      "spectral_norm_err": 0.003993457047023126
+    },
+    {
+      "scheme": "PEFRL",
+      "order": 4,
+      "b_stages": 4,
+      "spectral_norm_err": 0.004148063561596065
+    },
+    {
+      "scheme": "EML-4S",
+      "order": 4,
+      "b_stages": 4,
+      "spectral_norm_err": 0.0040840809121562025
+    },
+    {
+      "scheme": "EML-RKN-4S",
+      "order": 4,
+      "b_stages": 4,
+      "spectral_norm_err": 0.004899093820262818
+    },
+    {
+      "scheme": "EML-5S",
+      "order": 4,
+      "b_stages": 5,
+      "spectral_norm_err": 0.0004518571557694254
+    },
+    {
+      "scheme": "YOSHIDA-6",
+      "order": 6,
+      "b_stages": 7,
+      "spectral_norm_err": 0.0019895636413315644
+    },
+    {
+      "scheme": "EML-O6-9S",
+      "order": 6,
+      "b_stages": 9,
+      "spectral_norm_err": 0.0009737896630040762
+    }
+  ]
+}

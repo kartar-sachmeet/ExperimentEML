@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "target": "0",
+  "domain": "all_complex",
+  "tree_hex": "ff00ffff000000",
+  "source_sha256": "0e223db52430eca8624b3c08f6f3d1682d0e99139c2f95676bffd2051e0f3c14",
+  "source": "import EML.Substitution\nset_option warningAsError true\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\nset_option maxHeartbeats 200000\nopen EML\n\ndef candidate_tree : Tree := (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))\n\ntheorem candidate_identity : \u2200 env : Env, (True) \u2192\n    candidate_tree.Defined env \u2227 (True) \u2227 candidate_tree.eval env = (0) := by\n  intro env hdomain\n  let subtree_0 : Tree := Tree.one\n  have cert_0 : subtree_0.Defined env \u2227 subtree_0.eval env = (1 : \u2102) := by\n    simp [subtree_0, Tree.Defined, Tree.eval]\n  let subtree_1 : Tree := logTree subtree_0\n  have cut_1 : OffCut (1 : \u2102) := offCut_of_positiveReal (by constructor <;> simp)\n  have tree_cut_1 : OffCut (subtree_0.eval env) := by\n    rw [cert_0.2]\n    exact cut_1\n  have cert_1 : subtree_1.Defined env \u2227 subtree_1.eval env = (Complex.log (1 : \u2102)) := by\n    constructor\n    \u00b7 exact defined_logTree_of_offCut subtree_0 env cert_0.1 tree_cut_1\n    \u00b7 exact (logTree_eval subtree_0 env tree_cut_1).trans\n        (congrArg Complex.log cert_0.2)\n  constructor\n  \u00b7 exact cert_1.1\n  \u00b7 constructor\n    \u00b7 simp [eml, Complex.exp_ne_zero, cut_1.1]\n    \u00b7 change subtree_1.eval env = (0)\n      rw [cert_1.2]\n      all_goals simp [eml, Complex.exp_log, cut_1.1]\n\n#print axioms candidate_identity\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "diagnostics": "'candidate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "obligations": [
+    {
+      "condition": "OffCut (1 : \u2102)",
+      "subtree_hex": "00",
+      "status": "available_fact",
+      "reason": "positive real intermediate, by reusable domain lemmas"
+    }
+  ],
+  "token_id": "27",
+  "depth": 3,
+  "node_count": 7,
+  "created_at": "2026-10-02T21:38:10.208887+00:00",
+  "producer": "eml.certify_registry"
+}

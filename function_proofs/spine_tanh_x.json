@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_tanh_x",
+  "target": "tanh x",
+  "domain": "x != 0; sinh x, cosh x != 0; log(exp(2x) + 1) != e",
+  "lean_theorem": "EML.Compact.tanh_x",
+  "tree_hex": "ffffff00ffff00ff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff0000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff00000000",
+  "node_count": 109,
+  "internals": 54,
+  "depth": 23,
+  "proof": {
+    "status": "verified",
+    "target": "spine_tanh_x",
+    "domain": "x != 0; sinh x, cosh x != 0; log(exp(2x) + 1) != e",
+    "tree_hex": "ffffff00ffff00ff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff0000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff00000000",
+    "source_sha256": "6969ce7373e658d1cb75772de0369a3b9111306795e65583439dbeed44f2fbf6",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.var 0)) Tree.one)) Tree.one) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.var 0)) Tree.one)) Tree.one) (Tree.eml Tree.one Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = tanhTree xTree := by rfl\n#check @tanh_x\n#print axioms binding\n#print axioms tanh_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "tanh_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.exp (2 * env 0) - 1 \u2260 0 \u2192\n      Complex.exp (2 * env 0) + 1 \u2260 0 \u2192\n        Complex.exp 1 - Complex.log (Complex.exp (2 * env 0) + 1) \u2260 0 \u2192\n          (tanhTree xTree).Defined env \u2227 (tanhTree xTree).eval env = Complex.tanh (env 0)\n'binding' depends on axioms: [propext]\n'EML.Compact.tanh_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T13:01:49.775366+00:00"
+}
