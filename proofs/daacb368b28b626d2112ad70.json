@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "target": "exp(y)",
+  "domain": "all_complex",
+  "tree_hex": "ff0200",
+  "source_sha256": "89e5cee0b1e297c058923b9cd5a271b4e519d410768fda1d23b3c0242b92563c",
+  "source": "import EML.Substitution\nset_option warningAsError true\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\nset_option maxHeartbeats 200000\nopen EML\n\ndef candidate_tree : Tree := (Tree.eml (Tree.var 1) Tree.one)\n\ntheorem candidate_identity : \u2200 env : Env, (True) \u2192\n    candidate_tree.Defined env \u2227 (True) \u2227 candidate_tree.eval env = (Complex.exp (env 1)) := by\n  intro env hdomain\n  let subtree_0 : Tree := (Tree.var 1)\n  have cert_0 : subtree_0.Defined env \u2227 subtree_0.eval env = (env 1) := by\n    simp [subtree_0, Tree.Defined, Tree.eval]\n  let subtree_1 : Tree := Tree.eml subtree_0 Tree.one\n  have nonzero_1 : (1 : \u2102) \u2260 0 := by simp\n  have cert_1 : subtree_1.Defined env \u2227 subtree_1.eval env = (Complex.exp (env 1)) := by\n    constructor\n    \u00b7 change subtree_0.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n      exact \u27e8cert_0.1, True.intro, nonzero_1\u27e9\n    \u00b7 change eml (subtree_0.eval env) 1 = (Complex.exp (env 1))\n      rw [cert_0.2]\n      all_goals simp [eml]\n  constructor\n  \u00b7 exact cert_1.1\n  \u00b7 constructor\n    \u00b7 simp [eml, Complex.exp_ne_zero, nonzero_1]\n    \u00b7 change subtree_1.eval env = (Complex.exp (env 1))\n      rw [cert_1.2]\n      all_goals simp [eml, Complex.exp_log, nonzero_1]\n\n#print axioms candidate_identity\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "diagnostics": "'candidate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "obligations": [
+    {
+      "condition": "(1 : \u2102) \u2260 0",
+      "subtree_hex": "00",
+      "status": "available_fact",
+      "reason": "EML logarithm argument must be nonzero"
+    }
+  ],
+  "token_id": "154",
+  "depth": 1,
+  "node_count": 3,
+  "created_at": "2026-10-02T21:38:03.112989+00:00",
+  "producer": "eml.certify_registry"
+}

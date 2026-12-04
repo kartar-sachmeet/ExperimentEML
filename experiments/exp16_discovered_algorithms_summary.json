@@ -1,0 +1,426 @@
+{
+  "oracle_advantage": [
+    {
+      "engine": "oracle_advantage",
+      "task": "Bernstein-Vazirani 2-bit Secret Mask",
+      "discovered_circuit": [
+        "H\u2297H\u2297H",
+        "U_f_s",
+        "H\u2297H\u2297I"
+      ],
+      "quantum_queries": 1,
+      "classical_det_bound": 2,
+      "speedup_ratio": 2.0,
+      "oracles_verified": 4,
+      "worst_case_prob": 1.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 4.948146044823708e-66,
+      "eml_gates": 957
+    },
+    {
+      "engine": "oracle_advantage",
+      "task": "Deutsch-Jozsa 2-bit Constant vs Balanced",
+      "discovered_circuit": [
+        "H\u2297H\u2297H",
+        "U_f",
+        "H\u2297H\u2297I"
+      ],
+      "quantum_queries": 1,
+      "classical_det_bound": 3,
+      "speedup_ratio": 3.0,
+      "oracles_verified": 8,
+      "worst_case_prob": 1.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 9.828102077276905e-66,
+      "eml_gates": 808
+    },
+    {
+      "engine": "oracle_advantage",
+      "task": "Unstructured 4-Item 1-Query Exact Search",
+      "discovered_circuit": [
+        "H\u2297H",
+        "O_w",
+        "H\u2297H",
+        "X\u2297X",
+        "CZ",
+        "H\u2297H"
+      ],
+      "quantum_queries": 1,
+      "classical_det_bound": 3,
+      "speedup_ratio": 3.0,
+      "oracles_verified": 4,
+      "worst_case_prob": 1.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "oracle_advantage",
+      "task": "Simon 2-Bit Orthogonal Fourier Subspace",
+      "discovered_circuit": [
+        "H\u2297H\u2297I",
+        "U_f^(s)",
+        "H\u2297H\u2297I"
+      ],
+      "quantum_queries": 1,
+      "classical_det_bound": 2,
+      "speedup_ratio": 2.0,
+      "oracles_verified": 3,
+      "worst_case_prob": 1.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    }
+  ],
+  "pytorch_pslq_symbolic": [
+    {
+      "engine": "pytorch_pslq",
+      "task": "QAOA p=1 Exact Max-Cut on 4-Cycle C_4",
+      "ansatz": "U_B(\u03b2) U_C(\u03b3) |+\u27e9^\u22974",
+      "discovered_numeric_angles": [
+        0.78539816,
+        0.39269908
+      ],
+      "pslq_symbolic_angles": {
+        "\u03b3": "\u03c0/4",
+        "\u03b2": "\u03c0/8"
+      },
+      "objective_value": 3.0,
+      "exact_symbolic_target": 3.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 2.4897144969444233e-65,
+      "eml_gates": 7593
+    },
+    {
+      "engine": "pytorch_pslq",
+      "task": "VQE 2-Qubit Heisenberg Ground State (X\u2297X+Y\u2297Y+Z\u2297Z)",
+      "ansatz": "CNOT_01 \u00b7 (Ry(\u03b80) \u2297 Ry(\u03b81)) |00\u27e9",
+      "discovered_numeric_angles": [
+        -1.57079632,
+        3.14159264
+      ],
+      "pslq_symbolic_angles": {
+        "\u03b80": "-\u03c0/2",
+        "\u03b81": "\u03c0"
+      },
+      "objective_value": -3.0,
+      "exact_symbolic_target": -3.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 5.115831150657714e-67,
+      "eml_gates": 360
+    },
+    {
+      "engine": "pytorch_pslq",
+      "task": "GHZ-3 Entangled State Synthesis",
+      "ansatz": "CNOT_12 \u00b7 CNOT_01 \u00b7 (Ry(\u03b8) \u2297 I \u2297 I) |000\u27e9",
+      "discovered_numeric_angles": [
+        1.57079633
+      ],
+      "pslq_symbolic_angles": {
+        "\u03b8": "\u03c0/2"
+      },
+      "objective_value": 1.0,
+      "exact_symbolic_target": 1.0,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    }
+  ],
+  "resource_reductions": [
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * T",
+      "cheaper_rhs": "S",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_01 * H\u2297H * CNOT_10",
+      "cheaper_rhs": "H\u2297H",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * T * Y",
+      "cheaper_rhs": "X * S",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T\u2020 * T\u2020",
+      "cheaper_rhs": "Z * S",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_01 * I\u2297H * CZ",
+      "cheaper_rhs": "I\u2297H",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * X * T",
+      "cheaper_rhs": "X",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 2.0541230991395563e-68,
+      "eml_gates": 220
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "H * T * T",
+      "cheaper_rhs": "H * S",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 7.099908414857916e-70,
+      "eml_gates": 265
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_10 * CZ * CNOT_10",
+      "cheaper_rhs": "CZ * I\u2297Z",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * X * T\u2020",
+      "cheaper_rhs": "Y * S",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 5.270094174994298e-69,
+      "eml_gates": 390
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "H * T\u2020 * T\u2020",
+      "cheaper_rhs": "X * H * S",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 8.994692604737563e-70,
+      "eml_gates": 275
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_10 * H\u2297H * CNOT_01",
+      "cheaper_rhs": "H\u2297H",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * Y * T",
+      "cheaper_rhs": "Y",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 2.0541230991395563e-68,
+      "eml_gates": 220
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "S * T * T",
+      "cheaper_rhs": "Z",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_10 * H\u2297I * CZ",
+      "cheaper_rhs": "H\u2297I",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * Y * T\u2020",
+      "cheaper_rhs": "X * S",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 1.119391610029164e-68,
+      "eml_gates": 390
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "S * T\u2020 * T\u2020",
+      "cheaper_rhs": "I",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_10 * I\u2297Z * CNOT_10",
+      "cheaper_rhs": "I\u2297Z",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T\u2020 * T\u2020 * X",
+      "cheaper_rhs": "X * S",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * S * T",
+      "cheaper_rhs": "Z",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CNOT_10 * X\u2297I * CNOT_10",
+      "cheaper_rhs": "X\u2297I",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T\u2020 * T\u2020 * Y",
+      "cheaper_rhs": "Y * S",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T * S * T\u2020",
+      "cheaper_rhs": "S",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "2Q_CNOT_Optimizer",
+      "resource_metric": "CNOT-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "CZ * CNOT_01 * CZ",
+      "cheaper_rhs": "I\u2297Z * CNOT_01 * I\u2297Z",
+      "exact_equality": true,
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0
+    },
+    {
+      "engine": "resource_optimizer",
+      "subfamily": "1Q_T_Optimizer",
+      "resource_metric": "T-gates",
+      "gates_saved": 2,
+      "expensive_lhs": "T\u2020 * X * T",
+      "cheaper_rhs": "X * S",
+      "exact_equality": false,
+      "arb_256b_passed": true,
+      "arb_max_err": 5.270094174994298e-69,
+      "eml_gates": 390
+    }
+  ],
+  "counts": {
+    "oracle_advantage": 4,
+    "pytorch_pslq_symbolic": 3,
+    "resource_reductions": 24,
+    "total": 31
+  },
+  "seconds": 3.11
+}

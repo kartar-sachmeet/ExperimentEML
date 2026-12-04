@@ -1,0 +1,89 @@
+  x-functions with  1 internals:          4  (0 ambiguous)  (0.0s)
+  x-functions with  2 internals:         16  (0 ambiguous)  (0.0s)
+  x-functions with  3 internals:         80  (0 ambiguous)  (0.0s)
+  x-functions with  4 internals:        402  (0 ambiguous)  (0.0s)
+  x-functions with  5 internals:       2235  (16 ambiguous)  (0.0s)
+  x-functions with  6 internals:      12901  (152 ambiguous)  (0.1s)
+  x-functions with  7 internals:      77500  (1248 ambiguous)  (0.5s)
+  x-functions with  8 internals:     477468  (9268 ambiguous)  (2.6s)
+  x-functions with  9 internals:    3003383  (66598 ambiguous)  (26.7s)
+library: 3,573,991 functions through 9 internals
+
+270 one-variable entries defined on the complex probes; 74 have an exact minimum <= 9; the gadget circuit is beaten by a smaller exhaustive tree in 2
+  min  0  circuit    0  0984ef sqrt         Equal((Sqrt(z)^2), z)                                    x
+  min  0  circuit    0  1f026d atan         Equal(Tan(Atan(z)), z)                                   x
+  min  0  circuit    0  217521 legendre_polynomial Equal(LegendrePolynomial(1, z), z)                       x
+  min  0  circuit    0  2245df legendre_elliptic Equal(IncompleteEllipticE(((π·k)/2), 1), k)              x
+  min  0  circuit    0  296627 exp          Equal(Exp(Log(z)), z)                                    x
+  min  0  circuit    0  310f36 powers       Equal((z^0), 1)                                          1
+  min  0  circuit    0  415911 legendre_polynomial Equal(Cardinality(Zeros(LegendrePolynomial(n, z), ForEl  x
+  min  0  circuit    0  441301 modular_j    Equal(Cardinality(Solutions(Brackets(Equal(ModularJ(tau  1
+  min  0  circuit    0  48765b chebyshev    Equal(ChebyshevU(0, x), 1)                               1
+  min  0  circuit    0  4948ea sine         Equal(((Sin(z)^2) + (Cos(z)^2)), 1)                      1
+  min  0  circuit    0  5b414d factorials   Equal(FallingFactorial(z, 0), 1)                         1
+  min  0  circuit    0  5b85bf factorials   Equal(Binomial(z, 1), z)                                 x
+  min  0  circuit    0  5d550c modular_lambda Equal(tau, ((i·(EllipticK((1 - ModularLambda(tau)))/Ell  x
+  min  0  circuit    0  720766 gcd          Equal(GCD(a, 1), 1)                                      1
+  min  0  circuit    0  7b0abf fibonacci    Equal(GCD(Fibonacci(n), Fibonacci((n + 1))), 1)          1
+  min  0  circuit    0  7f355d error_functions Equal((Erf(z) + Erfc(z)), 1)                             1
+  min  0  circuit    0  8654a3 lambertw     Equal(LambertW((x·Exp(x))), x)                           x
+  min  0  circuit    0  8c21f5 factorials   Equal(Binomial(n, n), 1)                                 1
+  min  0  circuit    0  973b2c factorials   Equal(RisingFactorial(z, 1), z)                          x
+  min  0  circuit    0  988310 factorials   Equal(Binomial(n, 0), 1)                                 1
+  min  0  circuit    0  9bdf22 legendre_polynomial Equal(LegendrePolynomial(0, z), 1)                       1
+  min  0  circuit    0  a249f6 powers       Equal((z^1), z)                                          x
+  min  0  circuit    0  a7ac51 legendre_polynomial Equal(LegendrePolynomial(n, 1), 1)                       1
+  min  0  circuit    0  a7b330 factorials   Equal(FallingFactorial(z, 1), z)                         x
+  min  0  circuit    0  a8ea67 jacobi_theta Equal(ComplexLimit(JacobiTheta(3, z, tau), For(tau, (i·  1
+  min  0  circuit    0  aaa244 fibonacci    Equal(GCD(Fibonacci(n), Fibonacci((n + 2))), 1)          1
+  min  0  circuit    0  ad9ba2 eisenstein   Equal(EisensteinE((2·k), (i·Infinity)), ComplexLimit(Ei  1
+  min  0  circuit    0  b41bdd agm          Equal(AGM(a, a), a)                                      x
+  min  0  circuit    0  b7174d modular_lambda Equal(tau, (i·(EllipticK((1 - ModularLambda(tau)))/Elli  x
+  min  0  circuit    0  be5652 chebyshev    Equal(ChebyshevT(1, x), x)                               x
+  min  0  circuit    0  bf747b jacobi_theta Equal(ComplexLimit(JacobiTheta(4, z, tau), For(tau, (i·  1
+  min  0  circuit    0  c70178 gcd          Equal(GCD(a, (a - 1)), 1)                                1
+  min  0  circuit    0  c76e72 chebyshev    Equal(ChebyshevT(0, x), 1)                               1
+  min  0  circuit    0  cdd7e7 totient      Equal(DivisorSum(Totient(d), For(d, n)), n)              x
+  min  0  circuit    0  d2adb6 legendre_elliptic Equal(IncompleteEllipticF(phi, 0), phi)                  x
+  min  0  circuit    0  d87f6e log          Equal(Exp(Log(z)), z)                                    x
+  min  0  circuit    0  e78084 factorials   Equal(RisingFactorial(z, 0), 1)                          1
+  min  0  circuit    0  ed7dac lambertw     Equal(LambertW((x·Exp(x)), (-1)), x)                     x
+  min  0  circuit    0  efc7a4 legendre_elliptic Equal(IncompleteEllipticE(phi, 0), phi)                  x
+  min  0  circuit    0  fc5d42 chebyshev    Equal(ChebyshevT(n, 1), 1)                               1
+  min  1  circuit    1  1568e1 exp          Equal(Exp(z), (Cosh(z) + Sinh(z)))                       eml(x, 1)
+  min  1  circuit    1  1635f5 exp          Equal(Exp(z), Sum(((z^k)/Factorial(k)), For(k, 0, Infin  eml(x, 1)
+  min  1  circuit    1  96af56 exp          Equal(ComplexDerivative(Exp(z), For(z, z, 1)), Exp(z))   eml(x, 1)
+  min  3  circuit    3  08329d agm          Equal(AGM(0, b), 0)                                      eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  0a7aff gcd          Equal(LCM(a, 0), 0)                                      eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  0ba9b2 log          Equal(Log(z), Integral((1/t), For(t, 1, z)))             eml(1, eml(eml(1, x), 1))
+  min  3  circuit    3  1dcf7e jacobi_theta Equal(ComplexLimit(JacobiTheta(2, z, tau), For(tau, (i·  eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  21f156 sine         Equal((ComplexDerivative(Sin(z), For(z, z, 2)) + Sin(z)  eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  2f09ad sinc         Equal(Sinc(Infinity), RealLimit(Sinc(((a·i) + x)), For(  eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  30bd5b lambertw     Equal(LambertW((x·Log(x))), Log(x))                      eml(1, eml(eml(1, x), 1))
+  min  3  circuit    3  3e1398 agm          Equal(AGM(a, (-a)), 0)                                   eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  3f15eb digamma_function Equal(DigammaFunction(DigammaFunctionZero(n)), 0)        eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  42102c chebyshev    Equal(ChebyshevT(((2·n) + 1), 0), 0)                     eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  4268fc legendre_elliptic Equal(IncompleteEllipticF(0, m), 0)                      eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  6c28fa sinc         Equal(Sinc((-Infinity)), RealLimit(Sinc(((a·i) + x)), F  eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  7d111e chebyshev    Equal(ChebyshevU(((2·n) + 1), 0), 0)                     eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  85eebc legendre_polynomial Equal(LegendrePolynomial(((2·n) + 1), 0), 0)             eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  8f176c agm          Equal(AGM(a, 0), 0)                                      eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  8f43ab jacobi_theta Equal(JacobiTheta(1, 0, tau), 0)                         eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  9001e6 chebyshev    Equal(ChebyshevU((-1), x), 0)                            eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  a172c7 lambertw     Equal(LambertW((x·Log(x)), (-1)), Log(x))                eml(1, eml(eml(1, x), 1))
+  min  3  circuit    3  a98234 bernoulli_numbers Equal(BernoulliB(((2·n) + 3)), 0)                        eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    7  aab4e3 bell_numbers Equal(Sum(((BellNumber(n)/Factorial(n))·(x^n)), For(n,   eml(eml(x, eml(1, 1)), 1)
+  min  3  circuit    3  c43533 log          Equal(Log(z), (Log(Abs(z)) + (Arg(z)·i)))                eml(1, eml(eml(1, x), 1))
+  min  3  circuit    3  c6e6b2 sinc         Equal((((z·ComplexDerivative(Sinc(z), For(z, z, 2))) +   eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  cd3013 partitions   Equal(PartitionsP((-n)), 0)                              eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  df5f38 dedekind_eta Equal((((((DedekindEta(tau)^2)·((33·(ComplexDerivative(  eml(1, eml(eml(1, 1), 1))
+  min  3  circuit    3  e6b579 jacobi_theta Equal(ComplexLimit(JacobiTheta(1, z, tau), For(tau, (i·  eml(1, eml(eml(1, 1), 1))
+  min  4  circuit    0  4c1e1e log          Equal(Log(Exp(z)), z)                                    eml(1, eml(eml(1, eml(x, 1)), 1))
+  min  4  circuit    4  a3a253 log          Equal(Log(Exp(z)), (z - (((2·π)·i)·Ceil(((Im(z)/(2·π))   eml(1, eml(eml(1, eml(x, 1)), 1))
+  min  5  circuit    5  cb410e totient      Equal(Totient(p), (p - 1))                               eml(eml(1, eml(eml(1, x), 1)), eml(1, 1))
+  min  7  circuit   11  26fd1b agm          Equal(Log((1/q)), (π/AGM((JacobiThetaQ(2, 0, q)^2), (Ja  eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))
+  min  8  circuit    8  c53d94 powers       Equal((z^(-1)), (1/z))                                   eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)
+  min  9  circuit    9  2f4f74 exp          Equal(Exp((-z)), (1/Exp(z)))                             eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)
+
+196 entries need more than 9 internals as a tree (or rest on an ambiguous row)
+wrote /home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/dictionary_minimal_summary.json

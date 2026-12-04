@@ -1,0 +1,89 @@
+Sweep: every F over {1, x} with <= 9 internals, value = lim F^k(1)
+  size  1:           3 F           1 converge           1 robust          1 new limits
+  size  2:          14 F           3 converge           3 robust          2 new limits
+  size  3:          75 F          15 converge           7 robust         12 new limits
+  size  4:         434 F         147 converge          64 robust         78 new limits
+  size  5:       2,646 F         620 converge         324 robust        519 new limits
+  size  6:      16,764 F       3,980 converge       1,804 robust      2,961 new limits
+  size  7:     109,395 F      22,543 converge       9,947 robust     17,617 new limits
+  size  8:     730,730 F     160,632 converge      63,196 robust    109,424 new limits
+  size  9:   4,973,826 F   1,002,126 converge     396,710 robust    700,925 new limits
+831,539 distinct limits at float resolution (522s)
+
+Finite constant library through 17 internals
+
+Targets (rational size = internals of F; 50-digit, branch-exact, attracting)
+  W(e^e) (sanity)      finite ?              FOUND at 1: fix eml(1, x)   |F'|=0.4958
+  omega = W(1)         finite > 19           FOUND at 9: fix eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(x, 1))), 1))   |F'|=0.5671   [8 deep impostor(s) rejected at 300 digits]
+  golden ratio         finite > 19           none with <= 9
+  dottie (cos z = z)   finite ?              none with <= 9
+  sqrt 2               finite >= 20          none with <= 9
+  1/2                  finite 15             FOUND at 9: fix eml(eml(eml(eml(1, eml(eml(1, 1), 1)), eml(x, 1)), eml(eml(x, x), 1)), 1)   |F'|=0.6487
+  ln 2                 finite 12             FOUND at 6: fix eml(1, eml(eml(1, eml(x, eml(x, eml(1, 1)))), 1))   |F'|=0.0000
+  3                    finite 14             none with <= 9
+  pi                   finite <= 48 (Lean)   none with <= 9
+  i                    finite <= 33 (Lean)   none with <= 9
+  -i                   finite <= 29 (Lean)   none with <= 9
+  euler gamma          finite > 19           none with <= 9
+  zeta(3)              finite > 19           none with <= 9
+  catalan G            finite > 19           none with <= 9   (closest impostor 1.4e-6 at size 8)
+
+Rational vs finite (rational size <= 7: 50-digit; larger: float)
+  size 1:        1 limits        1 real        0 match a finite constant <= 17  (50-digit 0; refine {'ok': 1})
+  size 2:        2 limits        2 real        0 match a finite constant <= 17  (50-digit 0; refine {'ok': 2})
+  size 3:       12 limits        5 real        2 match a finite constant <= 17  (50-digit 1; refine {'ok': 12})
+  size 4:       78 limits       19 real       10 match a finite constant <= 17  (50-digit 3; refine {'ok': 76, 'not-attracting': 1, 'failed': 1})
+  size 5:      519 limits      156 real       38 match a finite constant <= 17  (50-digit 3; refine {'ok': 513, 'ambiguous': 1, 'failed': 5})
+  size 6:    2,961 limits      824 real      210 match a finite constant <= 17  (50-digit 12; refine {'ok': 2915, 'ambiguous': 15, 'failed': 30, 'not-attracting': 1})
+  size 7:   17,617 limits    3,805 real      909 match a finite constant <= 17  (50-digit 37; refine {'ok': 17335, 'ambiguous': 82, 'failed': 199, 'not-attracting': 1})
+  size 8:  109,424 limits   17,510 real    4,090 match a finite constant <= 17
+  size 9:  700,925 limits   93,660 real   18,679 match a finite constant <= 17
+
+fix cheaper than any finite tree (exact, rational size <= 7): 15
+  (1.640453102356906e-54 - 2.411875744642291j)  rational 7 < finite 17:  fix eml(1, eml(eml(1, eml(x, 1)), eml(eml(eml(1, x), 1), 1)))
+            -11.43598438604677  rational 7 < finite 17:  fix eml(1, eml(eml(eml(1, 1), eml(1, eml(eml(x, 1), 1))), 1))
+  (-2.856659696301835 - 6.283185307179586j)  rational 7 < finite 17:  fix eml(eml(1, eml(eml(1, x), eml(1, eml(1, eml(x, 1))))), 1)
+            -3814263.950497979  rational 6 < finite 15:  fix eml(eml(eml(1, 1), eml(eml(1, x), eml(1, 1))), 1)
+             1403200.440472624  rational 7 < finite 16:  fix eml(eml(eml(1, 1), eml(1, eml(eml(eml(1, x), 1), 1))), 1)
+             1.883265684451791  rational 7 < finite 15:  fix eml(1, eml(eml(1, eml(x, 1)), eml(1, eml(x, eml(1, 1)))))
+           -0.3665129205816643  rational 7 < finite 15:  fix eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, 1), eml(1, 1)))
+            -1403189.290589574  rational 7 < finite 14:  fix eml(eml(eml(1, 1), eml(eml(1, x), eml(eml(1, 1), 1))), 1)
+            0.6931471805599453  rational 6 < finite 12:  fix eml(1, eml(eml(1, eml(x, eml(x, eml(1, 1)))), 1))
+            -1.000003973050224  rational 6 < finite 12:  fix eml(eml(1, eml(eml(eml(1, 1), x), 1)), eml(1, 1))
+            -1.060963352256988  rational 7 < finite 13:  fix eml(eml(1, eml(eml(eml(1, eml(1, 1)), x), 1)), eml(1, 1))
+            0.4326423417869133  rational 7 < finite 12:  fix eml(1, eml(eml(1, eml(x, eml(x, eml(1, eml(1, 1))))), 1))
+
+Beyond finite <= 17 (attracting, unambiguous, rational size <= 7): 19767 (4076 real).  Smallest:
+  size 1                         2.0167797648922006243  fix eml(1, x)
+  size 2                         1.4025805008345400014  fix eml(1, eml(x, x))
+  size 2                         12.619054322036365749  fix eml(eml(1, 1), x)
+  size 3                        -2.6474502420499667207  fix eml(x, eml(eml(1, 1), 1))
+  size 3                         3.7273641722545824052  fix eml(eml(1, x), eml(1, x))
+  size 3                         4.1514772822376179447  fix eml(eml(1, eml(1, 1)), x)
+  size 3  (2.371485948861459796 + 1.2712736627197080759j)  fix eml(1, eml(1, eml(x, x)))
+  size 3  (2.4001503232542811 - 1.3372357014306894089j)  fix eml(1, eml(1, eml(x, 1)))
+  size 3  (-3.73057941124447144 + 1.6996225023015225074j)  fix eml(eml(1, eml(x, x)), x)
+  size 3                        -4.4248263963491766383  fix eml(eml(1, x), eml(1, 1))
+  size 3  (-4.3914829743540032082 - 1.1867014234210632948j)  fix eml(eml(1, x), eml(x, x))
+  size 3  (2.0280159011913387801 - 8.2529555168680827657j)  fix eml(eml(1, eml(1, x)), x)
+  size 3  (16.878799495550208748 - 2.2857638716823432533j)  fix eml(eml(1, 1), eml(1, x))
+  size 4                       0.086963041192076429227  fix eml(1, eml(eml(1, 1), eml(x, x)))
+  size 4                         0.1110306967570873714  fix eml(1, eml(eml(1, 1), eml(1, x)))
+
+Finite constant cloud, |Re|,|Im| <= 4: points, boxes at side 8/2^j, fitted dimension, largest real gap in [0,4]
+  <=  5:         17 pts  j=4:    8 j=8:     16 j=12:       16  dim~None  gap 1.14
+  <=  6:         51 pts  j=4:   15 j=8:     37 j=12:       45  dim~None  gap 0.525
+  <=  7:        157 pts  j=4:   24 j=8:     93 j=12:      126  dim~None  gap 0.359
+  <=  8:        489 pts  j=4:   35 j=8:    200 j=12:      346  dim~None  gap 0.138
+  <=  9:      1,507 pts  j=4:   56 j=8:    373 j=12:      900  dim~None  gap 0.0596
+  <= 10:      4,663 pts  j=4:   97 j=8:    624 j=12:     2205  dim~1.004  gap 0.0477
+  <= 11:     14,626 pts  j=4:  155 j=8:   1187 j=12:     4771  dim~1.078  gap 0.0123
+  <= 12:     46,340 pts  j=4:  210 j=8:   2563 j=12:     9545  dim~1.195  gap 0.00472
+  <= 13:    148,107 pts  j=4:  251 j=8:   6065 j=12:    19845  dim~1.315  gap 0.00189
+  <= 14:    476,462 pts  j=4:  256 j=8:  13722 j=12:    46561  dim~1.411  gap 0.000827
+  <= 15:  1,541,876 pts  j=4:  256 j=8:  27153 j=12:   123905  dim~1.49  gap 0.000299
+  <= 16:  5,014,944 pts  j=4:  256 j=8:  43770 j=12:   346073  dim~1.685  gap 0.00015
+  <= 17: 16,387,045 pts  j=4:  256 j=8:  57565 j=12:   946751  dim~1.724  gap 5.09e-05
+Rational limits cloud: {3: (8, None, 1.7106), 4: (53, None, 1.7106), 5: (443, None, 0.3918), 6: (2718, None, 0.1762), 7: (16604, 1.769, 0.057), 8: (104358, 1.88, 0.0201), 9: (676987, 1.938, 0.0081)}
+
+wrote /home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/exp8_rational_trees_summary.json  (4406.0s)

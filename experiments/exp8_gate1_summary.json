@@ -1,0 +1,2441 @@
+{
+  "gate": 1,
+  "n": 6,
+  "passed": {
+    "known_laws": true,
+    "gadgets": true,
+    "impostors": true
+  },
+  "all_passed": true,
+  "known_laws": {
+    "K1 exp(L x) = x": {
+      "lhs": "eml(eml(1, eml(eml(1, x), 1)), 1)",
+      "rhs": "x",
+      "size": 4,
+      "label": "global",
+      "expected_label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "basis_rule": true,
+      "derivable": true,
+      "pass": true
+    },
+    "K2 L(exp x) = x": {
+      "lhs": "eml(1, eml(eml(1, eml(x, 1)), 1))",
+      "rhs": "x",
+      "size": 4,
+      "label": "strip",
+      "expected_label": "strip",
+      "holds": [
+        "strip",
+        "pos_real",
+        "neg_real"
+      ],
+      "basis_rule": true,
+      "derivable": true,
+      "pass": true
+    },
+    "K3 exp(L(exp x)) = exp x": {
+      "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), 1)",
+      "rhs": "eml(x, 1)",
+      "size": 5,
+      "label": "global",
+      "expected_label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "basis_rule": false,
+      "derivable": true,
+      "pass": true
+    },
+    "K4 exp(L 1) = 1": {
+      "lhs": "eml(eml(1, eml(eml(1, 1), 1)), 1)",
+      "rhs": "1",
+      "size": 4,
+      "label": "global",
+      "expected_label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "basis_rule": false,
+      "derivable": true,
+      "pass": true
+    },
+    "K5 L(e) = 1": {
+      "lhs": "eml(1, eml(eml(1, eml(1, 1)), 1))",
+      "rhs": "1",
+      "size": 4,
+      "label": "global",
+      "expected_label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "basis_rule": false,
+      "derivable": true,
+      "pass": true
+    }
+  },
+  "gadgets": {
+    "x - 1 = eml(L x, e)  [decTree, global]": {
+      "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(1, 1))",
+      "internals": 5,
+      "profile": {
+        "generic": "holds",
+        "strip": "holds",
+        "right_half": "holds",
+        "pos_real": "holds",
+        "neg_real": "holds",
+        "imag_axis": "holds"
+      },
+      "expected_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "strip_only": false,
+      "pass": true
+    },
+    "-Log x  [negLogTree, global]": {
+      "tree": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+      "internals": 7,
+      "profile": {
+        "generic": "holds",
+        "strip": "holds",
+        "right_half": "holds",
+        "pos_real": "holds",
+        "neg_real": "holds",
+        "imag_axis": "holds"
+      },
+      "expected_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "strip_only": false,
+      "pass": true
+    },
+    "exp x = eml(x, 1)  [global]": {
+      "tree": "eml(x, 1)",
+      "internals": 1,
+      "profile": {
+        "generic": "holds",
+        "strip": "holds",
+        "right_half": "holds",
+        "pos_real": "holds",
+        "neg_real": "holds",
+        "imag_axis": "holds"
+      },
+      "expected_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "strip_only": false,
+      "pass": true
+    },
+    "Log x = L(x)  [off the negative axis: Im Log < pi]": {
+      "tree": "eml(1, eml(eml(1, x), 1))",
+      "internals": 3,
+      "profile": {
+        "generic": "holds",
+        "strip": "holds",
+        "right_half": "holds",
+        "pos_real": "holds",
+        "neg_real": "fails: signature",
+        "imag_axis": "holds"
+      },
+      "expected_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "imag_axis"
+      ],
+      "strip_only": false,
+      "pass": true
+    },
+    "e - x = eml(1, exp x)  [strip]": {
+      "tree": "eml(1, eml(x, 1))",
+      "internals": 2,
+      "profile": {
+        "generic": "fails: signature",
+        "strip": "holds",
+        "right_half": "fails: signature",
+        "pos_real": "holds",
+        "neg_real": "holds",
+        "imag_axis": "fails: signature"
+      },
+      "expected_holds": [
+        "strip",
+        "pos_real",
+        "neg_real"
+      ],
+      "strip_only": true,
+      "pass": true
+    },
+    "-x  [negTree, strip only]": {
+      "tree": "eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1))",
+      "internals": 8,
+      "profile": {
+        "generic": "fails: signature",
+        "strip": "holds",
+        "right_half": "fails: signature",
+        "pos_real": "holds",
+        "neg_real": "holds",
+        "imag_axis": "fails: signature"
+      },
+      "expected_holds": [
+        "strip",
+        "pos_real",
+        "neg_real"
+      ],
+      "strip_only": true,
+      "pass": true
+    },
+    "-x  [negGlobalTree, global]": {
+      "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), x), 1)), 1)",
+      "internals": 16,
+      "profile": {
+        "generic": "holds",
+        "strip": "holds",
+        "right_half": "holds",
+        "pos_real": "unchecked",
+        "neg_real": "holds",
+        "imag_axis": "holds"
+      },
+      "expected_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "strip_only": false,
+      "pass": true
+    }
+  },
+  "impostors": {
+    "9-internal -0.6931471762 vs -ln 2 (14)": {
+      "fake": "eml(1, eml(eml(1, 1), eml(eml(1, 1), eml(eml(eml(1, 1), 1), eml(1, 1)))))",
+      "true": "eml(1, eml(eml(1, 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, 1), 1), 1))), 1)), eml(eml(1, 1), 1)), 1)))",
+      "fake_internals": 9,
+      "true_internals": 14,
+      "max_rel_diff_generic": 2.6171534900430608e-09,
+      "same_36bit_key": false,
+      "status": {
+        "generic": "fails",
+        "strip": "fails",
+        "right_half": "fails",
+        "pos_real": "fails",
+        "neg_real": "fails",
+        "imag_axis": "fails"
+      },
+      "reason": {
+        "generic": "signature",
+        "strip": "signature",
+        "right_half": "signature",
+        "pos_real": "signature",
+        "neg_real": "signature",
+        "imag_axis": "signature"
+      },
+      "caught_by": [
+        "signature"
+      ],
+      "pass": true
+    },
+    "e - e^e vs e^e - e": {
+      "fake": "eml(1, eml(eml(eml(1, 1), 1), 1))",
+      "true": "eml(eml(1, 1), eml(eml(1, 1), 1))",
+      "fake_internals": 4,
+      "true_internals": 4,
+      "max_rel_diff_generic": 1.851145957457493,
+      "same_36bit_key": false,
+      "status": {
+        "generic": "fails",
+        "strip": "fails",
+        "right_half": "fails",
+        "pos_real": "fails",
+        "neg_real": "fails",
+        "imag_axis": "fails"
+      },
+      "reason": {
+        "generic": "signature",
+        "strip": "signature",
+        "right_half": "signature",
+        "pos_real": "signature",
+        "neg_real": "signature",
+        "imag_axis": "signature"
+      },
+      "caught_by": [
+        "signature"
+      ],
+      "pass": true
+    },
+    "near-miss 1/x - eps (eps ~ 1.04e-12) vs 1/x": {
+      "fake": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), eml(eml(eml(1, 1), eml(eml(eml(1, 1), 1), eml(eml(eml(1, eml(eml(eml(1, 1), 1), 1)), 1), 1))), 1))",
+      "true": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+      "fake_internals": 20,
+      "true_internals": 8,
+      "max_rel_diff_generic": 8.608918497728596e-13,
+      "same_36bit_key": false,
+      "status": {
+        "generic": "fails",
+        "strip": "fails",
+        "right_half": "fails",
+        "pos_real": "fails",
+        "neg_real": "fails",
+        "imag_axis": "fails"
+      },
+      "reason": {
+        "generic": "mpmath",
+        "strip": "mpmath",
+        "right_half": "mpmath",
+        "pos_real": "mpmath",
+        "neg_real": "mpmath",
+        "imag_axis": "mpmath"
+      },
+      "caught_by": [
+        "mpmath"
+      ],
+      "pass": true
+    }
+  },
+  "pipeline": {
+    "max_internals": 6,
+    "leaves": [
+      "1",
+      "x"
+    ],
+    "trees": 20134,
+    "budget": {
+      "iterations": 8,
+      "enodes": 20000,
+      "work": 300000,
+      "seconds_safety": 60.0,
+      "term_size_slack": 1
+    },
+    "wilkie_budget": {
+      "iterations": 80,
+      "enodes": 200000,
+      "work": 3000000,
+      "seconds_safety": 600.0,
+      "term_size_slack": 2
+    },
+    "points": {
+      "strata": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "main_per_stratum": 6,
+      "held_out_per_stratum": 4,
+      "random_per_stratum": 10000
+    },
+    "candidates": 860,
+    "surviving": 785,
+    "rejected_by_filter": {
+      "mpmath": 28,
+      "signature": 42,
+      "held-out": 5
+    },
+    "unchecked_strata": {
+      "unevaluable": 6
+    },
+    "failed_strata_of_survivors": {
+      "signature": 1022,
+      "counterexample": 101,
+      "held-out": 3
+    },
+    "cut_ambiguous_trees": {
+      "generic": 88,
+      "strip": 88,
+      "right_half": 148,
+      "pos_real": 0,
+      "neg_real": 8,
+      "imag_axis": 0
+    },
+    "labels": {
+      "global": 436,
+      "real-line": 333,
+      "strip": 16
+    },
+    "categories": {
+      "ground": 25,
+      "constant": 40,
+      "law": 720
+    },
+    "basis": 212,
+    "derived": 573,
+    "removed_in_minimisation": 16,
+    "saturations": {
+      "saturations": 231,
+      "stops": {
+        "saturated": 231
+      }
+    },
+    "rule_labels": {
+      "real-line": 100,
+      "global": 111,
+      "strip": 1
+    },
+    "lean": {
+      "proved": 107,
+      "conjecture": 105
+    },
+    "lean_exp": {
+      "proved": 100
+    },
+    "per_size": [
+      {
+        "n": 1,
+        "trees": 4,
+        "new_generic_classes": 4,
+        "candidates": 0,
+        "surviving": 0,
+        "B_n": 0,
+        "D_n": 0,
+        "U_n": 0,
+        "lean_proved": 0,
+        "lean_conjecture": 0,
+        "lean_proved_mod_2pi_only": 0,
+        "U_n_mod_2pi": 0,
+        "gap_mod_2pi": null,
+        "basis_cumulative": 0,
+        "gap": null
+      },
+      {
+        "n": 2,
+        "trees": 16,
+        "new_generic_classes": 16,
+        "candidates": 0,
+        "surviving": 0,
+        "B_n": 0,
+        "D_n": 0,
+        "U_n": 0,
+        "lean_proved": 0,
+        "lean_conjecture": 0,
+        "lean_proved_mod_2pi_only": 0,
+        "U_n_mod_2pi": 0,
+        "gap_mod_2pi": null,
+        "basis_cumulative": 0,
+        "gap": null
+      },
+      {
+        "n": 3,
+        "trees": 80,
+        "new_generic_classes": 80,
+        "candidates": 2,
+        "surviving": 2,
+        "B_n": 2,
+        "D_n": 0,
+        "U_n": 1,
+        "lean_proved": 1,
+        "lean_conjecture": 1,
+        "lean_proved_mod_2pi_only": 1,
+        "U_n_mod_2pi": 0,
+        "gap_mod_2pi": 0.0,
+        "basis_cumulative": 2,
+        "gap": 0.5
+      },
+      {
+        "n": 4,
+        "trees": 448,
+        "new_generic_classes": 410,
+        "candidates": 15,
+        "surviving": 15,
+        "B_n": 7,
+        "D_n": 8,
+        "U_n": 0,
+        "lean_proved": 7,
+        "lean_conjecture": 0,
+        "lean_proved_mod_2pi_only": 0,
+        "U_n_mod_2pi": 0,
+        "gap_mod_2pi": 0.0,
+        "basis_cumulative": 9,
+        "gap": 0.0
+      },
+      {
+        "n": 5,
+        "trees": 2688,
+        "new_generic_classes": 2307,
+        "candidates": 96,
+        "surviving": 93,
+        "B_n": 21,
+        "D_n": 72,
+        "U_n": 5,
+        "lean_proved": 16,
+        "lean_conjecture": 5,
+        "lean_proved_mod_2pi_only": 4,
+        "U_n_mod_2pi": 1,
+        "gap_mod_2pi": 0.010752688172043012,
+        "basis_cumulative": 30,
+        "gap": 0.053763440860215055
+      },
+      {
+        "n": 6,
+        "trees": 16896,
+        "new_generic_classes": 13542,
+        "candidates": 747,
+        "surviving": 675,
+        "B_n": 182,
+        "D_n": 493,
+        "U_n": 99,
+        "lean_proved": 83,
+        "lean_conjecture": 99,
+        "lean_proved_mod_2pi_only": 82,
+        "U_n_mod_2pi": 17,
+        "gap_mod_2pi": 0.025185185185185185,
+        "basis_cumulative": 212,
+        "gap": 0.14666666666666667
+      }
+    ],
+    "basis_curve": [
+      0,
+      0,
+      2,
+      9,
+      30,
+      212
+    ],
+    "gap_curve": [
+      null,
+      null,
+      0.5,
+      0.0,
+      0.053763440860215055,
+      0.14666666666666667
+    ],
+    "gap_curve_mod_2pi": [
+      null,
+      null,
+      0.0,
+      0.0,
+      0.010752688172043012,
+      0.025185185185185185
+    ],
+    "soundness_counterexamples": [],
+    "soundness_demoted": [],
+    "soundness_rounds": 1,
+    "unwinding_guards": true,
+    "mod2pi": {
+      "identities": 570,
+      "rules": 211,
+      "rules_non_global": 100
+    },
+    "schemas": {
+      "candidates": 623,
+      "judged": 623,
+      "valid": 424,
+      "rejected_by_filter": {
+        "signature": 199
+      },
+      "labels": {
+        "real-line": 210,
+        "global": 214
+      },
+      "basis_without": 212,
+      "basis_with": 17,
+      "schemas_in_basis": 12,
+      "two_variable_rules_kept": 5,
+      "basis_curve_without": [
+        0,
+        0,
+        2,
+        9,
+        30,
+        212
+      ],
+      "basis_curve_with": [
+        0,
+        0,
+        2,
+        6,
+        12,
+        17
+      ],
+      "schema_rules": [
+        {
+          "lhs": "eml(eml(x, eml(eml(x, y), 1)), z)",
+          "rhs": "eml(eml(1, eml(eml(1, y), 1)), z)",
+          "lhs_hex": "ffff01ffff01020003",
+          "rhs_hex": "ffff00ffff00020003",
+          "size": 4,
+          "label": "global",
+          "mod2pi": true,
+          "support": 334,
+          "lean_status": "proved",
+          "lean_exp_status": null
+        },
+        {
+          "lhs": "eml(x, eml(eml(x, eml(y, z)), 1))",
+          "rhs": "eml(1, eml(eml(1, eml(y, z)), 1))",
+          "lhs_hex": "ff01ffff01ff020300",
+          "rhs_hex": "ff00ffff00ff020300",
+          "size": 4,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 645,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(eml(x, eml(eml(x, eml(y, z)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), z)",
+          "lhs_hex": "ffff01ffff01ff02030001",
+          "rhs_hex": "ffff00ffff00ff02010003",
+          "size": 5,
+          "label": "global",
+          "mod2pi": true,
+          "support": 40,
+          "lean_status": "proved",
+          "lean_exp_status": null
+        },
+        {
+          "lhs": "eml(x, eml(eml(y, eml(eml(z, 1), 1)), 1))",
+          "rhs": "eml(z, eml(eml(y, eml(eml(x, 1), 1)), 1))",
+          "lhs_hex": "ff01ffff02ffff03000000",
+          "rhs_hex": "ff03ffff02ffff01000000",
+          "size": 5,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 19,
+          "lean_status": "proved",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(x, eml(eml(1, eml(eml(y, z), 1)), 1))",
+          "rhs": "eml(y, eml(eml(1, eml(eml(x, z), 1)), 1))",
+          "lhs_hex": "ff01ffff00ffff02030000",
+          "rhs_hex": "ff02ffff00ffff01030000",
+          "size": 5,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 6,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(x, eml(eml(y, eml(eml(1, z), 1)), 1))",
+          "rhs": "eml(1, eml(eml(y, eml(eml(x, z), 1)), 1))",
+          "lhs_hex": "ff01ffff02ffff00030000",
+          "rhs_hex": "ff00ffff02ffff01030000",
+          "size": 5,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 18,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(x, eml(eml(y, eml(eml(z, x), 1)), 1))",
+          "rhs": "eml(z, eml(eml(y, eml(eml(x, x), 1)), 1))",
+          "lhs_hex": "ff01ffff02ffff03010000",
+          "rhs_hex": "ff03ffff02ffff01010000",
+          "size": 5,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 9,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(x, eml(eml(y, eml(eml(z, y), 1)), 1))",
+          "rhs": "eml(z, eml(eml(y, eml(eml(x, y), 1)), 1))",
+          "lhs_hex": "ff01ffff02ffff03020000",
+          "rhs_hex": "ff03ffff02ffff01020000",
+          "size": 5,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 7,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(eml(x, x), eml(eml(y, eml(eml(z, x), 1)), 1))",
+          "rhs": "eml(z, eml(eml(y, eml(eml(eml(x, x), x), 1)), 1))",
+          "lhs_hex": "ffff0101ffff02ffff03010000",
+          "rhs_hex": "ff03ffff02ffffff0101010000",
+          "size": 6,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 1,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(eml(x, y), eml(eml(z, eml(eml(y, x), 1)), 1))",
+          "rhs": "eml(y, eml(eml(z, eml(eml(eml(x, y), x), 1)), 1))",
+          "lhs_hex": "ffff0102ffff03ffff02010000",
+          "rhs_hex": "ff02ffff03ffffff0102010000",
+          "size": 6,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 1,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(x, eml(eml(y, eml(eml(eml(1, 1), z), 1)), 1))",
+          "rhs": "eml(eml(1, 1), eml(eml(y, eml(eml(x, z), 1)), 1))",
+          "lhs_hex": "ff01ffff02ffffff0000030000",
+          "rhs_hex": "ffff0000ffff02ffff01030000",
+          "size": 6,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 1,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        },
+        {
+          "lhs": "eml(x, eml(eml(y, eml(eml(eml(x, 1), z), 1)), 1))",
+          "rhs": "eml(eml(x, 1), eml(eml(y, eml(eml(x, z), 1)), 1))",
+          "lhs_hex": "ff01ffff02ffffff0100030000",
+          "rhs_hex": "ffff0100ffff02ffff01030000",
+          "size": 6,
+          "label": "real-line",
+          "mod2pi": true,
+          "support": 1,
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved"
+        }
+      ],
+      "lean": {
+        "proved": 3,
+        "conjecture": 9
+      },
+      "lean_exp": {
+        "proved": 10
+      }
+    },
+    "wilkie_candidates": [
+      {
+        "rule": "law_9",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), 1)",
+        "rhs": "eml(1, 1)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 1
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_10",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), x)",
+        "rhs": "eml(1, x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 1
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_11",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), 1)",
+        "rhs": "eml(1, x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_12",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, 1)), 1)), 1)",
+        "rhs": "eml(x, 1)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_13",
+        "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), x)",
+        "rhs": "eml(x, x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 1,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 2
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_14",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, 1)), 1)), x)",
+        "rhs": "eml(x, x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_15",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, x)), 1)), 1)",
+        "rhs": "eml(x, x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_17",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(1, x))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, x))",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 1,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 2
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_18",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(x, 1))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(x, 1))",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 3,
+          "applied": 2,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 1
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_19",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(x, x))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(x, x))",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 1,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 2
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_20",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, 1))",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 2
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_21",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(1, x))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, x))",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 2
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_22",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(x, x))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, x))",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 2
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_23",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 1
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_24",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, x)), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), x)",
+        "size": 5,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 1
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_25",
+        "lhs": "eml(x, eml(eml(x, eml(eml(1, 1), 1)), 1))",
+        "rhs": "eml(1, 1)",
+        "size": 5,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 1,
+          "applied": 0,
+          "blocked_size": 0,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 9
+      },
+      {
+        "rule": "law_30",
+        "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), x), 1)), 1)",
+        "rhs": "x",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 17,
+          "blocked_size": 221,
+          "blocked_guard": 0,
+          "blocked_numeric": 12
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_31",
+        "lhs": "eml(eml(eml(x, x), eml(eml(eml(x, x), x), 1)), 1)",
+        "rhs": "x",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 29,
+          "blocked_size": 563,
+          "blocked_guard": 0,
+          "blocked_numeric": 35
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_32",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, 1), 1)), 1)), 1)",
+        "rhs": "eml(eml(1, 1), 1)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 15,
+          "blocked_size": 231,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_33",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, 1), 1)), 1)), x)",
+        "rhs": "eml(eml(1, 1), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 15,
+          "blocked_size": 224,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_34",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, 1), x)), 1)), 1)",
+        "rhs": "eml(eml(1, 1), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 15,
+          "blocked_size": 199,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_35",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), eml(1, 1))",
+        "rhs": "eml(1, eml(1, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 263,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_37",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), eml(1, x))",
+        "rhs": "eml(1, eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 19,
+          "blocked_size": 217,
+          "blocked_guard": 0,
+          "blocked_numeric": 18
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_38",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, eml(1, x))), 1)), 1)",
+        "rhs": "eml(1, eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 19,
+          "blocked_size": 241,
+          "blocked_guard": 0,
+          "blocked_numeric": 21
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_39",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, x), 1)), 1)), 1)",
+        "rhs": "eml(eml(1, x), 1)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 18,
+          "blocked_size": 234,
+          "blocked_guard": 0,
+          "blocked_numeric": 16
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_40",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, x), 1)), 1)), x)",
+        "rhs": "eml(eml(1, x), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 18,
+          "blocked_size": 226,
+          "blocked_guard": 0,
+          "blocked_numeric": 16
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_42",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), eml(x, 1))",
+        "rhs": "eml(1, eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 19,
+          "blocked_size": 217,
+          "blocked_guard": 0,
+          "blocked_numeric": 11
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_43",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, eml(x, 1))), 1)), 1)",
+        "rhs": "eml(1, eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 19,
+          "blocked_size": 238,
+          "blocked_guard": 0,
+          "blocked_numeric": 8
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_44",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), eml(x, x))",
+        "rhs": "eml(1, eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 31,
+          "blocked_size": 755,
+          "blocked_guard": 0,
+          "blocked_numeric": 42
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_45",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, eml(x, x))), 1)), 1)",
+        "rhs": "eml(1, eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 31,
+          "blocked_size": 678,
+          "blocked_guard": 0,
+          "blocked_numeric": 39
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_46",
+        "lhs": "eml(eml(1, eml(eml(1, eml(eml(x, 1), 1)), 1)), x)",
+        "rhs": "eml(eml(x, 1), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 20,
+          "blocked_size": 370,
+          "blocked_guard": 0,
+          "blocked_numeric": 8
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_47",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(x, 1), x)), 1)), 1)",
+        "rhs": "eml(eml(x, 1), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 1,
+          "blocked_size": 8,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_48",
+        "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1))",
+        "rhs": "eml(x, eml(1, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 26,
+          "blocked_size": 608,
+          "blocked_guard": 0,
+          "blocked_numeric": 28
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_50",
+        "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, x))",
+        "rhs": "eml(x, eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 28,
+          "blocked_size": 541,
+          "blocked_guard": 0,
+          "blocked_numeric": 38
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_51",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, 1)), 1)), eml(1, x))",
+        "rhs": "eml(x, eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 18,
+          "blocked_size": 219,
+          "blocked_guard": 0,
+          "blocked_numeric": 12
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_52",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(1, x))), 1)), 1)",
+        "rhs": "eml(x, eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 17,
+          "blocked_size": 221,
+          "blocked_guard": 0,
+          "blocked_numeric": 12
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_53",
+        "lhs": "eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), x)",
+        "rhs": "eml(eml(x, x), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 31,
+          "blocked_size": 767,
+          "blocked_guard": 0,
+          "blocked_numeric": 37
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_55",
+        "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(x, 1))",
+        "rhs": "eml(x, eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 26,
+          "blocked_size": 517,
+          "blocked_guard": 0,
+          "blocked_numeric": 29
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_56",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(x, 1))), 1)), 1)",
+        "rhs": "eml(x, eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 1,
+          "blocked_size": 8,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_57",
+        "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(x, x))",
+        "rhs": "eml(x, eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 29,
+          "blocked_size": 533,
+          "blocked_guard": 0,
+          "blocked_numeric": 29
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_58",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, 1)), 1)), eml(x, x))",
+        "rhs": "eml(x, eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 29,
+          "blocked_size": 541,
+          "blocked_guard": 0,
+          "blocked_numeric": 30
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_59",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(x, x))), 1)), 1)",
+        "rhs": "eml(x, eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 29,
+          "blocked_size": 562,
+          "blocked_guard": 0,
+          "blocked_numeric": 29
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_60",
+        "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), 1), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 21,
+          "blocked_size": 269,
+          "blocked_guard": 0,
+          "blocked_numeric": 17
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_61",
+        "lhs": "eml(eml(eml(x, x), eml(eml(eml(x, x), 1), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 31,
+          "blocked_size": 645,
+          "blocked_guard": 0,
+          "blocked_numeric": 33
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_62",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(1, 1), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(1, 1), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 253,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_63",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(1, 1), x))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(1, 1), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 252,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_64",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(1, x), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(1, x), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 21,
+          "blocked_size": 287,
+          "blocked_guard": 0,
+          "blocked_numeric": 17
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_65",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(1, x), x))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(1, x), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 19,
+          "blocked_size": 267,
+          "blocked_guard": 0,
+          "blocked_numeric": 14
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_66",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(1, eml(1, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, eml(1, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 19,
+          "blocked_size": 327,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_67",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(1, eml(1, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, eml(1, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 23,
+          "blocked_size": 298,
+          "blocked_guard": 0,
+          "blocked_numeric": 24
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_68",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(1, eml(x, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, eml(x, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 22,
+          "blocked_size": 277,
+          "blocked_guard": 0,
+          "blocked_numeric": 11
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_69",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(1, eml(x, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, eml(x, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 33,
+          "blocked_size": 683,
+          "blocked_guard": 0,
+          "blocked_numeric": 43
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_70",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(x, 1), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(x, 1), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 19,
+          "blocked_size": 262,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_71",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(x, 1), x))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(x, 1), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 252,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_72",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(x, x), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(x, x), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 31,
+          "blocked_size": 665,
+          "blocked_guard": 0,
+          "blocked_numeric": 34
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_73",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(eml(x, x), x))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(x, x), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 29,
+          "blocked_size": 636,
+          "blocked_guard": 0,
+          "blocked_numeric": 30
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_74",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(x, eml(1, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(x, eml(1, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 252,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_75",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(x, eml(1, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(x, eml(1, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 19,
+          "blocked_size": 267,
+          "blocked_guard": 0,
+          "blocked_numeric": 14
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_76",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(x, eml(x, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(x, eml(x, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 252,
+          "blocked_guard": 0,
+          "blocked_numeric": 7
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_77",
+        "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(x, eml(x, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(x, eml(x, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 29,
+          "blocked_size": 636,
+          "blocked_guard": 0,
+          "blocked_numeric": 30
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_81",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, eml(1, x))), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 31,
+          "blocked_size": 392,
+          "blocked_guard": 0,
+          "blocked_numeric": 48
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_82",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), eml(x, 1))",
+        "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 21,
+          "blocked_size": 291,
+          "blocked_guard": 0,
+          "blocked_numeric": 35
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_84",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, eml(x, 1))), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 24,
+          "blocked_size": 323,
+          "blocked_guard": 0,
+          "blocked_numeric": 40
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_85",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), eml(x, x))",
+        "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 34,
+          "blocked_size": 747,
+          "blocked_guard": 0,
+          "blocked_numeric": 60
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_87",
+        "lhs": "eml(eml(x, eml(eml(x, eml(1, eml(x, x))), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 36,
+          "blocked_size": 784,
+          "blocked_guard": 0,
+          "blocked_numeric": 71
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_88",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(1, 1), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, 1), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 855,
+          "blocked_guard": 0,
+          "blocked_numeric": 46
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_89",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(1, 1), x))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, 1), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 823,
+          "blocked_guard": 0,
+          "blocked_numeric": 46
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_90",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(1, x), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, x), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 742,
+          "blocked_guard": 0,
+          "blocked_numeric": 52
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_91",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(1, x), x))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, x), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 742,
+          "blocked_guard": 0,
+          "blocked_numeric": 52
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_92",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(1, eml(1, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(1, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 37,
+          "blocked_size": 894,
+          "blocked_guard": 0,
+          "blocked_numeric": 46
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_93",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(1, eml(1, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(1, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 37,
+          "blocked_size": 768,
+          "blocked_guard": 0,
+          "blocked_numeric": 61
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_94",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(1, eml(x, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(x, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 752,
+          "blocked_guard": 0,
+          "blocked_numeric": 54
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_95",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(1, eml(x, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(x, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 37,
+          "blocked_size": 770,
+          "blocked_guard": 0,
+          "blocked_numeric": 63
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_96",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(x, 1), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, 1), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 6,
+          "applied": 35,
+          "blocked_size": 592,
+          "blocked_guard": 0,
+          "blocked_numeric": 49
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_97",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(x, 1), x))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, 1), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 741,
+          "blocked_guard": 0,
+          "blocked_numeric": 53
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_98",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(x, x), 1))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, x), 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 742,
+          "blocked_guard": 0,
+          "blocked_numeric": 52
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_99",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(eml(x, x), x))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, x), x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 742,
+          "blocked_guard": 0,
+          "blocked_numeric": 52
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_100",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(x, eml(1, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(1, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 823,
+          "blocked_guard": 0,
+          "blocked_numeric": 46
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_101",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(x, eml(1, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(1, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 742,
+          "blocked_guard": 0,
+          "blocked_numeric": 52
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_102",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(x, eml(x, 1)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(x, 1)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 741,
+          "blocked_guard": 0,
+          "blocked_numeric": 53
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_103",
+        "lhs": "eml(eml(x, eml(eml(x, x), 1)), eml(x, eml(x, x)))",
+        "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(x, x)))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 35,
+          "blocked_size": 742,
+          "blocked_guard": 0,
+          "blocked_numeric": 52
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_108",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, x)), 1)), eml(1, x))",
+        "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 34,
+          "blocked_size": 749,
+          "blocked_guard": 0,
+          "blocked_numeric": 62
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_110",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(1, x))), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(1, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 34,
+          "blocked_size": 757,
+          "blocked_guard": 0,
+          "blocked_numeric": 62
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_111",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, x)), 1)), eml(x, 1))",
+        "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 32,
+          "blocked_size": 723,
+          "blocked_guard": 0,
+          "blocked_numeric": 54
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_113",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(x, 1))), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(x, 1))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 32,
+          "blocked_size": 731,
+          "blocked_guard": 0,
+          "blocked_numeric": 54
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_115",
+        "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(x, x))), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(x, x))",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 36,
+          "blocked_size": 847,
+          "blocked_guard": 0,
+          "blocked_numeric": 63
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_116",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, 1), x)), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(eml(1, 1), x)), 1)), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 16,
+          "blocked_size": 267,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_117",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(1, x), x)), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(eml(1, x), x)), 1)), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 18,
+          "blocked_size": 306,
+          "blocked_guard": 0,
+          "blocked_numeric": 12
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_118",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(x, 1), x)), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, 1), x)), 1)), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 17,
+          "blocked_size": 298,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_119",
+        "lhs": "eml(eml(x, eml(eml(x, eml(eml(x, x), x)), 1)), x)",
+        "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, x), x)), 1)), x)",
+        "size": 6,
+        "label": "global",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 7,
+          "applied": 30,
+          "blocked_size": 759,
+          "blocked_guard": 0,
+          "blocked_numeric": 28
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_120",
+        "lhs": "eml(x, eml(eml(x, eml(eml(eml(1, 1), 1), 1)), 1))",
+        "rhs": "eml(eml(1, 1), 1)",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 15,
+          "blocked_size": 228,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_122",
+        "lhs": "eml(x, eml(eml(x, eml(eml(1, eml(1, 1)), 1)), 1))",
+        "rhs": "eml(1, eml(1, 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 265,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_124",
+        "lhs": "eml(x, eml(eml(x, eml(eml(1, eml(x, 1)), 1)), 1))",
+        "rhs": "eml(1, eml(x, 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 5,
+          "applied": 20,
+          "blocked_size": 245,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_126",
+        "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+        "rhs": "eml(eml(x, 1), 1)",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 2,
+          "blocked_size": 10,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_129",
+        "lhs": "eml(x, eml(eml(1, eml(eml(eml(1, 1), 1), 1)), 1))",
+        "rhs": "eml(eml(1, 1), eml(eml(1, eml(eml(x, 1), 1)), 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 293,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_131",
+        "lhs": "eml(x, eml(eml(eml(1, 1), eml(eml(1, 1), 1)), 1))",
+        "rhs": "eml(1, eml(eml(eml(1, 1), eml(eml(x, 1), 1)), 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 267,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_149",
+        "lhs": "eml(x, eml(eml(eml(x, 1), eml(eml(1, 1), 1)), 1))",
+        "rhs": "eml(1, eml(eml(eml(x, 1), eml(eml(x, 1), 1)), 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 267,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_151",
+        "lhs": "eml(eml(x, 1), eml(eml(x, eml(eml(1, 1), 1)), 1))",
+        "rhs": "eml(1, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 4,
+          "applied": 17,
+          "blocked_size": 279,
+          "blocked_guard": 0,
+          "blocked_numeric": 3
+        },
+        "rules_available": 30
+      },
+      {
+        "rule": "law_165",
+        "lhs": "eml(x, eml(eml(1, eml(eml(eml(x, 1), 1), 1)), 1))",
+        "rhs": "eml(eml(x, 1), eml(eml(1, eml(eml(x, 1), 1)), 1))",
+        "size": 6,
+        "label": "real-line",
+        "lean": "proved",
+        "attempt": {
+          "stop": "saturated",
+          "iterations": 2,
+          "applied": 2,
+          "blocked_size": 31,
+          "blocked_guard": 0,
+          "blocked_numeric": 0
+        },
+        "rules_available": 30
+      }
+    ],
+    "rules_sha256": "5acbee3f89e0774699193853c82e96458785a0b5bf867f0ae24d24a328b77649",
+    "timing_s": {
+      "enumerate": 0.3,
+      "mine": 54.9,
+      "soundness": 45.6,
+      "select": 20.5,
+      "schemas": 89.1,
+      "lean": 1042.0,
+      "wilkie": 0.8
+    },
+    "peak_rss_gb": 0.53
+  }
+}

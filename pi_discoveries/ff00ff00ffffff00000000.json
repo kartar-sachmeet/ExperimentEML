@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "eml_pi_discovery",
+  "status": "numerical_observation",
+  "tree_hex": "ff00ff00ffffff00000000",
+  "negative_arg_hex": "ff00ffffff00000000",
+  "expression": "eml(1, eml(1, eml(eml(eml(1, 1), 1), 1)))",
+  "negative_arg_expression": "eml(1, eml(eml(eml(1, 1), 1), 1))",
+  "numeric_value": {
+    "real": 0.19768791128627594,
+    "imag": -3.141592653589793
+  },
+  "negative_argument_value": {
+    "real": -12.435980413020218,
+    "imag": 0.0
+  },
+  "theta": 3.141592653589793,
+  "reference_comparisons": {
+    "imag_minus_pi_error": 0.0,
+    "theta_minus_pi_error": 0.0,
+    "exp_i_theta": {
+      "real": -1.0,
+      "imag": 1.2246467991473532e-16
+    },
+    "exp_i_theta_minus_neg_one_error": 1.2246467991473532e-16
+  },
+  "method": "bounded_constant_composition",
+  "scope": "imaginary_component",
+  "proof": {
+    "source": "import EML.Basic\nimport Mathlib.Tactic.Linarith\n\n/-! A constant-only EML tree whose principal logarithm carries `-\u03c0` in its\nimaginary component.  This identifies a component of the constructed value;\nit does not claim that the tree evaluates to the real number \u03c0. -/\n\nnamespace EML.PiDiscovery\n\nopen EML\n\ndef eTree : Tree := .eml .one .one\ndef expETree : Tree := .eml eTree .one\ndef expExpETree : Tree := .eml expETree .one\ndef negTree : Tree := .eml .one expExpETree\ndef piBearingTree : Tree := .eml .one negTree\n\nprivate theorem exp_one_gt_one : (1 : \u211d) < Real.exp 1 := by\n  have h := Real.add_one_le_exp (1 : \u211d)\n  linarith\n\nprivate theorem exp_one_lt_exp_exp_one : Real.exp 1 < Real.exp (Real.exp 1) :=\n  Real.exp_lt_exp_of_lt exp_one_gt_one\n\ntheorem neg_argument_lt_zero : Real.exp 1 - Real.exp (Real.exp 1) < 0 :=\n  sub_neg.mpr exp_one_lt_exp_exp_one\n\nprivate theorem eTree_defined (env : Env) : eTree.Defined env := by\n  simp [eTree, Tree.Defined, Tree.eval, EML.eml, Complex.log_one]\n\nprivate theorem expETree_defined (env : Env) : expETree.Defined env := by\n  change eTree.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n  exact \u27e8eTree_defined env, trivial, one_ne_zero\u27e9\n\nprivate theorem expExpETree_defined (env : Env) : expExpETree.Defined env := by\n  change expETree.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n  exact \u27e8expETree_defined env, trivial, one_ne_zero\u27e9\n\nprivate theorem eval_eTree (env : Env) : eTree.eval env = (Real.exp 1 : \u2102) := by\n  simp [eTree, Tree.eval, EML.eml, Complex.log_one, Complex.ofReal_exp]\n\nprivate theorem eval_expETree (env : Env) :\n    expETree.eval env = (Real.exp (Real.exp 1) : \u2102) := by\n  rw [expETree, Tree.eval, EML.eml, eval_eTree]\n  simp [Tree.eval, Complex.log_one, Complex.ofReal_exp]\n\nprivate theorem eval_expExpETree (env : Env) :\n    expExpETree.eval env = (Real.exp (Real.exp (Real.exp 1)) : \u2102) := by\n  rw [expExpETree, Tree.eval, EML.eml, eval_expETree]\n  simp [Tree.eval, Complex.log_one, Complex.ofReal_exp, EML.log_exp_real]\n\ntheorem eval_negTree (env : Env) :\n    negTree.eval env = (Real.exp 1 - Real.exp (Real.exp 1) : \u2102) := by\n  rw [negTree, Tree.eval, EML.eml, eval_expExpETree]\n  simp only [Tree.eval]\n  rw [Complex.ofReal_exp, EML.log_exp_real]\n  simp [Complex.ofReal_exp]\n\ntheorem negTree_defined (env : Env) : negTree.Defined env := by\n  change True \u2227 expExpETree.Defined env \u2227 expExpETree.eval env \u2260 0\n  refine \u27e8trivial, expExpETree_defined env, ?_\u27e9\n  rw [eval_expExpETree]\n  exact Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'\n\ntheorem piBearingTree_defined (env : Env) : piBearingTree.Defined env := by\n  change True \u2227 negTree.Defined env \u2227 negTree.eval env \u2260 0\n  refine \u27e8trivial, negTree_defined env, ?_\u27e9\n  rw [eval_negTree]\n  rw [\u2190 Complex.ofReal_sub]\n  exact Complex.ofReal_ne_zero.mpr (ne_of_lt neg_argument_lt_zero)\n\ntheorem pi_component_identity (env : Env) :\n    (piBearingTree.eval env).im = -Real.pi := by\n  rw [piBearingTree, Tree.eval, EML.eml, eval_negTree]\n  simp only [Tree.eval]\n  have he : (Complex.exp (1 : \u2102)).im = 0 := by\n    rw [\u2190 Complex.ofReal_one, \u2190 Complex.ofReal_exp]\n    rfl\n  rw [Complex.sub_im, he, Complex.log_im, \u2190 Complex.ofReal_sub,\n    Complex.arg_ofReal_of_neg neg_argument_lt_zero]\n  simp\n\ntheorem pi_tree_euler_link (env : Env) :\n    Complex.exp ((-(piBearingTree.eval env).im : \u211d) * Complex.I) = -1 := by\n  rw [pi_component_identity]\n  norm_cast\n  simp [Complex.exp_pi_mul_I]\n\n#print axioms pi_component_identity\n#print axioms pi_tree_euler_link\n\nend EML.PiDiscovery\n",
+    "source_sha256": "d761e01293cd3119ed2f6f691a49d5c0d06221c1444341d4d0063772601ae6e6",
+    "tree_hex": "ff00ff00ffffff00000000",
+    "scope": "imaginary_component",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "status": "verified",
+    "diagnostics": "'EML.PiDiscovery.pi_component_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'EML.PiDiscovery.pi_tree_euler_link' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "created_at": "2026-10-02T21:55:09.322469+00:00"
+}

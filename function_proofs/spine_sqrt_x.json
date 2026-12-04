@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_sqrt_x",
+  "target": "sqrt x (principal)",
+  "domain": "x != 0, 1; log x != e",
+  "lean_theorem": "EML.Compact.sqrt_x",
+  "tree_hex": "ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000ffff00ffff00ff000100ffff0000000000000000",
+  "node_count": 83,
+  "internals": 41,
+  "depth": 19,
+  "proof": {
+    "status": "verified",
+    "target": "spine_sqrt_x",
+    "domain": "x != 0, 1; log x != e",
+    "tree_hex": "ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000ffff00ffff00ff000100ffff0000000000000000",
+    "source_sha256": "8449409261ebda0eb87141d190ffadd6d88233400897eff781c679ab887332fb",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one)) Tree.one)) Tree.one)) Tree.one) Tree.one)\ntheorem binding : constructed_tree = sqrtTree xTree := by rfl\n#check @sqrt_x\n#print axioms binding\n#print axioms sqrt_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "sqrt_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.log (env 0) \u2260 0 \u2192\n      Complex.exp 1 - Complex.log (env 0) \u2260 0 \u2192\n        (sqrtTree xTree).Defined env \u2227 (sqrtTree xTree).eval env = env 0 ^ (1 / 2)\n'binding' depends on axioms: [propext]\n'EML.Compact.sqrt_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:31:06.398050+00:00"
+}

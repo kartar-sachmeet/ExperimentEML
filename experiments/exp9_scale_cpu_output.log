@@ -1,0 +1,60 @@
+device cpu; {'tag': 'cpu', 'device': 'auto', 'arch': 'gru', 'd': 128, 'layers': 2, 'heads': 8, 'steps': 6000, 'batch': 512, 'lr': 0.001, 'log_every': 500, 'val': 500, 'test': 500, 'budget': 10000, 'chunk': 64, 'ranker_upto': 7, 'ranker_steps': 1500, 'ranker_d': 128, 'rounds': 1, 'round_steps': 2000, 'pool': 2000, 'pool_budget': 2000, 'n_max': 9, 'train_max': 8, 'threads': 8}
+5,840,806 trees <= 9; 560,220 classes <= 8; 2,939,643 of size 9 (8 s)
+train: 571,005 minimal trees; held-out: 508; loss floor 0.0018 nats/token
+packed in 24 s
+decoder: gru d=128 layers=2, 659,331 params
+    step 0: loss 1.1019, held-out 1.1003
+    step 500: loss 0.7647, held-out 0.6066
+    step 1000: loss 0.5462, held-out 0.5051
+    step 1500: loss 0.4693, held-out 0.4445
+    step 2000: loss 0.4250, held-out 0.4153
+    step 2500: loss 0.3945, held-out 0.3876
+    step 3000: loss 0.3715, held-out 0.3730
+    step 3500: loss 0.3531, held-out 0.3604
+    step 4000: loss 0.3381, held-out 0.3463
+    step 4500: loss 0.3260, held-out 0.3351
+    step 5000: loss 0.3174, held-out 0.3276
+    step 5500: loss 0.3117, held-out 0.3259
+    step 5999: loss 0.3099, held-out 0.3258
+  trained in 799.7 s
+    step 0: loss 26.123
+    step 100: loss 9.774
+    step 200: loss 7.233
+    step 300: loss 6.174
+    step 400: loss 5.248
+    step 500: loss 4.366
+    step 600: loss 3.846
+    step 700: loss 3.561
+    step 800: loss 3.366
+    step 900: loss 3.211
+    step 1000: loss 2.647
+    step 1100: loss 2.455
+    step 1200: loss 2.378
+    step 1300: loss 2.239
+    step 1400: loss 2.281
+    step 1499: loss 2.269
+ranker trained (6467.4 s)
+ranker vectors for 5,840,806 trees
+  round 0 val (1605 s), alpha = 1.0:
+    decoder          solved 99% within 10,000; median 64; <= 10: 0%, <= 100: 68%, <= 1000: 93%, <= 10000: 99%
+    rerank_1.0       solved 99% within 10,000; median 7; <= 10: 59%, <= 100: 89%, <= 1000: 97%, <= 10000: 99%
+  round 0 test (578 s); found sizes {'9': 57}:
+    decoder          solved 11% within 10,000; median 10,001; <= 10: 0%, <= 100: 0%, <= 1000: 1%, <= 10000: 11%
+    rerank_1.0       solved 11% within 10,000; median 10,001; <= 10: 0%, <= 100: 3%, <= 1000: 11%, <= 10000: 11%
+    rerank_0.0       solved 11% within 10,000; median 10,001; <= 10: 4%, <= 100: 9%, <= 1000: 11%, <= 10000: 11%
+    ranker_all       solved 95% within 10,000; median 96; <= 10: 17%, <= 100: 51%, <= 1000: 82%, <= 10000: 95%
+  round 1: pool search solved 45 new of 2000 (182 s); 45 self-found trees
+    step 0: loss 0.3854, held-out 0.3263
+    step 500: loss 0.2500, held-out 0.3437
+    step 1000: loss 0.2352, held-out 0.3315
+    step 1500: loss 0.2249, held-out 0.3220
+    step 1999: loss 0.2190, held-out 0.3168
+  round 1 val (214 s), alpha = 1.0:
+    decoder          solved 99% within 10,000; median 61; <= 10: 0%, <= 100: 69%, <= 1000: 94%, <= 10000: 99%
+    rerank_1.0       solved 99% within 10,000; median 6; <= 10: 61%, <= 100: 90%, <= 1000: 96%, <= 10000: 99%
+  round 1 test (226 s); found sizes {'9': 69}:
+    decoder          solved 14% within 10,000; median 10,001; <= 10: 0%, <= 100: 0%, <= 1000: 2%, <= 10000: 14%
+    rerank_1.0       solved 14% within 10,000; median 10,001; <= 10: 0%, <= 100: 5%, <= 1000: 13%, <= 10000: 14%
+    rerank_0.0       solved 14% within 10,000; median 10,001; <= 10: 6%, <= 100: 11%, <= 1000: 14%, <= 10000: 14%
+    ranker_all       solved 95% within 10,000; median 96; <= 10: 17%, <= 100: 51%, <= 1000: 82%, <= 10000: 95%
+wrote experiments/exp9_scale_cpu_summary.json (10418.0 s)

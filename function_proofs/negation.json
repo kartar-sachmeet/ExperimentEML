@@ -1,0 +1,25 @@
+{
+  "kind": "eml_function_construction",
+  "label": "negation",
+  "target": "-r",
+  "domain": "all_real_including_zero",
+  "tree_hex": "ffff00ffff00ffff00ffff00ff010000ff010000ffff010000",
+  "node_count": 25,
+  "depth": 9,
+  "proof": {
+    "status": "verified",
+    "target": "negation",
+    "domain": "all_real_including_zero",
+    "tree_hex": "ffff00ffff00ffff00ffff00ff010000ff010000ffff010000",
+    "source_sha256": "5e9f89877d5d0b43d750bdbc99054f0d0270f0a81099acab07d68393e7513a78",
+    "source": "import EML.RealArithmetic\nset_option maxRecDepth 10000\nset_option maxHeartbeats 2000000\nopen EML\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.var 0) Tree.one)) Tree.one)) (Tree.eml (Tree.var 0) Tree.one))) Tree.one)) (Tree.eml (Tree.eml (Tree.var 0) Tree.one) Tree.one))\ntheorem function_identity (env : Env) (r : \u211d) (hr : env 0 = (r : \u2102)) :\n    constructed_tree.Defined env \u2227 constructed_tree.eval env = ((-r : \u211d) : \u2102) := by\n  have binding : constructed_tree = EML.RealArithmetic.negateRealTree (.var 0) := by rfl\n  rw [binding]\n  exact \u27e8EML.RealArithmetic.negateRealTree_defined (.var 0) env r (by trivial) hr,\n    EML.RealArithmetic.negateRealTree_eval (.var 0) env r (by trivial) hr\u27e9\n#print axioms function_identity\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "'function_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-02T22:57:23.418560+00:00"
+}

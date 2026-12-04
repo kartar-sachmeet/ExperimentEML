@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_exp_x_plus_one",
+  "target": "exp(x)+1",
+  "domain": "all complex x",
+  "lean_theorem": "EML.Compact.exp_x_plus_one",
+  "tree_hex": "ff01ffffff00ffff00ff00ff000000ffff00000000",
+  "node_count": 21,
+  "internals": 10,
+  "depth": 8,
+  "proof": {
+    "status": "verified",
+    "target": "compact_exp_x_plus_one",
+    "domain": "all complex x",
+    "tree_hex": "ff01ffffff00ffff00ff00ff000000ffff00000000",
+    "source_sha256": "6d22e3ea1e44d487bbf21361f382912fce00a9c3f498a813e7ace62d657e9142",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.var 0) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one))\ntheorem binding : constructed_tree = expPlusOneTree xTree := by rfl\n#check @exp_x_plus_one\n#print axioms binding\n#print axioms exp_x_plus_one\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "exp_x_plus_one : \u2200 (env : Env),\n  (expPlusOneTree xTree).Defined env \u2227 (expPlusOneTree xTree).eval env = Complex.exp (env 0) + 1\n'binding' depends on axioms: [propext]\n'EML.Compact.exp_x_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:23.973848+00:00"
+}

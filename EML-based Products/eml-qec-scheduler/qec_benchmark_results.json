@@ -1,0 +1,185 @@
+{
+  "tool": "eml-qec-scheduler",
+  "clifford_and_dropout_audits": [
+    {
+      "distance": 3,
+      "physical_qubits": 17,
+      "dead_data_qubits": [],
+      "active_data_qubits": 9,
+      "active_stabilizers": 8,
+      "affected_stabilizers": 0,
+      "naive_parallel_hooks": 2,
+      "staggered_parallel_hooks": 0,
+      "naive_effective_distance": 2,
+      "staggered_effective_distance": 3,
+      "estimated_surviving_distance": 3,
+      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+    },
+    {
+      "distance": 5,
+      "physical_qubits": 49,
+      "dead_data_qubits": [],
+      "active_data_qubits": 25,
+      "active_stabilizers": 24,
+      "affected_stabilizers": 0,
+      "naive_parallel_hooks": 8,
+      "staggered_parallel_hooks": 0,
+      "naive_effective_distance": 3,
+      "staggered_effective_distance": 5,
+      "estimated_surviving_distance": 5,
+      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+    },
+    {
+      "distance": 7,
+      "physical_qubits": 105,
+      "dead_data_qubits": [],
+      "active_data_qubits": 49,
+      "active_stabilizers": 48,
+      "affected_stabilizers": 0,
+      "naive_parallel_hooks": 18,
+      "staggered_parallel_hooks": 0,
+      "naive_effective_distance": 4,
+      "staggered_effective_distance": 7,
+      "estimated_surviving_distance": 7,
+      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+    },
+    {
+      "distance": 7,
+      "physical_qubits": 105,
+      "dead_data_qubits": [
+        24
+      ],
+      "active_data_qubits": 48,
+      "active_stabilizers": 44,
+      "affected_stabilizers": 4,
+      "naive_parallel_hooks": 18,
+      "staggered_parallel_hooks": 0,
+      "naive_effective_distance": 4,
+      "staggered_effective_distance": 7,
+      "estimated_surviving_distance": 6,
+      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+    }
+  ],
+  "stim_pymatching_benchmark": {
+    "backend": "stim + pymatching (full multi-round X+Z circuit-level depolarizing noise)",
+    "epistemic_grade": "STIM_PYMATCHING_CIRCUIT_NOISE",
+    "sweeps": [
+      {
+        "p": 0.001,
+        "n_shots": 10000,
+        "distances": [
+          {
+            "distance": 3,
+            "rounds": 3,
+            "physical_qubits": 17,
+            "p_L_naive": 0.0077,
+            "errors_naive": 77,
+            "p_L_staggered": 0.0005,
+            "errors_staggered": 5
+          },
+          {
+            "distance": 5,
+            "rounds": 5,
+            "physical_qubits": 49,
+            "p_L_naive": 0.0009,
+            "errors_naive": 9,
+            "p_L_staggered": 0.0001,
+            "errors_staggered": 1
+          },
+          {
+            "distance": 7,
+            "rounds": 7,
+            "physical_qubits": 97,
+            "p_L_naive": 0.0,
+            "errors_naive": 0,
+            "p_L_staggered": 0.0,
+            "errors_staggered": 0
+          }
+        ],
+        "staggered_lambda_3_to_5": 5.0,
+        "staggered_lambda_5_to_7": null,
+        "naive_lambda_3_to_5": 8.56
+      },
+      {
+        "p": 0.002,
+        "n_shots": 10000,
+        "distances": [
+          {
+            "distance": 3,
+            "rounds": 3,
+            "physical_qubits": 17,
+            "p_L_naive": 0.0171,
+            "errors_naive": 171,
+            "p_L_staggered": 0.0014,
+            "errors_staggered": 14
+          },
+          {
+            "distance": 5,
+            "rounds": 5,
+            "physical_qubits": 49,
+            "p_L_naive": 0.0034,
+            "errors_naive": 34,
+            "p_L_staggered": 0.0001,
+            "errors_staggered": 1
+          },
+          {
+            "distance": 7,
+            "rounds": 7,
+            "physical_qubits": 97,
+            "p_L_naive": 0.001,
+            "errors_naive": 10,
+            "p_L_staggered": 0.0,
+            "errors_staggered": 0
+          }
+        ],
+        "staggered_lambda_3_to_5": 14.0,
+        "staggered_lambda_5_to_7": null,
+        "naive_lambda_3_to_5": 5.03
+      },
+      {
+        "p": 0.003,
+        "n_shots": 10000,
+        "distances": [
+          {
+            "distance": 3,
+            "rounds": 3,
+            "physical_qubits": 17,
+            "p_L_naive": 0.0261,
+            "errors_naive": 261,
+            "p_L_staggered": 0.0029,
+            "errors_staggered": 29
+          },
+          {
+            "distance": 5,
+            "rounds": 5,
+            "physical_qubits": 49,
+            "p_L_naive": 0.0065,
+            "errors_naive": 65,
+            "p_L_staggered": 0.0013,
+            "errors_staggered": 13
+          },
+          {
+            "distance": 7,
+            "rounds": 7,
+            "physical_qubits": 97,
+            "p_L_naive": 0.0026,
+            "errors_naive": 26,
+            "p_L_staggered": 0.0003,
+            "errors_staggered": 3
+          }
+        ],
+        "staggered_lambda_3_to_5": 2.23,
+        "staggered_lambda_5_to_7": 4.33,
+        "naive_lambda_3_to_5": 4.02
+      }
+    ],
+    "seconds": 1.2
+  },
+  "d7_single_dropout_q24_p002": {
+    "dead_data_qubits": [
+      24
+    ],
+    "n_shots": 10000,
+    "p_L_staggered_dropout": 0.0067
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "const_half",
+  "target": "1/2",
+  "domain": "constant (minimal: 15)",
+  "lean_theorem": "EML.Compact.half_fifteen",
+  "tree_hex": "ffff00ffff0000ffffff00ffff00ff00ffffff0000000000ffff0000000000",
+  "node_count": 31,
+  "internals": 15,
+  "depth": 12,
+  "proof": {
+    "status": "verified",
+    "target": "const_half",
+    "domain": "constant (minimal: 15)",
+    "tree_hex": "ffff00ffff0000ffffff00ffff00ff00ffffff0000000000ffff0000000000",
+    "source_sha256": "1840998886706e97818763270a50c51248e8e57cd8749a827498a7bcf4fcc713",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one Tree.one) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one))) Tree.one)\ntheorem binding : constructed_tree = halfFifteenTree := by rfl\n#check @half_fifteen\n#print axioms binding\n#print axioms half_fifteen\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "half_fifteen : \u2200 (env : Env), halfFifteenTree.Defined env \u2227 halfFifteenTree.eval env = 2\u207b\u00b9\n'binding' does not depend on any axioms\n'EML.Compact.half_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T13:14:40.861776+00:00"
+}

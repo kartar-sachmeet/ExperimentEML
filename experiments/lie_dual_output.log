@@ -1,0 +1,14 @@
+Part A: primal and dual passes
+   {'circuit': 'GELU, compact', 'gates': 272, 'forward_vs_analytic': 3.927631356668082e-57, 'reverse_vs_analytic': 1.7094955996836536e-56}
+   {'circuit': 'GELU, total', 'gates': 769, 'forward_vs_analytic': 1.5419411246884338e-37, 'reverse_vs_analytic': 1.2623848300826181e-26}
+   {'circuit': 'd/dx GELU as an EML tree (compact gadgets)', 'gates': 571, 'source_gates': 272, 'tree_vs_forward': 1.0100389509590215e-56}
+   {'circuit': 'softmax, n = 4, total', 'gates': 165, 'jacobian_vs_analytic': 5.245230461817068e-52}
+   {'circuit': 'pre-LN block, seq 2, d 2, d_ff 4, total', 'gates': 10613, 'inputs': 44, 'gradient_entries': 44, 'transposition_identity_max_diff': 4.413689515908537e-24, 'reverse_pass_s': 0.158, 'forward_pass_s': 0.156, 'prec_bits': 512}
+Part B: groups from circuits, algebras from dual numbers
+   SU(2): 3 generators, 218 gates; |U - expm| 1.5e-56; |X - i lambda| 4.4e-55; f_abc diff 2.5e-54 (3 nonzero); random element |UU*-I| 2.9e-55, |det-1| 2.9e-55  (0.01 s)
+   SU(3): 8 generators, 626 gates; |U - expm| 1.5e-56; |X - i lambda| 4.4e-55; f_abc diff 2.5e-54 (27 nonzero); random element |UU*-I| 1.1e-54, |det-1| 1.6e-54  (0.06 s)
+   SU(4): 15 generators, 1,202 gates; |U - expm| 1.5e-56; |X - i lambda| 4.4e-55; f_abc diff 2.5e-54 (87 nonzero); random element |UU*-I| 2.9e-54, |det-1| 5.3e-53  (0.21 s)
+   SU(5): 24 generators, 1,943 gates; |U - expm| 1.5e-56; |X - i lambda| 4.4e-55; f_abc diff 2.5e-54 (198 nonzero); random element |UU*-I| 7.4e-54, |det-1| 1.1e-52  (0.56 s)
+   SU(6): 35 generators, 2,853 gates; |U - expm| 1.5e-56; |X - i lambda| 4.4e-55; f_abc diff 2.5e-54 (375 nonzero); random element |UU*-I| 1.6e-53, |det-1| 6.1e-52  (1.32 s)
+   {'SO(2)': {'gates': 80, 'generator_vs_J': 4.348614659353507e-55, 'orthogonality': 4.162673095935355e-56}, 'SO(3) via SU(2)': {'orthogonality': 9.77986691279558e-56, 'scale_c': '-2.00000000000', 'L_k_minus_c_G_k': 2.161521571104167e-54, 'bracket_identity': 8.823286449984536e-54, 'note': "L_k = R^T R' from dual numbers on the SU(2) circuits; R = Ad(exp(i t sigma_k)) turns by 2t, so L_k = c G_k with |c| = 2 and [L_i, L_j] = c eps_ijk L_k"}}
+wrote /home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/lie_dual_summary.json

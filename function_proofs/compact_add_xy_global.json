@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_add_xy_global",
+  "target": "x+y",
+  "domain": "x, y, x+y != 0; x, y != exp(e)",
+  "lean_theorem": "EML.Compact.add_xy_global",
+  "tree_hex": "ffff00ffffff00ffff00ff000100ffff00ffff00ffff00ffffff00ffff00ff000200ffffff00ffff00ff000100ffff00000000000000ffffff00ffff00ff00ff000000ffff000000000000",
+  "node_count": 75,
+  "internals": 37,
+  "depth": 18,
+  "proof": {
+    "status": "verified",
+    "target": "compact_add_xy_global",
+    "domain": "x, y, x+y != 0; x, y != exp(e)",
+    "tree_hex": "ffff00ffffff00ffff00ff000100ffff00ffff00ffff00ffffff00ffff00ff000200ffffff00ffff00ff000100ffff00000000000000ffffff00ffff00ff00ff000000ffff000000000000",
+    "source_sha256": "9c3acbad51f6d59a483d0ffb65f32bab157c539f4b827e9b7a77d80366a1193f",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 1))) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)) Tree.one)) Tree.one)) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = addGlobalTree xTree yTree := by rfl\n#check @add_xy_global\n#print axioms binding\n#print axioms add_xy_global\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "add_xy_global : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    env 1 \u2260 0 \u2192\n      env 0 + env 1 \u2260 0 \u2192\n        Complex.exp 1 - Complex.log (env 0) \u2260 0 \u2192\n          Complex.exp 1 - Complex.log (env 1) \u2260 0 \u2192\n            (addGlobalTree xTree yTree).Defined env \u2227 (addGlobalTree xTree yTree).eval env = env 0 + env 1\n'binding' depends on axioms: [propext]\n'EML.Compact.add_xy_global' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-08T22:14:23.146582+00:00"
+}

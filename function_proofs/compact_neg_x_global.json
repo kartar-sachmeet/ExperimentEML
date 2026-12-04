@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_neg_x_global",
+  "target": "-x",
+  "domain": "x != 0",
+  "lean_theorem": "EML.Compact.neg_x_global",
+  "tree_hex": "ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000010000",
+  "node_count": 33,
+  "internals": 16,
+  "depth": 14,
+  "proof": {
+    "status": "verified",
+    "target": "compact_neg_x_global",
+    "domain": "x != 0",
+    "tree_hex": "ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000010000",
+    "source_sha256": "112e09661d948b920d59878ee23b5b287b08d07e266a9637712614c1f2a3dd73",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)))) Tree.one)) (Tree.var 0)) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = negGlobalTree xTree := by rfl\n#check @neg_x_global\n#print axioms binding\n#print axioms neg_x_global\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "neg_x_global : \u2200 (env : Env), env 0 \u2260 0 \u2192 (negGlobalTree xTree).Defined env \u2227 (negGlobalTree xTree).eval env = -env 0\n'binding' depends on axioms: [propext]\n'EML.Compact.neg_x_global' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-08T22:14:19.576608+00:00"
+}

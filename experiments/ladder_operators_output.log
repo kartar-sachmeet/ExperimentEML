@@ -1,0 +1,42 @@
+rung  operator                       tree   DAG  max rel err  amb  binding   domain
+   1  x + y                            23    15     4.56e-51    0  verified  all real x, y
+   1  x - y                            23    15     1.98e-51    0  verified  all real x, y
+   1  x + y (compact)                   9     9          0.0    0  verified  real x, y; y != e
+   1  x - y (compact)                   5     5          0.0    0  verified  complex x != 0; -pi < Im y <= pi
+   1  x + y (complex)                  37    30     7.52e-51    0  verified  complex; x, y, x+y != 0; x, y != e^e
+   2  -x                               16    15     4.19e-51    0  verified  complex x != 0
+   2  x * y                             8     8     5.79e-51    0  verified  complex x, y != 0; x != e^e
+   2  x / y                             8     8     4.24e-51    0  verified  complex x, y != 0; y != e^e
+   2  1 / x                             8     8     1.67e-51    0  verified  complex x != 0, e^e
+   3  exp x                             1     1          0.0    0  verified  all complex x
+   3  ln x                             23    20     4.82e-51    0  verified  complex x != 0, 1; log x != e
+   3  x^2                               8     8     5.71e-51    0  verified  complex x != 0, e^e
+   3  sqrt x                           41    32     4.24e-51    0  verified  complex x != 0, 1; log x != e
+   3  x^y                              12    12     1.76e-50    0  verified  x off (-inf, 0], x != 1; y != 0, e^e
+   3  x^(1/y)                          12    12     4.46e-51    0  verified  x off (-inf, 0], x != 1; y != 0, e^e
+   3  log_y x                          14    14     6.63e-50    0  verified  real x, y > 0; x, y != 1; log y != e^e
+   3  |x|                              29    28     5.47e-51    0  verified  real x != 0, +-1, e^e
+   4  sin x                           164    67     1.96e-50    0  verified  complex x != 0, sin x != 0; 2e^{ix} != e^e
+   4  cos x                           135    57     1.55e-50    0  verified  complex x != 0, cos x != 0; 2e^{ix} != e^e
+   4  tan x                           173    64     1.85e-50    0  verified  complex x != 0; sin x, cos x != 0; e^{2ix}+1 != e^e
+   4  cot x                           307    81     4.61e-50    0  verified  complex x != 0; sin x, cos x != 0; ...
+   4  sec x                           143    63     1.41e-50    0  verified  complex x != 0; cos x != 0, e^e; ...
+   4  csc x                           172    73     1.22e-49    0  verified  complex x != 0; sin x != 0, e^e; ...
+   4  sinh x                           45    30     1.18e-50    0  verified  complex x not in i*pi*Z; log(2e^x) != e
+   4  cosh x                           53    33     1.04e-50    0  verified  complex x != 0, cosh x != 0; ...
+   4  tanh x                           54    29     2.09e-50    0  verified  complex x != 0; sinh x, cosh x != 0; ...
+   5  arctan x                        169    80     5.59e-51   17  verified  real x != 0
+   5  arcsin x                        289   115     5.61e-51   26  verified  real 0 < |x| < 1
+   5  arccos x                        377   130      9.5e-51   19  verified  real 0 < |x| < 1
+   5  arsinh x                         68    51     1.64e-49    0  verified  real x != 0, e^e
+   6  fract x                         244   108     2.23e-50    0  verified  all real x
+   6  floor x                         267   115     6.68e-51    0  verified  all real x
+   7  GammaSeq_2(x)                    93    60     4.12e-51    0  verified  s not in -N; n^s, s(s+1)...(s+n) != e^e
+   7  GammaSeq_3(x)                   149    86     1.26e-50    0  verified  s not in -N; n^s, s(s+1)...(s+n) != e^e
+   7  GammaSeq_4(x)                   280   169     8.68e-51    0  verified  s not in -N; n^s, s(s+1)...(s+n) != e^e
+   7  GammaSeq_5(x)                   806   564      9.1e-51    0  verified  s not in -N; n^s, s(s+1)...(s+n) != e^e
+   8  DFT_2 (x,y)[0]                   23    15     4.16e-51    0  verified  all real x, y
+   8  DFT_2 (x,y)[1]                   23    15     1.48e-51    0  verified  all real x, y
+   8  exp(-pi x^2) = F[itself]         73    51     1.44e-51   27  verified  real x != 0, e^e; pi x^2 != e (a null set)
+
+wrote /home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/ladder_operators_summary.json (33.8s)

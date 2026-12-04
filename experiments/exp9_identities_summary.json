@@ -1,0 +1,531 @@
+{
+  "train_pairs": 726,
+  "unique_novel_proposals": 1092,
+  "judge_alive": 31,
+  "non_derivable_from_n6": 4,
+  "seconds": 117.9,
+  "non_derivable_examples": [
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(y, y))), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(y, y))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": false,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(y, 1))), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(y, 1))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": false,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, eml(eml(y, eml(y, 1)), 1)), x)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(y, 1)), 1)), x)",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": false,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, y), 1)), eml(y, 1))",
+      "rhs": "eml(eml(1, eml(eml(1, y), 1)), eml(y, 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": false,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    }
+  ],
+  "alive_examples": [
+    {
+      "lhs": "eml(eml(x, eml(eml(x, 1), 1)), eml(1, 1))",
+      "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, eml(eml(y, 1), 1)), eml(1, 1))",
+      "rhs": "eml(eml(1, eml(eml(1, 1), 1)), eml(1, 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(x, eml(eml(x, eml(eml(x, 1), 1)), 1))",
+      "rhs": "eml(x, eml(eml(1, eml(eml(1, 1), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(x, eml(eml(y, eml(eml(y, 1), 1)), 1))",
+      "rhs": "eml(x, eml(eml(1, eml(eml(1, 1), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(y, eml(eml(y, x), eml(eml(eml(y, 1), 1), 1)))",
+      "rhs": "eml(x, eml(eml(x, x), eml(eml(eml(x, 1), 1), 1)))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "real-line",
+      "holds": [
+        "neg_real"
+      ],
+      "mod2pi": false,
+      "derivable_from_n6": true,
+      "sector_kind": null,
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(y, eml(eml(y, y), eml(eml(eml(y, x), 1), 1)))",
+      "rhs": "eml(x, eml(eml(x, y), eml(eml(eml(x, x), 1), 1)))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "real-line",
+      "holds": [
+        "neg_real"
+      ],
+      "mod2pi": false,
+      "derivable_from_n6": true,
+      "sector_kind": null,
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(y, eml(eml(y, 1), eml(eml(eml(y, y), 1), 1)))",
+      "rhs": "eml(x, eml(eml(x, 1), eml(eml(eml(x, y), 1), 1)))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "real-line",
+      "holds": [
+        "neg_real"
+      ],
+      "mod2pi": false,
+      "derivable_from_n6": true,
+      "sector_kind": null,
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, x), eml(eml(eml(x, x), 1), 1))",
+      "rhs": "eml(1, eml(eml(1, 1), 1))",
+      "lhs_size": 5,
+      "rhs_size": 3,
+      "label": "real-line",
+      "holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, y), eml(eml(x, eml(eml(1, x), 1)), 1))",
+      "rhs": "eml(1, eml(eml(x, eml(eml(eml(y, y), x), 1)), 1))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "real-line",
+      "holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": null,
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(1, eml(eml(x, eml(eml(x, y), 1)), 1))",
+      "rhs": "eml(1, eml(eml(1, eml(eml(1, y), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), 1)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(1, 1)), 1)), x)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), x)",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), 1)",
+      "rhs": "eml(1, eml(eml(1, eml(eml(1, x), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)",
+      "rhs": "eml(1, eml(eml(1, eml(eml(1, x), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, eml(eml(y, eml(1, x)), 1)), 1)",
+      "rhs": "eml(1, eml(eml(1, eml(eml(1, x), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(1, eml(eml(y, eml(eml(y, x), 1)), 1))",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(y, eml(x, eml(eml(x, eml(y, 1)), 1)))",
+      "rhs": "eml(y, eml(1, eml(eml(1, eml(y, 1)), 1)))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "real-line",
+      "holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "mod2pi": false,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(y, eml(eml(y, eml(eml(y, 1), 1)), 1))",
+      "rhs": "eml(y, eml(eml(1, eml(eml(1, 1), 1)), 1))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, eml(eml(y, eml(x, eml(y, 1))), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(y, 1))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(y, y))), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(y, y))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": false,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(x, eml(y, 1))), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(y, 1))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": false,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(x, eml(eml(x, eml(y, x)), 1)), 1)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), 1)",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, eml(eml(y, eml(x, eml(y, x))), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(y, x))",
+      "lhs_size": 6,
+      "rhs_size": 6,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "unwinding_sites",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(x, eml(y, eml(eml(y, eml(x, 1)), 1)))",
+      "rhs": "eml(x, eml(1, eml(eml(1, eml(x, 1)), 1)))",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "real-line",
+      "holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "mod2pi": false,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    },
+    {
+      "lhs": "eml(eml(y, eml(eml(y, eml(x, 1)), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), y)",
+      "lhs_size": 5,
+      "rhs_size": 5,
+      "label": "global",
+      "holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "mod2pi": true,
+      "derivable_from_n6": true,
+      "sector_kind": "lift_equal_parametric_nested",
+      "novelty": "unexplained"
+    }
+  ]
+}

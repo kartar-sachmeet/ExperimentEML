@@ -1,0 +1,125 @@
+{
+  "config": {
+    "max_depth": 4,
+    "max_internals": 4,
+    "leaves": [
+      "1",
+      "x",
+      "y"
+    ]
+  },
+  "schema_version": 1,
+  "stats": {
+    "total": 3540,
+    "named": 11,
+    "unnamed": 3529,
+    "max_token_id": 44448372,
+    "by_depth": {
+      "0": 3,
+      "1": 9,
+      "2": 135,
+      "3": 1714,
+      "4": 1679
+    }
+  },
+  "named_tokens": [
+    {
+      "token_id": 0,
+      "name": "1",
+      "depth": 0,
+      "node_count": 1,
+      "canonical": "1",
+      "canonical_bytes_hex": "00"
+    },
+    {
+      "token_id": 1,
+      "name": "x",
+      "depth": 0,
+      "node_count": 1,
+      "canonical": "x",
+      "canonical_bytes_hex": "01"
+    },
+    {
+      "token_id": 3,
+      "name": "y",
+      "depth": 0,
+      "node_count": 1,
+      "canonical": "y",
+      "canonical_bytes_hex": "02"
+    },
+    {
+      "token_id": 2,
+      "name": "e",
+      "depth": 1,
+      "node_count": 3,
+      "canonical": "eml(1, 1)",
+      "canonical_bytes_hex": "ff0000"
+    },
+    {
+      "token_id": 46,
+      "name": "exp(x)",
+      "depth": 1,
+      "node_count": 3,
+      "canonical": "eml(x, 1)",
+      "canonical_bytes_hex": "ff0100"
+    },
+    {
+      "token_id": 154,
+      "name": "exp(y)",
+      "depth": 1,
+      "node_count": 3,
+      "canonical": "eml(y, 1)",
+      "canonical_bytes_hex": "ff0200"
+    },
+    {
+      "token_id": 2213,
+      "name": "exp(exp(x))",
+      "depth": 2,
+      "node_count": 5,
+      "canonical": "eml(eml(x, 1), 1)",
+      "canonical_bytes_hex": "ffff010000"
+    },
+    {
+      "token_id": 2281,
+      "name": "exp(x)-1",
+      "depth": 2,
+      "node_count": 5,
+      "canonical": "eml(x, eml(1, 1))",
+      "canonical_bytes_hex": "ff01ff0000"
+    },
+    {
+      "token_id": 27,
+      "name": "0",
+      "depth": 3,
+      "node_count": 7,
+      "canonical": "eml(1, eml(eml(1, 1), 1))",
+      "canonical_bytes_hex": "ff00ffff000000"
+    },
+    {
+      "token_id": 111,
+      "name": "ln(x)",
+      "depth": 3,
+      "node_count": 7,
+      "canonical": "eml(1, eml(eml(1, x), 1))",
+      "canonical_bytes_hex": "ff00ffff000100"
+    },
+    {
+      "token_id": 259,
+      "name": "ln(y)",
+      "depth": 3,
+      "node_count": 7,
+      "canonical": "eml(1, eml(eml(1, y), 1))",
+      "canonical_bytes_hex": "ff00ffff000200"
+    }
+  ],
+  "missing_references": [
+    "-x",
+    "x+y",
+    "x*y"
+  ],
+  "runtime": {
+    "enumeration_s": 2.634758041938767,
+    "registry_s": 0.31192537513561547
+  },
+  "db_path": "/Users/sachmeet/Documents/Kartar2/ExperimentEML/registry.db"
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_cosh_x",
+  "target": "cosh x",
+  "domain": "x != 0; cosh x != 0; log(2 exp x) != e",
+  "lean_theorem": "EML.Compact.cosh_x",
+  "tree_hex": "ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff000000000000",
+  "node_count": 107,
+  "internals": 53,
+  "depth": 22,
+  "proof": {
+    "status": "verified",
+    "target": "spine_cosh_x",
+    "domain": "x != 0; cosh x != 0; log(2 exp x) != e",
+    "tree_hex": "ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff000000000000",
+    "source_sha256": "24a54c55c8ad1f76e52f092f1fa92721ca0a99ac533360db635567d0900aed2e",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.var 0) Tree.one)) Tree.one)) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.var 0)) Tree.one)) Tree.one) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = coshTree xTree := by rfl\n#check @cosh_x\n#print axioms binding\n#print axioms cosh_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "cosh_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.exp (2 * env 0) + 1 \u2260 0 \u2192\n      Complex.exp 1 - Complex.log (2 * Complex.exp (env 0)) \u2260 0 \u2192\n        (coshTree xTree).Defined env \u2227 (coshTree xTree).eval env = Complex.cosh (env 0)\n'binding' depends on axioms: [propext]\n'EML.Compact.cosh_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T13:01:46.764439+00:00"
+}

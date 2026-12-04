@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "const_four",
+  "target": "4",
+  "domain": "constant (minimal: 19)",
+  "lean_theorem": "EML.Compact.four_nineteen",
+  "tree_hex": "ff00ffffff00ffff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ff000000ff000000",
+  "node_count": 39,
+  "internals": 19,
+  "depth": 16,
+  "proof": {
+    "status": "verified",
+    "target": "const_four",
+    "domain": "constant (minimal: 19)",
+    "tree_hex": "ff00ffffff00ffff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ff000000ff000000",
+    "source_sha256": "d551f389822eddda40abf67183500755b30f6470d0015d6aa678abf29ae242a5",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one))\ntheorem binding : constructed_tree = natTree 4 := by rfl\n#check @four_nineteen\n#print axioms binding\n#print axioms four_nineteen\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "four_nineteen : \u2200 (env : Env), (natTree 4).Defined env \u2227 (natTree 4).eval env = 4\n'binding' does not depend on any axioms\n'EML.Compact.four_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T13:14:46.832958+00:00"
+}

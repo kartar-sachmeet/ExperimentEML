@@ -1,0 +1,320 @@
+{
+  "stage1_self_improvement": {
+    "params": 1206531,
+    "rounds": [
+      {
+        "round": 0,
+        "train_trees": 15370,
+        "self_discovered": 0,
+        "val_same_size": {
+          "n": 100,
+          "median": 40.0,
+          "geo_mean": 41.23526680175405,
+          "mean": 43.26,
+          "solved_within": {
+            "10": 0.0,
+            "50": 0.79,
+            "150": 1.0,
+            "300": 1.0
+          },
+          "solved": 1.0
+        },
+        "test_ood": {
+          "n": 100,
+          "median": 228.5,
+          "geo_mean": 186.15842722472155,
+          "mean": 209.81,
+          "solved_within": {
+            "10": 0.0,
+            "50": 0.0,
+            "150": 0.4,
+            "300": 0.54
+          },
+          "solved": 0.54
+        },
+        "pool_searched": 400,
+        "pool_new_solved": 140
+      },
+      {
+        "round": 1,
+        "train_trees": 15510,
+        "self_discovered": 140,
+        "val_same_size": {
+          "n": 100,
+          "median": 40.0,
+          "geo_mean": 41.21845023517303,
+          "mean": 43.26,
+          "solved_within": {
+            "10": 0.0,
+            "50": 0.8,
+            "150": 1.0,
+            "300": 1.0
+          },
+          "solved": 1.0
+        },
+        "test_ood": {
+          "n": 100,
+          "median": 230.0,
+          "geo_mean": 186.18387689329967,
+          "mean": 209.38,
+          "solved_within": {
+            "10": 0.0,
+            "50": 0.0,
+            "150": 0.4,
+            "300": 0.56
+          },
+          "solved": 0.56
+        },
+        "pool_searched": 260,
+        "pool_new_solved": 0
+      }
+    ],
+    "total_self_discovered": 140
+  },
+  "stage1_open_targets_lean": [
+    {
+      "target": "exp(x)",
+      "solved": true,
+      "rank": 3,
+      "tree_size": 1,
+      "pretty": "eml(x, 1)",
+      "lean": {
+        "status": "verified",
+        "verified": true,
+        "domain": "all_complex",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "d4bef2643c0175080d8911b5dbadd66e0d3b88f269480517c8ec95408d7354be"
+      }
+    },
+    {
+      "target": "ln(x)",
+      "solved": true,
+      "rank": 23,
+      "tree_size": 3,
+      "pretty": "eml(1, eml(eml(1, x), 1))",
+      "lean": {
+        "status": "verified",
+        "verified": true,
+        "domain": "off_cut",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "d13ca43b19933cb602fec148af88aded915aabf635644745429134ed3cbcd0db"
+      }
+    },
+    {
+      "target": "exp(x)-1",
+      "solved": true,
+      "rank": 7,
+      "tree_size": 2,
+      "pretty": "eml(x, eml(1, 1))",
+      "lean": {
+        "status": "verified",
+        "verified": true,
+        "domain": "all_complex",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "7b0723ade4d6e9b3c94099836ba72cdba56f85fdc55a9bb47f662bab29d174df"
+      }
+    },
+    {
+      "target": "ln(exp(x))",
+      "solved": true,
+      "rank": 2,
+      "tree_size": 0,
+      "pretty": "x",
+      "lean": {
+        "status": "verified",
+        "verified": true,
+        "domain": "principal_strip",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "b2f2b111abfb23234ac3f9df7c4fd864848922eacc1ab53992d3168bea311b92"
+      }
+    },
+    {
+      "target": "inv_x",
+      "solved": false,
+      "rank": 351,
+      "tree_size": null,
+      "pretty": null,
+      "lean": {
+        "status": "not_found",
+        "verified": false
+      }
+    },
+    {
+      "target": "x_squared",
+      "solved": false,
+      "rank": 351,
+      "tree_size": null,
+      "pretty": null,
+      "lean": {
+        "status": "not_found",
+        "verified": false
+      }
+    },
+    {
+      "target": "x_plus_1",
+      "solved": false,
+      "rank": 351,
+      "tree_size": null,
+      "pretty": null,
+      "lean": {
+        "status": "not_found",
+        "verified": false
+      }
+    }
+  ],
+  "stage2_proposals": {
+    "residual_plus_diffusion": 0,
+    "macro_rewrites": 8,
+    "bivariate_neural": 53,
+    "total": 61
+  },
+  "stage3_triage": {
+    "total_proposed": 61,
+    "rejected_judge": 52,
+    "filtered_useless_mod2pi": 4,
+    "derived_from_n6": 1,
+    "independent_count": 4
+  },
+  "stage4_certified": {
+    "arb_passed": 4,
+    "lean_verified": 0,
+    "survivors_evaluated": 4,
+    "records": [
+      {
+        "lhs_hex": "ff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff000000000000ffffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff0000000000000000",
+        "rhs_hex": "ff0100",
+        "lhs_pretty": "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), x), 1)), 1), eml(1, 1))), 1)), 1), 1))), 1)), eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), x), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1), 1)), 1))",
+        "rhs_pretty": "eml(x, 1)",
+        "lhs_size": 107,
+        "rhs_size": 1,
+        "source": "hyperbolic_cosh_sinh",
+        "label": "real-line",
+        "holds": [
+          "pos_real",
+          "neg_real",
+          "imag_axis"
+        ],
+        "mod2pi": true,
+        "novelty_tier": "non_cancellation",
+        "unwinding_kind": "non_cancellation",
+        "delta_k": "1*K_exp(exp(1)) + 1*K_exp(neg((((1 + exp(((1 + 1) * x))) * exp(neg(x))) / (1 + 1)))) + 1*K_exp(neg((((exp(((1 + 1) * x)) - 1) * exp(neg(x))) / (1 + 1)))) + 1*K_prod(((exp(exp(1)) * exp(neg((((1 + exp(((1 + 1) * x))) * exp(neg(x))) / (1 + 1))))) * exp(neg((((exp(((1 + 1) * x)) - 1) * exp(neg(x))) / (1 + 1))))))",
+        "sector_kind": "unwinding_sites",
+        "arb": {
+          "arb_passed": true,
+          "points_checked": 6,
+          "arb_zero_enclosures": 0,
+          "max_rel_err": 5.2227533574813215e-106
+        },
+        "lean": {
+          "status": "deferred_large_macro",
+          "verified": false
+        }
+      },
+      {
+        "lhs_hex": "ffff00ffff00ffff00ffff0000ff00ffffff00000000ffffff00ffffff00ffff00ff00ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff0000000000ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ff0000000000000000ffffff00ffff0000ff00ffffff00000000ffffff00ffffff00ffff00ff00ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff00000000000000ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ff0100000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000010000ffffff00ffff00ff00ff000000ffff00000000000000000000",
+        "rhs_hex": "00",
+        "lhs_pretty": "eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, 1), eml(1, eml(eml(eml(1, 1), 1), 1)))), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), x), 1)), 1), eml(1, 1))), 1)), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), x), 1)), 1), eml(1, 1))), 1)), 1)), 1)), 1), 1))), 1)), eml(eml(eml(1, eml(eml(1, 1), eml(1, eml(eml(eml(1, 1), 1), 1)))), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), x), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), x), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1)), 1)), 1), 1)), 1))",
+        "rhs_pretty": "1",
+        "lhs_size": 235,
+        "rhs_size": 0,
+        "source": "hyperbolic_pythagorean",
+        "label": "real-line",
+        "holds": [
+          "pos_real",
+          "neg_real"
+        ],
+        "mod2pi": true,
+        "novelty_tier": "non_cancellation",
+        "unwinding_kind": "non_cancellation",
+        "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * x)))) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * x)))) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1)))))))",
+        "sector_kind": "unwinding_sites",
+        "arb": {
+          "arb_passed": true,
+          "points_checked": 6,
+          "arb_zero_enclosures": 0,
+          "max_rel_err": 3.836932771028145e-104
+        },
+        "lean": {
+          "status": "deferred_large_macro",
+          "verified": false
+        }
+      },
+      {
+        "lhs_hex": "ff00ffffff00ffff00ff00ffffff00ffffff00ffff00ff00ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000000100000000ffffff00ffff00ff00ff000000ffff00000000000000ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000000100000000ffffff00ffff00ff00ff000000ffff00000000000000000000ffffff00ffffff00ffff00ff00ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff0000000000000000ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000000100000000ff00000000000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff0000000000000000ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000000100000000ff00000000000000000000",
+        "rhs_hex": "00",
+        "lhs_pretty": "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1)), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1)), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1)), 1)), 1), 1))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1)), 1)), 1), eml(1, 1))), 1)), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1)), 1)), 1), eml(1, 1))), 1)), 1)), 1)), 1)), 1)), 1), 1)), 1))",
+        "rhs_pretty": "1",
+        "lhs_size": 623,
+        "rhs_size": 0,
+        "source": "trig_pythagorean",
+        "label": "global",
+        "holds": [
+          "generic",
+          "strip",
+          "right_half",
+          "pos_real"
+        ],
+        "mod2pi": true,
+        "novelty_tier": "non_cancellation",
+        "unwinding_kind": "non_cancellation",
+        "delta_k": "1*K_exp(exp(1)) + 1*K_exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp(exp(1)) * exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))",
+        "sector_kind": "unwinding_sites",
+        "arb": {
+          "arb_passed": true,
+          "points_checked": 6,
+          "arb_zero_enclosures": 0,
+          "max_rel_err": 1.3788007710670748e-105
+        },
+        "lean": {
+          "status": "deferred_large_macro",
+          "verified": false
+        }
+      },
+      {
+        "lhs_hex": "ff00ffffff00ffff00ff00ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff0000000000000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff0000000000000000ffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000000100000000ff00000000000000000000ffffffff00ffff00ff00ffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000000000ffff00ffffff00ffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000000100000000ffffff00ffff00ff00ff000000ffff0000000000000000",
+        "rhs_hex": "ffffff00ffffff00ffff00ff00ffffffff00ffff00ff00ffff00ffff00ffff00ffff00ff00ff000000ff000000ffff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000000001000000",
+        "lhs_pretty": "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1)), 1)), 1), eml(1, 1))), 1)), 1)), 1)), 1)), 1)), 1), 1))), 1)), eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1)), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1), 1)), 1))",
+        "rhs_pretty": "eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(1, 1))), 1)), eml(eml(1, 1), 1)))), 1)), eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1))), 1)), 1), 1))), 1)), x), 1)), 1), 1)",
+        "lhs_size": 349,
+        "rhs_size": 42,
+        "source": "euler_formula_complex",
+        "label": "real-line",
+        "holds": [
+          "pos_real"
+        ],
+        "mod2pi": true,
+        "novelty_tier": "non_cancellation",
+        "unwinding_kind": "non_cancellation",
+        "delta_k": "1*K_exp(exp(1)) + 1*K_exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_prod(((exp(exp(1)) * exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))) * exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))))",
+        "sector_kind": "unwinding_sites",
+        "arb": {
+          "arb_passed": true,
+          "points_checked": 6,
+          "arb_zero_enclosures": 0,
+          "max_rel_err": 1.387391513190797e-105
+        },
+        "lean": {
+          "status": "deferred_large_macro",
+          "verified": false
+        }
+      }
+    ]
+  },
+  "seconds": 1603.8
+}

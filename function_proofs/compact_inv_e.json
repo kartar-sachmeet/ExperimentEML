@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_inv_e",
+  "target": "1/e",
+  "domain": "constant",
+  "lean_theorem": "EML.Compact.inv_e",
+  "tree_hex": "ffffff00ffff00ff00ff000000ffff00000000",
+  "node_count": 19,
+  "internals": 9,
+  "depth": 7,
+  "proof": {
+    "status": "verified",
+    "target": "compact_inv_e",
+    "domain": "constant",
+    "tree_hex": "ffffff00ffff00ff00ff000000ffff00000000",
+    "source_sha256": "e81da85e9ba565572beb390cebe6dcebeca964433a897bf72c998e7c86f24ff0",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = invETree := by rfl\n#check @inv_e\n#print axioms binding\n#print axioms inv_e\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "inv_e : \u2200 (env : Env), invETree.Defined env \u2227 invETree.eval env = (Complex.exp 1)\u207b\u00b9\n'binding' does not depend on any axioms\n'EML.Compact.inv_e' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:21.280185+00:00"
+}

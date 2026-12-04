@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "const_neg_i",
+  "target": "-i",
+  "domain": "constant (29; lower bound 20)",
+  "lean_theorem": "EML.Compact.neg_i_twenty_nine",
+  "tree_hex": "ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000",
+  "node_count": 59,
+  "internals": 29,
+  "depth": 15,
+  "proof": {
+    "status": "verified",
+    "target": "const_neg_i",
+    "domain": "constant (29; lower bound 20)",
+    "tree_hex": "ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff00000000000000",
+    "source_sha256": "b2992e2707ce115ae91e71e98d3b66fa11c1eb1e28419b65cd6f303a9e1d443c",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one))) Tree.one)) Tree.one) Tree.one)\ntheorem binding : constructed_tree = negITree := by rfl\n#check @neg_i_twenty_nine\n#print axioms binding\n#print axioms neg_i_twenty_nine\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "neg_i_twenty_nine : \u2200 (env : Env), negITree.Defined env \u2227 negITree.eval env = -Complex.I\n'binding' does not depend on any axioms\n'EML.Compact.neg_i_twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T16:37:54.481487+00:00"
+}

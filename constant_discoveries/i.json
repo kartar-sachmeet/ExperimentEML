@@ -1,0 +1,31 @@
+{
+  "kind": "eml_constant_construction",
+  "label": "i",
+  "scope": "exact_constant",
+  "method": "derived_construction",
+  "tree_hex": "ffff00ffff00ffff00ffff00ff00ffffff0000000000ffffffffff00ffff00ff00ffff00ff00ffff00ffff00ffff00ffff00ffff00ff00ffffff0000000000ff000000ffff00ffffff0000000000000000ffff00ffff00ffff00ffff000000ffffff00ffff00ffff00ffff00ff00ffffff0000000000ff000000ffff00ffffff000000000000000000000000ffff00ffffff0000000000",
+  "expression": "eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, 1), 1), 1))), 1)), eml(eml(eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, 1), 1), 1))), 1)), eml(1, 1))), 1)), eml(eml(1, eml(eml(eml(1, 1), 1), 1)), 1))), 1))), 1))), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), eml(eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(eml(eml(1, 1), 1), 1))), 1)), eml(1, 1))), 1)), eml(eml(1, eml(eml(eml(1, 1), 1), 1)), 1)), 1))), 1)), 1)), 1), 1), 1))), 1)), eml(eml(1, eml(eml(eml(1, 1), 1), 1)), 1))",
+  "depth": 30,
+  "node_count": 151,
+  "numeric_value": {
+    "real": 1.7763568394002505e-15,
+    "imag": -0.9999999999999925
+  },
+  "numerical_warning": "Raw floating evaluation crosses a logarithm branch cut and may return the opposite sign. The exact Lean theorem is the mathematical certificate.",
+  "proof": {
+    "status": "verified",
+    "target": "i",
+    "domain": "all_complex",
+    "tree_hex": "ffff00ffff00ffff00ffff00ff00ffffff0000000000ffffffffff00ffff00ff00ffff00ff00ffff00ffff00ffff00ffff00ffff00ff00ffffff0000000000ff000000ffff00ffffff0000000000000000ffff00ffff00ffff00ffff000000ffffff00ffff00ffff00ffff00ff00ffffff0000000000ff000000ffff00ffffff000000000000000000000000ffff00ffffff0000000000",
+    "source_sha256": "892171e24448019a4a19e0751d022df72003d3c4958ee5356472d0f543e8c594",
+    "source": "import EML.ComplexConstants\nset_option warningAsError true\nset_option maxRecDepth 4000\nopen EML\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one))) Tree.one)) (Tree.eml (Tree.eml (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one)) Tree.one))) Tree.one))) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one)) Tree.one)) Tree.one))) Tree.one)) Tree.one)) Tree.one) Tree.one) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one) Tree.one)) Tree.one))\ntheorem constant_identity : \u2200 env : Env,\n    constructed_tree.Defined env \u2227 constructed_tree.eval env = Complex.I := by\n  intro env\n  have binding : constructed_tree = EML.ComplexConstants.iTree := by rfl\n  rw [binding]\n  exact \u27e8EML.ComplexConstants.iTree_defined env, EML.ComplexConstants.iTree_eval env\u27e9\n#print axioms constant_identity\n",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "'constant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-30T09:52:10.819062+00:00"
+}

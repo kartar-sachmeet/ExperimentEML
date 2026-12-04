@@ -1,0 +1,990 @@
+{
+  "x_plus_1": {
+    "best_global": {
+      "internals": 13,
+      "K": 27,
+      "depth": 8,
+      "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256589,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 189.2
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 13,
+        "K": 27,
+        "depth": 8,
+        "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 4028,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 174.5
+    }
+  },
+  "neg_x": {
+    "best_global": {
+      "internals": 16,
+      "K": 33,
+      "depth": 8,
+      "tree": "eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, x), 1))), 1)), eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {
+      "paper": 8,
+      "lean_recipe": 12
+    },
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": {
+        "internals": 8,
+        "tree": "eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1))",
+        "domain": "Log(eml(x, 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 488090,
+      "float_passed": 240,
+      "strict_rejected": {
+        "exp": 79,
+        "mismatch": 7,
+        "intermediate": 12
+      },
+      "branch_flags": [
+        {
+          "internals": 12,
+          "tree": "eml(eml(1, eml(eml(1, eml(x, eml(eml(1, 1), 1))), 1)), eml(eml(x, eml(eml(1, eml(x, 1)), 1)), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "internals": 12,
+          "tree": "eml(eml(1, eml(eml(1, eml(x, eml(eml(1, 1), 1))), 1)), eml(eml(x, eml(eml(1, eml(x, 1)), 1)), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "num_branch_flags": 2,
+      "seconds": 191.4
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 16,
+        "K": 33,
+        "depth": 8,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, x), 1))), 1)), eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": {
+        "internals": 8,
+        "tree": "eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1))",
+        "domain": "Log(eml(x, 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 487758,
+      "float_passed": 188,
+      "strict_rejected": {
+        "exp": 58,
+        "mismatch": 7
+      },
+      "branch_flags": [
+        {
+          "internals": 12,
+          "tree": "eml(eml(1, eml(eml(1, eml(x, eml(eml(1, 1), 1))), 1)), eml(eml(x, eml(eml(1, eml(x, 1)), 1)), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "internals": 12,
+          "tree": "eml(eml(1, eml(eml(1, eml(x, eml(eml(1, 1), 1))), 1)), eml(eml(x, eml(eml(1, eml(x, 1)), 1)), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "num_branch_flags": 2,
+      "seconds": 188.4
+    }
+  },
+  "inv_x": {
+    "best_global": {
+      "internals": 8,
+      "K": 17,
+      "depth": 6,
+      "tree": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {
+      "lean_recipe": 22
+    },
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 6,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 178.7
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 6,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 169.7
+    }
+  },
+  "x_squared": {
+    "best_global": {
+      "internals": 8,
+      "K": 17,
+      "depth": 8,
+      "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 8,
+        "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 178.0
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 8,
+        "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 177.6
+    }
+  },
+  "sqrt_x": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256452,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 184.9
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256943,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 170.3
+    }
+  },
+  "exp_neg_x": {
+    "best_global": {
+      "internals": 9,
+      "K": 19,
+      "depth": 7,
+      "tree": "eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 9,
+        "K": 19,
+        "depth": 7,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 4,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 168.8
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 9,
+        "K": 19,
+        "depth": 7,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 4,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 167.3
+    }
+  },
+  "neg_1": {
+    "best_global": {
+      "internals": 8,
+      "K": 17,
+      "depth": 6,
+      "tree": "eml(eml(x, eml(eml(x, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 6,
+        "tree": "eml(eml(x, eml(eml(x, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": {
+        "internals": 8,
+        "tree": "eml(eml(1, eml(eml(1, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1))",
+        "domain": "Log(eml(eml(x, 1), 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 5,
+      "float_passed": 2,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 170.7
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 6,
+        "tree": "eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1))",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 173.9
+    }
+  },
+  "two": {
+    "best_global": {
+      "internals": 13,
+      "K": 27,
+      "depth": 8,
+      "tree": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256514,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 186.1
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 13,
+        "K": 27,
+        "depth": 8,
+        "tree": "eml(eml(1, eml(eml(1, 1), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 4020,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 177.6
+    }
+  },
+  "inv_e": {
+    "best_global": {
+      "internals": 9,
+      "K": 19,
+      "depth": 7,
+      "tree": "eml(eml(eml(1, eml(eml(1, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 9,
+        "K": 19,
+        "depth": 7,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 4,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 181.4
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 9,
+        "K": 19,
+        "depth": 7,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 4,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 170.8
+    }
+  },
+  "x_plus_y": {
+    "best_global": {
+      "internals": 37,
+      "K": 75,
+      "depth": 18,
+      "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)), 1)), 1)), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {
+      "paper": 13,
+      "lean_recipe": 17
+    },
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256673,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 178.1
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 37,
+        "K": 75,
+        "depth": 18,
+        "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)), 1)), 1)), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": {
+        "internals": 13,
+        "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(y, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+        "domain": "Log(eml(eml(eml(1, eml(eml(1, eml(1, eml(y, 1))), 1)), eml(eml(1, 1), 1)), 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 257192,
+      "float_passed": 31,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 190.1
+    }
+  },
+  "x_times_y": {
+    "best_global": {
+      "internals": 8,
+      "K": 17,
+      "depth": 8,
+      "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), y), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {
+      "paper": 20,
+      "lean_recipe": 2831
+    },
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 8,
+        "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), y), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 178.7
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 8,
+        "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), y), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 169.9
+    }
+  },
+  "x_minus_y": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {
+      "lean_recipe": 29
+    },
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": {
+        "internals": 5,
+        "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(y, 1))",
+        "domain": "Log(eml(y, 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 260539,
+      "float_passed": 3277,
+      "strict_rejected": {
+        "exp": 1455,
+        "mismatch": 606,
+        "intermediate": 101
+      },
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 205.6
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": {
+        "internals": 5,
+        "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(y, 1))",
+        "domain": "Log(eml(y, 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 261117,
+      "float_passed": 3359,
+      "strict_rejected": {
+        "exp": 1474,
+        "mismatch": 612,
+        "intermediate": 101
+      },
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 151.6
+    }
+  },
+  "x_div_y": {
+    "best_global": {
+      "internals": 8,
+      "K": 17,
+      "depth": 6,
+      "tree": "eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), eml(eml(1, x), 1)), 1)",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {
+      "lean_recipe": 52
+    },
+    "round1": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 6,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), eml(eml(1, x), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 172.0
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 8,
+        "K": 17,
+        "depth": 6,
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), eml(eml(1, x), 1)), 1)",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 1,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 163.0
+    }
+  },
+  "two_x": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256612,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 179.1
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": {
+        "internals": 13,
+        "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+        "domain": "Log(eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 257118,
+      "float_passed": 15,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 186.9
+    }
+  },
+  "neg_ln_x": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": {
+        "internals": 7,
+        "tree": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+        "domain": "Log(x) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 496344,
+      "float_passed": 875,
+      "strict_rejected": {
+        "exp": 334,
+        "mismatch": 7,
+        "intermediate": 18
+      },
+      "branch_flags": [
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, x)), x)), 1)), eml(eml(eml(1, eml(1, x)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, y)), x)), 1)), eml(eml(eml(1, eml(1, y)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, x)), x)), 1)), eml(eml(eml(1, eml(1, x)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, y)), x)), 1)), eml(eml(eml(1, eml(1, y)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "num_branch_flags": 4,
+      "seconds": 182.5
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": {
+        "internals": 7,
+        "tree": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+        "domain": "Log(x) off its cut"
+      },
+      "exhaustive_below": 8,
+      "hash_hits": 496937,
+      "float_passed": 920,
+      "strict_rejected": {
+        "exp": 346,
+        "mismatch": 7,
+        "intermediate": 18
+      },
+      "branch_flags": [
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, x)), x)), 1)), eml(eml(eml(1, eml(1, x)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, y)), x)), 1)), eml(eml(eml(1, eml(1, y)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, x)), x)), 1)), eml(eml(eml(1, eml(1, x)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "internals": 11,
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(1, eml(1, y)), x)), 1)), eml(eml(eml(1, eml(1, y)), 1), 1))",
+          "branch_ks": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "num_branch_flags": 4,
+      "seconds": 186.3
+    }
+  },
+  "ln_x_plus_1": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256436,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 184.6
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256927,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 178.8
+    }
+  },
+  "exp_x_plus_1": {
+    "best_global": {
+      "internals": 10,
+      "K": 21,
+      "depth": 8,
+      "tree": "eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256681,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 174.1
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 10,
+        "K": 21,
+        "depth": 8,
+        "tree": "eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 14,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 175.0
+    }
+  },
+  "x_minus_2": {
+    "best_global": {
+      "internals": 18,
+      "K": 37,
+      "depth": 10,
+      "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, 1), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)), 1))",
+      "domain": "global: off the zero set of log arguments"
+    },
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256378,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 181.1
+    },
+    "round2": {
+      "found_global": true,
+      "global": {
+        "internals": 18,
+        "K": 37,
+        "depth": 10,
+        "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, 1), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)), 1))",
+        "domain": "global: off the zero set of log arguments"
+      },
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256503,
+      "float_passed": 1,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 182.2
+    }
+  },
+  "sinh_x": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256641,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 185.5
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 257132,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 180.5
+    }
+  },
+  "cosh_x": {
+    "best_global": null,
+    "lower_bound_internals": 8,
+    "prior_upper_bounds": {},
+    "round1": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 256545,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 186.5
+    },
+    "round2": {
+      "found_global": false,
+      "global": null,
+      "cheapest_nonglobal": null,
+      "exhaustive_below": 8,
+      "hash_hits": 257036,
+      "float_passed": 0,
+      "strict_rejected": {},
+      "branch_flags": [],
+      "num_branch_flags": 0,
+      "seconds": 175.2
+    }
+  }
+}

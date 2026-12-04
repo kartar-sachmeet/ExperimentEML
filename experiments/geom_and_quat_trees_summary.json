@@ -1,0 +1,107 @@
+{
+  "infinite_problem": [
+    {
+      "target": "Gamma(2.5)",
+      "method": "arithmetic Euler product (1024 steps)",
+      "steps": 1024,
+      "description_gates": 80,
+      "executed_gates": 50209,
+      "rel_err": 0.004255055897063527
+    },
+    {
+      "target": "Gamma(2.5)",
+      "method": "geometric log-shift + Stirling (20+10)",
+      "steps": 20,
+      "description_gates": 1950,
+      "executed_gates": 2268,
+      "rel_err": 5.266019698102211e-28
+    },
+    {
+      "target": "zeta(3.0)",
+      "method": "arithmetic EM zeta(3) (50 steps)",
+      "steps": 50,
+      "description_gates": 546,
+      "executed_gates": 5862,
+      "rel_err": 4.435065861094441e-12
+    },
+    {
+      "target": "zeta(3.0)",
+      "method": "geometric Borwein zeta(3) (28 steps)",
+      "steps": 28,
+      "description_gates": 1054,
+      "executed_gates": 11906,
+      "rel_err": 1.1598800061302218e-23
+    },
+    {
+      "target": "zeta(0.5)",
+      "method": "geometric Borwein zeta(0.5) [strip!]",
+      "steps": 28,
+      "description_gates": 1054,
+      "executed_gates": 11906,
+      "rel_err": 1.5412408333996545e-25
+    },
+    {
+      "target": "zeta(-1.0)",
+      "method": "geometric Borwein zeta(-1) [-1/12]",
+      "steps": 28,
+      "description_gates": 1054,
+      "executed_gates": 11906,
+      "rel_err": 1.9183369383633817e-19
+    },
+    {
+      "target": "pi",
+      "method": "Gauss-Legendre AGM (5 steps)",
+      "steps": 5,
+      "description_gates": 786,
+      "executed_gates": 2511,
+      "rel_err": 1.9890999500363578e-46
+    }
+  ],
+  "feasibility_problem": [
+    {
+      "target": "sum_{k=0}^{63} r^k",
+      "arithmetic_steps": 64,
+      "geometric_steps": 6,
+      "compiled_gates": 794,
+      "rel_err": 1.0742469577966335e-45
+    },
+    {
+      "target": "sum_{k=0}^{1023} r^k",
+      "arithmetic_steps": 1024,
+      "geometric_steps": 10,
+      "compiled_gates": 1418,
+      "rel_err": 0.0
+    },
+    {
+      "target": "Fibonacci(100)",
+      "arithmetic_steps": 100,
+      "geometric_steps": 7,
+      "compiled_gates": 447,
+      "value": "354224848179261931520"
+    }
+  ],
+  "mirrored_quaternions": {
+    "pure_pair_gates": {
+      "I": 49,
+      "J_mirror": 15,
+      "I@J (K)": 56,
+      "J@I (-K)": 56
+    },
+    "exact_eval_I_at_J": [
+      "(-0.2 - 0.4j)",
+      "(-0.7 + 0.3j)"
+    ],
+    "exact_eval_J_at_I": [
+      "(0.2 + 0.4j)",
+      "(0.7 - 0.3j)"
+    ],
+    "geom_pow_q1000_gates": 29,
+    "geom_pow_q1000_value": [
+      -0.5,
+      -0.5,
+      -0.5,
+      -0.5
+    ]
+  },
+  "seconds": 1.7
+}
