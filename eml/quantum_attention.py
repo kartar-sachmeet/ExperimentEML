@@ -427,6 +427,7 @@ def benchmark_e2e_qsvt_attention_willow(beta: float = 2.5, degree: int = 6) -> d
         "willow_native_cz_count": willow_compiled["native_cz_count"],
         "willow_native_phased_xz_count": willow_compiled["native_phased_xz_count"],
         "willow_circuit_depth": willow_compiled["willow_circuit_depth"],
+        "openqasm3": willow_compiled["openqasm3"],
         "openqasm3_preview": willow_compiled["openqasm3_preview"],
         "seconds": round(time.time() - t0, 3),
     }

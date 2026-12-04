@@ -1,5 +1,6 @@
 import tempfile
 from pathlib import Path
+import pytest
 
 from eml.cluster import EquivalenceClass
 from eml.numeric import eval_tree
@@ -30,7 +31,10 @@ from eml.registry import Registry
 from eml.tree import EML, Leaf, depth as tree_depth
 
 DB = "registry.db"
+_NEED_DB = pytest.mark.skipif(not Path(DB).exists(), reason="registry.db (275 MiB) not shipped in git")
 
+
+@_NEED_DB
 def test_solver_finds_exp_x_at_depth_1():
     with Registry(DB) as reg:
         atoms = build_atoms(reg)
@@ -45,6 +49,7 @@ def test_solver_finds_exp_x_at_depth_1():
     assert ok, f"verification failed, err={err}"
 
 
+@_NEED_DB
 def test_gate1_rediscovers_x_minus_1_at_depth_4():
     from eml.inverse_search import raw_sig_of_callable
     with Registry(DB) as reg:
@@ -72,6 +77,9 @@ def test_set_name_updates_existing_token():
 
 
 import shutil
+
+
+@_NEED_DB
 def test_driver_mints_only_reference_matches(tmp_path):
     from experiments.exp5_inverse_search import run_target
     db = tmp_path / "reg.db"

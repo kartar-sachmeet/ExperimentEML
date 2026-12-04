@@ -610,14 +610,46 @@ def compile_gates_to_willow_105(
             q_depth[qs[0]] = dmax
             q_depth[qs[1]] = dmax
 
-    qasm_lines = ["OPENQASM 3.0;", 'include "stdgates.inc";', "qubit[105] q;"]
-    for kind, qs, lbl in native_ops[:40]:
+    def _qasm_line(kind: str, qs: tuple[int, ...], lbl: str) -> str:
         if kind == "CZ":
-            qasm_lines.append(f"cz q[{qs[0]}], q[{qs[1]}];")
-        else:
-            qasm_lines.append(f"// {lbl} via PhasedXZ on q[{qs[0]}]")
+            return f"cz q[{qs[0]}], q[{qs[1]}];"
+        low = lbl.lower()
+        if "(" in low:
+            # e.g. Rx(1.57) -> rx(1.57) q[i];
+            return f"{low} q[{qs[0]}];"
+        gate_map = {
+            "h": "h", "x": "x", "y": "y", "z": "z",
+            "s": "s", "t": "t", "tdg": "tdg",
+        }
+        g = gate_map.get(low, "id")
+        return f"{g} q[{qs[0]}];"
+
+    # Full executable OpenQASM 3.0 (all gates un-commented + measurements on active logical qubits)
+    active_phys = [placement[i] for i in range(n_logical)]
+    qasm_full = [
+        "OPENQASM 3.0;",
+        'include "stdgates.inc";',
+        f"qubit[105] q;",
+        f"bit[{n_logical}] c;",
+    ]
+    for kind, qs, lbl in native_ops:
+        qasm_full.append(_qasm_line(kind, qs, lbl))
+    for k, pq in enumerate(active_phys):
+        qasm_full.append(f"c[{k}] = measure q[{pq}];")
+
+    qasm_preview = [
+        "OPENQASM 3.0;",
+        'include "stdgates.inc";',
+        "qubit[105] q;",
+        f"bit[{n_logical}] c;",
+    ]
+    for kind, qs, lbl in native_ops[:40]:
+        qasm_preview.append(_qasm_line(kind, qs, lbl))
     if len(native_ops) > 40:
-        qasm_lines.append(f"// ... ({len(native_ops) - 40} more native Willow ops)")
+        qasm_preview.append(f"// Preview truncated: {len(native_ops) - 40} more ops (see openqasm3 for full circuit)")
+    else:
+        for k, pq in enumerate(active_phys):
+            qasm_preview.append(f"c[{k}] = measure q[{pq}];")
 
     return {
         "n_logical_qubits": n_logical,
@@ -626,7 +658,8 @@ def compile_gates_to_willow_105(
         "native_phased_xz_count": phased_xz_count,
         "swaps_routed": swap_routed,
         "willow_circuit_depth": max(q_depth, default=0),
-        "openqasm3_preview": "\n".join(qasm_lines),
+        "openqasm3": "\n".join(qasm_full),
+        "openqasm3_preview": "\n".join(qasm_preview),
     }
 
 

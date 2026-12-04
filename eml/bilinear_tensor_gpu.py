@@ -614,7 +614,9 @@ def certify_bilinear_scheme_arb(
     a_names: list[str],
     b_names: list[str],
 ) -> dict[str, Any]:
-    """Prove symbolic identity over abstract EML variables ``O.var`` in 256-bit Arb."""
+    """Evaluate the bilinear scheme as an EML circuit at a 256-bit Arb probe point
+    and verify exact integer tensor equality ``einsum(U, V, W) == denom * T``.
+    (Universal algebraic proofs over any commutative ring live in ``lean/EML/BilinearKernels.lean``.)"""
     na, nb, nc = T_np.shape
     a_vars = [O.var(nm) for nm in a_names]
     b_vars = [O.var(nm) for nm in b_names]

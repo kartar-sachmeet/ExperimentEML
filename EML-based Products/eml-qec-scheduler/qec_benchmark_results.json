@@ -1,63 +1,55 @@
 {
   "tool": "eml-qec-scheduler",
-  "clifford_and_dropout_audits": [
+  "stim_distance_and_dropout_audits": [
     {
-      "distance": 3,
-      "physical_qubits": 17,
+      "nominal_distance": 3,
+      "active_physical_qubits": 17,
+      "willow_grid_qubits": 105,
       "dead_data_qubits": [],
       "active_data_qubits": 9,
       "active_stabilizers": 8,
       "affected_stabilizers": 0,
-      "naive_parallel_hooks": 2,
-      "staggered_parallel_hooks": 0,
-      "naive_effective_distance": 2,
-      "staggered_effective_distance": 3,
-      "estimated_surviving_distance": 3,
-      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+      "naive_stim_graphlike_distance": 2,
+      "staggered_stim_graphlike_distance": 3,
+      "epistemic_grade": "STIM_EXACT_GRAPHLIKE_DISTANCE"
     },
     {
-      "distance": 5,
-      "physical_qubits": 49,
+      "nominal_distance": 5,
+      "active_physical_qubits": 49,
+      "willow_grid_qubits": 105,
       "dead_data_qubits": [],
       "active_data_qubits": 25,
       "active_stabilizers": 24,
       "affected_stabilizers": 0,
-      "naive_parallel_hooks": 8,
-      "staggered_parallel_hooks": 0,
-      "naive_effective_distance": 3,
-      "staggered_effective_distance": 5,
-      "estimated_surviving_distance": 5,
-      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+      "naive_stim_graphlike_distance": 3,
+      "staggered_stim_graphlike_distance": 5,
+      "epistemic_grade": "STIM_EXACT_GRAPHLIKE_DISTANCE"
     },
     {
-      "distance": 7,
-      "physical_qubits": 105,
+      "nominal_distance": 7,
+      "active_physical_qubits": 97,
+      "willow_grid_qubits": 105,
       "dead_data_qubits": [],
       "active_data_qubits": 49,
       "active_stabilizers": 48,
       "affected_stabilizers": 0,
-      "naive_parallel_hooks": 18,
-      "staggered_parallel_hooks": 0,
-      "naive_effective_distance": 4,
-      "staggered_effective_distance": 7,
-      "estimated_surviving_distance": 7,
-      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+      "naive_stim_graphlike_distance": 4,
+      "staggered_stim_graphlike_distance": 7,
+      "epistemic_grade": "STIM_EXACT_GRAPHLIKE_DISTANCE"
     },
     {
-      "distance": 7,
-      "physical_qubits": 105,
+      "nominal_distance": 7,
+      "active_physical_qubits": 92,
+      "willow_grid_qubits": 105,
       "dead_data_qubits": [
         24
       ],
       "active_data_qubits": 48,
       "active_stabilizers": 44,
       "affected_stabilizers": 4,
-      "naive_parallel_hooks": 18,
-      "staggered_parallel_hooks": 0,
-      "naive_effective_distance": 4,
-      "staggered_effective_distance": 7,
-      "estimated_surviving_distance": 6,
-      "epistemic_grade": "VERIFIED_EXACT_CLIFFORD"
+      "naive_stim_graphlike_distance": 2,
+      "staggered_stim_graphlike_distance": 3,
+      "epistemic_grade": "STIM_EXACT_GRAPHLIKE_DISTANCE"
     }
   ],
   "stim_pymatching_benchmark": {
@@ -173,12 +165,13 @@
         "naive_lambda_3_to_5": 4.02
       }
     ],
-    "seconds": 2.07
+    "seconds": 1.853
   },
   "d7_single_dropout_q24_p002": {
     "dead_data_qubits": [
       24
     ],
+    "stim_graphlike_distance": 3,
     "n_shots": 10000,
     "p_L_staggered_dropout": 0.0067
   }

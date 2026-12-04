@@ -1,4 +1,6 @@
 import cmath
+from pathlib import Path
+import pytest
 import torch
 from eml.inverse_search import invert_left, invert_right, round_key
 from eml.gpu_search import (
@@ -32,7 +34,10 @@ from eml.tree import EML, Leaf, pretty
 from eml.gpu_search import load_atoms, load_oracle, BackRef, reassemble
 
 DB = "registry.db"
+_NEED_DB = pytest.mark.skipif(not Path(DB).exists(), reason="registry.db (275 MiB) not shipped in git")
 
+
+@_NEED_DB
 def test_load_atoms_and_oracle():
     with Registry(DB) as reg:
         atoms = load_atoms(reg)
@@ -67,6 +72,7 @@ def _atoms_oracle():
     with Registry(DB) as reg:
         return load_atoms(reg), load_oracle(reg)
 
+@_NEED_DB
 def test_gate1_gpu_finds_x_minus_1_depth_4():
     atoms, oracle = _atoms_oracle()
     target = raw_sig_of_callable(lambda e: e["x"] - 1)
@@ -75,6 +81,7 @@ def test_gate1_gpu_finds_x_minus_1_depth_4():
     assert r.depth == 4
     assert tree_depth(r.tree) == 4
 
+@_NEED_DB
 def test_gpu_rejects_non_finite_xplus1_bounded():
     # x+1 is provably NOT constructible at depth<=6 (Exp 4 exhaustive). The
     # engine must NOT report a verified find; bounded guards keep the laptop safe.
@@ -86,6 +93,7 @@ def test_gpu_rejects_non_finite_xplus1_bounded():
     for rej in r.rejections:
         assert rej["reason"].startswith("non-finite") or rej["reason"].startswith("off-target")
 
+@_NEED_DB
 def test_driver_run_one_x_minus_1():
     from experiments.exp5_gpu_search import run_one
     from eml.gpu_search import Guards

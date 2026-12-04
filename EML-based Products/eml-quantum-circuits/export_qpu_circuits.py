@@ -80,12 +80,13 @@ def main() -> None:
 
     qasm_dir = HERE / "openqasm3"
     qasm_dir.mkdir(exist_ok=True)
-    (qasm_dir / "bell_attention_kernel_4q.qasm").write_text(w_bell["openqasm3_preview"] + "\n")
-    (qasm_dir / "exact_nae3_1cz.qasm").write_text(w_n3["openqasm3_preview"] + "\n")
-    (qasm_dir / "exact_n4_2x_speedup_3cz.qasm").write_text(w_n4["openqasm3_preview"] + "\n")
-    (qasm_dir / "exact_n5_speedup_10cz.qasm").write_text(w_n5["openqasm3_preview"] + "\n")
-    (qasm_dir / "exact_n6_2x_speedup.qasm").write_text(w_n6["openqasm3_preview"] + "\n")
-    (qasm_dir / "qsvt_attention_64q_willow_preview.qasm").write_text(e2e["openqasm3_preview"] + "\n")
+    oracle_note = "// Note: Willow-routed interference/mixer circuit; insert input-dependent phase oracle O_x between query layers.\n"
+    (qasm_dir / "bell_attention_kernel_4q.qasm").write_text(w_bell["openqasm3"] + "\n")
+    (qasm_dir / "exact_nae3_1cz.qasm").write_text(oracle_note + w_n3["openqasm3"] + "\n")
+    (qasm_dir / "exact_n4_2x_speedup_3cz.qasm").write_text(oracle_note + w_n4["openqasm3"] + "\n")
+    (qasm_dir / "exact_n5_speedup_10cz.qasm").write_text(oracle_note + w_n5["openqasm3"] + "\n")
+    (qasm_dir / "exact_n6_2x_speedup.qasm").write_text(oracle_note + w_n6["openqasm3"] + "\n")
+    (qasm_dir / "qsvt_attention_64q_willow_preview.qasm").write_text(e2e["openqasm3"] + "\n")
 
     manifest = {
         "tool": "eml-quantum-circuits",

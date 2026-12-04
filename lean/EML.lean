@@ -32,3 +32,4 @@ import EML.Programs
 import EML.ForAll
 import EML.F16
 import EML.Khovanskii
+import EML.BilinearKernels

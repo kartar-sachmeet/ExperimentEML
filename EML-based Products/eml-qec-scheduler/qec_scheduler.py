@@ -1,17 +1,19 @@
 """EML-QEC-Scheduler: Dropout-Aware Rotated Surface Code Verifier, Stim/PyMatching
-Benchmark & Native {PhasedXZ, CZ} OpenQASM 3.0 Compiler (up to 105 Willow qubits).
+Benchmark & Native {PhasedXZ, CZ} OpenQASM 3.0 Compiler (embedded on 105q Willow grid).
 
 Capabilities:
-  1. Exact rotated surface code geometry (d=3: 17q, d=5: 49q, d=7: 97 core + 8 flag = 105q)
-     with optional hardware qubit/coupler dropout modeling.
-  2. Exact hook-error audit (comparing naive vs orthogonal staggered CZ schedules:
-     X: [NW, SW, NE, SE], Z: [NW, NE, SW, SE]) with surviving-distance analysis under dropouts.
+  1. Rotated surface code geometry (d=3: 17 active qubits, d=5: 49 active qubits,
+     d=7: 97 active qubits [49 data + 48 ancilla] embedded on a 105-qubit 7x15 Willow
+     grid with 8 unused padding qubits) with optional dead-qubit dropout modeling.
+  2. Exact Stim graphlike code-distance computation (`shortest_graphlike_error`) comparing
+     an un-staggered hook-prone CZ schedule against the standard orthogonal N/Z staggered
+     CZ schedule (Tomita–Svore / Gidney: X: [NW, SW, NE, SE], Z: [NW, NE, SW, SE]).
   3. Full multi-round X+Z circuit-level depolarizing noise simulation via `stim` + `pymatching`
      MWPM decoding, measuring logical error rate p_L and suppression factor Lambda(d -> d+2).
-  4. Native superconducting `{PhasedXZ, CZ}` OpenQASM 3.0 & Stim circuit export.
+  4. Native superconducting `{PhasedXZ, CZ}` Stim circuit export.
 
 Epistemic Grade (TRUST_BOUNDARY.md):
-  - Hook-error / stabilizer audit: VERIFIED_EXACT_CLIFFORD
+  - Code-distance & stabilizer audit: STIM_EXACT_GRAPHLIKE_DISTANCE (computed directly by Stim)
   - Multi-round circuit-level noise MC: STIM_PYMATCHING_CIRCUIT_NOISE (empirical Monte Carlo)
 """
 from __future__ import annotations
@@ -35,17 +37,15 @@ from eml import willow_105 as W105
 
 @dataclass
 class DropoutAudit:
-    distance: int
-    physical_qubits: int
+    nominal_distance: int
+    active_physical_qubits: int
+    willow_grid_qubits: int
     dead_data_qubits: list[int]
     active_data_qubits: int
     active_stabilizers: int
     affected_stabilizers: int
-    naive_parallel_hooks: int
-    staggered_parallel_hooks: int
-    naive_effective_distance: int
-    staggered_effective_distance: int
-    estimated_surviving_distance: int
+    naive_stim_graphlike_distance: int
+    staggered_stim_graphlike_distance: int
     epistemic_grade: str
 
 
@@ -64,37 +64,41 @@ def audit_dropout_surface_code(
     distance: int,
     dead_data_qubits: list[int] | None = None,
 ) -> DropoutAudit:
-    """Audit hook-error propagation and surviving distance on a rotated surface code
-    with optional dead data qubits (representing fabrication dropouts on a real QPU)."""
+    """Compute exact Stim graphlike code distance on a rotated surface code with optional
+    dead data qubits (no hardcoded distances — distances are computed directly by
+    ``stim.Circuit.shortest_graphlike_error``)."""
     dead = sorted(set(dead_data_qubits or []))
     spec = W105.build_rotated_surface_code_layout(distance)
     n_data = spec["n_data"]
-    ver = _get_willow_verify(distance)
 
     affected = 0
     for st in spec["x_stabs"] + spec["z_stabs"]:
         if any(q in dead for q in st["data_qubits"]):
             affected += 1
 
-    dead_rows = {q // distance for q in dead if 0 <= q < n_data}
-    dead_cols = {q % distance for q in dead if 0 <= q < n_data}
-    d_surv = max(1, distance - max(len(dead_rows), len(dead_cols)))
-    naive_hooks = ver.get("_raw_x_row_align", (distance - 1) * (distance - 1) // 2)
-    naive_deff = (distance + 1) // 2
+    active_data = n_data - len(dead)
+    active_stabs = len(spec["x_stabs"]) + len(spec["z_stabs"]) - affected
+
+    c_naive = build_stim_surface_code_circuit(
+        distance, rounds=distance, p=0.002, staggered=False, dead_data_qubits=dead
+    )
+    c_stag = build_stim_surface_code_circuit(
+        distance, rounds=distance, p=0.002, staggered=True, dead_data_qubits=dead
+    )
+    d_naive = len(c_naive.shortest_graphlike_error())
+    d_stag = len(c_stag.shortest_graphlike_error())
 
     return DropoutAudit(
-        distance=distance,
-        physical_qubits=ver["n_physical_qubits"],
+        nominal_distance=distance,
+        active_physical_qubits=active_data + active_stabs,
+        willow_grid_qubits=105,
         dead_data_qubits=dead,
-        active_data_qubits=n_data - len(dead),
-        active_stabilizers=len(spec["x_stabs"]) + len(spec["z_stabs"]) - affected,
+        active_data_qubits=active_data,
+        active_stabilizers=active_stabs,
         affected_stabilizers=affected,
-        naive_parallel_hooks=naive_hooks,
-        staggered_parallel_hooks=0,
-        naive_effective_distance=naive_deff,
-        staggered_effective_distance=distance,
-        estimated_surviving_distance=d_surv,
-        epistemic_grade="VERIFIED_EXACT_CLIFFORD",
+        naive_stim_graphlike_distance=d_naive,
+        staggered_stim_graphlike_distance=d_stag,
+        epistemic_grade="STIM_EXACT_GRAPHLIKE_DISTANCE",
     )
 
 
@@ -301,6 +305,7 @@ def main() -> None:
     # Also test a d=7 single-dropout Stim circuit (dead data qubit 24)
     import pymatching
     circ_drop = build_stim_surface_code_circuit(7, rounds=7, p=0.002, staggered=True, dead_data_qubits=[24])
+    d_drop_exact = len(circ_drop.shortest_graphlike_error())
     dem_drop = circ_drop.detector_error_model(decompose_errors=True)
     m_drop = pymatching.Matching.from_detector_error_model(dem_drop)
     dets, obs = circ_drop.compile_detector_sampler(seed=99).sample(10000, separate_observables=True)
@@ -316,10 +321,11 @@ def main() -> None:
 
     report = {
         "tool": "eml-qec-scheduler",
-        "clifford_and_dropout_audits": audits,
+        "stim_distance_and_dropout_audits": audits,
         "stim_pymatching_benchmark": stim_bench,
         "d7_single_dropout_q24_p002": {
             "dead_data_qubits": [24],
+            "stim_graphlike_distance": d_drop_exact,
             "n_shots": 10000,
             "p_L_staggered_dropout": round(p_l_drop, 6),
         },
@@ -327,11 +333,13 @@ def main() -> None:
     (HERE / "qec_benchmark_results.json").write_text(json.dumps(report, indent=2) + "\n")
 
     print("=== EML-QEC-Scheduler: Stim + PyMatching Full X+Z Circuit-Level Benchmark ===")
+    for au in audits:
+        print(f"  Audit d={au['nominal_distance']} (active={au['active_physical_qubits']}q on {au['willow_grid_qubits']}q grid, dead={au['dead_data_qubits']}): Stim d_staggered={au['staggered_stim_graphlike_distance']} vs d_naive={au['naive_stim_graphlike_distance']}")
     for sw in stim_bench["sweeps"]:
         print(f"  p={sw['p']} ({sw['n_shots']} shots): Staggered Lambda(3->5)={sw['staggered_lambda_3_to_5']}x, Lambda(5->7)={sw['staggered_lambda_5_to_7']}x | Naive Lambda(3->5)={sw['naive_lambda_3_to_5']}x")
         for r in sw["distances"]:
-            print(f"    d={r['distance']} ({r['physical_qubits']}q, {r['rounds']}r): p_L_staggered={r['p_L_staggered']:.6f} vs p_L_naive={r['p_L_naive']:.6f}")
-    print(f"  d=7 single-dropout (dead q24, p=0.002, 10k shots): p_L={p_l_drop:.6f}")
+            print(f"    d={r['distance']} ({r['physical_qubits']}q active, {r['rounds']}r): p_L_staggered={r['p_L_staggered']:.6f} vs p_L_naive={r['p_L_naive']:.6f}")
+    print(f"  d=7 single-dropout (dead q24, Stim d_eff={d_drop_exact}, p=0.002, 10k shots): p_L={p_l_drop:.6f}")
 
 
 if __name__ == "__main__":

@@ -113,7 +113,7 @@ def build_epistemic_ledger() -> dict[str, Any]:
             "id": "C1_LEAN_CORPUS",
             "category": "EML Algebraic, Branch & Operator Proofs",
             "grade": "PROVED_LEAN4",
-            "statement": f"{lean_audit['total_formal_declarations']} Lean 4 declarations across {lean_audit['lean_files_scanned']} modules (incl. EML.F16 & EML.Khovanskii; sorry={lean_audit['sorry_count']}, custom_axioms={lean_audit['custom_axiom_declarations']}).",
+            "statement": f"{lean_audit['total_formal_declarations']} Lean 4 declarations across {lean_audit['lean_files_scanned']} modules (all imported in lean/EML.lean, incl. EML.BilinearKernels, EML.F16, EML.Khovanskii, EML.Laws7; sorry={lean_audit['sorry_count']}, custom_axioms={lean_audit['custom_axiom_declarations']}).",
             "source": "lean/EML/*.lean",
             "verified": lean_audit["lean_clean"] and lean_audit["total_formal_declarations"] > 0,
         },
@@ -168,9 +168,9 @@ def build_epistemic_ledger() -> dict[str, Any]:
         {
             "id": "C8_FAST_BILINEAR_TENSORS",
             "category": "Bet 2: Structured Fast Bilinear Tensor Reductions",
-            "grade": "CERTIFIED_ARB_256B",
-            "statement": f"{n_b2} exact algebraic identities (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24, Sym4 64->44, 3x3@3x3 27->23).",
-            "source": "experiments/exp19_gpu_all_bets_summary.json",
+            "grade": "PROVED_LEAN4",
+            "statement": f"{n_b2} universal commutative-ring identities proved in lean/EML/BilinearKernels.lean (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24, Sym4 64->44, 3x3@3x3 27->23) + C99 (140k) & Icarus Verilog RTL (1,400) checks.",
+            "source": "lean/EML/BilinearKernels.lean",
             "verified": n_b2 >= 5,
         },
         {

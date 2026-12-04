@@ -1,9 +1,9 @@
 {
   "lean_audit": {
-    "lean_files_scanned": 116,
-    "theorems": 3837,
+    "lean_files_scanned": 117,
+    "theorems": 3848,
     "lemmas": 16,
-    "total_formal_declarations": 3853,
+    "total_formal_declarations": 3864,
     "sorry_count": 0,
     "sorry_locations": [],
     "custom_axiom_declarations": 0,
@@ -20,7 +20,7 @@
       "id": "C1_LEAN_CORPUS",
       "category": "EML Algebraic, Branch & Operator Proofs",
       "grade": "PROVED_LEAN4",
-      "statement": "3853 Lean 4 declarations across 116 modules (incl. EML.F16 & EML.Khovanskii; sorry=0, custom_axioms=0).",
+      "statement": "3864 Lean 4 declarations across 117 modules (all imported in lean/EML.lean, incl. EML.BilinearKernels, EML.F16, EML.Khovanskii, EML.Laws7; sorry=0, custom_axioms=0).",
       "source": "lean/EML/*.lean",
       "verified": true
     },
@@ -75,9 +75,9 @@
     {
       "id": "C8_FAST_BILINEAR_TENSORS",
       "category": "Bet 2: Structured Fast Bilinear Tensor Reductions",
-      "grade": "CERTIFIED_ARB_256B",
-      "statement": "11 exact algebraic identities (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24, Sym4 64->44, 3x3@3x3 27->23).",
-      "source": "experiments/exp19_gpu_all_bets_summary.json",
+      "grade": "PROVED_LEAN4",
+      "statement": "11 universal commutative-ring identities proved in lean/EML/BilinearKernels.lean (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24, Sym4 64->44, 3x3@3x3 27->23) + C99 (140k) & Icarus Verilog RTL (1,400) checks.",
+      "source": "lean/EML/BilinearKernels.lean",
       "verified": true
     },
     {
@@ -114,11 +114,11 @@
     }
   ],
   "grade_counts": {
-    "PROVED_LEAN4": 1,
-    "CERTIFIED_ARB_256B": 8,
+    "PROVED_LEAN4": 2,
+    "CERTIFIED_ARB_256B": 7,
     "OPTIMIZED_EMPIRICAL_FLOAT": 1,
     "VERIFIED_EXACT_CLIFFORD": 1,
     "BOUNDED_FINITE_CHECK": 1
   },
-  "seconds": 0.5285
+  "seconds": 0.5015
 }
