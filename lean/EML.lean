@@ -15,6 +15,8 @@ import EML.Laws
 import EML.LawSchemas
 import EML.LawsI
 import EML.LawsISchemas
+import EML.Laws7
+import EML.Laws7Schemas
 import EML.RH
 import EML.FamilyLaws
 import EML.Rational

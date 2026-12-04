@@ -100,6 +100,10 @@ def test_play4_qec_mc_and_e2e_qsvt_attention() -> None:
 def test_play5_lean4_khovanskii_f16_and_ledger() -> None:
     assert (ROOT / "lean" / "EML" / "F16.lean").exists()
     assert (ROOT / "lean" / "EML" / "Khovanskii.lean").exists()
+    # Ensure every top-level module in lean/EML/*.lean is imported by lean/EML.lean
+    eml_root = (ROOT / "lean" / "EML.lean").read_text()
+    for mod_path in sorted((ROOT / "lean" / "EML").glob("*.lean")):
+        assert f"import EML.{mod_path.stem}" in eml_root, f"Missing import EML.{mod_path.stem} in lean/EML.lean"
     audit = LG.audit_lean_codebase()
     assert audit["lean_files_scanned"] >= 116
     assert audit["sorry_count"] == 0
