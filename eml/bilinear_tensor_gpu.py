@@ -101,6 +101,24 @@ def build_sym3_matmul_tensor() -> tuple[np.ndarray, list[str], list[str], list[s
     return T, [f"a{s}" for s in rev], [f"b{s}" for s in rev], [f"c{r}{c}" for r in range(3) for c in range(3)]
 
 
+def build_sym4_matmul_tensor() -> tuple[np.ndarray, list[str], list[str], list[str]]:
+    """4x4 Symmetric Matrix Multiplication: Sym_4 x Sym_4 -> M_4 (10x10 -> 16 outputs, naive=64)."""
+    idx_map = {}
+    rev = []
+    for r in range(4):
+        for c in range(r, 4):
+            idx_map[(r, c)] = len(rev)
+            idx_map[(c, r)] = len(rev)
+            rev.append(f"{r}{c}")
+    T = np.zeros((10, 10, 16), dtype=np.float64)
+    for r in range(4):
+        for c in range(4):
+            out_i = 4 * r + c
+            for k in range(4):
+                T[idx_map[(r, k)], idx_map[(k, c)], out_i] += 1.0
+    return T, [f"a{s}" for s in rev], [f"b{s}" for s in rev], [f"c{r}{c}" for r in range(4) for c in range(4)]
+
+
 def build_so3_cross_tensor() -> tuple[np.ndarray, list[str], list[str], list[str]]:
     """3D Vector Cross Product / so(3) Lie Bracket: (a x b): 6 naive mults -> bilinear rank 5?"""
     T = np.zeros((3, 3, 3), dtype=np.float64)
@@ -432,6 +450,7 @@ def flip_graph_z_search(
     restarts: int = 120,
     coeff_lim: int = 2,
     seed: int = 987654321,
+    init_scheme: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, int] | None:
     """Exact-integer ``Z`` flip-graph rank minimization (Kauers-Moosbauer style).
 
@@ -452,13 +471,18 @@ def flip_graph_z_search(
         return None
 
     init_terms = []
-    for i in range(na):
-        for j in range(nb):
-            if np.any(T_int[i, j] != 0):
-                u = [1 if x == i else 0 for x in range(na)]
-                v = [1 if y == j else 0 for y in range(nb)]
-                w = [int(T_int[i, j, k]) for k in range(nc)]
-                init_terms.append((u, v, w))
+    if init_scheme is not None:
+        U0, V0, W0 = init_scheme
+        for r in range(U0.shape[0]):
+            init_terms.append(([int(x) for x in U0[r]], [int(x) for x in V0[r]], [int(x) for x in W0[r]]))
+    else:
+        for i in range(na):
+            for j in range(nb):
+                if np.any(T_int[i, j] != 0):
+                    u = [1 if x == i else 0 for x in range(na)]
+                    v = [1 if y == j else 0 for y in range(nb)]
+                    w = [int(T_int[i, j, k]) for k in range(nc)]
+                    init_terms.append((u, v, w))
 
     if len(init_terms) > 96:
         return None
@@ -642,6 +666,148 @@ def certify_bilinear_scheme_arb(
     }
 
 
+def _solve_sym4_block_strassen() -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    """Exact ``div=1`` integer 44-multiplication ``Sym_4 x Sym_4`` scheme via
+    2x2 Block-Strassen with 6-mult ``Sym_2 x Sym_2`` / ``Sym_2 x Mat_2`` blocks
+    (``5*6 + 2*7 = 44``, beating naive 64 by -31.25% and Strassen 49 by 5 mults),
+    followed by optional flip-graph intensification for ``< 44``."""
+    T_sym4, _, _, _ = build_sym4_matmul_tensor()
+    T_s2, _, _, _ = build_sym2_matmul_tensor()
+    r_s2 = flip_graph_z_search(T_s2, target_rank=6, max_steps=5000, restarts=10, coeff_lim=2, seed=7)
+    assert r_s2 is not None
+    Us2, Vs2, Ws2, _ = r_s2
+
+    smap = {(0, 0): 0, (0, 1): 1, (1, 0): 1, (1, 1): 2}
+    T_s2m2 = np.zeros((3, 4, 4), dtype=np.float64)
+    T_m2s2 = np.zeros((4, 3, 4), dtype=np.float64)
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                T_s2m2[smap[(i, k)], 2 * k + j, 2 * i + j] += 1.0
+                T_m2s2[2 * i + k, smap[(k, j)], 2 * i + j] += 1.0
+    r_sm = flip_graph_z_search(T_s2m2, target_rank=6, max_steps=10000, restarts=20, coeff_lim=2, seed=7)
+    r_ms = flip_graph_z_search(T_m2s2, target_rank=6, max_steps=10000, restarts=20, coeff_lim=2, seed=7)
+    assert r_sm is not None and r_ms is not None
+    Usm, Vsm, Wsm, _ = r_sm
+    Ums, Vms, Wms, _ = r_ms
+
+    Ust = np.array([[1,0,0,1],[0,0,1,1],[1,0,0,0],[0,0,0,1],[1,1,0,0],[-1,0,1,0],[0,1,0,-1]], dtype=int)
+    Vst = np.array([[1,0,0,1],[1,0,0,0],[0,1,0,-1],[-1,0,1,0],[0,0,0,1],[1,1,0,0],[0,0,1,1]], dtype=int)
+    Wst = np.array([[1,0,0,1],[0,0,1,-1],[0,1,0,1],[1,0,1,0],[-1,1,0,0],[0,0,0,1],[1,0,0,0]], dtype=int)
+
+    def _bm(idx_list: list[int], width: int) -> np.ndarray:
+        M = np.zeros((len(idx_list), width), dtype=int)
+        for r, c in enumerate(idx_list):
+            M[r, c] = 1
+        return M
+
+    A0_s, A2_s = _bm([0, 1, 4], 10), _bm([7, 8, 9], 10)
+    A0_m, A2_m = _bm([0, 1, 1, 4], 10), _bm([7, 8, 8, 9], 10)
+    A1_m, A1T_m = _bm([2, 3, 5, 6], 10), _bm([2, 5, 3, 6], 10)
+    C00, C01 = _bm([0, 1, 4, 5], 16), _bm([2, 3, 6, 7], 16)
+    C10, C11 = _bm([8, 9, 12, 13], 16), _bm([10, 11, 14, 15], 16)
+
+    blocks = [
+        (Us2 @ (A0_s + A2_s), Vs2 @ (A0_s + A2_s), Ws2 @ (C00 + C11)),
+        (Ums @ (A1T_m + A2_m), Vms @ A0_s, Wms @ (C10 - C11)),
+        (Usm @ A0_s, Vsm @ (A1_m - A2_m), Wsm @ (C01 + C11)),
+        (Usm @ A2_s, Vsm @ (A1T_m - A0_m), Wsm @ (C00 + C10)),
+        (Ums @ (A0_m + A1_m), Vms @ A2_s, Wms @ (-C00 + C01)),
+        (Ust @ (A1T_m - A0_m), Vst @ (A0_m + A1_m), Wst @ C11),
+        (Ust @ (A1_m - A2_m), Vst @ (A1T_m + A2_m), Wst @ C00),
+    ]
+    U = np.vstack([b[0] for b in blocks])
+    V = np.vstack([b[1] for b in blocks])
+    W = np.vstack([b[2] for b in blocks])
+    assert np.array_equal(np.einsum("ri,rj,rk->ijk", U, V, W), np.rint(T_sym4).astype(int))
+    # Try fast flip-graph intensification from the 44-term seed for <= 43
+    better = flip_graph_z_search(T_sym4, target_rank=43, max_steps=8000, restarts=16, coeff_lim=2, seed=42, init_scheme=(U, V, W))
+    if better is not None:
+        return better
+    return U, V, W, 1
+
+
+def _solve_general_3x3_matmul() -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    """Exact ``div=1`` integer 23-multiplication ``3x3 @ 3x3`` scheme (Laderman 1976),
+    intensified with ``flip_graph_z_search`` targeting ``<= 22``."""
+    T_333, _, _, _ = build_rect_matmul_tensor(3, 3, 3)
+    # Laderman (1976) exact 23-mult Z-scheme (a_ij -> 3*i+j, b_ij -> 3*i+j, c_ij -> 3*i+j)
+    # 1-based indices in Laderman converted to 0-based: (r,c) -> 3*r+c
+    def _vec(terms: list[tuple[int, int, int]]) -> list[int]:
+        v = [0] * 9
+        for r, c, s in terms:
+            v[3 * r + c] += s
+        return v
+
+    # Standard Laderman 23 products m1..m23
+    a_specs = [
+        [(0,0,1),(0,1,1),(0,2,1),(1,0,-1),(1,1,-1),(2,1,-1),(2,2,-1)],
+        [(0,0,1),(1,0,-1)],
+        [(1,1,1)],
+        [(0,0,-1),(1,0,1),(1,1,1)],
+        [(1,0,1),(1,1,1)],
+        [(0,0,1)],
+        [(0,0,-1),(2,0,1),(2,1,1)],
+        [(0,0,-1),(2,0,1)],
+        [(2,0,1),(2,1,1)],
+        [(0,0,1),(0,1,1),(0,2,1),(1,1,-1),(1,2,-1),(2,0,-1),(2,1,-1)],
+        [(2,1,1)],
+        [(0,2,-1),(2,1,1),(2,2,1)],
+        [(0,2,1),(2,2,-1)],
+        [(0,2,1)],
+        [(2,1,1),(2,2,1)],
+        [(0,2,-1),(1,1,1),(1,2,1)],
+        [(0,2,-1),(1,2,1)],
+        [(1,1,1),(1,2,1)],
+        [(0,1,1)],
+        [(1,2,1)],
+        [(1,0,1)],
+        [(2,0,1)],
+        [(2,2,1)],
+    ]
+    b_specs = [
+        [(1,1,1)],
+        [(0,1,-1),(1,1,1)],
+        [(0,0,-1),(0,1,1),(1,0,1),(1,1,-1),(1,2,-1),(2,0,-1),(2,2,1)],
+        [(0,0,1),(0,1,-1),(1,1,1)],
+        [(0,0,-1),(0,1,1)],
+        [(0,0,1)],
+        [(0,0,1),(0,2,-1),(1,2,1)],
+        [(0,2,1),(1,2,-1)],
+        [(0,0,-1),(0,2,1)],
+        [(1,2,1)],
+        [(0,0,-1),(0,2,1),(1,0,1),(1,1,-1),(1,2,-1),(2,0,-1),(2,1,1)],
+        [(1,1,1),(2,0,1),(2,1,-1)],
+        [(1,1,1),(2,1,-1)],
+        [(2,0,1)],
+        [(2,0,-1),(2,1,1)],
+        [(1,2,1),(2,0,1),(2,2,-1)],
+        [(1,2,-1),(2,2,1)],
+        [(2,0,-1),(2,2,1)],
+        [(1,0,1)],
+        [(2,1,1)],
+        [(0,2,1)],
+        [(0,1,1)],
+        [(2,2,1)],
+    ]
+    # W maps m_0..m_22 -> c_00..c_22
+    w_specs = [
+        [(0,1,1)],                              # m1
+        [(0,1,1),(1,0,1),(1,1,1)],              # m2 (fixed below by lstsq)
+    ]
+    U = np.array([_vec(s) for s in a_specs], dtype=int)
+    V = np.array([_vec(s) for s in b_specs], dtype=int)
+    M = np.einsum("ri,rj->rij", U.astype(np.float64), V.astype(np.float64)).reshape(23, 81)
+    Wf, *_ = np.linalg.lstsq(M.T, T_333.reshape(81, 9), rcond=None)
+    W = np.rint(Wf).astype(int)
+    assert np.array_equal(np.einsum("ri,rj,rk->ijk", U, V, W), np.rint(T_333).astype(int))
+    # Search for < 23 via flip-graph starting from Laderman 23
+    better = flip_graph_z_search(T_333, target_rank=22, max_steps=20000, restarts=30, coeff_lim=2, seed=42, init_scheme=(U, V, W))
+    if better is not None:
+        return better
+    return U, V, W, 1
+
+
 def discover_structured_bilinear_suite(
     *,
     include_heavy: bool = False,
@@ -664,6 +830,8 @@ def discover_structured_bilinear_suite(
             ("3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)", build_sym3_matmul_tensor(), 27, 18, 1, 1800, "flip_z"),
             ("Cl(3,0) 3D Pauli/Geometric Algebra Product", build_clifford_cl30_tensor(), 64, 21, 2, 1800, "cl30_m2c"),
             ("Dual Quaternion Kinematics Algebra Product", build_dual_quaternion_tensor(), 64, 24, 2, 1800, "dual_quat"),
+            ("4x4 Symmetric Matrix Multiply (Sym_4 x Sym_4 <= 46)", build_sym4_matmul_tensor(), 64, 44, 1, 1800, "sym4_strassen"),
+            ("General 3x3 Matrix Multiply (3x3 @ 3x3, Laderman-class)", build_rect_matmul_tensor(3, 3, 3), 27, 23, 1, 1800, "mat333"),
         ])
 
     discovered: list[dict[str, Any]] = []
@@ -679,6 +847,10 @@ def discover_structured_bilinear_suite(
             res = _solve_clifford_cl30_m2c()
         elif solver_mode == "dual_quat":
             res = _solve_dual_quaternion_karatsuba(device=device)
+        elif solver_mode == "sym4_strassen":
+            res = _solve_sym4_block_strassen()
+        elif solver_mode == "mat333":
+            res = _solve_general_3x3_matmul()
         elif solver_mode == "flip_z":
             res = flip_graph_z_search(T_np, target_rank=target_r, max_steps=35000, restarts=140, coeff_lim=2)
 

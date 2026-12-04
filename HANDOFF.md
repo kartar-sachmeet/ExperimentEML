@@ -1,6 +1,38 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-04: Exp 21 Executed (All 5 Ranked Plays Complete) & Next Agent Roadmap
+## Latest, 2026-12-04 (v1.0.1 + Plays 0, 1, 2 Complete): 23/23 Arb Quantum Speedups (n=3..6), 11/11 Bet-2 Bilinear Records (`Sym_4` 44 mults) & Live Icarus Verilog RTL Simulation
+
+### 1. Immediate Workspace, Verification & Infra State (Start Here)
+- **Release & Products (`v1.0.1`, Zenodo DOI `10.5281/zenodo.24827580`):**
+  - Five standalone, runnable real-world product packages live in `EML-based Products/` (`eml-integrators`, `eml-fast-bilinear`, `eml-certify`, `eml-qec-scheduler`, `eml-quantum-circuits`), all verified via `.venv/bin/python "EML-based Products/verify_all_products.py"`.
+  - GitHub (`origin`) + Radicle (`rad:z4Mra8zTE9Yt5jdhz9M8hjpkGnypT`) + Live Atlas (`https://eml-atlas.exe.xyz`) synced with the latest commits.
+- **Verified Checks (All Passing):**
+  - **Pipeline:** `.venv/bin/python -u experiments/exp21_next_plays.py` → exit `0` (`11/11` Bet-2 schemes, `23` Arb-certified quantum speedups, `0` remaining `C6` float-only classes).
+  - **Live Verilog-2001 RTL Simulation (`iverilog 13.0` via `nix shell nixpkgs#iverilog`):** `RTL_VERIFY_OK modules=11 total_scalar_checks=1400` + C99 parity `C99_VERIFY_OK total_scalar_checks=140000` (`gcc -O2 -std=c99`).
+  - **Lean 4 (`lake v4.19.0` at `~/.elan/bin/lake`):** `116` `.lean` files, **`3,853` formal declarations (`3,837` theorems + `16` lemmas), `sorry=0`, custom axioms `=0`**.
+  - **Python Test Suite:** `38 passed` across `test_next_plays.py`, `test_monogate_inspirations.py`, `test_all_four_bets.py`, `test_unnamed_quantum_discovery.py`, `test_atlas_server.py`, `test_discover_new_math.py`, `test_algo_discovery.py`, `test_notation_predictor.py`, `test_frontiers.py`.
+  - **Products End-to-End:** `EML-based Products/verify_all_products.py` → all 5 products verified.
+  - **RunPod:** All pods (`bgvp95g1ydrgq3`, `u84lvt44rg70qm`) `EXITED` ($0 active GPU spend).
+
+### 2. Newly Completed in Plays 0, 1, and 2 (Building on `exp21`)
+1. **Play 0 (Housekeeping, v1.0.1 Release & 5 Products):**
+   - Shipped `EML-based Products/` (5 verified standalone packages), minted Zenodo DOI `10.5281/zenodo.24827580`, refreshed `HANDOFF.md`, synced Radicle (`rad`), and redeployed live Atlas (`https://eml-atlas.exe.xyz`).
+2. **Play 1 (100% Closure of `n=3, 4` Quantum Speedups + New `n=5, 6` `2.0x` Speedups):**
+   - Closed **all 9 remaining** float-only `n=3, 4` classes (`(~x0)&(x1^x2)`, `(x0^x1)|x2`, `(x0==x1)&(x0!=x2)`, `(x0^x1)&x2`, `(~(x0^x1))&x2`, `x0^(x1&(x2^x3))` `2.0x`, `((x0^x1)&x2)^x3` `2.0x`, `x0|((x1^x2)&x3)` `1.333x`, and `NAE_4` `1.333x`) via exact Hadamard/CMatrix constructions in `eml/unnamed_quantum_discovery.py` (`1e-66` to `1e-63` in 256-bit Arb).
+   - Added **5 new `n=5` and `n=6`** exact 256-bit Arb certified speedups (`n5: ((x0^x1)|(x2^x3))^x4`, `n5: (x0^x1)&(x2^x3)&x4`, `n6: (x0^x1)&(x2^x3)&(x4^x5)` **`2.0x`**, `n6: (x0^x1)|(x2^x3)|(x4^x5)` **`2.0x`**, `n6: ((x0^x1)&(x2^x3))|(x4^x5)` **`2.0x`**) + exported `exact_n6_2x_speedup.qasm` in `eml-quantum-circuits`.
+   - Total exact zero-error quantum speedups certified in 256-bit Arb: **`23`** (`11/11` `n=3`, `6/6` `n=4`, `3` `n=5`, `3` `n=6`), reducing `C6_UNNAMED_QUANTUM_FLOAT` to **`0`**.
+3. **Play 2 (`Sym_4 × Sym_4` 44-Mult Record, `3×3 @ 3×3` Laderman-Class + Live Icarus Verilog RTL Simulation):**
+   - Discovered & 256-bit Arb certified **`Sym_4 × Sym_4`: `64 → 44` multiplications** (`-31.25%`, `div=1` exact integer via 2×2 Block-Strassen with `Sym_2 × Sym_2` & `Sym_2 × Mat_2` rank-6 blocks, Arb `1.36e-64` — beats Strassen `49` by 5 mults and beats target `<= 46` by 2 mults).
+   - Certified **General `3×3 @ 3×3`: `27 → 23` multiplications** (`-14.81%`, `div=1` Laderman-class exact integer, Arb `1.86e-69`); flip-graph search targeting `< 23` did not find rank 22 within our budget (honestly recorded as open under `TRUST_BOUNDARY.md`).
+   - Upgraded `generated_hw/tb_all_kernels.v` from a stub to a full cycle-accurate Verilog-2001 testbench instantiating all **11** RTL modules (`sym4_matmul_44mult.v` and `mat333_23mult.v` added) and verified live with **Icarus Verilog 13.0** (`RTL_VERIFY_OK modules=11 total_scalar_checks=1400`) alongside C99 parity (`C99_VERIFY_OK total_scalar_checks=140000`).
+
+### 3. Remaining Open Plays for Future Sessions
+- **Play 3 (Symbolic Radicals):** High-precision `mpmath.pslq` (80–200 digits) minimal-polynomial closure for `EML-5S`, `EML-6S`, and `EML-O6-9S` weights (matching `EML-4S` `CardanoCubic` closure), plus search for a 7–8 stage Order-6 or compact Order-8 scheme.
+- **Play 4 (Formal Proof Frontier in Lean 4):** Extend `lean/EML/F16.lean` to recursive AST/DAG compiler soundness (`compile_f16_sound`), and extend `lean/EML/Khovanskii.lean` to explicit Pfaffian chain theorems matching the 6 systems in `eml/khovanskii.py` plus algebraic order-condition verification for `EML-4S`.
+
+---
+
+## Previous, 2026-12-04: Exp 21 Executed (All 5 Ranked Plays Complete) & Next Agent Roadmap
 
 ### 1. Immediate Workspace, Verification & Infra State (Start Here)
 - **Git Working Tree (UNCOMMITTED on top of `d4b425a`):**

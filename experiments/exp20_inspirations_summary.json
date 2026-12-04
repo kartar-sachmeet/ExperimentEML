@@ -83,7 +83,7 @@
         "mitigation": "Certify algebraically on unit circle z = e^{ix} via Laurent polynomial zero bound (deg <= N -> N+1 probes)."
       }
     ],
-    "seconds": 0.8719
+    "seconds": 1.4256
   },
   "f16_compression": {
     "f16_census": {
@@ -229,12 +229,12 @@
     ],
     "max_saving_pct": 79.2,
     "all_arb_256b_passed": true,
-    "seconds": 0.0242
+    "seconds": 0.042
   },
   "hardware_codegen": {
     "c99_header": "generated_hw/fast_bilinear_kernels.h",
     "c99_compiled_and_passed": true,
-    "c99_test_output": "C99_VERIFY_OK total_scalar_checks=90000",
+    "c99_test_output": "C99_VERIFY_OK total_scalar_checks=140000",
     "verilog_rtl_files": [
       "generated_hw/cl20_7mult.v",
       "generated_hw/sym2_matmul_6mult.v",
@@ -244,9 +244,13 @@
       "generated_hw/rect232_matmul_11mult.v",
       "generated_hw/sym3_matmul_18mult.v",
       "generated_hw/cl30_21mult.v",
-      "generated_hw/dual_quat_24mult.v"
+      "generated_hw/dual_quat_24mult.v",
+      "generated_hw/sym4_matmul_44mult.v",
+      "generated_hw/mat333_23mult.v"
     ],
     "verilog_testbench": "generated_hw/tb_all_kernels.v",
+    "verilog_rtl_simulated": false,
+    "verilog_sim_output": "",
     "kernels": [
       {
         "kernel": "cl20_7mult",
@@ -328,9 +332,27 @@
         "multiplier_saving_pct": 62.5,
         "verilog_file": "generated_hw/dual_quat_24mult.v",
         "divisor": 2
+      },
+      {
+        "kernel": "sym4_matmul_44mult",
+        "algebra": "4x4 Symmetric Matrix Multiply (Sym_4 x Sym_4 <= 46)",
+        "naive_multipliers": 64,
+        "rtl_multipliers": 44,
+        "multiplier_saving_pct": 31.25,
+        "verilog_file": "generated_hw/sym4_matmul_44mult.v",
+        "divisor": 1
+      },
+      {
+        "kernel": "mat333_23mult",
+        "algebra": "General 3x3 Matrix Multiply (3x3 @ 3x3, Laderman-class)",
+        "naive_multipliers": 27,
+        "rtl_multipliers": 23,
+        "multiplier_saving_pct": 14.81,
+        "verilog_file": "generated_hw/mat333_23mult.v",
+        "divisor": 1
       }
     ],
-    "seconds": 0.3984
+    "seconds": 0.9978
   },
-  "seconds": 1.295
+  "seconds": 2.466
 }

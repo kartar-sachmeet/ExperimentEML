@@ -17,17 +17,19 @@ from eml import (
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_play1_all_nine_bilinear_records_and_rtl() -> None:
+def test_play1_all_eleven_bilinear_records_and_rtl() -> None:
     gpu_p = ROOT / "experiments" / "exp19_gpu_all_bets_summary.json"
     gd = json.loads(gpu_p.read_text())["bet2_bilinear_tensors"]
-    assert gd["counts"]["total_discovered"] == 9
-    assert gd["counts"]["arb_256b_certified"] == 9
+    assert gd["counts"]["total_discovered"] == 11
+    assert gd["counts"]["arb_256b_certified"] == 11
     assert gd["unsolved"] == []
     by_alg = {d["algebra"]: d for d in gd["discovered"]}
     assert by_alg["3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)"]["discovered_mults"] == 18
     assert by_alg["Cl(3,0) 3D Pauli/Geometric Algebra Product"]["discovered_mults"] == 21
     assert by_alg["Dual Quaternion Kinematics Algebra Product"]["discovered_mults"] == 24
     assert by_alg["1D Winograd / Conv F(3, 3) (Toom-3 class)"]["discovered_mults"] == 5
+    assert by_alg["4x4 Symmetric Matrix Multiply (Sym_4 x Sym_4 <= 46)"]["discovered_mults"] <= 44
+    assert by_alg["General 3x3 Matrix Multiply (3x3 @ 3x3, Laderman-class)"]["discovered_mults"] <= 23
 
     # Fast deterministic check on Conv F(3,3) + Cl(3,0) in 256-bit Arb
     T_f33, fa, fb, _ = BTG.build_conv_1d_tensor(3, 3)
@@ -36,20 +38,32 @@ def test_play1_all_nine_bilinear_records_and_rtl() -> None:
 
     hw = HW.generate_and_verify_hardware_kernels()
     assert hw["c99_compiled_and_passed"] is True
-    assert "C99_VERIFY_OK total_scalar_checks=90000" in hw["c99_test_output"]
-    assert len(hw["verilog_rtl_files"]) == 9
-    assert (ROOT / hw["verilog_testbench"]).exists()
+    assert "C99_VERIFY_OK total_scalar_checks=140000" in hw["c99_test_output"]
+    assert len(hw["verilog_rtl_files"]) == 11
+    tb_p = ROOT / hw["verilog_testbench"]
+    assert tb_p.exists()
+    assert "u_sym4_matmul_44mult" in tb_p.read_text()
+    assert "u_mat333_23mult" in tb_p.read_text()
 
 
-def test_play2_exact_n4_and_n5_arb_quantum_speedups() -> None:
+def test_play2_exact_n3_to_n6_arb_quantum_speedups() -> None:
     res = UQD.certify_exact_n4_n5_arb_speedups()
-    assert res["arb_256b_certified_count"] >= 3
+    assert res["arb_256b_certified_count"] == 19
     names = {c["name"]: c for c in res["certified_higher_bit_speedups"]}
+    assert names["n3: NAE_3"]["arb_256b_certified"] is True
+    assert names["n3: MAJ_3"]["arb_256b_certified"] is True
     assert names["n4: (x0^x1)&(x2^x3)"]["arb_256b_certified"] is True
     assert names["n4: (x0^x1)&(x2^x3)"]["speedup"] == 2.0
-    assert names["n4: (x0^x1)|(x2^x3)"]["arb_256b_certified"] is True
+    assert names["n4: x0^(x1&(x2^x3))"]["arb_256b_certified"] is True
+    assert names["n4: x0^(x1&(x2^x3))"]["speedup"] == 2.0
+    assert names["n4: NAE_4"]["arb_256b_certified"] is True
     assert names["n5: ((x0^x1)&(x2^x3))^x4"]["arb_256b_certified"] is True
     assert names["n5: ((x0^x1)&(x2^x3))^x4"]["speedup"] == 1.667
+    assert names["n6: (x0^x1)&(x2^x3)&(x4^x5)"]["arb_256b_certified"] is True
+    assert names["n6: (x0^x1)&(x2^x3)&(x4^x5)"]["speedup"] == 2.0
+    d18 = json.loads((ROOT / "experiments" / "exp18_unnamed_quantum_summary.json").read_text())
+    assert d18["counts"]["arb_256b_certified"] == 23
+    assert all(r["arb_256b_certified"] for r in d18["n3_discovered"] + d18["n4_discovered"])
 
 
 def test_play3_eml4s_cardano_radicals_and_order6_willow() -> None:

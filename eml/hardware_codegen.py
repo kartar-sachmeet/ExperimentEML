@@ -211,6 +211,8 @@ def generate_and_verify_hardware_kernels() -> dict[str, Any]:
         "3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)": ("sym3_matmul_18mult", BTG.build_sym3_matmul_tensor()),
         "Cl(3,0) 3D Pauli/Geometric Algebra Product": ("cl30_21mult", BTG.build_clifford_cl30_tensor()),
         "Dual Quaternion Kinematics Algebra Product": ("dual_quat_24mult", BTG.build_dual_quaternion_tensor()),
+        "4x4 Symmetric Matrix Multiply (Sym_4 x Sym_4 <= 46)": ("sym4_matmul_44mult", BTG.build_sym4_matmul_tensor()),
+        "General 3x3 Matrix Multiply (3x3 @ 3x3, Laderman-class)": ("mat333_23mult", BTG.build_rect_matmul_tensor(3, 3, 3)),
     }
 
     c_funcs: list[str] = [
@@ -223,6 +225,20 @@ def generate_and_verify_hardware_kernels() -> dict[str, Any]:
     verilog_files: list[str] = []
     kernel_specs: list[dict[str, Any]] = []
     test_cases_c: list[str] = []
+
+    # Also build real cycle-accurate Verilog-2001 testbench instantiating every module
+    tb_decls: list[str] = []
+    tb_insts: list[str] = []
+    tb_checks: list[str] = []
+    tb_rng = np.random.default_rng(1337)
+    tb_trials_per_kernel = 20
+    tb_total_scalar_checks = 0
+
+    def _v_lit64(val: int) -> str:
+        return f"-64'sd{-val}" if val < 0 else f"64'sd{val}"
+
+    def _v_lit32(val: int) -> str:
+        return f"-32'sd{-val}" if val < 0 else f"32'sd{val}"
 
     for item in b2_list:
         alg = item["algebra"]
@@ -258,6 +274,35 @@ def generate_and_verify_hardware_kernels() -> dict[str, Any]:
         v_path = HW_DIR / f"{fn_name}.v"
         v_path.write_text(_emit_verilog_module(fn_name, na, nb, nc, U, V, W, div))
         verilog_files.append(str(v_path.relative_to(ROOT)))
+
+        # Emit Verilog testbench wires, instance & cycle-accurate golden checks
+        tb_decls.append("    " + " ".join(f"reg signed [31:0] a{i}_{fn_name} = 0;" for i in range(na)))
+        tb_decls.append("    " + " ".join(f"reg signed [31:0] b{j}_{fn_name} = 0;" for j in range(nb)))
+        tb_decls.append("    " + " ".join(f"wire signed [63:0] out{k}_{fn_name};" for k in range(nc)))
+        port_map = (
+            [".clk(clk)"]
+            + [f".a{i}(a{i}_{fn_name})" for i in range(na)]
+            + [f".b{j}(b{j}_{fn_name})" for j in range(nb)]
+            + [f".out{k}(out{k}_{fn_name})" for k in range(nc)]
+        )
+        tb_insts.append(f"    {fn_name} u_{fn_name} ({', '.join(port_map)});")
+        T_int = np.rint(T_np).astype(np.int64)
+        for tr in range(tb_trials_per_kernel):
+            av = tb_rng.integers(-500, 501, size=na, dtype=np.int64) * int(div)
+            bv = tb_rng.integers(-500, 501, size=nb, dtype=np.int64) * int(div)
+            ev = np.einsum("ijk,i,j->k", T_int, av, bv)
+            assigns = " ".join(f"a{i}_{fn_name} = {_v_lit32(int(av[i]))};" for i in range(na))
+            assigns += " " + " ".join(f"b{j}_{fn_name} = {_v_lit32(int(bv[j]))};" for j in range(nb))
+            tb_checks.append(f"        {assigns}")
+            tb_checks.append("        @(posedge clk); #1;")
+            for k in range(nc):
+                exp_v = int(ev[k])
+                tb_checks.append(
+                    f'        if (out{k}_{fn_name} !== {_v_lit64(exp_v)}) begin '
+                    f'$display("RTL_MISMATCH kernel={fn_name} trial={tr} k={k} got=%0d exp=%0d", out{k}_{fn_name}, {_v_lit64(exp_v)}); '
+                    f'$finish(1); end'
+                )
+            tb_total_scalar_checks += nc
 
         test_cases_c.append(f"""
     for (int trial = 0; trial < 2000; trial++) {{
@@ -335,20 +380,38 @@ int main(void) {{
         c99_output = proc.stdout.strip()
         gcc_verified = "C99_VERIFY_OK" in c99_output
 
-    # Generate Verilog-2001 testbench for RTL co-simulation (ready for iverilog / verilator)
+    # Generate real cycle-accurate Verilog-2001 testbench instantiating all modules
     tb_lines = [
         "`timescale 1ns/1ps",
         "module tb_all_kernels;",
         "    reg clk = 0;",
         "    always #5 clk = ~clk;",
+        *tb_decls,
+        *tb_insts,
         "    initial begin",
-        f'        $display("VERILOG_TB_READY modules={len(verilog_files)}");',
-        "        #20 $finish;",
+        "        #2;",
+        *tb_checks,
+        f'        $display("RTL_VERIFY_OK modules={len(verilog_files)} total_scalar_checks={tb_total_scalar_checks}");',
+        "        $finish;",
         "    end",
         "endmodule",
     ]
     tb_path = HW_DIR / "tb_all_kernels.v"
     tb_path.write_text("\n".join(tb_lines) + "\n")
+
+    iverilog = shutil.which("iverilog")
+    vvp = shutil.which("vvp")
+    rtl_simulated = False
+    rtl_sim_output = ""
+    if iverilog and vvp and verilog_files:
+        vvp_bin = HW_DIR / "tb_all_kernels.vvp"
+        v_srcs = [str(ROOT / vf) for vf in verilog_files] + [str(tb_path)]
+        subprocess.run([iverilog, "-g2001", "-o", str(vvp_bin), *v_srcs], check=True)
+        sim_proc = subprocess.run([vvp, str(vvp_bin)], capture_output=True, text=True, check=True)
+        rtl_sim_output = sim_proc.stdout.strip()
+        rtl_simulated = "RTL_VERIFY_OK" in rtl_sim_output
+        if vvp_bin.exists():
+            vvp_bin.unlink()
 
     return {
         "c99_header": str(hdr_path.relative_to(ROOT)),
@@ -356,6 +419,8 @@ int main(void) {{
         "c99_test_output": c99_output,
         "verilog_rtl_files": verilog_files,
         "verilog_testbench": str(tb_path.relative_to(ROOT)),
+        "verilog_rtl_simulated": rtl_simulated,
+        "verilog_sim_output": rtl_sim_output,
         "kernels": kernel_specs,
         "seconds": round(time.time() - t0, 4),
     }

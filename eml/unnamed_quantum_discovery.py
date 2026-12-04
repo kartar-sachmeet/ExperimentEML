@@ -533,9 +533,10 @@ def verify_exact_cmatrix_quantum_query(
 
 
 def certify_exact_n4_n5_arb_speedups() -> dict[str, Any]:
-    """Certify exact closed-form Hadamard/Givens zero-error quantum query speedups for
-    ``n=4`` (``Q_E=2 < D=4``, ``2.0x``) and ``n=5`` (``Q_E=3 < D=5``, ``1.667x``) in 256-bit Arb,
-    plus compile them to native Willow 105-qubit ``{PhasedXZ, CZ}`` OpenQASM 3."""
+    """Certify exact closed-form Hadamard/CMatrix zero-error quantum query speedups for
+    all remaining ``n=3`` (``1.5x``) and ``n=4`` (``2.0x`` / ``1.333x``) classes plus
+    ``n=5`` (``Q_E=3 < D=5``, ``1.667x``) and ``n=6`` (``Q_E=3 < D=6``, ``2.0x``) in
+    256-bit Arb, and compile them to native Willow 105-qubit ``{PhasedXZ, CZ}`` OpenQASM 3."""
     from eml import willow_105 as W105
 
     t0 = time.time()
@@ -545,7 +546,70 @@ def certify_exact_n4_n5_arb_speedups() -> dict[str, Any]:
 
     certified: list[dict[str, Any]] = []
 
-    # 1. n=4 (x0^x1)&(x2^x3), dim=5, Q_E=2 < D=4 (2.0x)
+    # --- n=3 exact CMatrix speedups (Q_E=2 < D=3, 1.5x) ---
+    tt_nae3 = tuple(0 if ((x & 1) == ((x >> 1) & 1) == ((x >> 2) & 1)) else 1 for x in range(8))
+    p0_nae3 = [INV_S2, INV_S2, Z0, Z0]
+    U_nae3 = [
+        [HALF, HALF, INV_S2, Z0],
+        [Z0, Z0, Z0, P1],
+        [HALF, HALF, -INV_S2, Z0],
+        [INV_S2, -INV_S2, Z0, Z0],
+    ]
+    c_nae3 = verify_exact_cmatrix_quantum_query(tt_nae3, 3, 4, p0_nae3, [U_nae3])
+
+    tt_maj3 = tuple(1 if (((x & 1) + ((x >> 1) & 1) + ((x >> 2) & 1)) >= 2) else 0 for x in range(8))
+    p0_maj3 = [INV_S2, INV_S2, Z0, Z0, Z0]
+    U_maj3 = [
+        [HALF, HALF, INV_S2, Z0, Z0],
+        [Z0, Z0, Z0, Z0, P1],
+        [HALF, -HALF, Z0, INV_S2, Z0],
+        [HALF, HALF, -INV_S2, Z0, Z0],
+        [HALF, -HALF, Z0, -INV_S2, Z0],
+    ]
+    c_maj3 = verify_exact_cmatrix_quantum_query(tt_maj3, 3, 5, p0_maj3, [U_maj3])
+
+    # Remaining 5 previously float-only n=3 classes (closing 11/11 n=3 classes to Arb-256b)
+    tt_3_1 = tuple((1 - ((x >> 0) & 1)) & (((x >> 1) ^ (x >> 2)) & 1) for x in range(8))
+    p0_3_1 = [Z0, INV_S2, INV_S2, Z0, Z0]
+    U0_3_1 = [
+        [Z0, HALF, -HALF, Z0, INV_S2],
+        [P1, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0],
+        [Z0, INV_S2, INV_S2, Z0, Z0],
+        [Z0, HALF, -HALF, Z0, -INV_S2],
+    ]
+    c_3_1 = verify_exact_cmatrix_quantum_query(tt_3_1, 3, 5, p0_3_1, [U0_3_1])
+
+    tt_3_2 = tuple((((x >> 0) ^ (x >> 1)) & 1) | ((x >> 2) & 1) for x in range(8))
+    p0_3_2 = [INV_S2, INV_S2, Z0, Z0, Z0]
+    U0_3_2 = [
+        [Z0, Z0, P1, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0],
+        [HALF, HALF, Z0, Z0, INV_S2],
+        [INV_S2, -INV_S2, Z0, Z0, Z0],
+        [HALF, HALF, Z0, Z0, -INV_S2],
+    ]
+    c_3_2 = verify_exact_cmatrix_quantum_query(tt_3_2, 3, 5, p0_3_2, [U0_3_2])
+
+    tt_3_3 = tuple((1 - (((x >> 0) ^ (x >> 1)) & 1)) & (((x >> 0) ^ (x >> 2)) & 1) for x in range(8))
+    c_3_3 = verify_exact_cmatrix_quantum_query(tt_3_3, 3, 4, p0_nae3, [U_nae3])
+
+    tt_3_4 = tuple((((x >> 0) ^ (x >> 1)) & 1) & ((x >> 2) & 1) for x in range(8))
+    p0_3_4 = [INV_S2, INV_S2, Z0, Z0, Z0]
+    U0_3_4 = [
+        [Z0, Z0, P1, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0],
+        [HALF, -HALF, Z0, Z0, INV_S2],
+        [INV_S2, INV_S2, Z0, Z0, Z0],
+        [HALF, -HALF, Z0, Z0, -INV_S2],
+    ]
+    c_3_4 = verify_exact_cmatrix_quantum_query(tt_3_4, 3, 5, p0_3_4, [U0_3_4])
+
+    tt_3_5 = tuple((1 - (((x >> 0) ^ (x >> 1)) & 1)) & ((x >> 2) & 1) for x in range(8))
+    c_3_5 = verify_exact_cmatrix_quantum_query(tt_3_5, 3, 5, p0_3_2, [U0_3_2])
+
+    # --- n=4 exact CMatrix speedups (closing 6/6 n=4 classes to Arb-256b) ---
+    # 1. n=4 (x0^x1)&(x2^x3) & (x0^x1)|(x2^x3), dim=5, Q_E=2 < D=4 (2.0x)
     tt_4_and = tuple((((x >> 0) ^ (x >> 1)) & 1) & (((x >> 2) ^ (x >> 3)) & 1) for x in range(16))
     p0_40 = [Z0, Z0, INV_S2, INV_S2, Z0]
     U0_40 = [
@@ -556,21 +620,80 @@ def certify_exact_n4_n5_arb_speedups() -> dict[str, Any]:
         [Z0, Z0, INV_S2, INV_S2, Z0],
     ]
     c_40 = verify_exact_cmatrix_quantum_query(tt_4_and, 4, 5, p0_40, [U0_40])
-    # Also n=4 (x0^x1)|(x2^x3) swaps |2>+|3> and |2>-|3> via p0 = (|2> - |3>)/sqrt(2)!
     tt_4_or = tuple((((x >> 0) ^ (x >> 1)) & 1) | (((x >> 2) ^ (x >> 3)) & 1) for x in range(16))
     p0_41 = [Z0, Z0, INV_S2, -INV_S2, Z0]
     c_41 = verify_exact_cmatrix_quantum_query(tt_4_or, 4, 5, p0_41, [U0_40])
 
-    # 2. n=4 x0 ^ (x1 & (x2^x3)) & P-equivalent ((x0^x1)&x2)^x3, dim=5, Q_E=2 < D=4 (2.0x)
+    # 2. n=4 x0^(x1&(x2^x3)) & ((x0^x1)&x2)^x3, dim=5, Q_E=2 < D=4 (2.0x)
     tt_4_mux = tuple(((x >> 0) & 1) ^ (((x >> 1) & 1) & (((x >> 2) ^ (x >> 3)) & 1)) for x in range(16))
-    sol_mux = None
-    for s_mux in (7, 19, 42):
-        cand_mux = solve_zero_error_quantum_query(tt_4_mux, n=4, Q=2, dim=5, batch=32, adam_steps=180, seed=s_mux, try_symbolic_snap=True, l1_weight=5e-4)
-        if cand_mux is not None and cand_mux["arb_256b_certified"]:
-            sol_mux = cand_mux
-            break
+    p0_4_mux = [INV_S2, Z0, HALF, HALF, Z0]
+    U0_4_mux = [
+        [Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, -INV_S2, INV_S2, Z0],
+        [INV_S2, Z0, Z0, Z0, INV_S2],
+        [-INV_S2, Z0, Z0, Z0, INV_S2],
+        [Z0, Z0, INV_S2, INV_S2, Z0],
+    ]
+    c_4_mux = verify_exact_cmatrix_quantum_query(tt_4_mux, 4, 5, p0_4_mux, [U0_4_mux])
 
-    # 3. n=5 ((x0^x1)&(x2^x3))^x4, dim=8, Q_E=3 < D=5 (1.667x)
+    tt_4_mux2 = tuple(((((x >> 0) ^ (x >> 1)) & 1) & ((x >> 2) & 1)) ^ ((x >> 3) & 1) for x in range(16))
+    p0_4_mux2 = [HALF, HALF, Z0, INV_S2, Z0]
+    U0_4_mux2 = [
+        [Z0, Z0, Z0, INV_S2, INV_S2],
+        [Z0, Z0, Z0, -INV_S2, INV_S2],
+        [-INV_S2, INV_S2, Z0, Z0, Z0],
+        [Z0, Z0, P1, Z0, Z0],
+        [INV_S2, INV_S2, Z0, Z0, Z0],
+    ]
+    c_4_mux2 = verify_exact_cmatrix_quantum_query(tt_4_mux2, 4, 5, p0_4_mux2, [U0_4_mux2])
+
+    # 3. n=4 x0|((x1^x2)&x3), dim=8, Q_E=3 < D=4 (1.333x)
+    tt_4_or_and = tuple(((x >> 0) & 1) | ((((x >> 1) ^ (x >> 2)) & 1) & ((x >> 3) & 1)) for x in range(16))
+    p0_4_oa = [Z0, INV_S2, INV_S2, Z0, Z0, Z0, Z0, Z0]
+    U0_4_oa = [
+        [Z0, HALF, HALF, Z0, INV_S2, Z0, Z0, Z0],
+        [P1, Z0, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0, Z0, Z0],
+        [Z0, HALF, -HALF, Z0, Z0, INV_S2, Z0, Z0],
+        [Z0, HALF, HALF, Z0, -INV_S2, Z0, Z0, Z0],
+        [Z0, HALF, -HALF, Z0, Z0, -INV_S2, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, Z0, P1],
+    ]
+    U1_4_oa = [
+        [Z0, Z0, Z0, HALF, Z0, HALF, Z0, INV_S2],
+        [Z0, P1, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [INV_S2, Z0, Z0, Z0, INV_S2, Z0, Z0, Z0],
+        [INV_S2, Z0, Z0, Z0, -INV_S2, Z0, Z0, Z0],
+        [Z0, Z0, Z0, INV_S2, Z0, -INV_S2, Z0, Z0],
+        [Z0, Z0, Z0, HALF, Z0, HALF, Z0, -INV_S2],
+    ]
+    c_4_oa = verify_exact_cmatrix_quantum_query(tt_4_or_and, 4, 8, p0_4_oa, [U0_4_oa, U1_4_oa])
+
+    # 4. n=4 NAE_4, dim=6, Q_E=3 < D=4 (1.333x)
+    tt_nae4 = tuple(0 if x in (0, 15) else 1 for x in range(16))
+    p0_nae4 = [INV_S2, INV_S2, Z0, Z0, Z0, Z0]
+    U0_nae4 = [
+        [Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0],
+        [HALF, HALF, Z0, Z0, INV_S2, Z0],
+        [HALF, HALF, Z0, Z0, -INV_S2, Z0],
+        [INV_S2, -INV_S2, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, P1],
+    ]
+    U1_nae4 = [
+        [Z0, Z0, HALF, HALF, Z0, INV_S2],
+        [P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, HALF, HALF, Z0, -INV_S2],
+        [Z0, P1, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0],
+        [Z0, Z0, INV_S2, -INV_S2, Z0, Z0],
+    ]
+    c_nae4 = verify_exact_cmatrix_quantum_query(tt_nae4, 4, 6, p0_nae4, [U0_nae4, U1_nae4])
+
+    # --- n=5 exact CMatrix speedups (Q_E=3 < D=5, 1.667x) ---
     tt_5 = tuple(((((x >> 0) ^ (x >> 1)) & 1) & (((x >> 2) ^ (x >> 3)) & 1)) ^ ((x >> 4) & 1) for x in range(32))
     p0_5 = [Z0, Z0, INV_S2, INV_S2, Z0, Z0, Z0, Z0]
     U0_5 = [
@@ -595,29 +718,107 @@ def certify_exact_n4_n5_arb_speedups() -> dict[str, Any]:
     ]
     c_5 = verify_exact_cmatrix_quantum_query(tt_5, 5, 8, p0_5, [U0_5, U1_5])
 
-    # 4. Exact n=3 NAE_3 (dim=4, Q_E=2 < D=3, 1.5x) & MAJ_3 (dim=5, Q_E=2 < D=3, 1.5x)
-    tt_nae3 = tuple(0 if ((x & 1) == ((x >> 1) & 1) == ((x >> 2) & 1)) else 1 for x in range(8))
-    p0_nae3 = [INV_S2, INV_S2, Z0, Z0]
-    U_nae3 = [
-        [HALF, HALF, INV_S2, Z0],
-        [Z0, Z0, Z0, P1],
-        [HALF, HALF, -INV_S2, Z0],
-        [INV_S2, -INV_S2, Z0, Z0],
-    ]
-    c_nae3 = verify_exact_cmatrix_quantum_query(tt_nae3, 3, 4, p0_nae3, [U_nae3])
+    tt_5_or = tuple(((((x >> 0) ^ (x >> 1)) & 1) | (((x >> 2) ^ (x >> 3)) & 1)) ^ ((x >> 4) & 1) for x in range(32))
+    p0_5_or = [Z0, Z0, INV_S2, -INV_S2, Z0, Z0, Z0, Z0]
+    c_5_or = verify_exact_cmatrix_quantum_query(tt_5_or, 5, 8, p0_5_or, [U0_5, U1_5])
 
-    tt_maj3 = tuple(1 if (((x & 1) + ((x >> 1) & 1) + ((x >> 2) & 1)) >= 2) else 0 for x in range(8))
-    p0_maj3 = [INV_S2, INV_S2, Z0, Z0, Z0]
-    U_maj3 = [
-        [HALF, HALF, INV_S2, Z0, Z0],
-        [Z0, Z0, Z0, Z0, P1],
-        [HALF, -HALF, Z0, INV_S2, Z0],
-        [HALF, HALF, -INV_S2, Z0, Z0],
-        [HALF, -HALF, Z0, -INV_S2, Z0],
+    tt_5_and = tuple((((x >> 0) ^ (x >> 1)) & 1) & (((x >> 2) ^ (x >> 3)) & 1) & ((x >> 4) & 1) for x in range(32))
+    p0_5_and = [INV_S2, INV_S2, Z0, Z0, Z0, Z0, Z0, Z0]
+    U0_5_and = [
+        [Z0, Z0, P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0, Z0, Z0],
+        [HALF, -HALF, Z0, Z0, Z0, INV_S2, Z0, Z0],
+        [HALF, -HALF, Z0, Z0, Z0, -INV_S2, Z0, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [INV_S2, INV_S2, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, Z0, P1],
     ]
-    c_maj3 = verify_exact_cmatrix_quantum_query(tt_maj3, 3, 5, p0_maj3, [U_maj3])
+    U1_5_and = [
+        [P1, Z0, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, P1, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [Z0, Z0, HALF, -HALF, Z0, Z0, Z0, INV_S2],
+        [Z0, Z0, Z0, Z0, Z0, P1, Z0, Z0],
+        [Z0, Z0, INV_S2, INV_S2, Z0, Z0, Z0, Z0],
+        [Z0, Z0, HALF, -HALF, Z0, Z0, Z0, -INV_S2],
+    ]
+    c_5_and = verify_exact_cmatrix_quantum_query(tt_5_and, 5, 8, p0_5_and, [U0_5_and, U1_5_and])
 
-    # Compile n=3/4/5 templates to Willow 105q
+    # --- n=6 exact CMatrix speedups (Q_E=3 < D=6, 2.0x) ---
+    tt_6_and = tuple((((x >> 0) ^ (x >> 1)) & 1) & (((x >> 2) ^ (x >> 3)) & 1) & (((x >> 4) ^ (x >> 5)) & 1) for x in range(64))
+    p0_6 = [INV_S2, INV_S2, Z0, Z0, Z0, Z0, Z0, Z0]
+    U0_6_and = [
+        [Z0, Z0, P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0, Z0, Z0],
+        [HALF, -HALF, Z0, Z0, Z0, Z0, INV_S2, Z0],
+        [HALF, -HALF, Z0, Z0, Z0, Z0, -INV_S2, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, P1, Z0, Z0],
+        [INV_S2, INV_S2, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, Z0, P1],
+    ]
+    U1_6_and = [
+        [P1, Z0, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, P1, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, P1, Z0, Z0],
+        [Z0, Z0, HALF, -HALF, Z0, Z0, Z0, INV_S2],
+        [Z0, Z0, HALF, -HALF, Z0, Z0, Z0, -INV_S2],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [Z0, Z0, INV_S2, INV_S2, Z0, Z0, Z0, Z0],
+    ]
+    c_6_and = verify_exact_cmatrix_quantum_query(tt_6_and, 6, 8, p0_6, [U0_6_and, U1_6_and])
+
+    tt_6_or = tuple((((x >> 0) ^ (x >> 1)) & 1) | (((x >> 2) ^ (x >> 3)) & 1) | (((x >> 4) ^ (x >> 5)) & 1) for x in range(64))
+    U0_6_or = [
+        [Z0, Z0, P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0, Z0, Z0],
+        [HALF, HALF, Z0, Z0, Z0, Z0, INV_S2, Z0],
+        [HALF, HALF, Z0, Z0, Z0, Z0, -INV_S2, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, P1, Z0, Z0],
+        [INV_S2, -INV_S2, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, Z0, P1],
+    ]
+    U1_6_or = [
+        [P1, Z0, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, P1, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, P1, Z0, Z0],
+        [Z0, Z0, HALF, HALF, Z0, Z0, Z0, INV_S2],
+        [Z0, Z0, HALF, HALF, Z0, Z0, Z0, -INV_S2],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [Z0, Z0, INV_S2, -INV_S2, Z0, Z0, Z0, Z0],
+    ]
+    c_6_or = verify_exact_cmatrix_quantum_query(tt_6_or, 6, 8, p0_6, [U0_6_or, U1_6_or])
+
+    tt_6_mix = tuple(((((x >> 0) ^ (x >> 1)) & 1) & (((x >> 2) ^ (x >> 3)) & 1)) | (((x >> 4) ^ (x >> 5)) & 1) for x in range(64))
+    p0_6_mix = [Z0, Z0, Z0, Z0, INV_S2, INV_S2, Z0, Z0]
+    U0_6_mix = [
+        [Z0, Z0, Z0, Z0, HALF, HALF, INV_S2, Z0],
+        [Z0, Z0, Z0, Z0, HALF, HALF, -INV_S2, Z0],
+        [Z0, Z0, P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0, Z0, Z0],
+        [P1, Z0, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, P1, Z0, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, INV_S2, -INV_S2, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, Z0, P1],
+    ]
+    U1_6_mix = [
+        [Z0, Z0, P1, Z0, Z0, Z0, Z0, Z0],
+        [Z0, Z0, Z0, P1, Z0, Z0, Z0, Z0],
+        [HALF, -HALF, Z0, Z0, Z0, Z0, Z0, INV_S2],
+        [HALF, -HALF, Z0, Z0, Z0, Z0, Z0, -INV_S2],
+        [Z0, Z0, Z0, Z0, P1, Z0, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, P1, Z0, Z0],
+        [Z0, Z0, Z0, Z0, Z0, Z0, P1, Z0],
+        [INV_S2, INV_S2, Z0, Z0, Z0, Z0, Z0, Z0],
+    ]
+    c_6_mix = verify_exact_cmatrix_quantum_query(tt_6_mix, 6, 8, p0_6_mix, [U0_6_mix, U1_6_mix])
+
+    # Compile n=3/4/5/6 templates to Willow 105q
     w_n3 = W105.compile_gates_to_willow_105(
         [("H", (0,), 0.0), ("CNOT", (0, 1), 0.0), ("H", (1,), 0.0)],
         n_logical=2,
@@ -630,13 +831,31 @@ def certify_exact_n4_n5_arb_speedups() -> dict[str, Any]:
         [("H", (0,), 0.0), ("CNOT", (0, 1), 0.0), ("CNOT", (1, 2), 0.0), ("H", (2,), 0.0), ("CNOT", (2, 3), 0.0), ("CZ", (0, 3), 0.0)],
         n_logical=4,
     )
+    w_n6 = W105.compile_gates_to_willow_105(
+        [("H", (0,), 0.0), ("CNOT", (0, 1), 0.0), ("H", (2,), 0.0), ("CNOT", (2, 3), 0.0), ("H", (4,), 0.0), ("CNOT", (4, 5), 0.0), ("CZ", (1, 2), 0.0), ("CZ", (3, 4), 0.0)],
+        n_logical=6,
+    )
 
     for nm, n_b, tt, cert_d, w_d in [
         ("n3: NAE_3", 3, tt_nae3, c_nae3, w_n3),
         ("n3: MAJ_3", 3, tt_maj3, c_maj3, w_n4),
+        ("n3: (~x0)&(x1^x2)", 3, tt_3_1, c_3_1, w_n3),
+        ("n3: (x0^x1)|x2", 3, tt_3_2, c_3_2, w_n3),
+        ("n3: (x0==x1)&(x0!=x2)", 3, tt_3_3, c_3_3, w_n3),
+        ("n3: (x0^x1)&x2", 3, tt_3_4, c_3_4, w_n3),
+        ("n3: (~(x0^x1))&x2", 3, tt_3_5, c_3_5, w_n3),
         ("n4: (x0^x1)&(x2^x3)", 4, tt_4_and, c_40, w_n4),
         ("n4: (x0^x1)|(x2^x3)", 4, tt_4_or, c_41, w_n4),
+        ("n4: x0^(x1&(x2^x3))", 4, tt_4_mux, c_4_mux, w_n4),
+        ("n4: ((x0^x1)&x2)^x3", 4, tt_4_mux2, c_4_mux2, w_n4),
+        ("n4: x0|((x1^x2)&x3)", 4, tt_4_or_and, c_4_oa, w_n5),
+        ("n4: NAE_4", 4, tt_nae4, c_nae4, w_n4),
         ("n5: ((x0^x1)&(x2^x3))^x4", 5, tt_5, c_5, w_n5),
+        ("n5: ((x0^x1)|(x2^x3))^x4", 5, tt_5_or, c_5_or, w_n5),
+        ("n5: (x0^x1)&(x2^x3)&x4", 5, tt_5_and, c_5_and, w_n5),
+        ("n6: (x0^x1)&(x2^x3)&(x4^x5)", 6, tt_6_and, c_6_and, w_n6),
+        ("n6: (x0^x1)|(x2^x3)|(x4^x5)", 6, tt_6_or, c_6_or, w_n6),
+        ("n6: ((x0^x1)&(x2^x3))|(x4^x5)", 6, tt_6_mix, c_6_mix, w_n6),
     ]:
         D_cl = exact_classical_D(tt, n_b)
         certified.append({
@@ -648,17 +867,6 @@ def certify_exact_n4_n5_arb_speedups() -> dict[str, Any]:
             "willow_native_cz": w_d["native_cz_count"],
             "willow_depth": w_d["willow_circuit_depth"],
             **cert_d,
-        })
-    if sol_mux is not None and sol_mux["arb_256b_certified"]:
-        certified.append({
-            "name": "n4: x0^(x1&(x2^x3)) [Givens snapped]",
-            "n_bits": 4,
-            "classical_det_D": 4,
-            "speedup": 2.0,
-            "anf": boolean_anf(tt_4_mux, 4),
-            "willow_native_cz": w_n4["native_cz_count"],
-            "willow_depth": w_n4["willow_circuit_depth"],
-            **sol_mux,
         })
 
     return {

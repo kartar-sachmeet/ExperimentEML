@@ -148,6 +148,36 @@ int main(void) {
         }
         total_checks += 8;
     }
+    for (int trial = 0; trial < 2000; trial++) {
+        int64_t a[10], b[10], o_fast[16], o_ref[16];
+        for (int i = 0; i < 10; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        for (int j = 0; j < 10; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        sym4_matmul_44mult(a, b, o_fast);
+        sym4_matmul_44mult_ref(a, b, o_ref);
+        for (int k = 0; k < 16; k++) {
+            if (o_fast[k] != o_ref[k]) {
+                fprintf(stderr, "MISMATCH in sym4_matmul_44mult trial %d k=%d: %lld != %lld\n",
+                        trial, k, (long long)o_fast[k], (long long)o_ref[k]);
+                return 1;
+            }
+        }
+        total_checks += 16;
+    }
+    for (int trial = 0; trial < 2000; trial++) {
+        int64_t a[9], b[9], o_fast[9], o_ref[9];
+        for (int i = 0; i < 9; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        for (int j = 0; j < 9; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        mat333_23mult(a, b, o_fast);
+        mat333_23mult_ref(a, b, o_ref);
+        for (int k = 0; k < 9; k++) {
+            if (o_fast[k] != o_ref[k]) {
+                fprintf(stderr, "MISMATCH in mat333_23mult trial %d k=%d: %lld != %lld\n",
+                        trial, k, (long long)o_fast[k], (long long)o_ref[k]);
+                return 1;
+            }
+        }
+        total_checks += 9;
+    }
     printf("C99_VERIFY_OK total_scalar_checks=%lld\n", total_checks);
     return 0;
 }

@@ -72,6 +72,10 @@ def main() -> None:
         [("H", (0,), 0.0), ("CNOT", (0, 1), 0.0), ("CNOT", (1, 2), 0.0), ("H", (2,), 0.0), ("CNOT", (2, 3), 0.0), ("CZ", (0, 3), 0.0)],
         n_logical=4,
     )
+    w_n6 = W105.compile_gates_to_willow_105(
+        [("H", (0,), 0.0), ("CNOT", (0, 1), 0.0), ("H", (2,), 0.0), ("CNOT", (2, 3), 0.0), ("H", (4,), 0.0), ("CNOT", (4, 5), 0.0), ("CZ", (1, 2), 0.0), ("CZ", (3, 4), 0.0)],
+        n_logical=6,
+    )
     e2e = QAT.benchmark_e2e_qsvt_attention_willow(beta=2.5, degree=6)
 
     qasm_dir = HERE / "openqasm3"
@@ -80,6 +84,7 @@ def main() -> None:
     (qasm_dir / "exact_nae3_1cz.qasm").write_text(w_n3["openqasm3_preview"] + "\n")
     (qasm_dir / "exact_n4_2x_speedup_3cz.qasm").write_text(w_n4["openqasm3_preview"] + "\n")
     (qasm_dir / "exact_n5_speedup_10cz.qasm").write_text(w_n5["openqasm3_preview"] + "\n")
+    (qasm_dir / "exact_n6_2x_speedup.qasm").write_text(w_n6["openqasm3_preview"] + "\n")
     (qasm_dir / "qsvt_attention_64q_willow_preview.qasm").write_text(e2e["openqasm3_preview"] + "\n")
 
     manifest = {

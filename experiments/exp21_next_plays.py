@@ -60,7 +60,7 @@ def main() -> None:
     exp18_p = exp_dir / "exp18_unnamed_quantum_summary.json"
     uq_n34["higher_bit_arb_certified"] = uq_hi["certified_higher_bit_speedups"]
     hi_by_anf = {x["anf"]: x for x in uq_hi["certified_higher_bit_speedups"] if x.get("arb_256b_certified")}
-    for row in uq_n34["n4_discovered"]:
+    for row in uq_n34["n3_discovered"] + uq_n34["n4_discovered"]:
         if row["anf"] in hi_by_anf:
             cert = hi_by_anf[row["anf"]]
             row["arb_256b_certified"] = True

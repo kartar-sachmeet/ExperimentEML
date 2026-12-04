@@ -211,19 +211,110 @@
             "m24 = (qd0 + qd3) * (-pd0 + pd1)"
           ],
           "common_divisor": 2
+        },
+        {
+          "algebra": "4x4 Symmetric Matrix Multiply (Sym_4 x Sym_4 <= 46)",
+          "naive_mults": 64,
+          "discovered_mults": 44,
+          "saving_pct": 31.25,
+          "arb_256b_passed": true,
+          "arb_max_err": 1.3605361351855198e-64,
+          "eml_gates": 8234,
+          "formulas": [
+            "m1 = (a00 - 2*a01 + a11 + a22 - 2*a23 + a33) * (b01 + b23)",
+            "m2 = (a01 + a23) * (b00 + 3*b01 + 2*b11 + b22 + 3*b23 + 2*b33)",
+            "m3 = (a01 - a11 + a23 - a33) * (b01 + 2*b11 + b23 + 2*b33)",
+            "m4 = (a01 - a11 + a23 - a33) * (b11 + b33)",
+            "m5 = (a01 + a23) * (b01 + b11 + b23 + b33)",
+            "m6 = (a00 + a22) * (b00 + b01 + b22 + b23)",
+            "m7 = (a02 + a03 + a22 + a23) * (b00 + b01)",
+            "m8 = (a02 + a03 - a12 - a13 + a22 - a33) * (b01)",
+            "m9 = (a12 + 2*a13 + a23 + 2*a33) * (b01 + b11)",
+            "m10 = (a02 + a22) * (b00 + b01)",
+            "m11 = (a12 + a13 + a23 + a33) * (b01 + b11)",
+            "m12 = (a02 - a12 + a22 - a23) * (b01)",
+            "m13 = (a00 + a01) * (b03 - b23)",
+            "m14 = (a01 + a11) * (b13 - b33)",
+            "m15 = (a01) * (b02 - b03 - b12 + b13 - b22 + 2*b23 - b33)",
+            "m16 = (a01 + a11) * (b12 - b13 - b23 + b33)",
+            "m17 = (a00 + a01) * (b02 + b03 - b22 - b23)",
+            "m18 = (a01) * (b02 - b12 - b22 + b23)",
+            "m19 = (a22 + a23) * (-b01 + b12)",
+            "m20 = (a23 + a33) * (-b11 + b13)",
+            "m21 = (a23) * (-b00 + 2*b01 + b02 - b03 - b11 - b12 + b13)",
+            "m22 = (a23 + a33) * (-b01 + b03 + b11 - b13)",
+            "m23 = (a22 + a23) * (-b00 - b01 + b02 + b12)",
+            "m24 = (a23) * (-b00 + b01 + b02 - b03)",
+            "m25 = (a00 + a01 + a02 + a12) * (b22 + b23)",
+            "m26 = (a00 + a02 - a03 - a11 + a12 - a13) * (b23)",
+            "m27 = (a01 + a03 + 2*a11 + 2*a13) * (b23 + b33)",
+            "m28 = (a00 + a02) * (b22 + b23)",
+            "m29 = (a01 + a03 + a11 + a13) * (b23 + b33)",
+            "m30 = (a00 - a01 + a02 - a03) * (b23)",
+            "m31 = (-a00 + a02 - a11 + a13) * (b00 + b02 + b11 + b13)",
+            "m32 = (-a01 + a03 - a11 + a13) * (b00 + b02)",
+            "m33 = (-a00 + a02) * (b01 + b03 - b11 - b13)",
+            "m34 = (-a11 + a13) * (-b00 + b01 - b02 + b12)",
+            "m35 = (-a00 - a01 + a02 + a12) * (b11 + b13)",
+            "m36 = (a00 - a01 - a02 + a03) * (b00 + b01 + b02 + b03)",
+            "m37 = (-a01 + a11 + a12 - a13) * (b01 + b11 + b12 + b13)",
+            "m38 = (a02 + a13 - a22 - a33) * (b02 + b13 + b22 + b33)",
+            "m39 = (a12 + a13 - a23 - a33) * (b02 + b22)",
+            "m40 = (a02 - a22) * (b12 - b13 + b23 - b33)",
+            "m41 = (a13 - a33) * (-b02 + b03 - b22 + b23)",
+            "m42 = (a02 + a03 - a22 - a23) * (b13 + b33)",
+            "m43 = (-a02 + a12 + a22 - a23) * (b02 + b12 + b22 + b23)",
+            "m44 = (a03 - a13 - a23 + a33) * (b03 + b13 + b23 + b33)"
+          ],
+          "common_divisor": 1
+        },
+        {
+          "algebra": "General 3x3 Matrix Multiply (3x3 @ 3x3, Laderman-class)",
+          "naive_mults": 27,
+          "discovered_mults": 23,
+          "saving_pct": 14.81,
+          "arb_256b_passed": true,
+          "arb_max_err": 1.8619557997880817e-69,
+          "eml_gates": 3478,
+          "formulas": [
+            "m1 = (a00 + a01 + a02 - a10 - a11 - a21 - a22) * (b11)",
+            "m2 = (a00 - a10) * (-b01 + b11)",
+            "m3 = (a11) * (-b00 + b01 + b10 - b11 - b12 - b20 + b22)",
+            "m4 = (-a00 + a10 + a11) * (b00 - b01 + b11)",
+            "m5 = (a10 + a11) * (-b00 + b01)",
+            "m6 = (a00) * (b00)",
+            "m7 = (-a00 + a20 + a21) * (b00 - b02 + b12)",
+            "m8 = (-a00 + a20) * (b02 - b12)",
+            "m9 = (a20 + a21) * (-b00 + b02)",
+            "m10 = (a00 + a01 + a02 - a11 - a12 - a20 - a21) * (b12)",
+            "m11 = (a21) * (-b00 + b02 + b10 - b11 - b12 - b20 + b21)",
+            "m12 = (-a02 + a21 + a22) * (b11 + b20 - b21)",
+            "m13 = (a02 - a22) * (b11 - b21)",
+            "m14 = (a02) * (b20)",
+            "m15 = (a21 + a22) * (-b20 + b21)",
+            "m16 = (-a02 + a11 + a12) * (b12 + b20 - b22)",
+            "m17 = (-a02 + a12) * (-b12 + b22)",
+            "m18 = (a11 + a12) * (-b20 + b22)",
+            "m19 = (a01) * (b10)",
+            "m20 = (a12) * (b21)",
+            "m21 = (a10) * (b02)",
+            "m22 = (a20) * (b01)",
+            "m23 = (a22) * (b22)"
+          ],
+          "common_divisor": 1
         }
       ],
       "unsolved": [],
       "counts": {
-        "total_discovered": 9,
-        "arb_256b_certified": 9
+        "total_discovered": 11,
+        "arb_256b_certified": 11
       },
-      "seconds": 20.146
+      "seconds": 48.188
     },
     "hardware_codegen": {
       "c99_header": "generated_hw/fast_bilinear_kernels.h",
       "c99_compiled_and_passed": true,
-      "c99_test_output": "C99_VERIFY_OK total_scalar_checks=90000",
+      "c99_test_output": "C99_VERIFY_OK total_scalar_checks=140000",
       "verilog_rtl_files": [
         "generated_hw/cl20_7mult.v",
         "generated_hw/sym2_matmul_6mult.v",
@@ -233,9 +324,13 @@
         "generated_hw/rect232_matmul_11mult.v",
         "generated_hw/sym3_matmul_18mult.v",
         "generated_hw/cl30_21mult.v",
-        "generated_hw/dual_quat_24mult.v"
+        "generated_hw/dual_quat_24mult.v",
+        "generated_hw/sym4_matmul_44mult.v",
+        "generated_hw/mat333_23mult.v"
       ],
       "verilog_testbench": "generated_hw/tb_all_kernels.v",
+      "verilog_rtl_simulated": true,
+      "verilog_sim_output": "RTL_VERIFY_OK modules=11 total_scalar_checks=1400\n/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/generated_hw/tb_all_kernels.v:1892: $finish called at 2196000 (1ps)",
       "kernels": [
         {
           "kernel": "cl20_7mult",
@@ -317,13 +412,129 @@
           "multiplier_saving_pct": 62.5,
           "verilog_file": "generated_hw/dual_quat_24mult.v",
           "divisor": 2
+        },
+        {
+          "kernel": "sym4_matmul_44mult",
+          "algebra": "4x4 Symmetric Matrix Multiply (Sym_4 x Sym_4 <= 46)",
+          "naive_multipliers": 64,
+          "rtl_multipliers": 44,
+          "multiplier_saving_pct": 31.25,
+          "verilog_file": "generated_hw/sym4_matmul_44mult.v",
+          "divisor": 1
+        },
+        {
+          "kernel": "mat333_23mult",
+          "algebra": "General 3x3 Matrix Multiply (3x3 @ 3x3, Laderman-class)",
+          "naive_multipliers": 27,
+          "rtl_multipliers": 23,
+          "multiplier_saving_pct": 14.81,
+          "verilog_file": "generated_hw/mat333_23mult.v",
+          "divisor": 1
         }
       ],
-      "seconds": 0.4164
+      "seconds": 1.2566
     }
   },
   "play2_quantum_speedups_arb": {
     "certified_higher_bit_speedups": [
+      {
+        "name": "n3: NAE_3",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x0 \u2295 x1 \u2295 x0\u00b7x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+        "willow_native_cz": 1,
+        "willow_depth": 4,
+        "quantum_queries": 2,
+        "hilbert_dim": 4,
+        "arb_256b_certified": true,
+        "arb_max_err": 1.8150427205373328e-66,
+        "eml_gates": 484
+      },
+      {
+        "name": "n3: MAJ_3",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x0\u00b7x1 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+        "willow_native_cz": 3,
+        "willow_depth": 5,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 4.259210068342583e-66,
+        "eml_gates": 1164
+      },
+      {
+        "name": "n3: (~x0)&(x1^x2)",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x1 \u2295 x0\u00b7x1 \u2295 x2 \u2295 x0\u00b7x2",
+        "willow_native_cz": 1,
+        "willow_depth": 4,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 1.6072475378570476e-66,
+        "eml_gates": 784
+      },
+      {
+        "name": "n3: (x0^x1)|x2",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x0 \u2295 x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+        "willow_native_cz": 1,
+        "willow_depth": 4,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 3.1232514312856196e-66,
+        "eml_gates": 595
+      },
+      {
+        "name": "n3: (x0==x1)&(x0!=x2)",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x0\u00b7x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+        "willow_native_cz": 1,
+        "willow_depth": 4,
+        "quantum_queries": 2,
+        "hilbert_dim": 4,
+        "arb_256b_certified": true,
+        "arb_max_err": 2.056937985822635e-66,
+        "eml_gates": 476
+      },
+      {
+        "name": "n3: (x0^x1)&x2",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x0\u00b7x2 \u2295 x1\u00b7x2",
+        "willow_native_cz": 1,
+        "willow_depth": 4,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 1.6072475378570476e-66,
+        "eml_gates": 784
+      },
+      {
+        "name": "n3: (~(x0^x1))&x2",
+        "n_bits": 3,
+        "classical_det_D": 3,
+        "speedup": 1.5,
+        "anf": "x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2",
+        "willow_native_cz": 1,
+        "willow_depth": 4,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 3.1232514312856196e-66,
+        "eml_gates": 587
+      },
       {
         "name": "n4: (x0^x1)&(x2^x3)",
         "n_bits": 4,
@@ -353,6 +564,62 @@
         "eml_gates": 812
       },
       {
+        "name": "n4: x0^(x1&(x2^x3))",
+        "n_bits": 4,
+        "classical_det_D": 4,
+        "speedup": 2.0,
+        "anf": "x0 \u2295 x1\u00b7x2 \u2295 x1\u00b7x3",
+        "willow_native_cz": 3,
+        "willow_depth": 5,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 4.5129474546659615e-66,
+        "eml_gates": 2602
+      },
+      {
+        "name": "n4: ((x0^x1)&x2)^x3",
+        "n_bits": 4,
+        "classical_det_D": 4,
+        "speedup": 2.0,
+        "anf": "x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x3",
+        "willow_native_cz": 3,
+        "willow_depth": 5,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 3.054038135448332e-66,
+        "eml_gates": 2177
+      },
+      {
+        "name": "n4: x0|((x1^x2)&x3)",
+        "n_bits": 4,
+        "classical_det_D": 4,
+        "speedup": 1.333,
+        "anf": "x0 \u2295 x1\u00b7x3 \u2295 x0\u00b7x1\u00b7x3 \u2295 x2\u00b7x3 \u2295 x0\u00b7x2\u00b7x3",
+        "willow_native_cz": 10,
+        "willow_depth": 18,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 9.825896610285126e-63,
+        "eml_gates": 5212
+      },
+      {
+        "name": "n4: NAE_4",
+        "n_bits": 4,
+        "classical_det_D": 4,
+        "speedup": 1.333,
+        "anf": "x0 \u2295 x1 \u2295 x0\u00b7x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x0\u00b7x1\u00b7x2 \u2295 x3 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3 \u2295 x0\u00b7x1\u00b7x3 \u2295 x2\u00b7x3 \u2295 x0\u00b7x2\u00b7x3 \u2295 x1\u00b7x2\u00b7x3",
+        "willow_native_cz": 3,
+        "willow_depth": 5,
+        "quantum_queries": 3,
+        "hilbert_dim": 6,
+        "arb_256b_certified": true,
+        "arb_max_err": 8.320799923077762e-63,
+        "eml_gates": 1964
+      },
+      {
         "name": "n5: ((x0^x1)&(x2^x3))^x4",
         "n_bits": 5,
         "classical_det_D": 5,
@@ -365,10 +632,80 @@
         "arb_256b_certified": true,
         "arb_max_err": 8.972770692344364e-63,
         "eml_gates": 3177
+      },
+      {
+        "name": "n5: ((x0^x1)|(x2^x3))^x4",
+        "n_bits": 5,
+        "classical_det_D": 5,
+        "speedup": 1.667,
+        "anf": "x0 \u2295 x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x3 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3 \u2295 x4",
+        "willow_native_cz": 10,
+        "willow_depth": 18,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 9.30532325544563e-63,
+        "eml_gates": 3177
+      },
+      {
+        "name": "n5: (x0^x1)&(x2^x3)&x4",
+        "n_bits": 5,
+        "classical_det_D": 5,
+        "speedup": 1.667,
+        "anf": "x0\u00b7x2\u00b7x4 \u2295 x1\u00b7x2\u00b7x4 \u2295 x0\u00b7x3\u00b7x4 \u2295 x1\u00b7x3\u00b7x4",
+        "willow_native_cz": 10,
+        "willow_depth": 18,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 5.123072196310043e-63,
+        "eml_gates": 6424
+      },
+      {
+        "name": "n6: (x0^x1)&(x2^x3)&(x4^x5)",
+        "n_bits": 6,
+        "classical_det_D": 6,
+        "speedup": 2.0,
+        "anf": "x0\u00b7x2\u00b7x4 \u2295 x1\u00b7x2\u00b7x4 \u2295 x0\u00b7x3\u00b7x4 \u2295 x1\u00b7x3\u00b7x4 \u2295 x0\u00b7x2\u00b7x5 \u2295 x1\u00b7x2\u00b7x5 \u2295 x0\u00b7x3\u00b7x5 \u2295 x1\u00b7x3\u00b7x5",
+        "willow_native_cz": 5,
+        "willow_depth": 4,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 5.844449113083464e-63,
+        "eml_gates": 6648
+      },
+      {
+        "name": "n6: (x0^x1)|(x2^x3)|(x4^x5)",
+        "n_bits": 6,
+        "classical_det_D": 6,
+        "speedup": 2.0,
+        "anf": "x0 \u2295 x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x3 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3 \u2295 x4 \u2295 x0\u00b7x4 \u2295 x1\u00b7x4 \u2295 x2\u00b7x4 \u2295 x0\u00b7x2\u00b7x4 \u2295 x1\u00b7x2\u00b7x4 \u2295 x3\u00b7x4 \u2295 x0\u00b7x3\u00b7x4 \u2295 x1\u00b7x3\u00b7x4 \u2295 x5 \u2295 x0\u00b7x5 \u2295 x1\u00b7x5 \u2295 x2\u00b7x5 \u2295 x0\u00b7x2\u00b7x5 \u2295 x1\u00b7x2\u00b7x5 \u2295 x3\u00b7x5 \u2295 x0\u00b7x3\u00b7x5 \u2295 x1\u00b7x3\u00b7x5",
+        "willow_native_cz": 5,
+        "willow_depth": 4,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 9.738714735254351e-63,
+        "eml_gates": 4049
+      },
+      {
+        "name": "n6: ((x0^x1)&(x2^x3))|(x4^x5)",
+        "n_bits": 6,
+        "classical_det_D": 6,
+        "speedup": 2.0,
+        "anf": "x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3 \u2295 x4 \u2295 x0\u00b7x2\u00b7x4 \u2295 x1\u00b7x2\u00b7x4 \u2295 x0\u00b7x3\u00b7x4 \u2295 x1\u00b7x3\u00b7x4 \u2295 x5 \u2295 x0\u00b7x2\u00b7x5 \u2295 x1\u00b7x2\u00b7x5 \u2295 x0\u00b7x3\u00b7x5 \u2295 x1\u00b7x3\u00b7x5",
+        "willow_native_cz": 5,
+        "willow_depth": 4,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 6.295518270050915e-63,
+        "eml_gates": 6702
       }
     ],
-    "arb_256b_certified_count": 3,
-    "seconds": 5.021
+    "arb_256b_certified_count": 19,
+    "seconds": 7.174
   },
   "play3_lie_trotter_radicals_o6_willow": {
     "order6": {
@@ -492,7 +829,7 @@
         "willow_105q_depth": 666
       }
     ],
-    "seconds": 68.815
+    "seconds": 84.669
   },
   "play4_qec_mc_and_e2e_attention": {
     "surface_code_mc": {
@@ -553,7 +890,7 @@
           "naive_lambda_3_to_5": 1.06
         }
       ],
-      "seconds": 0.992
+      "seconds": 1.487
     },
     "e2e_qsvt_attention": {
       "n_tokens": 4,
@@ -567,8 +904,8 @@
       "willow_native_phased_xz_count": 750,
       "willow_circuit_depth": 46,
       "openqasm3_preview": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[105] q;\n// Ry(1.67525) via PhasedXZ on q[0]\n// Ry(-0.388419) via PhasedXZ on q[1]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// Ry(-2.18313) via PhasedXZ on q[1]\n// Ry(1.41645) via PhasedXZ on q[2]\n// Ry(-1.26044) via PhasedXZ on q[3]\n// H via PhasedXZ on q[3]\ncz q[2], q[3];\n// H via PhasedXZ on q[3]\n// Ry(-1.1469) via PhasedXZ on q[3]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[0]\ncz q[1], q[0];\n// H via PhasedXZ on q[0]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[2]\ncz q[1], q[2];\n// H via PhasedXZ on q[2]\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[0]\ncz q[1], q[0];\n// H via PhasedXZ on q[0]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[2]\ncz q[1], q[2];\n// H via PhasedXZ on q[2]\n// H via PhasedXZ on q[1]\ncz q[2], q[1];\n// H via PhasedXZ on q[1]\n// ... (909 more native Willow ops)",
-      "seconds": 1.726
+      "seconds": 2.828
     }
   },
-  "seconds": 164.297
+  "seconds": 247.385
 }

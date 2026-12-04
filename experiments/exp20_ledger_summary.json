@@ -50,9 +50,9 @@
     },
     {
       "id": "C5_UNNAMED_QUANTUM_N3_ARB",
-      "category": "Unnamed n=3,4,5 Exact Quantum Speedups (Q_E < D)",
+      "category": "Unnamed n=3,4,5,6 Exact Quantum Speedups (Q_E < D)",
       "grade": "CERTIFIED_ARB_256B",
-      "statement": "9 exact quantum speedups across n=3 (1.5x), n=4 (2.0x, Q_E=2<D=4), and n=5 (1.667x, Q_E=3<D=5) snapped to symbolic radicals and 256-bit Arb certified (<1e-55).",
+      "statement": "23 exact quantum speedups across n=3 (11/11, 1.5x), n=4 (6/6, up to 2.0x), n=5 (3, 1.667x), and n=6 (3, 2.0x) snapped to exact radicals/Hadamards and 256-bit Arb certified (<1e-55).",
       "source": "experiments/exp18_unnamed_quantum_summary.json",
       "verified": true
     },
@@ -60,7 +60,7 @@
       "id": "C6_UNNAMED_QUANTUM_FLOAT",
       "category": "Remaining Empirical-Float n=3,4 Quantum Speedups (Q_E < D)",
       "grade": "OPTIMIZED_EMPIRICAL_FLOAT",
-      "statement": "9 remaining n=3,4 predicates with float64 cross-inner-product < 1e-6; pending exact algebraic snapping.",
+      "statement": "0 remaining uncertified n=3,4 predicates (all 17/17 n=3,4 classes promoted to C5 CERTIFIED_ARB_256B).",
       "source": "experiments/exp18_unnamed_quantum_summary.json",
       "verified": true
     },
@@ -76,7 +76,7 @@
       "id": "C8_FAST_BILINEAR_TENSORS",
       "category": "Bet 2: Structured Fast Bilinear Tensor Reductions",
       "grade": "CERTIFIED_ARB_256B",
-      "statement": "9 exact algebraic identities (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24).",
+      "statement": "11 exact algebraic identities (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24, Sym4 64->44, 3x3@3x3 27->23).",
       "source": "experiments/exp19_gpu_all_bets_summary.json",
       "verified": true
     },
@@ -120,5 +120,5 @@
     "VERIFIED_EXACT_CLIFFORD": 1,
     "BOUNDED_FINITE_CHECK": 1
   },
-  "seconds": 0.3383
+  "seconds": 0.5285
 }
