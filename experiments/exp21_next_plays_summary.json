@@ -1,0 +1,574 @@
+{
+  "experiment": "exp21_next_plays",
+  "play1_bet2_and_hw": {
+    "bet2": {
+      "discovered": [
+        {
+          "algebra": "Cl(2,0) 2D Clifford Algebra Product",
+          "naive_mults": 16,
+          "discovered_mults": 7,
+          "saving_pct": 56.25,
+          "arb_256b_passed": true,
+          "arb_max_err": 7.148260379459965e-70,
+          "eml_gates": 1817,
+          "formulas": [
+            "m1 = (2*a0) * (2*b0)",
+            "m2 = (a0 + a1 - a2 + a12) * (b0 + b2)",
+            "m3 = (a0 + a2) * (-b0 + b1 + b2 - b12)",
+            "m4 = (a0 - a2) * (-b0 + b1 - b2 + b12)",
+            "m5 = (a0 + a1 + a2 - a12) * (b0 - b2)",
+            "m6 = (-a0 + a1 - a2 + a12) * (b0 + b1 + b2 - b12)",
+            "m7 = (-a0 + a1 + a2 - a12) * (b0 + b1 - b2 + b12)"
+          ],
+          "common_divisor": 2
+        },
+        {
+          "algebra": "2x2 Symmetric Matrix Multiply (Sym_2 x Sym_2)",
+          "naive_mults": 8,
+          "discovered_mults": 6,
+          "saving_pct": 25.0,
+          "arb_256b_passed": true,
+          "arb_max_err": 6.840814487240695e-71,
+          "eml_gates": 1124,
+          "formulas": [
+            "m1 = (a00 - a01) * (b00 - b01)",
+            "m2 = (a01 + a11) * (-b01 - b11)",
+            "m3 = (-a01 - a11) * (-b01 + b11)",
+            "m4 = (-a00 - a01) * (b00 - b01)",
+            "m5 = (a00 + a01) * (b00 + b01)",
+            "m6 = (a01 - a11) * (b01 - b11)"
+          ],
+          "common_divisor": 2
+        },
+        {
+          "algebra": "3D Cross Product / so(3) Lie Bracket",
+          "naive_mults": 6,
+          "discovered_mults": 5,
+          "saving_pct": 16.67,
+          "arb_256b_passed": true,
+          "arb_max_err": 6.176174648251823e-72,
+          "eml_gates": 719,
+          "formulas": [
+            "m1 = (-a1 + a2) * (b0 + b2)",
+            "m2 = (a0 + a2) * (-b1 + b2)",
+            "m3 = (a0) * (b1)",
+            "m4 = (a1) * (-b0)",
+            "m5 = (a0 - a1 + a2) * (-b2)"
+          ],
+          "common_divisor": 1
+        },
+        {
+          "algebra": "1D Winograd / Conv F(2, 3)",
+          "naive_mults": 6,
+          "discovered_mults": 4,
+          "saving_pct": 33.33,
+          "arb_256b_passed": true,
+          "arb_max_err": 4.166061822712915e-71,
+          "eml_gates": 901,
+          "formulas": [
+            "m1 = (2*g2) * (d1 - d3)",
+            "m2 = (g0 + g1 + g2) * (-d1 - d2)",
+            "m3 = (-2*g0) * (d0 - d2)",
+            "m4 = (-g0 + g1 - g2) * (-d1 + d2)"
+          ],
+          "common_divisor": 2
+        },
+        {
+          "algebra": "1D Winograd / Conv F(3, 3) (Toom-3 class)",
+          "naive_mults": 9,
+          "discovered_mults": 5,
+          "saving_pct": 44.44,
+          "arb_256b_passed": true,
+          "arb_max_err": 1.166722421279729e-67,
+          "eml_gates": 1425,
+          "formulas": [
+            "m1 = (g0) * (6*d0 - 3*d1 - 6*d2 + 3*d3)",
+            "m2 = (g0 + g1 + g2) * (6*d1 + 3*d2 - 3*d3)",
+            "m3 = (g0 - g1 + g2) * (-2*d1 + 3*d2 - d3)",
+            "m4 = (g0 + 2*g1 + 4*g2) * (-d1 + d3)",
+            "m5 = (g2) * (12*d1 - 6*d2 - 12*d3 + 6*d4)"
+          ],
+          "common_divisor": 6
+        },
+        {
+          "algebra": "Rectangular MatMul (2x3 @ 3x2)",
+          "naive_mults": 12,
+          "discovered_mults": 11,
+          "saving_pct": 8.33,
+          "arb_256b_passed": true,
+          "arb_max_err": 2.922585469603395e-70,
+          "eml_gates": 1848,
+          "formulas": [
+            "m1 = (a01 + 2*a11) * (b11)",
+            "m2 = (a11) * (b11)",
+            "m3 = (a10) * (b01 + b21)",
+            "m4 = (2*a00 - a01 + a02 + 2*a10 - a11 - a12) * (b10 - b11)",
+            "m5 = (a02) * (b00 + 2*b10 - 2*b11 + b20)",
+            "m6 = (a00 - a02) * (b00 + 2*b10 - 2*b11)",
+            "m7 = (a02 - a12) * (b10 - b11 - b20 + b21)",
+            "m8 = (a02 - a10) * (b00 + 2*b10 - 2*b11 + b21)",
+            "m9 = (a02 + 2*a10 - a11 - a12) * (b10 - b11)",
+            "m10 = (a10 - a12) * (b21)",
+            "m11 = (a00 - a10) * (b00 - b01 + 2*b10 - 2*b11)"
+          ],
+          "common_divisor": 1
+        },
+        {
+          "algebra": "3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)",
+          "naive_mults": 27,
+          "discovered_mults": 18,
+          "saving_pct": 33.33,
+          "arb_256b_passed": true,
+          "arb_max_err": 3.3728042750794393e-68,
+          "eml_gates": 3554,
+          "formulas": [
+            "m1 = (a01 - a02 - a11 + a12) * (b01 - b12)",
+            "m2 = (a12) * (b11 + b12)",
+            "m3 = (a01 - a02) * (b01 - b12)",
+            "m4 = (a00 + 2*a01 - a02 + 2*a12 - 2*a22) * (b01 + b02)",
+            "m5 = (a12 - a22) * (b01 - b02 - b12 + b22)",
+            "m6 = (a01 - a11 + a12) * (b01 + b11 + b12)",
+            "m7 = (a02 - 2*a12 + a22) * (b01 + b02 - b12 - b22)",
+            "m8 = (a00 - 2*a01 + a02 + a11 - a12) * (b01)",
+            "m9 = (a00 + a02) * (b00 - b02)",
+            "m10 = (a01 - a02 + a11 - a22) * (b01 - b12)",
+            "m11 = (a01) * (b00 - b02 - b11 - b12)",
+            "m12 = (a02) * (b00 + b01 - b12 - b22)",
+            "m13 = (a00 + a01 + a12 - a22) * (b01 + b02)",
+            "m14 = (2*a00 + a01 + 2*a02 + a12) * (b01 + b02)",
+            "m15 = (a12) * (b01 + b02 - b11 - 2*b12 - b22)",
+            "m16 = (a00 - 2*a01 + 2*a02 + a11 - 2*a12 + a22) * (b01)",
+            "m17 = (a01 - a02 - a11 + 2*a12 - a22) * (b01 - 2*b12)",
+            "m18 = (a01) * (b11 + b12)"
+          ],
+          "common_divisor": 1
+        },
+        {
+          "algebra": "Cl(3,0) 3D Pauli/Geometric Algebra Product",
+          "naive_mults": 64,
+          "discovered_mults": 21,
+          "saving_pct": 67.19,
+          "arb_256b_passed": true,
+          "arb_max_err": 1.7979340301056416e-65,
+          "eml_gates": 6342,
+          "formulas": [
+            "m1 = (2*a_1) * (2*b_1)",
+            "m2 = (2*a_e123) * (2*b_e123)",
+            "m3 = (2*a_1 + 2*a_e123) * (2*b_1 + 2*b_e123)",
+            "m4 = (a_1 + a_e1 - a_e3 + a_e13) * (b_1 + b_e3)",
+            "m5 = (a_e2 - a_e12 + a_e23 + a_e123) * (b_e12 + b_e123)",
+            "m6 = (a_1 + a_e1 + a_e2 - a_e12 - a_e3 + a_e13 + a_e23 + a_e123) * (b_1 + b_e12 + b_e3 + b_e123)",
+            "m7 = (a_1 + a_e3) * (-b_1 + b_e1 + b_e3 - b_e13)",
+            "m8 = (a_e12 + a_e123) * (-b_e2 + b_e12 + b_e23 - b_e123)",
+            "m9 = (a_1 + a_e12 + a_e3 + a_e123) * (-b_1 + b_e1 - b_e2 + b_e12 + b_e3 - b_e13 + b_e23 - b_e123)",
+            "m10 = (a_1 - a_e3) * (-b_1 + b_e1 - b_e3 + b_e13)",
+            "m11 = (-a_e12 + a_e123) * (b_e2 - b_e12 + b_e23 - b_e123)",
+            "m12 = (a_1 - a_e12 - a_e3 + a_e123) * (-b_1 + b_e1 + b_e2 - b_e12 - b_e3 + b_e13 + b_e23 - b_e123)",
+            "m13 = (a_1 + a_e1 + a_e3 - a_e13) * (b_1 - b_e3)",
+            "m14 = (-a_e2 + a_e12 + a_e23 + a_e123) * (-b_e12 + b_e123)",
+            "m15 = (a_1 + a_e1 - a_e2 + a_e12 + a_e3 - a_e13 + a_e23 + a_e123) * (b_1 - b_e12 - b_e3 + b_e123)",
+            "m16 = (-a_1 + a_e1 - a_e3 + a_e13) * (b_1 + b_e1 + b_e3 - b_e13)",
+            "m17 = (a_e2 - a_e12 + a_e23 - a_e123) * (-b_e2 + b_e12 + b_e23 + b_e123)",
+            "m18 = (-a_1 + a_e1 + a_e2 - a_e12 - a_e3 + a_e13 + a_e23 - a_e123) * (b_1 + b_e1 - b_e2 + b_e12 + b_e3 - b_e13 + b_e23 + b_e123)",
+            "m19 = (-a_1 + a_e1 + a_e3 - a_e13) * (b_1 + b_e1 - b_e3 + b_e13)",
+            "m20 = (-a_e2 + a_e12 + a_e23 - a_e123) * (b_e2 - b_e12 + b_e23 + b_e123)",
+            "m21 = (-a_1 + a_e1 - a_e2 + a_e12 + a_e3 - a_e13 + a_e23 - a_e123) * (b_1 + b_e1 + b_e2 - b_e12 - b_e3 + b_e13 + b_e23 + b_e123)"
+          ],
+          "common_divisor": 2
+        },
+        {
+          "algebra": "Dual Quaternion Kinematics Algebra Product",
+          "naive_mults": 64,
+          "discovered_mults": 24,
+          "saving_pct": 62.5,
+          "arb_256b_passed": true,
+          "arb_max_err": 5.9115094119867125e-67,
+          "eml_gates": 5742,
+          "formulas": [
+            "m1 = (-qr0 + qr1) * (-pr1 + pr2)",
+            "m2 = (qr0 + qr1) * (pr0 - pr3)",
+            "m3 = (-qr2 + qr3) * (pr1 + pr2)",
+            "m4 = (-qr1 + qr2) * (pr0 + pr1)",
+            "m5 = (qr2 + qr3) * (pr0 + pr3)",
+            "m6 = (-qr1 - qr2) * (pr2 - pr3)",
+            "m7 = (qr0 - qr3) * (-pr2 - pr3)",
+            "m8 = (qr0 + qr3) * (-pr0 + pr1)",
+            "m9 = (-qr0 + qr1 - qd0 + qd1) * (-pr1 + pr2 - pd1 + pd2)",
+            "m10 = (qr0 + qr1 + qd0 + qd1) * (pr0 - pr3 + pd0 - pd3)",
+            "m11 = (-qr2 + qr3 - qd2 + qd3) * (pr1 + pr2 + pd1 + pd2)",
+            "m12 = (-qr1 + qr2 - qd1 + qd2) * (pr0 + pr1 + pd0 + pd1)",
+            "m13 = (qr2 + qr3 + qd2 + qd3) * (pr0 + pr3 + pd0 + pd3)",
+            "m14 = (-qr1 - qr2 - qd1 - qd2) * (pr2 - pr3 + pd2 - pd3)",
+            "m15 = (qr0 - qr3 + qd0 - qd3) * (-pr2 - pr3 - pd2 - pd3)",
+            "m16 = (qr0 + qr3 + qd0 + qd3) * (-pr0 + pr1 - pd0 + pd1)",
+            "m17 = (-qd0 + qd1) * (-pd1 + pd2)",
+            "m18 = (qd0 + qd1) * (pd0 - pd3)",
+            "m19 = (-qd2 + qd3) * (pd1 + pd2)",
+            "m20 = (-qd1 + qd2) * (pd0 + pd1)",
+            "m21 = (qd2 + qd3) * (pd0 + pd3)",
+            "m22 = (-qd1 - qd2) * (pd2 - pd3)",
+            "m23 = (qd0 - qd3) * (-pd2 - pd3)",
+            "m24 = (qd0 + qd3) * (-pd0 + pd1)"
+          ],
+          "common_divisor": 2
+        }
+      ],
+      "unsolved": [],
+      "counts": {
+        "total_discovered": 9,
+        "arb_256b_certified": 9
+      },
+      "seconds": 20.146
+    },
+    "hardware_codegen": {
+      "c99_header": "generated_hw/fast_bilinear_kernels.h",
+      "c99_compiled_and_passed": true,
+      "c99_test_output": "C99_VERIFY_OK total_scalar_checks=90000",
+      "verilog_rtl_files": [
+        "generated_hw/cl20_7mult.v",
+        "generated_hw/sym2_matmul_6mult.v",
+        "generated_hw/so3_cross_5mult.v",
+        "generated_hw/winograd_f23_4mult.v",
+        "generated_hw/winograd_f33_5mult.v",
+        "generated_hw/rect232_matmul_11mult.v",
+        "generated_hw/sym3_matmul_18mult.v",
+        "generated_hw/cl30_21mult.v",
+        "generated_hw/dual_quat_24mult.v"
+      ],
+      "verilog_testbench": "generated_hw/tb_all_kernels.v",
+      "kernels": [
+        {
+          "kernel": "cl20_7mult",
+          "algebra": "Cl(2,0) 2D Clifford Algebra Product",
+          "naive_multipliers": 16,
+          "rtl_multipliers": 7,
+          "multiplier_saving_pct": 56.25,
+          "verilog_file": "generated_hw/cl20_7mult.v",
+          "divisor": 2
+        },
+        {
+          "kernel": "sym2_matmul_6mult",
+          "algebra": "2x2 Symmetric Matrix Multiply (Sym_2 x Sym_2)",
+          "naive_multipliers": 8,
+          "rtl_multipliers": 6,
+          "multiplier_saving_pct": 25.0,
+          "verilog_file": "generated_hw/sym2_matmul_6mult.v",
+          "divisor": 2
+        },
+        {
+          "kernel": "so3_cross_5mult",
+          "algebra": "3D Cross Product / so(3) Lie Bracket",
+          "naive_multipliers": 6,
+          "rtl_multipliers": 5,
+          "multiplier_saving_pct": 16.67,
+          "verilog_file": "generated_hw/so3_cross_5mult.v",
+          "divisor": 1
+        },
+        {
+          "kernel": "winograd_f23_4mult",
+          "algebra": "1D Winograd / Conv F(2, 3)",
+          "naive_multipliers": 6,
+          "rtl_multipliers": 4,
+          "multiplier_saving_pct": 33.33,
+          "verilog_file": "generated_hw/winograd_f23_4mult.v",
+          "divisor": 2
+        },
+        {
+          "kernel": "winograd_f33_5mult",
+          "algebra": "1D Winograd / Conv F(3, 3) (Toom-3 class)",
+          "naive_multipliers": 9,
+          "rtl_multipliers": 5,
+          "multiplier_saving_pct": 44.44,
+          "verilog_file": "generated_hw/winograd_f33_5mult.v",
+          "divisor": 6
+        },
+        {
+          "kernel": "rect232_matmul_11mult",
+          "algebra": "Rectangular MatMul (2x3 @ 3x2)",
+          "naive_multipliers": 12,
+          "rtl_multipliers": 11,
+          "multiplier_saving_pct": 8.33,
+          "verilog_file": "generated_hw/rect232_matmul_11mult.v",
+          "divisor": 1
+        },
+        {
+          "kernel": "sym3_matmul_18mult",
+          "algebra": "3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)",
+          "naive_multipliers": 27,
+          "rtl_multipliers": 18,
+          "multiplier_saving_pct": 33.33,
+          "verilog_file": "generated_hw/sym3_matmul_18mult.v",
+          "divisor": 1
+        },
+        {
+          "kernel": "cl30_21mult",
+          "algebra": "Cl(3,0) 3D Pauli/Geometric Algebra Product",
+          "naive_multipliers": 64,
+          "rtl_multipliers": 21,
+          "multiplier_saving_pct": 67.19,
+          "verilog_file": "generated_hw/cl30_21mult.v",
+          "divisor": 2
+        },
+        {
+          "kernel": "dual_quat_24mult",
+          "algebra": "Dual Quaternion Kinematics Algebra Product",
+          "naive_multipliers": 64,
+          "rtl_multipliers": 24,
+          "multiplier_saving_pct": 62.5,
+          "verilog_file": "generated_hw/dual_quat_24mult.v",
+          "divisor": 2
+        }
+      ],
+      "seconds": 0.4164
+    }
+  },
+  "play2_quantum_speedups_arb": {
+    "certified_higher_bit_speedups": [
+      {
+        "name": "n4: (x0^x1)&(x2^x3)",
+        "n_bits": 4,
+        "classical_det_D": 4,
+        "speedup": 2.0,
+        "anf": "x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3",
+        "willow_native_cz": 3,
+        "willow_depth": 5,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 1.6072475378570476e-66,
+        "eml_gates": 796
+      },
+      {
+        "name": "n4: (x0^x1)|(x2^x3)",
+        "n_bits": 4,
+        "classical_det_D": 4,
+        "speedup": 2.0,
+        "anf": "x0 \u2295 x1 \u2295 x2 \u2295 x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x3 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3",
+        "willow_native_cz": 3,
+        "willow_depth": 5,
+        "quantum_queries": 2,
+        "hilbert_dim": 5,
+        "arb_256b_certified": true,
+        "arb_max_err": 1.6072475378570476e-66,
+        "eml_gates": 812
+      },
+      {
+        "name": "n5: ((x0^x1)&(x2^x3))^x4",
+        "n_bits": 5,
+        "classical_det_D": 5,
+        "speedup": 1.667,
+        "anf": "x0\u00b7x2 \u2295 x1\u00b7x2 \u2295 x0\u00b7x3 \u2295 x1\u00b7x3 \u2295 x4",
+        "willow_native_cz": 10,
+        "willow_depth": 18,
+        "quantum_queries": 3,
+        "hilbert_dim": 8,
+        "arb_256b_certified": true,
+        "arb_max_err": 8.972770692344364e-63,
+        "eml_gates": 3177
+      }
+    ],
+    "arb_256b_certified_count": 3,
+    "seconds": 5.021
+  },
+  "play3_lie_trotter_radicals_o6_willow": {
+    "order6": {
+      "baseline": {
+        "name": "Yoshida-6 (7-stage 6th-order baseline)",
+        "a_weights_float": [
+          0.39225680523878,
+          0.510043411918459,
+          -0.47105338540975644,
+          0.06875316825251737,
+          0.06875316825251737,
+          -0.47105338540975644,
+          0.510043411918459,
+          0.39225680523878
+        ],
+        "b_weights_float": [
+          0.78451361047756,
+          0.23557321335935813,
+          -1.177679984178871,
+          1.3151863206839058,
+          -1.177679984178871,
+          0.23557321335935813,
+          0.78451361047756
+        ],
+        "arb_256b_order_certified": false,
+        "arb_order_residual": 3.0483976128224347e-15,
+        "leading_error_l2_norm": 0.012184993915546637,
+        "num_a_stages": 8,
+        "num_b_stages": 7,
+        "num_comm2_stages": 0
+      },
+      "discovered": [
+        {
+          "name": "Discovered EML-O6-9S (9-stage symmetric 6th-order)",
+          "a_weights_float": [
+            0.2777197032342262,
+            0.40543486254470884,
+            -0.3026575136967106,
+            -0.39669629930410455,
+            0.5161992472218802,
+            0.5161992472218802,
+            -0.39669629930410455,
+            -0.3026575136967106,
+            0.40543486254470884,
+            0.2777197032342262
+          ],
+          "b_weights_float": [
+            0.5554394064684524,
+            0.2554303186209652,
+            -0.8607453460143865,
+            0.06735274740617739,
+            0.965045747037583,
+            0.06735274740617739,
+            -0.8607453460143865,
+            0.2554303186209652,
+            0.5554394064684524
+          ],
+          "bch7_gain_vs_yoshida6": 2.56,
+          "arb_256b_order_certified": true,
+          "arb_order_residual": 2.332341053518575e-70,
+          "leading_error_l2_norm": 0.0047661286739119875,
+          "num_a_stages": 10,
+          "num_b_stages": 9,
+          "num_comm2_stages": 0
+        }
+      ]
+    },
+    "willow_105q_and_2d_tfim_benchmark": [
+      {
+        "name": "Yoshida-4 (Forest-Ruth baseline, 3 B-stages)",
+        "b_stages": 3,
+        "tfim_2d_10q_norm_err": 0.015910250130228516,
+        "willow_105q_native_cz": 624,
+        "willow_105q_phased_xz": 1980,
+        "willow_105q_swaps": 0,
+        "willow_105q_depth": 653
+      },
+      {
+        "name": "Suzuki-4 S_4 (5 B-stages baseline)",
+        "b_stages": 5,
+        "tfim_2d_10q_norm_err": 0.0011828062198024495,
+        "willow_105q_native_cz": 1040,
+        "willow_105q_phased_xz": 3230,
+        "willow_105q_swaps": 0,
+        "willow_105q_depth": 679
+      },
+      {
+        "name": "Discovered EML-4S (4-stage symmetric 4th-order)",
+        "b_stages": 4,
+        "tfim_2d_10q_norm_err": 0.0010132489493403023,
+        "willow_105q_native_cz": 832,
+        "willow_105q_phased_xz": 2605,
+        "willow_105q_swaps": 0,
+        "willow_105q_depth": 666
+      },
+      {
+        "name": "Discovered EML-5S (5-stage symmetric 4th-order)",
+        "b_stages": 5,
+        "tfim_2d_10q_norm_err": 0.000248646259254562,
+        "willow_105q_native_cz": 1040,
+        "willow_105q_phased_xz": 3230,
+        "willow_105q_swaps": 0,
+        "willow_105q_depth": 679
+      },
+      {
+        "name": "Discovered EML-6S (6-stage symmetric 4th-order)",
+        "b_stages": 6,
+        "tfim_2d_10q_norm_err": 0.0002658484543712879,
+        "willow_105q_native_cz": 1248,
+        "willow_105q_phased_xz": 3855,
+        "willow_105q_swaps": 0,
+        "willow_105q_depth": 692
+      },
+      {
+        "name": "Omelyan PEFRL (4-stage 4th-order)",
+        "b_stages": 4,
+        "tfim_2d_10q_norm_err": 0.0010928887871576127,
+        "willow_105q_native_cz": 832,
+        "willow_105q_phased_xz": 2605,
+        "willow_105q_swaps": 0,
+        "willow_105q_depth": 666
+      }
+    ],
+    "seconds": 68.815
+  },
+  "play4_qec_mc_and_e2e_attention": {
+    "surface_code_mc": {
+      "noise_model": "circuit-level 2q depolarizing (p) + 0.5p reset/readout + DEM MWPM",
+      "sweeps": [
+        {
+          "physical_error_rate_p": 0.001,
+          "n_shots": 3000,
+          "distances": [
+            {
+              "distance": 3,
+              "physical_qubits": 17,
+              "p_L_naive": 0.014,
+              "p_L_staggered": 0.009333
+            },
+            {
+              "distance": 5,
+              "physical_qubits": 49,
+              "p_L_naive": 0.010333,
+              "p_L_staggered": 0.001333
+            },
+            {
+              "distance": 7,
+              "physical_qubits": 105,
+              "p_L_naive": 0.001333,
+              "p_L_staggered": 0.0
+            }
+          ],
+          "staggered_lambda_3_to_5": 7.0,
+          "staggered_lambda_5_to_7": null,
+          "naive_lambda_3_to_5": 1.35
+        },
+        {
+          "physical_error_rate_p": 0.002,
+          "n_shots": 3000,
+          "distances": [
+            {
+              "distance": 3,
+              "physical_qubits": 17,
+              "p_L_naive": 0.022667,
+              "p_L_staggered": 0.017
+            },
+            {
+              "distance": 5,
+              "physical_qubits": 49,
+              "p_L_naive": 0.021333,
+              "p_L_staggered": 0.004
+            },
+            {
+              "distance": 7,
+              "physical_qubits": 105,
+              "p_L_naive": 0.008333,
+              "p_L_staggered": 0.001667
+            }
+          ],
+          "staggered_lambda_3_to_5": 4.25,
+          "staggered_lambda_5_to_7": 2.4,
+          "naive_lambda_3_to_5": 1.06
+        }
+      ],
+      "seconds": 0.992
+    },
+    "e2e_qsvt_attention": {
+      "n_tokens": 4,
+      "head_dim": 4,
+      "logical_qubits_total": 64,
+      "bell_max_score_err": 1.2212453270876722e-15,
+      "qsp_layers": 6,
+      "qsp_linf_vs_p6": 0.01587858985904468,
+      "e2e_cosine_sim_vs_classical": 0.9989657804048483,
+      "willow_native_cz_count": 199,
+      "willow_native_phased_xz_count": 750,
+      "willow_circuit_depth": 46,
+      "openqasm3_preview": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nqubit[105] q;\n// Ry(1.67525) via PhasedXZ on q[0]\n// Ry(-0.388419) via PhasedXZ on q[1]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// Ry(-2.18313) via PhasedXZ on q[1]\n// Ry(1.41645) via PhasedXZ on q[2]\n// Ry(-1.26044) via PhasedXZ on q[3]\n// H via PhasedXZ on q[3]\ncz q[2], q[3];\n// H via PhasedXZ on q[3]\n// Ry(-1.1469) via PhasedXZ on q[3]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[0]\ncz q[1], q[0];\n// H via PhasedXZ on q[0]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[2]\ncz q[1], q[2];\n// H via PhasedXZ on q[2]\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[0]\ncz q[1], q[0];\n// H via PhasedXZ on q[0]\n// H via PhasedXZ on q[1]\ncz q[0], q[1];\n// H via PhasedXZ on q[1]\n// H via PhasedXZ on q[2]\ncz q[1], q[2];\n// H via PhasedXZ on q[2]\n// H via PhasedXZ on q[1]\ncz q[2], q[1];\n// H via PhasedXZ on q[1]\n// ... (909 more native Willow ops)",
+      "seconds": 1.726
+    }
+  },
+  "seconds": 164.297
+}

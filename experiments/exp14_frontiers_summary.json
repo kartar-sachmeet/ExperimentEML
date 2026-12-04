@@ -1,0 +1,502 @@
+{
+  "typed_algebra_discovery": {
+    "total": 17,
+    "arb_passed": 17,
+    "records": [
+      {
+        "family": "dirac_braket",
+        "alg_type": "Ket",
+        "lhs": "((A * B) |u\u27e9)",
+        "rhs": "(A (B |u\u27e9))",
+        "arb_256b_passed": true,
+        "arb_max_err": 8.659878900231867e-68,
+        "eml_gates": 4694
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Bra",
+        "lhs": "(\u27e8|u\u27e9| (A)\u2020)",
+        "rhs": "((A |u\u27e9))\u2020",
+        "arb_256b_passed": true,
+        "arb_max_err": 4.4645263641175486e-71,
+        "eml_gates": 1962
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Bra",
+        "lhs": "(\u27e8|v\u27e9| (A)\u2020)",
+        "rhs": "((A |v\u27e9))\u2020",
+        "arb_256b_passed": true,
+        "arb_max_err": 3.868415220928542e-71,
+        "eml_gates": 1962
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Op",
+        "lhs": "((B)\u2020 * (A)\u2020)",
+        "rhs": "((A * B))\u2020",
+        "arb_256b_passed": true,
+        "arb_max_err": 5.513355414799464e-71,
+        "eml_gates": 3714
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Op",
+        "lhs": "(||u\u27e9\u27e9\u27e8\u27e8|v\u27e9||)\u2020",
+        "rhs": "||v\u27e9\u27e9\u27e8\u27e8|u\u27e9||",
+        "arb_256b_passed": true,
+        "arb_max_err": 7.183257188815133e-72,
+        "eml_gates": 1874
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Op",
+        "lhs": "|(A |u\u27e9)\u27e9\u27e8\u27e8|v\u27e9||",
+        "rhs": "(A * ||u\u27e9\u27e9\u27e8\u27e8|v\u27e9||)",
+        "arb_256b_passed": true,
+        "arb_max_err": 5.678803610256379e-68,
+        "eml_gates": 4642
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "(\u27e8\u27e8|v\u27e9|||u\u27e9\u27e9)*",
+        "rhs": "\u27e8\u27e8|u\u27e9|||v\u27e9\u27e9",
+        "arb_256b_passed": true,
+        "arb_max_err": 2.344796547017705e-71,
+        "eml_gates": 1030
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "\u27e8(\u27e8|u\u27e9| A)||v\u27e9\u27e9",
+        "rhs": "\u27e8\u27e8|u\u27e9||(A |v\u27e9)\u27e9",
+        "arb_256b_passed": true,
+        "arb_max_err": 2.2111504584329434e-67,
+        "eml_gates": 2948
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "(\u27e8\u27e8|v\u27e9||((A)\u2020 |u\u27e9)\u27e9)*",
+        "rhs": "\u27e8\u27e8|u\u27e9||(A |v\u27e9)\u27e9",
+        "arb_256b_passed": true,
+        "arb_max_err": 2.5334870319056295e-67,
+        "eml_gates": 2958
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "Tr(||v\u27e9\u27e9\u27e8\u27e8|u\u27e9||)",
+        "rhs": "\u27e8\u27e8|u\u27e9|||v\u27e9\u27e9",
+        "arb_256b_passed": true,
+        "arb_max_err": 2.0159415275043913e-71,
+        "eml_gates": 1036
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "Tr(||u\u27e9\u27e9\u27e8\u27e8|v\u27e9||)",
+        "rhs": "\u27e8\u27e8|v\u27e9|||u\u27e9\u27e9",
+        "arb_256b_passed": true,
+        "arb_max_err": 2.339269965891006e-71,
+        "eml_gates": 1036
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "Tr((B * A))",
+        "rhs": "Tr((A * B))",
+        "arb_256b_passed": true,
+        "arb_max_err": 8.815508823603113e-71,
+        "eml_gates": 2052
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Scalar",
+        "lhs": "Tr((A)\u2020)",
+        "rhs": "(Tr(A))*",
+        "arb_256b_passed": true,
+        "arb_max_err": 1.147639748246375e-74,
+        "eml_gates": 37
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Ket",
+        "lhs": "(\u27e8\u27e8|v\u27e9|||w\u27e9\u27e9 \u00b7 |u\u27e9)",
+        "rhs": "(||u\u27e9\u27e9\u27e8\u27e8|v\u27e9|| |w\u27e9)",
+        "arb_256b_passed": true,
+        "arb_max_err": 5.472920569739331e-69,
+        "eml_gates": 2874
+      },
+      {
+        "family": "dirac_braket",
+        "alg_type": "Op",
+        "lhs": "(\u27e8\u27e8|u\u27e9|||u\u27e9\u27e9 \u00b7 ||u\u27e9\u27e9\u27e8\u27e8|u\u27e9||)",
+        "rhs": "(||u\u27e9\u27e9\u27e8\u27e8|u\u27e9|| * ||u\u27e9\u27e9\u27e8\u27e8|u\u27e9||)",
+        "arb_256b_passed": true,
+        "arb_max_err": 6.208148290050332e-68,
+        "eml_gates": 3568
+      },
+      {
+        "family": "quaternion",
+        "alg_type": "Quat",
+        "lhs": "((q)* * (p)*)",
+        "rhs": "((p * q))*",
+        "arb_256b_passed": true,
+        "arb_max_err": 1.6029276307245119e-71,
+        "eml_gates": 1898
+      },
+      {
+        "family": "clifford_cl30",
+        "alg_type": "MV",
+        "lhs": "(~(N) * ~(M))",
+        "rhs": "~((M * N))",
+        "arb_256b_passed": true,
+        "arb_max_err": 4.2581361623890845e-70,
+        "eml_gates": 27674
+      }
+    ]
+  },
+  "quantum_algorithms": [
+    {
+      "name": "bell_state_phi_plus",
+      "gates": [
+        "H\u2297I",
+        "CNOT_01"
+      ],
+      "depth": 2,
+      "fidelity": 0.9999999999999998,
+      "arb_verified": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0,
+      "details": {
+        "target_shape": [
+          4
+        ]
+      }
+    },
+    {
+      "name": "swap_from_cnots",
+      "gates": [
+        "CNOT_01",
+        "CNOT_10",
+        "CNOT_01"
+      ],
+      "depth": 3,
+      "fidelity": 1.0,
+      "arb_verified": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0,
+      "details": {
+        "target_shape": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "grover_2q_diffuser",
+      "gates": [
+        "H\u2297H",
+        "Z\u2297Z",
+        "CZ",
+        "H\u2297H"
+      ],
+      "depth": 4,
+      "fidelity": 0.9999999999999996,
+      "arb_verified": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0,
+      "details": {
+        "target_shape": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "deutsch_1_query",
+      "gates": [
+        "H\u2297H",
+        "U_f",
+        "H\u2297I"
+      ],
+      "depth": 3,
+      "fidelity": 1.0,
+      "arb_verified": true,
+      "arb_max_err": 2.5121869825262185e-66,
+      "eml_gates": 585,
+      "details": {
+        "pre": "H\u2297H",
+        "post": "H\u2297I",
+        "oracles_solved": 4,
+        "queries": 1
+      }
+    },
+    {
+      "name": "qft_2_unitary",
+      "gates": [
+        "H\u2297I",
+        "CS",
+        "I\u2297H",
+        "SWAP"
+      ],
+      "depth": 4,
+      "fidelity": 0.9999999999999998,
+      "arb_verified": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0,
+      "details": {
+        "target_shape": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "shor_factor_15",
+      "gates": [
+        "H\u22973",
+        "cU_7(SWAP_01*SWAP_12*SWAP_23*X\u22974)",
+        "cU_4(SWAP_02*SWAP_13)",
+        "cU_1(I)",
+        "QFT_3\u2020",
+        "CF_Extract"
+      ],
+      "depth": 10,
+      "fidelity": 1.0,
+      "arb_verified": true,
+      "arb_max_err": 4.680100094393785e-60,
+      "eml_gates": 814,
+      "details": {
+        "N": 15,
+        "base": 7,
+        "counting_qubits": 3,
+        "total_qubits": 7,
+        "period_r": 4,
+        "factors": [
+          3,
+          5
+        ],
+        "fourier_peaks": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "peak_probabilities": {
+          "0": 0.25,
+          "1": 0.0,
+          "2": 0.25,
+          "3": 0.0,
+          "4": 0.25,
+          "5": 0.0,
+          "6": 0.25,
+          "7": 0.0
+        },
+        "mod15_subcircuits": {
+          "7": [
+            "SWAP_01",
+            "SWAP_12",
+            "SWAP_23",
+            "X\u22974"
+          ],
+          "4": [
+            "SWAP_02",
+            "SWAP_13"
+          ],
+          "1": []
+        }
+      }
+    }
+  ],
+  "unproven_conjectures": [
+    {
+      "name": "Riemann Hypothesis",
+      "statement": "All nontrivial zeros of zeta(s) satisfy Re(s) = 1/2",
+      "eml_encoding": "Borwein eta EML Program zeta_geom_program(28) + 60-digit critical strip check",
+      "eml_gates": 192,
+      "checked_scope": "First 6 zeros + calibrated EML Program values zeta(-1), zeta(2)",
+      "status": "verified_on_tested_bounds_open_in_general",
+      "verdict_summary": "All 6 tested zeros lie on Re(s)=1/2 (<1e-55); off-line probes Re=0.25/0.75 stay strictly nonzero.",
+      "evidence": {
+        "eml_zeta_minus1_err": 0.0,
+        "eml_zeta_2_err": 0.0,
+        "off_line_min_abs": 0.17951310577431737,
+        "zeros": [
+          {
+            "k": 1,
+            "gamma_k": 14.134725141734695,
+            "abs_zeta_half": 2.536039944896161e-61,
+            "abs_zeta_0.25": 0.21984,
+            "abs_zeta_0.75": 0.17951
+          },
+          {
+            "k": 2,
+            "gamma_k": 21.022039638771556,
+            "abs_zeta_half": 1.3807106173668035e-60,
+            "abs_zeta_0.25": 0.33191,
+            "abs_zeta_0.75": 0.24542
+          },
+          {
+            "k": 3,
+            "gamma_k": 25.01085758014569,
+            "abs_zeta_half": 2.2557144628523126e-62,
+            "abs_zeta_0.25": 0.40963,
+            "abs_zeta_0.75": 0.29001
+          },
+          {
+            "k": 4,
+            "gamma_k": 30.424876125859512,
+            "abs_zeta_half": 4.939455888860029e-61,
+            "abs_zeta_0.25": 0.40046,
+            "abs_zeta_0.75": 0.26996
+          },
+          {
+            "k": 5,
+            "gamma_k": 32.93506158773919,
+            "abs_zeta_half": 3.358331492007284e-60,
+            "abs_zeta_0.25": 0.42893,
+            "abs_zeta_0.75": 0.28348
+          },
+          {
+            "k": 6,
+            "gamma_k": 37.586178158825675,
+            "abs_zeta_half": 1.0496961930997366e-60,
+            "abs_zeta_0.25": 0.61017,
+            "abs_zeta_0.75": 0.39016
+          }
+        ]
+      }
+    },
+    {
+      "name": "Schanuel / Transcendence of {e, e^e, e^{e^e}, pi, ln 2}",
+      "statement": "e + pi, e * pi, e^e, e^{e^e} are algebraically independent over Q",
+      "eml_encoding": "EML(1,1), EML(EML(1,1),1), EML(ee,1), pi_compact_tree(), ln_two_tree()",
+      "eml_gates": 66,
+      "checked_scope": "100-digit PSLQ (maxcoeff=10^4, tol=1e-60) + AllTrees(6) constant scan",
+      "status": "no_eml_or_algebraic_relation_found",
+      "verdict_summary": "Zero linear or quadratic integer relations found across {1, e, e^e, e^{e^e}, pi, ln 2} to 1e-60.",
+      "evidence": {
+        "pslq_linear_relation": null,
+        "pslq_quadratic_e_pi": null,
+        "pslq_tower_relation": null,
+        "min_gap_to_pi_in_AllTrees6": 0.1708567317105656
+      }
+    },
+    {
+      "name": "Euler gamma & Odd Zeta Ratios (zeta(3)/pi^3, zeta(5)/pi^5)",
+      "statement": "gamma is irrational/transcendental; zeta(3)/pi^3 and zeta(5)/pi^5 have no Q-relations",
+      "eml_encoding": "zeta_geom_program(32) + pi_compact_tree() + gamma_geom_program()",
+      "eml_gates": 112,
+      "checked_scope": "100-digit PSLQ calibration on zeta(2)/zeta(4) + open checks on gamma, zeta(3), zeta(5)",
+      "status": "verified_on_tested_bounds_open_in_general",
+      "verdict_summary": "Calibrated PSLQ recovers zeta(2)=pi^2/6 & zeta(4)=pi^4/90; zero relation found for gamma, zeta(3)/pi^3, zeta(5)/pi^5.",
+      "evidence": {
+        "calibrated_pslq_zeta2_pi2": [
+          -6,
+          1
+        ],
+        "calibrated_pslq_zeta4_pi4": [
+          -90,
+          1
+        ],
+        "open_pslq_zeta3_pi3": null,
+        "open_pslq_zeta5_pi5": null,
+        "open_pslq_gamma_e_pi": null,
+        "eml_zeta2_approx_err": 0.0,
+        "eml_zeta3_approx": 1.2020569031595942
+      }
+    },
+    {
+      "name": "Collatz Conjecture (3n + 1)",
+      "statement": "Repeated application of n -> n/2 (even), 3n+1 (odd) reaches 1 for every positive integer n",
+      "eml_encoding": "parity via ladder.fract(x/2 + 1/4) -> {0.25 even, 0.75 odd} in pure EML",
+      "eml_gates": 286,
+      "checked_scope": "1 <= n <= 300 trajectories + n=1..12 pure EML fract parity exact_eval",
+      "status": "verified_on_tested_bounds_open_in_general",
+      "verdict_summary": "All 300/300 trajectories reach 1 (max stopping time 127); EML parity err=0.0e+00.",
+      "evidence": {
+        "limit": 300,
+        "all_converged": true,
+        "max_stopping_time": 127,
+        "max_excursion": 13120,
+        "eml_parity_max_err": 0.0
+      }
+    },
+    {
+      "name": "Goldbach's Conjecture",
+      "statement": "Every even integer >= 4 is the sum of two primes",
+      "eml_encoding": "EML discrete prime_pi & FiniteSetDomain/Prime witness over EML indicator",
+      "eml_gates": 140,
+      "checked_scope": "4 <= 2k <= 1000",
+      "status": "verified_on_tested_bounds_open_in_general",
+      "verdict_summary": "Verified 499/499 even integers (EML prime_pi(100)=25==25).",
+      "evidence": {
+        "verified": 499,
+        "checked": 499,
+        "sample_witnesses": {
+          "4": [
+            2,
+            2
+          ],
+          "100": [
+            3,
+            97
+          ],
+          "500": [
+            13,
+            487
+          ],
+          "1000": [
+            3,
+            997
+          ]
+        },
+        "eml_prime_pi_100": 25
+      }
+    },
+    {
+      "name": "Legendre's Conjecture",
+      "statement": "There is always at least one prime between n^2 and (n+1)^2",
+      "eml_encoding": "EML difference delta_pi = prime_pi((n+1)^2) - prime_pi(n^2) >= 1",
+      "eml_gates": 96,
+      "checked_scope": "1 <= n <= 100 (intervals up to 10,201)",
+      "status": "verified_on_tested_bounds_open_in_general",
+      "verdict_summary": "Verified prime witness in all 100/100 intervals (n^2, (n+1)^2).",
+      "evidence": {
+        "verified": 100,
+        "checked": 100,
+        "prime_pi_100_match": true
+      }
+    },
+    {
+      "name": "Brocard's Problem (Brown Numbers)",
+      "statement": "n! + 1 = m^2 has no integer solutions for n > 7",
+      "eml_encoding": "EML gamma_step(n) / Gamma(n+1) + 1 = m^2 check",
+      "eml_gates": 112,
+      "checked_scope": "1 <= n <= 40",
+      "status": "verified_on_tested_bounds_open_in_general",
+      "verdict_summary": "Solutions strictly at n in [4, 5, 7] (m=[5, 11, 71]); 0 solutions for 8<=n<=40.",
+      "evidence": {
+        "solutions": [
+          {
+            "n": 4,
+            "m": 5
+          },
+          {
+            "n": 5,
+            "m": 11
+          },
+          {
+            "n": 7,
+            "m": 71
+          }
+        ],
+        "checked_up_to": 40
+      }
+    }
+  ],
+  "seconds": 1.89
+}

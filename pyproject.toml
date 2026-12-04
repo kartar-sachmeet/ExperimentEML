@@ -1,0 +1,20 @@
+[project]
+name = "eml"
+version = "0.1.0"
+description = "Gödel-Indexed Tokenization for Mathematical Language Models — Experiment 1: Compositional Tree Substrate"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+ball = ["python-flint>=0.9"]   # Arb ball arithmetic for eml.circuit.Circuit.evaluate_ball
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["eml*"]

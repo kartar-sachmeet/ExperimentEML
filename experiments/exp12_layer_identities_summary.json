@@ -1,0 +1,4015 @@
+{
+  "mining": {
+    "terms_explored": 60892,
+    "distinct_classes": 44639,
+    "raw_candidates": 6247,
+    "raw_mod2pi_candidates": 2,
+    "compiled_count": 70,
+    "compiled_mod2pi_count": 2,
+    "seconds": 46.44
+  },
+  "verification": {
+    "compiled_checked": 70,
+    "rejected_judge": 13,
+    "filtered_mod2pi": 22,
+    "derived_n6": 0,
+    "verified_count": 35,
+    "arb_108d_passed": 35,
+    "by_layer": {
+      "L1": 2,
+      "L2": 4,
+      "L3": 21,
+      "L4": 8
+    },
+    "by_eml_label": {
+      "real-line": 13,
+      "global": 14,
+      "half-plane": 2,
+      "strip": 6
+    },
+    "max_raw_eml_nodes": 991,
+    "max_compression_ratio": 330.3,
+    "seconds": 329.1
+  },
+  "identities": [
+    {
+      "lhs_formula": "sqrt((1 + x^2))",
+      "rhs_formula": "cosh(arsinh(x))",
+      "layer": 4,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 44,
+      "rhs_dag_gates": 113,
+      "lhs_tree_size": 52,
+      "rhs_tree_size": 189,
+      "compression_ratio": 48.2,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.6141147484406004e-106
+      }
+    },
+    {
+      "lhs_formula": "(cos(x)^2 + sin(x)^2)",
+      "rhs_formula": "1",
+      "layer": 3,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_dag_gates": 248,
+      "rhs_dag_gates": 0,
+      "lhs_tree_size": 637,
+      "rhs_tree_size": 0,
+      "compression_ratio": 127.4,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.934844529262108e-107
+      }
+    },
+    {
+      "lhs_formula": "(ln(x) - ln(y))",
+      "rhs_formula": "ln((x / y))",
+      "layer": 1,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "half-plane",
+      "eml_holds": [
+        "right_half"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        -1,
+        0,
+        1
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((neg(1) * neg(log(x))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((neg(1) * neg(log(x)))))))",
+      "lhs_dag_gates": 61,
+      "rhs_dag_gates": 31,
+      "lhs_tree_size": 69,
+      "rhs_tree_size": 31,
+      "compression_ratio": 20.0,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.189641098188234e-106
+      }
+    },
+    {
+      "lhs_formula": "(1 - (2 * sin(x)^2))",
+      "rhs_formula": "cos((2 * x))",
+      "layer": 3,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        -1,
+        0,
+        1,
+        8
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(1)) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(1))))",
+      "lhs_dag_gates": 163,
+      "rhs_dag_gates": 111,
+      "lhs_tree_size": 376,
+      "rhs_tree_size": 169,
+      "compression_ratio": 90.8,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.3188916332574643e-105
+      }
+    },
+    {
+      "lhs_formula": "(2 * (cos(x) * sin(x)))",
+      "rhs_formula": "sin((2 * x))",
+      "layer": 3,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 242,
+      "rhs_dag_gates": 140,
+      "lhs_tree_size": 324,
+      "rhs_tree_size": 198,
+      "compression_ratio": 87.0,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.2577121640281005e-105
+      }
+    },
+    {
+      "lhs_formula": "(cos(x) + (i * sin(x)))",
+      "rhs_formula": "exp((i * x))",
+      "layer": 3,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        -7,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        6
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))) * exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))))",
+      "lhs_dag_gates": 273,
+      "rhs_dag_gates": 42,
+      "lhs_tree_size": 363,
+      "rhs_tree_size": 42,
+      "compression_ratio": 67.5,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.49434065151787e-106
+      }
+    },
+    {
+      "lhs_formula": "(2 * (cosh(x) * sinh(x)))",
+      "rhs_formula": "sinh((2 * x))",
+      "layer": 2,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 123,
+      "rhs_dag_gates": 62,
+      "lhs_tree_size": 123,
+      "rhs_tree_size": 79,
+      "compression_ratio": 33.7,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 7.18538006011252e-106
+      }
+    },
+    {
+      "lhs_formula": "(cos(x)^2 - sin(x)^2)",
+      "rhs_formula": "cos((2 * x))",
+      "layer": 3,
+      "macro_ops": 7,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0,
+        2,
+        8
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_dag_gates": 248,
+      "rhs_dag_gates": 111,
+      "lhs_tree_size": 637,
+      "rhs_tree_size": 169,
+      "compression_ratio": 115.1,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.2324421431305924e-107
+      }
+    },
+    {
+      "lhs_formula": "(cosh(x)^2 + sinh(x)^2)",
+      "rhs_formula": "cosh((2 * x))",
+      "layer": 2,
+      "macro_ops": 7,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        -4,
+        -2,
+        -1,
+        0,
+        2,
+        4,
+        41
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * x)))) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * x)))) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_dag_gates": 129,
+      "rhs_dag_gates": 70,
+      "lhs_tree_size": 235,
+      "rhs_tree_size": 87,
+      "compression_ratio": 46.0,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 6.2161283292761e-106
+      }
+    },
+    {
+      "lhs_formula": "((2 * tanh(x)) / (1 + tanh(x)^2))",
+      "rhs_formula": "tanh((2 * x))",
+      "layer": 2,
+      "macro_ops": 8,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 102,
+      "rhs_dag_gates": 71,
+      "lhs_tree_size": 218,
+      "rhs_tree_size": 88,
+      "compression_ratio": 38.2,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.3601508761683463e-106
+      }
+    },
+    {
+      "lhs_formula": "((cosh(x) * cosh(y)) - (sinh(x) * sinh(y)))",
+      "rhs_formula": "cosh((x - y))",
+      "layer": 2,
+      "macro_ops": 9,
+      "origin": "layer_targeted",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        -7,
+        -1,
+        0,
+        1,
+        9
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_dag_gates": 227,
+      "rhs_dag_gates": 68,
+      "lhs_tree_size": 235,
+      "rhs_tree_size": 99,
+      "compression_ratio": 37.1,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.17422556527544e-105
+      }
+    },
+    {
+      "lhs_formula": "(arctan(x) + arctan((1/x)))",
+      "rhs_formula": "pi/2",
+      "layer": 4,
+      "macro_ops": 4,
+      "origin": "layer_targeted",
+      "domain_hint": "pos_real",
+      "eml_label": "half-plane",
+      "eml_holds": [
+        "right_half",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((log(((exp((log(neg(1)) / (neg(1) - 1))) * x) + 1)) - log(((exp((log(neg(1)) / (1 + 1))) * x) + 1))) * exp((log(neg(1)) / (1 + 1)))) / (1 + 1)))) + 1*K_exp(neg((((log(((exp((log(neg(1)) / (neg(1) - 1))) / x) + 1)) - log(((exp((log(neg(1)) / (1 + 1))) / x) + 1))) * exp((log(neg(1)) / (1 + 1)))) / (1 + 1)))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((log(((exp((log(neg(1)) / (neg(1) - 1))) * x) + 1)) - log(((exp((log(neg(1)) / (1 + 1))) * x) + 1))) * exp((log(neg(1)) / (1 + 1)))) / (1 + 1))))) * exp(neg((((log(((exp((log(neg(1)) / (neg(1) - 1))) / x) + 1)) - log(((exp((log(neg(1)) / (1 + 1))) / x) + 1))) * exp((log(neg(1)) / (1 + 1)))) / (1 + 1))))))",
+      "lhs_dag_gates": 361,
+      "rhs_dag_gates": 65,
+      "lhs_tree_size": 377,
+      "rhs_tree_size": 65,
+      "compression_ratio": 110.5,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.9645111193492846e-106
+      }
+    },
+    {
+      "lhs_formula": "sinh(arsinh(x))",
+      "rhs_formula": "x",
+      "layer": 4,
+      "macro_ops": 2,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 105,
+      "rhs_dag_gates": 0,
+      "lhs_tree_size": 181,
+      "rhs_tree_size": 0,
+      "compression_ratio": 90.5,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 5.73139084156368e-106
+      }
+    },
+    {
+      "lhs_formula": "tan(arctan(x))",
+      "rhs_formula": "x",
+      "layer": 4,
+      "macro_ops": 2,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 301,
+      "rhs_dag_gates": 0,
+      "lhs_tree_size": 511,
+      "rhs_tree_size": 0,
+      "compression_ratio": 255.5,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 5.058844336451092e-106
+      }
+    },
+    {
+      "lhs_formula": "sqrt(x)^2",
+      "rhs_formula": "x",
+      "layer": 1,
+      "macro_ops": 2,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "imag_axis"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 29,
+      "rhs_dag_gates": 0,
+      "lhs_tree_size": 50,
+      "rhs_tree_size": 0,
+      "compression_ratio": 25.0,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.526589212823444e-106
+      }
+    },
+    {
+      "lhs_formula": "(arccos(x) + arcsin(x))",
+      "rhs_formula": "pi/2",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops3",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "sector_log_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1)))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1))))))",
+      "lhs_dag_gates": 519,
+      "rhs_dag_gates": 65,
+      "lhs_tree_size": 689,
+      "rhs_tree_size": 65,
+      "compression_ratio": 251.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 9.651194065998051e-108
+      }
+    },
+    {
+      "lhs_formula": "(pi/2 - arccos(x))",
+      "rhs_formula": "arcsin(x)",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "sector_log_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1)))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1))))))",
+      "lhs_dag_gates": 369,
+      "rhs_dag_gates": 221,
+      "lhs_tree_size": 465,
+      "rhs_tree_size": 289,
+      "compression_ratio": 251.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 9.470264836629174e-107
+      }
+    },
+    {
+      "lhs_formula": "cot(arctan(x))",
+      "rhs_formula": "(1/x)",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 394,
+      "rhs_dag_gates": 8,
+      "lhs_tree_size": 983,
+      "rhs_tree_size": 8,
+      "compression_ratio": 330.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.665488231330039e-107
+      }
+    },
+    {
+      "lhs_formula": "csch(arsinh(x))",
+      "rhs_formula": "(1/x)",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 113,
+      "rhs_dag_gates": 8,
+      "lhs_tree_size": 189,
+      "rhs_tree_size": 8,
+      "compression_ratio": 65.7,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.1800754380841732e-106
+      }
+    },
+    {
+      "lhs_formula": "cos((i * x))",
+      "rhs_formula": "cosh(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "neg_real",
+        "imag_axis"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 135,
+      "rhs_dag_gates": 53,
+      "lhs_tree_size": 217,
+      "rhs_tree_size": 53,
+      "compression_ratio": 90.0,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 5.450188595210433e-106
+      }
+    },
+    {
+      "lhs_formula": "cos((pi/2 - x))",
+      "rhs_formula": "sin(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "strip",
+      "eml_holds": [
+        "strip",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 174,
+      "rhs_dag_gates": 123,
+      "lhs_tree_size": 311,
+      "rhs_tree_size": 164,
+      "compression_ratio": 158.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.4940837046683046e-106
+      }
+    },
+    {
+      "lhs_formula": "cos((x - pi/2))",
+      "rhs_formula": "sin(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 174,
+      "rhs_dag_gates": 123,
+      "lhs_tree_size": 311,
+      "rhs_tree_size": 164,
+      "compression_ratio": 158.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.2382444459004424e-107
+      }
+    },
+    {
+      "lhs_formula": "cos(-(x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "neg_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 110,
+      "rhs_dag_gates": 94,
+      "lhs_tree_size": 167,
+      "rhs_tree_size": 135,
+      "compression_ratio": 100.7,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 7.409988602378941e-106
+      }
+    },
+    {
+      "lhs_formula": "cosh((x / i))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 94,
+      "rhs_dag_gates": 94,
+      "lhs_tree_size": 135,
+      "rhs_tree_size": 135,
+      "compression_ratio": 90.0,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 7.409988602378941e-106
+      }
+    },
+    {
+      "lhs_formula": "cot((pi/2 - x))",
+      "rhs_formula": "tan(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "strip",
+      "eml_holds": [
+        "strip",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 305,
+      "rhs_dag_gates": 132,
+      "lhs_tree_size": 659,
+      "rhs_tree_size": 173,
+      "compression_ratio": 277.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.798156453245182e-107
+      }
+    },
+    {
+      "lhs_formula": "csc((pi/2 + x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 211,
+      "rhs_dag_gates": 102,
+      "lhs_tree_size": 348,
+      "rhs_tree_size": 143,
+      "compression_ratio": 163.7,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.6605423923504633e-105
+      }
+    },
+    {
+      "lhs_formula": "csc((pi/2 - x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "strip",
+      "eml_holds": [
+        "strip",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 211,
+      "rhs_dag_gates": 102,
+      "lhs_tree_size": 348,
+      "rhs_tree_size": 143,
+      "compression_ratio": 163.7,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.991623880306241e-106
+      }
+    },
+    {
+      "lhs_formula": "sec((i * x))",
+      "rhs_formula": "sech(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "neg_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 143,
+      "rhs_dag_gates": 61,
+      "lhs_tree_size": 225,
+      "rhs_tree_size": 61,
+      "compression_ratio": 95.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 9.423203730430056e-106
+      }
+    },
+    {
+      "lhs_formula": "sec((pi/2 - x))",
+      "rhs_formula": "csc(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "strip",
+      "eml_holds": [
+        "strip",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 182,
+      "rhs_dag_gates": 131,
+      "lhs_tree_size": 319,
+      "rhs_tree_size": 172,
+      "compression_ratio": 163.7,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.0830922515351046e-106
+      }
+    },
+    {
+      "lhs_formula": "sec((x - pi/2))",
+      "rhs_formula": "csc(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 182,
+      "rhs_dag_gates": 131,
+      "lhs_tree_size": 319,
+      "rhs_tree_size": 172,
+      "compression_ratio": 163.7,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.536377203133807e-107
+      }
+    },
+    {
+      "lhs_formula": "sec(-(x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 118,
+      "rhs_dag_gates": 102,
+      "lhs_tree_size": 175,
+      "rhs_tree_size": 143,
+      "compression_ratio": 106.0,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.872264235633932e-106
+      }
+    },
+    {
+      "lhs_formula": "sech((x / i))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_mod2pi": true,
+      "mod2pi_k_set": [
+        0
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 102,
+      "rhs_dag_gates": 102,
+      "lhs_tree_size": 143,
+      "rhs_tree_size": 143,
+      "compression_ratio": 95.3,
+      "judge_random_search": true,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.872264235633932e-106
+      }
+    },
+    {
+      "lhs_formula": "sin((pi/2 + x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 203,
+      "rhs_dag_gates": 94,
+      "lhs_tree_size": 340,
+      "rhs_tree_size": 135,
+      "compression_ratio": 158.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 7.282133198173839e-106
+      }
+    },
+    {
+      "lhs_formula": "sin((pi/2 - x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "strip",
+      "eml_holds": [
+        "strip",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 203,
+      "rhs_dag_gates": 94,
+      "lhs_tree_size": 340,
+      "rhs_tree_size": 135,
+      "compression_ratio": 158.3,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.462180568008978e-106
+      }
+    },
+    {
+      "lhs_formula": "tan((pi/2 - x))",
+      "rhs_formula": "cot(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "domain_hint": "generic",
+      "eml_label": "strip",
+      "eml_holds": [
+        "strip",
+        "pos_real"
+      ],
+      "eml_mod2pi": false,
+      "mod2pi_k_set": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_dag_gates": 212,
+      "rhs_dag_gates": 225,
+      "lhs_tree_size": 349,
+      "rhs_tree_size": 307,
+      "compression_ratio": 218.7,
+      "judge_random_search": false,
+      "arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.764305874329028e-106
+      }
+    }
+  ],
+  "mod2pi_identities": [
+    {
+      "lhs_formula": "(cos(x)^2 + sin(x)^2)",
+      "rhs_formula": "1",
+      "layer": 3,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_tree_size": 637,
+      "rhs_tree_size": 0,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.880272930193163e-107
+      }
+    },
+    {
+      "lhs_formula": "(exp(x) * exp(y))",
+      "rhs_formula": "exp((x + y))",
+      "layer": 1,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 10,
+      "rhs_tree_size": 24,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 5.462188923458182e-107
+      }
+    },
+    {
+      "lhs_formula": "(ln(x) - ln(y))",
+      "rhs_formula": "ln((x / y))",
+      "layer": 1,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "half-plane",
+      "eml_holds": [
+        "right_half"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip"
+      ],
+      "k_set": [
+        -1,
+        0,
+        1
+      ],
+      "strata_k": {
+        "generic": [
+          -1,
+          0
+        ],
+        "strip": [
+          -1,
+          0,
+          1
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((neg(1) * neg(log(x))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((neg(1) * neg(log(x)))))))",
+      "lhs_tree_size": 69,
+      "rhs_tree_size": 31,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.04904230174861e-108
+      }
+    },
+    {
+      "lhs_formula": "(1 - (2 * sin(x)^2))",
+      "rhs_formula": "cos((2 * x))",
+      "layer": 3,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        -1,
+        0,
+        1,
+        8
+      ],
+      "strata_k": {
+        "generic": [
+          0,
+          1,
+          8
+        ],
+        "strip": [
+          -1,
+          0,
+          1,
+          8
+        ],
+        "right_half": [
+          0,
+          1
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(1)) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(1))))",
+      "lhs_tree_size": 376,
+      "rhs_tree_size": 169,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.6261626565822385e-106
+      }
+    },
+    {
+      "lhs_formula": "(2 * (cos(x) * sin(x)))",
+      "rhs_formula": "sin((2 * x))",
+      "layer": 3,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 324,
+      "rhs_tree_size": 198,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 6.453275000670639e-107
+      }
+    },
+    {
+      "lhs_formula": "(cos(x) + (i * sin(x)))",
+      "rhs_formula": "exp((i * x))",
+      "layer": 3,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        -7,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        6
+      ],
+      "strata_k": {
+        "generic": [
+          -3,
+          0,
+          1,
+          6
+        ],
+        "strip": [
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "right_half": [
+          -7,
+          -1,
+          0,
+          2
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))) * exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))))",
+      "lhs_tree_size": 363,
+      "rhs_tree_size": 42,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.4051267472026897e-107
+      }
+    },
+    {
+      "lhs_formula": "(2 * (cosh(x) * sinh(x)))",
+      "rhs_formula": "sinh((2 * x))",
+      "layer": 2,
+      "macro_ops": 6,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 123,
+      "rhs_tree_size": 79,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.1159967688982198e-106
+      }
+    },
+    {
+      "lhs_formula": "(cos(x)^2 - sin(x)^2)",
+      "rhs_formula": "cos((2 * x))",
+      "layer": 3,
+      "macro_ops": 7,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        0,
+        2,
+        8
+      ],
+      "strata_k": {
+        "generic": [
+          0,
+          8
+        ],
+        "strip": [
+          0,
+          8
+        ],
+        "right_half": [
+          0,
+          2
+        ],
+        "pos_real": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_tree_size": 637,
+      "rhs_tree_size": 169,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.428088386556389e-107
+      }
+    },
+    {
+      "lhs_formula": "(cosh(x)^2 + sinh(x)^2)",
+      "rhs_formula": "cosh((2 * x))",
+      "layer": 2,
+      "macro_ops": 7,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        -4,
+        -2,
+        -1,
+        0,
+        2,
+        4,
+        41
+      ],
+      "strata_k": {
+        "generic": [
+          -4,
+          -1,
+          0,
+          2
+        ],
+        "strip": [
+          -1,
+          0,
+          2,
+          41
+        ],
+        "right_half": [
+          -2,
+          -1,
+          0,
+          4
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * x)))) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * x)))) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(x))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_tree_size": 235,
+      "rhs_tree_size": 87,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.0655031369794115e-106
+      }
+    },
+    {
+      "lhs_formula": "((2 * tanh(x)) / (1 + tanh(x)^2))",
+      "rhs_formula": "tanh((2 * x))",
+      "layer": 2,
+      "macro_ops": 8,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 218,
+      "rhs_tree_size": 88,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.1990678858849363e-107
+      }
+    },
+    {
+      "lhs_formula": "((cosh(x) * cosh(y)) + (sinh(x) * sinh(y)))",
+      "rhs_formula": "cosh((x + y))",
+      "layer": 2,
+      "macro_ops": 9,
+      "origin": "layer_targeted",
+      "status": "pure_mod2pi_congruence",
+      "eml_label": "rejected",
+      "eml_holds": [],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        -3,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "strata_k": {
+        "generic": [
+          -1,
+          0,
+          1,
+          3
+        ],
+        "strip": [
+          -1,
+          0,
+          1,
+          2,
+          4
+        ],
+        "right_half": [
+          -3,
+          -1,
+          0,
+          3
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_tree_size": 235,
+      "rhs_tree_size": 99,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.2341095477595728e-106
+      }
+    },
+    {
+      "lhs_formula": "((cosh(x) * cosh(y)) - (sinh(x) * sinh(y)))",
+      "rhs_formula": "cosh((x - y))",
+      "layer": 2,
+      "macro_ops": 9,
+      "origin": "layer_targeted",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "real-line",
+      "eml_holds": [
+        "pos_real"
+      ],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        -7,
+        -1,
+        0,
+        1,
+        9
+      ],
+      "strata_k": {
+        "generic": [
+          -1,
+          0,
+          1,
+          9
+        ],
+        "strip": [
+          -7,
+          0,
+          1
+        ],
+        "right_half": [
+          -1,
+          0,
+          1
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_tree_size": 235,
+      "rhs_tree_size": 99,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.1035847680773233e-107
+      }
+    },
+    {
+      "lhs_formula": "((cosh(x) * sinh(y)) + (cosh(y) * sinh(x)))",
+      "rhs_formula": "sinh((x + y))",
+      "layer": 2,
+      "macro_ops": 9,
+      "origin": "layer_targeted",
+      "status": "pure_mod2pi_congruence",
+      "eml_label": "rejected",
+      "eml_holds": [],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        3,
+        4
+      ],
+      "strata_k": {
+        "generic": [
+          -1,
+          0,
+          1,
+          3
+        ],
+        "strip": [
+          -2,
+          -1,
+          0,
+          1,
+          4
+        ],
+        "right_half": [
+          -3,
+          -1,
+          0,
+          3
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * y))) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((1 + exp(((1 + 1) * y))) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))))",
+      "lhs_tree_size": 235,
+      "rhs_tree_size": 91,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.2588464969083222e-106
+      }
+    },
+    {
+      "lhs_formula": "(ln(x) + ln(y))",
+      "rhs_formula": "ln((x * y))",
+      "layer": 1,
+      "macro_ops": 5,
+      "origin": "layer_targeted",
+      "status": "pure_mod2pi_congruence",
+      "eml_label": "rejected",
+      "eml_holds": [],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((neg(1) * neg(log(x))))) + 1*K_exp(neg((neg(1) * neg(log(y))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((neg(1) * neg(log(x)))))) * exp(neg((neg(1) * neg(log(y)))))))",
+      "lhs_tree_size": 69,
+      "rhs_tree_size": 31,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.23085258842017e-108
+      }
+    },
+    {
+      "lhs_formula": "tan(arctan(x))",
+      "rhs_formula": "x",
+      "layer": 4,
+      "macro_ops": 2,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 511,
+      "rhs_tree_size": 0,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.6289805936757724e-107
+      }
+    },
+    {
+      "lhs_formula": "sqrt(x)^2",
+      "rhs_formula": "x",
+      "layer": 1,
+      "macro_ops": 2,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "imag_axis"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 50,
+      "rhs_tree_size": 0,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.4483795565827453e-107
+      }
+    },
+    {
+      "lhs_formula": "(arccos(x) + arcsin(x))",
+      "rhs_formula": "pi/2",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops3",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "sector_log_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1)))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1))))))",
+      "lhs_tree_size": 689,
+      "rhs_tree_size": 65,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.5536115022844612e-107
+      }
+    },
+    {
+      "lhs_formula": "(pi/2 - arccos(x))",
+      "rhs_formula": "arcsin(x)",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "sector_log_cancellation",
+      "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1)))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1))))))",
+      "lhs_tree_size": 465,
+      "rhs_tree_size": 289,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.2612328486138243e-107
+      }
+    },
+    {
+      "lhs_formula": "(pi/2 - arcsin(x))",
+      "rhs_formula": "arccos(x)",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 377,
+      "rhs_tree_size": 377,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "cot(arctan(x))",
+      "rhs_formula": "(1/x)",
+      "layer": 4,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 983,
+      "rhs_tree_size": 8,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.3138995478448354e-106
+      }
+    },
+    {
+      "lhs_formula": "(1 / cos(x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 143,
+      "rhs_tree_size": 143,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "(1 / cot(x))",
+      "rhs_formula": "tan(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 315,
+      "rhs_tree_size": 173,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.1144147374024956e-107
+      }
+    },
+    {
+      "lhs_formula": "(1 / csc(x))",
+      "rhs_formula": "sin(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 180,
+      "rhs_tree_size": 164,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.957638444607918e-108
+      }
+    },
+    {
+      "lhs_formula": "(1 / sec(x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 151,
+      "rhs_tree_size": 135,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.320639302289628e-108
+      }
+    },
+    {
+      "lhs_formula": "(1 / sin(x))",
+      "rhs_formula": "csc(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 172,
+      "rhs_tree_size": 172,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "(1 / tan(x))",
+      "rhs_formula": "cot(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 181,
+      "rhs_tree_size": 307,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 5.45600117495776e-108
+      }
+    },
+    {
+      "lhs_formula": "(1/cos(x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 143,
+      "rhs_tree_size": 143,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "(1/cot(x))",
+      "rhs_formula": "tan(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 315,
+      "rhs_tree_size": 173,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.1144147374024956e-107
+      }
+    },
+    {
+      "lhs_formula": "(1/csc(x))",
+      "rhs_formula": "sin(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 180,
+      "rhs_tree_size": 164,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.957638444607918e-108
+      }
+    },
+    {
+      "lhs_formula": "(1/sec(x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 151,
+      "rhs_tree_size": 135,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.320639302289628e-108
+      }
+    },
+    {
+      "lhs_formula": "(1/sin(x))",
+      "rhs_formula": "csc(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 172,
+      "rhs_tree_size": 172,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "(1/tan(x))",
+      "rhs_formula": "cot(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 181,
+      "rhs_tree_size": 307,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 5.45600117495776e-108
+      }
+    },
+    {
+      "lhs_formula": "(cos(x) * sec(x))",
+      "rhs_formula": "1",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops3",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 286,
+      "rhs_tree_size": 0,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.132831772945285e-108
+      }
+    },
+    {
+      "lhs_formula": "(cot(x) * tan(x))",
+      "rhs_formula": "1",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops3",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 488,
+      "rhs_tree_size": 0,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.0025061673424912e-107
+      }
+    },
+    {
+      "lhs_formula": "(csc(x) * sin(x))",
+      "rhs_formula": "1",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops3",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 344,
+      "rhs_tree_size": 0,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 8.145362609657742e-108
+      }
+    },
+    {
+      "lhs_formula": "cos((i * x))",
+      "rhs_formula": "cosh(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "neg_real",
+        "imag_axis"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 217,
+      "rhs_tree_size": 53,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 7.64648777060014e-107
+      }
+    },
+    {
+      "lhs_formula": "cos((x / i))",
+      "rhs_formula": "cosh(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "imag_axis"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 217,
+      "rhs_tree_size": 53,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 3.366399874656873e-107
+      }
+    },
+    {
+      "lhs_formula": "cos(-(x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "neg_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 167,
+      "rhs_tree_size": 135,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.722612483005297e-107
+      }
+    },
+    {
+      "lhs_formula": "cosh((i * x))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 135,
+      "rhs_tree_size": 135,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "cosh((x / i))",
+      "rhs_formula": "cos(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 135,
+      "rhs_tree_size": 135,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 4.5056916345734876e-107
+      }
+    },
+    {
+      "lhs_formula": "sec((i * x))",
+      "rhs_formula": "sech(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "neg_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 225,
+      "rhs_tree_size": 61,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 6.072725151722602e-107
+      }
+    },
+    {
+      "lhs_formula": "sec((x / i))",
+      "rhs_formula": "sech(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 225,
+      "rhs_tree_size": 61,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 1.1226319813886676e-107
+      }
+    },
+    {
+      "lhs_formula": "sec(-(x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 175,
+      "rhs_tree_size": 143,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 2.973422862846444e-107
+      }
+    },
+    {
+      "lhs_formula": "sech((i * x))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 143,
+      "rhs_tree_size": 143,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "sech((x / i))",
+      "rhs_formula": "sec(x)",
+      "layer": 3,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "verified_domain_and_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 143,
+      "rhs_tree_size": 143,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 7.825586513605665e-107
+      }
+    },
+    {
+      "lhs_formula": "(1 / cosh(x))",
+      "rhs_formula": "sech(x)",
+      "layer": 2,
+      "macro_ops": 3,
+      "origin": "uni_ops2",
+      "status": "filtered_redundant_mod2pi",
+      "eml_label": "global",
+      "eml_holds": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "neg_real",
+        "imag_axis"
+      ],
+      "eml_fails": [],
+      "k_set": [
+        0
+      ],
+      "strata_k": {
+        "generic": [
+          0
+        ],
+        "strip": [
+          0
+        ],
+        "right_half": [
+          0
+        ],
+        "pos_real": [
+          0
+        ],
+        "neg_real": [
+          0
+        ],
+        "imag_axis": [
+          0
+        ]
+      },
+      "shifted_strata": [],
+      "novelty_tier": "useless_global_cancellation",
+      "unwinding_kind": "redundant_global",
+      "delta_k": "0",
+      "lhs_tree_size": 61,
+      "rhs_tree_size": 61,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 0.0
+      }
+    },
+    {
+      "lhs_formula": "(ln(i) * (x - 2))",
+      "rhs_formula": "((2 + x) * ln(i))",
+      "layer": 1,
+      "macro_ops": 6,
+      "origin": "uni_ops3_mod2pi",
+      "status": "exp_congruence_mod2pi",
+      "eml_label": "rejected",
+      "eml_holds": [],
+      "eml_fails": [
+        "generic",
+        "strip",
+        "right_half",
+        "imag_axis"
+      ],
+      "k_set": [
+        -1
+      ],
+      "strata_k": {
+        "generic": [
+          -1
+        ],
+        "strip": [
+          -1
+        ],
+        "right_half": [
+          -1
+        ],
+        "pos_real": [
+          -1
+        ],
+        "imag_axis": [
+          -1
+        ]
+      },
+      "shifted_strata": [
+        "generic",
+        "strip",
+        "right_half",
+        "pos_real",
+        "imag_axis"
+      ],
+      "novelty_tier": "non_cancellation",
+      "unwinding_kind": "non_cancellation",
+      "delta_k": "0",
+      "lhs_tree_size": 96,
+      "rhs_tree_size": 96,
+      "exp_arb_108d": {
+        "passed": true,
+        "points_checked": 6,
+        "arb_zero_enclosures": 6,
+        "max_rel_err": 6.167614776549225e-108
+      }
+    }
+  ],
+  "mod2pi_commonalities": {
+    "count": 47,
+    "k_site_counts": {
+      "K_exp": 12,
+      "K_prod": 12
+    },
+    "unwinding_kind_counts": {
+      "non_cancellation": 23,
+      "redundant_global": 22,
+      "sector_log_cancellation": 2
+    },
+    "novelty_tier_counts": {
+      "non_cancellation": 23,
+      "useless_global_cancellation": 24
+    },
+    "layer_counts": {
+      "L1": 5,
+      "L2": 7,
+      "L3": 30,
+      "L4": 5
+    },
+    "winding_spectrum": {
+      "-7": 2,
+      "-4": 1,
+      "-3": 3,
+      "-2": 3,
+      "-1": 8,
+      "0": 46,
+      "1": 6,
+      "2": 4,
+      "3": 2,
+      "4": 3,
+      "6": 1,
+      "8": 2,
+      "9": 1,
+      "41": 1
+    },
+    "shared_invariant": "Every mod-2\u03c0i identity satisfies exp(lhs) = exp(rhs) across all evaluable complex strata while lhs - rhs = 2\u03c0i * \u0394K, where \u0394K in Z comes from discrete branch-cut jumps at EML Log sites: K_exp(u) = round(Im(u)/(2\u03c0)) from Log(exp u), K_prod(a*b) in {-1,0,+1} from multiplicative Log splitting, and K_log(w) at cut crossings.",
+    "clusters": [
+      {
+        "count": 22,
+        "unwinding_kind": "redundant_global",
+        "novelty_tier": "useless_global_cancellation",
+        "unwinding_sites": [],
+        "has_exact_equality_sector": true,
+        "layers": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "observed_k_values": [
+          0
+        ],
+        "examples": [
+          {
+            "formula": "(exp(x) * exp(y)) = exp((x + y))",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real",
+              "neg_real",
+              "imag_axis"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "(pi/2 - arcsin(x)) = arccos(x)",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "(1 / cos(x)) = sec(x)",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "(1 / cot(x)) = tan(x)",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "(1 / csc(x)) = sin(x)",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real"
+            ],
+            "delta_k": "0"
+          }
+        ]
+      },
+      {
+        "count": 12,
+        "unwinding_kind": "non_cancellation",
+        "novelty_tier": "non_cancellation",
+        "unwinding_sites": [],
+        "has_exact_equality_sector": true,
+        "layers": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "observed_k_values": [
+          0
+        ],
+        "examples": [
+          {
+            "formula": "(2 * (cos(x) * sin(x))) = sin((2 * x))",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "(2 * (cosh(x) * sinh(x))) = sinh((2 * x))",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real",
+              "neg_real",
+              "imag_axis"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "((2 * tanh(x)) / (1 + tanh(x)^2)) = tanh((2 * x))",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "pos_real",
+              "neg_real"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "tan(arctan(x)) = x",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real"
+            ],
+            "delta_k": "0"
+          },
+          {
+            "formula": "sqrt(x)^2 = x",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real",
+              "imag_axis"
+            ],
+            "delta_k": "0"
+          }
+        ]
+      },
+      {
+        "count": 7,
+        "unwinding_kind": "non_cancellation",
+        "novelty_tier": "non_cancellation",
+        "unwinding_sites": [
+          "K_exp",
+          "K_prod"
+        ],
+        "has_exact_equality_sector": true,
+        "layers": [
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "observed_k_values": [
+          -7,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          9,
+          41
+        ],
+        "examples": [
+          {
+            "formula": "(cos(x)^2 + sin(x)^2) = 1",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half",
+              "pos_real"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * (exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1)) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (1 + 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))"
+          },
+          {
+            "formula": "(ln(x) - ln(y)) = ln((x / y))",
+            "k_set": [
+              -1,
+              0,
+              1
+            ],
+            "exact_strata": [
+              "right_half"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((neg(1) * neg(log(x))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((neg(1) * neg(log(x)))))))"
+          },
+          {
+            "formula": "(1 - (2 * sin(x)^2)) = cos((2 * x))",
+            "k_set": [
+              -1,
+              0,
+              1,
+              8
+            ],
+            "exact_strata": [
+              "pos_real"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(1)) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(1))))"
+          },
+          {
+            "formula": "(cos(x) + (i * sin(x))) = exp((i * x))",
+            "k_set": [
+              -7,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              6
+            ],
+            "exact_strata": [
+              "pos_real"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1)))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)) - 1) * exp((log(neg(1)) / (1 + 1)))) * exp((log(neg(1)) / (neg(1) - 1)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))) * exp(neg((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / (1 + 1))))))"
+          },
+          {
+            "formula": "(cos(x)^2 - sin(x)^2) = cos((2 * x))",
+            "k_set": [
+              0,
+              2,
+              8
+            ],
+            "exact_strata": [
+              "pos_real"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1))))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x))) * (1 + exp((((1 + 1) * exp((log(neg(1)) / (neg(1) - 1)))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) * exp(neg((exp((log(neg(1)) / (neg(1) - 1))) * x)))) / ((1 + 1) * (1 + 1)))))))"
+          }
+        ]
+      },
+      {
+        "count": 3,
+        "unwinding_kind": "non_cancellation",
+        "novelty_tier": "non_cancellation",
+        "unwinding_sites": [
+          "K_exp",
+          "K_prod"
+        ],
+        "has_exact_equality_sector": false,
+        "layers": [
+          "L1",
+          "L2"
+        ],
+        "observed_k_values": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "examples": [
+          {
+            "formula": "((cosh(x) * cosh(y)) + (sinh(x) * sinh(y))) = cosh((x + y))",
+            "k_set": [
+              -3,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "exact_strata": [],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (1 + exp(((1 + 1) * y)))) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((exp(((1 + 1) * x)) - 1) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))))"
+          },
+          {
+            "formula": "((cosh(x) * sinh(y)) + (cosh(y) * sinh(x))) = sinh((x + y))",
+            "k_set": [
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              3,
+              4
+            ],
+            "exact_strata": [],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * x))) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_exp(neg((((((1 + exp(((1 + 1) * y))) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((((((1 + exp(((1 + 1) * x))) * (exp(((1 + 1) * y)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))) * exp(neg((((((1 + exp(((1 + 1) * y))) * (exp(((1 + 1) * x)) - 1)) * exp(neg(x))) * exp(neg(y))) / ((1 + 1) * (1 + 1)))))))"
+          },
+          {
+            "formula": "(ln(x) + ln(y)) = ln((x * y))",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg((neg(1) * neg(log(x))))) + 1*K_exp(neg((neg(1) * neg(log(y))))) + 1*K_prod(((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg((neg(1) * neg(log(x)))))) * exp(neg((neg(1) * neg(log(y)))))))"
+          }
+        ]
+      },
+      {
+        "count": 2,
+        "unwinding_kind": "sector_log_cancellation",
+        "novelty_tier": "useless_global_cancellation",
+        "unwinding_sites": [
+          "K_exp",
+          "K_prod"
+        ],
+        "has_exact_equality_sector": true,
+        "layers": [
+          "L4"
+        ],
+        "observed_k_values": [
+          0
+        ],
+        "examples": [
+          {
+            "formula": "(arccos(x) + arcsin(x)) = pi/2",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1)))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1))))))"
+          },
+          {
+            "formula": "(pi/2 - arccos(x)) = arcsin(x)",
+            "k_set": [
+              0
+            ],
+            "exact_strata": [
+              "generic",
+              "strip",
+              "right_half"
+            ],
+            "delta_k": "1*K_exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) + 1*K_exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1)))) + 1*K_prod((exp((exp(exp(1)) / (exp(exp(1)) - log((exp(1) - exp(exp(1))))))) * exp(neg(((exp(neg((log(neg(1)) / (1 + 1)))) * log(neg(1))) / (1 + 1))))))"
+          }
+        ]
+      },
+      {
+        "count": 1,
+        "unwinding_kind": "non_cancellation",
+        "novelty_tier": "non_cancellation",
+        "unwinding_sites": [],
+        "has_exact_equality_sector": false,
+        "layers": [
+          "L1"
+        ],
+        "observed_k_values": [
+          -1
+        ],
+        "examples": [
+          {
+            "formula": "(ln(i) * (x - 2)) = ((2 + x) * ln(i))",
+            "k_set": [
+              -1
+            ],
+            "exact_strata": [],
+            "delta_k": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "total_seconds": 375.54
+}

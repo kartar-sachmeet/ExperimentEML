@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "const_pi",
+  "target": "pi",
+  "domain": "constant (48; lower bound 20)",
+  "lean_theorem": "EML.Compact.pi_forty_eight",
+  "tree_hex": "ffffff00ffff00ff00ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff0000000000000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000",
+  "node_count": 97,
+  "internals": 48,
+  "depth": 21,
+  "proof": {
+    "status": "verified",
+    "target": "const_pi",
+    "domain": "constant (48; lower bound 20)",
+    "tree_hex": "ffffff00ffff00ff00ffffffff00ffff00ff00ff00ffffff00ffff00ff00ff000000ff00000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff0000000000000000ffff00ff00ffff00ffff00ffff00ff00ff000000ffff000000000000",
+    "source_sha256": "2eaf09420d3dbca371918309a596e0410ba99812db19edea196fd481f8980e63",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml Tree.one Tree.one)) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one))) Tree.one)) Tree.one) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = piCompactTree := by rfl\n#check @pi_forty_eight\n#print axioms binding\n#print axioms pi_forty_eight\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "pi_forty_eight : \u2200 (env : Env), piCompactTree.Defined env \u2227 piCompactTree.eval env = \u2191Real.pi\n'binding' does not depend on any axioms\n'EML.Compact.pi_forty_eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T16:38:00.490640+00:00"
+}

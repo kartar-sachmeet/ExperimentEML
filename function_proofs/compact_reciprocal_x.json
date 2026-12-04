@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_reciprocal_x",
+  "target": "1/x",
+  "domain": "x != 0; x != exp(e)",
+  "lean_theorem": "EML.Compact.reciprocal_x",
+  "tree_hex": "ffffff00ffff00ff000100ffff00000000",
+  "node_count": 17,
+  "internals": 8,
+  "depth": 6,
+  "proof": {
+    "status": "verified",
+    "target": "compact_reciprocal_x",
+    "domain": "x != 0; x != exp(e)",
+    "tree_hex": "ffffff00ffff00ff000100ffff00000000",
+    "source_sha256": "012d1f6041913748c0bec101f990f05aae885f3059df317c7f0fb78623a9482b",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = reciprocalTree xTree := by rfl\n#check @reciprocal_x\n#print axioms binding\n#print axioms reciprocal_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "reciprocal_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.exp 1 - Complex.log (env 0) \u2260 0 \u2192\n      (reciprocalTree xTree).Defined env \u2227 (reciprocalTree xTree).eval env = (env 0)\u207b\u00b9\n'binding' depends on axioms: [propext]\n'EML.Compact.reciprocal_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-08T22:14:16.053563+00:00"
+}

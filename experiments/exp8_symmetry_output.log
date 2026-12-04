@@ -1,0 +1,128 @@
+== 1. operator symmetries (Arb, 160 bits)
+  conj_off_cut                             {'equal': 1000, 'differ': 0, 'unknown': 0}
+  periodic_left                            {'equal': 1000, 'differ': 0, 'unknown': 0}
+  right_translate_real                     {'equal': 1000, 'differ': 0, 'unknown': 0}
+  right_translate_complex_unwound          {'equal': 1000, 'differ': 0, 'unknown': 0}
+  right_translate_complex_naive            {'equal': 750, 'differ': 250, 'unknown': 0}
+  dml_is_neg_swapped_eml                   {'equal': 1000, 'differ': 0, 'unknown': 0}
+  low_branch_equals_principal_off_cut      {'equal': 1000, 'differ': 0, 'unknown': 0}
+  conj_on_cut_naive                        {'equal': 0, 'differ': 250, 'unknown': 0}
+  conj_on_cut_minus_2pi_i                  {'equal': 250, 'differ': 0, 'unknown': 0}
+  conj_on_cut_via_low_branch               {'equal': 250, 'differ': 0, 'unknown': 0}
+  tree conj [generic] {'evaluated': 994, 'theorem_equal': 977, 'theorem_differ': 0, 'theorem_unknown': 17, 'naive_equal': 977, 'naive_differ': 0, 'naive_unknown': 17, 'with_cut_sites': 0}
+  tree conj [real   ] {'evaluated': 982, 'theorem_equal': 946, 'theorem_differ': 0, 'theorem_unknown': 36, 'naive_equal': 605, 'naive_differ': 345, 'naive_unknown': 32, 'with_cut_sites': 399}
+  tree conj [imag   ] {'evaluated': 992, 'theorem_equal': 983, 'theorem_differ': 0, 'theorem_unknown': 9, 'naive_equal': 983, 'naive_differ': 0, 'naive_unknown': 9, 'with_cut_sites': 0}
+  eml constants new per size: [1, 2, 5, 11, 27, 76, 219, 644, 1930]
+  dml constants new per size: [1, 2, 5, 13, 36, 103, 310, 961, 3047]
+  shared values: 3 [(0.179374078734, 0.0), (0.0, 0.0), (-1.0, 0.0)]; dml = -eml value: 5
+== 2. symmetries of the law set
+  {1,x,y} rules holding with the other branch on all claimed strata: 116/116; eval_conj checks {'equal': 3264, 'differ': 0, 'unknown': 0}
+  {1,x,i} rules invariant under i -> -i: 1146/1169 (of 1173); by label {'half-plane': {'invariant': 6, 'total': 9}, 'real-line': {'invariant': 563, 'total': 583}, 'global': {'invariant': 575, 'total': 575}, 'strip': {'invariant': 1, 'total': 1}, 'imag-axis': {'invariant': 1, 'total': 1}}
+    -i with the other branch fails (must be 0): 0
+    UNSOUND stored rule (fails with +i): lawi_1149 eml(eml(eml(1, x), eml(eml(eml(1, x), i), 1)), 1) = eml(eml(i, x), eml(eml(eml(i, x), eml(i, 1)), 1)) claimed ['pos_real', 'neg_real'] fails on ['pos_real', 'neg_real'] (Lean conjecture)
+    UNSOUND stored rule (fails with +i): lawi_1161 eml(1, eml(eml(i, i), eml(eml(eml(i, i), x), 1))) = eml(1, eml(eml(i, x), eml(eml(eml(i, x), x), 1))) claimed ['pos_real'] fails on ['pos_real'] (Lean conjecture)
+    UNSOUND stored rule (fails with +i): lawi_1162 eml(x, eml(eml(i, i), eml(eml(eml(i, i), x), 1))) = eml(x, eml(eml(i, x), eml(eml(eml(i, x), x), 1))) claimed ['pos_real'] fails on ['pos_real'] (Lean conjecture)
+    UNSOUND stored rule (fails with +i): lawi_1165 eml(i, eml(eml(i, i), eml(eml(eml(i, i), x), 1))) = eml(i, eml(eml(i, x), eml(eml(eml(i, x), x), 1))) claimed ['pos_real'] fails on ['pos_real'] (Lean conjecture)
+    not invariant: lawi_82 eml(eml(i, i), eml(eml(eml(i, i), x), 1)) = eml(1, eml(eml(1, x), 1)) holds ['right_half', 'pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+    not invariant: lawi_107 eml(i, eml(eml(1, eml(eml(x, x), 1)), 1)) = eml(x, eml(eml(1, eml(eml(i, x), 1)), 1)) holds ['pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+    not invariant: lawi_109 eml(x, eml(eml(x, eml(eml(i, x), 1)), 1)) = eml(i, x) holds ['pos_real', 'neg_real'] fails with -i on ['neg_real']
+    not invariant: lawi_111 eml(i, eml(eml(x, eml(eml(1, x), 1)), 1)) = eml(1, eml(eml(x, eml(eml(i, x), 1)), 1)) holds ['pos_real', 'neg_real'] fails with -i on ['neg_real']
+    not invariant: lawi_114 eml(eml(x, i), eml(eml(eml(x, i), x), 1)) = eml(1, eml(eml(1, x), 1)) holds ['neg_real'] fails with -i on ['neg_real']
+    not invariant: lawi_616 eml(i, eml(eml(eml(1, 1), eml(eml(1, x), 1)), 1)) = eml(1, eml(eml(eml(1, 1), eml(eml(i, x), 1)), 1)) holds ['right_half', 'pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+    not invariant: lawi_618 eml(eml(1, 1), eml(eml(1, eml(eml(i, x), 1)), 1)) = eml(i, eml(eml(1, eml(eml(eml(1, 1), x), 1)), 1)) holds ['right_half', 'pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+    not invariant: lawi_892 eml(eml(i, 1), eml(eml(1, eml(eml(x, x), 1)), 1)) = eml(x, eml(eml(1, eml(eml(eml(i, 1), x), 1)), 1)) holds ['pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+    not invariant: lawi_901 eml(i, eml(eml(eml(1, 1), eml(eml(x, x), 1)), 1)) = eml(x, eml(eml(eml(1, 1), eml(eml(i, x), 1)), 1)) holds ['pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+    not invariant: lawi_909 eml(eml(x, 1), eml(eml(1, eml(eml(i, x), 1)), 1)) = eml(i, eml(eml(1, eml(eml(eml(x, 1), x), 1)), 1)) holds ['pos_real', 'neg_real', 'imag_axis'] fails with -i on ['neg_real']
+  orbits: {'group': 'S2 (x<->y) x Z2 (conjugation)', 'rules': 116, 'orbits_up_to_renaming': 116, 'concrete_swap_fixed': 6, 'concrete_orbits_under_swap': 116, 'concrete_identities_in_swap_closure': 226, 'conjugation_fixes_rule_statements': 116}
+  judged 1211 images in 71s
+  derivability in 2026s, budget {'iterations': 8, 'enodes': 20000, 'work': 300000, 'seconds_safety': 60.0, 'term_size_slack': 1}
+  swap_xy          kinds {'fixed_up_to_renaming': 116} laws 0/0 profile kept 0 derivable 0 basis-match 0
+                   transitions {}
+  mirror           kinds {'judge': 116} laws 37/116 profile kept 21 derivable 35 basis-match 28
+                   transitions {'real-line -> rejected': 62, 'global -> rejected': 17, 'global -> real-line': 16, 'real-line -> global': 14, 'global -> global': 6, 'strip -> global': 1}
+  exp_x            kinds {'judge': 116} laws 116/116 profile kept 61 derivable 114 basis-match 0
+                   transitions {'real-line -> real-line': 76, 'global -> global': 39, 'strip -> real-line': 1}
+  exp_y            kinds {'judge': 115, 'fixed': 1} laws 115/115 profile kept 72 derivable 113 basis-match 0
+                   transitions {'real-line -> real-line': 76, 'global -> global': 39}
+  exp_xy           kinds {'judge': 116} laws 99/116 profile kept 25 derivable 99 basis-match 0
+                   transitions {'real-line -> real-line': 59, 'global -> global': 39, 'real-line -> rejected': 17, 'strip -> real-line': 1}
+  log_x            kinds {'judge': 116} laws 116/116 profile kept 95 derivable 113 basis-match 0
+                   transitions {'real-line -> real-line': 76, 'global -> global': 39, 'strip -> global': 1}
+  log_y            kinds {'judge': 115, 'fixed': 1} laws 115/115 profile kept 81 derivable 112 basis-match 0
+                   transitions {'real-line -> real-line': 76, 'global -> global': 39}
+  log_xy           kinds {'judge': 116} laws 116/116 profile kept 95 derivable 113 basis-match 0
+                   transitions {'real-line -> real-line': 73, 'global -> global': 39, 'real-line -> strip': 3, 'strip -> global': 1}
+  exp_then_log_x   kinds {'judge': 116} laws 116/116 profile kept 116 derivable 116 basis-match 0
+                   transitions {'real-line -> real-line': 76, 'global -> global': 39, 'strip -> strip': 1}
+  log_then_exp_x   kinds {'judge': 116} laws 116/116 profile kept 116 derivable 116 basis-match 0
+                   transitions {'real-line -> real-line': 76, 'global -> global': 39, 'strip -> global': 1}
+  diag_y_to_x      kinds {'judge': 83, 'fixed': 1, 'trivial': 32} laws 83/83 profile kept 83 derivable 83 basis-match 0
+                   transitions {'real-line -> real-line': 56, 'global -> global': 27}
+  y_to_1           kinds {'trivial': 29, 'judge': 86, 'fixed': 1} laws 86/86 profile kept 86 derivable 85 basis-match 0
+                   transitions {'real-line -> real-line': 54, 'global -> global': 27, 'real-line -> global': 5}
+  mirror pairs inside the basis: [('law_10', 'law_13'), ('law_11', 'law_14'), ('law_13', 'law_10'), ('law_14', 'law_11'), ('law_18', 'law_46'), ('law_19', 'law_52'), ('law_20', 'law_51'), ('law_22', 'law_90'), ('law_23', 'law_88'), ('law_25', 'law_89'), ('law_26', 'law_87'), ('law_27', 'law_61'), ('law_28', 'law_111'), ('law_29', 'law_62'), ('law_30', 'law_112'), ('law_31', 'law_113'), ('law_46', 'law_18'), ('law_51', 'law_20'), ('law_52', 'law_19'), ('law_61', 'law_27'), ('law_62', 'law_29'), ('law_87', 'law_26'), ('law_88', 'law_23'), ('law_89', 'law_25'), ('law_90', 'law_22'), ('law_111', 'law_28'), ('law_112', 'law_30'), ('law_113', 'law_31')]; orbits {'orbits': 102, 'sizes': {1: 88, 2: 14}}
+    mirror law from law_6 (strip -> global): eml(eml(1, eml(eml(1, x), 1)), 1) = x
+    mirror law from law_9 (global -> global): eml(y, eml(eml(1, eml(eml(1, x), 1)), 1)) = eml(y, x)
+    mirror law from law_10 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, 1), 1)), 1))
+    mirror law from law_11 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, x), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, x), 1)), 1))
+    mirror law from law_13 (real-line -> global): eml(eml(1, eml(eml(1, eml(1, x)), 1)), y) = eml(eml(1, eml(eml(1, eml(1, y)), 1)), x)
+    mirror law from law_14 (real-line -> global): eml(eml(1, eml(eml(1, eml(x, x)), 1)), y) = eml(eml(1, eml(eml(1, eml(x, y)), 1)), x)
+    mirror law from law_18 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(1, 1), x), 1)), 1)) = eml(eml(1, 1), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_19 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(x, 1), x), 1)), 1)) = eml(eml(x, 1), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_20 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(y, 1), x), 1)), 1)) = eml(eml(y, 1), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_21 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(1, x), x), 1)), 1)) = eml(eml(1, x), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_22 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(x, x), x), 1)), 1)) = eml(eml(x, x), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_23 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(y, x), x), 1)), 1)) = eml(eml(y, x), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_24 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(1, y), x), 1)), 1)) = eml(eml(1, y), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_25 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(x, y), x), 1)), 1)) = eml(eml(x, y), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_26 (global -> real-line): eml(y, eml(eml(1, eml(eml(eml(y, y), x), 1)), 1)) = eml(eml(y, y), eml(eml(1, eml(eml(y, x), 1)), 1))
+    mirror law from law_27 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, eml(1, 1)), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, eml(1, 1)), 1)), 1))
+    mirror law from law_28 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, eml(x, 1)), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, eml(x, 1)), 1)), 1))
+    mirror law from law_29 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, eml(1, x)), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, eml(1, x)), 1)), 1))
+    mirror law from law_30 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, eml(x, x)), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, eml(x, x)), 1)), 1))
+    mirror law from law_31 (global -> real-line): eml(x, eml(eml(1, eml(eml(y, eml(y, x)), 1)), 1)) = eml(y, eml(eml(1, eml(eml(x, eml(y, x)), 1)), 1))
+    mirror law from law_41 (global -> global): eml(1, eml(eml(1, eml(eml(1, eml(1, x)), 1)), y)) = eml(1, eml(eml(1, eml(eml(1, eml(1, y)), 1)), x))
+    mirror law from law_42 (global -> global): eml(x, eml(eml(1, eml(eml(1, eml(1, x)), 1)), y)) = eml(x, eml(eml(1, eml(eml(1, eml(1, y)), 1)), x))
+    mirror law from law_43 (global -> global): eml(1, eml(eml(1, eml(eml(1, eml(x, x)), 1)), y)) = eml(1, eml(eml(1, eml(eml(1, eml(x, y)), 1)), x))
+    mirror law from law_44 (global -> global): eml(x, eml(eml(1, eml(eml(1, eml(x, x)), 1)), y)) = eml(x, eml(eml(1, eml(eml(1, eml(x, y)), 1)), x))
+    mirror law from law_45 (global -> global): eml(y, eml(eml(1, eml(eml(1, eml(x, x)), 1)), y)) = eml(y, eml(eml(1, eml(eml(1, eml(x, y)), 1)), x))
+    mirror law from law_46 (real-line -> global): eml(eml(1, eml(eml(1, eml(y, eml(1, 1))), 1)), x) = eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(1, 1))
+    mirror law from law_51 (real-line -> global): eml(eml(1, eml(eml(1, eml(y, eml(1, x))), 1)), x) = eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(1, x))
+    mirror law from law_52 (real-line -> global): eml(eml(1, eml(eml(1, eml(x, eml(1, x))), 1)), y) = eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(1, x))
+    mirror law from law_61 (real-line -> global): eml(eml(1, eml(eml(1, eml(eml(1, 1), x)), 1)), y) = eml(eml(1, eml(eml(1, eml(eml(1, 1), y)), 1)), x)
+    mirror law from law_62 (real-line -> global): eml(eml(1, eml(eml(1, eml(eml(x, 1), x)), 1)), y) = eml(eml(1, eml(eml(1, eml(eml(x, 1), y)), 1)), x)
+    mirror law from law_87 (real-line -> global): eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(x, x)) = eml(eml(1, eml(eml(1, eml(y, eml(x, x))), 1)), x)
+    mirror law from law_88 (real-line -> global): eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(y, x)) = eml(eml(1, eml(eml(1, eml(y, eml(y, x))), 1)), x)
+    mirror law from law_89 (real-line -> global): eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(x, y)) = eml(eml(1, eml(eml(1, eml(y, eml(x, y))), 1)), x)
+    mirror law from law_90 (real-line -> global): eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(y, y)) = eml(eml(1, eml(eml(1, eml(y, eml(y, y))), 1)), x)
+    mirror law from law_111 (real-line -> global): eml(eml(1, eml(eml(1, eml(eml(1, x), x)), 1)), y) = eml(eml(1, eml(eml(1, eml(eml(1, x), y)), 1)), x)
+    mirror law from law_112 (real-line -> global): eml(eml(1, eml(eml(1, eml(eml(x, x), x)), 1)), y) = eml(eml(1, eml(eml(1, eml(eml(x, x), y)), 1)), x)
+    mirror law from law_113 (real-line -> global): eml(eml(1, eml(eml(1, eml(eml(y, x), x)), 1)), y) = eml(eml(1, eml(eml(1, eml(eml(y, x), y)), 1)), x)
+== 3. continuous groups
+  U(1) on {1,x} n<=7: 77041 classes; {'none': 76776, 'log coef=-1 local-only': 97, 'constant': 77, 'log coef=1 local-only': 32, 'homogeneous deg=-1 global': 21, 'homogeneous deg=1 global': 15, 'log coef=-2 local-only': 4, 'log coef=-3.97303e-06 local-only': 3, 'log coef=-251697 local-only': 3, 'log coef=-251698 local-only': 2, 'homogeneous deg=-2 global': 2, 'log coef=2 local-only': 2, 'homogeneous deg=0 local-only': 1, 'log coef=-0.0574604 local-only': 1, 'log coef=-1.05746 local-only': 1, 'log coef=-17.4033 local-only': 1, 'log coef=-18.4033 local-only': 1, 'homogeneous deg=-3.97303e-06 local-only': 1, 'homogeneous deg=-1 local-only': 1}
+    homogeneous deg=1 global                 size 0: x
+    log coef=-1 local-only                   size 1: eml(1, x)
+    none                                     size 1: eml(x, 1)
+    homogeneous deg=-1 global                size 2: eml(eml(1, x), 1)
+    log coef=1 local-only                    size 3: eml(1, eml(eml(1, x), 1))
+    constant                                 size 3: eml(x, eml(eml(x, 1), 1))
+    log coef=-2 local-only                   size 5: eml(eml(1, eml(eml(1, eml(1, x)), 1)), x)
+    log coef=-3.97303e-06 local-only         size 6: eml(eml(1, eml(eml(eml(1, 1), eml(1, x)), 1)), 1)
+    log coef=-251697 local-only              size 6: eml(eml(eml(1, 1), eml(eml(1, eml(1, x)), 1)), 1)
+    log coef=-251698 local-only              size 6: eml(eml(eml(1, 1), eml(eml(1, eml(1, x)), 1)), x)
+    homogeneous deg=-2 global                size 6: eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)
+    log coef=2 local-only                    size 7: eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1))
+    homogeneous deg=0 local-only             size 7: eml(x, eml(eml(x, eml(1, eml(eml(eml(1, 1), 1), 1))), 1))
+    log coef=-0.0574604 local-only           size 7: eml(eml(1, eml(eml(eml(1, eml(1, 1)), eml(1, x)), 1)), 1)
+    log coef=-1.05746 local-only             size 7: eml(eml(1, eml(eml(eml(1, eml(1, 1)), eml(1, x)), 1)), x)
+    log coef=-17.4033 local-only             size 7: eml(eml(eml(1, eml(1, 1)), eml(eml(1, eml(1, x)), 1)), 1)
+    log coef=-18.4033 local-only             size 7: eml(eml(eml(1, eml(1, 1)), eml(eml(1, eml(1, x)), 1)), x)
+    homogeneous deg=-3.97303e-06 local-only  size 7: eml(eml(eml(1, eml(eml(eml(1, 1), eml(1, x)), 1)), 1), 1)
+    homogeneous deg=-1 local-only            size 7: eml(eml(eml(1, eml(eml(eml(1, 1), eml(1, x)), 1)), x), 1)
+  {1,x,y} n<=6: 314288 classes
+    diagonal U(1) (all): {'none': 228086, 'log coef=-1 local-only': 80, 'log coef=1 local-only': 36, 'constant': 33, 'homogeneous deg=1 global': 22, 'homogeneous deg=-1 global': 16, 'log coef=-2 local-only': 6, 'log coef=-251698 local-only': 4, 'homogeneous deg=-2 global': 3, 'log coef=-3.97303e-06 local-only': 2, 'log coef=-251697 local-only': 2, 'log coef=0 local-only': 1, 'homogeneous deg=0 local-only': 1}
+    diagonal U(1) (uses x and y): {'none': 200009, 'log coef=-1 local-only': 7, 'homogeneous deg=1 global': 7, 'constant': 5, 'log coef=1 local-only': 4, 'log coef=-2 local-only': 2, 'log coef=-251698 local-only': 2, 'homogeneous deg=-2 global': 1}
+    SO(2)-invariant non-constant: 0 (float candidates 6)
+    x<->y symmetric (uses both): 13 ['eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1))', 'eml(eml(x, eml(eml(x, y), 1)), eml(y, 1))', 'eml(eml(y, eml(eml(y, x), 1)), eml(x, 1))', 'eml(eml(1, eml(eml(1, eml(1, x)), 1)), y)', 'eml(1, eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1)))', 'eml(1, eml(eml(1, eml(eml(1, eml(1, x)), 1)), y))']
+  x^2 + y^2 from certified gadgets: {'size': 39, 'checks': {'target_equal': 40, 'target_other': 0, 'unevaluable': 0}, 'worst_rotation_rel_error_float': 2.0826793072437703e-16}
+done in 2169.8s -> exp8_symmetry_summary.json

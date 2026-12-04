@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eml-certify"
+version = "1.0.0"
+description = "256-Bit Arb Continuum Interval Verifier & Minimax Synthesizer for ML, DSP, and QSVT Math Kernels"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Sachmeet Singh Bhatia", email = "kartar@example.com"}]
+requires-python = ">=3.10"
+dependencies = [
+    "python-flint>=0.9",
+    "numpy>=1.24",
+]
+
+[project.scripts]
+eml-certify = "eml_certify:main"
+
+[tool.setuptools]
+py-modules = ["eml_certify"]

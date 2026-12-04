@@ -1,0 +1,336 @@
+{
+  "experiment": "exp20_monogate_inspirations",
+  "khovanskii": {
+    "certified_count": 6,
+    "total_checked": 6,
+    "certificates": [
+      {
+        "name": "d/dx[tanh(x)] = 1 - tanh(x)^2",
+        "domain": "R = (-\u221e, +\u221e)",
+        "pfaffian_chain_len_r": 1,
+        "step_degree_alpha": 2,
+        "readout_degree_beta": 2,
+        "khovanskii_zero_bound": 6,
+        "arb_probes_verified": 7,
+        "arb_256b_max_err": 1.523234931347613e-67,
+        "universally_certified_on_domain": true
+      },
+      {
+        "name": "d/dx[coth(x)] = 1 - coth(x)^2",
+        "domain": "(0, +\u221e)",
+        "pfaffian_chain_len_r": 1,
+        "step_degree_alpha": 2,
+        "readout_degree_beta": 2,
+        "khovanskii_zero_bound": 6,
+        "arb_probes_verified": 7,
+        "arb_256b_max_err": 1.1889016310937649e-66,
+        "universally_certified_on_domain": true
+      },
+      {
+        "name": "QHO n=0: (-d\u00b2/dx\u00b2 + x\u00b2)\u03c8_0 = \u03c8_0",
+        "domain": "R = (-\u221e, +\u221e)",
+        "pfaffian_chain_len_r": 1,
+        "step_degree_alpha": 2,
+        "readout_degree_beta": 3,
+        "khovanskii_zero_bound": 12,
+        "arb_probes_verified": 13,
+        "arb_256b_max_err": 3.4424331167568353e-66,
+        "universally_certified_on_domain": true
+      },
+      {
+        "name": "QHO n=1: (-d\u00b2/dx\u00b2 + x\u00b2)\u03c8_1 = 3\u03c8_1",
+        "domain": "R = (-\u221e, +\u221e)",
+        "pfaffian_chain_len_r": 1,
+        "step_degree_alpha": 2,
+        "readout_degree_beta": 4,
+        "khovanskii_zero_bound": 20,
+        "arb_probes_verified": 21,
+        "arb_256b_max_err": 9.146362396319597e-63,
+        "universally_certified_on_domain": true
+      },
+      {
+        "name": "QHO n=2: (-d\u00b2/dx\u00b2 + x\u00b2)\u03c8_2 = 5\u03c8_2",
+        "domain": "R = (-\u221e, +\u221e)",
+        "pfaffian_chain_len_r": 1,
+        "step_degree_alpha": 2,
+        "readout_degree_beta": 5,
+        "khovanskii_zero_bound": 30,
+        "arb_probes_verified": 31,
+        "arb_256b_max_err": 3.990123769316322e-59,
+        "universally_certified_on_domain": true
+      },
+      {
+        "name": "cosh(x + y) = cosh(x)cosh(y) + sinh(x)sinh(y) (in x)",
+        "domain": "R (for fixed complex y)",
+        "pfaffian_chain_len_r": 2,
+        "step_degree_alpha": 1,
+        "readout_degree_beta": 1,
+        "khovanskii_zero_bound": 2,
+        "arb_probes_verified": 3,
+        "arb_256b_max_err": 1.7505589206060875e-69,
+        "universally_certified_on_domain": true
+      }
+    ],
+    "infinite_zeros_barriers": [
+      {
+        "expression": "sin(x) / cos(x) / tan(x) on unbounded R",
+        "reason": "Periodic functions cross 0 infinitely many times on R, violating finite Pfaffian Rolle chains.",
+        "mitigation": "Either lift to complex circle algebra (e^{ix}, Lean EulerTrig) or restrict domain to fundamental strip (-\u03c0/2, \u03c0/2) via u = tan(x/2) (r=1, alpha=2)."
+      },
+      {
+        "expression": "cos(x) - T_n(cos(x)) vs Fourier series",
+        "reason": "Unbounded oscillatory zeros prevent black-box fewnomial zero-counting without compact periodization.",
+        "mitigation": "Certify algebraically on unit circle z = e^{ix} via Laurent polynomial zero bound (deg <= N -> N+1 probes)."
+      }
+    ],
+    "seconds": 0.8719
+  },
+  "f16_compression": {
+    "f16_census": {
+      "f16_operator_count": 16,
+      "f16_operators": [
+        {
+          "code": 0,
+          "name": "F0_EML",
+          "formula": "exp(x) - ln(y)"
+        },
+        {
+          "code": 1,
+          "name": "F1_NEG_LOG",
+          "formula": "exp(x) - ln(-y)"
+        },
+        {
+          "code": 2,
+          "name": "F1_EPL",
+          "formula": "exp(x) + ln(y)"
+        },
+        {
+          "code": 3,
+          "name": "F3_NEG_LOG",
+          "formula": "exp(x) + ln(-y)"
+        },
+        {
+          "code": 4,
+          "name": "F2_DEML",
+          "formula": "exp(-x) - ln(y)"
+        },
+        {
+          "code": 5,
+          "name": "F5_NEG_LOG",
+          "formula": "exp(-x) - ln(-y)"
+        },
+        {
+          "code": 6,
+          "name": "F3_DEPL",
+          "formula": "exp(-x) + ln(y)"
+        },
+        {
+          "code": 7,
+          "name": "F7_NEG_LOG",
+          "formula": "exp(-x) + ln(-y)"
+        },
+        {
+          "code": 8,
+          "name": "F5_NEPL",
+          "formula": "-exp(x) - ln(y)"
+        },
+        {
+          "code": 9,
+          "name": "F9_NEG_LOG",
+          "formula": "-exp(x) - ln(-y)"
+        },
+        {
+          "code": 10,
+          "name": "F4_NEML",
+          "formula": "-exp(x) + ln(y)"
+        },
+        {
+          "code": 11,
+          "name": "F11_NEG_LOG",
+          "formula": "-exp(x) + ln(-y)"
+        },
+        {
+          "code": 12,
+          "name": "F7_NDEPL",
+          "formula": "-exp(-x) - ln(y)"
+        },
+        {
+          "code": 13,
+          "name": "F13_NEG_LOG",
+          "formula": "-exp(-x) - ln(-y)"
+        },
+        {
+          "code": 14,
+          "name": "F6_NDEML",
+          "formula": "-exp(-x) + ln(y)"
+        },
+        {
+          "code": 15,
+          "name": "F15_NEG_LOG",
+          "formula": "-exp(-x) + ln(-y)"
+        }
+      ],
+      "primitive_gate_savings": [
+        {
+          "primitive": "-1 (constant)",
+          "pure_eml_gates": 8,
+          "f16_extra_gates": 1,
+          "note": "F_NEML(0, 1) = -exp(0)+ln(1)"
+        },
+        {
+          "primitive": "exp(-x)",
+          "pure_eml_gates": 11,
+          "f16_gates": 1,
+          "note": "F_DEML(x, 1) = exp(-x)-ln(1)"
+        },
+        {
+          "primitive": "-exp(x)",
+          "pure_eml_gates": 10,
+          "f16_gates": 1,
+          "note": "F_NEML(x, 1) = -exp(x)+ln(1)"
+        }
+      ],
+      "arb_256b_max_err": 3.454467422037778e-77,
+      "arb_256b_passed": true
+    },
+    "compression_benchmarks": [
+      {
+        "circuit": "Riccati ODE: tanh'(x) = 1 - tanh\u00b2(x)",
+        "raw_total_eml_gates": 407,
+        "f16_dag_gates": 85,
+        "saving_pct": 79.12,
+        "arb_256b_max_err": 4.499201530359009e-68,
+        "arb_256b_passed": true
+      },
+      {
+        "circuit": "Klein-Gordon PDE (w=2/3, k=1/3, m\u00b2=1/3)",
+        "raw_total_eml_gates": 452,
+        "f16_dag_gates": 94,
+        "saving_pct": 79.2,
+        "arb_256b_max_err": 4.071364452486899e-69,
+        "arb_256b_passed": true
+      },
+      {
+        "circuit": "Hyperbolic Unit Circle (cosh\u00b2 - sinh\u00b2 = 1)",
+        "raw_total_eml_gates": 274,
+        "f16_dag_gates": 63,
+        "saving_pct": 77.01,
+        "arb_256b_max_err": 1.5760880704550444e-69,
+        "arb_256b_passed": true
+      },
+      {
+        "circuit": "Sinh Addition Law (sinh(x+y) identity)",
+        "raw_total_eml_gates": 440,
+        "f16_dag_gates": 102,
+        "saving_pct": 76.82,
+        "arb_256b_max_err": 1.9370927213369173e-69,
+        "arb_256b_passed": true
+      }
+    ],
+    "max_saving_pct": 79.2,
+    "all_arb_256b_passed": true,
+    "seconds": 0.0242
+  },
+  "hardware_codegen": {
+    "c99_header": "generated_hw/fast_bilinear_kernels.h",
+    "c99_compiled_and_passed": true,
+    "c99_test_output": "C99_VERIFY_OK total_scalar_checks=90000",
+    "verilog_rtl_files": [
+      "generated_hw/cl20_7mult.v",
+      "generated_hw/sym2_matmul_6mult.v",
+      "generated_hw/so3_cross_5mult.v",
+      "generated_hw/winograd_f23_4mult.v",
+      "generated_hw/winograd_f33_5mult.v",
+      "generated_hw/rect232_matmul_11mult.v",
+      "generated_hw/sym3_matmul_18mult.v",
+      "generated_hw/cl30_21mult.v",
+      "generated_hw/dual_quat_24mult.v"
+    ],
+    "verilog_testbench": "generated_hw/tb_all_kernels.v",
+    "kernels": [
+      {
+        "kernel": "cl20_7mult",
+        "algebra": "Cl(2,0) 2D Clifford Algebra Product",
+        "naive_multipliers": 16,
+        "rtl_multipliers": 7,
+        "multiplier_saving_pct": 56.25,
+        "verilog_file": "generated_hw/cl20_7mult.v",
+        "divisor": 2
+      },
+      {
+        "kernel": "sym2_matmul_6mult",
+        "algebra": "2x2 Symmetric Matrix Multiply (Sym_2 x Sym_2)",
+        "naive_multipliers": 8,
+        "rtl_multipliers": 6,
+        "multiplier_saving_pct": 25.0,
+        "verilog_file": "generated_hw/sym2_matmul_6mult.v",
+        "divisor": 2
+      },
+      {
+        "kernel": "so3_cross_5mult",
+        "algebra": "3D Cross Product / so(3) Lie Bracket",
+        "naive_multipliers": 6,
+        "rtl_multipliers": 5,
+        "multiplier_saving_pct": 16.67,
+        "verilog_file": "generated_hw/so3_cross_5mult.v",
+        "divisor": 1
+      },
+      {
+        "kernel": "winograd_f23_4mult",
+        "algebra": "1D Winograd / Conv F(2, 3)",
+        "naive_multipliers": 6,
+        "rtl_multipliers": 4,
+        "multiplier_saving_pct": 33.33,
+        "verilog_file": "generated_hw/winograd_f23_4mult.v",
+        "divisor": 2
+      },
+      {
+        "kernel": "winograd_f33_5mult",
+        "algebra": "1D Winograd / Conv F(3, 3) (Toom-3 class)",
+        "naive_multipliers": 9,
+        "rtl_multipliers": 5,
+        "multiplier_saving_pct": 44.44,
+        "verilog_file": "generated_hw/winograd_f33_5mult.v",
+        "divisor": 6
+      },
+      {
+        "kernel": "rect232_matmul_11mult",
+        "algebra": "Rectangular MatMul (2x3 @ 3x2)",
+        "naive_multipliers": 12,
+        "rtl_multipliers": 11,
+        "multiplier_saving_pct": 8.33,
+        "verilog_file": "generated_hw/rect232_matmul_11mult.v",
+        "divisor": 1
+      },
+      {
+        "kernel": "sym3_matmul_18mult",
+        "algebra": "3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)",
+        "naive_multipliers": 27,
+        "rtl_multipliers": 18,
+        "multiplier_saving_pct": 33.33,
+        "verilog_file": "generated_hw/sym3_matmul_18mult.v",
+        "divisor": 1
+      },
+      {
+        "kernel": "cl30_21mult",
+        "algebra": "Cl(3,0) 3D Pauli/Geometric Algebra Product",
+        "naive_multipliers": 64,
+        "rtl_multipliers": 21,
+        "multiplier_saving_pct": 67.19,
+        "verilog_file": "generated_hw/cl30_21mult.v",
+        "divisor": 2
+      },
+      {
+        "kernel": "dual_quat_24mult",
+        "algebra": "Dual Quaternion Kinematics Algebra Product",
+        "naive_multipliers": 64,
+        "rtl_multipliers": 24,
+        "multiplier_saving_pct": 62.5,
+        "verilog_file": "generated_hw/dual_quat_24mult.v",
+        "divisor": 2
+      }
+    ],
+    "seconds": 0.3984
+  },
+  "seconds": 1.295
+}

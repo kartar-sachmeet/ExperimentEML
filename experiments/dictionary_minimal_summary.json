@@ -1,0 +1,2240 @@
+{
+ "lib": 9,
+ "library_size": 3573991,
+ "rows": [
+  {
+   "id": "08329d",
+   "topic": "agm",
+   "formula": "Equal(AGM(0, b), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "8f176c",
+   "topic": "agm",
+   "formula": "Equal(AGM(a, 0), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "3e1398",
+   "topic": "agm",
+   "formula": "Equal(AGM(a, (-a)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "b41bdd",
+   "topic": "agm",
+   "formula": "Equal(AGM(a, a), a)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "26fd1b",
+   "topic": "agm",
+   "formula": "Equal(Log((1/q)), (\u03c0/AGM((JacobiThetaQ(2, 0, q)^2), (JacobiThetaQ(3, 0, q)^2))))",
+   "circuit_dag": 11,
+   "circuit_grade": "exact",
+   "min_tree": 7,
+   "min_eml": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "de9800",
+   "topic": "airy",
+   "formula": "Equal(((AiryAi(z)\u00b7AiryBi(z, 1)) - (AiryAi(z, 1)\u00b7AiryBi(z))), (1/\u03c0))",
+   "circuit_dag": 34,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "1f026d",
+   "topic": "atan",
+   "formula": "Equal(Tan(Atan(z)), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "d4b0b6",
+   "topic": "atan",
+   "formula": "Equal(Sin(Atan(z)), (z/Sqrt((1 + (z^2)))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0b829e",
+   "topic": "atan",
+   "formula": "Equal(Cos(Atan(z)), (1/Sqrt((1 + (z^2)))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f516e3",
+   "topic": "atan",
+   "formula": "Equal(Atan(Tan(theta)), theta)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "90a864",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), Integral((1/(1 + (t^2))), For(t, 0, z)))",
+   "circuit_dag": 80,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0ee626",
+   "topic": "atan",
+   "formula": "Equal(Atan((-z)), (-Atan(z)))",
+   "circuit_dag": 86,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "632063",
+   "topic": "atan",
+   "formula": "Equal(Atan(Conjugate(z)), Conjugate(Atan(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e3d274",
+   "topic": "atan",
+   "formula": "Equal(Atan((1/z)), ((\u03c0/2) - Atan(z)))",
+   "circuit_dag": 86,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "073e1a",
+   "topic": "atan",
+   "formula": "Equal(Atan((1/z)), ((-(\u03c0/2)) - Atan(z)))",
+   "circuit_dag": 86,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "bfc13f",
+   "topic": "atan",
+   "formula": "Equal(Atan((1/z)), (((\u03c0/2)\u00b7Csgn((1/z))) - Atan(z)))",
+   "circuit_dag": 86,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "072166",
+   "topic": "atan",
+   "formula": "Equal(Atan((i\u00b7z)), (i\u00b7Atanh(z)))",
+   "circuit_dag": 84,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "14f8c2",
+   "topic": "atan",
+   "formula": "Equal(Atan((2\u00b7z)), (Atan(z) + Atan((z/(1 + (2\u00b7(z^2)))))))",
+   "circuit_dag": 141,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "67c0be",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), (2\u00b7Atan((z/(1 + Sqrt((1 + (z^2))))))))",
+   "circuit_dag": 137,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a18b77",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), ((i/2)\u00b7(Log((1 - (i\u00b7z))) - Log((1 + (i\u00b7z))))))",
+   "circuit_dag": 137,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "500c0a",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), ((i/2)\u00b7Log(((1 - (i\u00b7z))/(1 + (i\u00b7z))))))",
+   "circuit_dag": 80,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "12765e",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), ((-(i/2))\u00b7Log(((1 + (i\u00b7z))/(1 - (i\u00b7z))))))",
+   "circuit_dag": 76,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c580f4",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), Acot((1/z)))",
+   "circuit_dag": 80,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "7954ad",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), Asin((z/Sqrt((1 + (z^2))))))",
+   "circuit_dag": 80,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ec7f2d",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), (Csgn(z)\u00b7Acos((1/Sqrt((1 + (z^2)))))))",
+   "circuit_dag": 80,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "34ff28",
+   "topic": "atan",
+   "formula": "Equal(Atan(z), (z\u00b7Hypergeometric2F1(1, (1/2), (3/2), (-(z^2)))))",
+   "circuit_dag": 80,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "8fbf69",
+   "topic": "atan",
+   "formula": "Equal(ComplexDerivative(Atan(z), For(z, z, 1)), (1/(1 + (z^2))))",
+   "circuit_dag": 42,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a4eb86",
+   "topic": "atan",
+   "formula": "Equal(ComplexDerivative(Atan(z), For(z, z, 2)), (-((2\u00b7z)/((1 + (z^2))^2))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f77124",
+   "topic": "barnes_g",
+   "formula": "Equal(ComplexZeroMultiplicity(BarnesG(z), For(z, (-n))), (n + 1))",
+   "circuit_dag": 9,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "aab4e3",
+   "topic": "bell_numbers",
+   "formula": "Equal(Sum(((BellNumber(n)/Factorial(n))\u00b7(x^n)), For(n, 0, Infinity)), Exp((Exp(x) - 1)))",
+   "circuit_dag": 7,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(eml(x, eml(1, 1)), 1)"
+  },
+  {
+   "id": "522b04",
+   "topic": "bernoulli_numbers",
+   "formula": "Equal((z/(Exp(z) - 1)), Sum((BernoulliB(n)\u00b7((z^n)/Factorial(n))), For(n, 0, Infinity)))",
+   "circuit_dag": 14,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a98234",
+   "topic": "bernoulli_numbers",
+   "formula": "Equal(BernoulliB(((2\u00b7n) + 3)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "621a9b",
+   "topic": "bessel",
+   "formula": "Equal(BesselJ((-(1/2)), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7(Cos(z)/z)))",
+   "circuit_dag": 111,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "121b21",
+   "topic": "bessel",
+   "formula": "Equal(BesselJ((1/2), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7(Sin(z)/z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a2a294",
+   "topic": "bessel",
+   "formula": "Equal(BesselJ((3/2), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7((Sin(z)/(z^2)) - (Cos(z)/z))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "5679f2",
+   "topic": "bessel",
+   "formula": "Equal(BesselY((-(1/2)), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7(Sin(z)/z)))",
+   "circuit_dag": 114,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4dfd41",
+   "topic": "bessel",
+   "formula": "Equal(BesselY((1/2), z), (-((((2\u00b7z)/\u03c0)^(1/2))\u00b7(Cos(z)/z))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "8472cc",
+   "topic": "bessel",
+   "formula": "Equal(BesselY((3/2), z), (-((((2\u00b7z)/\u03c0)^(1/2))\u00b7((Cos(z)/(z^2)) + (Sin(z)/z)))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "5d9c43",
+   "topic": "bessel",
+   "formula": "Equal(BesselI((-(1/2)), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7(Cosh(z)/z)))",
+   "circuit_dag": 88,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a59981",
+   "topic": "bessel",
+   "formula": "Equal(BesselI((1/2), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7(Sinh(z)/z)))",
+   "circuit_dag": 87,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "65647f",
+   "topic": "bessel",
+   "formula": "Equal(BesselI((3/2), z), ((((2\u00b7z)/\u03c0)^(1/2))\u00b7((Cosh(z)/z) - (Sinh(z)/(z^2)))))",
+   "circuit_dag": 110,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "7ac286",
+   "topic": "bessel",
+   "formula": "Equal(BesselK((-(1/2)), z), ((((\u03c0\u00b7z)/2)^(1/2))\u00b7(Exp((-z))/z)))",
+   "circuit_dag": 78,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d1f5c5",
+   "topic": "bessel",
+   "formula": "Equal(BesselK((1/2), z), ((((\u03c0\u00b7z)/2)^(1/2))\u00b7(Exp((-z))/z)))",
+   "circuit_dag": 78,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0c09cc",
+   "topic": "bessel",
+   "formula": "Equal(BesselK((3/2), z), ((((\u03c0\u00b7z)/2)^(1/2))\u00b7(Exp((-z))\u00b7((1/z) + (1/(z^2))))))",
+   "circuit_dag": 103,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ad96f4",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRC(x, x), (1/Sqrt(x)))",
+   "circuit_dag": 27,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "09a494",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRC(x, (2\u00b7x)), (\u03c0/(4\u00b7Sqrt(x))))",
+   "circuit_dag": 62,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "b136bd",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRC((2\u00b7x), x), (Log((1 + Sqrt(2)))/Sqrt(x)))",
+   "circuit_dag": 61,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ab5af3",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRF(0, x, x), (\u03c0/(2\u00b7Sqrt(x))))",
+   "circuit_dag": 48,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "9b0388",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRF(x, x, x), (1/Sqrt(x)))",
+   "circuit_dag": 38,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d829be",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRG(0, 0, x), (Sqrt(x)/2))",
+   "circuit_dag": 24,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "cdb587",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRG(0, x, x), ((\u03c0\u00b7Sqrt(x))/4))",
+   "circuit_dag": 62,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "990145",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRG(x, x, x), Sqrt(x))",
+   "circuit_dag": 20,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4c882a",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRJ(x, x, x, x), (x^(-(3/2))))",
+   "circuit_dag": 41,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ccb4d1",
+   "topic": "carlson_elliptic",
+   "formula": "Equal(CarlsonRD(x, x, x), (x^(-(3/2))))",
+   "circuit_dag": 41,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c76e72",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevT(0, x), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "be5652",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevT(1, x), x)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "48765b",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU(0, x), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "75eacb",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU(1, x), (2\u00b7x))",
+   "circuit_dag": 16,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "9001e6",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU((-1), x), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "fc5d42",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevT(n, 1), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "2760e7",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevT(n, (-1)), ((-1)^n))",
+   "circuit_dag": 19,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a46d91",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevT((2\u00b7n), 0), ((-1)^n))",
+   "circuit_dag": 19,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "42102c",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevT(((2\u00b7n) + 1), 0), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "e03fa4",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU(n, 1), (n + 1))",
+   "circuit_dag": 9,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "be9a45",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU(n, (-1)), (((-1)^n)\u00b7(n + 1)))",
+   "circuit_dag": 31,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2a5337",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU((2\u00b7n), 0), ((-1)^n))",
+   "circuit_dag": 19,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "7d111e",
+   "topic": "chebyshev",
+   "formula": "Equal(ChebyshevU(((2\u00b7n) + 1), 0), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "e9465d",
+   "topic": "complex_parts",
+   "formula": "Equal(Csgn(z), (Sqrt((z^2))/z))",
+   "circuit_dag": 32,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "3866dc",
+   "topic": "complex_parts",
+   "formula": "Equal(Re(z), ((z + Conjugate(z))/2))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f1a29b",
+   "topic": "complex_parts",
+   "formula": "Equal(Im(z), ((z - Conjugate(z))/(2\u00b7i)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "bcd22f",
+   "topic": "complex_parts",
+   "formula": "Equal((z\u00b7Conjugate(z)), (Abs(z)^2))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "6a894d",
+   "topic": "complex_parts",
+   "formula": "Equal(Abs(Conjugate(z)), Abs(z))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "54340e",
+   "topic": "complex_parts",
+   "formula": "Equal(Sign(z), Exp((i\u00b7Arg(z))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "60772e",
+   "topic": "complex_parts",
+   "formula": "Equal(Arg(z), (-(i\u00b7Log(Sign(z)))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f04e01",
+   "topic": "dedekind_eta",
+   "formula": "Equal(DedekindEtaEpsilon(1, b, 0, 1), Exp((((\u03c0\u00b7i)\u00b7b)/12)))",
+   "circuit_dag": 81,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "df5f38",
+   "topic": "dedekind_eta",
+   "formula": "Equal((((((DedekindEta(tau)^2)\u00b7((33\u00b7(ComplexDerivative(DedekindEta(tau), For(tau, tau, 2))^2)) + (DedekindEta(tau)\u00b7ComplexDerivative(DedekindEta(tau), For(tau, tau, 4))))) - (18\u00b7(ComplexDerivative(DedekindEta(tau), For(tau, tau))^4))) + (((12\u00b7DedekindEta(tau))\u00b7ComplexDerivative(DedekindEta(tau), For(tau, tau, 2)))\u00b7(ComplexDerivative(DedekindEta(tau), For(tau, tau))^2))) - (((28\u00b7(DedekindEta(tau)^2))\u00b7ComplexDerivative(DedekindEta(tau), For(tau, tau, 3)))\u00b7ComplexDerivative(DedekindEta(tau), For(tau, tau)))), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "3f15eb",
+   "topic": "digamma_function",
+   "formula": "Equal(DigammaFunction(DigammaFunctionZero(n)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "ad9ba2",
+   "topic": "eisenstein",
+   "formula": "Equal(EisensteinE((2\u00b7k), (i\u00b7Infinity)), ComplexLimit(EisensteinE((2\u00b7k), tau), For(tau, (i\u00b7Infinity))), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "7f355d",
+   "topic": "error_functions",
+   "formula": "Equal((Erf(z) + Erfc(z)), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "b5bd5d",
+   "topic": "error_functions",
+   "formula": "Equal(ComplexDerivative(Erf(z), For(z, z, 1)), ((2/Sqrt(\u03c0))\u00b7Exp((-(z^2)))))",
+   "circuit_dag": 66,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2f4f74",
+   "topic": "exp",
+   "formula": "Equal(Exp((-z)), (1/Exp(z)))",
+   "circuit_dag": 9,
+   "circuit_grade": "exact",
+   "min_tree": 9,
+   "min_eml": "eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)"
+  },
+  {
+   "id": "296627",
+   "topic": "exp",
+   "formula": "Equal(Exp(Log(z)), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "1635f5",
+   "topic": "exp",
+   "formula": "Equal(Exp(z), Sum(((z^k)/Factorial(k)), For(k, 0, Infinity)))",
+   "circuit_dag": 1,
+   "circuit_grade": "exact",
+   "min_tree": 1,
+   "min_eml": "eml(x, 1)"
+  },
+  {
+   "id": "96af56",
+   "topic": "exp",
+   "formula": "Equal(ComplexDerivative(Exp(z), For(z, z, 1)), Exp(z))",
+   "circuit_dag": 1,
+   "circuit_grade": "exact",
+   "min_tree": 1,
+   "min_eml": "eml(x, 1)"
+  },
+  {
+   "id": "1568e1",
+   "topic": "exp",
+   "formula": "Equal(Exp(z), (Cosh(z) + Sinh(z)))",
+   "circuit_dag": 1,
+   "circuit_grade": "exact",
+   "min_tree": 1,
+   "min_eml": "eml(x, 1)"
+  },
+  {
+   "id": "e103e7",
+   "topic": "exp",
+   "formula": "Equal(Exp((i\u00b7z)), (Cos(z) + (i\u00b7Sin(z))))",
+   "circuit_dag": 33,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "1b3014",
+   "topic": "exp",
+   "formula": "Equal(Abs(Exp(z)), Exp(Re(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "caf706",
+   "topic": "exp",
+   "formula": "Equal(Sign(Exp(z)), Exp((Im(z)\u00b7i)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "b7d62b",
+   "topic": "exp",
+   "formula": "Equal(Re(Exp(z)), (Exp(Re(z))\u00b7Cos(Im(z))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e2fac7",
+   "topic": "exp",
+   "formula": "Equal(Im(Exp(z)), (Exp(Re(z))\u00b7Sin(Im(z))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a0d93c",
+   "topic": "exp",
+   "formula": "Equal(Arg(Exp(z)), Im(z))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "52d827",
+   "topic": "exp",
+   "formula": "Equal(Exp(Conjugate(z)), Conjugate(Exp(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "988310",
+   "topic": "factorials",
+   "formula": "Equal(Binomial(n, 0), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "8c21f5",
+   "topic": "factorials",
+   "formula": "Equal(Binomial(n, n), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "5b85bf",
+   "topic": "factorials",
+   "formula": "Equal(Binomial(z, 1), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "1df686",
+   "topic": "factorials",
+   "formula": "Equal(Binomial(z, 2), ((z\u00b7(z - 1))/2))",
+   "circuit_dag": 27,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e78084",
+   "topic": "factorials",
+   "formula": "Equal(RisingFactorial(z, 0), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "973b2c",
+   "topic": "factorials",
+   "formula": "Equal(RisingFactorial(z, 1), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "0feb19",
+   "topic": "factorials",
+   "formula": "Equal(RisingFactorial(1, k), Factorial(k))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "5b414d",
+   "topic": "factorials",
+   "formula": "Equal(FallingFactorial(z, 0), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "a7b330",
+   "topic": "factorials",
+   "formula": "Equal(FallingFactorial(z, 1), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "355c22",
+   "topic": "factorials",
+   "formula": "Equal(FallingFactorial(k, k), Factorial(k))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0d92f6",
+   "topic": "factorials",
+   "formula": "Equal(Binomial((2\u00b7n), n), (Factorial((2\u00b7n))/(Factorial(n)^2)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4f20ff",
+   "topic": "factorials",
+   "formula": "Equal(Factorial(n), (n\u00b7Factorial((n - 1))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "62c6c9",
+   "topic": "factorials",
+   "formula": "Equal(Factorial(n), Gamma((n + 1)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "858c8f",
+   "topic": "factorials",
+   "formula": "Equal(Sum(Binomial(n, k), For(k, 0, n)), (2^n))",
+   "circuit_dag": 20,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2b2066",
+   "topic": "factorials",
+   "formula": "Equal(Sum((Binomial((2\u00b7n), n)\u00b7(x^n)), For(n, 0, Infinity)), (1/Sqrt((1 - (4\u00b7x)))))",
+   "circuit_dag": 48,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "05209f",
+   "topic": "fibonacci",
+   "formula": "Equal(Sum((Fibonacci(n)\u00b7(z^n)), For(n, 0, Infinity)), (z/((1 - z) - (z^2))))",
+   "circuit_dag": 25,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d0d91a",
+   "topic": "fibonacci",
+   "formula": "Equal(Sum((Fibonacci(n)\u00b7((z^n)/Factorial(n))), For(n, 0, Infinity)), (((2/Sqrt(5))\u00b7Exp((z/2)))\u00b7Sinh(((Sqrt(5)/2)\u00b7z))))",
+   "circuit_dag": 91,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "7b0abf",
+   "topic": "fibonacci",
+   "formula": "Equal(GCD(Fibonacci(n), Fibonacci((n + 1))), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "aaa244",
+   "topic": "fibonacci",
+   "formula": "Equal(GCD(Fibonacci(n), Fibonacci((n + 2))), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "f1d31a",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(n), Factorial((n - 1)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "78f1f4",
+   "topic": "gamma",
+   "formula": "Equal(Gamma((z + 1)), (z\u00b7Gamma(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "639d91",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(z), ((z - 1)\u00b7Gamma((z - 1))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "14af98",
+   "topic": "gamma",
+   "formula": "Equal(Gamma((z - 1)), (Gamma(z)/(z - 1)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "b510b6",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(z), ((\u03c0/Sin((\u03c0\u00b7z)))\u00b7(1/Gamma((1 - z)))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a26ac7",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(z), Exp(LogGamma(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4e4e0f",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(z), Integral(((t^(z - 1))\u00b7Exp((-t))), For(t, 0, Infinity)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "6d0a95",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(z), (((((2\u00b7\u03c0)^(1/2))\u00b7(z^(z - (1/2))))\u00b7Exp((-z)))\u00b7Exp(Sum(((((z + n) - (1/2))\u00b7Log(((z + n)/((z + n) - 1)))) - 1), For(n, 1, Infinity)))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d7d2a0",
+   "topic": "gamma",
+   "formula": "Equal(Gamma(Conjugate(z)), Conjugate(Gamma(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ee56b9",
+   "topic": "gamma",
+   "formula": "Equal(Tan((\u03c0\u00b7z)), ((Gamma(((1/2) + z))\u00b7Gamma(((1/2) - z)))/(Gamma(z)\u00b7Gamma((1 - z)))))",
+   "circuit_dag": 74,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "b7a578",
+   "topic": "gamma",
+   "formula": "Equal(Cos((\u03c0\u00b7z)), (\u03c0/(Gamma(((1/2) + z))\u00b7Gamma(((1/2) - z)))))",
+   "circuit_dag": 74,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d16cb4",
+   "topic": "gamma",
+   "formula": "Equal(Sinc((\u03c0\u00b7z)), (1/(Gamma((1 + z))\u00b7Gamma((1 - z)))))",
+   "circuit_dag": 85,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "6430cc",
+   "topic": "gamma",
+   "formula": "Equal(Exp((\u03c0\u00b7z)), (\u03c0\u00b7((1/(Gamma(((1/2) + (i\u00b7z)))\u00b7Gamma(((1/2) - (i\u00b7z))))) + (z/(Gamma((1 + (i\u00b7z)))\u00b7Gamma((1 - (i\u00b7z))))))))",
+   "circuit_dag": 37,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "1976db",
+   "topic": "gamma",
+   "formula": "Equal(Abs(Gamma((y\u00b7i))), Sqrt((\u03c0/(y\u00b7Sinh((\u03c0\u00b7y))))))",
+   "circuit_dag": 77,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c7b921",
+   "topic": "gamma",
+   "formula": "Equal(Abs(Gamma(((1/2) + (y\u00b7i)))), Sqrt((\u03c0/Cosh((\u03c0\u00b7y)))))",
+   "circuit_dag": 70,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "94db60",
+   "topic": "gamma",
+   "formula": "Equal(Abs(Gamma((1 + (y\u00b7i)))), Sqrt(((\u03c0\u00b7y)/Sinh((\u03c0\u00b7y)))))",
+   "circuit_dag": 70,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a85994",
+   "topic": "gauss_hypergeometric",
+   "formula": "Equal(Hypergeometric2F1(1, 1, 2, z), (-(Log((1 - z))/z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c40be0",
+   "topic": "gcd",
+   "formula": "Equal(GCD(a, 0), Abs(a))",
+   "circuit_dag": 28,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0a7aff",
+   "topic": "gcd",
+   "formula": "Equal(LCM(a, 0), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "720766",
+   "topic": "gcd",
+   "formula": "Equal(GCD(a, 1), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "8d90e9",
+   "topic": "gcd",
+   "formula": "Equal(LCM(a, 1), Abs(a))",
+   "circuit_dag": 28,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0f26cc",
+   "topic": "gcd",
+   "formula": "Equal(GCD(a, a), Abs(a))",
+   "circuit_dag": 28,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c6631e",
+   "topic": "gcd",
+   "formula": "Equal(LCM(a, a), Abs(a))",
+   "circuit_dag": 28,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "5fb5e2",
+   "topic": "gcd",
+   "formula": "Equal(GCD(a, 2), (1 + ((1 + ((-1)^a))/2)))",
+   "circuit_dag": 46,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "157c33",
+   "topic": "gcd",
+   "formula": "Equal(LCM(a, 2), (Abs(a)\u00b7(1 + ((1 - ((-1)^a))/2))))",
+   "circuit_dag": 61,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c70178",
+   "topic": "gcd",
+   "formula": "Equal(GCD(a, (a - 1)), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "e19e40",
+   "topic": "gcd",
+   "formula": "Equal(LCM(a, (a - 1)), (a\u00b7(a - 1)))",
+   "circuit_dag": 12,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "80f20f",
+   "topic": "gcd",
+   "formula": "Equal(GCD(a, (a - 2)), (1 + ((1 + ((-1)^a))/2)))",
+   "circuit_dag": 46,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "7a1799",
+   "topic": "gcd",
+   "formula": "Equal(LCM(a, (a - 2)), ((Abs((a\u00b7(a - 2)))/2)\u00b7(1 + ((1 - ((-1)^a))/2))))",
+   "circuit_dag": 77,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d99808",
+   "topic": "hurwitz_zeta",
+   "formula": "Equal(HurwitzZeta(0, a), ((1/2) - a))",
+   "circuit_dag": 47,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "53026a",
+   "topic": "hurwitz_zeta",
+   "formula": "Equal(Gamma(z), (Sqrt((2\u00b7\u03c0))\u00b7Exp(HurwitzZeta(0, z, 1))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c12a41",
+   "topic": "imaginary_unit",
+   "formula": "Equal((i^n), Cases(Tuple(1, CongruentMod(n, 0, 4)), Tuple(i, CongruentMod(n, 1, 4)), Tuple((-1), CongruentMod(n, 2, 4)), Tuple((-i), CongruentMod(n, 3, 4))))",
+   "circuit_dag": 36,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f8a56f",
+   "topic": "imaginary_unit",
+   "formula": "Equal((i^z), Exp((((\u03c0\u00b7i)\u00b7z)/2)))",
+   "circuit_dag": 36,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "15f92d",
+   "topic": "imaginary_unit",
+   "formula": "Equal((i^z), (Cos(((\u03c0/2)\u00b7z)) + (Sin(((\u03c0/2)\u00b7z))\u00b7i)))",
+   "circuit_dag": 36,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d12aa0",
+   "topic": "integer_sequences",
+   "formula": "Equal(Factorial(n), SloaneA(str(A000142), n))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e6b579",
+   "topic": "jacobi_theta",
+   "formula": "Equal(ComplexLimit(JacobiTheta(1, z, tau), For(tau, (i\u00b7Infinity))), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "1dcf7e",
+   "topic": "jacobi_theta",
+   "formula": "Equal(ComplexLimit(JacobiTheta(2, z, tau), For(tau, (i\u00b7Infinity))), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "a8ea67",
+   "topic": "jacobi_theta",
+   "formula": "Equal(ComplexLimit(JacobiTheta(3, z, tau), For(tau, (i\u00b7Infinity))), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "bf747b",
+   "topic": "jacobi_theta",
+   "formula": "Equal(ComplexLimit(JacobiTheta(4, z, tau), For(tau, (i\u00b7Infinity))), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "8f43ab",
+   "topic": "jacobi_theta",
+   "formula": "Equal(JacobiTheta(1, 0, tau), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "f42652",
+   "topic": "jacobi_theta",
+   "formula": "Equal(Integral((Exp(((-a)\u00b7t))\u00b7JacobiTheta(1, 0, (i\u00b7t), 1)), For(t, 0, Infinity)), ((2\u00b7\u03c0)\u00b7(1/Cosh(Sqrt((\u03c0\u00b7a))))))",
+   "circuit_dag": 81,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "594cc3",
+   "topic": "jacobi_theta",
+   "formula": "Equal(Integral((Exp(((-a)\u00b7t))\u00b7JacobiTheta(4, 0, (i\u00b7t))), For(t, 0, Infinity)), (Sqrt((\u03c0/a))\u00b7(1/Sinh(Sqrt((\u03c0\u00b7a))))))",
+   "circuit_dag": 91,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "8654a3",
+   "topic": "lambertw",
+   "formula": "Equal(LambertW((x\u00b7Exp(x))), x)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "ed7dac",
+   "topic": "lambertw",
+   "formula": "Equal(LambertW((x\u00b7Exp(x)), (-1)), x)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "30bd5b",
+   "topic": "lambertw",
+   "formula": "Equal(LambertW((x\u00b7Log(x))), Log(x))",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, x), 1))"
+  },
+  {
+   "id": "a172c7",
+   "topic": "lambertw",
+   "formula": "Equal(LambertW((x\u00b7Log(x)), (-1)), Log(x))",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, x), 1))"
+  },
+  {
+   "id": "8e8a59",
+   "topic": "lambertw",
+   "formula": "Equal(LambertW(0, 0, r), ((-r)^(r - 1)))",
+   "circuit_dag": 24,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "5d8804",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(EllipticPi(n, 0), (\u03c0/(2\u00b7Sqrt((1 - n)))))",
+   "circuit_dag": 82,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4268fc",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(IncompleteEllipticF(0, m), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "d2adb6",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(IncompleteEllipticF(phi, 0), phi)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "efc7a4",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(IncompleteEllipticE(phi, 0), phi)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "75e141",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(IncompleteEllipticE(phi, 1), Sin(phi))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f35a37",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(IncompleteEllipticE(phi, 1), ((((-1)^Floor(((Re(phi)/\u03c0) + (1/2))))\u00b7Sin(phi)) + (2\u00b7Floor(((Re(phi)/\u03c0) + (1/2))))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2245df",
+   "topic": "legendre_elliptic",
+   "formula": "Equal(IncompleteEllipticE(((\u03c0\u00b7k)/2), 1), k)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "9bdf22",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(0, z), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "217521",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(1, z), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "d77f0a",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(2, z), ((1/2)\u00b7((3\u00b7(z^2)) - 1)))",
+   "circuit_dag": 49,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "9b7f05",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(3, z), ((1/2)\u00b7((5\u00b7(z^3)) - (3\u00b7z))))",
+   "circuit_dag": 95,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a17386",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(4, z), ((1/8)\u00b7(((35\u00b7(z^4)) - (30\u00b7(z^2))) + 3)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "13f971",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(5, z), ((1/8)\u00b7(((63\u00b7(z^5)) - (70\u00b7(z^3))) + (15\u00b7z))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a7ac51",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(n, 1), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "3df748",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(n, (-1)), ((-1)^n))",
+   "circuit_dag": 19,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "85eebc",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(LegendrePolynomial(((2\u00b7n) + 1), 0), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "415911",
+   "topic": "legendre_polynomial",
+   "formula": "Equal(Cardinality(Zeros(LegendrePolynomial(n, z), ForElement(z, CC))), n)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "13895b",
+   "topic": "log",
+   "formula": "Equal(Log(Conjugate(z)), Conjugate(Log(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "099b19",
+   "topic": "log",
+   "formula": "Equal(Re(Log(z)), Log(Abs(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "fbfb81",
+   "topic": "log",
+   "formula": "Equal(Im(Log(z)), Arg(z))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "dcc1e5",
+   "topic": "log",
+   "formula": "Equal(Abs(Log(z)), Sqrt(((Log(Abs(z))^2) + (Arg(z)^2))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d87f6e",
+   "topic": "log",
+   "formula": "Equal(Exp(Log(z)), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "4c1e1e",
+   "topic": "log",
+   "formula": "Equal(Log(Exp(z)), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 4,
+   "min_eml": "eml(1, eml(eml(1, eml(x, 1)), 1))"
+  },
+  {
+   "id": "a3a253",
+   "topic": "log",
+   "formula": "Equal(Log(Exp(z)), (z - (((2\u00b7\u03c0)\u00b7i)\u00b7Ceil(((Im(z)/(2\u00b7\u03c0)) - (1/2))))))",
+   "circuit_dag": 4,
+   "circuit_grade": "exact",
+   "min_tree": 4,
+   "min_eml": "eml(1, eml(eml(1, eml(x, 1)), 1))"
+  },
+  {
+   "id": "c43533",
+   "topic": "log",
+   "formula": "Equal(Log(z), (Log(Abs(z)) + (Arg(z)\u00b7i)))",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, x), 1))"
+  },
+  {
+   "id": "0ba9b2",
+   "topic": "log",
+   "formula": "Equal(Log(z), Integral((1/t), For(t, 1, z)))",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, x), 1))"
+  },
+  {
+   "id": "441301",
+   "topic": "modular_j",
+   "formula": "Equal(Cardinality(Solutions(Brackets(Equal(ModularJ(tau), z)), ForElement(tau, ModularGroupFundamentalDomain))), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "b7174d",
+   "topic": "modular_lambda",
+   "formula": "Equal(tau, (i\u00b7(EllipticK((1 - ModularLambda(tau)))/EllipticK(ModularLambda(tau)))))",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "5d550c",
+   "topic": "modular_lambda",
+   "formula": "Equal(tau, ((i\u00b7(EllipticK((1 - ModularLambda(tau)))/EllipticK(ModularLambda(tau)))) + (2\u00b7Ceil((((1/2)\u00b7Re(tau)) - (1/2))))))",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "cd3013",
+   "topic": "partitions",
+   "formula": "Equal(PartitionsP((-n)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "310f36",
+   "topic": "powers",
+   "formula": "Equal((z^0), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "a249f6",
+   "topic": "powers",
+   "formula": "Equal((z^1), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "c53d94",
+   "topic": "powers",
+   "formula": "Equal((z^(-1)), (1/z))",
+   "circuit_dag": 8,
+   "circuit_grade": "exact",
+   "min_tree": 8,
+   "min_eml": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)"
+  },
+  {
+   "id": "634687",
+   "topic": "powers",
+   "formula": "Equal((z^(1/2)), Sqrt(z))",
+   "circuit_dag": 20,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2e0d99",
+   "topic": "powers",
+   "formula": "Equal((z^(-(1/2))), (1/Sqrt(z)))",
+   "circuit_dag": 38,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e6ff64",
+   "topic": "riemann_zeta",
+   "formula": "Equal(Re(RiemannZetaZero(n)), (1/2))",
+   "circuit_dag": 15,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "fa9283",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), (Sin(z)/z))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "01422b",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), Cases(Tuple((Sin(z)/z), NotEqual(z, 0)), Tuple(1, Equal(z, 0))))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "593e63",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((\u03c0\u00b7n)), Cases(Tuple(1, Equal(n, 0)), Tuple(0, NotEqual(n, 0))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f19e0a",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((-z)), Sinc(z))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "3a428f",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(Conjugate(z)), Conjugate(Sinc(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "b41d08",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((i\u00b7z)), (Sinh(z)/z))",
+   "circuit_dag": 38,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d5000a",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((2\u00b7z)), (Sinc(z)\u00b7Cos(z)))",
+   "circuit_dag": 79,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c6e6b2",
+   "topic": "sinc",
+   "formula": "Equal((((z\u00b7ComplexDerivative(Sinc(z), For(z, z, 2))) + (2\u00b7ComplexDerivative(Sinc(z), For(z, z)))) + (z\u00b7Sinc(z))), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "4f9844",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), Sum(((((-1)^n)\u00b7(z^(2\u00b7n)))/Factorial(((2\u00b7n) + 1))), For(n, 0, Infinity)))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f64eef",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((\u03c0\u00b7z)), Product(Parentheses((1 - ((z^2)/(n^2)))), For(n, 1, Infinity)))",
+   "circuit_dag": 85,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "24c17b",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), Product(Cos((z/(2^n))), For(n, 1, Infinity)))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e2878f",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), Hypergeometric0F1((3/2), (-((z^2)/4))))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "19d7d9",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), ((((2\u00b7z)/\u03c0)^(-(1/2)))\u00b7BesselJ((1/2), z)))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "6e4f58",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), Integral(Cos((z\u00b7x)), For(x, 0, 1)))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "729c78",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((\u03c0\u00b7z)), Integral(Cos(((\u03c0\u00b7z)\u00b7x)), For(x, 0, 1)))",
+   "circuit_dag": 85,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "08583a",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(z), ((1/2)\u00b7Integral(Exp(((i\u00b7z)\u00b7x)), For(x, (-1), 1))))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "99ad29",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((\u03c0\u00b7z)), Integral(Exp(((((2\u00b7\u03c0)\u00b7i)\u00b7z)\u00b7x)), For(x, (-(1/2)), (1/2))))",
+   "circuit_dag": 85,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2f09ad",
+   "topic": "sinc",
+   "formula": "Equal(Sinc(Infinity), RealLimit(Sinc(((a\u00b7i) + x)), For(x, Infinity)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "6c28fa",
+   "topic": "sinc",
+   "formula": "Equal(Sinc((-Infinity)), RealLimit(Sinc(((a\u00b7i) + x)), For(x, (-Infinity))), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "21f156",
+   "topic": "sine",
+   "formula": "Equal((ComplexDerivative(Sin(z), For(z, z, 2)) + Sin(z)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": 3,
+   "min_eml": "eml(1, eml(eml(1, 1), 1))"
+  },
+  {
+   "id": "c62afa",
+   "topic": "sine",
+   "formula": "Equal(Sin((\u03c0\u00b7k)), 0)",
+   "circuit_dag": 3,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "506d0c",
+   "topic": "sine",
+   "formula": "Equal(Sin(((\u03c0/2) + (\u03c0\u00b7k))), ((-1)^k))",
+   "circuit_dag": 19,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a2a30d",
+   "topic": "sine",
+   "formula": "Equal(Sin((-z)), (-Sin(z)))",
+   "circuit_dag": 74,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "82c83f",
+   "topic": "sine",
+   "formula": "Equal(Sin(Conjugate(z)), Conjugate(Sin(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "1c22f1",
+   "topic": "sine",
+   "formula": "Equal(Sin((\u03c0 + z)), (-Sin(z)))",
+   "circuit_dag": 74,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "9cc0f2",
+   "topic": "sine",
+   "formula": "Equal(Sin((\u03c0 - z)), Sin(z))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "bae475",
+   "topic": "sine",
+   "formula": "Equal(Sin(((\u03c0/2) + z)), Cos(z))",
+   "circuit_dag": 57,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "da58f7",
+   "topic": "sine",
+   "formula": "Equal(Sin(((\u03c0/2) - z)), Cos(z))",
+   "circuit_dag": 57,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "755655",
+   "topic": "sine",
+   "formula": "Equal(Sin((i\u00b7z)), (i\u00b7Sinh(z)))",
+   "circuit_dag": 56,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "1b11be",
+   "topic": "sine",
+   "formula": "Equal(Sin((2\u00b7z)), ((2\u00b7Sin(z))\u00b7Cos(z)))",
+   "circuit_dag": 71,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "729215",
+   "topic": "sine",
+   "formula": "Equal(Sin((3\u00b7z)), ((3\u00b7Sin(z)) - (4\u00b7(Sin(z)^3))))",
+   "circuit_dag": 78,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f183d0",
+   "topic": "sine",
+   "formula": "Equal((Sin(z) + Cos(z)), (Sqrt(2)\u00b7Sin((z + (\u03c0/4)))))",
+   "circuit_dag": 95,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "6c3ba9",
+   "topic": "sine",
+   "formula": "Equal((Sin(z) - Cos(z)), (Sqrt(2)\u00b7Sin((z - (\u03c0/4)))))",
+   "circuit_dag": 102,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "adbc1a",
+   "topic": "sine",
+   "formula": "Equal((Cos(z) + (i\u00b7Sin(z))), Exp((i\u00b7z)))",
+   "circuit_dag": 33,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4948ea",
+   "topic": "sine",
+   "formula": "Equal(((Sin(z)^2) + (Cos(z)^2)), 1)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "1"
+  },
+  {
+   "id": "954066",
+   "topic": "sine",
+   "formula": "Equal(((Sin(z)^2) - (Cos(z)^2)), (-Cos((2\u00b7z))))",
+   "circuit_dag": 68,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "244127",
+   "topic": "sine",
+   "formula": "Equal((Sin(z)^2), (1 - (Cos(z)^2)))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "cf6e35",
+   "topic": "sine",
+   "formula": "Equal((Sin(z)^2), ((1 - Cos((2\u00b7z)))/2))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "acf63c",
+   "topic": "sine",
+   "formula": "Equal((Sin(z)^2), ((Tan(z)^2)/(1 + (Tan(z)^2))))",
+   "circuit_dag": 75,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2a6702",
+   "topic": "sine",
+   "formula": "Equal((Sin(z)^3), (((3\u00b7Sin(z)) - Sin((3\u00b7z)))/4))",
+   "circuit_dag": 82,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "906569",
+   "topic": "sine",
+   "formula": "Equal(Product(Sin(((k\u00b7\u03c0)/n)), For(k, 1, (n - 1))), (n/(2^(n - 1))))",
+   "circuit_dag": 30,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "925e5b",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), Cos(((\u03c0/2) - z)), Cos((z - (\u03c0/2))), (-Cos((z + (\u03c0/2)))))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "3fb3ca",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), ((2\u00b7Tan((z/2)))/((Tan((z/2))^2) + 1)))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "18f40c",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), ((Exp((i\u00b7z)) - Exp(((-i)\u00b7z)))/(2\u00b7i)))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "299209",
+   "topic": "sine",
+   "formula": "Equal(Sin(x), Im(Exp((i\u00b7x))))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "cfc5c3",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), ((-i)\u00b7Sinh((i\u00b7z))))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "54daa9",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), (z\u00b7Hypergeometric0F1((3/2), ((-(1/4))\u00b7(z^2)))))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0fbd15",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), (Sqrt(((\u03c0\u00b7z)/2))\u00b7BesselJ((1/2), z)))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d38a03",
+   "topic": "sine",
+   "formula": "Equal(Sin((\u03c0\u00b7z)), (\u03c0/(Gamma(z)\u00b7Gamma((1 - z)))))",
+   "circuit_dag": 77,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f7ab32",
+   "topic": "sine",
+   "formula": "Equal(ComplexDerivative(Sin(z), For(z, z, 1)), Cos(z))",
+   "circuit_dag": 57,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "297b3c",
+   "topic": "sine",
+   "formula": "Equal(ComplexDerivative(Sin(z), For(z, z, 2)), (-Sin(z)))",
+   "circuit_dag": 74,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "f340cb",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), Sum((((-1)^k)\u00b7((z^((2\u00b7k) + 1))/Factorial(((2\u00b7k) + 1)))), For(k, 0, Infinity)))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "11687b",
+   "topic": "sine",
+   "formula": "Equal(Sin(z), (z\u00b7Product(Parentheses((1 - ((z^2)/((\u03c0^2)\u00b7(k^2))))), For(k, 1, Infinity))))",
+   "circuit_dag": 67,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "627c9c",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt(z), Exp(((1/2)\u00b7Log(z))))",
+   "circuit_dag": 20,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "97b736",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt(z), (z^(1/2)))",
+   "circuit_dag": 20,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "0984ef",
+   "topic": "sqrt",
+   "formula": "Equal((Sqrt(z)^2), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "d8791e",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt((z^2)), z)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "3cc884",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt((x^2)), Abs(x))",
+   "circuit_dag": 28,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "57af50",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt((-z)), (i\u00b7Sqrt(z)))",
+   "circuit_dag": 36,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "08bd37",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt((-z)), ((-i)\u00b7Sqrt(z)))",
+   "circuit_dag": 30,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "616bcb",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt((z/2)), (Sqrt(z)/Sqrt(2)))",
+   "circuit_dag": 24,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "d0a331",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt((1/z)), (1/Sqrt(z)))",
+   "circuit_dag": 27,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ac54c7",
+   "topic": "sqrt",
+   "formula": "Equal(Abs(Sqrt(z)), Sqrt(Abs(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "22e0be",
+   "topic": "sqrt",
+   "formula": "Equal(Arg(Sqrt(z)), (Arg(z)/2))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "4ed6a8",
+   "topic": "sqrt",
+   "formula": "Equal(Re(Sqrt(z)), Sqrt(((Abs(z) + Re(z))/2)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "e722ca",
+   "topic": "sqrt",
+   "formula": "Equal(Im(Sqrt(z)), (Sign(Im(z))\u00b7Sqrt(((Abs(z) - Re(z))/2))))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "c58f46",
+   "topic": "sqrt",
+   "formula": "Equal(Sqrt(Conjugate(z)), Conjugate(Sqrt(z)))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "2a11ab",
+   "topic": "sqrt",
+   "formula": "Equal(ComplexDerivative(Sqrt(z), For(z, z, 1)), (1/(2\u00b7Sqrt(z))))",
+   "circuit_dag": 31,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "3e71f4",
+   "topic": "sqrt",
+   "formula": "Equal(ComplexDerivative(Sqrt(z), For(z, z, 2)), (-(1/(4\u00b7(z^(3/2))))))",
+   "circuit_dag": 61,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "ea9e2f",
+   "topic": "stirling_numbers",
+   "formula": "Equal(Sum(StirlingCycle(n, k), For(k, 0, n)), Factorial(n))",
+   "circuit_dag": null,
+   "circuit_grade": null,
+   "min_tree": "> 9"
+  },
+  {
+   "id": "081abd",
+   "topic": "totient",
+   "formula": "Equal(Totient((2^n)), (2^(n - 1)))",
+   "circuit_dag": 24,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "cb410e",
+   "topic": "totient",
+   "formula": "Equal(Totient(p), (p - 1))",
+   "circuit_dag": 5,
+   "circuit_grade": "exact",
+   "min_tree": 5,
+   "min_eml": "eml(eml(1, eml(eml(1, x), 1)), eml(1, 1))"
+  },
+  {
+   "id": "cdd7e7",
+   "topic": "totient",
+   "formula": "Equal(DivisorSum(Totient(d), For(d, n)), n)",
+   "circuit_dag": 0,
+   "circuit_grade": "exact",
+   "min_tree": 0,
+   "min_eml": "x"
+  },
+  {
+   "id": "ea27a7",
+   "topic": "totient",
+   "formula": "Equal(Sum((Totient(k)\u00b7Floor((n/k))), For(k, 1, n)), ((n\u00b7(n + 1))/2))",
+   "circuit_dag": 28,
+   "circuit_grade": "off isolated points",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "7f5468",
+   "topic": "totient",
+   "formula": "Equal(Sum(((Totient(n)\u00b7(q^n))/(1 - (q^n))), For(n, 1, Infinity)), (q/((1 - q)^2)))",
+   "circuit_dag": 21,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  },
+  {
+   "id": "a9a405",
+   "topic": "totient",
+   "formula": "Equal(Sum(((Totient(n)/n)\u00b7Log((1 - (x^n)))), For(n, 1, Infinity)), (x/(x - 1)))",
+   "circuit_dag": 11,
+   "circuit_grade": "exact",
+   "min_tree": "> 9"
+  }
+ ]
+}

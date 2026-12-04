@@ -1,0 +1,124 @@
+{
+  "lean_audit": {
+    "lean_files_scanned": 116,
+    "theorems": 3837,
+    "lemmas": 16,
+    "total_formal_declarations": 3853,
+    "sorry_count": 0,
+    "sorry_locations": [],
+    "custom_axiom_declarations": 0,
+    "custom_axioms": [],
+    "allowed_lean_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_clean": true
+  },
+  "claims": [
+    {
+      "id": "C1_LEAN_CORPUS",
+      "category": "EML Algebraic, Branch & Operator Proofs",
+      "grade": "PROVED_LEAN4",
+      "statement": "3853 Lean 4 declarations across 116 modules (incl. EML.F16 & EML.Khovanskii; sorry=0, custom_axioms=0).",
+      "source": "lean/EML/*.lean",
+      "verified": true
+    },
+    {
+      "id": "C2_ARB_ATLAS_EXP13",
+      "category": "EML Complex Identity Atlas (L1-L4 + mod 2\u03c0i)",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "7961 Arb-certified identities out of 44,274,906 evaluated terms.",
+      "source": "experiments/exp13_runpod_digest.json",
+      "verified": true
+    },
+    {
+      "id": "C3_NOTATION_AND_SHOR",
+      "category": "Clifford, Dirac, Bra-Ket & Shor N=15",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "48 Clifford, 39 Bra-Ket, 52 Q-Gate identities + 6 quantum algorithms (incl. Shor N=15).",
+      "source": "experiments/exp15_notation_identities_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C4_ALGO_AND_NEW_MATH",
+      "category": "Oracle Speedups, QAOA PSLQ & 25 Cross-Domain Laws",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "25 ODE/PSLQ/Bilinear/Lie theorems + QAOA/Heisenberg/Oracle circuits.",
+      "source": "experiments/exp17_new_math_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C5_UNNAMED_QUANTUM_N3_ARB",
+      "category": "Unnamed n=3,4,5 Exact Quantum Speedups (Q_E < D)",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "9 exact quantum speedups across n=3 (1.5x), n=4 (2.0x, Q_E=2<D=4), and n=5 (1.667x, Q_E=3<D=5) snapped to symbolic radicals and 256-bit Arb certified (<1e-55).",
+      "source": "experiments/exp18_unnamed_quantum_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C6_UNNAMED_QUANTUM_FLOAT",
+      "category": "Remaining Empirical-Float n=3,4 Quantum Speedups (Q_E < D)",
+      "grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+      "statement": "9 remaining n=3,4 predicates with float64 cross-inner-product < 1e-6; pending exact algebraic snapping.",
+      "source": "experiments/exp18_unnamed_quantum_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C7_LIE_TROTTER_SPLITTING",
+      "category": "Bet 1: Free-Algebra Lie-Trotter & Order-6 Formulas",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "3 4th-order schemes (EML-4S Cardano-closed, EML-5S, EML-6S; up to 111.72x TFIM gain) + Order-6 EML-O6-9S (2.56x vs Yoshida-6, Arb=2.3e-70).",
+      "source": "experiments/exp19_all_bets_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C8_FAST_BILINEAR_TENSORS",
+      "category": "Bet 2: Structured Fast Bilinear Tensor Reductions",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "9 exact algebraic identities (Cl(2,0) 16->7, Sym2 8->6, so(3) 6->5, F(2,3) 6->4, F(3,3) 9->5, 2x3@3x2 12->11, Sym3 27->18, Cl(3,0) 64->21, DualQuat 64->24).",
+      "source": "experiments/exp19_gpu_all_bets_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C9_WILLOW_105Q_QEC",
+      "category": "Bet 3: 105-Qubit Willow Surface Code & Depolarizing MC",
+      "grade": "VERIFIED_EXACT_CLIFFORD",
+      "statement": "Rotated surface codes d=3 (17q), d=5 (49q), d=7 (105q) verified with 0 parallel hooks & -74.4% Willow CZs; circuit MC Lambda(3->5)=4.25x vs naive=1.06x.",
+      "source": "experiments/exp19_all_bets_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C10_QUANTUM_ATTENTION",
+      "category": "Bet 4: Bell Attention Kernel & E2E QSVT Softmax",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "U_bell\u2020\u00b7M_even\u00b7U_bell == SWAP_reg (Arb 0.0, -87.5% CNOTs) + QSVT P_6(x)<=0.9862<1 (CosSim=0.999934); E2E 64q Willow CosSim=0.99897 (199 CZ).",
+      "source": "experiments/exp19_all_bets_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C11_CONJECTURES_FINITE",
+      "category": "Open Number-Theory Conjecture Probes (Collatz, Goldbach, Legendre, Brocard)",
+      "grade": "BOUNDED_FINITE_CHECK",
+      "statement": "Finite-horizon witnesses only (Collatz<=300, Goldbach<=1000, Legendre<=100, Brocard<=40); NOT universal proofs.",
+      "source": "experiments/exp14_frontiers_summary.json",
+      "verified": true
+    },
+    {
+      "id": "C12_MONOGATE_INSPIRATIONS",
+      "category": "Khovanskii Bounds, F16 Compression & C99/Verilog Hardware Codegen",
+      "grade": "CERTIFIED_ARB_256B",
+      "statement": "Khovanskii Pfaffian bounds (6 global certificates), F16 gate compression (-79.2%), and gcc-compiled C99/Verilog RTL parity checks.",
+      "source": "experiments/exp20_inspirations_summary.json",
+      "verified": true
+    }
+  ],
+  "grade_counts": {
+    "PROVED_LEAN4": 1,
+    "CERTIFIED_ARB_256B": 8,
+    "OPTIMIZED_EMPIRICAL_FLOAT": 1,
+    "VERIFIED_EXACT_CLIFFORD": 1,
+    "BOUNDED_FINITE_CHECK": 1
+  },
+  "seconds": 0.3383
+}

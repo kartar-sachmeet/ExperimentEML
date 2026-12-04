@@ -1,0 +1,17 @@
+{
+  "schema": "R(a,x) = eml(a,eml(eml(a,x),1))",
+  "example": "a=i, b=1",
+  "domain": "x != 0 and sin(1)-pi <= Arg(x) < pi",
+  "threshold_decimal": "-2.30012166878189673181014106164920388457460634",
+  "precision_digits": 80,
+  "random_seed": 819,
+  "checks": {
+    "agree_with_sector": 259,
+    "disagree_with_sector": 0,
+    "unchecked": 1
+  },
+  "endpoint_note": "Exact lower endpoint is analytically included; its numerical cut is unchecked.",
+  "interval_union_completeness": "analytic construction plus rational-grid regression tests; not kernel-checked",
+  "lean_status": "kernel-checked sufficient sector and definedness, bound to exact Python trees",
+  "lean_axioms": "'bound_sector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'bound_defined' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

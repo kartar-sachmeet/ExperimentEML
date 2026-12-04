@@ -1,0 +1,1543 @@
+{
+  "grades": {
+    "operator": "probe-true (Arb balls at random points); Lean for the clean statements",
+    "law_maps": "probe-true (Exp 8 filter chain) and derivable within budget B",
+    "continuous": "exhaustive enumeration with float screen + Arb (200-bit) re-verification"
+  },
+  "operator": {
+    "pointwise": {
+      "conj_off_cut": {
+        "equal": 1000,
+        "differ": 0,
+        "unknown": 0
+      },
+      "periodic_left": {
+        "equal": 1000,
+        "differ": 0,
+        "unknown": 0
+      },
+      "right_translate_real": {
+        "equal": 1000,
+        "differ": 0,
+        "unknown": 0
+      },
+      "right_translate_complex_unwound": {
+        "equal": 1000,
+        "differ": 0,
+        "unknown": 0
+      },
+      "right_translate_complex_naive": {
+        "equal": 750,
+        "differ": 250,
+        "unknown": 0
+      },
+      "dml_is_neg_swapped_eml": {
+        "equal": 1000,
+        "differ": 0,
+        "unknown": 0
+      },
+      "low_branch_equals_principal_off_cut": {
+        "equal": 1000,
+        "differ": 0,
+        "unknown": 0
+      },
+      "conj_on_cut_naive": {
+        "equal": 0,
+        "differ": 250,
+        "unknown": 0
+      },
+      "conj_on_cut_minus_2pi_i": {
+        "equal": 250,
+        "differ": 0,
+        "unknown": 0
+      },
+      "conj_on_cut_via_low_branch": {
+        "equal": 250,
+        "differ": 0,
+        "unknown": 0
+      }
+    },
+    "tree_conjugation": {
+      "generic": {
+        "evaluated": 994,
+        "theorem_equal": 977,
+        "theorem_differ": 0,
+        "theorem_unknown": 17,
+        "naive_equal": 977,
+        "naive_differ": 0,
+        "naive_unknown": 17,
+        "with_cut_sites": 0
+      },
+      "real": {
+        "evaluated": 982,
+        "theorem_equal": 946,
+        "theorem_differ": 0,
+        "theorem_unknown": 36,
+        "naive_equal": 605,
+        "naive_differ": 345,
+        "naive_unknown": 32,
+        "with_cut_sites": 399
+      },
+      "imag": {
+        "evaluated": 992,
+        "theorem_equal": 983,
+        "theorem_differ": 0,
+        "theorem_unknown": 9,
+        "naive_equal": 983,
+        "naive_differ": 0,
+        "naive_unknown": 9,
+        "with_cut_sites": 0
+      }
+    },
+    "dual_constants": {
+      "max_size": 9,
+      "eml_new_values_per_size": [
+        1,
+        2,
+        5,
+        11,
+        27,
+        76,
+        219,
+        644,
+        1930
+      ],
+      "dml_new_values_per_size": [
+        1,
+        2,
+        5,
+        13,
+        36,
+        103,
+        310,
+        961,
+        3047
+      ],
+      "shared_values": 3,
+      "dml_values_that_are_negated_eml_values": 5,
+      "examples_shared": [
+        [
+          0.179374078734,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ],
+      "eml_e_size": 1,
+      "dml_minus_e_size": 1
+    }
+  },
+  "law_set": {
+    "conj_xy": {
+      "rules": 116,
+      "hold_with_low_branch_on_all_claimed_strata": 116,
+      "eval_conj_checks": {
+        "equal": 3264,
+        "differ": 0,
+        "unknown": 0
+      },
+      "failures": []
+    },
+    "conj_xi": {
+      "rules": 1173,
+      "sound_at_probes": 1169,
+      "invariant_under_i_to_minus_i": 1146,
+      "by_label": {
+        "half-plane": {
+          "invariant": 6,
+          "total": 9
+        },
+        "real-line": {
+          "invariant": 563,
+          "total": 583
+        },
+        "global": {
+          "invariant": 575,
+          "total": 575
+        },
+        "strip": {
+          "invariant": 1,
+          "total": 1
+        },
+        "imag-axis": {
+          "invariant": 1,
+          "total": 1
+        }
+      },
+      "unsound_with_plus_i": [
+        {
+          "name": "lawi_1149",
+          "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), i), 1)), 1)",
+          "rhs": "eml(eml(i, x), eml(eml(eml(i, x), eml(i, 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "conjecture",
+          "fails_with_plus_i": [
+            "pos_real",
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1161",
+          "lhs": "eml(1, eml(eml(i, i), eml(eml(eml(i, i), x), 1)))",
+          "rhs": "eml(1, eml(eml(i, x), eml(eml(eml(i, x), x), 1)))",
+          "holds": [
+            "pos_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": null,
+          "fails_with_plus_i": [
+            "pos_real"
+          ]
+        },
+        {
+          "name": "lawi_1162",
+          "lhs": "eml(x, eml(eml(i, i), eml(eml(eml(i, i), x), 1)))",
+          "rhs": "eml(x, eml(eml(i, x), eml(eml(eml(i, x), x), 1)))",
+          "holds": [
+            "pos_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": null,
+          "fails_with_plus_i": [
+            "pos_real"
+          ]
+        },
+        {
+          "name": "lawi_1165",
+          "lhs": "eml(i, eml(eml(i, i), eml(eml(eml(i, i), x), 1)))",
+          "rhs": "eml(i, eml(eml(i, x), eml(eml(eml(i, x), x), 1)))",
+          "holds": [
+            "pos_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": null,
+          "fails_with_plus_i": [
+            "pos_real"
+          ]
+        }
+      ],
+      "rule_strata_failing_with_minus_i_and_low_branch": 0,
+      "failures": [
+        {
+          "name": "lawi_82",
+          "lhs": "eml(eml(i, i), eml(eml(eml(i, i), x), 1))",
+          "rhs": "eml(1, eml(eml(1, x), 1))",
+          "holds": [
+            "right_half",
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_107",
+          "lhs": "eml(i, eml(eml(1, eml(eml(x, x), 1)), 1))",
+          "rhs": "eml(x, eml(eml(1, eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_109",
+          "lhs": "eml(x, eml(eml(x, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, x)",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_111",
+          "lhs": "eml(i, eml(eml(x, eml(eml(1, x), 1)), 1))",
+          "rhs": "eml(1, eml(eml(x, eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_114",
+          "lhs": "eml(eml(x, i), eml(eml(eml(x, i), x), 1))",
+          "rhs": "eml(1, eml(eml(1, x), 1))",
+          "holds": [
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": null,
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_616",
+          "lhs": "eml(i, eml(eml(eml(1, 1), eml(eml(1, x), 1)), 1))",
+          "rhs": "eml(1, eml(eml(eml(1, 1), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "right_half",
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_618",
+          "lhs": "eml(eml(1, 1), eml(eml(1, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, eml(eml(1, eml(eml(eml(1, 1), x), 1)), 1))",
+          "holds": [
+            "right_half",
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_892",
+          "lhs": "eml(eml(i, 1), eml(eml(1, eml(eml(x, x), 1)), 1))",
+          "rhs": "eml(x, eml(eml(1, eml(eml(eml(i, 1), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_901",
+          "lhs": "eml(i, eml(eml(eml(1, 1), eml(eml(x, x), 1)), 1))",
+          "rhs": "eml(x, eml(eml(eml(1, 1), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_909",
+          "lhs": "eml(eml(x, 1), eml(eml(1, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, eml(eml(1, eml(eml(eml(x, 1), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_926",
+          "lhs": "eml(x, eml(eml(x, eml(eml(eml(i, 1), x), 1)), 1))",
+          "rhs": "eml(eml(i, 1), x)",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1098",
+          "lhs": "eml(eml(i, 1), eml(eml(x, eml(eml(1, x), 1)), 1))",
+          "rhs": "eml(1, eml(eml(x, eml(eml(eml(i, 1), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1107",
+          "lhs": "eml(i, eml(eml(eml(1, x), eml(eml(1, x), 1)), 1))",
+          "rhs": "eml(1, eml(eml(eml(1, x), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1109",
+          "lhs": "eml(i, eml(eml(eml(x, 1), eml(eml(1, x), 1)), 1))",
+          "rhs": "eml(1, eml(eml(eml(x, 1), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1111",
+          "lhs": "eml(i, eml(eml(eml(x, x), eml(eml(1, x), 1)), 1))",
+          "rhs": "eml(1, eml(eml(eml(x, x), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1134",
+          "lhs": "eml(i, eml(eml(eml(x, 1), eml(eml(x, x), 1)), 1))",
+          "rhs": "eml(x, eml(eml(eml(x, 1), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1136",
+          "lhs": "eml(i, eml(eml(eml(x, x), eml(eml(x, x), 1)), 1))",
+          "rhs": "eml(x, eml(eml(eml(x, x), eml(eml(i, x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1141",
+          "lhs": "eml(eml(x, x), eml(eml(1, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, eml(eml(1, eml(eml(eml(x, x), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1142",
+          "lhs": "eml(eml(1, 1), eml(eml(x, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, eml(eml(x, eml(eml(eml(1, 1), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1143",
+          "lhs": "eml(eml(x, 1), eml(eml(x, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, eml(eml(x, eml(eml(eml(x, 1), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1145",
+          "lhs": "eml(eml(x, x), eml(eml(x, eml(eml(i, x), 1)), 1))",
+          "rhs": "eml(i, eml(eml(x, eml(eml(eml(x, x), x), 1)), 1))",
+          "holds": [
+            "pos_real",
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": "proved",
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1152",
+          "lhs": "eml(eml(x, i), eml(eml(eml(x, i), eml(x, x)), 1))",
+          "rhs": "eml(1, eml(eml(1, eml(x, x)), 1))",
+          "holds": [
+            "neg_real",
+            "imag_axis"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": null,
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        },
+        {
+          "name": "lawi_1167",
+          "lhs": "eml(eml(x, i), eml(eml(eml(x, i), eml(i, x)), 1))",
+          "rhs": "eml(1, eml(eml(1, eml(i, x)), 1))",
+          "holds": [
+            "neg_real"
+          ],
+          "lean_status": "conjecture",
+          "lean_exp_status": null,
+          "fails_with_minus_i": [
+            "neg_real"
+          ]
+        }
+      ]
+    },
+    "orbits": {
+      "group": "S2 (x<->y) x Z2 (conjugation)",
+      "rules": 116,
+      "orbits_up_to_renaming": 116,
+      "concrete_swap_fixed": 6,
+      "concrete_orbits_under_swap": 116,
+      "concrete_identities_in_swap_closure": 226,
+      "conjugation_fixes_rule_statements": 116
+    },
+    "transforms": {
+      "swap_xy": {
+        "rules": 116,
+        "kinds": {
+          "fixed_up_to_renaming": 116
+        },
+        "images_judged": 0,
+        "images_that_are_laws": 0,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 0,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 0,
+        "not_derivable_within_budget": [],
+        "label_transitions": {}
+      },
+      "mirror": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 37,
+        "images_not_laws": 79,
+        "profile_preserved_or_grown": 21,
+        "image_is_a_basis_rule": 28,
+        "derivable_from_basis": 35,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_21",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(1, x), x), 1)), 1))",
+            "rhs": "eml(eml(1, x), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "saturated"
+          },
+          {
+            "rule": "law_24",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(1, y), x), 1)), 1))",
+            "rhs": "eml(eml(1, y), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "saturated"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> rejected": 62,
+          "global -> rejected": 17,
+          "global -> real-line": 16,
+          "real-line -> global": 14,
+          "global -> global": 6,
+          "strip -> global": 1
+        },
+        "mirror_laws": [
+          {
+            "rule": "law_6",
+            "rule_label": "strip",
+            "lhs": "eml(eml(1, eml(eml(1, x), 1)), 1)",
+            "rhs": "x",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_9",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(1, x), 1)), 1))",
+            "rhs": "eml(y, x)",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_10",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, 1), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_13"
+          },
+          {
+            "rule": "law_11",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_14"
+          },
+          {
+            "rule": "law_13",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(1, y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_10"
+          },
+          {
+            "rule": "law_14",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_11"
+          },
+          {
+            "rule": "law_18",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(1, 1), x), 1)), 1))",
+            "rhs": "eml(eml(1, 1), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_46"
+          },
+          {
+            "rule": "law_19",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(x, 1), x), 1)), 1))",
+            "rhs": "eml(eml(x, 1), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_52"
+          },
+          {
+            "rule": "law_20",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(y, 1), x), 1)), 1))",
+            "rhs": "eml(eml(y, 1), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_51"
+          },
+          {
+            "rule": "law_21",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(1, x), x), 1)), 1))",
+            "rhs": "eml(eml(1, x), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": null
+          },
+          {
+            "rule": "law_22",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(x, x), x), 1)), 1))",
+            "rhs": "eml(eml(x, x), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_90"
+          },
+          {
+            "rule": "law_23",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(y, x), x), 1)), 1))",
+            "rhs": "eml(eml(y, x), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_88"
+          },
+          {
+            "rule": "law_24",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(1, y), x), 1)), 1))",
+            "rhs": "eml(eml(1, y), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": null
+          },
+          {
+            "rule": "law_25",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(x, y), x), 1)), 1))",
+            "rhs": "eml(eml(x, y), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_89"
+          },
+          {
+            "rule": "law_26",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(eml(y, y), x), 1)), 1))",
+            "rhs": "eml(eml(y, y), eml(eml(1, eml(eml(y, x), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_87"
+          },
+          {
+            "rule": "law_27",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, eml(1, 1)), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, eml(1, 1)), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_61"
+          },
+          {
+            "rule": "law_28",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, eml(x, 1)), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, eml(x, 1)), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_111"
+          },
+          {
+            "rule": "law_29",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, eml(1, x)), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, eml(1, x)), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_62"
+          },
+          {
+            "rule": "law_30",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, eml(x, x)), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, eml(x, x)), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_112"
+          },
+          {
+            "rule": "law_31",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(y, eml(y, x)), 1)), 1))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(x, eml(y, x)), 1)), 1))",
+            "image_label": "real-line",
+            "basis_match": "law_113"
+          },
+          {
+            "rule": "law_41",
+            "rule_label": "global",
+            "lhs": "eml(1, eml(eml(1, eml(eml(1, eml(1, x)), 1)), y))",
+            "rhs": "eml(1, eml(eml(1, eml(eml(1, eml(1, y)), 1)), x))",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_42",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(1, eml(1, x)), 1)), y))",
+            "rhs": "eml(x, eml(eml(1, eml(eml(1, eml(1, y)), 1)), x))",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_43",
+            "rule_label": "global",
+            "lhs": "eml(1, eml(eml(1, eml(eml(1, eml(x, x)), 1)), y))",
+            "rhs": "eml(1, eml(eml(1, eml(eml(1, eml(x, y)), 1)), x))",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_44",
+            "rule_label": "global",
+            "lhs": "eml(x, eml(eml(1, eml(eml(1, eml(x, x)), 1)), y))",
+            "rhs": "eml(x, eml(eml(1, eml(eml(1, eml(x, y)), 1)), x))",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_45",
+            "rule_label": "global",
+            "lhs": "eml(y, eml(eml(1, eml(eml(1, eml(x, x)), 1)), y))",
+            "rhs": "eml(y, eml(eml(1, eml(eml(1, eml(x, y)), 1)), x))",
+            "image_label": "global",
+            "basis_match": null
+          },
+          {
+            "rule": "law_46",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(y, eml(1, 1))), 1)), x)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(1, 1))",
+            "image_label": "global",
+            "basis_match": "law_18"
+          },
+          {
+            "rule": "law_51",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(y, eml(1, x))), 1)), x)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(1, x))",
+            "image_label": "global",
+            "basis_match": "law_20"
+          },
+          {
+            "rule": "law_52",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(x, eml(1, x))), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(x, y)), 1)), eml(1, x))",
+            "image_label": "global",
+            "basis_match": "law_19"
+          },
+          {
+            "rule": "law_61",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(eml(1, 1), x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(eml(1, 1), y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_27"
+          },
+          {
+            "rule": "law_62",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(eml(x, 1), x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, 1), y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_29"
+          },
+          {
+            "rule": "law_87",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(x, x))",
+            "rhs": "eml(eml(1, eml(eml(1, eml(y, eml(x, x))), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_26"
+          },
+          {
+            "rule": "law_88",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(y, x))",
+            "rhs": "eml(eml(1, eml(eml(1, eml(y, eml(y, x))), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_23"
+          },
+          {
+            "rule": "law_89",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(x, y))",
+            "rhs": "eml(eml(1, eml(eml(1, eml(y, eml(x, y))), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_25"
+          },
+          {
+            "rule": "law_90",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(y, x)), 1)), eml(y, y))",
+            "rhs": "eml(eml(1, eml(eml(1, eml(y, eml(y, y))), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_22"
+          },
+          {
+            "rule": "law_111",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(eml(1, x), x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(eml(1, x), y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_28"
+          },
+          {
+            "rule": "law_112",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(eml(x, x), x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, x), y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_30"
+          },
+          {
+            "rule": "law_113",
+            "rule_label": "real-line",
+            "lhs": "eml(eml(1, eml(eml(1, eml(eml(y, x), x)), 1)), y)",
+            "rhs": "eml(eml(1, eml(eml(1, eml(eml(y, x), y)), 1)), x)",
+            "image_label": "global",
+            "basis_match": "law_31"
+          }
+        ],
+        "basis_pairs": [
+          [
+            "law_10",
+            "law_13"
+          ],
+          [
+            "law_11",
+            "law_14"
+          ],
+          [
+            "law_13",
+            "law_10"
+          ],
+          [
+            "law_14",
+            "law_11"
+          ],
+          [
+            "law_18",
+            "law_46"
+          ],
+          [
+            "law_19",
+            "law_52"
+          ],
+          [
+            "law_20",
+            "law_51"
+          ],
+          [
+            "law_22",
+            "law_90"
+          ],
+          [
+            "law_23",
+            "law_88"
+          ],
+          [
+            "law_25",
+            "law_89"
+          ],
+          [
+            "law_26",
+            "law_87"
+          ],
+          [
+            "law_27",
+            "law_61"
+          ],
+          [
+            "law_28",
+            "law_111"
+          ],
+          [
+            "law_29",
+            "law_62"
+          ],
+          [
+            "law_30",
+            "law_112"
+          ],
+          [
+            "law_31",
+            "law_113"
+          ],
+          [
+            "law_46",
+            "law_18"
+          ],
+          [
+            "law_51",
+            "law_20"
+          ],
+          [
+            "law_52",
+            "law_19"
+          ],
+          [
+            "law_61",
+            "law_27"
+          ],
+          [
+            "law_62",
+            "law_29"
+          ],
+          [
+            "law_87",
+            "law_26"
+          ],
+          [
+            "law_88",
+            "law_23"
+          ],
+          [
+            "law_89",
+            "law_25"
+          ],
+          [
+            "law_90",
+            "law_22"
+          ],
+          [
+            "law_111",
+            "law_28"
+          ],
+          [
+            "law_112",
+            "law_30"
+          ],
+          [
+            "law_113",
+            "law_31"
+          ]
+        ],
+        "orbits_on_basis": {
+          "orbits": 102,
+          "sizes": {
+            "1": 88,
+            "2": 14
+          }
+        }
+      },
+      "exp_x": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 116,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 61,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 114,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_114",
+            "lhs": "eml(y, eml(eml(y, 1), eml(eml(eml(y, eml(x, 1)), 1), 1)))",
+            "rhs": "eml(eml(x, 1), eml(eml(eml(x, 1), 1), eml(eml(eml(eml(x, 1), eml(x, 1)), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "work"
+          },
+          {
+            "rule": "law_115",
+            "lhs": "eml(y, eml(eml(y, eml(x, 1)), eml(eml(eml(y, y), 1), 1)))",
+            "rhs": "eml(eml(x, 1), eml(eml(eml(x, 1), eml(x, 1)), eml(eml(eml(eml(x, 1), y), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "work"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> real-line": 76,
+          "global -> global": 39,
+          "strip -> real-line": 1
+        }
+      },
+      "exp_y": {
+        "rules": 116,
+        "kinds": {
+          "judge": 115,
+          "fixed": 1
+        },
+        "images_judged": 115,
+        "images_that_are_laws": 115,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 72,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 113,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_114",
+            "lhs": "eml(eml(y, 1), eml(eml(eml(y, 1), 1), eml(eml(eml(eml(y, 1), x), 1), 1)))",
+            "rhs": "eml(x, eml(eml(x, 1), eml(eml(eml(x, x), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "iterations"
+          },
+          {
+            "rule": "law_115",
+            "lhs": "eml(eml(y, 1), eml(eml(eml(y, 1), x), eml(eml(eml(eml(y, 1), eml(y, 1)), 1), 1)))",
+            "rhs": "eml(x, eml(eml(x, x), eml(eml(eml(x, eml(y, 1)), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "work"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> real-line": 76,
+          "global -> global": 39
+        }
+      },
+      "exp_xy": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 99,
+        "images_not_laws": 17,
+        "profile_preserved_or_grown": 25,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 99,
+        "not_derivable_within_budget": [],
+        "label_transitions": {
+          "real-line -> real-line": 59,
+          "global -> global": 39,
+          "real-line -> rejected": 17,
+          "strip -> real-line": 1
+        }
+      },
+      "log_x": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 116,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 95,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 113,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_63",
+            "lhs": "eml(y, eml(eml(y, eml(1, eml(eml(1, x), 1))), eml(eml(eml(y, 1), 1), 1)))",
+            "rhs": "eml(1, eml(eml(1, eml(1, eml(eml(1, x), 1))), eml(eml(eml(1, 1), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "iterations"
+          },
+          {
+            "rule": "law_114",
+            "lhs": "eml(y, eml(eml(y, 1), eml(eml(eml(y, eml(1, eml(eml(1, x), 1))), 1), 1)))",
+            "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, x), 1)), 1), eml(eml(eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(eml(1, x), 1))), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "seconds"
+          },
+          {
+            "rule": "law_115",
+            "lhs": "eml(y, eml(eml(y, eml(1, eml(eml(1, x), 1))), eml(eml(eml(y, y), 1), 1)))",
+            "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(eml(1, x), 1))), eml(eml(eml(eml(1, eml(eml(1, x), 1)), y), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "work"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> real-line": 76,
+          "global -> global": 39,
+          "strip -> global": 1
+        }
+      },
+      "log_y": {
+        "rules": 116,
+        "kinds": {
+          "judge": 115,
+          "fixed": 1
+        },
+        "images_judged": 115,
+        "images_that_are_laws": 115,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 81,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 112,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_63",
+            "lhs": "eml(eml(1, eml(eml(1, y), 1)), eml(eml(eml(1, eml(eml(1, y), 1)), x), eml(eml(eml(eml(1, eml(eml(1, y), 1)), 1), 1), 1)))",
+            "rhs": "eml(1, eml(eml(1, x), eml(eml(eml(1, 1), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "work"
+          },
+          {
+            "rule": "law_114",
+            "lhs": "eml(eml(1, eml(eml(1, y), 1)), eml(eml(eml(1, eml(eml(1, y), 1)), 1), eml(eml(eml(eml(1, eml(eml(1, y), 1)), x), 1), 1)))",
+            "rhs": "eml(x, eml(eml(x, 1), eml(eml(eml(x, x), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "work"
+          },
+          {
+            "rule": "law_115",
+            "lhs": "eml(eml(1, eml(eml(1, y), 1)), eml(eml(eml(1, eml(eml(1, y), 1)), x), eml(eml(eml(eml(1, eml(eml(1, y), 1)), eml(1, eml(eml(1, y), 1))), 1), 1)))",
+            "rhs": "eml(x, eml(eml(x, x), eml(eml(eml(x, eml(1, eml(eml(1, y), 1))), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "work"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> real-line": 76,
+          "global -> global": 39
+        }
+      },
+      "log_xy": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 116,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 95,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 113,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_63",
+            "lhs": "eml(eml(1, eml(eml(1, y), 1)), eml(eml(eml(1, eml(eml(1, y), 1)), eml(1, eml(eml(1, x), 1))), eml(eml(eml(eml(1, eml(eml(1, y), 1)), 1), 1), 1)))",
+            "rhs": "eml(1, eml(eml(1, eml(1, eml(eml(1, x), 1))), eml(eml(eml(1, 1), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "seconds"
+          },
+          {
+            "rule": "law_114",
+            "lhs": "eml(eml(1, eml(eml(1, y), 1)), eml(eml(eml(1, eml(eml(1, y), 1)), 1), eml(eml(eml(eml(1, eml(eml(1, y), 1)), eml(1, eml(eml(1, x), 1))), 1), 1)))",
+            "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, x), 1)), 1), eml(eml(eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(eml(1, x), 1))), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "work"
+          },
+          {
+            "rule": "law_115",
+            "lhs": "eml(eml(1, eml(eml(1, y), 1)), eml(eml(eml(1, eml(eml(1, y), 1)), eml(1, eml(eml(1, x), 1))), eml(eml(eml(eml(1, eml(eml(1, y), 1)), eml(1, eml(eml(1, y), 1))), 1), 1)))",
+            "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(eml(1, x), 1))), eml(eml(eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(eml(1, y), 1))), 1), 1)))",
+            "image_holds": [
+              "pos_real",
+              "neg_real"
+            ],
+            "stop": "seconds"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> real-line": 73,
+          "global -> global": 39,
+          "real-line -> strip": 3,
+          "strip -> global": 1
+        }
+      },
+      "exp_then_log_x": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 116,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 116,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 116,
+        "not_derivable_within_budget": [],
+        "label_transitions": {
+          "real-line -> real-line": 76,
+          "global -> global": 39,
+          "strip -> strip": 1
+        }
+      },
+      "log_then_exp_x": {
+        "rules": 116,
+        "kinds": {
+          "judge": 116
+        },
+        "images_judged": 116,
+        "images_that_are_laws": 116,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 116,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 116,
+        "not_derivable_within_budget": [],
+        "label_transitions": {
+          "real-line -> real-line": 76,
+          "global -> global": 39,
+          "strip -> global": 1
+        }
+      },
+      "diag_y_to_x": {
+        "rules": 116,
+        "kinds": {
+          "judge": 83,
+          "fixed": 1,
+          "trivial": 32
+        },
+        "images_judged": 83,
+        "images_that_are_laws": 83,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 83,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 83,
+        "not_derivable_within_budget": [],
+        "label_transitions": {
+          "real-line -> real-line": 56,
+          "global -> global": 27
+        }
+      },
+      "y_to_1": {
+        "rules": 116,
+        "kinds": {
+          "trivial": 29,
+          "judge": 86,
+          "fixed": 1
+        },
+        "images_judged": 86,
+        "images_that_are_laws": 86,
+        "images_not_laws": 0,
+        "profile_preserved_or_grown": 86,
+        "image_is_a_basis_rule": 0,
+        "derivable_from_basis": 85,
+        "not_derivable_within_budget": [
+          {
+            "rule": "law_114",
+            "lhs": "eml(1, eml(eml(1, 1), eml(eml(eml(1, x), 1), 1)))",
+            "rhs": "eml(x, eml(eml(x, 1), eml(eml(eml(x, x), 1), 1)))",
+            "image_holds": [
+              "neg_real"
+            ],
+            "stop": "saturated"
+          }
+        ],
+        "label_transitions": {
+          "real-line -> real-line": 54,
+          "global -> global": 27,
+          "real-line -> global": 5
+        }
+      }
+    },
+    "budget": {
+      "iterations": 8,
+      "enodes": 20000,
+      "work": 300000,
+      "seconds_safety": 60.0,
+      "term_size_slack": 1
+    },
+    "rules_file": "laws/rules_n6_xy.json"
+  },
+  "continuous": {
+    "u1_one_variable": {
+      "max_size": 7,
+      "trees": 129958,
+      "classes_with_x_evaluable": 77041,
+      "float_screen_candidates": 1023,
+      "types": {
+        "none": 76776,
+        "log coef=-1 local-only": 97,
+        "constant": 77,
+        "log coef=1 local-only": 32,
+        "homogeneous deg=-1 global": 21,
+        "homogeneous deg=1 global": 15,
+        "log coef=-2 local-only": 4,
+        "log coef=-3.97303e-06 local-only": 3,
+        "log coef=-251697 local-only": 3,
+        "log coef=-251698 local-only": 2,
+        "homogeneous deg=-2 global": 2,
+        "log coef=2 local-only": 2,
+        "homogeneous deg=0 local-only": 1,
+        "log coef=-0.0574604 local-only": 1,
+        "log coef=-1.05746 local-only": 1,
+        "log coef=-17.4033 local-only": 1,
+        "log coef=-18.4033 local-only": 1,
+        "homogeneous deg=-3.97303e-06 local-only": 1,
+        "homogeneous deg=-1 local-only": 1
+      },
+      "smallest_example": {
+        "homogeneous deg=1 global": [
+          0,
+          "x"
+        ],
+        "log coef=-1 local-only": [
+          1,
+          "eml(1, x)"
+        ],
+        "none": [
+          1,
+          "eml(x, 1)"
+        ],
+        "homogeneous deg=-1 global": [
+          2,
+          "eml(eml(1, x), 1)"
+        ],
+        "log coef=1 local-only": [
+          3,
+          "eml(1, eml(eml(1, x), 1))"
+        ],
+        "constant": [
+          3,
+          "eml(x, eml(eml(x, 1), 1))"
+        ],
+        "log coef=-2 local-only": [
+          5,
+          "eml(eml(1, eml(eml(1, eml(1, x)), 1)), x)"
+        ],
+        "log coef=-3.97303e-06 local-only": [
+          6,
+          "eml(eml(1, eml(eml(eml(1, 1), eml(1, x)), 1)), 1)"
+        ],
+        "log coef=-251697 local-only": [
+          6,
+          "eml(eml(eml(1, 1), eml(eml(1, eml(1, x)), 1)), 1)"
+        ],
+        "log coef=-251698 local-only": [
+          6,
+          "eml(eml(eml(1, 1), eml(eml(1, eml(1, x)), 1)), x)"
+        ],
+        "homogeneous deg=-2 global": [
+          6,
+          "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)"
+        ],
+        "log coef=2 local-only": [
+          7,
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1))"
+        ],
+        "homogeneous deg=0 local-only": [
+          7,
+          "eml(x, eml(eml(x, eml(1, eml(eml(eml(1, 1), 1), 1))), 1))"
+        ],
+        "log coef=-0.0574604 local-only": [
+          7,
+          "eml(eml(1, eml(eml(eml(1, eml(1, 1)), eml(1, x)), 1)), 1)"
+        ],
+        "log coef=-1.05746 local-only": [
+          7,
+          "eml(eml(1, eml(eml(eml(1, eml(1, 1)), eml(1, x)), 1)), x)"
+        ],
+        "log coef=-17.4033 local-only": [
+          7,
+          "eml(eml(eml(1, eml(1, 1)), eml(eml(1, eml(1, x)), 1)), 1)"
+        ],
+        "log coef=-18.4033 local-only": [
+          7,
+          "eml(eml(eml(1, eml(1, 1)), eml(eml(1, eml(1, x)), 1)), x)"
+        ],
+        "homogeneous deg=-3.97303e-06 local-only": [
+          7,
+          "eml(eml(eml(1, eml(eml(eml(1, 1), eml(1, x)), 1)), 1), 1)"
+        ],
+        "homogeneous deg=-1 local-only": [
+          7,
+          "eml(eml(eml(1, eml(eml(eml(1, 1), eml(1, x)), 1)), x), 1)"
+        ]
+      }
+    },
+    "two_variable": {
+      "diag_u1": {
+        "none": 228086,
+        "log coef=-1 local-only": 80,
+        "log coef=1 local-only": 36,
+        "constant": 33,
+        "homogeneous deg=1 global": 22,
+        "homogeneous deg=-1 global": 16,
+        "log coef=-2 local-only": 6,
+        "log coef=-251698 local-only": 4,
+        "homogeneous deg=-2 global": 3,
+        "log coef=-3.97303e-06 local-only": 2,
+        "log coef=-251697 local-only": 2,
+        "log coef=0 local-only": 1,
+        "homogeneous deg=0 local-only": 1
+      },
+      "diag_u1_both_vars": {
+        "none": 200009,
+        "log coef=-1 local-only": 7,
+        "homogeneous deg=1 global": 7,
+        "constant": 5,
+        "log coef=1 local-only": 4,
+        "log coef=-2 local-only": 2,
+        "log coef=-251698 local-only": 2,
+        "homogeneous deg=-2 global": 1
+      },
+      "so2_float_candidates": 6,
+      "so2_invariant_nonconstant": 0,
+      "so2_examples": [],
+      "swap_float_candidates": 15,
+      "swap_symmetric_both_vars": 13,
+      "swap_examples": [
+        "eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1))",
+        "eml(eml(x, eml(eml(x, y), 1)), eml(y, 1))",
+        "eml(eml(y, eml(eml(y, x), 1)), eml(x, 1))",
+        "eml(eml(1, eml(eml(1, eml(1, x)), 1)), y)",
+        "eml(1, eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1)))",
+        "eml(1, eml(eml(1, eml(eml(1, eml(1, x)), 1)), y))"
+      ],
+      "classes": 314288,
+      "degree0_both_vars_examples": [],
+      "max_size": 6,
+      "trees": 323175
+    },
+    "so2_gadget_invariant": {
+      "size": 39,
+      "checks": {
+        "target_equal": 40,
+        "target_other": 0,
+        "unevaluable": 0
+      },
+      "worst_rotation_rel_error_float": 2.0826793072437703e-16
+    }
+  },
+  "seconds": 2169.8
+}

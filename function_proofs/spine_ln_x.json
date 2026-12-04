@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_ln_x",
+  "target": "log x (principal)",
+  "domain": "x != 0, 1; log x != e (negative real axis included)",
+  "lean_theorem": "EML.Compact.ln_x",
+  "tree_hex": "ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000ffff00ffff00ff000100ffff0000000000",
+  "node_count": 47,
+  "internals": 23,
+  "depth": 14,
+  "proof": {
+    "status": "verified",
+    "target": "spine_ln_x",
+    "domain": "x != 0, 1; log x != e (negative real axis included)",
+    "tree_hex": "ffff00ffffff00ffff00ff00ffff00ffff00ff00ff000000ffff00000000ffff00ffff00ff000100ffff0000000000",
+    "source_sha256": "27e60d6130b4ce9cfa3896483032bab0f50ab0383b978fe8412742217cdea178",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)))) Tree.one)) (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = lnTree xTree := by rfl\n#check @ln_x\n#print axioms binding\n#print axioms ln_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "ln_x : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    Complex.log (env 0) \u2260 0 \u2192\n      Complex.exp 1 - Complex.log (env 0) \u2260 0 \u2192\n        (lnTree xTree).Defined env \u2227 (lnTree xTree).eval env = Complex.log (env 0)\n'binding' depends on axioms: [propext]\n'EML.Compact.ln_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:48.254941+00:00"
+}

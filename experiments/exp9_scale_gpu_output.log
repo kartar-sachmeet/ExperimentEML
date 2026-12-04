@@ -1,0 +1,320 @@
++ P='python experiments/exp9_scale.py --val 300 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2'
++ python experiments/exp9_scale.py --val 300 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2 --tag g_gru128 --arch gru --d 128 --layers 2 --steps 20000 --lr 1e-3 --round-steps 5000
++ '[' -f corpus/scale_ranker_u8_d128.pt ']'
++ python experiments/exp9_scale.py --val 300 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2 --tag g_t256x6 --arch transformer --d 256 --layers 6 --steps 30000 --lr 6e-4 --round-steps 8000
++ python experiments/exp9_scale.py --val 300 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2 --tag g_t512x8 --arch transformer --d 512 --layers 8 --steps 40000 --lr 4e-4 --round-steps 10000
++ python experiments/exp9_scale.py --val 300 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2 --tag g_t768x12 --arch transformer --d 768 --layers 12 --steps 40000 --lr 3e-4 --round-steps 10000
++ wait
+device cuda; {'tag': 'g_gru128', 'device': 'auto', 'arch': 'gru', 'd': 128, 'layers': 2, 'heads': 8, 'steps': 20000, 'batch': 1024, 'lr': 0.001, 'log_every': 1000, 'val': 300, 'test': 500, 'budget': 10000, 'chunk': 64, 'ranker_upto': 8, 'ranker_steps': 3000, 'ranker_d': 128, 'rounds': 1, 'round_steps': 5000, 'pool': 4000, 'pool_budget': 2000, 'n_max': 9, 'train_max': 8, 'threads': 2}
+5,840,806 trees <= 9; 560,220 classes <= 8; 2,939,643 of size 9 (6 s)
+train: 571,210 minimal trees; held-out: 303; loss floor 0.0018 nats/token
+packed in 17 s
+decoder: gru d=128 layers=2, 659,331 params
+    step 0: loss 1.0993, held-out 1.0971
+    step 1000: loss 0.7329, held-out 0.5509
+    step 2000: loss 0.4692, held-out 0.4227
+    step 3000: loss 0.3859, held-out 0.3683
+    step 4000: loss 0.3416, held-out 0.3350
+    step 5000: loss 0.3112, held-out 0.3139
+    step 6000: loss 0.2887, held-out 0.3003
+    step 7000: loss 0.2710, held-out 0.2819
+    step 8000: loss 0.2564, held-out 0.2648
+    step 9000: loss 0.2435, held-out 0.2613
+    step 10000: loss 0.2328, held-out 0.2532
+    step 11000: loss 0.2230, held-out 0.2460
+    step 12000: loss 0.2150, held-out 0.2392
+    step 13000: loss 0.2069, held-out 0.2312
+    step 14000: loss 0.2000, held-out 0.2319
+    step 15000: loss 0.1943, held-out 0.2296
+    step 16000: loss 0.1891, held-out 0.2190
+    step 17000: loss 0.1854, held-out 0.2214
+    step 18000: loss 0.1825, held-out 0.2200
+    step 19000: loss 0.1809, held-out 0.2184
+    step 19999: loss 0.1801, held-out 0.2181
+  trained in 214.7 s
+    step 0: loss 26.735
+    step 100: loss 11.969
+    step 200: loss 9.864
+    step 300: loss 8.159
+    step 400: loss 7.228
+    step 500: loss 7.375
+    step 600: loss 6.244
+    step 700: loss 6.348
+    step 800: loss 5.428
+    step 900: loss 5.561
+    step 1000: loss 5.138
+    step 1100: loss 4.938
+    step 1200: loss 5.037
+    step 1300: loss 4.723
+    step 1400: loss 4.549
+    step 1500: loss 4.121
+    step 1600: loss 4.238
+    step 1700: loss 3.791
+    step 1800: loss 3.989
+    step 1900: loss 3.640
+    step 2000: loss 3.302
+    step 2100: loss 3.355
+    step 2200: loss 3.354
+    step 2300: loss 3.456
+    step 2400: loss 3.011
+    step 2500: loss 2.883
+    step 2600: loss 2.778
+    step 2700: loss 2.957
+    step 2800: loss 2.782
+    step 2900: loss 2.871
+    step 2999: loss 3.005
+ranker trained (622.8 s)
+ranker vectors for 5,840,806 trees
+  round 0 val (78 s), alpha = 1.0:
+    decoder          solved 100% within 10,000; median 44; <= 10: 0%, <= 100: 87%, <= 1000: 99%, <= 10000: 100%
+    rerank_1.0       solved 100% within 10,000; median 2; <= 10: 84%, <= 100: 97%, <= 1000: 99%, <= 10000: 100%
+  round 0 test (128 s); found sizes {'9': 108}:
+    decoder          solved 22% within 10,000; median 10,001; <= 10: 0%, <= 100: 0%, <= 1000: 5%, <= 10000: 22%
+    rerank_1.0       solved 22% within 10,000; median 10,001; <= 10: 3%, <= 100: 11%, <= 1000: 21%, <= 10000: 22%
+    rerank_0.0       solved 22% within 10,000; median 10,001; <= 10: 15%, <= 100: 21%, <= 1000: 21%, <= 10000: 22%
+    ranker_all       solved 99% within 10,000; median 13; <= 10: 47%, <= 100: 77%, <= 1000: 94%, <= 10000: 99%
+  round 1: pool search solved 327 new of 4000 (200 s); 327 self-found trees
+    step 0: loss 0.3671, held-out 0.2186
+    step 1000: loss 0.1641, held-out 0.2398
+    step 2000: loss 0.1511, held-out 0.2343
+    step 3000: loss 0.1426, held-out 0.2281
+    step 4000: loss 0.1353, held-out 0.2196
+    step 4999: loss 0.1304, held-out 0.2185
+  round 1 val (78 s), alpha = 1.0:
+    decoder          solved 100% within 10,000; median 44; <= 10: 0%, <= 100: 89%, <= 1000: 98%, <= 10000: 100%
+    rerank_1.0       solved 100% within 10,000; median 2; <= 10: 83%, <= 100: 97%, <= 1000: 99%, <= 10000: 100%
+  round 1 test (128 s); found sizes {'9': 162}:
+    decoder          solved 32% within 10,000; median 10,001; <= 10: 0%, <= 100: 0%, <= 1000: 11%, <= 10000: 32%
+    rerank_1.0       solved 32% within 10,000; median 10,001; <= 10: 4%, <= 100: 18%, <= 1000: 32%, <= 10000: 32%
+    rerank_0.0       solved 32% within 10,000; median 10,001; <= 10: 21%, <= 100: 31%, <= 1000: 32%, <= 10000: 32%
+    ranker_all       solved 99% within 10,000; median 13; <= 10: 47%, <= 100: 77%, <= 1000: 94%, <= 10000: 99%
+wrote experiments/exp9_scale_g_gru128_summary.json (1526.0 s)
+device cuda; {'tag': 'g_t256x6', 'device': 'auto', 'arch': 'transformer', 'd': 256, 'layers': 6, 'heads': 8, 'steps': 30000, 'batch': 1024, 'lr': 0.0006, 'log_every': 1000, 'val': 300, 'test': 500, 'budget': 10000, 'chunk': 64, 'ranker_upto': 8, 'ranker_steps': 3000, 'ranker_d': 128, 'rounds': 1, 'round_steps': 8000, 'pool': 4000, 'pool_budget': 2000, 'n_max': 9, 'train_max': 8, 'threads': 2}
+5,840,806 trees <= 9; 560,220 classes <= 8; 2,939,643 of size 9 (6 s)
+train: 571,210 minimal trees; held-out: 303; loss floor 0.0018 nats/token
+packed in 17 s
+decoder: transformer d=256 layers=6, 5,168,131 params
+    step 0: loss 1.2799, held-out 1.2121
+    step 1000: loss 0.6750, held-out 0.5484
+    step 2000: loss 0.4490, held-out 0.3930
+    step 3000: loss 0.3373, held-out 0.3200
+    step 4000: loss 0.2768, held-out 0.2817
+    step 5000: loss 0.2373, held-out 0.2357
+    step 6000: loss 0.2089, held-out 0.2242
+    step 7000: loss 0.1874, held-out 0.2150
+    step 8000: loss 0.1705, held-out 0.1996
+    step 9000: loss 0.1560, held-out 0.1777
+    step 10000: loss 0.1443, held-out 0.1817
+    step 11000: loss 0.1339, held-out 0.1747
+    step 12000: loss 0.1249, held-out 0.1647
+    step 13000: loss 0.1164, held-out 0.1652
+    step 14000: loss 0.1091, held-out 0.1626
+    step 15000: loss 0.1019, held-out 0.1407
+    step 16000: loss 0.0953, held-out 0.1524
+    step 17000: loss 0.0894, held-out 0.1486
+    step 18000: loss 0.0834, held-out 0.1529
+    step 19000: loss 0.0780, held-out 0.1470
+    step 20000: loss 0.0727, held-out 0.1495
+    step 21000: loss 0.0680, held-out 0.1486
+    step 22000: loss 0.0633, held-out 0.1550
+    step 23000: loss 0.0590, held-out 0.1558
+    step 24000: loss 0.0552, held-out 0.1707
+    step 25000: loss 0.0517, held-out 0.1683
+    step 26000: loss 0.0487, held-out 0.1810
+    step 27000: loss 0.0463, held-out 0.1840
+    step 28000: loss 0.0445, held-out 0.1888
+    step 29000: loss 0.0435, held-out 0.1928
+    step 29999: loss 0.0432, held-out 0.1934
+  trained in 1790.0 s
+ranker loaded from scale_ranker_u8_d128.pt
+ranker vectors for 5,840,806 trees
+  round 0 val (233 s), alpha = 1.0:
+    decoder          solved 100% within 10,000; median 40; <= 10: 0%, <= 100: 97%, <= 1000: 99%, <= 10000: 100%
+    rerank_1.0       solved 100% within 10,000; median 2; <= 10: 93%, <= 100: 99%, <= 1000: 100%, <= 10000: 100%
+  round 0 test (293 s); found sizes {'9': 369}:
+    decoder          solved 74% within 10,000; median 1,380; <= 10: 0%, <= 100: 0%, <= 1000: 45%, <= 10000: 74%
+    rerank_1.0       solved 74% within 10,000; median 202; <= 10: 8%, <= 100: 36%, <= 1000: 72%, <= 10000: 74%
+    rerank_0.0       solved 74% within 10,000; median 21; <= 10: 41%, <= 100: 64%, <= 1000: 73%, <= 10000: 74%
+    ranker_all       solved 99% within 10,000; median 13; <= 10: 47%, <= 100: 77%, <= 1000: 94%, <= 10000: 99%
+  round 1: pool search solved 2199 new of 4000 (738 s); 2199 self-found trees
+    step 0: loss 0.8311, held-out 0.1918
+    step 1000: loss 0.0997, held-out 0.1741
+    step 2000: loss 0.0612, held-out 0.1600
+    step 3000: loss 0.0584, held-out 0.1571
+    step 4000: loss 0.0533, held-out 0.1540
+    step 5000: loss 0.0470, held-out 0.1555
+    step 6000: loss 0.0410, held-out 0.1679
+    step 7000: loss 0.0365, held-out 0.1700
+    step 7999: loss 0.0345, held-out 0.1696
+  round 1 val (267 s), alpha = 0.5:
+    decoder          solved 100% within 10,000; median 40; <= 10: 0%, <= 100: 97%, <= 1000: 100%, <= 10000: 100%
+    rerank_0.5       solved 100% within 10,000; median 2; <= 10: 92%, <= 100: 99%, <= 1000: 100%, <= 10000: 100%
+  round 1 test (415 s); found sizes {'9': 406}:
+    decoder          solved 81% within 10,000; median 642; <= 10: 0%, <= 100: 2%, <= 1000: 55%, <= 10000: 81%
+    rerank_0.5       solved 81% within 10,000; median 74; <= 10: 17%, <= 100: 56%, <= 1000: 79%, <= 10000: 81%
+    rerank_0.0       solved 81% within 10,000; median 16; <= 10: 45%, <= 100: 69%, <= 1000: 80%, <= 10000: 81%
+    ranker_all       solved 99% within 10,000; median 13; <= 10: 47%, <= 100: 77%, <= 1000: 94%, <= 10000: 99%
+wrote experiments/exp9_scale_g_t256x6_summary.json (4262.5 s)
+device cuda; {'tag': 'g_t512x8', 'device': 'auto', 'arch': 'transformer', 'd': 512, 'layers': 8, 'heads': 8, 'steps': 40000, 'batch': 1024, 'lr': 0.0004, 'log_every': 1000, 'val': 300, 'test': 500, 'budget': 10000, 'chunk': 64, 'ranker_upto': 8, 'ranker_steps': 3000, 'ranker_d': 128, 'rounds': 1, 'round_steps': 10000, 'pool': 4000, 'pool_budget': 2000, 'n_max': 9, 'train_max': 8, 'threads': 2}
+5,840,806 trees <= 9; 560,220 classes <= 8; 2,939,643 of size 9 (6 s)
+train: 571,210 minimal trees; held-out: 303; loss floor 0.0018 nats/token
+packed in 17 s
+decoder: transformer d=512 layers=8, 25,798,659 params
+device cuda; {'tag': 'g_t768x12', 'device': 'auto', 'arch': 'transformer', 'd': 768, 'layers': 12, 'heads': 8, 'steps': 40000, 'batch': 1024, 'lr': 0.0003, 'log_every': 1000, 'val': 300, 'test': 500, 'budget': 10000, 'chunk': 64, 'ranker_upto': 8, 'ranker_steps': 3000, 'ranker_d': 128, 'rounds': 1, 'round_steps': 10000, 'pool': 4000, 'pool_budget': 2000, 'n_max': 9, 'train_max': 8, 'threads': 2}
+5,840,806 trees <= 9; 560,220 classes <= 8; 2,939,643 of size 9 (6 s)
+train: 571,210 minimal trees; held-out: 303; loss floor 0.0018 nats/token
+packed in 17 s
+decoder: transformer d=768 layers=12, 85,784,067 params
++ P='python experiments/exp9_scale.py --n-max 10 --train-max 9 --val 300 --heldout 3000 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2'
++ python experiments/exp9_scale.py --n-max 10 --train-max 9 --val 300 --heldout 3000 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2 --tag g10_t256x6 --arch transformer --d 256 --layers 6 --steps 30000 --lr 6e-4 --round-steps 8000
++ python experiments/exp9_scale.py --n-max 10 --train-max 9 --val 300 --heldout 3000 --test 500 --budget 10000 --ranker-upto 8 --ranker-steps 3000 --rounds 1 --pool 4000 --pool-budget 2000 --batch 1024 --log-every 1000 --threads 2 --tag g10_t512x8 --arch transformer --d 512 --layers 8 --steps 40000 --lr 4e-4 --round-steps 10000
++ wait
+SWEEP10_DONE
+device cuda; {'tag': 'g10_t256x6', 'device': 'auto', 'arch': 'transformer', 'd': 256, 'layers': 6, 'heads': 8, 'steps': 30000, 'batch': 1024, 'lr': 0.0006, 'log_every': 1000, 'val': 300, 'test': 500, 'heldout': 3000, 'budget': 10000, 'chunk': 64, 'ranker_upto': 8, 'ranker_steps': 3000, 'ranker_d': 128, 'rounds': 1, 'round_steps': 8000, 'pool': 4000, 'pool_budget': 2000, 'n_max': 10, 'train_max': 9, 'threads': 2}
+40,239,014 trees <= 10; 3,499,863 classes <= 9; 18,752,105 of size 10 (119 s)
+train: 3,582,408 minimal trees; held-out: 3,079; loss floor 0.0020 nats/token
+packed in 113 s
+decoder: transformer d=256 layers=6, 5,168,131 params
+    step 0: loss 1.2237, held-out 1.1849
+    step 1000: loss 0.7202, held-out 0.6061
+    step 2000: loss 0.5370, held-out 0.4776
+    step 3000: loss 0.4451, held-out 0.4136
+    step 4000: loss 0.3916, held-out 0.3723
+    step 5000: loss 0.3532, held-out 0.3402
+    step 6000: loss 0.3240, held-out 0.3138
+    step 7000: loss 0.3008, held-out 0.2947
+    step 8000: loss 0.2811, held-out 0.2797
+    step 9000: loss 0.2650, held-out 0.2648
+    step 10000: loss 0.2508, held-out 0.2498
+    step 11000: loss 0.2381, held-out 0.2399
+    step 12000: loss 0.2267, held-out 0.2306
+    step 13000: loss 0.2166, held-out 0.2205
+    step 14000: loss 0.2073, held-out 0.2138
+    step 15000: loss 0.1983, held-out 0.2043
+    step 16000: loss 0.1898, held-out 0.1982
+    step 17000: loss 0.1824, held-out 0.1905
+    step 18000: loss 0.1748, held-out 0.1869
+    step 19000: loss 0.1680, held-out 0.1787
+    step 20000: loss 0.1615, held-out 0.1737
+    step 21000: loss 0.1550, held-out 0.1668
+    step 22000: loss 0.1490, held-out 0.1640
+    step 23000: loss 0.1435, held-out 0.1616
+    step 24000: loss 0.1387, held-out 0.1550
+    step 25000: loss 0.1344, held-out 0.1537
+    step 26000: loss 0.1309, held-out 0.1504
+    step 27000: loss 0.1278, held-out 0.1484
+    step 28000: loss 0.1263, held-out 0.1467
+    step 29000: loss 0.1249, held-out 0.1463
+    step 29999: loss 0.1246, held-out 0.1462
+    kept the weights of step 29999 (held-out 0.1462)
+  trained in 1531.0 s
+ranker loaded from scale_ranker_u8_d128.pt
+ranker vectors for 40,239,014 trees
+  round 0 val (296 s), alpha = 4.0:
+    decoder          solved 100% within 10,000; median 38; <= 10: 0%, <= 100: 95%, <= 1000: 99%, <= 10000: 100%
+    rerank_4.0       solved 100% within 10,000; median 2; <= 10: 85%, <= 100: 97%, <= 1000: 99%, <= 10000: 100%
+  round 0 test (478 s); found sizes {'10': 225}:
+    decoder          solved 45% within 10,000; median 10,001; <= 10: 0%, <= 100: 0%, <= 1000: 20%, <= 10000: 45%
+    rerank_4.0       solved 45% within 10,000; median 10,001; <= 10: 1%, <= 100: 11%, <= 1000: 37%, <= 10000: 45%
+    rerank_0.0       solved 45% within 10,000; median 10,001; <= 10: 14%, <= 100: 34%, <= 1000: 43%, <= 10000: 45%
+    ranker_all       solved 93% within 10,000; median 132; <= 10: 14%, <= 100: 45%, <= 1000: 77%, <= 10000: 93%
+  round 1: pool search solved 1107 new of 4000 (879 s); 1107 self-found trees
+    step 0: loss 0.3913, held-out 0.1465
+    step 1000: loss 0.1356, held-out 0.1862
+    step 2000: loss 0.1241, held-out 0.1807
+    step 3000: loss 0.1201, held-out 0.1766
+    step 4000: loss 0.1140, held-out 0.1680
+    step 5000: loss 0.1065, held-out 0.1586
+    step 6000: loss 0.0990, held-out 0.1510
+    step 7000: loss 0.0933, held-out 0.1461
+    step 7999: loss 0.0906, held-out 0.1448
+    kept the weights of step 7999 (held-out 0.1448)
+  round 1 val (280 s), alpha = 4.0:
+    decoder          solved 100% within 10,000; median 37; <= 10: 0%, <= 100: 95%, <= 1000: 99%, <= 10000: 100%
+    rerank_4.0       solved 100% within 10,000; median 2; <= 10: 85%, <= 100: 97%, <= 1000: 99%, <= 10000: 100%
+  round 1 test (424 s); found sizes {'10': 249}:
+    decoder          solved 50% within 10,000; median 10,001; <= 10: 0%, <= 100: 1%, <= 1000: 23%, <= 10000: 50%
+    rerank_4.0       solved 50% within 10,000; median 10,001; <= 10: 3%, <= 100: 15%, <= 1000: 39%, <= 10000: 50%
+    rerank_0.0       solved 50% within 10,000; median 10,001; <= 10: 16%, <= 100: 39%, <= 1000: 48%, <= 10000: 50%
+    ranker_all       solved 93% within 10,000; median 132; <= 10: 14%, <= 100: 45%, <= 1000: 77%, <= 10000: 93%
+wrote experiments/exp9_scale_g10_t256x6_summary.json (4549.1 s)
+device cuda; {'tag': 'g10_t512x8', 'device': 'auto', 'arch': 'transformer', 'd': 512, 'layers': 8, 'heads': 8, 'steps': 40000, 'batch': 1024, 'lr': 0.0004, 'log_every': 1000, 'val': 300, 'test': 500, 'heldout': 3000, 'budget': 10000, 'chunk': 64, 'ranker_upto': 8, 'ranker_steps': 3000, 'ranker_d': 128, 'rounds': 1, 'round_steps': 10000, 'pool': 4000, 'pool_budget': 2000, 'n_max': 10, 'train_max': 9, 'threads': 2}
+40,239,014 trees <= 10; 3,499,863 classes <= 9; 18,752,105 of size 10 (119 s)
+train: 3,582,408 minimal trees; held-out: 3,079; loss floor 0.0020 nats/token
+packed in 110 s
+decoder: transformer d=512 layers=8, 25,798,659 params
+    step 0: loss 1.1788, held-out 1.0849
+    step 1000: loss 0.7246, held-out 0.6111
+    step 2000: loss 0.5314, held-out 0.4622
+    step 3000: loss 0.4190, held-out 0.3770
+    step 4000: loss 0.3518, held-out 0.3275
+    step 5000: loss 0.3046, held-out 0.2850
+    step 6000: loss 0.2704, held-out 0.2614
+    step 7000: loss 0.2446, held-out 0.2378
+    step 8000: loss 0.2235, held-out 0.2207
+    step 9000: loss 0.2070, held-out 0.2084
+    step 10000: loss 0.1933, held-out 0.1926
+    step 11000: loss 0.1812, held-out 0.1846
+    step 12000: loss 0.1709, held-out 0.1770
+    step 13000: loss 0.1618, held-out 0.1695
+    step 14000: loss 0.1536, held-out 0.1644
+    step 15000: loss 0.1459, held-out 0.1553
+    step 16000: loss 0.1390, held-out 0.1490
+    step 17000: loss 0.1327, held-out 0.1437
+    step 18000: loss 0.1266, held-out 0.1373
+    step 19000: loss 0.1211, held-out 0.1348
+    step 20000: loss 0.1158, held-out 0.1293
+    step 21000: loss 0.1105, held-out 0.1241
+    step 22000: loss 0.1054, held-out 0.1199
+    step 23000: loss 0.1005, held-out 0.1166
+    step 24000: loss 0.0961, held-out 0.1134
+    step 25000: loss 0.0916, held-out 0.1114
+    step 26000: loss 0.0875, held-out 0.1068
+    step 27000: loss 0.0830, held-out 0.1053
+    step 28000: loss 0.0793, held-out 0.0999
+    step 29000: loss 0.0756, held-out 0.0997
+    step 30000: loss 0.0718, held-out 0.0953
+    step 31000: loss 0.0683, held-out 0.0923
+    step 32000: loss 0.0652, held-out 0.0914
+    step 33000: loss 0.0624, held-out 0.0897
+    step 34000: loss 0.0598, held-out 0.0887
+    step 35000: loss 0.0573, held-out 0.0882
+    step 36000: loss 0.0552, held-out 0.0865
+    step 37000: loss 0.0538, held-out 0.0859
+    step 38000: loss 0.0528, held-out 0.0853
+    step 39000: loss 0.0524, held-out 0.0848
+    step 39999: loss 0.0521, held-out 0.0848
+    kept the weights of step 39999 (held-out 0.0848)
+  trained in 3842.6 s
+ranker loaded from scale_ranker_u8_d128.pt
+ranker vectors for 40,239,014 trees
+  round 0 val (350 s), alpha = 4.0:
+    decoder          solved 100% within 10,000; median 34; <= 10: 0%, <= 100: 98%, <= 1000: 99%, <= 10000: 100%
+    rerank_4.0       solved 100% within 10,000; median 1; <= 10: 94%, <= 100: 98%, <= 1000: 99%, <= 10000: 100%
+  round 0 test (523 s); found sizes {'10': 376}:
+    decoder          solved 75% within 10,000; median 1,177; <= 10: 0%, <= 100: 2%, <= 1000: 48%, <= 10000: 75%
+    rerank_4.0       solved 75% within 10,000; median 416; <= 10: 8%, <= 100: 31%, <= 1000: 61%, <= 10000: 75%
+    rerank_0.0       solved 75% within 10,000; median 72; <= 10: 23%, <= 100: 56%, <= 1000: 72%, <= 10000: 75%
+    ranker_all       solved 93% within 10,000; median 132; <= 10: 14%, <= 100: 45%, <= 1000: 77%, <= 10000: 93%
+  round 1: pool search solved 2336 new of 4000 (940 s); 2336 self-found trees
+    step 0: loss 0.5123, held-out 0.0846
+    step 1000: loss 0.0838, held-out 0.1134
+    step 2000: loss 0.0675, held-out 0.1121
+    step 3000: loss 0.0671, held-out 0.1128
+    step 4000: loss 0.0648, held-out 0.1079
+    step 5000: loss 0.0606, held-out 0.1039
+    step 6000: loss 0.0554, held-out 0.0970
+    step 7000: loss 0.0501, held-out 0.0915
+    step 8000: loss 0.0455, held-out 0.0882
+    step 9000: loss 0.0419, held-out 0.0847
+    step 9999: loss 0.0406, held-out 0.0842
+    kept the weights of step 9999 (held-out 0.0842)
+  round 1 val (319 s), alpha = 4.0:
+    decoder          solved 100% within 10,000; median 34; <= 10: 0%, <= 100: 97%, <= 1000: 99%, <= 10000: 100%
+    rerank_4.0       solved 100% within 10,000; median 1; <= 10: 93%, <= 100: 98%, <= 1000: 99%, <= 10000: 100%
+  round 1 test (526 s); found sizes {'10': 407}:
+    decoder          solved 81% within 10,000; median 698; <= 10: 0%, <= 100: 8%, <= 1000: 54%, <= 10000: 81%
+    rerank_4.0       solved 81% within 10,000; median 262; <= 10: 13%, <= 100: 35%, <= 1000: 67%, <= 10000: 81%
+    rerank_0.0       solved 81% within 10,000; median 60; <= 10: 22%, <= 100: 58%, <= 1000: 78%, <= 10000: 81%
+    ranker_all       solved 93% within 10,000; median 132; <= 10: 14%, <= 100: 45%, <= 1000: 77%, <= 10000: 93%
+wrote experiments/exp9_scale_g10_t512x8_summary.json (7393.3 s)

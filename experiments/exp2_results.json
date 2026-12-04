@@ -1,0 +1,154 @@
+{
+  "config": {
+    "max_depth": 4,
+    "max_internals": 4,
+    "leaves": [
+      "1",
+      "x",
+      "y"
+    ]
+  },
+  "stats": {
+    "total_trees": 3873,
+    "excluded": 279,
+    "num_classes": 3540,
+    "num_matches": 11,
+    "num_missing": 3
+  },
+  "matches": [
+    {
+      "name": "1",
+      "canonical": "1",
+      "depth": 0,
+      "internals": 0,
+      "class_size": 6
+    },
+    {
+      "name": "x",
+      "canonical": "x",
+      "depth": 0,
+      "internals": 0,
+      "class_size": 7
+    },
+    {
+      "name": "y",
+      "canonical": "y",
+      "depth": 0,
+      "internals": 0,
+      "class_size": 7
+    },
+    {
+      "name": "e",
+      "canonical": "eml(1, 1)",
+      "depth": 1,
+      "internals": 1,
+      "class_size": 1
+    },
+    {
+      "name": "exp(x)",
+      "canonical": "eml(x, 1)",
+      "depth": 1,
+      "internals": 1,
+      "class_size": 1
+    },
+    {
+      "name": "exp(y)",
+      "canonical": "eml(y, 1)",
+      "depth": 1,
+      "internals": 1,
+      "class_size": 1
+    },
+    {
+      "name": "exp(exp(x))",
+      "canonical": "eml(eml(x, 1), 1)",
+      "depth": 2,
+      "internals": 2,
+      "class_size": 1
+    },
+    {
+      "name": "exp(x)-1",
+      "canonical": "eml(x, eml(1, 1))",
+      "depth": 2,
+      "internals": 2,
+      "class_size": 1
+    },
+    {
+      "name": "0",
+      "canonical": "eml(1, eml(eml(1, 1), 1))",
+      "depth": 3,
+      "internals": 3,
+      "class_size": 2
+    },
+    {
+      "name": "ln(x)",
+      "canonical": "eml(1, eml(eml(1, x), 1))",
+      "depth": 3,
+      "internals": 3,
+      "class_size": 3
+    },
+    {
+      "name": "ln(y)",
+      "canonical": "eml(1, eml(eml(1, y), 1))",
+      "depth": 3,
+      "internals": 3,
+      "class_size": 3
+    }
+  ],
+  "missing": [
+    "-x",
+    "x+y",
+    "x*y"
+  ],
+  "largest_classes": [
+    {
+      "size": 7,
+      "canonical": "x",
+      "depth": 0
+    },
+    {
+      "size": 7,
+      "canonical": "y",
+      "depth": 0
+    },
+    {
+      "size": 6,
+      "canonical": "1",
+      "depth": 0
+    },
+    {
+      "size": 3,
+      "canonical": "eml(1, eml(eml(1, x), 1))",
+      "depth": 3
+    },
+    {
+      "size": 3,
+      "canonical": "eml(1, eml(eml(1, y), 1))",
+      "depth": 3
+    },
+    {
+      "size": 3,
+      "canonical": "eml(1, eml(1, eml(eml(1, x), 1)))",
+      "depth": 4
+    },
+    {
+      "size": 3,
+      "canonical": "eml(1, eml(1, eml(eml(1, y), 1)))",
+      "depth": 4
+    },
+    {
+      "size": 3,
+      "canonical": "eml(1, eml(eml(1, eml(y, x)), 1))",
+      "depth": 4
+    },
+    {
+      "size": 3,
+      "canonical": "eml(1, eml(eml(1, eml(y, y)), 1))",
+      "depth": 4
+    },
+    {
+      "size": 3,
+      "canonical": "eml(x, eml(1, eml(eml(1, x), 1)))",
+      "depth": 4
+    }
+  ]
+}

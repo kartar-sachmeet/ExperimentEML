@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_two",
+  "target": "2",
+  "domain": "constant",
+  "lean_theorem": "EML.Compact.two",
+  "tree_hex": "ffff00ffff000000ffffff00ffff00ff00ff000000ffff00000000",
+  "node_count": 27,
+  "internals": 13,
+  "depth": 8,
+  "proof": {
+    "status": "verified",
+    "target": "compact_two",
+    "domain": "constant",
+    "tree_hex": "ffff00ffff000000ffffff00ffff00ff00ff000000ffff00000000",
+    "source_sha256": "9f796108f999264c552092b25b035886c2b5a65b18340d51e8365753af677de9",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml Tree.one Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one)) Tree.one))\ntheorem binding : constructed_tree = twoCompactTree := by rfl\n#check @two\n#print axioms binding\n#print axioms two\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "two : \u2200 (env : Env), twoCompactTree.Defined env \u2227 twoCompactTree.eval env = 2\n'binding' does not depend on any axioms\n'EML.Compact.two' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:24:26.749822+00:00"
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "eml_conjecture",
+  "id": "022b06135b902a58b5238c15cf99f5b1f0a57bfcd47252f821abe92190798000",
+  "lhs_tree_hex": "ffff00ffff00ff00ffff00ffff00ffff00ff01000000000000",
+  "rhs_tree_hex": "01",
+  "lhs_expression": "exp(log(log(exp(log(exp(x))))))",
+  "rhs_expression": "x",
+  "lhs_pretty": "eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), 1)), 1))), 1)), 1)",
+  "rhs_pretty": "x",
+  "domain": "x_positive",
+  "status": "unproven",
+  "evidence": {
+    "discovery_samples": 24,
+    "discovery_skipped": 0,
+    "discovery_max_relative_error": 2.7755575615628914e-16,
+    "holdout_samples": 32,
+    "holdout_skipped": 0,
+    "holdout_max_relative_error": 2.792889417971183e-16,
+    "max_relative_error": 2.792889417971183e-16,
+    "relative_tolerance": 1e-09
+  },
+  "proof": {
+    "status": "unproven",
+    "target": "tree:01",
+    "domain": "x_positive",
+    "tree_hex": "ffff00ffff00ff00ffff00ffff00ffff00ff01000000000000",
+    "source_sha256": "0100f2e878abd38c8e0a483673b498e10c0dc2d215a91d7d99ef7112aa00e3e0",
+    "source": "import EML.Substitution\nset_option warningAsError true\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\nset_option maxHeartbeats 200000\nopen EML\n\ndef candidate_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.var 0) Tree.one)) Tree.one)) Tree.one)) Tree.one))) Tree.one)) Tree.one)\n\ntheorem candidate_identity : \u2200 env : Env, (PositiveReal (env 0)) \u2192\n    candidate_tree.Defined env \u2227 (((Tree.var 0)).Defined env) \u2227 candidate_tree.eval env = (((Tree.var 0)).eval env) := by\n  intro env hdomain\n  let subtree_0 : Tree := (Tree.var 0)\n  have cert_0 : subtree_0.Defined env \u2227 subtree_0.eval env = (env 0) := by\n    simp [subtree_0, Tree.Defined, Tree.eval]\n  let subtree_1 : Tree := Tree.eml subtree_0 Tree.one\n  have nonzero_1 : (1 : \u2102) \u2260 0 := by simp\n  have cert_1 : subtree_1.Defined env \u2227 subtree_1.eval env = (Complex.exp (env 0)) := by\n    constructor\n    \u00b7 change subtree_0.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n      exact \u27e8cert_0.1, True.intro, nonzero_1\u27e9\n    \u00b7 change eml (subtree_0.eval env) 1 = (Complex.exp (env 0))\n      rw [cert_0.2]\n      all_goals simp [eml]\n  let subtree_2 : Tree := logTree subtree_1\n  have cut_2 : OffCut (Complex.exp (env 0)) := offCut_of_positiveReal (positiveReal_exp_of_real (hdomain.1))\n  have tree_cut_2 : OffCut (subtree_1.eval env) := by\n    rw [cert_1.2]\n    exact cut_2\n  have cert_2 : subtree_2.Defined env \u2227 subtree_2.eval env = (Complex.log (Complex.exp (env 0))) := by\n    constructor\n    \u00b7 exact defined_logTree_of_offCut subtree_1 env cert_1.1 tree_cut_2\n    \u00b7 exact (logTree_eval subtree_1 env tree_cut_2).trans\n        (congrArg Complex.log cert_1.2)\n  let subtree_3 : Tree := Tree.eml subtree_2 Tree.one\n  have nonzero_3 : (1 : \u2102) \u2260 0 := by simp\n  have cert_3 : subtree_3.Defined env \u2227 subtree_3.eval env = (Complex.exp (Complex.log (Complex.exp (env 0)))) := by\n    constructor\n    \u00b7 change subtree_2.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n      exact \u27e8cert_2.1, True.intro, nonzero_3\u27e9\n    \u00b7 change eml (subtree_2.eval env) 1 = (Complex.exp (Complex.log (Complex.exp (env 0))))\n      rw [cert_2.2]\n      all_goals simp [eml]\n  let subtree_4 : Tree := logTree subtree_3\n  have cut_4 : OffCut (Complex.exp (Complex.log (Complex.exp (env 0)))) := offCut_of_positiveReal (positiveReal_exp_of_real (real_log_of_positiveReal (positiveReal_exp_of_real (hdomain.1))))\n  have tree_cut_4 : OffCut (subtree_3.eval env) := by\n    rw [cert_3.2]\n    exact cut_4\n  have cert_4 : subtree_4.Defined env \u2227 subtree_4.eval env = (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0))))) := by\n    constructor\n    \u00b7 exact defined_logTree_of_offCut subtree_3 env cert_3.1 tree_cut_4\n    \u00b7 exact (logTree_eval subtree_3 env tree_cut_4).trans\n        (congrArg Complex.log cert_3.2)\n  let subtree_5 : Tree := logTree subtree_4\n  have cut_5 : OffCut (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0))))) := offCut_of_positiveReal (positiveReal_log_of_realGtOne (realGtOne_exp_of_positiveReal (positiveReal_log_of_realGtOne (realGtOne_exp_of_positiveReal (hdomain)))))\n  have tree_cut_5 : OffCut (subtree_4.eval env) := by\n    rw [cert_4.2]\n    exact cut_5\n  have cert_5 : subtree_5.Defined env \u2227 subtree_5.eval env = (Complex.log (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0)))))) := by\n    constructor\n    \u00b7 exact defined_logTree_of_offCut subtree_4 env cert_4.1 tree_cut_5\n    \u00b7 exact (logTree_eval subtree_4 env tree_cut_5).trans\n        (congrArg Complex.log cert_4.2)\n  let subtree_6 : Tree := Tree.eml subtree_5 Tree.one\n  have nonzero_6 : (1 : \u2102) \u2260 0 := by simp\n  have cert_6 : subtree_6.Defined env \u2227 subtree_6.eval env = (Complex.exp (Complex.log (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0))))))) := by\n    constructor\n    \u00b7 change subtree_5.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n      exact \u27e8cert_5.1, True.intro, nonzero_6\u27e9\n    \u00b7 change eml (subtree_5.eval env) 1 = (Complex.exp (Complex.log (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0)))))))\n      rw [cert_5.2]\n      all_goals simp [eml]\n  constructor\n  \u00b7 exact cert_6.1\n  \u00b7 constructor\n    \u00b7 exact cert_0.1\n    \u00b7 skip\n      change subtree_6.eval env = subtree_0.eval env\n      rw [cert_0.2]\n      rw [cert_6.2]\n      all_goals simp [eml, Complex.exp_log, nonzero_1, cut_2.1, nonzero_3, cut_4.1, cut_5.1, nonzero_6, log_exp_of_real (z := (env 0)) (hdomain.1), log_exp_of_real (z := (Complex.log (Complex.exp (env 0)))) (real_log_of_positiveReal (positiveReal_exp_of_real (hdomain.1))), log_exp_of_real (z := (Complex.log (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0))))))) (real_log_of_positiveReal (positiveReal_log_of_realGtOne (realGtOne_exp_of_positiveReal (positiveReal_log_of_realGtOne (realGtOne_exp_of_positiveReal (hdomain))))))]\n\n#print axioms candidate_identity\n",
+    "axioms": [],
+    "diagnostics": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/lean/GeneratedProof-qad9de3i/Candidate.lean:77:4: error: unsolved goals\ncase right.right\nenv : Env\nhdomain : PositiveReal (env 0)\nsubtree_0 : EML.Tree := Tree.var 0\ncert_0 : subtree_0.Defined env \u2227 subtree_0.eval env = env 0\nsubtree_1 : EML.Tree := subtree_0.eml Tree.one\nnonzero_1 : 1 \u2260 0\ncert_1 : subtree_1.Defined env \u2227 subtree_1.eval env = Complex.exp (env 0)\nsubtree_2 : EML.Tree := logTree subtree_1\ncut_2 : OffCut (Complex.exp (env 0))\ntree_cut_2 : OffCut (subtree_1.eval env)\ncert_2 : subtree_2.Defined env \u2227 subtree_2.eval env = Complex.log (Complex.exp (env 0))\nsubtree_3 : EML.Tree := subtree_2.eml Tree.one\nnonzero_3 : 1 \u2260 0\ncert_3 : subtree_3.Defined env \u2227 subtree_3.eval env = Complex.exp (Complex.log (Complex.exp (env 0)))\nsubtree_4 : EML.Tree := logTree subtree_3\ncut_4 : OffCut (Complex.exp (Complex.log (Complex.exp (env 0))))\ntree_cut_4 : OffCut (subtree_3.eval env)\ncert_4 : subtree_4.Defined env \u2227 subtree_4.eval env = Complex.log (Complex.exp (Complex.log (Complex.exp (env 0))))\nsubtree_5 : EML.Tree := logTree subtree_4\ncut_5 : OffCut (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0)))))\ntree_cut_5 : OffCut (subtree_4.eval env)\ncert_5 :\n  subtree_5.Defined env \u2227\n    subtree_5.eval env = Complex.log (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0)))))\nsubtree_6 : EML.Tree := subtree_5.eml Tree.one\nnonzero_6 : 1 \u2260 0\ncert_6 :\n  subtree_6.Defined env \u2227\n    subtree_6.eval env = Complex.exp (Complex.log (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0))))))\n\u22a2 Complex.exp (Complex.log (env 0)) = env 0\n'candidate_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+    "obligations": [
+      {
+        "condition": "(1 : \u2102) \u2260 0",
+        "subtree_hex": "00",
+        "status": "available_fact",
+        "reason": "EML logarithm argument must be nonzero"
+      },
+      {
+        "condition": "OffCut (Complex.exp (env 0))",
+        "subtree_hex": "ff0100",
+        "status": "available_fact",
+        "reason": "positive real intermediate, by reusable domain lemmas"
+      },
+      {
+        "condition": "(1 : \u2102) \u2260 0",
+        "subtree_hex": "00",
+        "status": "available_fact",
+        "reason": "EML logarithm argument must be nonzero"
+      },
+      {
+        "condition": "OffCut (Complex.exp (Complex.log (Complex.exp (env 0))))",
+        "subtree_hex": "ffff00ffff00ff01000000",
+        "status": "available_fact",
+        "reason": "positive real intermediate, by reusable domain lemmas"
+      },
+      {
+        "condition": "OffCut (Complex.log (Complex.exp (Complex.log (Complex.exp (env 0)))))",
+        "subtree_hex": "ff00ffff00ffff00ffff00ff0100000000",
+        "status": "available_fact",
+        "reason": "positive real intermediate, by reusable domain lemmas"
+      },
+      {
+        "condition": "(1 : \u2102) \u2260 0",
+        "subtree_hex": "00",
+        "status": "available_fact",
+        "reason": "EML logarithm argument must be nonzero"
+      }
+    ]
+  },
+  "provenance": {
+    "seed_source_sha256": [
+      "5c6f53a27c981c8c16e21bd450bad9091de2528d618d7947990020d802352445",
+      "f522228a3aa225ec4469bf04ecdd03222c6940abdbbce3bbb0a58595da129213"
+    ],
+    "seed_library_domains": [
+      "all_complex",
+      "off_cut",
+      "x_gt_e",
+      "x_gt_one",
+      "x_positive",
+      "x_real"
+    ],
+    "method": "bounded_composition"
+  },
+  "created_at": "2026-10-02T21:49:02.829305+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "eml_conjecture",
+  "id": "7ae308729d5ba5f6225674d607ba5b9a5c8175bfb870a17ed8617b0c7330648a",
+  "lhs_tree_hex": "ff00ffff00ff00ffff00ffff00ffff00ff010000000000",
+  "rhs_tree_hex": "ff00ffff00ffff00ffff0001000000",
+  "lhs_expression": "log(log(exp(log(exp(x)))))",
+  "rhs_expression": "log(exp(log(x)))",
+  "lhs_pretty": "eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), 1)), 1))), 1))",
+  "rhs_pretty": "eml(1, eml(eml(1, eml(eml(1, eml(eml(1, x), 1)), 1)), 1))",
+  "domain": "x_positive",
+  "status": "numerical_candidate",
+  "evidence": {
+    "discovery_samples": 24,
+    "discovery_skipped": 0,
+    "discovery_max_relative_error": 9.913129864250015e-16,
+    "holdout_samples": 32,
+    "holdout_skipped": 0,
+    "holdout_max_relative_error": 5.733731105141273e-16,
+    "max_relative_error": 9.913129864250015e-16,
+    "relative_tolerance": 1e-09
+  },
+  "proof": null,
+  "provenance": {
+    "seed_source_sha256": [
+      "da6bbe9790d0cd8fdffbe4f9e62aaf4c6ae423ce9dd9d897cba370214d75562a",
+      "f522228a3aa225ec4469bf04ecdd03222c6940abdbbce3bbb0a58595da129213"
+    ],
+    "seed_library_domains": [
+      "all_complex",
+      "off_cut",
+      "x_gt_e",
+      "x_gt_one",
+      "x_positive",
+      "x_real"
+    ],
+    "method": "bounded_composition"
+  },
+  "created_at": "2026-10-02T21:49:03.088657+00:00"
+}

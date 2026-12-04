@@ -1,0 +1,1898 @@
+{
+  "rulebooks": [
+    {
+      "file": "rules_n6_xy.json",
+      "total_rules": 116,
+      "counts": {
+        "lift_equal_parametric": 1,
+        "exp_lift_cancel": 1,
+        "lift_equal_parametric_nested": 4,
+        "lift_exp_cancel": 1,
+        "lift_exp_cancel_parametric_nested": 2,
+        "lift_exp_cancel_nested": 1,
+        "unwinding_sites": 16,
+        "other": 90
+      },
+      "certified_sectors": []
+    },
+    {
+      "file": "rules_n6_xi.json",
+      "total_rules": 1173,
+      "counts": {
+        "lift_equal": 3,
+        "lift_equal_parametric": 384,
+        "exp_lift_cancel": 72,
+        "lift_equal_parametric_nested": 241,
+        "lift_equal_nested": 83,
+        "lift_exp_cancel": 1,
+        "lift_exp_cancel_parametric": 42,
+        "lift_exp_cancel_parametric_nested": 28,
+        "lift_exp_cancel_nested": 22,
+        "unwinding_sites": 103,
+        "other": 194
+      },
+      "certified_sectors": [
+        {
+          "name": "lawi_0",
+          "lhs": "eml(i, eml(eml(i, x), 1))",
+          "rhs": "eml(1, eml(eml(1, x), 1))",
+          "kind": "lift_equal",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_11",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_14",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), i)",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), i)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_42",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_44",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_46",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_49",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_56",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_58",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_60",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_62",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_64",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_79",
+          "lhs": "eml(eml(i, eml(eml(i, eml(i, x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(i, x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_82",
+          "lhs": "eml(eml(i, i), eml(eml(eml(i, i), x), 1))",
+          "rhs": "eml(1, eml(eml(1, x), 1))",
+          "kind": "lift_equal",
+          "alpha_over_pi": "-0.36409419358828",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-1",
+              "upper": "0.63590580641172",
+              "lower_closed": false,
+              "upper_closed": false
+            },
+            {
+              "lower": "1.0",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": true
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_83",
+          "lhs": "eml(eml(i, 1), eml(eml(eml(i, 1), x), 1))",
+          "rhs": "eml(i, eml(eml(i, x), 1))",
+          "kind": "lift_equal",
+          "alpha_over_pi": "0.407399412495615",
+          "beta_over_pi": "0.267848533401164",
+          "sectors": [
+            {
+              "lower": "-1",
+              "upper": "-0.732151466598836",
+              "lower_closed": false,
+              "upper_closed": false
+            },
+            {
+              "lower": "-0.592600587504385",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": true
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_252",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, 1), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, 1), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_254",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, 1), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, 1), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_257",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, x), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, x), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_259",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(1, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(1, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_261",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(1, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(1, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_263",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(x, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(x, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_265",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(x, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(x, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_267",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, 1), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, 1), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_269",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, 1), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, 1), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_271",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, x), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, x), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_273",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, x), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, x), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_275",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(1, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(1, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_277",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(1, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(1, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_279",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(x, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(x, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_281",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(x, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(x, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_290",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, x)), 1)), eml(1, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(1, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_295",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, x)), 1)), eml(x, 1))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(x, 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_302",
+          "lhs": "eml(eml(i, eml(eml(i, eml(eml(1, x), x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(eml(1, x), x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_304",
+          "lhs": "eml(eml(i, eml(eml(i, eml(eml(x, 1), x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, 1), x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_306",
+          "lhs": "eml(eml(i, eml(eml(i, eml(eml(x, x), x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, x), x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_349",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(1, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(1, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_351",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(x, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(x, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_353",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(i, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(i, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_355",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(i, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(i, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_357",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(1, eml(i, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(1, eml(i, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_359",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(1, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(1, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_361",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(x, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(x, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_363",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(i, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(i, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_365",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(i, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(i, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_367",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(x, eml(i, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(x, eml(i, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_369",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(1, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(1, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_371",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(1, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(1, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_373",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(1, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(1, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_375",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(x, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(x, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_377",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(x, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(x, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_379",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(x, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(x, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_381",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(i, 1)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(i, 1)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_383",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(i, x)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(i, x)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_385",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(i, eml(i, i)))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(i, eml(i, i)))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_387",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, 1), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, 1), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_389",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, x), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, x), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_391",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, i), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, i), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_393",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, i), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, i), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_395",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(1, i), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(1, i), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_397",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, 1), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, 1), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_399",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, x), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, x), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_401",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, i), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, i), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_403",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, i), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, i), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_405",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(x, i), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(x, i), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_407",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, 1), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, 1), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_409",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, 1), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, 1), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_411",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, 1), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, 1), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_414",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, x), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, x), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_416",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, x), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, x), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_418",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, i), 1))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, i), 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_420",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, i), x))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, i), x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_422",
+          "lhs": "eml(eml(i, eml(eml(i, x), 1)), eml(eml(i, i), i))",
+          "rhs": "eml(eml(1, eml(eml(1, x), 1)), eml(eml(i, i), i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_500",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, x)), 1)), eml(x, i))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(x, i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_508",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, x)), 1)), eml(i, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(i, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_516",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, i)), 1)), eml(1, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, i)), 1)), eml(1, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_520",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, i)), 1)), eml(x, 1))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, i)), 1)), eml(x, 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_523",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, i)), 1)), eml(x, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, i)), 1)), eml(x, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_528",
+          "lhs": "eml(eml(i, eml(eml(i, eml(x, i)), 1)), eml(i, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(x, i)), 1)), eml(i, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_535",
+          "lhs": "eml(eml(i, eml(eml(i, eml(i, x)), 1)), eml(1, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(i, x)), 1)), eml(1, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_542",
+          "lhs": "eml(eml(i, eml(eml(i, eml(i, x)), 1)), eml(x, 1))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(i, x)), 1)), eml(x, 1))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_546",
+          "lhs": "eml(eml(i, eml(eml(i, eml(i, x)), 1)), eml(x, x))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(i, x)), 1)), eml(x, x))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_550",
+          "lhs": "eml(eml(i, eml(eml(i, eml(i, x)), 1)), eml(x, i))",
+          "rhs": "eml(eml(1, eml(eml(1, eml(i, x)), 1)), eml(x, i))",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_577",
+          "lhs": "eml(eml(i, eml(eml(i, eml(eml(x, i), x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(eml(x, i), x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        },
+        {
+          "name": "lawi_581",
+          "lhs": "eml(eml(i, eml(eml(i, eml(eml(i, 1), x)), 1)), x)",
+          "rhs": "eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), x)",
+          "kind": "lift_equal_nested",
+          "alpha_over_pi": "0.267848533401164",
+          "beta_over_pi": "0.0",
+          "sectors": [
+            {
+              "lower": "-0.732151466598836",
+              "upper": "1",
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "checks": {
+            "agree": 24,
+            "disagree": 0,
+            "unchecked": 0
+          },
+          "note": "under shared context L: Arb-certified at 128 bits"
+        }
+      ]
+    }
+  ]
+}

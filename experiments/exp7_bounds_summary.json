@@ -1,0 +1,615 @@
+{
+  "library_level_sizes": [
+    2,
+    4,
+    16,
+    80,
+    402,
+    2227,
+    12833,
+    76962,
+    473590,
+    2976138,
+    19009223
+  ],
+  "probes": [
+    "(0.37+0.81j)",
+    "(-1.73+0.42j)",
+    "(2.41-1.17j)",
+    "(-0.58-2.36j)",
+    "(1.12+3.94j)",
+    "(-2.07-4.61j)",
+    "(0.66-0.29j)",
+    "(-0.9+1.7j)"
+  ],
+  "targets": {
+    "x_minus_1": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 5,
+      "min_internals_exact": 5,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 5,
+        "how": "library",
+        "tree": "eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 5,
+          "how": "library",
+          "tree": "eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 5,
+          "how": "root-mitm",
+          "tree": "eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 5,
+          "how": "root-mitm",
+          "tree": "eml(eml(1, eml(eml(1, x), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 7,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(1, x), eml(eml(eml(1, x), x), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 20,
+      "window_overflows": 0
+    },
+    "x_plus_1": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "neg_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "inv_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 8,
+      "min_internals_exact": 8,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 8,
+        "how": "library",
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 8,
+          "how": "library",
+          "tree": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 8,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 8,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(eml(x, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 8,
+          "how": "leaf-L",
+          "tree": "eml(eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(eml(x, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 57,
+      "window_overflows": 0
+    },
+    "x_squared": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 8,
+      "min_internals_exact": 8,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 8,
+        "how": "library",
+        "tree": "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, x)), 1)), x), 1)), 1)",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 8,
+          "how": "library",
+          "tree": "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, x)), 1)), x), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 8,
+          "how": "root-mitm",
+          "tree": "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, x)), 1)), x), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 8,
+          "how": "root-mitm",
+          "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 8,
+          "how": "leaf-L",
+          "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), x), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 8,
+      "window_overflows": 0
+    },
+    "exp_neg_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 9,
+      "min_internals_exact": 9,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 9,
+        "how": "library",
+        "tree": "eml(eml(eml(1, eml(eml(1, eml(x, eml(x, 1))), 1)), eml(eml(x, 1), 1)), 1)",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 9,
+          "how": "library",
+          "tree": "eml(eml(eml(1, eml(eml(1, eml(x, eml(x, 1))), 1)), eml(eml(x, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 9,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(1, eml(eml(1, eml(x, eml(x, 1))), 1)), eml(eml(x, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 9,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(x, eml(eml(x, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 9,
+          "how": "leaf-L",
+          "tree": "eml(eml(eml(x, eml(eml(x, eml(1, eml(x, 1))), 1)), eml(eml(1, 1), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 23,
+      "window_overflows": 0
+    },
+    "two_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "half_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "x_minus_2": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 10,
+      "min_internals_exact": 10,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 10,
+        "how": "library",
+        "tree": "eml(eml(x, eml(eml(x, eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))), 1)), eml(1, 1))",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 10,
+          "how": "library",
+          "tree": "eml(eml(x, eml(eml(x, eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 10,
+          "how": "root-mitm",
+          "tree": "eml(eml(x, eml(eml(x, eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 10,
+          "how": "root-mitm",
+          "tree": "eml(eml(1, eml(eml(1, eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 12,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(1, x), eml(eml(eml(1, x), eml(eml(x, eml(eml(x, x), 1)), eml(1, 1))), 1)), eml(1, 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "x_plus_2": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "exp_x_plus_1": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 10,
+      "min_internals_exact": 10,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 10,
+        "how": "leaf-R",
+        "tree": "eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 10,
+          "how": "root-mitm",
+          "tree": "eml(x, eml(eml(eml(x, eml(eml(x, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1)), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(eml(x, eml(eml(x, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1)), 1)) off its cut",
+          "real_line": true
+        },
+        {
+          "internals": 10,
+          "how": "leaf-R",
+          "tree": "eml(x, eml(eml(eml(x, eml(eml(x, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1)), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(eml(x, eml(eml(x, eml(x, eml(1, 1))), 1)), eml(eml(x, 1), 1)), 1)) off its cut",
+          "real_line": true
+        },
+        {
+          "internals": 10,
+          "how": "leaf-R",
+          "tree": "eml(x, eml(eml(eml(x, eml(eml(x, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(eml(x, eml(eml(x, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)) off its cut",
+          "real_line": true
+        },
+        {
+          "internals": 10,
+          "how": "leaf-R",
+          "tree": "eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 22,
+      "window_overflows": 0
+    },
+    "neg_ln_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 7,
+      "min_internals_exact": 7,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 7,
+        "how": "library",
+        "tree": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+        "verified": true,
+        "grade": "principal",
+        "domain": "Log(x) off its cut",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 7,
+          "how": "library",
+          "tree": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+          "verified": true,
+          "grade": "principal",
+          "domain": "Log(x) off its cut",
+          "real_line": true
+        },
+        {
+          "internals": 7,
+          "how": "root-mitm",
+          "tree": "eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+          "verified": true,
+          "grade": "principal",
+          "domain": "Log(x) off its cut",
+          "real_line": true
+        },
+        {
+          "internals": 7,
+          "how": "root-mitm",
+          "tree": "eml(eml(x, eml(eml(x, eml(1, x)), 1)), eml(eml(1, 1), 1))",
+          "verified": true,
+          "grade": "principal",
+          "domain": "Log(x) off its cut",
+          "real_line": true
+        },
+        {
+          "internals": 9,
+          "how": "root-mitm",
+          "tree": "eml(eml(eml(1, x), eml(eml(eml(1, x), eml(1, x)), 1)), eml(eml(1, 1), 1))",
+          "verified": true,
+          "grade": "principal",
+          "domain": "Log(x) off its cut",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 48,
+      "window_overflows": 0
+    },
+    "ln_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 3,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": true,
+      "best_exact": null,
+      "verified_matches": [
+        {
+          "internals": 3,
+          "how": "library",
+          "tree": "eml(1, eml(eml(1, x), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(1, x), 1)) off its cut",
+          "real_line": false
+        },
+        {
+          "internals": 3,
+          "how": "root-mitm",
+          "tree": "eml(1, eml(eml(1, x), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(1, x), 1)) off its cut",
+          "real_line": false
+        },
+        {
+          "internals": 3,
+          "how": "leaf-R",
+          "tree": "eml(1, eml(eml(1, x), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(1, x), 1)) off its cut",
+          "real_line": false
+        },
+        {
+          "internals": 5,
+          "how": "root-mitm",
+          "tree": "eml(eml(1, 1), eml(eml(eml(1, 1), x), 1))",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(eml(1, 1), x), 1)) off its cut",
+          "real_line": false
+        }
+      ],
+      "probe_coincidences": 36,
+      "window_overflows": 0
+    },
+    "sqrt_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "ln_x_plus_1": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "x_cubed": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 12,
+      "min_internals_exact": 12,
+      "exact_min_hidden_possible": false,
+      "best_exact": {
+        "internals": 12,
+        "how": "leaf-L",
+        "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, x)), 1)), x)), 1)), x), 1)), 1)",
+        "verified": true,
+        "grade": "global",
+        "domain": "global: off the zero set of log arguments",
+        "real_line": true
+      },
+      "verified_matches": [
+        {
+          "internals": 12,
+          "how": "leaf-L",
+          "tree": "eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, x)), 1)), x)), 1)), x), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        },
+        {
+          "internals": 12,
+          "how": "leaf-L",
+          "tree": "eml(eml(x, eml(eml(eml(x, eml(eml(x, eml(eml(1, eml(eml(1, eml(x, x)), 1)), x)), 1)), x), 1)), 1)",
+          "verified": true,
+          "grade": "global",
+          "domain": "global: off the zero set of log arguments",
+          "real_line": true
+        }
+      ],
+      "probe_coincidences": 10,
+      "window_overflows": 1
+    },
+    "x_pow_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": 12,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": true,
+      "best_exact": null,
+      "verified_matches": [
+        {
+          "internals": 12,
+          "how": "leaf-L",
+          "tree": "eml(eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, x)), 1)), eml(1, eml(eml(1, x), 1))), 1)), 1), 1)",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(1, x), 1)) off its cut",
+          "real_line": false
+        },
+        {
+          "internals": 12,
+          "how": "leaf-L",
+          "tree": "eml(eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, x)), 1)), eml(1, eml(eml(1, x), 1))), 1)), 1), 1)",
+          "verified": true,
+          "grade": "cut-limited",
+          "domain": "Log(eml(eml(1, x), 1)) off its cut",
+          "real_line": false
+        }
+      ],
+      "probe_coincidences": 6,
+      "window_overflows": 0
+    },
+    "sinh_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    },
+    "cosh_x": {
+      "exhaustive_through": 12,
+      "min_internals_wide": null,
+      "min_internals_exact": null,
+      "exact_min_hidden_possible": false,
+      "best_exact": null,
+      "verified_matches": [],
+      "probe_coincidences": 10,
+      "window_overflows": 0
+    }
+  }
+}

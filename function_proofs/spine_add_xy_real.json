@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "spine_add_xy_real",
+  "target": "x+y",
+  "domain": "x, y real; y != e",
+  "lean_theorem": "EML.Compact.add_xy_real",
+  "tree_hex": "ff00ffffff00ffff00ff00ff020000ff010000",
+  "node_count": 19,
+  "internals": 9,
+  "depth": 8,
+  "proof": {
+    "status": "verified",
+    "target": "spine_add_xy_real",
+    "domain": "x, y real; y != e",
+    "tree_hex": "ff00ffffff00ffff00ff00ff020000ff010000",
+    "source_sha256": "c40d227a1069177a43c3888d4d305977261478e6ed80e208df2ba37e5cb5239a",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.var 1) Tree.one))) Tree.one)) (Tree.eml (Tree.var 0) Tree.one)) Tree.one))\ntheorem binding : constructed_tree = addRealTree xTree yTree := by rfl\n#check @add_xy_real\n#print axioms binding\n#print axioms add_xy_real\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "add_xy_real : \u2200 (env : Env),\n  (env 0).im = 0 \u2192\n    (env 1).im = 0 \u2192\n      env 1 \u2260 Complex.exp 1 \u2192 (addRealTree xTree yTree).Defined env \u2227 (addRealTree xTree yTree).eval env = env 0 + env 1\n'binding' depends on axioms: [propext]\n'EML.Compact.add_xy_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-11-08T12:33:02.241188+00:00"
+}

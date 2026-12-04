@@ -1,0 +1,115 @@
+{
+ "precision_bits": 200,
+ "gelu": [
+  {
+   "circuit": "GELU, compact",
+   "gates": 272,
+   "forward_vs_analytic": 3.927631356668082e-57,
+   "reverse_vs_analytic": 1.7094955996836536e-56
+  },
+  {
+   "circuit": "GELU, total",
+   "gates": 769,
+   "forward_vs_analytic": 1.5419411246884338e-37,
+   "reverse_vs_analytic": 1.2623848300826181e-26
+  },
+  {
+   "circuit": "d/dx GELU as an EML tree (compact gadgets)",
+   "gates": 571,
+   "source_gates": 272,
+   "tree_vs_forward": 1.0100389509590215e-56
+  }
+ ],
+ "softmax": {
+  "circuit": "softmax, n = 4, total",
+  "gates": 165,
+  "jacobian_vs_analytic": 5.245230461817068e-52
+ },
+ "block": {
+  "circuit": "pre-LN block, seq 2, d 2, d_ff 4, total",
+  "gates": 10613,
+  "inputs": 44,
+  "gradient_entries": 44,
+  "transposition_identity_max_diff": 4.413689515908537e-24,
+  "reverse_pass_s": 0.158,
+  "forward_pass_s": 0.156,
+  "prec_bits": 512
+ },
+ "sun": [
+  {
+   "group": "SU(2)",
+   "generators": 3,
+   "circuit_gates_total": 218,
+   "subgroup_vs_arb_expm": 1.5455666952179426e-56,
+   "generator_recovery": 4.369375543817792e-55,
+   "structure_constants_max_diff": 2.496868162242343e-54,
+   "nonzero_f_ordered_a_lt_b": 3,
+   "random_element_unitarity": 2.9033202270660354e-55,
+   "random_element_det_minus_1": 2.892168453029096e-55,
+   "seconds": 0.01
+  },
+  {
+   "group": "SU(3)",
+   "generators": 8,
+   "circuit_gates_total": 626,
+   "subgroup_vs_arb_expm": 1.5455666952179426e-56,
+   "generator_recovery": 4.3693645259206254e-55,
+   "structure_constants_max_diff": 2.4968617301726457e-54,
+   "nonzero_f_ordered_a_lt_b": 27,
+   "random_element_unitarity": 1.0736282073117006e-54,
+   "random_element_det_minus_1": 1.6352254899739884e-54,
+   "seconds": 0.06
+  },
+  {
+   "group": "SU(4)",
+   "generators": 15,
+   "circuit_gates_total": 1202,
+   "subgroup_vs_arb_expm": 1.5455666952179426e-56,
+   "generator_recovery": 4.3693645259206254e-55,
+   "structure_constants_max_diff": 2.4968617301726457e-54,
+   "nonzero_f_ordered_a_lt_b": 87,
+   "random_element_unitarity": 2.9044090402157946e-54,
+   "random_element_det_minus_1": 5.252456694055135e-53,
+   "seconds": 0.21
+  },
+  {
+   "group": "SU(5)",
+   "generators": 24,
+   "circuit_gates_total": 1943,
+   "subgroup_vs_arb_expm": 1.5455666952179426e-56,
+   "generator_recovery": 4.3693645259206254e-55,
+   "structure_constants_max_diff": 2.4968617301726457e-54,
+   "nonzero_f_ordered_a_lt_b": 198,
+   "random_element_unitarity": 7.386056160054471e-54,
+   "random_element_det_minus_1": 1.0663949591100813e-52,
+   "seconds": 0.56
+  },
+  {
+   "group": "SU(6)",
+   "generators": 35,
+   "circuit_gates_total": 2853,
+   "subgroup_vs_arb_expm": 1.5455666952179426e-56,
+   "generator_recovery": 4.3693645259206254e-55,
+   "structure_constants_max_diff": 2.4968617301726457e-54,
+   "nonzero_f_ordered_a_lt_b": 375,
+   "random_element_unitarity": 1.6394764234453532e-53,
+   "random_element_det_minus_1": 6.110916743232779e-52,
+   "seconds": 1.32
+  }
+ ],
+ "rotations": {
+  "SO(2)": {
+   "gates": 80,
+   "generator_vs_J": 4.348614659353507e-55,
+   "orthogonality": 4.162673095935355e-56
+  },
+  "SO(3) via SU(2)": {
+   "orthogonality": 9.77986691279558e-56,
+   "scale_c": "-2.00000000000",
+   "L_k_minus_c_G_k": 2.161521571104167e-54,
+   "bracket_identity": 8.823286449984536e-54,
+   "note": "L_k = R^T R' from dual numbers on the SU(2) circuits; R = Ad(exp(i t sigma_k)) turns by 2t, so L_k = c G_k with |c| = 2 and [L_i, L_j] = c eps_ijk L_k"
+  }
+ },
+ "seconds": 3.2
+}

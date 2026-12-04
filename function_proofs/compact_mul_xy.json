@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_mul_xy",
+  "target": "x*y",
+  "domain": "x, y != 0; x != exp(e)",
+  "lean_theorem": "EML.Compact.mul_xy",
+  "tree_hex": "ffff00ffffff00ffff00ff000100020000",
+  "node_count": 17,
+  "internals": 8,
+  "depth": 8,
+  "proof": {
+    "status": "verified",
+    "target": "compact_mul_xy",
+    "domain": "x, y != 0; x != exp(e)",
+    "tree_hex": "ffff00ffffff00ffff00ff000100020000",
+    "source_sha256": "8625b03c9d2561314630263fa6c9b58cd42b09bc5c0421f9679a765163eeb039",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.var 0))) Tree.one)) (Tree.var 1)) Tree.one)) Tree.one)\ntheorem binding : constructed_tree = mulTree xTree yTree := by rfl\n#check @mul_xy\n#print axioms binding\n#print axioms mul_xy\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "mul_xy : \u2200 (env : Env),\n  env 0 \u2260 0 \u2192\n    env 1 \u2260 0 \u2192\n      Complex.exp 1 - Complex.log (env 0) \u2260 0 \u2192\n        (mulTree xTree yTree).Defined env \u2227 (mulTree xTree yTree).eval env = env 0 * env 1\n'binding' depends on axioms: [propext]\n'EML.Compact.mul_xy' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-08T22:14:12.500248+00:00"
+}

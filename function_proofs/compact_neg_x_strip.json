@@ -1,0 +1,27 @@
+{
+  "kind": "eml_function_construction",
+  "label": "compact_neg_x_strip",
+  "target": "-x",
+  "domain": "-pi < Im x <= pi; x != e",
+  "lean_theorem": "EML.Compact.neg_x",
+  "tree_hex": "ffff00ffff00ff00ff010000ffff000000",
+  "node_count": 17,
+  "internals": 8,
+  "depth": 6,
+  "proof": {
+    "status": "verified",
+    "target": "compact_neg_x_strip",
+    "domain": "-pi < Im x <= pi; x != e",
+    "tree_hex": "ffff00ffff00ff00ff010000ffff000000",
+    "source_sha256": "43972440d6620a7d402e968d25297d48592a7838b6817d9282eab9eb7276ee9f",
+    "source": "import EML.Compact\nset_option maxRecDepth 10000\nopen EML EML.Compact\ndef constructed_tree : Tree := (Tree.eml (Tree.eml Tree.one (Tree.eml (Tree.eml Tree.one (Tree.eml Tree.one (Tree.eml (Tree.var 0) Tree.one))) Tree.one)) (Tree.eml (Tree.eml Tree.one Tree.one) Tree.one))\ntheorem binding : constructed_tree = negTree xTree := by rfl\n#check @neg_x\n#print axioms binding\n#print axioms neg_x\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagnostics": "neg_x : \u2200 (env : Env),\n  -Real.pi < (env 0).im \u2192\n    (env 0).im \u2264 Real.pi \u2192 Complex.exp 1 - env 0 \u2260 0 \u2192 (negTree xTree).Defined env \u2227 (negTree xTree).eval env = -env 0\n'binding' depends on axioms: [propext]\n'EML.Compact.neg_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "obligations": []
+  },
+  "created_at": "2026-10-08T22:14:17.816578+00:00"
+}

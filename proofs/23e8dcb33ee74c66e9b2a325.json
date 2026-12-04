@@ -1,0 +1,33 @@
+{
+  "status": "verified",
+  "target": "exp(x)-1",
+  "domain": "all_complex",
+  "tree_hex": "ff01ff0000",
+  "source_sha256": "7b0723ade4d6e9b3c94099836ba72cdba56f85fdc55a9bb47f662bab29d174df",
+  "source": "import EML.Substitution\nset_option warningAsError true\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\nset_option maxHeartbeats 200000\nopen EML\n\ndef candidate_tree : Tree := (Tree.eml (Tree.var 0) (Tree.eml Tree.one Tree.one))\n\ntheorem candidate_identity : \u2200 env : Env, (True) \u2192\n    candidate_tree.Defined env \u2227 (True) \u2227 candidate_tree.eval env = (Complex.exp (env 0) - 1) := by\n  intro env hdomain\n  let subtree_0 : Tree := (Tree.var 0)\n  have cert_0 : subtree_0.Defined env \u2227 subtree_0.eval env = (env 0) := by\n    simp [subtree_0, Tree.Defined, Tree.eval]\n  let subtree_1 : Tree := Tree.one\n  have cert_1 : subtree_1.Defined env \u2227 subtree_1.eval env = (1 : \u2102) := by\n    simp [subtree_1, Tree.Defined, Tree.eval]\n  let subtree_2 : Tree := Tree.eml subtree_1 Tree.one\n  have nonzero_2 : (1 : \u2102) \u2260 0 := by simp\n  have cert_2 : subtree_2.Defined env \u2227 subtree_2.eval env = (Complex.exp (1 : \u2102)) := by\n    constructor\n    \u00b7 change subtree_1.Defined env \u2227 True \u2227 (1 : \u2102) \u2260 0\n      exact \u27e8cert_1.1, True.intro, nonzero_2\u27e9\n    \u00b7 change eml (subtree_1.eval env) 1 = (Complex.exp (1 : \u2102))\n      rw [cert_1.2]\n      all_goals simp [eml]\n  let subtree_3 : Tree := Tree.eml subtree_0 subtree_2\n  have nonzero_3 : (Complex.exp (1 : \u2102)) \u2260 0 := Complex.exp_ne_zero _\n  have cert_3 : subtree_3.Defined env \u2227 subtree_3.eval env = (eml (env 0) (Complex.exp (1 : \u2102))) := by\n    constructor\n    \u00b7 change subtree_0.Defined env \u2227 subtree_2.Defined env \u2227 subtree_2.eval env \u2260 0\n      exact \u27e8cert_0.1, cert_2.1, by rw [cert_2.2]; exact nonzero_3\u27e9\n    \u00b7 change eml (subtree_0.eval env) (subtree_2.eval env) = (eml (env 0) (Complex.exp (1 : \u2102)))\n      rw [cert_0.2, cert_2.2]\n      all_goals simp [eml]\n  constructor\n  \u00b7 exact cert_3.1\n  \u00b7 constructor\n    \u00b7 simp [eml, Complex.exp_ne_zero, nonzero_2, nonzero_3]\n    \u00b7 change subtree_3.eval env = (Complex.exp (env 0) - 1)\n      rw [cert_3.2]\n      all_goals simp [eml, Complex.exp_log, nonzero_2, nonzero_3, log_exp_of_real (z := (1 : \u2102)) (by simp [RealValue])]\n\n#print axioms candidate_identity\n",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "diagnostics": "'candidate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "obligations": [
+    {
+      "condition": "(1 : \u2102) \u2260 0",
+      "subtree_hex": "00",
+      "status": "available_fact",
+      "reason": "EML logarithm argument must be nonzero"
+    },
+    {
+      "condition": "(Complex.exp (1 : \u2102)) \u2260 0",
+      "subtree_hex": "ff0000",
+      "status": "available_fact",
+      "reason": "EML logarithm argument must be nonzero"
+    }
+  ],
+  "token_id": "2281",
+  "depth": 2,
+  "node_count": 5,
+  "created_at": "2026-10-02T21:38:07.974403+00:00",
+  "producer": "eml.certify_registry"
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a25">
+  <meta name="description" content="Explore the EML identity registry and its proof record.">
+  <title>EML Observatory — Identity Registry</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+  <script src="/dashboard/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#discoveries">Skip to discoveries</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="EML Observatory home">
+        <span class="brand-mark" aria-hidden="true">∿</span>
+        <span><b>EML</b><small>OBSERVATORY</small></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span><span>LOCAL REGISTRY</span><span class="meta-divider"></span><span id="last-updated">CONNECTING</span></div>
+      <a class="about-link" href="#method">How to read this <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> EXPERIMENTAL MATHEMATICS LAB</p>
+          <h1>Patterns worth<br><em>looking closer at.</em></h1>
+          <p class="lede">A living catalogue of identities surfaced by EML search. Browse the expressions, inspect how they were found, and see what has—and has not—been proved.</p>
+        </div>
+        <div class="intro-aside" aria-label="Registry status">
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-core">E</span>
+          <p>STRUCTURE<br><b>IN MOTION</b></p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Registry overview">
+        <article class="stat-card stat-primary"><div class="stat-top"><span>Numerical classes</span><span class="stat-index">01</span></div><strong id="stat-total">—</strong><p>distinct numerical signature classes</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Named functions</span><span class="stat-index">02</span></div><strong id="stat-named">—</strong><p>curated for investigation</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Lean verified</span><span class="stat-index">03</span></div><strong id="stat-verified">—</strong><p>registry entries with a checked proof</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Frontier depth</span><span class="stat-index">04</span></div><strong id="stat-depth">—</strong><p>deepest structure in registry</p></article>
+      </section>
+
+      <section class="analysis-grid" aria-label="Registry analysis">
+        <article class="panel depth-panel">
+          <div class="section-heading"><div><p class="eyebrow">01 / SEARCH SPACE</p><h2>Depth distribution</h2></div><span class="heading-note">STRUCTURES BY DEPTH</span></div>
+          <div id="depth-chart" class="depth-chart" role="img" aria-label="Registry entries by depth"><div class="loading-line">Loading distribution…</div></div>
+          <div class="chart-legend"><span><i class="legend-all"></i>All structures</span><span><i class="legend-named"></i>Named</span></div>
+        </article>
+        <article class="panel proof-panel">
+          <div class="section-heading"><div><p class="eyebrow">02 / EVIDENCE</p><h2>Proof ledger</h2></div><span class="proof-seal" aria-hidden="true">∴</span></div>
+          <div class="proof-summary"><strong id="proof-ratio">—</strong><span>records verified<br>by Lean</span></div>
+          <div class="proof-meter" aria-label="Share of records verified"><span id="proof-meter-fill"></span></div>
+          <p class="proof-caption" id="proof-caption">Loading proof record…</p>
+          <a class="text-link" href="#discoveries" data-proof-link="unverified">Inspect unverified records <span aria-hidden="true">→</span></a>
+        </article>
+      </section>
+
+      <section class="pi-experiment" id="pi-experiment" aria-labelledby="pi-experiment-title">
+        <div class="discoveries-head pi-head">
+          <div><p class="eyebrow">03 / BRANCH ANGLE</p><h2 id="pi-experiment-title">Pi experiment</h2><p class="section-subtitle">An EML tree built from one exp/log step, with no π seed.</p></div>
+          <div class="result-count" id="pi-experiment-count" aria-live="polite">Loading experiment…</div>
+        </div>
+        <p class="pi-caveat">This extracts π from an imaginary component: it is not a standalone real π tree, and the expression does not encode circle geometry. Any Lean result applies only to the imaginary-component projection shown here.</p>
+        <div id="pi-experiment-list" class="pi-experiment-list" aria-live="polite" aria-busy="true"><div class="loading-card">Loading π experiment…</div></div>
+      </section>
+
+      <section class="constants-workbench" id="constructed-constants" aria-labelledby="constants-title">
+        <div class="discoveries-head constants-head">
+          <div><p class="eyebrow">04 / DERIVED RECIPES</p><h2 id="constants-title">Constructed constants</h2><p class="section-subtitle">Small recipes built from existing expression trees, using only exponential and logarithm operations.</p></div>
+          <div class="result-count" id="constants-count" aria-live="polite">Loading constructions…</div>
+        </div>
+        <p class="constants-caveat">These are constructed recipes, not blind-search discoveries or new primitive leaves. Numeric approximations do not certify a target: each construction remains pending until its exact-constant proof is verified. The π target is separate from the imaginary-component branch-angle projection above.</p>
+        <div id="constants-list" class="constants-list" aria-live="polite" aria-busy="true"><div class="loading-card">Loading constructed constants…</div></div>
+      </section>
+
+      <section class="constants-workbench" id="math-workbench" aria-labelledby="math-title">
+        <div class="discoveries-head"><div><p class="eyebrow">NEXT / MATHEMATICAL CAPABILITIES</p><h2 id="math-title">From constants to functions</h2><p class="section-subtitle">Reusable arithmetic certificates and structured tests for the next discoveries.</p></div></div>
+        <p class="constants-caveat">A proof establishes the displayed domain and definedness of every logarithm. Sampled tests measure numerical behavior; familiar identities are benchmark goals. Large exact constructions can overflow or lose precision in floating evaluation.</p>
+        <div id="function-list" class="constants-list" aria-live="polite"><div class="loading-card">Loading function certificates…</div></div>
+        <form id="calculator-form" class="calculator-form">
+          <label>Recipe<select id="calculator-operation"><option value="addition">x + y</option><option value="subtraction">x − y</option><option value="multiplication">x × y</option><option value="negation">−x</option><option value="exponential">exp(x)</option><option value="logarithm">ln(x) · positive</option><option value="positive_reciprocal">1 / x · positive</option><option value="positive_division">x / y · positive</option><option value="sin">sin(x) · [0,1]</option><option value="cos">cos(x) · [0,1]</option><option value="ix">i × x · [0,1]</option></select></label>
+          <label>x<input id="calculator-x" type="number" step="any" value="0.5" required></label>
+          <label>y<input id="calculator-y" type="number" step="any" value="0.25" required></label>
+          <button type="submit" class="retry-button">EVALUATE EML TREE</button>
+        </form>
+        <div id="calculator-result" class="calculator-result" aria-live="polite">Choose a recipe to inspect its raw numerical evaluation.</div>
+        <div id="benchmark-list" class="benchmark-list" aria-live="polite"></div>
+      </section>
+
+      <section class="conjecture-workbench" id="conjectures" aria-labelledby="conjectures-title">
+        <div class="discoveries-head">
+          <div><p class="eyebrow">05 / DISCOVERY WORKBENCH</p><h2 id="conjectures-title">Conjecture queue</h2><p class="section-subtitle">Computationally surfaced equalities, organized for mathematical review and proof.</p></div>
+          <div class="result-count" id="conjecture-count" aria-live="polite">Loading conjectures…</div>
+        </div>
+        <p class="conjecture-guidance"><b>Evidence has levels.</b> A numerical match is a conjecture supported by sampled values. Lean verification establishes equality only in the displayed domain and assumptions. “Unproven” means the current Lean attempt did not succeed; it does not mean false. A numerical candidate may still be awaiting a proof attempt. A numerically new relationship is not necessarily mathematically new.</p>
+        <div id="conjecture-counts" class="conjecture-counts" aria-label="Conjecture counts by status"></div>
+        <form class="filters conjecture-filters" id="conjecture-filter-form" role="search">
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search conjectures</span><input id="conjecture-search" type="search" placeholder="Search expressions, domains, or IDs…" autocomplete="off"></label>
+          <label class="filter-select"><span class="sr-only">Conjecture status</span><select id="conjecture-status"><option value="all">All statuses</option><option value="numerical_candidate">Numerical candidate</option><option value="verified">Lean verified</option><option value="unproven">Unproven</option><option value="counterexample">Counterexample</option><option value="unavailable">Unavailable</option><option value="timeout">Timeout</option><option value="error">Error</option></select><span aria-hidden="true">⌄</span></label>
+          <label class="novelty-toggle"><input id="show-known-rewrites" type="checkbox"><span>Show known simplifications</span></label>
+        </form>
+        <p id="hidden-known-note" class="hidden-known-note" aria-live="polite"></p>
+        <div id="conjecture-list" class="conjecture-list" aria-live="polite" aria-busy="true"><div class="loading-card">Loading conjectures…</div></div>
+        <div class="pagination"><span id="conjecture-page-label">—</span><div><button id="conjecture-prev" class="page-button" type="button" aria-label="Previous conjecture page">←</button><button id="conjecture-next" class="page-button" type="button" aria-label="Next conjecture page">→</button></div></div>
+      </section>
+
+      <section class="proof-library" id="proof-library" aria-labelledby="proof-library-title">
+        <div class="discoveries-head proof-library-head">
+          <div><p class="eyebrow">06 / REUSABLE RESULTS</p><h2 id="proof-library-title">Proof library</h2><p class="section-subtitle">Domain-specific Lean records for identities and constructions, including open obligations.</p></div>
+          <div class="result-count" id="proof-library-count" aria-live="polite">Loading proofs…</div>
+        </div>
+        <div id="proof-library-list" class="proof-library-list"><div class="loading-card">Loading proof records…</div></div>
+      </section>
+
+      <section class="discoveries" id="discoveries">
+        <div class="discoveries-head">
+          <div><p class="eyebrow">07 / FIELD NOTES</p><h2>Numerical registry</h2><p class="section-subtitle">Every signature class stays visible, including candidates awaiting proof.</p></div>
+          <div class="result-count" id="result-count" aria-live="polite">Loading records…</div>
+        </div>
+        <form class="filters" id="filter-form" role="search">
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search identities</span><input id="search-input" type="search" placeholder="Search names or token IDs…" autocomplete="off"></label>
+          <label class="filter-select"><span class="sr-only">Identity status</span><select id="named-filter"><option value="named">Named identities</option><option value="all">All structures</option><option value="unnamed">Unnamed structures</option></select><span aria-hidden="true">⌄</span></label>
+          <label class="filter-select"><span class="sr-only">Proof status</span><select id="proof-filter"><option value="all">Any proof status</option><option value="verified">Lean verified</option><option value="unverified">Numerical / unproven</option></select><span aria-hidden="true">⌄</span></label>
+          <label class="filter-select"><span class="sr-only">Sort records</span><select id="sort-filter"><option value="depth">Depth · high to low</option><option value="name">Name · A to Z</option><option value="nodes">Node count · high to low</option></select><span aria-hidden="true">⌄</span></label>
+        </form>
+
+        <div class="workspace-grid">
+          <div class="records-column">
+            <div class="records-header"><span>IDENTITY / TOKEN</span><span>DEPTH</span><span>EVIDENCE</span></div>
+            <div id="records-list" class="records-list" aria-live="polite"><div class="loading-card">Gathering the registry…</div></div>
+            <div class="pagination"><span id="page-label">—</span><div><button id="prev-page" class="page-button" type="button" aria-label="Previous page">←</button><button id="next-page" class="page-button" type="button" aria-label="Next page">→</button></div></div>
+          </div>
+          <aside id="detail-panel" class="detail-panel" aria-label="Selected identity details" aria-live="polite">
+            <div class="detail-empty"><span class="empty-glyph">⌁</span><p class="eyebrow">SELECT A STRUCTURE</p><p>Choose an entry to inspect its canonical expression, tree, and evidence trail.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="method-note" id="method"><span class="method-symbol">i</span><p><b>Reading the ledger.</b> A numerical match records a candidate discovered through computation. “Lean verified” means a proof record has been checked by Lean for its stated domain and assumptions. A missing proof remains an open obligation, not a negative result.</p><span class="method-mark">EML / 01</span></section>
+    </main>
+    <footer><span>EML OBSERVATORY</span><span>EXPERIMENTAL MATHEMATICS LAB <i>·</i> LOCAL VIEW</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+{
+  "device": "cuda",
+  "bet1_lie_trotter": null,
+  "bet2_bilinear_tensors": {
+    "discovered": [
+      {
+        "algebra": "Cl(2,0) 2D Clifford Algebra Product",
+        "naive_mults": 16,
+        "discovered_mults": 7,
+        "saving_pct": 56.25,
+        "arb_256b_passed": true,
+        "arb_max_err": 7.148260379459965e-70,
+        "eml_gates": 1817,
+        "formulas": [
+          "m1 = (2*a0) * (2*b0)",
+          "m2 = (a0 + a1 - a2 + a12) * (b0 + b2)",
+          "m3 = (a0 + a2) * (-b0 + b1 + b2 - b12)",
+          "m4 = (a0 - a2) * (-b0 + b1 - b2 + b12)",
+          "m5 = (a0 + a1 + a2 - a12) * (b0 - b2)",
+          "m6 = (-a0 + a1 - a2 + a12) * (b0 + b1 + b2 - b12)",
+          "m7 = (-a0 + a1 + a2 - a12) * (b0 + b1 - b2 + b12)"
+        ],
+        "common_divisor": 2
+      },
+      {
+        "algebra": "2x2 Symmetric Matrix Multiply (Sym_2 x Sym_2)",
+        "naive_mults": 8,
+        "discovered_mults": 6,
+        "saving_pct": 25.0,
+        "arb_256b_passed": true,
+        "arb_max_err": 6.840814487240695e-71,
+        "eml_gates": 1124,
+        "formulas": [
+          "m1 = (a00 - a01) * (b00 - b01)",
+          "m2 = (a01 + a11) * (-b01 - b11)",
+          "m3 = (-a01 - a11) * (-b01 + b11)",
+          "m4 = (-a00 - a01) * (b00 - b01)",
+          "m5 = (a00 + a01) * (b00 + b01)",
+          "m6 = (a01 - a11) * (b01 - b11)"
+        ],
+        "common_divisor": 2
+      },
+      {
+        "algebra": "3D Cross Product / so(3) Lie Bracket",
+        "naive_mults": 6,
+        "discovered_mults": 5,
+        "saving_pct": 16.67,
+        "arb_256b_passed": true,
+        "arb_max_err": 6.176174648251823e-72,
+        "eml_gates": 719,
+        "formulas": [
+          "m1 = (-a1 + a2) * (b0 + b2)",
+          "m2 = (a0 + a2) * (-b1 + b2)",
+          "m3 = (a0) * (b1)",
+          "m4 = (a1) * (-b0)",
+          "m5 = (a0 - a1 + a2) * (-b2)"
+        ],
+        "common_divisor": 1
+      },
+      {
+        "algebra": "1D Winograd / Conv F(2, 3)",
+        "naive_mults": 6,
+        "discovered_mults": 4,
+        "saving_pct": 33.33,
+        "arb_256b_passed": true,
+        "arb_max_err": 4.166061822712915e-71,
+        "eml_gates": 901,
+        "formulas": [
+          "m1 = (2*g2) * (d1 - d3)",
+          "m2 = (g0 + g1 + g2) * (-d1 - d2)",
+          "m3 = (-2*g0) * (d0 - d2)",
+          "m4 = (-g0 + g1 - g2) * (-d1 + d2)"
+        ],
+        "common_divisor": 2
+      },
+      {
+        "algebra": "1D Winograd / Conv F(3, 3) (Toom-3 class)",
+        "naive_mults": 9,
+        "discovered_mults": 5,
+        "saving_pct": 44.44,
+        "arb_256b_passed": true,
+        "arb_max_err": 1.166722421279729e-67,
+        "eml_gates": 1425,
+        "formulas": [
+          "m1 = (g0) * (6*d0 - 3*d1 - 6*d2 + 3*d3)",
+          "m2 = (g0 + g1 + g2) * (6*d1 + 3*d2 - 3*d3)",
+          "m3 = (g0 - g1 + g2) * (-2*d1 + 3*d2 - d3)",
+          "m4 = (g0 + 2*g1 + 4*g2) * (-d1 + d3)",
+          "m5 = (g2) * (12*d1 - 6*d2 - 12*d3 + 6*d4)"
+        ],
+        "common_divisor": 6
+      },
+      {
+        "algebra": "Rectangular MatMul (2x3 @ 3x2)",
+        "naive_mults": 12,
+        "discovered_mults": 11,
+        "saving_pct": 8.33,
+        "arb_256b_passed": true,
+        "arb_max_err": 2.922585469603395e-70,
+        "eml_gates": 1848,
+        "formulas": [
+          "m1 = (a01 + 2*a11) * (b11)",
+          "m2 = (a11) * (b11)",
+          "m3 = (a10) * (b01 + b21)",
+          "m4 = (2*a00 - a01 + a02 + 2*a10 - a11 - a12) * (b10 - b11)",
+          "m5 = (a02) * (b00 + 2*b10 - 2*b11 + b20)",
+          "m6 = (a00 - a02) * (b00 + 2*b10 - 2*b11)",
+          "m7 = (a02 - a12) * (b10 - b11 - b20 + b21)",
+          "m8 = (a02 - a10) * (b00 + 2*b10 - 2*b11 + b21)",
+          "m9 = (a02 + 2*a10 - a11 - a12) * (b10 - b11)",
+          "m10 = (a10 - a12) * (b21)",
+          "m11 = (a00 - a10) * (b00 - b01 + 2*b10 - 2*b11)"
+        ],
+        "common_divisor": 1
+      },
+      {
+        "algebra": "3x3 Symmetric Matrix Multiply (Sym_3 x Sym_3 -> beat Laderman 23)",
+        "naive_mults": 27,
+        "discovered_mults": 18,
+        "saving_pct": 33.33,
+        "arb_256b_passed": true,
+        "arb_max_err": 3.3728042750794393e-68,
+        "eml_gates": 3554,
+        "formulas": [
+          "m1 = (a01 - a02 - a11 + a12) * (b01 - b12)",
+          "m2 = (a12) * (b11 + b12)",
+          "m3 = (a01 - a02) * (b01 - b12)",
+          "m4 = (a00 + 2*a01 - a02 + 2*a12 - 2*a22) * (b01 + b02)",
+          "m5 = (a12 - a22) * (b01 - b02 - b12 + b22)",
+          "m6 = (a01 - a11 + a12) * (b01 + b11 + b12)",
+          "m7 = (a02 - 2*a12 + a22) * (b01 + b02 - b12 - b22)",
+          "m8 = (a00 - 2*a01 + a02 + a11 - a12) * (b01)",
+          "m9 = (a00 + a02) * (b00 - b02)",
+          "m10 = (a01 - a02 + a11 - a22) * (b01 - b12)",
+          "m11 = (a01) * (b00 - b02 - b11 - b12)",
+          "m12 = (a02) * (b00 + b01 - b12 - b22)",
+          "m13 = (a00 + a01 + a12 - a22) * (b01 + b02)",
+          "m14 = (2*a00 + a01 + 2*a02 + a12) * (b01 + b02)",
+          "m15 = (a12) * (b01 + b02 - b11 - 2*b12 - b22)",
+          "m16 = (a00 - 2*a01 + 2*a02 + a11 - 2*a12 + a22) * (b01)",
+          "m17 = (a01 - a02 - a11 + 2*a12 - a22) * (b01 - 2*b12)",
+          "m18 = (a01) * (b11 + b12)"
+        ],
+        "common_divisor": 1
+      },
+      {
+        "algebra": "Cl(3,0) 3D Pauli/Geometric Algebra Product",
+        "naive_mults": 64,
+        "discovered_mults": 21,
+        "saving_pct": 67.19,
+        "arb_256b_passed": true,
+        "arb_max_err": 1.7979340301056416e-65,
+        "eml_gates": 6342,
+        "formulas": [
+          "m1 = (2*a_1) * (2*b_1)",
+          "m2 = (2*a_e123) * (2*b_e123)",
+          "m3 = (2*a_1 + 2*a_e123) * (2*b_1 + 2*b_e123)",
+          "m4 = (a_1 + a_e1 - a_e3 + a_e13) * (b_1 + b_e3)",
+          "m5 = (a_e2 - a_e12 + a_e23 + a_e123) * (b_e12 + b_e123)",
+          "m6 = (a_1 + a_e1 + a_e2 - a_e12 - a_e3 + a_e13 + a_e23 + a_e123) * (b_1 + b_e12 + b_e3 + b_e123)",
+          "m7 = (a_1 + a_e3) * (-b_1 + b_e1 + b_e3 - b_e13)",
+          "m8 = (a_e12 + a_e123) * (-b_e2 + b_e12 + b_e23 - b_e123)",
+          "m9 = (a_1 + a_e12 + a_e3 + a_e123) * (-b_1 + b_e1 - b_e2 + b_e12 + b_e3 - b_e13 + b_e23 - b_e123)",
+          "m10 = (a_1 - a_e3) * (-b_1 + b_e1 - b_e3 + b_e13)",
+          "m11 = (-a_e12 + a_e123) * (b_e2 - b_e12 + b_e23 - b_e123)",
+          "m12 = (a_1 - a_e12 - a_e3 + a_e123) * (-b_1 + b_e1 + b_e2 - b_e12 - b_e3 + b_e13 + b_e23 - b_e123)",
+          "m13 = (a_1 + a_e1 + a_e3 - a_e13) * (b_1 - b_e3)",
+          "m14 = (-a_e2 + a_e12 + a_e23 + a_e123) * (-b_e12 + b_e123)",
+          "m15 = (a_1 + a_e1 - a_e2 + a_e12 + a_e3 - a_e13 + a_e23 + a_e123) * (b_1 - b_e12 - b_e3 + b_e123)",
+          "m16 = (-a_1 + a_e1 - a_e3 + a_e13) * (b_1 + b_e1 + b_e3 - b_e13)",
+          "m17 = (a_e2 - a_e12 + a_e23 - a_e123) * (-b_e2 + b_e12 + b_e23 + b_e123)",
+          "m18 = (-a_1 + a_e1 + a_e2 - a_e12 - a_e3 + a_e13 + a_e23 - a_e123) * (b_1 + b_e1 - b_e2 + b_e12 + b_e3 - b_e13 + b_e23 + b_e123)",
+          "m19 = (-a_1 + a_e1 + a_e3 - a_e13) * (b_1 + b_e1 - b_e3 + b_e13)",
+          "m20 = (-a_e2 + a_e12 + a_e23 - a_e123) * (b_e2 - b_e12 + b_e23 + b_e123)",
+          "m21 = (-a_1 + a_e1 - a_e2 + a_e12 + a_e3 - a_e13 + a_e23 - a_e123) * (b_1 + b_e1 + b_e2 - b_e12 - b_e3 + b_e13 + b_e23 + b_e123)"
+        ],
+        "common_divisor": 2
+      },
+      {
+        "algebra": "Dual Quaternion Kinematics Algebra Product",
+        "naive_mults": 64,
+        "discovered_mults": 24,
+        "saving_pct": 62.5,
+        "arb_256b_passed": true,
+        "arb_max_err": 5.9115094119867125e-67,
+        "eml_gates": 5742,
+        "formulas": [
+          "m1 = (-qr0 + qr1) * (-pr1 + pr2)",
+          "m2 = (qr0 + qr1) * (pr0 - pr3)",
+          "m3 = (-qr2 + qr3) * (pr1 + pr2)",
+          "m4 = (-qr1 + qr2) * (pr0 + pr1)",
+          "m5 = (qr2 + qr3) * (pr0 + pr3)",
+          "m6 = (-qr1 - qr2) * (pr2 - pr3)",
+          "m7 = (qr0 - qr3) * (-pr2 - pr3)",
+          "m8 = (qr0 + qr3) * (-pr0 + pr1)",
+          "m9 = (-qr0 + qr1 - qd0 + qd1) * (-pr1 + pr2 - pd1 + pd2)",
+          "m10 = (qr0 + qr1 + qd0 + qd1) * (pr0 - pr3 + pd0 - pd3)",
+          "m11 = (-qr2 + qr3 - qd2 + qd3) * (pr1 + pr2 + pd1 + pd2)",
+          "m12 = (-qr1 + qr2 - qd1 + qd2) * (pr0 + pr1 + pd0 + pd1)",
+          "m13 = (qr2 + qr3 + qd2 + qd3) * (pr0 + pr3 + pd0 + pd3)",
+          "m14 = (-qr1 - qr2 - qd1 - qd2) * (pr2 - pr3 + pd2 - pd3)",
+          "m15 = (qr0 - qr3 + qd0 - qd3) * (-pr2 - pr3 - pd2 - pd3)",
+          "m16 = (qr0 + qr3 + qd0 + qd3) * (-pr0 + pr1 - pd0 + pd1)",
+          "m17 = (-qd0 + qd1) * (-pd1 + pd2)",
+          "m18 = (qd0 + qd1) * (pd0 - pd3)",
+          "m19 = (-qd2 + qd3) * (pd1 + pd2)",
+          "m20 = (-qd1 + qd2) * (pd0 + pd1)",
+          "m21 = (qd2 + qd3) * (pd0 + pd3)",
+          "m22 = (-qd1 - qd2) * (pd2 - pd3)",
+          "m23 = (qd0 - qd3) * (-pd2 - pd3)",
+          "m24 = (qd0 + qd3) * (-pd0 + pd1)"
+        ],
+        "common_divisor": 2
+      }
+    ],
+    "unsolved": [],
+    "counts": {
+      "total_discovered": 9,
+      "arb_256b_certified": 9
+    },
+    "seconds": 20.146
+  },
+  "bet3_willow_105": null,
+  "bet4_quantum_attention": {
+    "bell_kernel": {
+      "name": "Ancilla-Free Bell-Basis Quantum Attention Kernel (|<q|k>|^2)",
+      "operator_identity": "U_bell\u2020 \u00b7 M_even \u00b7 U_bell == SWAP_reg",
+      "arb_256b_passed": true,
+      "arb_max_err": 0.0,
+      "eml_gates": 0,
+      "random_complex_max_err_d4_d8": 1.4710455076283324e-15,
+      "qubits_m2": 4,
+      "textbook_swap_qubits_m2": 5,
+      "cnot_count_m2": 2,
+      "textbook_cswap_cnots_m2": 16,
+      "cnot_reduction_pct": 87.5
+    },
+    "qsvt_softmax": {
+      "name": "QSVT Minimax Softmax Poly (deg=6, beta=2.5)",
+      "polynomial_rationals": [
+        "9/109",
+        "1/5",
+        "9/34",
+        "7/38",
+        "119/500",
+        "-18/307",
+        "43/479"
+      ],
+      "qsvt_unitary_bounded_le_1": false,
+      "arb_256b_max_val": 1.0006236490901301,
+      "arb_256b_linf_err": 0.0017368561970245281,
+      "attention_head_cosine_sim_vs_classical": 0.9999964859060273,
+      "eml_gates": 846
+    },
+    "n5_n6_predicates": {
+      "discovered": [],
+      "counts": {
+        "total": 0,
+        "n5_count": 0,
+        "n6_count": 0
+      },
+      "seconds": 153.948
+    }
+  },
+  "total_seconds": 331.796
+}
