@@ -1,0 +1,395 @@
+{
+  "arb_precision_bits": 256,
+  "arb_error_limit": "1e-60",
+  "literature": {
+    "source": "https://arxiv.org/abs/1211.0721",
+    "construction": "Section 3.4, Construction 1, steps 1\u20134",
+    "calibration_note": "The source gives a nine-bit construction. The six-bit calibration composes the published EXACT(4,2) step with a separate parity query."
+  },
+  "willow_scope": "Native counts include state preparation, inter-query unitaries, readout rotations and routing. Black-box oracle calls, measurement and classical logic are excluded. Adaptive counts are worst-path CZ counts. Arb checks concern the exact logical circuit; gate synthesis is checked numerically before routing.",
+  "certified": [
+    {
+      "name": "EXACT(4,2) AND parity",
+      "grade": "CERTIFIED_ARB_256B",
+      "n_bits": 6,
+      "truth_table": "0000000000000000000101100110100000010110011010000000000000000000",
+      "classical_det_D": 6,
+      "polynomial_degree": 6,
+      "max_sensitivity": 6,
+      "quantum_queries": 3,
+      "quantum_query_lower_bound_degree": 3,
+      "Q_E_proved": true,
+      "inputs_checked": 64,
+      "arb_max_err": 3.019875372214653e-75,
+      "speedup_lower_bound": "2",
+      "strict_super2x": false,
+      "willow": {
+        "n_logical_qubits": 9,
+        "native_cz_count": 202,
+        "native_phased_xz_count": 517,
+        "swaps_routed": 36,
+        "adaptive_branches": {
+          "all_equal": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 200,
+            "native_phased_xz_count": 505,
+            "swaps_routed": 36
+          },
+          "1": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 200,
+            "native_phased_xz_count": 513,
+            "swaps_routed": 36
+          },
+          "2": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 200,
+            "native_phased_xz_count": 513,
+            "swaps_routed": 36
+          },
+          "3": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 202,
+            "native_phased_xz_count": 517,
+            "swaps_routed": 36
+          },
+          "4": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 202,
+            "native_phased_xz_count": 515,
+            "swaps_routed": 36
+          },
+          "5": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 200,
+            "native_phased_xz_count": 511,
+            "swaps_routed": 36
+          },
+          "6": {
+            "n_logical_qubits": 9,
+            "native_cz_count": 200,
+            "native_phased_xz_count": 511,
+            "swaps_routed": 36
+          }
+        }
+      },
+      "single_or_pair_parity_tree_depth": 4,
+      "source_for_exact_subroutine": "https://arxiv.org/abs/1302.1235"
+    },
+    {
+      "name": "Ambainis NE^2 with 3 inputs fixed",
+      "grade": "CERTIFIED_ARB_256B",
+      "n_bits": 6,
+      "truth_table": "0111111011111111111111111111111111111111111111111111111101111110",
+      "classical_det_D": 6,
+      "polynomial_degree": 4,
+      "max_sensitivity": 6,
+      "quantum_queries": 4,
+      "quantum_query_lower_bound_degree": 2,
+      "Q_E_proved": false,
+      "inputs_checked": 64,
+      "arb_max_err": 1.3636873607240407e-74,
+      "speedup_lower_bound": "3/2",
+      "strict_super2x": false,
+      "willow": {
+        "n_logical_qubits": 4,
+        "native_cz_count": 4714,
+        "native_phased_xz_count": 10934,
+        "swaps_routed": 1050
+      }
+    },
+    {
+      "name": "Ambainis NE^2 with 2 inputs fixed",
+      "grade": "CERTIFIED_ARB_256B",
+      "n_bits": 7,
+      "truth_table": "01111110111111111111111111111111111111111111111111111111011111101111111110000001100000011000000110000001100000011000000111111111",
+      "classical_det_D": 7,
+      "polynomial_degree": 4,
+      "max_sensitivity": 7,
+      "quantum_queries": 4,
+      "quantum_query_lower_bound_degree": 2,
+      "Q_E_proved": false,
+      "inputs_checked": 128,
+      "arb_max_err": 1.3636873607240407e-74,
+      "speedup_lower_bound": "7/4",
+      "strict_super2x": false,
+      "willow": {
+        "n_logical_qubits": 4,
+        "native_cz_count": 4714,
+        "native_phased_xz_count": 10934,
+        "swaps_routed": 1050
+      }
+    },
+    {
+      "name": "Ambainis NE^2 with 1 inputs fixed",
+      "grade": "CERTIFIED_ARB_256B",
+      "n_bits": 8,
+      "truth_table": "0111111011111111111111111111111111111111111111111111111101111110111111111000000110000001100000011000000110000001100000011111111111111111100000011000000110000001100000011000000110000001111111111111111110000001100000011000000110000001100000011000000111111111",
+      "classical_det_D": 8,
+      "polynomial_degree": 4,
+      "max_sensitivity": 8,
+      "quantum_queries": 4,
+      "quantum_query_lower_bound_degree": 2,
+      "Q_E_proved": false,
+      "inputs_checked": 256,
+      "arb_max_err": 1.3636873607240407e-74,
+      "speedup_lower_bound": "2",
+      "strict_super2x": false,
+      "willow": {
+        "n_logical_qubits": 4,
+        "native_cz_count": 4714,
+        "native_phased_xz_count": 10934,
+        "swaps_routed": 1050
+      }
+    },
+    {
+      "name": "Ambainis NE^2",
+      "grade": "CERTIFIED_ARB_256B",
+      "n_bits": 9,
+      "truth_table": "01111110111111111111111111111111111111111111111111111111011111101111111110000001100000011000000110000001100000011000000111111111111111111000000110000001100000011000000110000001100000011111111111111111100000011000000110000001100000011000000110000001111111111111111110000001100000011000000110000001100000011000000111111111111111111000000110000001100000011000000110000001100000011111111111111111100000011000000110000001100000011000000110000001111111110111111011111111111111111111111111111111111111111111111101111110",
+      "classical_det_D": 9,
+      "polynomial_degree": 4,
+      "max_sensitivity": 9,
+      "quantum_queries": 4,
+      "quantum_query_lower_bound_degree": 2,
+      "Q_E_proved": false,
+      "inputs_checked": 512,
+      "arb_max_err": 1.3636873607240407e-74,
+      "speedup_lower_bound": "9/4",
+      "strict_super2x": true,
+      "willow": {
+        "n_logical_qubits": 4,
+        "native_cz_count": 4714,
+        "native_phased_xz_count": 10934,
+        "swaps_routed": 1050
+      }
+    }
+  ],
+  "structured_sequential_composition_screen": [
+    {
+      "block_sizes": [
+        3,
+        3
+      ],
+      "operation": "AND",
+      "classical_det_D": 6,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        3,
+        3
+      ],
+      "operation": "OR",
+      "classical_det_D": 6,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        3,
+        3
+      ],
+      "operation": "XOR",
+      "classical_det_D": 6,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        3,
+        4
+      ],
+      "operation": "AND",
+      "classical_det_D": 7,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        3,
+        4
+      ],
+      "operation": "OR",
+      "classical_det_D": 7,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        3,
+        4
+      ],
+      "operation": "XOR",
+      "classical_det_D": 7,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        4,
+        4
+      ],
+      "operation": "AND",
+      "classical_det_D": 8,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        4,
+        4
+      ],
+      "operation": "OR",
+      "classical_det_D": 8,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        4,
+        4
+      ],
+      "operation": "XOR",
+      "classical_det_D": 8,
+      "sequential_query_budget": 4
+    },
+    {
+      "block_sizes": [
+        3,
+        6
+      ],
+      "operation": "AND",
+      "classical_det_D": 9,
+      "sequential_query_budget": 5
+    },
+    {
+      "block_sizes": [
+        3,
+        6
+      ],
+      "operation": "OR",
+      "classical_det_D": 9,
+      "sequential_query_budget": 5
+    },
+    {
+      "block_sizes": [
+        3,
+        6
+      ],
+      "operation": "XOR",
+      "classical_det_D": 9,
+      "sequential_query_budget": 5
+    }
+  ],
+  "float_search": [
+    {
+      "name": "restricted NE^2",
+      "n_bits": 7,
+      "truth_table": "01111110111111111111111111111111111111111111111111111111011111101111111110000001100000011000000110000001100000011000000111111111",
+      "classical_det_D": 7,
+      "polynomial_degree": 4,
+      "max_sensitivity": 7,
+      "queries_attempted": 3,
+      "seed": 700,
+      "hilbert_dim": 8,
+      "rejecting_rank": 4,
+      "adam_restarts": 4,
+      "adam_steps": 130,
+      "lbfgs_restarts": 2,
+      "lbfgs_max_iterations_per_restart": 85,
+      "max_float_probability_error": 0.249986156286011,
+      "status": "threshold_not_reached"
+    },
+    {
+      "name": "NAE of NAE and parity blocks",
+      "n_bits": 7,
+      "truth_table": "01111110111111111111111101111110111111111000000110000001111111111111111110000001100000011111111101111110111111111111111101111110",
+      "classical_det_D": 7,
+      "polynomial_degree": 4,
+      "max_sensitivity": 7,
+      "queries_attempted": 3,
+      "seed": 701,
+      "hilbert_dim": 8,
+      "rejecting_rank": 4,
+      "adam_restarts": 4,
+      "adam_steps": 130,
+      "lbfgs_restarts": 2,
+      "lbfgs_max_iterations_per_restart": 85,
+      "max_float_probability_error": 0.1071446444653272,
+      "status": "threshold_not_reached"
+    },
+    {
+      "name": "NAE gated by AND/OR of parities",
+      "n_bits": 7,
+      "truth_table": "00000000011111100111111000000000011111100111111001111110011111100111111001111110011111100111111000000000011111100111111000000000",
+      "classical_det_D": 7,
+      "polynomial_degree": 6,
+      "max_sensitivity": 4,
+      "queries_attempted": 3,
+      "seed": 702,
+      "hilbert_dim": 8,
+      "rejecting_rank": 4,
+      "adam_restarts": 4,
+      "adam_steps": 130,
+      "lbfgs_restarts": 2,
+      "lbfgs_max_iterations_per_restart": 85,
+      "max_float_probability_error": 0.15933919562258342,
+      "status": "threshold_not_reached"
+    },
+    {
+      "name": "restricted NE^2",
+      "n_bits": 8,
+      "truth_table": "0111111011111111111111111111111111111111111111111111111101111110111111111000000110000001100000011000000110000001100000011111111111111111100000011000000110000001100000011000000110000001111111111111111110000001100000011000000110000001100000011000000111111111",
+      "classical_det_D": 8,
+      "polynomial_degree": 4,
+      "max_sensitivity": 8,
+      "queries_attempted": 3,
+      "seed": 800,
+      "hilbert_dim": 9,
+      "rejecting_rank": 4,
+      "adam_restarts": 4,
+      "adam_steps": 130,
+      "lbfgs_restarts": 2,
+      "lbfgs_max_iterations_per_restart": 85,
+      "max_float_probability_error": 0.1720989131862846,
+      "status": "threshold_not_reached"
+    },
+    {
+      "name": "NAE of NAE and parity blocks",
+      "n_bits": 8,
+      "truth_table": "0111111011111111111111111111111111111111111111111111111101111110111111111000000110000001100000011000000110000001100000011111111111111111100000011000000110000001100000011000000110000001111111110111111011111111111111111111111111111111111111111111111101111110",
+      "classical_det_D": 8,
+      "polynomial_degree": 4,
+      "max_sensitivity": 8,
+      "queries_attempted": 3,
+      "seed": 801,
+      "hilbert_dim": 9,
+      "rejecting_rank": 4,
+      "adam_restarts": 4,
+      "adam_steps": 130,
+      "lbfgs_restarts": 2,
+      "lbfgs_max_iterations_per_restart": 85,
+      "max_float_probability_error": 0.3085352189818036,
+      "status": "threshold_not_reached"
+    },
+    {
+      "name": "NAE gated by AND/OR of parities",
+      "n_bits": 8,
+      "truth_table": "0000000001111110011111100000000001111110011111100111111001111110011111100111111001111110011111100111111001111110011111100111111001111110011111100111111001111110011111100111111001111110011111100111111001111110011111100111111000000000011111100111111000000000",
+      "classical_det_D": 8,
+      "polynomial_degree": 6,
+      "max_sensitivity": 5,
+      "queries_attempted": 3,
+      "seed": 802,
+      "hilbert_dim": 9,
+      "rejecting_rank": 4,
+      "adam_restarts": 4,
+      "adam_steps": 130,
+      "lbfgs_restarts": 2,
+      "lbfgs_max_iterations_per_restart": 85,
+      "max_float_probability_error": 0.23048058253512732,
+      "status": "threshold_not_reached"
+    }
+  ],
+  "empirical_witnesses": 0,
+  "strict_super2x_counts_by_arity": {
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 1
+  }
+}

@@ -33,3 +33,7 @@ import EML.ForAll
 import EML.F16
 import EML.Khovanskii
 import EML.BilinearKernels
+import EML.BilinearFrontier
+import EML.IntegratorAlgebra
+import EML.SingleOperatorUniversality
+import EML.ComplexityLowerBounds

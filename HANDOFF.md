@@ -1,6 +1,27 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-06 (v1.1.0 Product Suite Upgrade: Tracks 1, 3, 2 Complete): IEEE-754/Exhaustive `bf16` Certification, 13-Kernel ZK/Yosys Bilinear Suite & MLIP/HMC/Trotter Integrators
+## Latest, 2026-12-06 (v1.2.0 — Exp 25–29 Five-Frontier Math Discovery Sweep, +54 Lean 4 Theorems → 3,907 Total)
+
+### 1. Newly Completed Math Frontiers (`Exp 25–29`, Wired into `lean/EML.lean`)
+- **Exp 25 (`BilinearFrontier.lean`, 4 `PROVED_LEAN4` theorems, `sorry=0`, Arb residual `0`):**
+  - **Spacetime Algebra `Cl(3,1)` (4D Dirac / Relativity):** `256 → 49` mults (**-80.86%**), `div=4` (`EML.BilinearFrontier.cl31_exact`).
+  - **Minkowski `Cl(1,3)`:** `256 → 56` mults (**-78.13%**), `div=4` (`EML.BilinearFrontier.cl13_exact`).
+  - **`Sym_5 × Sym_5`:** `125 → 59` mults (**-52.8%**), `div=1` ring-generic, C Z-flip-graph shaved 12 expanded additions off published Khoruzhii–Gelß–Pokutta rank-59 seed (`545 → 533`, `EML.BilinearFrontier.sym5_exact`).
+  - **General `3×3 @ 3×3`:** `27 → 23` mults, `div=1`, `84` expanded additions vs Laderman's `98` (`EML.BilinearFrontier.mat333_exact`; `< 23` honestly recorded open within 480k-step budget).
+- **Exp 26 (`IntegratorAlgebra.lean`, 2 `PROVED_LEAN4` theorems, `sorry=0`):**
+  - Discovered & 256-bit Arb certified **`EML-FG6`** (5-kick 6th-order Force-Gradient symplectic splitting, Arb `1.29e-76`, `degree7_quotient_norm = 0.002803`; beats Chin `FG-4A`, `EML-5S`, and `PEFRL` on Kepler `e=0.6`).
+  - 215-digit PSLQ closed `EML-5S` weights to exact degree-1/degree-2 algebraic numbers and `EML-6S` `a0..a3` to degree-1 rationals (`EML-O6-9S` no relation through degree 12). Proved algebraic 4th-order conditions for `EML-4S` and `FG-4A` in Lean 4.
+- **Exp 27 (`SingleOperatorUniversality.lean`, 26 `PROVED_LEAN4` theorems, `sorry=0`):**
+  - Systematic single-operator search: no simple 2-argument elementary operator strictly beat `eml(x, y) = exp(x) - ln(y)` (total basis cost `46`; `swap` and `lower_branch` tie at `46`). Proved swap/lower-branch transport, `neg_eight_domain`, and quotient obstruction (`quotient_no_closed_e`). Screened `545,078` MITM window pairs on the `-x < 16` gap (open within budget).
+- **Exp 28 (`exp28_super2x_quantum_speedups_summary.json`, `CERTIFIED_ARB_256B`):**
+  - Certified **`Ambainis NE^2`** (`n=9, D=9, Q_E <= 4` → **`2.25×` strict super-2× exact quantum speedup**) across all 512 inputs to `1.36e-74` in 256-bit Arb + Willow routing, plus `EXACT(4,2) AND parity` (`n=6, 2.0×`, `3.02e-75`).
+- **Exp 29 (`ComplexityLowerBounds.lean`, 22 `PROVED_LEAN4` theorems, `sorry=0`):**
+  - Unconditional **Pfaffian / Khovanskii EML circuit lower bounds** (`eml_circuit_size_lower_bound`, `wilkinson19_requires_size_ge_2`, `wilkinson40001_requires_size_ge_3`, `chebyshev_circuit_lower_bound`, `sin_scaled_no_finite_pfaffian_circuit`) + proved counterexample to the legacy 1D Khovanskii bound (`legacy_khovanskii1DBound_counterexample`).
+  - **GCT Koszul Flattening Border-Waring Lower Bounds & Minimal Circuits:** $\underline{W}(\operatorname{perm}_3) \ge 14$ (rank 934) with Lean-proved $W_{\mathbb{Q}}(\operatorname{perm}_3) \le 16$, $\underline{W}(\det_3) \ge 14$ (rank 950) with $W_{\mathbb{Q}}(\det_3) \le 20$, plus `perm_3` (**7** mults), `det_3` (**8** mults), `perm_4` (**20** mults), `det_4` (**24** mults), and rank-1 slice impossibility theorems.
+
+---
+
+## Previous, 2026-12-06 (v1.1.0 Product Suite Upgrade: Tracks 1, 3, 2 Complete): IEEE-754/Exhaustive `bf16` Certification, 13-Kernel ZK/Yosys Bilinear Suite & MLIP/HMC/Trotter Integrators
 
 ### 1. Immediate Workspace & Verification State
 - **Upgraded Standalone Products (`v1.1.0`, uncommitted in working tree alongside `exp22`–`exp24`):**

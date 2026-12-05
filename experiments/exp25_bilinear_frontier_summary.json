@@ -1,0 +1,313 @@
+{
+  "clifford_coordinate_trials": 1024,
+  "compiler": "gcc (GCC) 16.2.1 20260810",
+  "compiler_flags": [
+    "-O3"
+  ],
+  "search_grade": "BOUNDED_FINITE_CHECK",
+  "search_restarts_per_seed": 12,
+  "search_iterations_per_restart": 40000,
+  "additions_model": "Nonzero terms minus one per expanded linear form, with no sharing. Counts additions and subtractions. Signs and constant scalings are separate.",
+  "sources": {
+    "sym5_published_seed": "https://github.com/khoruzhii/flip-cpd/blob/9eeb17f487f14103d7128cf290ae61535d8983b1/data/schemes_paper/ss-555-rank59-rec-0-0-0-z.txt",
+    "mat333_sparse_seed": "https://github.com/dronperminov/FastMatrixMultiplication/blob/b9778e84aaeb0e145ad3c873a47235975b3bc52a/schemes/known/a_60_addition/3x3x3_m23_additions60_ZT.json",
+    "smirnov_seed": "https://github.com/dronperminov/FastMatrixMultiplication/blob/b9778e84aaeb0e145ad3c873a47235975b3bc52a/schemes/known/classic/Smirnov-333-23-139.m",
+    "flip_graph_method": "https://arxiv.org/abs/2212.01175"
+  },
+  "kernels": {
+    "cl31": {
+      "multiplications": 49,
+      "divisor": 4,
+      "additions": 1209,
+      "naive_multiplications": 256,
+      "reduction_fraction": 0.80859375,
+      "provenance": "matrix-algebra construction (seed)",
+      "searches": [
+        {
+          "origin": "matrix-algebra construction",
+          "initial_score": [
+            49,
+            4,
+            1209
+          ],
+          "search_score": [
+            49,
+            4,
+            1209
+          ],
+          "seed": 90210,
+          "attempts": 480000,
+          "accepted_moves": 8846,
+          "reduction_events": 582,
+          "prioritize_divisor": false
+        },
+        {
+          "origin": "signed matrix coordinates",
+          "initial_score": [
+            49,
+            4,
+            1209
+          ],
+          "search_score": [
+            49,
+            4,
+            1209
+          ],
+          "seed": 90211,
+          "attempts": 480000,
+          "accepted_moves": 8449,
+          "reduction_events": 522,
+          "prioritize_divisor": true
+        }
+      ],
+      "lean_theorem": "EML.BilinearFrontier.cl31_exact",
+      "arb_grade": "CERTIFIED_ARB_256B",
+      "arb_bits": 256,
+      "arb_max_residual": "0",
+      "basis_coefficients": 4096,
+      "integer_trial_grade": "BOUNDED_FINITE_CHECK",
+      "exact_integer_trials": 2000,
+      "integer_input_bounds": [
+        -1000000000000,
+        1000000000000
+      ],
+      "integer_trial_seed": 700,
+      "divisor_one_found_at_best_rank": false,
+      "lean_grade": "PROVED_LEAN4",
+      "lean_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "cl13": {
+      "multiplications": 56,
+      "divisor": 4,
+      "additions": 1216,
+      "naive_multiplications": 256,
+      "reduction_fraction": 0.78125,
+      "provenance": "matrix-algebra construction (seed)",
+      "searches": [
+        {
+          "origin": "matrix-algebra construction",
+          "initial_score": [
+            56,
+            4,
+            1216
+          ],
+          "search_score": [
+            56,
+            4,
+            1216
+          ],
+          "seed": 90223,
+          "attempts": 480000,
+          "accepted_moves": 7558,
+          "reduction_events": 573,
+          "prioritize_divisor": false
+        },
+        {
+          "origin": "signed matrix coordinates",
+          "initial_score": [
+            56,
+            4,
+            1216
+          ],
+          "search_score": [
+            56,
+            4,
+            1216
+          ],
+          "seed": 90224,
+          "attempts": 480000,
+          "accepted_moves": 7624,
+          "reduction_events": 562,
+          "prioritize_divisor": false
+        }
+      ],
+      "lean_theorem": "EML.BilinearFrontier.cl13_exact",
+      "arb_grade": "CERTIFIED_ARB_256B",
+      "arb_bits": 256,
+      "arb_max_residual": "0",
+      "basis_coefficients": 4096,
+      "integer_trial_grade": "BOUNDED_FINITE_CHECK",
+      "exact_integer_trials": 2000,
+      "integer_input_bounds": [
+        -1000000000000,
+        1000000000000
+      ],
+      "integer_trial_seed": 701,
+      "lean_grade": "PROVED_LEAN4",
+      "lean_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "sym5": {
+      "multiplications": 59,
+      "divisor": 1,
+      "additions": 533,
+      "naive_multiplications": 125,
+      "reduction_fraction": 0.528,
+      "provenance": "Khoruzhii\u2013Gel\u00df\u2013Pokutta (walk)",
+      "searches": [
+        {
+          "origin": "2+3 symmetric and rectangular blocks",
+          "initial_score": [
+            95,
+            1,
+            326
+          ],
+          "search_score": [
+            92,
+            1,
+            315
+          ],
+          "seed": 90236,
+          "attempts": 480000,
+          "accepted_moves": 180685,
+          "reduction_events": 270,
+          "prioritize_divisor": false
+        },
+        {
+          "origin": "Khoruzhii\u2013Gel\u00df\u2013Pokutta",
+          "initial_score": [
+            59,
+            1,
+            545
+          ],
+          "search_score": [
+            59,
+            1,
+            533
+          ],
+          "seed": 90237,
+          "attempts": 480000,
+          "accepted_moves": 19136,
+          "reduction_events": 546,
+          "prioritize_divisor": false
+        }
+      ],
+      "lean_theorem": "EML.BilinearFrontier.sym5_exact",
+      "arb_grade": "CERTIFIED_ARB_256B",
+      "arb_bits": 256,
+      "arb_max_residual": "0",
+      "basis_coefficients": 5625,
+      "integer_trial_grade": "BOUNDED_FINITE_CHECK",
+      "exact_integer_trials": 2000,
+      "integer_input_bounds": [
+        -1000000000000,
+        1000000000000
+      ],
+      "integer_trial_seed": 702,
+      "lean_grade": "PROVED_LEAN4",
+      "lean_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "mat333": {
+      "multiplications": 23,
+      "divisor": 1,
+      "additions": 84,
+      "naive_multiplications": 27,
+      "reduction_fraction": 0.14814814814814814,
+      "provenance": "Smirnov (seed)",
+      "searches": [
+        {
+          "origin": "Laderman",
+          "initial_score": [
+            23,
+            1,
+            98
+          ],
+          "search_score": [
+            23,
+            1,
+            98
+          ],
+          "seed": 90249,
+          "attempts": 480000,
+          "accepted_moves": 15013,
+          "reduction_events": 590,
+          "prioritize_divisor": false
+        },
+        {
+          "origin": "published 60-addition seed in expanded form",
+          "initial_score": [
+            23,
+            1,
+            97
+          ],
+          "search_score": [
+            23,
+            1,
+            97
+          ],
+          "seed": 90250,
+          "attempts": 480000,
+          "accepted_moves": 56510,
+          "reduction_events": 595,
+          "prioritize_divisor": false
+        },
+        {
+          "origin": "rank-11 rectangular block plus border",
+          "initial_score": [
+            26,
+            1,
+            58
+          ],
+          "search_score": [
+            26,
+            1,
+            49
+          ],
+          "seed": 90251,
+          "attempts": 480000,
+          "accepted_moves": 128314,
+          "reduction_events": 510,
+          "prioritize_divisor": false
+        },
+        {
+          "origin": "Smirnov",
+          "initial_score": [
+            23,
+            1,
+            84
+          ],
+          "search_score": [
+            23,
+            1,
+            84
+          ],
+          "seed": 90252,
+          "attempts": 480000,
+          "accepted_moves": 62824,
+          "reduction_events": 578,
+          "prioritize_divisor": false
+        }
+      ],
+      "lean_theorem": "EML.BilinearFrontier.mat333_exact",
+      "arb_grade": "CERTIFIED_ARB_256B",
+      "arb_bits": 256,
+      "arb_max_residual": "0",
+      "basis_coefficients": 729,
+      "integer_trial_grade": "BOUNDED_FINITE_CHECK",
+      "exact_integer_trials": 2000,
+      "integer_input_bounds": [
+        -1000000000000,
+        1000000000000
+      ],
+      "integer_trial_seed": 703,
+      "rank_below_23_found": false,
+      "laderman_additions": 98,
+      "lean_grade": "PROVED_LEAN4",
+      "lean_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean_exit_code": 0,
+  "lean_sorry_count": 0,
+  "lean_custom_axiom_count": 0
+}

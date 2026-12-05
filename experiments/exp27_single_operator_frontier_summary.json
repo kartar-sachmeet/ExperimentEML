@@ -1,0 +1,2685 @@
+{
+  "prior_art": "Odrzywo\u0142ek (2026), arXiv:2603.21852v2, discusses reversing the input order, EDL with e, and an operator with -infinity as its terminal. The lower-branch candidate is conjugate to EML.",
+  "scope": "Ranked by smallest certified probe witnesses found or supplied, in internal nodes. Probe certification alone establishes neither universality nor minimality.",
+  "branch_policy": "Principal complex logarithm; track exact integer multiples of pi; skip unresolved cut arguments in float screening and Arb checks.",
+  "strip_probes_xy": [
+    [
+      "(0.375+0.75j)",
+      "(1.125-0.625j)"
+    ],
+    [
+      "(-1.75+0.375j)",
+      "(0.625+0.875j)"
+    ],
+    [
+      "(2.375-1.125j)",
+      "(-0.75+0.375j)"
+    ],
+    [
+      "(-0.625-2.375j)",
+      "(1.75+0.875j)"
+    ],
+    [
+      "(1.25+0j)",
+      "(1.5+0j)"
+    ],
+    [
+      "(0.875+0j)",
+      "(0.625+0j)"
+    ]
+  ],
+  "wide_probes_xy": [
+    [
+      "(0.375+0.75j)",
+      "(1.125-0.625j)"
+    ],
+    [
+      "(-1.75+0.375j)",
+      "(0.625+0.875j)"
+    ],
+    [
+      "(2.375-1.125j)",
+      "(-0.75+0.375j)"
+    ],
+    [
+      "(-0.625-2.375j)",
+      "(1.75+0.875j)"
+    ],
+    [
+      "(1.125+3.9375j)",
+      "(-0.75-4.125j)"
+    ],
+    [
+      "(-2.0625-4.625j)",
+      "(0.625+4.625j)"
+    ],
+    [
+      "(-1.25+0j)",
+      "(1.5+0j)"
+    ],
+    [
+      "(0.875-3.5j)",
+      "(-0.625+0j)"
+    ]
+  ],
+  "basis_limit": 6,
+  "arb_precision_bits": 256,
+  "candidates": {
+    "eml": {
+      "operator": "exp(x)-ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 154,
+          "float_hits": 6,
+          "arb_hits": 6,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            11,
+            27,
+            77
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 17772,
+          "float_hits": 19,
+          "arb_hits": 19,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            407,
+            2221,
+            12764
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 288288,
+          "float_hits": 3,
+          "arb_hits": 3,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            405,
+            3130,
+            25892,
+            224603
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[1.476023371236861611183554801759450353090908013060306922442535168113758559435e-76 +/- 4.92e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,x),1))",
+          "probes": 6,
+          "residual_upper": "[3.886631195988016238396135306406618904635081137655578411743672893674083726177e-76 +/- 3.38e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,op(op(1,x),1)),op(y,1))",
+          "probes": 6,
+          "residual_upper": "[7.865062688317668653255362496248505930187593713535036428208664003642662847430e-76 +/- 1.48e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[1.476023371236861611183554801759450353090908013060306922442535168113758559435e-76 +/- 4.92e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,x),1))",
+          "probes": 6,
+          "residual_upper": "[3.886631195988016238396135306406618904635081137655578411743672893674083726177e-76 +/- 3.38e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "neg": {
+          "internals": 8,
+          "tree": "op(op(1,op(op(1,op(1,op(x,1))),1)),op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[2.007977618631029727591552980075706163528943177086236522600026542043958618467e-75 +/- 1.72e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "inv": {
+          "internals": 8,
+          "tree": "op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,1),1)),1)",
+          "probes": 6,
+          "residual_upper": "[1.642300938038227944758004612921490794041511656774200214598951465127562217902e-75 +/- 1.25e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,op(op(1,x),1)),op(y,1))",
+          "probes": 6,
+          "residual_upper": "[7.865062688317668653255362496248505930187593713535036428208664003642662847430e-76 +/- 1.48e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "add": {
+          "internals": 9,
+          "tree": "op(1,op(op(op(1,op(op(1,op(1,op(x,1))),1)),op(y,1)),1))",
+          "probes": 6,
+          "residual_upper": "[2.395720532008815545560798050047706083430964632710927207683918156922186682257e-75 +/- 2.39e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "mul": {
+          "internals": 8,
+          "tree": "op(op(1,op(op(op(1,op(op(1,op(1,x)),1)),y),1)),1)",
+          "probes": 6,
+          "residual_upper": "[9.115032033952223438174471702084322414184499696647853307872281597950077415169e-75 +/- 1.35e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": true,
+      "all_basis_probe_complete": true
+    },
+    "swap": {
+      "operator": "exp(y)-ln(x)",
+      "search": {
+        "1": {
+          "attempted_pairs": 154,
+          "float_hits": 6,
+          "arb_hits": 6,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            11,
+            27,
+            77
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 17772,
+          "float_hits": 19,
+          "arb_hits": 19,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            407,
+            2221,
+            12764
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 288288,
+          "float_hits": 3,
+          "arb_hits": 3,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            405,
+            3130,
+            25892,
+            224603
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 3,
+          "tree": "op(op(1,op(1,1)),1)",
+          "probes": 6,
+          "residual_upper": "[1.476023371236861611183554801759450353090908013060306922442535168113758559435e-76 +/- 4.92e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(1,x)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 3,
+          "tree": "op(op(1,op(x,1)),1)",
+          "probes": 6,
+          "residual_upper": "[3.886631195988016238396135306406618904635081137655578411743672893674083726177e-76 +/- 3.38e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,y),op(op(1,op(x,1)),1))",
+          "probes": 6,
+          "residual_upper": "[7.865062688317668653255362496248505930187593713535036428208664003642662847430e-76 +/- 1.48e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 3,
+          "tree": "op(op(1,op(1,1)),1)",
+          "probes": 6,
+          "residual_upper": "[1.476023371236861611183554801759450353090908013060306922442535168113758559435e-76 +/- 4.92e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(1,x)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 3,
+          "tree": "op(op(1,op(x,1)),1)",
+          "probes": 6,
+          "residual_upper": "[3.886631195988016238396135306406618904635081137655578411743672893674083726177e-76 +/- 3.38e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "neg": {
+          "internals": 8,
+          "tree": "op(op(1,op(1,1)),op(op(1,op(op(op(1,x),1),1)),1))",
+          "probes": 6,
+          "residual_upper": "[2.007977618631029727591552980075706163528943177086236522600026542043958618467e-75 +/- 1.72e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "inv": {
+          "internals": 8,
+          "tree": "op(1,op(op(1,op(1,1)),op(op(1,op(op(x,1),1)),1)))",
+          "probes": 6,
+          "residual_upper": "[1.642300938038227944758004612921490794041511656774200214598951465127562217902e-75 +/- 1.25e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,y),op(op(1,op(x,1)),1))",
+          "probes": 6,
+          "residual_upper": "[7.865062688317668653255362496248505930187593713535036428208664003642662847430e-76 +/- 1.48e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "add": {
+          "internals": 9,
+          "tree": "op(op(1,op(op(1,y),op(op(1,op(op(op(1,x),1),1)),1))),1)",
+          "probes": 6,
+          "residual_upper": "[2.395720532008815545560798050047706083430964632710927207683918156922186682257e-75 +/- 2.39e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "mul": {
+          "internals": 8,
+          "tree": "op(1,op(op(1,op(y,op(op(1,op(op(x,1),1)),1))),1))",
+          "probes": 6,
+          "residual_upper": "[9.115032033952223438174471702084322414184499696647853307872281597950077415169e-75 +/- 1.35e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": true,
+      "all_basis_probe_complete": true
+    },
+    "lower_branch": {
+      "operator": "exp(x)+ln(1/y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 154,
+          "float_hits": 6,
+          "arb_hits": 6,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            11,
+            27,
+            77
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 17772,
+          "float_hits": 19,
+          "arb_hits": 19,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            407,
+            2221,
+            12764
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 288276,
+          "float_hits": 3,
+          "arb_hits": 3,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            405,
+            3130,
+            25890,
+            224592
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[1.294179410892561965199845002082348279210872073490731724830101646686884367104e-76 +/- 2.49e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,x),1))",
+          "probes": 6,
+          "residual_upper": "[5.029129600570542953713826585256264790730702197050945847969416313192118813244e-76 +/- 4.11e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,op(op(1,x),1)),op(y,1))",
+          "probes": 6,
+          "residual_upper": "[1.395090201344042309914006839732655478583198657671845161182821778381368109250e-75 +/- 2.87e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[1.294179410892561965199845002082348279210872073490731724830101646686884367104e-76 +/- 2.49e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,x),1))",
+          "probes": 6,
+          "residual_upper": "[5.029129600570542953713826585256264790730702197050945847969416313192118813244e-76 +/- 4.11e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "neg": {
+          "internals": 8,
+          "tree": "op(op(1,op(op(1,op(1,op(x,1))),1)),op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[4.964770858584020033180111251029072511018263088692286131514335559569259819847e-75 +/- 4.12e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "inv": {
+          "internals": 8,
+          "tree": "op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,1),1)),1)",
+          "probes": 6,
+          "residual_upper": "[3.432728042687540748557453327720743775171912143018451915525398139999771409025e-75 +/- 4.72e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,op(op(1,x),1)),op(y,1))",
+          "probes": 6,
+          "residual_upper": "[1.395090201344042309914006839732655478583198657671845161182821778381368109250e-75 +/- 2.87e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "add": {
+          "internals": 9,
+          "tree": "op(1,op(op(op(1,op(op(1,op(1,op(x,1))),1)),op(y,1)),1))",
+          "probes": 6,
+          "residual_upper": "[6.618482053969089960112680583829397157031043774661212270530751933026271840699e-75 +/- 7.08e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "mul": {
+          "internals": 8,
+          "tree": "op(op(1,op(op(op(1,op(op(1,op(1,x)),1)),y),1)),1)",
+          "probes": 6,
+          "residual_upper": "[3.017105397350930351846021399259224714096147918990096074882501342990389614157e-74 +/- 3.18e-150]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": true,
+      "all_basis_probe_complete": true
+    },
+    "reverse": {
+      "operator": "ln(y)-exp(x)",
+      "search": {
+        "1": {
+          "attempted_pairs": 182,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            13,
+            37,
+            109
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 19632,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            440,
+            2587,
+            15895
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 316284,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            404,
+            3349,
+            29704,
+            275937
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "plus": {
+      "operator": "exp(x)+ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 166,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            12,
+            31,
+            78
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 17452,
+          "float_hits": 2,
+          "arb_hits": 2,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            407,
+            2141,
+            11706
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 273276,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            405,
+            3029,
+            23794,
+            194003
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "neg_plus": {
+      "operator": "-exp(x)-ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 180,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            13,
+            36,
+            115
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 19848,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            443,
+            2632,
+            16465
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 320556,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            404,
+            3378,
+            30300,
+            284914
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "neg_input": {
+      "operator": "exp(-x)-ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 182,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            13,
+            37,
+            108
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 18956,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            79,
+            424,
+            2477,
+            15005
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 310140,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            400,
+            3290,
+            29004,
+            267874
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "neg_input_plus": {
+      "operator": "exp(-x)+ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 182,
+          "float_hits": 4,
+          "arb_hits": 3,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            13,
+            37,
+            111
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 19576,
+          "float_hits": 12,
+          "arb_hits": 8,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            79,
+            437,
+            2593,
+            16140
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 317700,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            401,
+            3350,
+            30002,
+            281319
+          ]
+        }
+      },
+      "search_witnesses": {
+        "zero": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[2.983120359929366189033624248735475567017493155091205238178093125452757449009e-77 +/- 2.95e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,op(op(1,x),1)),op(y,1))",
+          "probes": 6,
+          "residual_upper": "[7.906629915920455154421267401946785410758806109393129055446898743390475191110e-76 +/- 2.62e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "zero": {
+          "internals": 3,
+          "tree": "op(1,op(op(1,1),1))",
+          "probes": 6,
+          "residual_upper": "[2.983120359929366189033624248735475567017493155091205238178093125452757449009e-77 +/- 2.95e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "sub": {
+          "internals": 5,
+          "tree": "op(op(1,op(op(1,x),1)),op(y,1))",
+          "probes": 6,
+          "residual_upper": "[7.906629915920455154421267401946785410758806109393129055446898743390475191110e-76 +/- 2.62e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "log_neg_input": {
+      "operator": "exp(x)-ln(-y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 196,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            14,
+            42,
+            132
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 19460,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            436,
+            2556,
+            15729
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 309078,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            405,
+            3285,
+            28737,
+            264349
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "quotient": {
+      "operator": "exp(x)/ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 1,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 2320,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            2,
+            6,
+            20,
+            76,
+            303,
+            1282
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 73137,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            6,
+            30,
+            162,
+            1026,
+            6752,
+            48094
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "inverse_quotient": {
+      "operator": "ln(y)/exp(x)",
+      "search": {
+        "1": {
+          "attempted_pairs": 4,
+          "float_hits": 2,
+          "arb_hits": 2,
+          "retained_by_cost": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 4445,
+          "float_hits": 693,
+          "arb_hits": 693,
+          "retained_by_cost": [
+            2,
+            4,
+            7,
+            28,
+            118,
+            533,
+            2526
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 114945,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            8,
+            32,
+            203,
+            1426,
+            10711,
+            84067
+          ]
+        }
+      },
+      "search_witnesses": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "ln": {
+          "internals": 2,
+          "tree": "op(op(1,1),x)",
+          "probes": 6,
+          "residual_upper": "[1.282090060466462136469846125496343522630912693237237548425773323362114105429e-76 +/- 4.09e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "e": {
+          "internals": 4,
+          "tree": "op(op(op(1,1),op(1,x)),x)",
+          "probes": 6,
+          "residual_upper": "[9.431792938737688986906369925452034458751588458022569898273336294050166025480e-76 +/- 4.09e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "exp": {
+          "internals": 4,
+          "tree": "op(op(op(1,1),op(x,x)),x)",
+          "probes": 6,
+          "residual_upper": "[9.190830651302446622027540944093364267272195413095673456517650325055166420130e-75 +/- 1.20e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "ln": {
+          "internals": 2,
+          "tree": "op(op(1,1),x)",
+          "probes": 6,
+          "residual_upper": "[1.282090060466462136469846125496343522630912693237237548425773323362114105429e-76 +/- 4.09e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "exp": {
+          "internals": 4,
+          "tree": "op(op(op(1,1),op(x,x)),x)",
+          "probes": 6,
+          "residual_upper": "[9.190830651302446622027540944093364267272195413095673456517650325055166420130e-75 +/- 1.20e-151]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "product": {
+      "operator": "exp(x)*ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 4,
+          "float_hits": 2,
+          "arb_hits": 2,
+          "retained_by_cost": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 4385,
+          "float_hits": 651,
+          "arb_hits": 651,
+          "retained_by_cost": [
+            2,
+            4,
+            7,
+            28,
+            117,
+            521,
+            2404
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 107803,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            8,
+            32,
+            201,
+            1362,
+            9784,
+            72623
+          ]
+        }
+      },
+      "search_witnesses": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "ln": {
+          "internals": 2,
+          "tree": "op(op(1,1),x)",
+          "probes": 6,
+          "residual_upper": "[1.282090061753351533836853355031081565998834935389332443734429030158716037205e-76 +/- 3.06e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "ln": {
+          "internals": 2,
+          "tree": "op(op(1,1),x)",
+          "probes": 6,
+          "residual_upper": "[1.282090061753351533836853355031081565998834935389332443734429030158716037205e-76 +/- 3.06e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "complement_product": {
+      "operator": "exp(x)*(1-ln(y))",
+      "search": {
+        "1": {
+          "attempted_pairs": 80,
+          "float_hits": 17,
+          "arb_hits": 15,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            3,
+            4,
+            12,
+            31
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 15296,
+          "float_hits": 418,
+          "arb_hits": 332,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            71,
+            344,
+            1890,
+            10631
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 267293,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            53,
+            382,
+            2883,
+            24036,
+            206219
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[1.051062356596067659745774679086083135781232437556593377970673183250733551573e-76 +/- 4.06e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411499241389735091593629793242496539871411622548644814739592911585411145e-76 +/- 3.96e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[1.051062356596067659745774679086083135781232437556593377970673183250733551573e-76 +/- 4.06e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411499241389735091593629793242496539871411622548644814739592911585411145e-76 +/- 3.96e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "difference_exp": {
+      "operator": "exp(x-y)-ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 4,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 10380,
+          "float_hits": 2,
+          "arb_hits": 2,
+          "retained_by_cost": [
+            2,
+            4,
+            12,
+            53,
+            254,
+            1275,
+            6611
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 215178,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            48,
+            323,
+            2447,
+            19015,
+            151116
+          ]
+        }
+      },
+      "search_witnesses": {
+        "inv": {
+          "internals": 2,
+          "tree": "op(op(x,x),1)",
+          "probes": 6,
+          "residual_upper": "[1.423204157983058621854829748637867145895559941424053612673171879155561280411e-76 +/- 9.51e-154]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "inv": {
+          "internals": 2,
+          "tree": "op(op(x,x),1)",
+          "probes": 6,
+          "residual_upper": "[1.423204157983058621854829748637867145895559941424053612673171879155561280411e-76 +/- 9.51e-154]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "exp_sub": {
+      "operator": "exp(x)-y",
+      "search": {
+        "1": {
+          "attempted_pairs": 92,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            3,
+            6,
+            14,
+            27
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 10555,
+          "float_hits": 22,
+          "arb_hits": 2,
+          "retained_by_cost": [
+            2,
+            4,
+            15,
+            61,
+            257,
+            1117,
+            4915
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 178281,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            49,
+            325,
+            2112,
+            14037,
+            95206
+          ]
+        }
+      },
+      "search_witnesses": {
+        "neg": {
+          "internals": 6,
+          "tree": "op(op(1,op(op(op(op(1,1),1),1),1)),x)",
+          "probes": 6,
+          "residual_upper": "[6.908934850510002687144117637914009873732411502309499584562241310117883101409e-77 +/- 4.25e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "neg": {
+          "internals": 6,
+          "tree": "op(op(1,op(op(op(op(1,1),1),1),1)),x)",
+          "probes": 6,
+          "residual_upper": "[6.908934850510002687144117637914009873732411502309499584562241310117883101409e-77 +/- 4.25e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "log_exp_sub": {
+      "operator": "ln(exp(x)-y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 124,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            4,
+            9,
+            20,
+            48
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 8732,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            14,
+            52,
+            215,
+            918,
+            4117
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 123609,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            45,
+            246,
+            1486,
+            9442,
+            62652
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "exp_log_sub": {
+      "operator": "exp(x-ln(y))",
+      "search": {
+        "1": {
+          "attempted_pairs": 82,
+          "float_hits": 5,
+          "arb_hits": 5,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            3,
+            5,
+            11,
+            27
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 10407,
+          "float_hits": 37,
+          "arb_hits": 37,
+          "retained_by_cost": [
+            2,
+            4,
+            15,
+            61,
+            252,
+            1095,
+            5023
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 176234,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            50,
+            325,
+            2076,
+            13711,
+            94128
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "exp_log_add": {
+      "operator": "exp(x+ln(y))",
+      "search": {
+        "1": {
+          "attempted_pairs": 100,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            4,
+            7,
+            12,
+            18
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 5836,
+          "float_hits": 2,
+          "arb_hits": 2,
+          "retained_by_cost": [
+            2,
+            4,
+            14,
+            52,
+            150,
+            389,
+            1037
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 64815,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            45,
+            216,
+            816,
+            2893,
+            10239
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "sub_log": {
+      "operator": "x-ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 4,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 2112,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            6,
+            18,
+            60,
+            204,
+            734
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 50505,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            27,
+            129,
+            681,
+            3763,
+            21756
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "log_sub": {
+      "operator": "ln(x)-y",
+      "search": {
+        "1": {
+          "attempted_pairs": 92,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            3,
+            6,
+            14,
+            35
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 12263,
+          "float_hits": 14,
+          "arb_hits": 14,
+          "retained_by_cost": [
+            2,
+            4,
+            15,
+            63,
+            283,
+            1445,
+            7683
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 211550,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            50,
+            328,
+            2356,
+            18415,
+            149476
+          ]
+        }
+      },
+      "search_witnesses": {
+        "neg": {
+          "internals": 1,
+          "tree": "op(1,x)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "neg": {
+          "internals": 1,
+          "tree": "op(1,x)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "double_log": {
+      "operator": "ln(x)-ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 4,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 6604,
+          "float_hits": 13,
+          "arb_hits": 13,
+          "retained_by_cost": [
+            2,
+            4,
+            8,
+            34,
+            168,
+            860,
+            4580
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 160633,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            8,
+            36,
+            246,
+            1908,
+            15554,
+            132966
+          ]
+        }
+      },
+      "search_witnesses": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "ln": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[1.282090059179572739102838895961605479262990451085142653117117616565512173654e-76 +/- 4.88e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "ln": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[1.282090059179572739102838895961605479262990451085142653117117616565512173654e-76 +/- 4.88e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "scaled_log": {
+      "operator": "exp(x)-exp(1)*ln(y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 122,
+          "float_hits": 9,
+          "arb_hits": 5,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            4,
+            8,
+            21,
+            60
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 17392,
+          "float_hits": 53,
+          "arb_hits": 7,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            78,
+            396,
+            2181,
+            12616
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 287868,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            402,
+            3108,
+            25976,
+            227275
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[2.311484078923641325502543890933631608212268912459745957053745805043450523113e-76 +/- 3.25e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[2.311484078923641325502543890933631608212268912459745957053745805043450523113e-76 +/- 3.25e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "centered": {
+      "operator": "exp(x)-ln(y)-exp(1)",
+      "search": {
+        "1": {
+          "attempted_pairs": 67,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            1,
+            1,
+            1,
+            2,
+            5,
+            13,
+            35
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 16168,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            2,
+            4,
+            14,
+            68,
+            370,
+            2152,
+            13062
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 292833,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            51,
+            378,
+            3135,
+            27666,
+            255435
+          ]
+        }
+      },
+      "search_witnesses": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        }
+      },
+      "selected": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "shifted_log": {
+      "operator": "exp(x)-ln(y+1)",
+      "search": {
+        "1": {
+          "attempted_pairs": 182,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            13,
+            37,
+            109
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 18272,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            416,
+            2319,
+            13536
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 291480,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            405,
+            3159,
+            26308,
+            229788
+          ]
+        }
+      },
+      "search_witnesses": {},
+      "selected": {},
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "exp_log": {
+      "operator": "exp(x)*y-ln(x)",
+      "search": {
+        "1": {
+          "attempted_pairs": 158,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            5,
+            12,
+            27,
+            53
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 15108,
+          "float_hits": 1,
+          "arb_hits": 1,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            80,
+            380,
+            1636,
+            7030
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 205236,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            381,
+            2466,
+            15234,
+            94521
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "shifted_y": {
+      "operator": "exp(x)-ln(y)-y+1",
+      "search": {
+        "1": {
+          "attempted_pairs": 112,
+          "float_hits": 10,
+          "arb_hits": 10,
+          "retained_by_cost": [
+            1,
+            1,
+            2,
+            4,
+            7,
+            18,
+            49
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 17416,
+          "float_hits": 35,
+          "arb_hits": 35,
+          "retained_by_cost": [
+            2,
+            4,
+            16,
+            78,
+            399,
+            2178,
+            12086
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 278016,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            54,
+            393,
+            3044,
+            24788,
+            205440
+          ]
+        }
+      },
+      "search_witnesses": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[1.080256525390511425437965856107096670582967725635109174555741484978481968481e-76 +/- 4.74e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "e": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "[6.935922922285801734443703021201092640269427478771684299693390121343227562951e-77 +/- 3.16e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "zero": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[1.080256525390511425437965856107096670582967725635109174555741484978481968481e-76 +/- 4.74e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 1,
+          "tree": "op(x,1)",
+          "probes": 6,
+          "residual_upper": "[7.959411478651159377219477957237433802653115537189030319876248284165954502730e-76 +/- 2.61e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    },
+    "interpolated": {
+      "operator": "exp(x)*(1-y)-ln(1+(x-1)*y)",
+      "search": {
+        "1": {
+          "attempted_pairs": 85,
+          "float_hits": 5,
+          "arb_hits": 5,
+          "retained_by_cost": [
+            1,
+            1,
+            1,
+            3,
+            6,
+            17,
+            49
+          ]
+        },
+        "1,x": {
+          "attempted_pairs": 16981,
+          "float_hits": 10,
+          "arb_hits": 10,
+          "retained_by_cost": [
+            2,
+            4,
+            15,
+            74,
+            392,
+            2182,
+            12597
+          ]
+        },
+        "1,x,y": {
+          "attempted_pairs": 290959,
+          "float_hits": 0,
+          "arb_hits": 0,
+          "retained_by_cost": [
+            3,
+            9,
+            53,
+            396,
+            3192,
+            26441,
+            229837
+          ]
+        }
+      },
+      "search_witnesses": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "e": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 2,
+          "tree": "op(x,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[7.959411499241389735091593629793242496539871411622548644814739592911585411145e-76 +/- 3.96e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "inv": {
+          "internals": 3,
+          "tree": "op(op(x,1),op(1,1))",
+          "probes": 6,
+          "residual_upper": "[1.069361598784798989734045187566567764296217327954505936328365014143485641609e-76 +/- 1.68e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "neg": {
+          "internals": 3,
+          "tree": "op(op(x,op(1,1)),1)",
+          "probes": 6,
+          "residual_upper": "[1.851329909792008456939474536336037661786060215509101645592085698475050968809e-76 +/- 9.10e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 4,
+          "tree": "op(op(op(x,1),op(1,1)),1)",
+          "probes": 6,
+          "residual_upper": "[3.010884718135670744003260183448245035184875813300802307765285730471601289281e-76 +/- 4.39e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "selected": {
+        "zero": {
+          "internals": 1,
+          "tree": "op(1,1)",
+          "probes": 6,
+          "residual_upper": "0",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "e": {
+          "internals": 2,
+          "tree": "op(1,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[6.935922935154695708113775316548473073948649900292633252779947189309246880710e-77 +/- 3.50e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": true
+        },
+        "exp": {
+          "internals": 2,
+          "tree": "op(x,op(1,1))",
+          "probes": 6,
+          "residual_upper": "[7.959411499241389735091593629793242496539871411622548644814739592911585411145e-76 +/- 3.96e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "inv": {
+          "internals": 3,
+          "tree": "op(op(x,1),op(1,1))",
+          "probes": 6,
+          "residual_upper": "[1.069361598784798989734045187566567764296217327954505936328365014143485641609e-76 +/- 1.68e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "neg": {
+          "internals": 3,
+          "tree": "op(op(x,op(1,1)),1)",
+          "probes": 6,
+          "residual_upper": "[1.851329909792008456939474536336037661786060215509101645592085698475050968809e-76 +/- 9.10e-153]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        },
+        "ln": {
+          "internals": 4,
+          "tree": "op(op(op(x,1),op(1,1)),1)",
+          "probes": 6,
+          "residual_upper": "[3.010884718135670744003260183448245035184875813300802307765285730471601289281e-76 +/- 4.39e-152]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "core_probe_complete": false,
+      "all_basis_probe_complete": false
+    }
+  },
+  "reference_domains": {
+    "ln": "x != 0 and x off the negative real cut",
+    "neg": "x != exp(1) and -pi < Im(x) <= pi",
+    "inv": "x != 0 and Log(x) != exp(1)",
+    "sub": "x != 0 and -pi < Im(y) <= pi",
+    "add": "for example, real x, y with x != exp(1)",
+    "mul": "x, y != 0 and Log(x) != exp(1)",
+    "lower_branch": "Conjugate the input conditions for the EML reference trees."
+  },
+  "leaderboard": [
+    {
+      "candidate": "eml",
+      "internals": {
+        "e": 1,
+        "zero": 3,
+        "exp": 1,
+        "ln": 3,
+        "neg": 8,
+        "inv": 8,
+        "sub": 5,
+        "add": 9,
+        "mul": 8
+      },
+      "total": 46,
+      "delta_vs_eml": {
+        "e": 0,
+        "zero": 0,
+        "exp": 0,
+        "ln": 0,
+        "neg": 0,
+        "inv": 0,
+        "sub": 0,
+        "add": 0,
+        "mul": 0,
+        "total": 0
+      }
+    },
+    {
+      "candidate": "swap",
+      "internals": {
+        "e": 1,
+        "zero": 3,
+        "exp": 1,
+        "ln": 3,
+        "neg": 8,
+        "inv": 8,
+        "sub": 5,
+        "add": 9,
+        "mul": 8
+      },
+      "total": 46,
+      "delta_vs_eml": {
+        "e": 0,
+        "zero": 0,
+        "exp": 0,
+        "ln": 0,
+        "neg": 0,
+        "inv": 0,
+        "sub": 0,
+        "add": 0,
+        "mul": 0,
+        "total": 0
+      }
+    },
+    {
+      "candidate": "lower_branch",
+      "internals": {
+        "e": 1,
+        "zero": 3,
+        "exp": 1,
+        "ln": 3,
+        "neg": 8,
+        "inv": 8,
+        "sub": 5,
+        "add": 9,
+        "mul": 8
+      },
+      "total": 46,
+      "delta_vs_eml": {
+        "e": 0,
+        "zero": 0,
+        "exp": 0,
+        "ln": 0,
+        "neg": 0,
+        "inv": 0,
+        "sub": 0,
+        "add": 0,
+        "mul": 0,
+        "total": 0
+      }
+    }
+  ],
+  "negation_gap": {
+    "library": {
+      "attempted_pairs": 119804,
+      "float_hits": 0,
+      "arb_hits": 0,
+      "retained_by_cost": [
+        2,
+        4,
+        16,
+        80,
+        432,
+        2498,
+        15104,
+        94511
+      ]
+    },
+    "window_pairs": 545078,
+    "distinct_trees_sent_to_arb": 0,
+    "vector_hits": 0,
+    "inverse_probe_goals": 22,
+    "cost_limit": 15,
+    "max_child_cost": 7,
+    "coverage": "Lossy branch-tracked float library; root joins with up to three extra spine nodes, including siblings of cost at most two. At most one left-child inverse, innermost, with all sheets screened. Joins skip ambiguous logarithms and exp rows with magnitude >= 1000.",
+    "sub16_arb_hits": [],
+    "strip_witness": {
+      "internals": 8,
+      "tree": "op(op(1,op(op(1,op(1,op(x,1))),1)),op(op(1,1),1))",
+      "probes": 6,
+      "residual_upper": "[2.007977618631029727591552980075706163528943177086236522600026542043958618467e-75 +/- 1.72e-151]",
+      "grade": "CERTIFIED_ARB_256B",
+      "closed_tree": false
+    },
+    "strip_witness_wide": null,
+    "strip_exact_domain": "x != exp(1) and -pi < Im(x) <= pi",
+    "wide_witness": {
+      "internals": 16,
+      "tree": "op(op(1,op(op(op(1,op(op(1,op(1,op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)))),1)),x),1)),1)",
+      "probes": 8,
+      "residual_upper": "[3.436271443432540247649620771514774570676331396416575502411068355516858468982e-74 +/- 2.28e-150]",
+      "grade": "CERTIFIED_ARB_256B",
+      "closed_tree": false
+    },
+    "wide_exact_domain": "x != 0",
+    "prior_repository_interval": [
+      13,
+      16
+    ],
+    "new_lower_bound": null
+  },
+  "wide_references": {
+    "eml": {
+      "neg": {
+        "internals": 16,
+        "tree": "op(op(1,op(op(op(1,op(op(1,op(1,op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)))),1)),x),1)),1)",
+        "certified_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "certificate": {
+          "internals": 16,
+          "tree": "op(op(1,op(op(op(1,op(op(1,op(1,op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)))),1)),x),1)),1)",
+          "probes": 8,
+          "residual_upper": "[3.436271443432540247649620771514774570676331396416575502411068355516858468982e-74 +/- 2.28e-150]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "add": {
+        "internals": 37,
+        "tree": "op(op(1,op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,op(op(1,op(op(1,op(op(op(1,op(op(1,op(1,y)),1)),op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,1),1)),1)),1)),1)),1)),op(op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)),1))),1)),1)",
+        "certified_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "certificate": {
+          "internals": 37,
+          "tree": "op(op(1,op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,op(op(1,op(op(1,op(op(op(1,op(op(1,op(1,y)),1)),op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,1),1)),1)),1)),1)),1)),op(op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)),1))),1)),1)",
+          "probes": 6,
+          "residual_upper": "[2.098172771361997703565401863566957545153296962775072887027571085802821832571e-73 +/- 1.15e-149]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      }
+    },
+    "swap": {
+      "neg": {
+        "internals": 16,
+        "tree": "op(1,op(op(1,op(x,op(op(1,op(op(op(op(1,op(1,1)),op(op(1,op(op(op(1,1),1),1)),1)),1),1)),1))),1))",
+        "certified_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "certificate": {
+          "internals": 16,
+          "tree": "op(1,op(op(1,op(x,op(op(1,op(op(op(op(1,op(1,1)),op(op(1,op(op(op(1,1),1),1)),1)),1),1)),1))),1))",
+          "probes": 8,
+          "residual_upper": "[3.436271443432540247649620771514774570676331396416575502411068355516858468982e-74 +/- 2.28e-150]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "add": {
+        "internals": 37,
+        "tree": "op(1,op(op(1,op(op(op(1,op(op(1,op(1,1)),op(op(1,op(op(op(1,1),1),1)),1))),op(op(1,op(op(1,op(op(1,op(op(1,op(op(1,op(1,1)),op(op(1,op(op(x,1),1)),1))),op(op(1,op(op(y,1),1)),1))),1)),1)),1)),op(op(1,op(op(x,1),1)),1))),1))",
+        "certified_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "certificate": {
+          "internals": 37,
+          "tree": "op(1,op(op(1,op(op(op(1,op(op(1,op(1,1)),op(op(1,op(op(op(1,1),1),1)),1))),op(op(1,op(op(1,op(op(1,op(op(1,op(op(1,op(1,1)),op(op(1,op(op(x,1),1)),1))),op(op(1,op(op(y,1),1)),1))),1)),1)),1)),op(op(1,op(op(x,1),1)),1))),1))",
+          "probes": 6,
+          "residual_upper": "[2.098172771361997703565401863566957545153296962775072887027571085802821832571e-73 +/- 1.15e-149]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      }
+    },
+    "lower_branch": {
+      "neg": {
+        "internals": 16,
+        "tree": "op(op(1,op(op(op(1,op(op(1,op(1,op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)))),1)),x),1)),1)",
+        "certified_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "certificate": {
+          "internals": 16,
+          "tree": "op(op(1,op(op(op(1,op(op(1,op(1,op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)))),1)),x),1)),1)",
+          "probes": 8,
+          "residual_upper": "[1.312653950637150493520084022221225105164644992843033481777140174092014821731e-73 +/- 4.82e-149]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      },
+      "add": {
+        "internals": 37,
+        "tree": "op(op(1,op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,op(op(1,op(op(1,op(op(op(1,op(op(1,op(1,y)),1)),op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,1),1)),1)),1)),1)),1)),op(op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)),1))),1)),1)",
+        "certified_probe_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        "certificate": {
+          "internals": 37,
+          "tree": "op(op(1,op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,op(op(1,op(op(1,op(op(op(1,op(op(1,op(1,y)),1)),op(op(op(1,op(op(1,op(1,x)),1)),op(op(1,1),1)),1)),1)),1)),1)),op(op(op(1,op(op(1,op(1,op(1,1))),1)),op(op(1,1),1)),1))),1)),1)",
+          "probes": 6,
+          "residual_upper": "[5.146913094305209108747736268266779386250347034287504004951035233076598698195e-72 +/- 4.79e-148]",
+          "grade": "CERTIFIED_ARB_256B",
+          "closed_tree": false
+        }
+      }
+    }
+  },
+  "formal_results": {
+    "grade": "PROVED_LEAN4",
+    "file": "lean/EML/SingleOperatorUniversality.lean",
+    "swap_transport": [
+      "mirror_gates",
+      "mirror_eval",
+      "mirror_defined"
+    ],
+    "lower_branch_transport": [
+      "lower_eval",
+      "lower_defined"
+    ],
+    "negation_witness_sizes": "neg_witness_sizes",
+    "exact_negation_strip": "neg_eight_domain",
+    "quotient_obstruction": "quotient_no_closed_e",
+    "interpolated_unary": [
+      "interpolated_exp",
+      "interpolated_ln",
+      "interpolated_neg",
+      "interpolated_inv"
+    ]
+  }
+}
