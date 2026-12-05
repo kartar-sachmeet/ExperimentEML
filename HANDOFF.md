@@ -1,6 +1,20 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-06 (v1.2.0 — Exp 25–29 Five-Frontier Math Discovery Sweep, +54 Lean 4 Theorems → 3,907 Total)
+## Latest, 2026-12-06 (v1.3.0 — Rust High-Speed Core `eml-core-rs` + Certified Quant Suite `eml-quant`)
+
+- **`eml-core-rs/` (Pure Rust `std`, `rustc 1.98.1`, `cdylib` + Python `ctypes` bridge):**
+  - Parallel EML tree frontier: **14.7M trees/sec** (`48.7×` over Python).
+  - Parallel bilinear Z-flip-graph: **131.3M proposals/sec** (`2.73M–3.02M` accepted moves/sec).
+  - Vectorized symbolic alpha stack-VM: **335.2M bar-evals/sec** (`27.4×` over NumPy).
+- **`EML-based Products/eml-quant/` (`9 passed in 3.89s`):**
+  - Pillar 1: 256-bit Arb certified branchless C99 Black–Scholes & Greeks (`certified_bs_pricing.h`, `fp64 <= 2.91e-11`, `fp32 <= 1.42e-7`, **6.27M opts/s `fp32`**, **5.94M opts/s `fp64`**, zero tail NaNs).
+  - Pillar 2: High-order Heston characteristic-function splitting (`EML-5S` beats Verlet **7,000×** at 16 steps) + stiff HMC calibration (`EML-RKN-4S` `6.32` vs `6.18` ESS/1k grads).
+  - Pillar 3: Purged walk-forward + Deflated Sharpe Ratio (DSR) microstructure alpha engine (`N_trials = 8,192`) — cleanly rejects random-walk null (`DSR = 2.04e-33`) and weak-signal regime (`0.341 < 0.755` hurdle), accepts strong interaction control (`1.650 > 0.958`, `DSR = 1.0`).
+- Also added [docs/v1_2_0_rick_tweet.md](docs/v1_2_0_rick_tweet.md).
+
+---
+
+## Previous, 2026-12-06 (v1.2.0 — Exp 25–29 Five-Frontier Math Discovery Sweep, +54 Lean 4 Theorems → 3,907 Total)
 
 ### 1. Newly Completed Math Frontiers (`Exp 25–29`, Wired into `lean/EML.lean`)
 - **Exp 25 (`BilinearFrontier.lean`, 4 `PROVED_LEAN4` theorems, `sorry=0`, Arb residual `0`):**

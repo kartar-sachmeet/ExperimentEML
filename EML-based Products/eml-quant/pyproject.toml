@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eml-quant"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "python-flint"]
+description = "Certified elementary pricing kernels and synthetic quant benchmarks for ExperimentEML"
+
+[tool.setuptools]
+py-modules = ["certified_pricing", "alpha_discovery", "sde_calibration"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
