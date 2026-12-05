@@ -184,8 +184,8 @@ def benchmark_hmc(grad_budget_per_traj: int = 20, traj_len: float = 3.0, n_trial
     return rows
 
 
-def benchmark_quantum_tfim_8q(dt: float = 0.25) -> list[dict[str, Any]]:
-    """Compare 2D (2x4) 8-qubit Transverse-Field Ising Model unitary error per B-stage."""
+def _tfim_blocks():
+    """Return the two 8-qubit TFIM Hamiltonian blocks."""
     n = 8
     dim = 1 << n
     # Build H_A = -sum_<i,j> Z_i Z_j (2x4 grid), H_B = -g sum_i X_i (g=1.2)
@@ -205,6 +205,12 @@ def benchmark_quantum_tfim_8q(dt: float = 0.25) -> list[dict[str, Any]]:
         flipped = idx ^ (1 << q)
         H_b[idx, flipped] -= g
 
+    return H_a, H_b
+
+
+def benchmark_quantum_tfim_8q(dt: float = 0.25) -> list[dict[str, Any]]:
+    """Compare 2D (2x4) 8-qubit Transverse-Field Ising Model unitary error per B-stage."""
+    H_a, H_b = _tfim_blocks()
     U_exact = EI._hermitian_expm(H_a + H_b, -1j * dt)
     rows = []
     for key in ["VERLET", "YOSHIDA-4", "SUZUKI-4", "PEFRL", "EML-4S", "EML-RKN-4S", "EML-5S", "YOSHIDA-6", "EML-O6-9S"]:

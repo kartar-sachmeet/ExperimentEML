@@ -1,11 +1,4 @@
-"""Automated Verilog-2001 RTL Resource & R1CS Constraint Analyzer for eml-fast-bilinear.
-
-Parses every RTL module in `rtl/*.v` to report:
-  - Exact DSP48 multiplier count (wire product expressions `(...) * (...)`)
-  - Exact adder/subtractor count
-  - Free arithmetic right-shifts (`>>> 1` for div=2)
-  - Exact ZK-SNARK / R1CS multiplication constraint count (depth = 1; linear ops are free)
-"""
+"""Count Verilog source operations. Physical FPGA cells are measured separately."""
 from __future__ import annotations
 
 import json
@@ -28,15 +21,17 @@ NAIVE_MULTS = {
     "dual_quat_24mult": 48,
     "cmat2_21mult": 32,
     "quat_8mult": 16,
+    "sym4_matmul_44mult": 64,
+    "mat333_23mult": 27,
 }
 
 
 def analyze_rtl_file(v_path: Path) -> dict[str, Any]:
-    txt = v_path.read_text()
+    txt = re.sub(r"//[^\n]*|/\*.*?\*/", "", v_path.read_text(), flags=re.S)
     name = v_path.stem
     assert f"module {name}" in txt and "endmodule" in txt, f"Malformed Verilog module: {v_path}"
     inputs = len(re.findall(r"\binput\s+signed\b", txt))
-    outputs = len(re.findall(r"\boutput\s+signed\b", txt))
+    outputs = len(re.findall(r"\boutput\s+(?:reg\s+)?signed\b", txt))
     # Count product assignments m_k = la_k * lb_k or m{k} = (...) * (...)
     mult_lines = re.findall(r"\bm_?\d+\s*=\s*[^;]*\*[^;]+;", txt)
     n_mults = len(mult_lines)
@@ -48,6 +43,7 @@ def analyze_rtl_file(v_path: Path) -> dict[str, Any]:
     dsp_saving_pct = round(100.0 * (1.0 - n_mults / naive), 2) if naive > 0 else 0.0
     return {
         "module": name,
+        # Legacy DSP48 keys below count source products, not mapped cells.
         "inputs": inputs,
         "outputs": outputs,
         "naive_dsp48_mults": naive,
@@ -64,12 +60,12 @@ def analyze_rtl_file(v_path: Path) -> dict[str, Any]:
 def main() -> None:
     v_files = sorted(p for p in RTL_DIR.glob("*.v") if p.name != "tb_all_kernels.v")
     rows = [analyze_rtl_file(p) for p in v_files]
-    report = {"rtl_modules_analyzed": len(rows), "modules": rows}
+    report = {"epistemic_grade": "AST_ESTIMATE_ONLY", "rtl_modules_analyzed": len(rows), "modules": rows}
     (HERE / "rtl_area_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(f"=== RTL DSP48 & ZK-R1CS Resource Report ({len(rows)} Verilog-2001 Modules) ===")
+    print(f"=== RTL Source Operation Report ({len(rows)} Verilog-2001 Modules) ===")
     for r in rows:
         print(
-            f"  {r['module']:22s} | DSP48/R1CS: {r['naive_dsp48_mults']:2d} -> {r['rtl_dsp48_mults']:2d} "
+            f"  {r['module']:22s} | products: {r['naive_dsp48_mults']:2d} -> {r['rtl_dsp48_mults']:2d} "
             f"(-{r['dsp48_saving_pct']:5.2f}%) | adds={r['rtl_add_sub_ops']:3d} | shifts={r['free_right_shifts']} | divs={r['non_pow2_divs']}"
         )
 

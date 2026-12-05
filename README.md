@@ -108,9 +108,9 @@ tools listed in its experiment section. [Verifier setup](lean/README.md) ·
 
 ---
 
-## Discovery Frontiers & Public Audit Suite (Experiments 10–21)
+## Discovery Frontiers & Public Audit Suite (Experiments 10–24)
 
-Beyond the initial EML symbolic regression experiments (1–9 below), this repository includes formal 256-bit Arb, RunPod GPU, Clifford/Willow-105Q, and Lean 4 governance pipelines:
+Beyond the initial EML symbolic regression experiments (1–9 below), this repository includes formal 256-bit Arb, RunPod GPU, Clifford/Willow-105Q, Molecular Dynamics, and Lean 4 governance pipelines:
 
 | Track / Module | Key Result | Trust / Epistemic Grade | Artifact / Link |
 | :--- | :--- | :--- | :--- |
@@ -119,6 +119,7 @@ Beyond the initial EML symbolic regression experiments (1–9 below), this repos
 | **Exp 15–18 & 21 (Quantum & Math)** | 25 ODE/PSLQ/Lie/Bilinear laws, Shor $N=15$, `23` Arb-256b exact quantum speedups across $n=3$ (`11/11`, $1.5\times$), $n=4$ (`6/6`, up to $2.0\times$, $Q_E=2<D=4$), $n=5$ (`3`, $1.667\times$), and $n=6$ (`3`, $2.0\times$, $Q_E=3<D=6$); `0` remaining float-only `C6` classes | `CERTIFIED_ARB_256B` | [exp17_new_math_summary.json](experiments/exp17_new_math_summary.json) · [exp18_unnamed_quantum_summary.json](experiments/exp18_unnamed_quantum_summary.json) |
 | **Exp 19 & 21 (Four High-Demand Bets)** | Bet 1 (`EML-4S` Cardano-closed, `EML-5S/6S` + 9-stage Order-6 `EML-O6-9S` $2.56\times$ vs Yoshida-6 at Arb $2.33\times 10^{-70}$), Bet 2 (`11/11` bilinear records incl. `Sym_3` $27\to 18$ beating Laderman 23, `Sym_4` $64\to 44$ beating Strassen 49, `3x3@3x3` $27\to 23$, `Cl(3,0)` $64\to 21$, `DualQuat` $64\to 24$, `F(3,3)` $9\to 5$), Bet 3 (105q Willow surface code + DEM MC $\Lambda_{3\to 5}=4.25\times$ vs $1.06\times$ at $p=0.002$), Bet 4 (Bell SWAP Kernel `-87.5%` CNOTs + 64q E2E QSVT Attention on Willow `CosSim=0.99897`, 199 CZ) | `CERTIFIED_ARB_256B` / `VERIFIED_EXACT_CLIFFORD` | [exp21_next_plays_summary.json](experiments/exp21_next_plays_summary.json) · [exp19_all_bets_summary.json](experiments/exp19_all_bets_summary.json) · [exp19_gpu_all_bets_summary.json](experiments/exp19_gpu_all_bets_summary.json) |
 | **Exp 20–21 (Monogate Inspirations & RTL)** | Khovanskii multi-point certificates (`6/6` + `EML.Khovanskii`), `F16` circuit compression (up to `-79.2%` gates + `EML.F16`), 11 C99 & Verilog-2001 RTL modules + cycle-accurate `tb_all_kernels.v` (`140,000` C99 checks via `gcc -O2 -std=c99` + live Icarus Verilog 13.0 simulation `1,400` RTL checks) | `PROVED_LEAN4` / `CERTIFIED_ARB_256B` | [exp20_monogate_inspirations.py](experiments/exp20_monogate_inspirations.py) · [generated_hw/](generated_hw/) |
+| **Exp 22–24 (3D Liquid Argon MD, FG-4A, r-RESPA & MLIP Autodiff)** | C99 (`-O3 -march=native`) & PyTorch MLIP NVE benchmarks preserving liquid RDF $g(r)$: `EML-4S` saves **21.9% forces / 22.1% wall-clock** vs Omelyan PEFRL at `rel_rms_dE <= 1e-5` (smooth $C^4$ LJ); Chin (1997) `FG-4A` saves **42.8% forces / 36.3% wall-clock** at `1e-5` & **42.4% / 35.1%** at `1e-6`; Tuckerman-Berne-Martyna `r-RESPA-M4` saves **71.2% full forces / 43.1% wall-clock** at `1e-4`; autodiff HVP `FG-4A` beats PEFRL on PyTorch MLIP (`N=32`) at `1e-5` while `EML-5S` wins at `1e-6` | `EMPIRICAL_BENCHMARK` (C99 & PyTorch) | [exp22_liquid_argon_md.py](experiments/exp22_liquid_argon_md.py) · [exp23_argon_fg_respa.py](experiments/exp23_argon_fg_respa.py) · [exp24_mlip_fg_and_respa_fg.py](experiments/exp24_mlip_fg_and_respa_fg.py) · [Pareto Plot](docs/liquid_argon_pareto.png) |
 
 Live interactive dashboard & REST API (`GET /api/ledger`, `POST /api/verify_inspirations`): `python -m eml.atlas_server` · License: [MIT](LICENSE) · Cite: [CITATION.cff](CITATION.cff).
 

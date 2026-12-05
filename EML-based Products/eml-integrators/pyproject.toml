@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eml-integrators"
+version = "1.1.0"
+description = "Symplectic and quantum product-formula integrators"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+torch = ["torch"]
+ase = ["ase"]
+qiskit = ["qiskit>=2"]
+pennylane = ["pennylane"]
+
+[tool.setuptools]
+py-modules = ["eml_integrators", "mlip_integrator", "trotter_adapters"]

@@ -1,6 +1,28 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-04 (v1.0.1 + Plays 0, 1, 2 Complete): 23/23 Arb Quantum Speedups (n=3..6), 11/11 Bet-2 Bilinear Records (`Sym_4` 44 mults) & Live Icarus Verilog RTL Simulation
+## Latest, 2026-12-06 (v1.1.0 Product Suite Upgrade: Tracks 1, 3, 2 Complete): IEEE-754/Exhaustive `bf16` Certification, 13-Kernel ZK/Yosys Bilinear Suite & MLIP/HMC/Trotter Integrators
+
+### 1. Immediate Workspace & Verification State
+- **Upgraded Standalone Products (`v1.1.0`, uncommitted in working tree alongside `exp22`–`exp24`):**
+  1. **Track 1 — `eml-certify` v1.1.0 (`EML-based Products/eml-certify/`):**
+     - Added 256-bit Arb IEEE-754 continuum rounding & ULP certification (`fp64`, `fp32`, `bf16`, `fp16`) and exhaustive all-codepoint `bf16`/`fp16` audits (`fp_certification.py`, `EXHAUSTIVE_BF16_ARB_256B` / `EXHAUSTIVE_FP16_ARB_256B`).
+     - Added piecewise Chebyshev (`synth-piecewise`) and Cody–Waite range-reduced `exp` (`synth-exp`) synthesis emitting C99 + Triton, live GCC differential verification, and reusable CI gate (`examples/eml-certify-ci.yml`).
+     - Verified: **23 passed** in `test_eml_certify.py`, `8/8` `builtin` certified, v1.1.0 wheel verified.
+  2. **Track 3 — `eml-fast-bilinear` v1.1.0 (`EML-based Products/eml-fast-bilinear/`):**
+     - Synced `sym4_matmul_44mult` (`64→44`, `div=1`, beats Strassen 49) and `mat333_23mult` (`27→23`, `div=1`) across Python, C99, and Verilog-2001 (**13** depth-1 kernels total).
+     - Exported & compile-verified **Circom 2.2.3** (`zk/circom/eml_fast_bilinear.circom`) and **Arkworks 0.5** (`zk/arkworks/eml_fast_bilinear.rs`) gadgets + pure-Python **BN254 R1CS** verifier (`335 → 197` nonlinear constraints, **-41.19%**).
+     - Ran real **Yosys 0.69 Xilinx 7-series synthesis** (`yosys_synthesis_report.json`): `cl30_21mult` (`256→96` DSP48E1), `sym4_matmul_44mult` (`232→184`), `mat333_23mult` (`108→94`), and honestly documented `sym3_matmul_18mult` (`96→108` due to intermediate bit-width growth).
+     - Verified: **45 passed** (`44 passed, 1 skipped` in sandbox), **164,000** C99 (`-Wall -Wextra -Werror`), **1,640** live Icarus Verilog 13.0 checks across all 13 modules.
+  3. **Track 2 — `eml-integrators` v1.1.0 (`EML-based Products/eml-integrators/`):**
+     - Added PyTorch autodiff-HVP `FG-4A` + `EML-5S` MLIP integrator & ASE-compatible drivers (`mlip_integrator.py`), Qiskit/PennyLane `ProductFormula` Trotter adapters (`trotter_adapters.py`), `pyproject.toml` (`v1.1.0`), and `benchmark_mlip_and_hmc.py` (`v1_1_benchmark_results.json`).
+     - Benchmarks: `N=64` periodic MLIP (`EML-5S` `6.69e-6` RMS dE at `dt=0.025`, `FG-4A` `2.29e-5` with 161 force + 80 HVPs); stiff HMC (`EML-5S` leads 10D anisotropic Gaussian at `9.88` ESS/1k grads); Quantum Trotter (`EML-5S` beats Suzuki-4 by **8.84×** on 8q 2D TFIM and **3.22×** on 6q Heisenberg).
+     - Verified: **17 passed** with real ASE 3.30.0 / Qiskit 2.6.3 / PennyLane 0.45.1 (**14 passed, 3 skipped** in base `.venv`), C99 `-Wall -Wextra` clean.
+  - **Combined Product Pytest Suite:** **81 passed, 4 skipped** in `55.42s` (sandbox); all 5 products verified via `EML-based Products/verify_all_products.py`.
+  - **Cross-Repo Synergy Briefs Written:** `/home/sachmeet/Documents/Kartar/Opportunities/eml-chip/EXPERIMENTEML_V1_1_SYNERGIES.txt` and `/home/sachmeet/Documents/Kartar/Opportunities/hardwired-classifier/EXPERIMENTEML_V1_1_SYNERGIES.txt`.
+
+---
+
+## Previous, 2026-12-04 (v1.0.1 + Plays 0, 1, 2 Complete): 23/23 Arb Quantum Speedups (n=3..6), 11/11 Bet-2 Bilinear Records (`Sym_4` 44 mults) & Live Icarus Verilog RTL Simulation
 
 ### 1. Immediate Workspace, Verification & Infra State (Start Here)
 - **Release & Products (`v1.0.1`, Zenodo DOI `10.5281/zenodo.24827580`):**

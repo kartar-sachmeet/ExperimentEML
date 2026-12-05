@@ -1,10 +1,11 @@
 {
-  "rtl_modules_analyzed": 11,
+  "epistemic_grade": "AST_ESTIMATE_ONLY",
+  "rtl_modules_analyzed": 13,
   "modules": [
     {
       "module": "cl20_7mult",
       "inputs": 8,
-      "outputs": 0,
+      "outputs": 4,
       "naive_dsp48_mults": 16,
       "rtl_dsp48_mults": 7,
       "dsp48_saving_pct": 56.25,
@@ -17,7 +18,7 @@
     {
       "module": "cl30_21mult",
       "inputs": 16,
-      "outputs": 0,
+      "outputs": 8,
       "naive_dsp48_mults": 64,
       "rtl_dsp48_mults": 21,
       "dsp48_saving_pct": 67.19,
@@ -43,7 +44,7 @@
     {
       "module": "dual_quat_24mult",
       "inputs": 16,
-      "outputs": 0,
+      "outputs": 8,
       "naive_dsp48_mults": 48,
       "rtl_dsp48_mults": 24,
       "dsp48_saving_pct": 50.0,
@@ -51,6 +52,19 @@
       "multiplicative_depth": 1,
       "rtl_add_sub_ops": 221,
       "free_right_shifts": 8,
+      "non_pow2_divs": 0
+    },
+    {
+      "module": "mat333_23mult",
+      "inputs": 18,
+      "outputs": 9,
+      "naive_dsp48_mults": 27,
+      "rtl_dsp48_mults": 23,
+      "dsp48_saving_pct": 14.81,
+      "r1cs_constraints": 23,
+      "multiplicative_depth": 1,
+      "rtl_add_sub_ops": 112,
+      "free_right_shifts": 0,
       "non_pow2_divs": 0
     },
     {
@@ -69,7 +83,7 @@
     {
       "module": "rect232_matmul_11mult",
       "inputs": 12,
-      "outputs": 0,
+      "outputs": 4,
       "naive_dsp48_mults": 12,
       "rtl_dsp48_mults": 11,
       "dsp48_saving_pct": 8.33,
@@ -82,7 +96,7 @@
     {
       "module": "so3_cross_5mult",
       "inputs": 6,
-      "outputs": 0,
+      "outputs": 3,
       "naive_dsp48_mults": 6,
       "rtl_dsp48_mults": 5,
       "dsp48_saving_pct": 16.67,
@@ -95,7 +109,7 @@
     {
       "module": "sym2_matmul_6mult",
       "inputs": 6,
-      "outputs": 0,
+      "outputs": 4,
       "naive_dsp48_mults": 8,
       "rtl_dsp48_mults": 6,
       "dsp48_saving_pct": 25.0,
@@ -108,7 +122,7 @@
     {
       "module": "sym3_matmul_18mult",
       "inputs": 12,
-      "outputs": 0,
+      "outputs": 9,
       "naive_dsp48_mults": 27,
       "rtl_dsp48_mults": 18,
       "dsp48_saving_pct": 33.33,
@@ -119,9 +133,22 @@
       "non_pow2_divs": 0
     },
     {
+      "module": "sym4_matmul_44mult",
+      "inputs": 20,
+      "outputs": 16,
+      "naive_dsp48_mults": 64,
+      "rtl_dsp48_mults": 44,
+      "dsp48_saving_pct": 31.25,
+      "r1cs_constraints": 44,
+      "multiplicative_depth": 1,
+      "rtl_add_sub_ops": 341,
+      "free_right_shifts": 0,
+      "non_pow2_divs": 0
+    },
+    {
       "module": "winograd_f23_4mult",
       "inputs": 7,
-      "outputs": 0,
+      "outputs": 2,
       "naive_dsp48_mults": 6,
       "rtl_dsp48_mults": 4,
       "dsp48_saving_pct": 33.33,
@@ -134,7 +161,7 @@
     {
       "module": "winograd_f33_5mult",
       "inputs": 8,
-      "outputs": 0,
+      "outputs": 3,
       "naive_dsp48_mults": 9,
       "rtl_dsp48_mults": 5,
       "dsp48_saving_pct": 44.44,

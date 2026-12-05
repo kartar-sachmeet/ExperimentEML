@@ -132,3 +132,87 @@ def test_c99_emitted_header_compiles_and_runs():
         )
         subprocess.run(["gcc", "-O2", "-std=c99", "-Wall", "-Wextra", str(src), "-lm", "-o", str(exe)], check=True)
         subprocess.run([str(exe)], check=True)
+
+
+@pytest.mark.parametrize("dtype,p", [("fp32", 24), ("bf16", 8), ("fp16", 11), ("fp64", 53)])
+def test_float_certificates(dtype, p):
+    from fractions import Fraction
+    fmt = EC.FLOAT_FORMATS[dtype]
+    assert fmt.u == Fraction(1, 2**p)
+    assert fmt.quantize(1 + fmt.u) == 1
+    assert fmt.quantize(fmt.eta) == 0
+    cert = EC.certify_float_horner("affine", "x + 1", [1, 1], (1, 2), dtype)
+    assert cert["epistemic_grade"] == "CERTIFIED_ARB_256B"
+    assert 0 < cert["max_abs_err_bound"] < 50 * float(fmt.u)
+    assert 0 < cert["max_ulp_err_bound"] < 64
+
+
+@pytest.mark.parametrize("dtype,count", [("bf16", 129), ("fp16", 1025)])
+def test_exhaustive_lowprec(dtype, count):
+    cert = EC.certify_exhaustive_lowprec("identity", "x", lambda x: x * 2 / 2, (1, 2), dtype)
+    assert cert["epistemic_grade"] == f"EXHAUSTIVE_{dtype.upper()}_ARB_256B"
+    assert cert["num_inputs_tested"] == count
+    assert cert["max_abs_err"] == cert["max_ulp_err"] == 0
+    nonzero = EC.certify_exhaustive_lowprec("offset", "x", [0.5, 1], (1, 2), dtype)
+    expected = 0.5 + float(EC.FLOAT_FORMATS[dtype].ulp(EC.FLOAT_FORMATS[dtype].quantize(1)))
+    assert nonzero["max_abs_err_enclosure"] == [expected, expected]
+    assert 1 < nonzero["worst_x"] < 2
+    full = EC.certify_exhaustive_lowprec("zeros", "0", [0], (-1e40, 1e40), dtype)
+    assert full["num_inputs_tested"] == {"bf16": 65280, "fp16": 63488}[dtype]
+
+
+def test_rounding_budget_rejects_cancelled_expression():
+    exact = EC.certify_1d_interval("cancel", "x", "(x + 16777216) - 16777216", (1, 2),
+                                   error_budget=1e-5)
+    rounded = EC.certify_float_expr("cancel", "x", "(x + 16777216) - 16777216", (1, 2),
+                                    error_budget=1e-5)
+    assert exact.passed_budget
+    assert not rounded["passed_budget"]
+    overflow = EC.certify_float_expr("overflow", "x", "x * 65504", (1, 2), "fp16")
+    assert not overflow["all_finite_no_domain_error"]
+
+
+@pytest.mark.parametrize("dtype", ["fp32", "fp64"])
+def test_piecewise_c99(dtype):
+    result = EC.synthesize_piecewise_poly("piecewise", "exp(x)", (-1, 1), dtype=dtype)
+    assert result["epistemic_grade"] == "CERTIFIED_ARB_256B"
+    assert len(result["segments"]) == 4
+    assert result["max_abs_err_bound"] < 1e-4
+    compile(result["triton"], "<triton>", "exec")
+    verified = EC.verify_c99_kernel(result["c99"], "piecewise", "exp(x)", (-1, 1),
+                                    result["max_abs_err_bound"], dtype)
+    assert verified["num_inputs_tested"] == 4098
+    with pytest.raises(AssertionError):
+        EC.verify_c99_kernel(result["c99"], "piecewise", "exp(x)", (-1, 1), 0, dtype)
+
+
+@pytest.mark.parametrize("dtype", ["fp32", "fp64"])
+def test_range_reduced_exp_c99(dtype):
+    import math
+    result = EC.synthesize_range_reduced_exp(dtype=dtype)
+    assert 0 < result["max_relative_err_bound"] < 1e-6
+    assert math.log(2) / 2 <= result["reduced_radius_bound"] < 0.347
+    compile(result["triton"], "<triton>", "exec")
+    EC.verify_c99_kernel(result["c99"], result["name"], "exp(x)", result["domain"],
+                         result["max_abs_err_bound"], dtype)
+    # Recheck near reduction boundaries using a local absolute bound.
+    for k in (-20, 0, 20):
+        midpoint = (k + 0.5) * math.log(2)
+        domain = (midpoint - 1e-5, midpoint + 1e-5)
+        EC.verify_c99_kernel(result["c99"], result["name"], "exp(x)", domain,
+                             math.exp(domain[1]) * result["max_relative_err_bound"], dtype, 64)
+
+
+@pytest.mark.parametrize("command,dtype,grade", [
+    ("check", "fp32", "CERTIFIED_ARB_256B"),
+    ("fp-audit", "fp32", "CERTIFIED_ARB_256B"),
+    ("fp-audit", "bf16", "EXHAUSTIVE_BF16_ARB_256B"),
+    ("fp-audit", "fp16", "EXHAUSTIVE_FP16_ARB_256B"),
+])
+def test_float_cli(command, dtype, grade):
+    import json
+    output = subprocess.check_output([sys.executable, str(HERE / "eml_certify.py"),
+                                      command, "--dtype", dtype, "--target", "x",
+                                      "--approx", "x", "--domain", "1", "2",
+                                      "--ulp-budget", "2", "--json"], text=True)
+    assert json.loads(output)["epistemic_grade"] == grade

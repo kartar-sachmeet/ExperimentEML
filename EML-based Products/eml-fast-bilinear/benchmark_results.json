@@ -120,40 +120,134 @@
       "mult_depth": 1,
       "fast_ct_adds": 44,
       "fp_exact_verified": true
+    },
+    {
+      "kernel": "sym4_matmul_44mult",
+      "divisor": 1,
+      "ring_generic_div1": true,
+      "naive_ct_muls": 64,
+      "fast_ct_muls": 44,
+      "ct_mul_saving_pct": 31.25,
+      "mult_depth": 1,
+      "fast_ct_adds": 320,
+      "fp_exact_verified": true
+    },
+    {
+      "kernel": "mat333_23mult",
+      "divisor": 1,
+      "ring_generic_div1": true,
+      "naive_ct_muls": 27,
+      "fast_ct_muls": 23,
+      "ct_mul_saving_pct": 14.81,
+      "mult_depth": 1,
+      "fast_ct_adds": 98,
+      "fp_exact_verified": true
     }
   ],
   "block_matrix_64x64_benchmark": [
     {
+      "kernel": "cl20_7mult",
+      "block_size": "64x64",
+      "naive_ms": 0.569,
+      "fast_ms": 0.574,
+      "wall_clock_speedup": 0.99,
+      "commuting_block_max_err": 3.3306690738754696e-16
+    },
+    {
+      "kernel": "sym2_matmul_6mult",
+      "block_size": "64x64",
+      "naive_ms": 0.255,
+      "fast_ms": 0.343,
+      "wall_clock_speedup": 0.74,
+      "commuting_block_max_err": 2.220446049250313e-16
+    },
+    {
+      "kernel": "so3_cross_5mult",
+      "block_size": "64x64",
+      "naive_ms": 0.186,
+      "fast_ms": 0.251,
+      "wall_clock_speedup": 0.74,
+      "commuting_block_max_err": 4.440892098500626e-16
+    },
+    {
+      "kernel": "winograd_f23_4mult",
+      "block_size": "64x64",
+      "naive_ms": 0.233,
+      "fast_ms": 0.225,
+      "wall_clock_speedup": 1.03,
+      "commuting_block_max_err": 0.0
+    },
+    {
+      "kernel": "winograd_f33_5mult",
+      "block_size": "64x64",
+      "naive_ms": 0.292,
+      "fast_ms": 0.426,
+      "wall_clock_speedup": 0.69,
+      "commuting_block_max_err": 2.220446049250313e-16
+    },
+    {
+      "kernel": "rect232_matmul_11mult",
+      "block_size": "64x64",
+      "naive_ms": 0.409,
+      "fast_ms": 0.642,
+      "wall_clock_speedup": 0.64,
+      "commuting_block_max_err": 8.881784197001252e-16
+    },
+    {
       "kernel": "sym3_matmul_18mult",
       "block_size": "64x64",
-      "naive_ms": 1.168,
-      "fast_ms": 1.736,
-      "wall_clock_speedup": 0.67,
-      "commuting_block_max_err": 7.549516567451064e-15
+      "naive_ms": 0.941,
+      "fast_ms": 1.607,
+      "wall_clock_speedup": 0.59,
+      "commuting_block_max_err": 7.105427357601002e-15
     },
     {
       "kernel": "cl30_21mult",
       "block_size": "64x64",
-      "naive_ms": 2.438,
-      "fast_ms": 2.147,
-      "wall_clock_speedup": 1.14,
-      "commuting_block_max_err": 2.4424906541753444e-15
+      "naive_ms": 2.288,
+      "fast_ms": 1.912,
+      "wall_clock_speedup": 1.2,
+      "commuting_block_max_err": 4.440892098500626e-15
     },
     {
       "kernel": "dual_quat_24mult",
       "block_size": "64x64",
-      "naive_ms": 1.678,
-      "fast_ms": 1.758,
-      "wall_clock_speedup": 0.95,
+      "naive_ms": 1.598,
+      "fast_ms": 1.817,
+      "wall_clock_speedup": 0.88,
+      "commuting_block_max_err": 4.440892098500626e-16
+    },
+    {
+      "kernel": "cmat2_21mult",
+      "block_size": "64x64",
+      "naive_ms": 1.07,
+      "fast_ms": 1.394,
+      "wall_clock_speedup": 0.77,
+      "commuting_block_max_err": 6.661338147750939e-16
+    },
+    {
+      "kernel": "quat_8mult",
+      "block_size": "64x64",
+      "naive_ms": 0.545,
+      "fast_ms": 0.567,
+      "wall_clock_speedup": 0.96,
       "commuting_block_max_err": 8.881784197001252e-16
     },
     {
-      "kernel": "cl20_7mult",
+      "kernel": "sym4_matmul_44mult",
       "block_size": "64x64",
-      "naive_ms": 0.502,
-      "fast_ms": 0.47,
-      "wall_clock_speedup": 1.07,
-      "commuting_block_max_err": 2.220446049250313e-15
+      "naive_ms": 2.373,
+      "fast_ms": 3.521,
+      "wall_clock_speedup": 0.67,
+      "commuting_block_max_err": 1.5543122344752192e-15
+    },
+    {
+      "kernel": "mat333_23mult",
+      "block_size": "64x64",
+      "naive_ms": 0.892,
+      "fast_ms": 1.39,
+      "wall_clock_speedup": 0.64,
+      "commuting_block_max_err": 6.661338147750939e-16
     }
   ]
 }

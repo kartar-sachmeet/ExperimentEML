@@ -15,8 +15,8 @@ int main(void) {
 
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[4], b[4], o_fast[4], o_ref[4];
-        for (int i = 0; i < 4; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
-        for (int j = 0; j < 4; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
+        for (int i = 0; i < 4; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        for (int j = 0; j < 4; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
         cl20_7mult(a, b, o_fast);
         cl20_7mult_ref(a, b, o_ref);
         for (int k = 0; k < 4; k++) {
@@ -30,8 +30,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[3], b[3], o_fast[4], o_ref[4];
-        for (int i = 0; i < 3; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
-        for (int j = 0; j < 3; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
+        for (int i = 0; i < 3; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        for (int j = 0; j < 3; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
         sym2_matmul_6mult(a, b, o_fast);
         sym2_matmul_6mult_ref(a, b, o_ref);
         for (int k = 0; k < 4; k++) {
@@ -45,8 +45,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[3], b[3], o_fast[3], o_ref[3];
-        for (int i = 0; i < 3; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
-        for (int j = 0; j < 3; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        for (int i = 0; i < 3; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        for (int j = 0; j < 3; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
         so3_cross_5mult(a, b, o_fast);
         so3_cross_5mult_ref(a, b, o_ref);
         for (int k = 0; k < 3; k++) {
@@ -60,8 +60,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[3], b[4], o_fast[2], o_ref[2];
-        for (int i = 0; i < 3; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
-        for (int j = 0; j < 4; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
+        for (int i = 0; i < 3; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        for (int j = 0; j < 4; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
         winograd_f23_4mult(a, b, o_fast);
         winograd_f23_4mult_ref(a, b, o_ref);
         for (int k = 0; k < 2; k++) {
@@ -75,8 +75,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[3], b[5], o_fast[3], o_ref[3];
-        for (int i = 0; i < 3; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)6;
-        for (int j = 0; j < 5; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)6;
+        for (int i = 0; i < 3; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)6;
+        for (int j = 0; j < 5; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)6;
         winograd_f33_5mult(a, b, o_fast);
         winograd_f33_5mult_ref(a, b, o_ref);
         for (int k = 0; k < 3; k++) {
@@ -90,8 +90,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[6], b[6], o_fast[4], o_ref[4];
-        for (int i = 0; i < 6; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
-        for (int j = 0; j < 6; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        for (int i = 0; i < 6; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        for (int j = 0; j < 6; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
         rect232_matmul_11mult(a, b, o_fast);
         rect232_matmul_11mult_ref(a, b, o_ref);
         for (int k = 0; k < 4; k++) {
@@ -105,8 +105,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[6], b[6], o_fast[9], o_ref[9];
-        for (int i = 0; i < 6; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
-        for (int j = 0; j < 6; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)1;
+        for (int i = 0; i < 6; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        for (int j = 0; j < 6; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
         sym3_matmul_18mult(a, b, o_fast);
         sym3_matmul_18mult_ref(a, b, o_ref);
         for (int k = 0; k < 9; k++) {
@@ -120,8 +120,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[8], b[8], o_fast[8], o_ref[8];
-        for (int i = 0; i < 8; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
-        for (int j = 0; j < 8; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
+        for (int i = 0; i < 8; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        for (int j = 0; j < 8; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
         cl30_21mult(a, b, o_fast);
         cl30_21mult_ref(a, b, o_ref);
         for (int k = 0; k < 8; k++) {
@@ -135,8 +135,8 @@ int main(void) {
     }
     for (int trial = 0; trial < 2000; trial++) {
         int64_t a[8], b[8], o_fast[8], o_ref[8];
-        for (int i = 0; i < 8; i++) a[i] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
-        for (int j = 0; j < 8; j++) b[j] = ((int64_t)((rng() % 2001) - 1000)) * (int64_t)2;
+        for (int i = 0; i < 8; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        for (int j = 0; j < 8; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
         dual_quat_24mult(a, b, o_fast);
         dual_quat_24mult_ref(a, b, o_ref);
         for (int k = 0; k < 8; k++) {
@@ -147,6 +147,66 @@ int main(void) {
             }
         }
         total_checks += 8;
+    }
+    for (int trial = 0; trial < 2000; trial++) {
+        int64_t a[10], b[10], o_fast[16], o_ref[16];
+        for (int i = 0; i < 10; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        for (int j = 0; j < 10; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        sym4_matmul_44mult(a, b, o_fast);
+        sym4_matmul_44mult_ref(a, b, o_ref);
+        for (int k = 0; k < 16; k++) {
+            if (o_fast[k] != o_ref[k]) {
+                fprintf(stderr, "MISMATCH in sym4_matmul_44mult trial %d k=%d: %lld != %lld\n",
+                        trial, k, (long long)o_fast[k], (long long)o_ref[k]);
+                return 1;
+            }
+        }
+        total_checks += 16;
+    }
+    for (int trial = 0; trial < 2000; trial++) {
+        int64_t a[9], b[9], o_fast[9], o_ref[9];
+        for (int i = 0; i < 9; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        for (int j = 0; j < 9; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        mat333_23mult(a, b, o_fast);
+        mat333_23mult_ref(a, b, o_ref);
+        for (int k = 0; k < 9; k++) {
+            if (o_fast[k] != o_ref[k]) {
+                fprintf(stderr, "MISMATCH in mat333_23mult trial %d k=%d: %lld != %lld\n",
+                        trial, k, (long long)o_fast[k], (long long)o_ref[k]);
+                return 1;
+            }
+        }
+        total_checks += 9;
+    }
+    for (int trial = 0; trial < 2000; trial++) {
+        int64_t a[8], b[8], o_fast[8], o_ref[8];
+        for (int i = 0; i < 8; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        for (int j = 0; j < 8; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)1;
+        cmat2_21mult(a, b, o_fast);
+        cmat2_21mult_ref(a, b, o_ref);
+        for (int k = 0; k < 8; k++) {
+            if (o_fast[k] != o_ref[k]) {
+                fprintf(stderr, "MISMATCH in cmat2_21mult trial %d k=%d: %lld != %lld\n",
+                        trial, k, (long long)o_fast[k], (long long)o_ref[k]);
+                return 1;
+            }
+        }
+        total_checks += 8;
+    }
+    for (int trial = 0; trial < 2000; trial++) {
+        int64_t a[4], b[4], o_fast[4], o_ref[4];
+        for (int i = 0; i < 4; i++) a[i] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        for (int j = 0; j < 4; j++) b[j] = ((int64_t)(rng() % 2001) - 1000) * (int64_t)2;
+        quat_8mult(a, b, o_fast);
+        quat_8mult_ref(a, b, o_ref);
+        for (int k = 0; k < 4; k++) {
+            if (o_fast[k] != o_ref[k]) {
+                fprintf(stderr, "MISMATCH in quat_8mult trial %d k=%d: %lld != %lld\n",
+                        trial, k, (long long)o_fast[k], (long long)o_ref[k]);
+                return 1;
+            }
+        }
+        total_checks += 4;
     }
     printf("C99_VERIFY_OK total_scalar_checks=%lld\n", total_checks);
     return 0;

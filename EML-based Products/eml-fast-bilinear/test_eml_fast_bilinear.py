@@ -1,9 +1,11 @@
-"""Comprehensive pytest suite for eml-fast-bilinear (all 11 kernels: int64, float64, F_p, C99, RTL)."""
+"""Cross-check all 13 kernels in Python, C99, Verilog and BN254 R1CS."""
 from __future__ import annotations
 
+import ast
+import re
+import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -16,80 +18,165 @@ if str(HERE) not in sys.path:
 import benchmark_fhe_and_block as BF
 import eml_fast_bilinear as EFB
 import rtl_area_report as RAR
+import zk_gadgets as ZK
 
 
-def test_all_11_kernels_exact_over_integers_and_float64():
-    assert len(EFB.KERNELS) == 11
+@pytest.mark.parametrize("name", EFB.KERNELS)
+def test_int64_and_float64(name):
+    fn, ref, na, nb, no, _ = EFB.KERNELS[name]
     rng = np.random.default_rng(2026)
-    for name, (fn, ref_fn, na, nb, no, div_val) in EFB.KERNELS.items():
-        for _ in range(25):
-            a_i = [int(x) for x in rng.integers(-50, 51, size=na)]
-            b_i = [int(x) for x in rng.integers(-50, 51, size=nb)]
-            assert fn(a_i, b_i) == ref_fn(a_i, b_i), f"int64 mismatch on {name}"
+    for _ in range(25):
+        a = list(rng.integers(-50, 51, size=na, dtype=np.int64))
+        b = list(rng.integers(-50, 51, size=nb, dtype=np.int64))
+        actual = fn(a, b)
+        assert len(actual) == no and all(isinstance(x, np.int64) for x in actual)
+        assert actual == ref(a, b)
 
-            a_f = [float(x) for x in rng.standard_normal(na)]
-            b_f = [float(x) for x in rng.standard_normal(nb)]
-            out_f = fn(a_f, b_f)
-            ref_f = ref_fn(a_f, b_f)
-            assert np.allclose(out_f, ref_f, atol=1e-11), f"float64 mismatch on {name}"
+        a_f = list(rng.standard_normal(na))
+        b_f = list(rng.standard_normal(nb))
+        np.testing.assert_allclose(fn(a_f, b_f), ref(a_f, b_f), rtol=1e-12, atol=1e-11)
 
 
-def test_all_11_kernels_exact_over_finite_field_depth_1():
+@pytest.mark.parametrize("name", EFB.KERNELS)
+def test_finite_field_depth_one(name):
+    fn, ref, na, nb, no, _ = EFB.KERNELS[name]
     rng = np.random.default_rng(7)
-    for name, (fn, ref_fn, na, nb, no, div_val) in EFB.KERNELS.items():
-        a_fp = [BF.MeteredFieldElem(int(x)) for x in rng.integers(1, 100000, size=na)]
-        b_fp = [BF.MeteredFieldElem(int(x)) for x in rng.integers(1, 100000, size=nb)]
+    for _ in range(16):
+        a = [BF.MeteredFieldElem(x) for x in rng.integers(0, BF.PRIME, size=na)]
+        b = [BF.MeteredFieldElem(x) for x in rng.integers(0, BF.PRIME, size=nb)]
         BF.MeteredFieldElem.reset()
-        out_fast = fn(a_fp, b_fp, div_fn=BF._fp_div)
-        fast_muls = BF.MeteredFieldElem.ct_muls
-        depth = max(x.depth for x in out_fast)
+        actual = fn(a, b, div_fn=BF._fp_div)
+        assert BF.MeteredFieldElem.ct_muls == int(name.rsplit("_", 1)[1][:-4])
+        assert len(actual) == no and max(x.depth for x in actual) == 1
 
         BF.MeteredFieldElem.reset()
-        out_ref = ref_fn(a_fp, b_fp)
-        ref_muls = BF.MeteredFieldElem.ct_muls
-
-        assert all(x.val == y.val for x, y in zip(out_fast, out_ref)), f"F_p mismatch on {name}"
-        assert depth == 1, f"Expected depth=1 on {name}, got {depth}"
-        assert fast_muls < ref_muls, f"No mult reduction on {name}: {fast_muls} vs {ref_muls}"
+        assert [x.val for x in actual] == [x.val for x in ref(a, b)]
+        assert BF.MeteredFieldElem.ct_muls == RAR.NAIVE_MULTS[name]
 
 
-def test_c99_all_11_kernels_compile_and_verify():
-    with tempfile.TemporaryDirectory() as td:
-        td_p = Path(td)
-        # 1. Existing 90k scalar check harness
-        exe1 = td_p / "verify9"
-        subprocess.run(["gcc", "-O2", "-std=c99", str(HERE / "c99" / "verify_kernels.c"), "-o", str(exe1)], check=True)
-        out = subprocess.check_output([str(exe1)], text=True)
-        assert "C99_VERIFY_OK" in out
-
-        # 2. Verify cmat2_21mult and quat_8mult in C99 with -Wall -Wextra
-        src2 = td_p / "verify_extra.c"
-        exe2 = td_p / "verify_extra"
-        src2.write_text(
-            f'#include <stdint.h>\n#include <stdlib.h>\n#include "{HERE / "c99" / "fast_bilinear_kernels.h"}"\n'
-            'int main(void) {\n'
-            '  srand(42);\n'
-            '  for (int t = 0; t < 2000; ++t) {\n'
-            '    int64_t a8[8], b8[8], o1[8], o2[8];\n'
-            '    for (int i = 0; i < 8; ++i) { a8[i] = (rand()%41)-20; b8[i] = (rand()%41)-20; }\n'
-            '    cmat2_21mult(a8, b8, o1); cmat2_21mult_ref(a8, b8, o2);\n'
-            '    for (int i = 0; i < 8; ++i) if (o1[i] != o2[i]) return 1;\n'
-            '    int64_t q1[4], q2[4], qo1[4], qo2[4];\n'
-            '    for (int i = 0; i < 4; ++i) { q1[i] = (rand()%41)-20; q2[i] = (rand()%41)-20; }\n'
-            '    quat_8mult(q1, q2, qo1); quat_8mult_ref(q1, q2, qo2);\n'
-            '    for (int i = 0; i < 4; ++i) if (qo1[i] != qo2[i]) return 2;\n'
-            '  }\n'
-            '  return 0;\n'
-            '}\n'
-        )
-        subprocess.run(["gcc", "-O2", "-std=c99", "-Wall", "-Wextra", str(src2), "-o", str(exe2)], check=True)
-        subprocess.run([str(exe2)], check=True)
+def test_c99_all_kernels(tmp_path):
+    exe = tmp_path / "verify"
+    subprocess.run(
+        ["gcc", "-O2", "-std=c99", "-Wall", "-Wextra", "-Werror",
+         str(HERE / "c99" / "verify_kernels.c"), "-o", str(exe)],
+        check=True,
+    )
+    output = subprocess.check_output([str(exe)], text=True)
+    assert output.strip() == "C99_VERIFY_OK total_scalar_checks=164000"
 
 
-def test_rtl_all_11_verilog_modules_structural():
-    v_files = sorted(p for p in (HERE / "rtl").glob("*.v") if p.name != "tb_all_kernels.v")
-    assert len(v_files) == 11
-    for p in v_files:
-        info = RAR.analyze_rtl_file(p)
+def test_rtl_all_modules():
+    modules = {p.stem: p for p in RAR.RTL_DIR.glob("*.v") if p.stem != "tb_all_kernels"}
+    assert len(modules) == 13 and modules.keys() == EFB.KERNELS.keys() == RAR.NAIVE_MULTS.keys()
+    for name, path in modules.items():
+        info = RAR.analyze_rtl_file(path)
+        _, _, na, nb, no, _ = EFB.KERNELS[name]
+        assert (info["inputs"], info["outputs"]) == (na + nb, no)
+        assert info["rtl_dsp48_mults"] == int(name.rsplit("_", 1)[1][:-4])
         assert info["rtl_dsp48_mults"] < info["naive_dsp48_mults"]
         assert info["multiplicative_depth"] == 1
+
+
+def test_iverilog_all_modules(tmp_path):
+    if not (iverilog := shutil.which("iverilog")) or not (vvp := shutil.which("vvp")):
+        pytest.skip("Icarus Verilog and vvp are needed for live simulation")
+    exe = tmp_path / "sim"
+    subprocess.run(
+        [iverilog, "-g2001", "-s", "tb_all_kernels", "-o", str(exe),
+         *map(str, sorted(RAR.RTL_DIR.glob("*.v")))],
+        check=True,
+    )
+    output = subprocess.check_output([vvp, str(exe)], text=True)
+    assert output.splitlines()[0] == "RTL_VERIFY_OK modules=13 total_scalar_checks=1640"
+
+
+def test_bn254_r1cs():
+    report = ZK.verify_r1cs_bn254()
+    rows = report["kernels"]
+    assert report["all_passed"] and len(rows) == 13
+    assert sum(row["basis_pairs_checked"] for row in rows) == 522
+    assert sum(row["random_witnesses_checked"] for row in rows) == 416
+    assert sum(row["num_constraints"] for row in rows) == 197
+    for row in rows:
+        name = row["kernel"]
+        _, _, na, nb, _, _ = EFB.KERNELS[name]
+        form = ZK.extract_form(name)
+        system = ZK.build_r1cs(form, na, nb)
+        assert system.num_constraints == row["num_constraints"] == int(name.rsplit("_", 1)[1][:-4])
+        witness = [1] + [0] * (na + nb + system.num_constraints)
+        assert system.is_satisfied(witness)
+        witness[-1] = 1
+        assert not system.is_satisfied(witness)
+
+
+@pytest.mark.parametrize("name", EFB.KERNELS)
+def test_arb_256b_and_exact_coefficients(name):
+    flint = pytest.importorskip("flint")
+    fn, ref, na, nb, _, _ = EFB.KERNELS[name]
+    form = ZK.extract_form(name)
+    for i in range(na):
+        for j in range(nb):
+            a = [int(k == i) for k in range(na)]
+            b = [int(k == j) for k in range(nb)]
+            products = [u.get(i, 0) * v.get(j, 0) for u, v in zip(form.U, form.V, strict=True)]
+            assert [ZK._dot(w, products) for w in form.W] == [form.div * x for x in ref(a, b)]
+
+    with flint.ctx.workprec(256):
+        a = [flint.arb(i - 4) / 13 for i in range(na)]
+        b = [flint.arb(3 - j) / 17 for j in range(nb)]
+        for x, y in zip(fn(a, b), ref(a, b), strict=True):
+            diff = x - y
+            assert diff.contains(0) and abs(diff).upper() < flint.arb("1e-55")
+
+
+def test_circom_export_syntax(tmp_path):
+    source = HERE / "zk" / "circom" / "eml_fast_bilinear.circom"
+    text = source.read_text()
+    assert text == ZK.render_circom()
+    assert text.startswith("pragma circom 2.1.0;")
+    templates = dict(re.findall(r"template (\w+)\(\) \{\n(.*?)\n\}", text, re.S))
+    assert templates.keys() == EFB.KERNELS.keys()
+    for name, body in templates.items():
+        _, _, na, nb, no, div = EFB.KERNELS[name]
+        statements = iter(body.splitlines())
+        count = int(name.rsplit("_", 1)[1][:-4])
+        assert [next(statements).strip() for _ in range(4)] == [
+            f"signal input a[{na}];", f"signal input b[{nb}];",
+            f"signal output out[{no}];", f"signal m[{count}];",
+        ]
+        if div != 1:
+            assert next(statements).strip() == f"var inv_div = {pow(div, -1, ZK.BN254_SCALAR)};"
+        for target, size in (("m", count), ("out", no)):
+            for i in range(size):
+                statement = next(statements).strip()
+                prefix = f"{target}[{i}] <== "
+                assert statement.startswith(prefix) and statement.endswith(";")
+                expression = ast.parse(statement[len(prefix):-1], mode="eval").body
+                if target == "m":
+                    assert isinstance(expression, ast.BinOp) and isinstance(expression.op, ast.Mult)
+                assert not any(isinstance(node, (ast.Div, ast.FloorDiv)) for node in ast.walk(expression))
+        assert list(statements) == []
+
+    if compiler := (shutil.which("circom") or shutil.which("circom2")):
+        shutil.copyfile(source, tmp_path / source.name)
+        for name in templates:
+            (tmp_path / "main.circom").write_text(
+                f'pragma circom 2.1.0;\ninclude "{source.name}";\ncomponent main = {name}();\n'
+            )
+            result = subprocess.run([compiler, "main.circom", "--r1cs", "--O2"], cwd=tmp_path,
+                                    check=True, capture_output=True, text=True)
+            count = int(name.rsplit("_", 1)[1][:-4])
+            assert re.search(rf"^non-linear constraints: {count}$", result.stdout, re.M)
+            assert re.search(r"^linear constraints: 0$", result.stdout, re.M)
+
+
+def test_arkworks_export_syntax():
+    source = HERE / "zk" / "arkworks" / "eml_fast_bilinear.rs"
+    text = source.read_text()
+    assert text == ZK.render_arkworks()
+    assert set(re.findall(r"pub fn (\w+)<F: PrimeField>", text)) == EFB.KERNELS.keys()
+    assert text.count("linear(a, &") == text.count("linear(b, &") == 197
+
+    if rustfmt := shutil.which("rustfmt"):
+        subprocess.run([rustfmt, "--edition", "2021", "--emit", "stdout", str(source)],
+                       check=True, capture_output=True, text=True)

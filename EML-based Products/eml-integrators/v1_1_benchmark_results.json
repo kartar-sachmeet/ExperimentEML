@@ -1,0 +1,400 @@
+{
+  "epistemic_grade": "BOUNDED_FINITE_CHECK",
+  "mlip_64": [
+    {
+      "scheme": "VERLET",
+      "dt": 0.1,
+      "steps": 20,
+      "force_calls": 20,
+      "hvp_calls": 0,
+      "time_ms": 73.13995400181739,
+      "rel_rms_dE": 5.848045059069254e+25
+    },
+    {
+      "scheme": "VERLET",
+      "dt": 0.05,
+      "steps": 40,
+      "force_calls": 40,
+      "hvp_calls": 0,
+      "time_ms": 137.1793729995261,
+      "rel_rms_dE": 0.05704851619918731
+    },
+    {
+      "scheme": "VERLET",
+      "dt": 0.025,
+      "steps": 80,
+      "force_calls": 80,
+      "hvp_calls": 0,
+      "time_ms": 279.99353199993493,
+      "rel_rms_dE": 0.002954986961083619
+    },
+    {
+      "scheme": "PEFRL",
+      "dt": 0.1,
+      "steps": 20,
+      "force_calls": 80,
+      "hvp_calls": 0,
+      "time_ms": 217.46083199832356,
+      "rel_rms_dE": 0.007108280075910065
+    },
+    {
+      "scheme": "PEFRL",
+      "dt": 0.05,
+      "steps": 40,
+      "force_calls": 160,
+      "hvp_calls": 0,
+      "time_ms": 432.4477139998635,
+      "rel_rms_dE": 0.0014775492857868264
+    },
+    {
+      "scheme": "PEFRL",
+      "dt": 0.025,
+      "steps": 80,
+      "force_calls": 320,
+      "hvp_calls": 0,
+      "time_ms": 895.6276579992846,
+      "rel_rms_dE": 1.9040292559214492e-05
+    },
+    {
+      "scheme": "SUZUKI-4",
+      "dt": 0.1,
+      "steps": 20,
+      "force_calls": 100,
+      "hvp_calls": 0,
+      "time_ms": 275.8104269996693,
+      "rel_rms_dE": 0.024955098290277793
+    },
+    {
+      "scheme": "SUZUKI-4",
+      "dt": 0.05,
+      "steps": 40,
+      "force_calls": 200,
+      "hvp_calls": 0,
+      "time_ms": 541.2766119989101,
+      "rel_rms_dE": 0.005518916166131367
+    },
+    {
+      "scheme": "SUZUKI-4",
+      "dt": 0.025,
+      "steps": 80,
+      "force_calls": 400,
+      "hvp_calls": 0,
+      "time_ms": 1088.051988001098,
+      "rel_rms_dE": 5.313792479537801e-05
+    },
+    {
+      "scheme": "EML-5S",
+      "dt": 0.1,
+      "steps": 20,
+      "force_calls": 100,
+      "hvp_calls": 0,
+      "time_ms": 261.5098490023229,
+      "rel_rms_dE": 0.019801728536975146
+    },
+    {
+      "scheme": "EML-5S",
+      "dt": 0.05,
+      "steps": 40,
+      "force_calls": 200,
+      "hvp_calls": 0,
+      "time_ms": 529.0657629993802,
+      "rel_rms_dE": 0.00019246378445195533
+    },
+    {
+      "scheme": "EML-5S",
+      "dt": 0.025,
+      "steps": 80,
+      "force_calls": 400,
+      "hvp_calls": 0,
+      "time_ms": 1087.9208959995594,
+      "rel_rms_dE": 6.69289628613412e-06
+    },
+    {
+      "scheme": "FG-4A-AUTODIFF",
+      "dt": 0.1,
+      "steps": 20,
+      "force_calls": 41,
+      "hvp_calls": 20,
+      "time_ms": 194.31299099960597,
+      "rel_rms_dE": 0.2650190522433657
+    },
+    {
+      "scheme": "FG-4A-AUTODIFF",
+      "dt": 0.05,
+      "steps": 40,
+      "force_calls": 81,
+      "hvp_calls": 40,
+      "time_ms": 389.76344500042615,
+      "rel_rms_dE": 0.0010456400270087952
+    },
+    {
+      "scheme": "FG-4A-AUTODIFF",
+      "dt": 0.025,
+      "steps": 80,
+      "force_calls": 161,
+      "hvp_calls": 80,
+      "time_ms": 772.0533970023098,
+      "rel_rms_dE": 2.2936159388016188e-05
+    }
+  ],
+  "stiff_hmc": [
+    {
+      "target": "rosenbrock_2d",
+      "scheme": "VERLET",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.98125,
+      "mean_abs_dH": 0.022483671954943014,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 0.20124854461990405,
+      "coordinate_ess": [
+        12.63075410170258,
+        10.625923155930934
+      ]
+    },
+    {
+      "target": "rosenbrock_2d",
+      "scheme": "PEFRL",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.8875,
+      "mean_abs_dH": 0.5431719427274232,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 0.11312602881474729,
+      "coordinate_ess": [
+        7.37995360436995,
+        5.973054321418656
+      ]
+    },
+    {
+      "target": "rosenbrock_2d",
+      "scheme": "SUZUKI-4",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.9033333333333333,
+      "mean_abs_dH": 4.3813309381848694e+114,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 0.7242115670751811,
+      "coordinate_ess": [
+        43.060603826529295,
+        38.23837074156956
+      ]
+    },
+    {
+      "target": "rosenbrock_2d",
+      "scheme": "EML-4S",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.8516666666666667,
+      "mean_abs_dH": 75.81664774405598,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 0.09006659591923157,
+      "coordinate_ess": [
+        5.508815716561785,
+        4.7555162645354265
+      ]
+    },
+    {
+      "target": "rosenbrock_2d",
+      "scheme": "EML-RKN-4S",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.9445833333333333,
+      "mean_abs_dH": 0.36517476028488416,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 0.2007618278853857,
+      "coordinate_ess": [
+        15.529813082041098,
+        10.600224512348367
+      ]
+    },
+    {
+      "target": "rosenbrock_2d",
+      "scheme": "EML-5S",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.9716666666666667,
+      "mean_abs_dH": 8.461172580859968,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 0.2010356859091221,
+      "coordinate_ess": [
+        14.655772970373098,
+        10.614684216001647
+      ]
+    },
+    {
+      "target": "anisotropic_gaussian_10d",
+      "scheme": "VERLET",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.9879166666666667,
+      "mean_abs_dH": 0.024828374113843345,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 9.561237164872376,
+      "coordinate_ess": [
+        533.6546230700646,
+        774.3868140753207,
+        1533.7559007871223,
+        2400.0,
+        2400.0,
+        2400.0,
+        2400.0,
+        1798.6499062230566,
+        504.83332230526145,
+        2400.0
+      ]
+    },
+    {
+      "target": "anisotropic_gaussian_10d",
+      "scheme": "PEFRL",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.99375,
+      "mean_abs_dH": 0.012791766268112431,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 9.306084456194831,
+      "coordinate_ess": [
+        530.6910255481971,
+        789.286896420364,
+        1553.2345610116245,
+        2400.0,
+        2400.0,
+        2400.0,
+        2400.0,
+        1856.621583284656,
+        491.3612592870871,
+        2400.0
+      ]
+    },
+    {
+      "target": "anisotropic_gaussian_10d",
+      "scheme": "SUZUKI-4",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.94,
+      "mean_abs_dH": 0.12420313773119654,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 8.691910366920224,
+      "coordinate_ess": [
+        510.4658977025208,
+        696.3471866754442,
+        1362.5695412507334,
+        2400.0,
+        2400.0,
+        2400.0,
+        2400.0,
+        1814.4433599349215,
+        458.93286737338786,
+        2183.650207624622
+      ]
+    },
+    {
+      "target": "anisotropic_gaussian_10d",
+      "scheme": "EML-4S",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.9941666666666666,
+      "mean_abs_dH": 0.012023545911353718,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 9.315704222431455,
+      "coordinate_ess": [
+        530.5369864866561,
+        783.7077894754884,
+        1560.8651638117246,
+        2400.0,
+        2400.0,
+        2400.0,
+        2400.0,
+        1857.609320987791,
+        491.8691829443808,
+        2400.0
+      ]
+    },
+    {
+      "target": "anisotropic_gaussian_10d",
+      "scheme": "EML-RKN-4S",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.9933333333333333,
+      "mean_abs_dH": 0.013898250556746004,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 9.308912569451907,
+      "coordinate_ess": [
+        530.70617273087,
+        790.4254324186509,
+        1553.329436539553,
+        2400.0,
+        2400.0,
+        2400.0,
+        2400.0,
+        1849.0405350178503,
+        491.5105836670607,
+        2400.0
+      ]
+    },
+    {
+      "target": "anisotropic_gaussian_10d",
+      "scheme": "EML-5S",
+      "draws": 2400,
+      "warmup": 400,
+      "gradient_calls": 52800,
+      "accept_rate": 0.995,
+      "mean_abs_dH": 0.01035438542236035,
+      "nonfinite_dH_count": 0,
+      "ess_per_1000_grad_evals": 9.879604404755217,
+      "coordinate_ess": [
+        533.0091112807945,
+        779.2354540108387,
+        1560.3686737488465,
+        2400.0,
+        2400.0,
+        2400.0,
+        2400.0,
+        1856.8444919451586,
+        521.6431125710754,
+        2400.0
+      ]
+    }
+  ],
+  "quantum_trotter": [
+    {
+      "model": "tfim_8q_2x4",
+      "scheme": "SUZUKI-4",
+      "dt": 0.25,
+      "layers": 11,
+      "spectral_norm_err": 0.003993457047024083
+    },
+    {
+      "model": "tfim_8q_2x4",
+      "scheme": "EML-5S",
+      "dt": 0.25,
+      "layers": 11,
+      "spectral_norm_err": 0.0004518571557694495
+    },
+    {
+      "model": "heisenberg_6q_open",
+      "scheme": "SUZUKI-4",
+      "dt": 0.25,
+      "layers": 11,
+      "spectral_norm_err": 0.0033579277230255883
+    },
+    {
+      "model": "heisenberg_6q_open",
+      "scheme": "EML-5S",
+      "dt": 0.25,
+      "layers": 11,
+      "spectral_norm_err": 0.0010442632598019874
+    }
+  ]
+}

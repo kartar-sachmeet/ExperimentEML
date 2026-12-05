@@ -1,14 +1,14 @@
-# `eml-integrators` — Drop-In Certified Symplectic & Quantum Trotter Integrators
+# eml-integrators 1.1.0
 
-**Epistemic Grade (`TRUST_BOUNDARY.md`):** `CERTIFIED_ARB_256B` (universal free-algebra BCH order cancellation verified to `< 1e-64` in 256-bit `python-flint` Arb; `EML-4S` closed to exact Cardano radicals).
+The legacy benchmark records the `CERTIFIED_ARB_256B` RKN-4S order-condition residual at the evaluated coefficient enclosure. The float64 BCH checks and the v1.1.0 benchmark results are `BOUNDED_FINITE_CHECK` evidence for the tested schemes and inputs.
 
-Zero-dependency Python/NumPy (`eml_integrators.py`) and header-only C99/C++ (`eml_integrators.h`) drop-in operator-splitting integrators for:
+Python with optional NumPy (`eml_integrators.py`) and header-only C99/C++ (`eml_integrators.h`) drop-in operator-splitting integrators for:
 - **Hamiltonian Monte Carlo (HMC)** (Stan/PyMC/BlackJAX-style leapfrog replacement)
 - **N-Body Orbital Mechanics & Molecular Dynamics**
 - **Quantum Hamiltonian Simulation** (2D TFIM / Hubbard Trotterization)
 
-## Verified Real-World Benchmarks (Equal Force / Gradient / Stage Cost)
-Reproduce with: `python benchmark_real_world.py` (see `benchmark_results.json`).
+## Legacy benchmark results
+Run `python benchmark_real_world.py` to reproduce [the legacy results](benchmark_results.json). HMC uses 18 gradient stages for Yoshida-4 and 20 for the other listed HMC schemes, excluding endpoint evaluations.
 
 | Scheme | Order / Stages | Kepler $e=0.6$ (12k force evals, max $\|\Delta E/E_0\|$) | 20D Gaussian HMC (20 grad evals/traj, accept / mean $\|\Delta H\|$) | 8q 2D TFIM ($dt=0.25$, $\|U - U_{\text{exact}}\|_2$) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -43,3 +43,72 @@ U = trotter_step_matrix(H_a, H_b, dt=0.25, scheme="EML-5S")
 #include "eml_integrators.h"
 eml_symplectic_step(q, p, grad_buf, dim, dt, inv_mass, my_grad_v, ctx, &EML_SCHEME_RKN_4S);
 ```
+
+## PyTorch molecular dynamics
+
+Install the Python modules with `pip install .`, or use `pip install '.[torch,ase]'` for Torch and ASE. The Torch functions take a callable that maps positions to a scalar potential energy. Inverse mass can be a scalar or a diagonal array broadcastable to the shape of the positions. The steps return numerical states without retaining an autograd trajectory.
+
+```python
+from mlip_integrator import (
+    EMLMolecularDynamics, FG4AMolecularDynamics,
+    fg4a_step_torch, symplectic_step_torch,
+)
+
+q_next, p_next = symplectic_step_torch(q, p, energy_fn, dt, scheme="EML-5S")
+q_next, p_next = fg4a_step_torch(q, p, energy_fn, dt)
+EMLMolecularDynamics(atoms, timestep=dt).run(100)
+FG4AMolecularDynamics(atoms, timestep=dt, energy_fn=energy_fn).run(100)
+```
+
+The drivers accept unconstrained ASE-style atoms. EML uses calculator forces. FG-4A takes a Torch energy callable that must support second derivatives and use the same units as the atoms. A standalone FG-4A step evaluates three forces and one HVP. A continuous run of `n` steps evaluates `2n+1` forces and `n` HVPs by reusing each endpoint force as the next initial force.
+
+Run `python benchmark_mlip_and_hmc.py` with NumPy, SciPy, and Torch to reproduce [the v1.1.0 results](v1_1_benchmark_results.json). The MLIP fixture uses a seeded, untrained radial neural potential with a smooth cutoff and 64 particles in a periodic 3D box. Runs cover total simulated time 2 at step sizes 0.1, 0.05, and 0.025. Energy samples are taken every step. Wall times include these samples, and the force counts exclude them.
+
+| Scheme at `dt=0.025` | Force calls | HVPs | Relative RMS energy error |
+| --- | ---: | ---: | ---: |
+| Verlet | 80 | 0 | 2.955e-3 |
+| PEFRL | 320 | 0 | 1.904e-5 |
+| Suzuki-4 | 400 | 0 | 5.314e-5 |
+| EML-5S | 400 | 0 | 6.693e-6 |
+| FG-4A autodiff | 161 | 80 | 2.294e-5 |
+
+EML-5S had the smallest energy error at `dt=0.025`. FG-4A used fewer forces and incurred the cost of 80 HVPs. Verlet was unstable at `dt=0.1` on this fixture.
+
+## Stiff HMC
+
+Each row uses a seeded chain of 2,400 draws after 400 warm-up transitions. Each proposal uses 20 integration gradients and two endpoint gradients. ESS uses the minimum across coordinates, including rejected states, with Geyer's initial-positive, initial-monotone autocorrelation estimate.
+
+| Scheme | Rosenbrock accept rate | Mean abs. ΔH | ESS / 1k grads | Gaussian accept rate | Mean abs. ΔH | ESS / 1k grads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Verlet | 98.125% | 0.02248 | 0.20125 | 98.792% | 0.02483 | 9.56124 |
+| PEFRL | 88.750% | 0.54317 | 0.11313 | 99.375% | 0.01279 | 9.30608 |
+| Suzuki-4 | 90.333% | 4.381e114 | 0.72421 | 94.000% | 0.12420 | 8.69191 |
+| EML-4S | 85.167% | 75.81665 | 0.09007 | 99.417% | 0.01202 | 9.31570 |
+| EML-RKN-4S | 94.458% | 0.36517 | 0.20076 | 99.333% | 0.01390 | 9.30891 |
+| EML-5S | 97.167% | 8.46117 | 0.20104 | 99.500% | 0.01035 | 9.87960 |
+
+The Gaussian precision has condition number 100. The Rosenbrock result has low ESS across all six schemes. Suzuki-4 had the highest measured ESS on that chain and an extreme proposal energy error, while EML-5S had the highest measured ESS on the Gaussian.
+
+## Quantum product formulas
+
+`trotter_schedule("EML-5S", dt, reps=2)` returns the ordered A/B layers for total time `dt`. Each repetition advances by `dt / reps`, and adjacent A layers are merged.
+
+```python
+from qiskit.circuit.library import PauliEvolutionGate
+from trotter_adapters import PennyLaneEMLTrotter, QiskitEMLProductFormula
+
+# A and B are SparsePauliOp blocks whose terms commute within each block.
+gate = PauliEvolutionGate([A, B], time=dt, synthesis=QiskitEMLProductFormula(reps=2))
+
+# h_a and h_b are PennyLane operators. Use -dt for exp(-i dt H).
+operation = PennyLaneEMLTrotter(reps=2)(h_a, h_b, -dt)
+```
+
+Each SDK is imported when its adapter is used. Qiskit uses the negative-sign time convention. PennyLane uses the positive-sign convention. [PauliEvolutionGate](https://github.com/qiskit/qiskit/blob/main/qiskit/circuit/library/pauli_evolution.py), [TrotterProduct](https://docs.pennylane.ai/en/stable/code/api/pennylane.TrotterProduct.html)
+
+| Model at `dt=0.25` | Suzuki-4 spectral error | EML-5S spectral error |
+| --- | ---: | ---: |
+| 8-qubit 2×4 transverse-field Ising model | 3.993457e-3 | 4.518572e-4 |
+| 6-qubit open Heisenberg chain, even/odd bond blocks | 3.357928e-3 | 1.044263e-3 |
+
+Both schemes use 11 layers per single step. The benchmark computes the spectral norm of the difference from a float64 matrix exponential of the full Hamiltonian.

@@ -119,8 +119,9 @@ def main() -> None:
         out_ref = ref_fn(a_fp, b_fp)
         ref_muls, ref_adds = MeteredFieldElem.ct_muls, MeteredFieldElem.ct_adds
 
-        exact_match = all(x.val == y.val for x, y in zip(out_fast, out_ref))
+        exact_match = [x.val for x in out_fast] == [x.val for x in out_ref]
         assert exact_match, f"Mismatch on {name}"
+        assert fast_depth == 1 and fast_muls < ref_muls, name
 
         saving = round(100.0 * (1.0 - fast_muls / ref_muls), 2)
         fhe_rows.append({
@@ -135,16 +136,13 @@ def main() -> None:
             "fp_exact_verified": exact_match,
         })
 
-    # Block-Matrix wall-clock benchmark on the 3 biggest kernels (64x64 blocks)
+    # Block-matrix wall-clock benchmark for the full catalog (64x64 blocks)
     block_rows = []
     block_n = 64
     repeats = 12
-    for name in ("sym3_matmul_18mult", "cl30_21mult", "dual_quat_24mult", "cl20_7mult"):
-        fn, ref_fn, na, nb, no, div_val = EFB.KERNELS[name]
+    for name, (fn, ref_fn, na, nb, no, div_val) in EFB.KERNELS.items():
         a_blk = [MatElem(rng.standard_normal((block_n, block_n))) for _ in range(na)]
         b_blk = [MatElem(rng.standard_normal((block_n, block_n))) for _ in range(nb)]
-        # Verify numerical parity (note: for non-commutative block matrices, only commutative algebras
-        # or symmetric commuting blocks match identically; use commuting diagonalizable blocks to check parity)
         t0 = time.perf_counter()
         for _ in range(repeats):
             out_r = ref_fn(a_blk, b_blk)
@@ -153,7 +151,8 @@ def main() -> None:
         for _ in range(repeats):
             out_f = fn(a_blk, b_blk)
         t_fast = (time.perf_counter() - t0) / repeats
-        # Parity check on scalar-multiple commuting matrices (exact in any commutative ring)
+        assert all(np.allclose(x.arr, y.arr, atol=1e-11) for x, y in zip(out_f, out_r)), name
+        # Check commuting scalar multiples of the identity independently.
         a_comm = [MatElem(float(rng.standard_normal()) * np.eye(4)) for _ in range(na)]
         b_comm = [MatElem(float(rng.standard_normal()) * np.eye(4)) for _ in range(nb)]
         max_diff = max(
