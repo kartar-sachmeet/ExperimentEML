@@ -1,0 +1,1225 @@
+{
+  "experiment": "exp31_dales_zelazko",
+  "target_conjecture": "Dales-Zelazko Conjecture (2012) & Kania's bet on weighted l^1(G, omega) over the Grigorchuk group G",
+  "epistemic_grades": {
+    "torsion_weight_rigidity": "PROVED_LEAN4",
+    "augmentation_ideal_group_ring_fg": "PROVED_LEAN4",
+    "radial_weight_augmentation_dichotomy": "PROVED_LEAN4",
+    "subexponential_weights_killed": "PROVED_LEAN4",
+    "exponential_weights_I0_fg": "PROVED_LEAN4",
+    "grigorchuk_growth_and_quotient_omt": "CERTIFIED_EXACT_COMPUTATION",
+    "finite_codim_ideals_fg_for_exp_weight": "ANALYTIC_OBSTRUCTION_OR_REDUCTION",
+    "infinite_codim_maximal_ideals_exist": "ANALYTIC_OBSTRUCTION_OR_REDUCTION",
+    "full_dales_zelazko_for_l1_G_exp_weight": "OPEN_FRONTIER"
+  },
+  "basic_grigorchuk_orders": {
+    "a": 2,
+    "b": 2,
+    "c": 2,
+    "d": 2,
+    "ad": 4,
+    "ac": 8,
+    "ab": 16,
+    "abacad": 16,
+    "abac": 8
+  },
+  "grigorchuk_cayley_growth": {
+    "max_radius": 24,
+    "sphere_sizes": [
+      1,
+      4,
+      6,
+      12,
+      17,
+      28,
+      40,
+      68,
+      95,
+      156,
+      216,
+      356,
+      488,
+      772,
+      1054,
+      1660,
+      2240,
+      3448,
+      4642,
+      7128,
+      9518,
+      14392,
+      19186,
+      28984,
+      38237
+    ],
+    "ball_sizes": [
+      1,
+      5,
+      11,
+      23,
+      40,
+      68,
+      108,
+      176,
+      271,
+      427,
+      643,
+      999,
+      1487,
+      2259,
+      3313,
+      4973,
+      7213,
+      10661,
+      15303,
+      22431,
+      31949,
+      46341,
+      65527,
+      94511,
+      132748
+    ],
+    "ball_growth_ratios": [
+      5.0,
+      2.2,
+      2.090909,
+      1.73913,
+      1.7,
+      1.588235,
+      1.62963,
+      1.539773,
+      1.575646,
+      1.505855,
+      1.553655,
+      1.488488,
+      1.519166,
+      1.466578,
+      1.501056,
+      1.450432,
+      1.478026,
+      1.435419,
+      1.465791,
+      1.424323,
+      1.450468,
+      1.414018,
+      1.442321,
+      1.404577
+    ],
+    "sphere_growth_ratios": [
+      4.0,
+      1.5,
+      2.0,
+      1.416667,
+      1.647059,
+      1.428571,
+      1.7,
+      1.397059,
+      1.642105,
+      1.384615,
+      1.648148,
+      1.370787,
+      1.581967,
+      1.365285,
+      1.574953,
+      1.349398,
+      1.539286,
+      1.346288,
+      1.535545,
+      1.335297,
+      1.512082,
+      1.333102,
+      1.510685,
+      1.319245
+    ],
+    "max_element_order_on_sphere": [
+      1,
+      2,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      32,
+      32,
+      16,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "elapsed_sec": 1.248,
+    "cache_size": 382161,
+    "ball_nth_roots": [
+      5.0,
+      3.316625,
+      2.843867,
+      2.514867,
+      2.325422,
+      2.182247,
+      2.093088,
+      2.014286,
+      1.960062,
+      1.909067,
+      1.873647,
+      1.838058,
+      1.811313,
+      1.784204,
+      1.763767,
+      1.742337,
+      1.725557,
+      1.707999,
+      1.694307,
+      1.679666,
+      1.667972,
+      1.655496,
+      1.645604,
+      1.634781
+    ]
+  },
+  "reciprocal_exp_weight_partial_sums_B24": {
+    "c=0.25": 851.865774,
+    "c=0.5": 31.824566,
+    "c=1.0": 4.615707
+  },
+  "level_stabilizer_quotients": {
+    "Q_1": {
+      "level": 1,
+      "order": 2,
+      "log2_order": 1,
+      "diameter": 1,
+      "spheres": [
+        1,
+        1
+      ],
+      "max_element_order": 2,
+      "abelianization_order": 2
+    },
+    "Q_2": {
+      "level": 2,
+      "order": 8,
+      "log2_order": 3,
+      "diameter": 4,
+      "spheres": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "max_element_order": 4,
+      "abelianization_order": 4
+    },
+    "Q_3": {
+      "level": 3,
+      "order": 128,
+      "log2_order": 7,
+      "diameter": 8,
+      "spheres": [
+        1,
+        4,
+        6,
+        12,
+        16,
+        20,
+        24,
+        28,
+        17
+      ],
+      "max_element_order": 8,
+      "abelianization_order": 8
+    },
+    "Q_4": {
+      "level": 4,
+      "order": 4096,
+      "log2_order": 12,
+      "diameter": 24,
+      "spheres": [
+        1,
+        4,
+        6,
+        12,
+        17,
+        28,
+        40,
+        68,
+        92,
+        132,
+        168,
+        236,
+        291,
+        356,
+        436,
+        556,
+        493,
+        308,
+        282,
+        268,
+        182,
+        60,
+        35,
+        20,
+        5
+      ],
+      "max_element_order": 8,
+      "abelianization_order": 8
+    }
+  },
+  "omt_surjectivity_constants": {
+    "unweighted_1": {
+      "Q_1": {
+        "origin_dipole_max": 0.5,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.5,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.0,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 2.0,
+        "l2_sigma_min_on_I0": 2.0,
+        "l2_surjectivity_const": 0.5,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 0.0
+      },
+      "Q_2": {
+        "origin_dipole_max": 2.0,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 2.0,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 4.0,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 3.464101615137755,
+        "l2_sigma_min_on_I0": 1.2360679774997894,
+        "l2_surjectivity_const": 0.8090169943749477,
+        "l2_condition_number": 2.802517076888148,
+        "l2_zero_check": 2.5177834349754565e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 4.0,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 4.0,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 8.0,
+        "best_pair_lens": [
+          0,
+          8
+        ],
+        "l2_sigma_max": 3.4641016151377557,
+        "l2_sigma_min_on_I0": 0.6357158926252927,
+        "l2_surjectivity_const": 1.5730297316783075,
+        "l2_condition_number": 5.449134834166536,
+        "l2_zero_check": 5.572482583649432e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 12.0,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 12.0,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 24.0,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    },
+    "poly_p1": {
+      "Q_1": {
+        "origin_dipole_max": 0.3333333333333333,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.3333333333333333,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.5,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 2.5000000000000004,
+        "l2_sigma_min_on_I0": 2.5000000000000004,
+        "l2_surjectivity_const": 0.3999999999999999,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 0.0
+      },
+      "Q_2": {
+        "origin_dipole_max": 1.6666666666666667,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 1.6666666666666667,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 2.0,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 3.8583205947394017,
+        "l2_sigma_min_on_I0": 1.287417000663588,
+        "l2_surjectivity_const": 0.7767491026486045,
+        "l2_condition_number": 2.9969470596944605,
+        "l2_zero_check": 2.9918390672052807e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 3.6,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 3.6,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 4.0,
+        "best_pair_lens": [
+          0,
+          8
+        ],
+        "l2_sigma_max": 3.6883003437201123,
+        "l2_sigma_min_on_I0": 0.5479678337421311,
+        "l2_surjectivity_const": 1.8249246368548546,
+        "l2_condition_number": 6.7308701653750616,
+        "l2_zero_check": 4.449588005752432e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 11.538461538461538,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 11.538461538461538,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 12.0,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    },
+    "poly_p2": {
+      "Q_1": {
+        "origin_dipole_max": 0.2,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.2,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.25,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 4.250000000000001,
+        "l2_sigma_min_on_I0": 4.250000000000001,
+        "l2_surjectivity_const": 0.23529411764705876,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 0.0
+      },
+      "Q_2": {
+        "origin_dipole_max": 1.1538461538461537,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 1.1538461538461537,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.2,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 6.13356393747754,
+        "l2_sigma_min_on_I0": 1.7332617253996536,
+        "l2_surjectivity_const": 0.5769469119093489,
+        "l2_condition_number": 3.538740772726213,
+        "l2_zero_check": 1.7719045767029495e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 2.4878048780487805,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 2.4878048780487805,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 2.5185185185185186,
+        "best_pair_lens": [
+          0,
+          8
+        ],
+        "l2_sigma_max": 4.972141075433597,
+        "l2_sigma_min_on_I0": 0.6422100873742614,
+        "l2_surjectivity_const": 1.5571228475849663,
+        "l2_condition_number": 7.742234469973339,
+        "l2_zero_check": 3.2118491804700293e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 7.827476038338658,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 7.827476038338658,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 7.84,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    },
+    "stretched_exp_c05_b05": {
+      "Q_1": {
+        "origin_dipole_max": 0.3775406687981454,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.3775406687981454,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.6065306597126334,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 2.255251930412762,
+        "l2_sigma_min_on_I0": 2.255251930412762,
+        "l2_surjectivity_const": 0.4434094419850369,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 1.1515136047648324e-16
+      },
+      "Q_2": {
+        "origin_dipole_max": 1.8971878015247825,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 1.8971878015247825,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 2.595124189746997,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 3.61787211656603,
+        "l2_sigma_min_on_I0": 1.1882634819281208,
+        "l2_surjectivity_const": 0.8415641944809771,
+        "l2_condition_number": 3.0446716335130786,
+        "l2_zero_check": 2.77742820848154e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 3.909234481754258,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 3.909234481754258,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 4.859634803095981,
+        "best_pair_lens": [
+          0,
+          8
+        ],
+        "l2_sigma_max": 3.5594131613264315,
+        "l2_sigma_min_on_I0": 0.5826530706614926,
+        "l2_surjectivity_const": 1.716287187613529,
+        "l2_condition_number": 6.108975204207522,
+        "l2_zero_check": 4.1678749074840405e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 10.88438881457271,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 10.88438881457271,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 11.824121145124675,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    },
+    "stretched_exp_c10_b075": {
+      "Q_1": {
+        "origin_dipole_max": 0.2689414213699951,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.2689414213699951,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.36787944117144233,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 3.086161269630487,
+        "l2_sigma_min_on_I0": 3.086161269630487,
+        "l2_surjectivity_const": 0.3240271368319428,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 3.83313116482786e-17
+      },
+      "Q_2": {
+        "origin_dipole_max": 1.0528215068763644,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 1.0528215068763644,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.1150493080367756,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 4.575287455389879,
+        "l2_sigma_min_on_I0": 1.7268101263329494,
+        "l2_surjectivity_const": 0.5791024645677739,
+        "l2_condition_number": 2.649560241522298,
+        "l2_zero_check": 1.9532326352617156e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 1.5701537910111016,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 1.5747893076001578,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.5836458378607055,
+        "best_pair_lens": [
+          8,
+          8
+        ],
+        "l2_sigma_max": 4.080352619347724,
+        "l2_sigma_min_on_I0": 0.8547903945539287,
+        "l2_surjectivity_const": 1.1698774417345303,
+        "l2_condition_number": 4.7735124836973055,
+        "l2_zero_check": 2.2195505567668707e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 2.381776488469431,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 2.381776488469431,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 2.3818230201390396,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    },
+    "radial_growth_gamma": {
+      "Q_1": {
+        "origin_dipole_max": 0.16666666666666666,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.16666666666666666,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.2,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 5.2,
+        "l2_sigma_min_on_I0": 5.2,
+        "l2_surjectivity_const": 0.1923076923076923,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 0.0
+      },
+      "Q_2": {
+        "origin_dipole_max": 0.975609756097561,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 0.975609756097561,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.0,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 7.447515893677142,
+        "l2_sigma_min_on_I0": 1.9430479869441746,
+        "l2_surjectivity_const": 0.5146553284938149,
+        "l2_condition_number": 3.832903738723317,
+        "l2_zero_check": 1.8595835285753887e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 1.588235294117647,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 1.5904059040590406,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.5940959409594095,
+        "best_pair_lens": [
+          8,
+          8
+        ],
+        "l2_sigma_max": 5.788768505849295,
+        "l2_sigma_min_on_I0": 0.8604497362030671,
+        "l2_surjectivity_const": 1.162182935185419,
+        "l2_condition_number": 6.727607973236846,
+        "l2_zero_check": 9.500419672104106e-17
+      },
+      "Q_4": {
+        "origin_dipole_max": 2.3257425667989966,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 2.3257425667989966,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 2.3257600867809685,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    },
+    "exp_c025": {
+      "Q_1": {
+        "origin_dipole_max": 0.43782349911420193,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.43782349911420193,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.7788007830714049,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 2.0628261997591464,
+        "l2_sigma_min_on_I0": 2.0628261997591464,
+        "l2_surjectivity_const": 0.48477181457010726,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 0.0
+      },
+      "Q_2": {
+        "origin_dipole_max": 1.6270274775023494,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 1.6270274775023494,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 2.2255774366964953,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 3.5729197851670684,
+        "l2_sigma_min_on_I0": 1.3194381782832063,
+        "l2_surjectivity_const": 0.7578983361699865,
+        "l2_condition_number": 2.7079099604469468,
+        "l2_zero_check": 1.4190865398476904e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 2.6814295876663183,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 2.90898633715556,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 3.044321620392173,
+        "best_pair_lens": [
+          7,
+          7
+        ],
+        "l2_sigma_max": 3.670285136800523,
+        "l2_sigma_min_on_I0": 0.6372393679261444,
+        "l2_surjectivity_const": 1.5692690224937567,
+        "l2_condition_number": 5.759664768900321,
+        "l2_zero_check": 5.584802067246583e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 3.5034003832857574,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 3.508212196209653,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 3.5120844446115607,
+        "best_pair_lens": [
+          23,
+          22
+        ]
+      }
+    },
+    "exp_c050": {
+      "Q_1": {
+        "origin_dipole_max": 0.3775406687981454,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.3775406687981454,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.6065306597126334,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 2.255251930412762,
+        "l2_sigma_min_on_I0": 2.255251930412762,
+        "l2_surjectivity_const": 0.4434094419850369,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 1.1515136047648324e-16
+      },
+      "Q_2": {
+        "origin_dipole_max": 1.1739928847004188,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 1.1739928847004188,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.332875544269118,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 3.906210927342694,
+        "l2_sigma_min_on_I0": 1.5656374554993127,
+        "l2_surjectivity_const": 0.6387174735041583,
+        "l2_condition_number": 2.4949651744866608,
+        "l2_zero_check": 3.696476938603759e-17
+      },
+      "Q_3": {
+        "origin_dipole_max": 1.4860428100891412,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 1.5023408974390857,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 1.5132606335719336,
+        "best_pair_lens": [
+          7,
+          8
+        ],
+        "l2_sigma_max": 4.05197067896158,
+        "l2_sigma_min_on_I0": 0.8390591855138018,
+        "l2_surjectivity_const": 1.1918110393936578,
+        "l2_condition_number": 4.829183386485826,
+        "l2_zero_check": 4.48661545238555e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 1.5414751401192155,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 1.5414784670574613,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 1.5414846112698137,
+        "best_pair_lens": [
+          23,
+          23
+        ]
+      }
+    },
+    "exp_c100": {
+      "Q_1": {
+        "origin_dipole_max": 0.2689414213699951,
+        "origin_argmax_len": 1,
+        "global_omt_constant": 0.2689414213699951,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.36787944117144233,
+        "best_pair_lens": [
+          0,
+          1
+        ],
+        "l2_sigma_max": 3.086161269630487,
+        "l2_sigma_min_on_I0": 3.086161269630487,
+        "l2_surjectivity_const": 0.3240271368319428,
+        "l2_condition_number": 1.0,
+        "l2_zero_check": 3.83313116482786e-17
+      },
+      "Q_2": {
+        "origin_dipole_max": 0.5610415963837297,
+        "origin_argmax_len": 4,
+        "global_omt_constant": 0.5610415963837297,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.5713174316646531,
+        "best_pair_lens": [
+          0,
+          4
+        ],
+        "l2_sigma_max": 5.345388119351277,
+        "l2_sigma_min_on_I0": 2.5476824789980754,
+        "l2_surjectivity_const": 0.39251359156548776,
+        "l2_condition_number": 2.098137489038058,
+        "l2_zero_check": 2.0902656665191656e-16
+      },
+      "Q_3": {
+        "origin_dipole_max": 0.5815863749401722,
+        "origin_argmax_len": 8,
+        "global_omt_constant": 0.5816912556378973,
+        "global_exact_all_pairs": true,
+        "origin_triangle_upper_bound": 0.5817814754338619,
+        "best_pair_lens": [
+          7,
+          8
+        ],
+        "l2_sigma_max": 5.497544898746152,
+        "l2_sigma_min_on_I0": 1.7585744698893164,
+        "l2_surjectivity_const": 0.5686423959418332,
+        "l2_condition_number": 3.126137103020814,
+        "l2_zero_check": 1.2677000148951268e-16
+      },
+      "Q_4": {
+        "origin_dipole_max": 0.5819767068253857,
+        "origin_argmax_len": 24,
+        "global_omt_constant": 0.5819767068253857,
+        "global_exact_all_pairs": false,
+        "origin_triangle_upper_bound": 0.581976706847356,
+        "best_pair_lens": [
+          0,
+          24
+        ]
+      }
+    }
+  },
+  "lp_vs_dijkstra_crosschecks": [
+    {
+      "quotient": "Q_2",
+      "weight": "unweighted_1",
+      "far_vertex_len": 4,
+      "lp_dipole_cost": 4.0,
+      "lp_ratio": 2.0,
+      "dijkstra_origin_max_ratio": 2.0,
+      "abs_diff": 0.0
+    },
+    {
+      "quotient": "Q_2",
+      "weight": "poly_p1",
+      "far_vertex_len": 4,
+      "lp_dipole_cost": 10.0,
+      "lp_ratio": 1.666666667,
+      "dijkstra_origin_max_ratio": 1.666666667,
+      "abs_diff": 0.0
+    },
+    {
+      "quotient": "Q_2",
+      "weight": "stretched_exp_c05_b05",
+      "far_vertex_len": 4,
+      "lp_dipole_cost": 7.054278928,
+      "lp_ratio": 1.897187802,
+      "dijkstra_origin_max_ratio": 1.897187802,
+      "abs_diff": 0.0
+    },
+    {
+      "quotient": "Q_2",
+      "weight": "exp_c050",
+      "far_vertex_len": 4,
+      "lp_dipole_cost": 9.848692169,
+      "lp_ratio": 1.173992885,
+      "dijkstra_origin_max_ratio": 1.173992885,
+      "abs_diff": 0.0
+    },
+    {
+      "quotient": "Q_3",
+      "weight": "unweighted_1",
+      "far_vertex_len": 8,
+      "lp_dipole_cost": 8.0,
+      "lp_ratio": 4.0,
+      "dijkstra_origin_max_ratio": 4.0,
+      "abs_diff": 0.0
+    },
+    {
+      "quotient": "Q_3",
+      "weight": "poly_p1",
+      "far_vertex_len": 8,
+      "lp_dipole_cost": 36.0,
+      "lp_ratio": 3.6,
+      "dijkstra_origin_max_ratio": 3.6,
+      "abs_diff": 0.0
+    },
+    {
+      "quotient": "Q_3",
+      "weight": "exp_c050",
+      "far_vertex_len": 8,
+      "lp_dipole_cost": 82.621231111,
+      "lp_ratio": 1.48604281,
+      "dijkstra_origin_max_ratio": 1.48604281,
+      "abs_diff": 0.0
+    }
+  ],
+  "markov_operator_spectra": {
+    "Q_1": {
+      "num_states": 2,
+      "num_distinct_eigenvalues": 2,
+      "min_eigenvalue": 2.0,
+      "max_eigenvalue": 4.0,
+      "dist_to_pi": 0.858407346,
+      "distinct_in_GZ_bands": 2,
+      "sample_eigenvalues": [
+        2.0,
+        4.0
+      ]
+    },
+    "Q_2": {
+      "num_states": 8,
+      "num_distinct_eigenvalues": 6,
+      "min_eigenvalue": -2.0,
+      "max_eigenvalue": 4.0,
+      "dist_to_pi": 0.094475324,
+      "distinct_in_GZ_bands": 6,
+      "sample_eigenvalues": [
+        -2.0,
+        -1.236067977,
+        -0.0,
+        2.0,
+        3.236067977,
+        4.0
+      ]
+    },
+    "Q_3": {
+      "num_states": 128,
+      "num_distinct_eigenvalues": 14,
+      "min_eigenvalue": -2.0,
+      "max_eigenvalue": 4.0,
+      "dist_to_pi": 0.094475324,
+      "distinct_in_GZ_bands": 14,
+      "sample_eigenvalues": [
+        -2.0,
+        -1.797932652,
+        -1.645751311,
+        -1.236067977,
+        -0.732050808,
+        -0.473625758,
+        -0.0,
+        2.0,
+        2.473625758,
+        2.732050808,
+        3.236067977,
+        3.645751311,
+        3.797932652,
+        4.0
+      ]
+    }
+  },
+  "radial_analytic_diagnostics": {
+    "unweighted_1": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 2.5,
+          "S_N_over_phiN": 5.0
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 5.0,
+          "S_N_over_phiN": 10.0
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 12.5,
+          "S_N_over_phiN": 25.0
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 25.0,
+          "S_N_over_phiN": 50.0
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 50.0,
+          "S_N_over_phiN": 100.0
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 100.0,
+          "S_N_over_phiN": 200.0
+        }
+      },
+      "theoretical_limit": "infinity",
+      "I0_finitely_generated_in_l1_G_omega": false
+    },
+    "poly_p1": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 2.142857,
+          "S_N_over_phiN": 2.5
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 4.583333,
+          "S_N_over_phiN": 5.0
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 12.037037,
+          "S_N_over_phiN": 12.5
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 24.519231,
+          "S_N_over_phiN": 25.0
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 49.509804,
+          "S_N_over_phiN": 50.0
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 99.50495,
+          "S_N_over_phiN": 100.0
+        }
+      },
+      "theoretical_limit": "infinity",
+      "I0_finitely_generated_in_l1_G_omega": false
+    },
+    "poly_p2": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 1.486486,
+          "S_N_over_phiN": 1.527778
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 3.155738,
+          "S_N_over_phiN": 3.181818
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 8.161004,
+          "S_N_over_phiN": 8.173077
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 16.496925,
+          "S_N_over_phiN": 16.503268
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 33.165066,
+          "S_N_over_phiN": 33.168317
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 66.499183,
+          "S_N_over_phiN": 66.500829
+        }
+      },
+      "theoretical_limit": "infinity",
+      "I0_finitely_generated_in_l1_G_omega": false
+    },
+    "poly_p3": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 1.036866,
+          "S_N_over_phiN": 1.041667
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 2.271021,
+          "S_N_over_phiN": 2.272727
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 6.009273,
+          "S_N_over_phiN": 6.009615
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 12.25481,
+          "S_N_over_phiN": 12.254902
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 24.752451,
+          "S_N_over_phiN": 24.752475
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 49.751238,
+          "S_N_over_phiN": 49.751244
+        }
+      },
+      "theoretical_limit": "infinity",
+      "I0_finitely_generated_in_l1_G_omega": false
+    },
+    "stretched_exp_c1_b050": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 2.015438,
+          "S_N_over_phiN": 2.230844
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 3.773101,
+          "S_N_over_phiN": 3.932813
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 7.473114,
+          "S_N_over_phiN": 7.523468
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 11.64005,
+          "S_N_over_phiN": 11.649936
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 17.503474,
+          "S_N_over_phiN": 17.504269
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 25.7872,
+          "S_N_over_phiN": 25.787219
+        }
+      },
+      "theoretical_limit": "infinity",
+      "I0_finitely_generated_in_l1_G_omega": false
+    },
+    "stretched_exp_c1_b075": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 1.220312,
+          "S_N_over_phiN": 1.263396
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 1.732162,
+          "S_N_over_phiN": 1.738419
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 2.414,
+          "S_N_over_phiN": 2.414034
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 3.003689,
+          "S_N_over_phiN": 3.003689
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 3.690681,
+          "S_N_over_phiN": 3.690681
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 4.498912,
+          "S_N_over_phiN": 4.498912
+        }
+      },
+      "theoretical_limit": "infinity",
+      "I0_finitely_generated_in_l1_G_omega": false
+    },
+    "exp_c025": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 1.952641,
+          "S_N_over_phiN": 2.512082
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 2.986647,
+          "S_N_over_phiN": 3.231806
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 3.507244,
+          "S_N_over_phiN": 3.514015
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 3.520785,
+          "S_N_over_phiN": 3.520799
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 3.520812,
+          "S_N_over_phiN": 3.520812
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 3.520812,
+          "S_N_over_phiN": 3.520812
+        }
+      },
+      "theoretical_limit": 3.520812,
+      "I0_finitely_generated_in_l1_G_omega": true
+    },
+    "exp_c050": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 1.307624,
+          "S_N_over_phiN": 1.414961
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 1.52086,
+          "S_N_over_phiN": 1.531108
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 1.541483,
+          "S_N_over_phiN": 1.541488
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 1.541494,
+          "S_N_over_phiN": 1.541494
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 1.541494,
+          "S_N_over_phiN": 1.541494
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 1.541494,
+          "S_N_over_phiN": 1.541494
+        }
+      },
+      "theoretical_limit": 1.541494,
+      "I0_finitely_generated_in_l1_G_omega": true
+    },
+    "exp_c100": {
+      "samples": {
+        "5": {
+          "S_N_over_phi0_plus_phiN": 0.574187,
+          "S_N_over_phiN": 0.578055
+        },
+        "10": {
+          "S_N_over_phi0_plus_phiN": 0.581924,
+          "S_N_over_phiN": 0.58195
+        },
+        "25": {
+          "S_N_over_phi0_plus_phiN": 0.581977,
+          "S_N_over_phiN": 0.581977
+        },
+        "50": {
+          "S_N_over_phi0_plus_phiN": 0.581977,
+          "S_N_over_phiN": 0.581977
+        },
+        "100": {
+          "S_N_over_phi0_plus_phiN": 0.581977,
+          "S_N_over_phiN": 0.581977
+        },
+        "200": {
+          "S_N_over_phi0_plus_phiN": 0.581977,
+          "S_N_over_phiN": 0.581977
+        }
+      },
+      "theoretical_limit": 0.581977,
+      "I0_finitely_generated_in_l1_G_omega": true
+    }
+  },
+  "verdict_on_kania_bet": {
+    "subexponential_radial_weights": "KILLED (PROVED): Every subexponential nondecreasing radial weight (unweighted 1, polynomial (1+|g|)^p, stretched-exponential exp(c|g|^beta) for beta<1, and subexponential growth weight gamma(|g|)) fails the Open Mapping Theorem on the augmentation ideal I_0 itself: C_OMT >= S_N/(phi(0)+phi(N)) -> infinity. Hence I_0(l^1(G, omega)) is NOT finitely generated, so l^1(G, omega) satisfies Dales-Zelazko trivially via the codimension-1 ideal I_0.",
+    "exponential_word_length_weights": "SURVIVES ALL FINITE-CODIMENSIONAL TESTS (SHARP REDUCTION): For omega_c(g) = exp(c|g|) (c > 0), I_0(l^1(G, omega_c)) IS finitely generated by {1-a, 1-b, 1-c, 1-d} with exact OMT constant <= 1/(exp(c)-1), and because G is a finitely generated torsion 2-group (Schur's theorem), every finite-dimensional representation factors through a finite quotient G/H (with H finitely generated and quasi-isometrically embedded), making EVERY finite-codimensional maximal left ideal finitely generated (unlike Z or F_2!). However, via Grigorchuk-Zuk's uncountable spectrum [-2,0] U [2,4] of T = a+b+c+d vs countable algebraic-integer spectra on all finite quotients, l^1(G, omega_c) MUST possess uncountably many infinite-codimensional maximal left ideals. Settling whether ALL of those infinite-codimensional maximal left ideals are finitely generated remains the genuine open frontier of Kania's bet."
+  },
+  "total_elapsed_sec": 4.5195
+}

@@ -1,0 +1,5414 @@
+{
+  "experiment": "exp30_tsp_held_karp_43",
+  "conjecture": "4/3 Integrality Gap Conjecture for Held-Karp Relaxation of Symmetric Metric TSP",
+  "conjecture_status": "OPEN (no counterexample > 4/3 found within exact search budget; asymptotic 4/3 lower bound and multiple structural upper bounds proved in Lean 4)",
+  "elapsed_total_sec": 35.491,
+  "epistemic_ledger": {
+    "PROVED_LEAN4": [
+      "lean/EML/HeldKarp43.lean: hk_weak_duality (general Held-Karp LP weak duality over any finite type V)",
+      "lean/EML/HeldKarp43.lean: distGk_isMetric (exact closed-form shortest-path metric on G_k for all k >= 1)",
+      "lean/EML/HeldKarp43.lean: xGk_isHKFeasible & hkCost_xGk_eq (exact primal HK solution of cost 3k+3 for all k >= 1)",
+      "lean/EML/HeldKarp43.lean: dualGk_isHKDualFeasible & hk_Gk_exact (exact dual subtour-cut certificate proving HK(G_k) = 3k+3 for all k >= 1)",
+      "lean/EML/HeldKarp43.lean: opt_Gk_lower_bound & opt_Gk_exact (exact OPT(G_k) = 4k+2 for all k >= 1 over all Hamiltonian cycles)",
+      "lean/EML/HeldKarp43.lean: hk_gap_Gk_ratio, hk_gap_Gk_strictMono, hk_gap_Gk_tendsto_four_thirds (exact gap (4k+2)/(3k+3) strictly increasing to 4/3 as k -> infinity, plus concrete base cases k=1,2,3)",
+      "lean/EML/HeldKarp43.lean: sep4_exact_integral (every x in SEP(4) has gap <= 1 for every cost function)",
+      "lean/EML/HeldKarp43.lean: sep5_exact_integral (every x in SEP(5) has gap <= 1 for every cost function via constructive alternating-cycle/bowtie elimination)",
+      "lean/EML/HeldKarp43.lean: boyd_carr_prism6_4_3 & boyd_carr_prism6_10_9 & boyd_carr_prism6_10_9_tight (for EVERY metric c on 6 vertices, the canonical Boyd-Carr prism half-integral point satisfies OPT(c) <= (10/9)*C(x_P) <= (4/3)*C(x_P), with exact matching lower bound 10/9)",
+      "lean/EML/HeldKarp43.lean: xGk_all_metrics_4_3 (for ALL k >= 1 and EVERY metric c on V(G_k), OPT(c) <= (4/3)*C(x*_k) via explicit 12-tour convex combination)",
+      "lean/EML/HeldKarp43.lean: wolsey_christofides_3_2_decomposition & beta_parity_correction_bound (abstract spanning-tree + T-join decomposition yielding 3/2 for beta=1/2 and 4/3 for beta=1/3)"
+    ],
+    "CERTIFIED_EXACT_RATIONAL": [
+      "G_k family k = 1..8: exact Fraction primal+dual HK = 3k+3 verified via Stoer-Wagner + exhaustive int64 cuts; exact O(n^2 2^n) DP OPT = 4k+2 verified for k = 1..4 (n = 5, 8, 11, 14)",
+      "Graph-TSP champions for every n = 6..15: exact O(n^2 2^n) DP OPT + exact Fraction primal+dual HK certificates (zero float reliance)",
+      "General Metric sTSP champions for every n = 6..14: exact O(n^2 2^n) DP OPT + exact Fraction primal+dual HK certificates (zero float reliance)",
+      "Boyd-Carr prism6 9-tour exact rational 10/9 convex combination certificate and Carr-Vempala support-domination LP checks on extremal fractional points"
+    ]
+  },
+  "part1_Gk_lower_bound_family": {
+    "family": "G_k (K_{2,3} 3-parallel-path subdivisions, n = 3k + 2)",
+    "analytical_formula": "OPT(G_k) = 4k + 2, HK(G_k) = 3k + 3, gap = (4k+2)/(3k+3) -> 4/3",
+    "dual_certificate_rule": "y_u = y_v = 0, y_w = 1/2 (internal), z_{S_j} = 1/2 (3 path interiors)",
+    "instances": [
+      {
+        "k": 1,
+        "n": 5,
+        "num_edges": 6,
+        "hk_exact": "6",
+        "hk_formula": 6,
+        "opt_formula": 6,
+        "ratio_exact": "1",
+        "ratio_float": 1.0,
+        "distance_below_4_3": "1/3",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL",
+        "opt_dp_verified": 6,
+        "opt_tour": [
+          0,
+          4,
+          3,
+          1,
+          2
+        ],
+        "certificate": {
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                0,
+                3
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1/3"
+            },
+            {
+              "edge": [
+                2,
+                4
+              ],
+              "val": "1/3"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/3"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "cut": [
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "cut": [
+                4
+              ],
+              "val": "1/2"
+            }
+          ]
+        }
+      },
+      {
+        "k": 2,
+        "n": 8,
+        "num_edges": 9,
+        "hk_exact": "9",
+        "hk_formula": 9,
+        "opt_formula": 10,
+        "ratio_exact": "10/9",
+        "ratio_float": 1.1111111111111112,
+        "distance_below_4_3": "2/9",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL",
+        "opt_dp_verified": 10,
+        "opt_tour": [
+          0,
+          6,
+          7,
+          5,
+          4,
+          1,
+          3,
+          2
+        ],
+        "certificate": {
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                4
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                2,
+                6
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                3,
+                7
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                6
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                5,
+                7
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                2,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "cut": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "cut": [
+                6,
+                7
+              ],
+              "val": "1/2"
+            }
+          ]
+        }
+      },
+      {
+        "k": 3,
+        "n": 11,
+        "num_edges": 12,
+        "hk_exact": "12",
+        "hk_formula": 12,
+        "opt_formula": 14,
+        "ratio_exact": "7/6",
+        "ratio_float": 1.1666666666666667,
+        "distance_below_4_3": "1/6",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL",
+        "opt_dp_verified": 14,
+        "opt_tour": [
+          0,
+          8,
+          9,
+          10,
+          7,
+          6,
+          5,
+          1,
+          4,
+          3,
+          2
+        ],
+        "certificate": {
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                0,
+                5
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                0,
+                8
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                1,
+                10
+              ],
+              "val": "2/3"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                2,
+                8
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                7
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                4,
+                10
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                5,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                8
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                10
+              ],
+              "val": "1/6"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                10
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                2,
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "cut": [
+                5,
+                6,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "cut": [
+                8,
+                9,
+                10
+              ],
+              "val": "1/2"
+            }
+          ]
+        }
+      },
+      {
+        "k": 4,
+        "n": 14,
+        "num_edges": 15,
+        "hk_exact": "15",
+        "hk_formula": 15,
+        "opt_formula": 18,
+        "ratio_exact": "6/5",
+        "ratio_float": 1.2,
+        "distance_below_4_3": "2/15",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL",
+        "opt_dp_verified": 18,
+        "opt_tour": [
+          0,
+          10,
+          11,
+          12,
+          13,
+          9,
+          8,
+          7,
+          6,
+          1,
+          5,
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "k": 5,
+        "n": 17,
+        "num_edges": 18,
+        "hk_exact": "18",
+        "hk_formula": 18,
+        "opt_formula": 22,
+        "ratio_exact": "11/9",
+        "ratio_float": 1.2222222222222223,
+        "distance_below_4_3": "1/9",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL"
+      },
+      {
+        "k": 6,
+        "n": 20,
+        "num_edges": 21,
+        "hk_exact": "21",
+        "hk_formula": 21,
+        "opt_formula": 26,
+        "ratio_exact": "26/21",
+        "ratio_float": 1.2380952380952381,
+        "distance_below_4_3": "2/21",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL"
+      },
+      {
+        "k": 7,
+        "n": 23,
+        "num_edges": 24,
+        "hk_exact": "24",
+        "hk_formula": 24,
+        "opt_formula": 30,
+        "ratio_exact": "5/4",
+        "ratio_float": 1.25,
+        "distance_below_4_3": "1/12",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL"
+      },
+      {
+        "k": 8,
+        "n": 26,
+        "num_edges": 27,
+        "hk_exact": "27",
+        "hk_formula": 27,
+        "opt_formula": 34,
+        "ratio_exact": "34/27",
+        "ratio_float": 1.2592592592592593,
+        "distance_below_4_3": "2/27",
+        "primal_dual_status": "CERTIFIED_EXACT_RATIONAL"
+      }
+    ]
+  },
+  "part2a_graph_tsp_search": {
+    "search_range": "n = 6..15",
+    "total_graphs_evaluated": 2954,
+    "counterexample_above_4_3_found": false,
+    "global_best": {
+      "n": 14,
+      "name": "theta(5,5,5)",
+      "opt_exact": 18,
+      "hk_exact": "15",
+      "ratio_exact": "6/5",
+      "ratio_float": 1.2
+    },
+    "by_n": {
+      "6": {
+        "n": 6,
+        "graphs_evaluated": 943,
+        "elapsed_sec": 3.065,
+        "champion_name": "theta(1,2,4)",
+        "champion_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "num_edges": 7,
+        "opt_exact": 6,
+        "opt_tour": [
+          0,
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        "hk_exact": "6",
+        "ratio_exact": "1",
+        "ratio_float": 1.0,
+        "below_4_3_margin": "1/3",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "6",
+          "hk_float": 6.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": []
+        }
+      },
+      "7": {
+        "n": 7,
+        "graphs_evaluated": 223,
+        "elapsed_sec": 0.794,
+        "champion_name": "subdiv_K4(2, 2, 2, 1, 1, 1)",
+        "champion_edges": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "num_edges": 9,
+        "opt_exact": 8,
+        "opt_tour": [
+          0,
+          5,
+          6,
+          3,
+          2,
+          1,
+          4
+        ],
+        "hk_exact": "15/2",
+        "ratio_exact": "16/15",
+        "ratio_float": 1.0666666666666667,
+        "below_4_3_margin": "4/15",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "15/2",
+          "hk_float": 7.5,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                6
+              ],
+              "val": "1/2"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1",
+            "1",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                6
+              ],
+              "val": "1/2"
+            }
+          ]
+        }
+      },
+      "8": {
+        "n": 8,
+        "graphs_evaluated": 248,
+        "elapsed_sec": 0.9,
+        "champion_name": "theta(3,3,3)",
+        "champion_edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "num_edges": 9,
+        "opt_exact": 10,
+        "opt_tour": [
+          0,
+          6,
+          7,
+          5,
+          4,
+          1,
+          3,
+          2
+        ],
+        "hk_exact": "9",
+        "ratio_exact": "10/9",
+        "ratio_float": 1.1111111111111112,
+        "below_4_3_margin": "2/9",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "9",
+          "hk_float": 9.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "9": {
+        "n": 9,
+        "graphs_evaluated": 268,
+        "elapsed_sec": 1.103,
+        "champion_name": "subdiv_prism(2,2,2)",
+        "champion_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "num_edges": 12,
+        "opt_exact": 10,
+        "opt_tour": [
+          0,
+          6,
+          3,
+          7,
+          4,
+          5,
+          8,
+          2,
+          1
+        ],
+        "hk_exact": "9",
+        "ratio_exact": "10/9",
+        "ratio_float": 1.1111111111111112,
+        "below_4_3_margin": "2/9",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "9",
+          "hk_float": 9.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                8
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_z": [],
+          "dual_w": []
+        }
+      },
+      "10": {
+        "n": 10,
+        "graphs_evaluated": 280,
+        "elapsed_sec": 1.156,
+        "champion_name": "subdiv_K4(3, 3, 3, 1, 1, 1)",
+        "champion_edges": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "num_edges": 12,
+        "opt_exact": 12,
+        "opt_tour": [
+          0,
+          7,
+          6,
+          8,
+          9,
+          3,
+          2,
+          1,
+          5,
+          4
+        ],
+        "hk_exact": "21/2",
+        "ratio_exact": "8/7",
+        "ratio_float": 1.1428571428571428,
+        "below_4_3_margin": "4/21",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "21/2",
+          "hk_float": 10.5,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                8
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                8
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1",
+            "1/2",
+            "1",
+            "1/2",
+            "1",
+            "3/2"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                3,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "3/2"
+            }
+          ]
+        }
+      },
+      "11": {
+        "n": 11,
+        "graphs_evaluated": 301,
+        "elapsed_sec": 1.386,
+        "champion_name": "theta(4,4,4)",
+        "champion_edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "num_edges": 12,
+        "opt_exact": 14,
+        "opt_tour": [
+          0,
+          8,
+          9,
+          10,
+          7,
+          6,
+          5,
+          1,
+          4,
+          3,
+          2
+        ],
+        "hk_exact": "12",
+        "ratio_exact": "7/6",
+        "ratio_float": 1.1666666666666667,
+        "below_4_3_margin": "1/6",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "12",
+          "hk_float": 12.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                10
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                5,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                10
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                2,
+                3,
+                4
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_w": []
+        }
+      },
+      "12": {
+        "n": 12,
+        "graphs_evaluated": 216,
+        "elapsed_sec": 1.083,
+        "champion_name": "subdiv_prism(3,3,3)",
+        "champion_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "num_edges": 15,
+        "opt_exact": 14,
+        "opt_tour": [
+          0,
+          6,
+          7,
+          3,
+          9,
+          8,
+          4,
+          5,
+          11,
+          10,
+          2,
+          1
+        ],
+        "hk_exact": "12",
+        "ratio_exact": "7/6",
+        "ratio_float": 1.1666666666666667,
+        "below_4_3_margin": "1/6",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "12",
+          "hk_float": 12.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                10
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "3/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "13": {
+        "n": 13,
+        "graphs_evaluated": 167,
+        "elapsed_sec": 0.968,
+        "champion_name": "subdiv_K4(4, 4, 4, 1, 1, 1)",
+        "champion_edges": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "num_edges": 15,
+        "opt_exact": 16,
+        "opt_tour": [
+          0,
+          9,
+          8,
+          7,
+          10,
+          11,
+          12,
+          3,
+          2,
+          1,
+          6,
+          5,
+          4
+        ],
+        "hk_exact": "27/2",
+        "ratio_exact": "32/27",
+        "ratio_float": 1.1851851851851851,
+        "below_4_3_margin": "4/27",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "27/2",
+          "hk_float": 13.5,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                12
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                11,
+                12
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1",
+            "0",
+            "1",
+            "1",
+            "3/2",
+            "1/2",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                1,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                12
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "3/2"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "14": {
+        "n": 14,
+        "graphs_evaluated": 149,
+        "elapsed_sec": 0.954,
+        "champion_name": "theta(5,5,5)",
+        "champion_edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "num_edges": 15,
+        "opt_exact": 18,
+        "opt_tour": [
+          0,
+          10,
+          11,
+          12,
+          13,
+          9,
+          8,
+          7,
+          6,
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        "hk_exact": "15",
+        "ratio_exact": "6/5",
+        "ratio_float": 1.2,
+        "below_4_3_margin": "2/15",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "15",
+          "hk_float": 15.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                9
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                13
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                13
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                11,
+                12
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                12,
+                13
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "15": {
+        "n": 15,
+        "graphs_evaluated": 159,
+        "elapsed_sec": 1.422,
+        "champion_name": "subdiv_prism(4,4,4)",
+        "champion_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "num_edges": 18,
+        "opt_exact": 18,
+        "opt_tour": [
+          0,
+          6,
+          7,
+          8,
+          3,
+          11,
+          10,
+          9,
+          4,
+          5,
+          14,
+          13,
+          12,
+          2,
+          1
+        ],
+        "hk_exact": "15",
+        "ratio_exact": "6/5",
+        "ratio_float": 1.2,
+        "below_4_3_margin": "2/15",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "15",
+          "hk_float": 15.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                12
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                14
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                10
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                12,
+                13
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                13,
+                14
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "3/2",
+            "1/2",
+            "1/2",
+            "3/2",
+            "1/2",
+            "1/2",
+            "1/2",
+            "3/2",
+            "1/2"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                10
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                12,
+                13
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                13,
+                14
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "part2b_general_metric_search": {
+    "search_range": "n = 6..14",
+    "total_metrics_evaluated": 4521,
+    "counterexample_above_4_3_found": false,
+    "global_best": {
+      "n": 12,
+      "name": "weighted_prism_2_1",
+      "opt_exact": 18,
+      "hk_exact": "15",
+      "ratio_exact": "6/5",
+      "ratio_float": 1.2
+    },
+    "by_n": {
+      "6": {
+        "n": 6,
+        "metrics_evaluated": 537,
+        "elapsed_sec": 1.987,
+        "champion_name": "boyd_carr_prism6_exact",
+        "distance_matrix": [
+          [
+            0,
+            2,
+            2,
+            1,
+            3,
+            3
+          ],
+          [
+            2,
+            0,
+            2,
+            3,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            0,
+            3,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            3,
+            0,
+            2,
+            2
+          ],
+          [
+            3,
+            1,
+            3,
+            2,
+            0,
+            2
+          ],
+          [
+            3,
+            3,
+            1,
+            2,
+            2,
+            0
+          ]
+        ],
+        "opt_exact": 10,
+        "opt_tour": [
+          0,
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        "hk_exact": "9",
+        "ratio_exact": "10/9",
+        "ratio_float": 1.1111111111111112,
+        "below_4_3_margin": "2/9",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "9",
+          "hk_float": 9.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            }
+          ],
+          "dual_y": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                0,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "7": {
+        "n": 7,
+        "metrics_evaluated": 537,
+        "elapsed_sec": 2.231,
+        "champion_name": "weighted_prism_4_3_wopt",
+        "distance_matrix": [
+          [
+            0,
+            4,
+            4,
+            2,
+            6,
+            6,
+            1
+          ],
+          [
+            4,
+            0,
+            4,
+            6,
+            2,
+            6,
+            5
+          ],
+          [
+            4,
+            4,
+            0,
+            6,
+            6,
+            2,
+            5
+          ],
+          [
+            2,
+            6,
+            6,
+            0,
+            4,
+            4,
+            1
+          ],
+          [
+            6,
+            2,
+            6,
+            4,
+            0,
+            4,
+            5
+          ],
+          [
+            6,
+            6,
+            2,
+            4,
+            4,
+            0,
+            5
+          ],
+          [
+            1,
+            5,
+            5,
+            1,
+            5,
+            5,
+            0
+          ]
+        ],
+        "opt_exact": 20,
+        "opt_tour": [
+          0,
+          6,
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        "hk_exact": "18",
+        "ratio_exact": "10/9",
+        "ratio_float": 1.1111111111111112,
+        "below_4_3_margin": "2/9",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "18",
+          "hk_float": 18.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            }
+          ],
+          "dual_y": [
+            "1",
+            "2",
+            "2",
+            "1",
+            "2",
+            "2",
+            "0"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                1,
+                2,
+                4,
+                5
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_w": [
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "2"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "2"
+            }
+          ]
+        }
+      },
+      "8": {
+        "n": 8,
+        "metrics_evaluated": 609,
+        "elapsed_sec": 2.379,
+        "champion_name": "graph_tsp_champ_unit",
+        "distance_matrix": [
+          [
+            0,
+            3,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            1,
+            0,
+            3,
+            2,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            3,
+            2,
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            3,
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            2,
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        "opt_exact": 10,
+        "opt_tour": [
+          0,
+          6,
+          7,
+          5,
+          4,
+          1,
+          3,
+          2
+        ],
+        "hk_exact": "9",
+        "ratio_exact": "10/9",
+        "ratio_float": 1.1111111111111112,
+        "below_4_3_margin": "2/9",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "9",
+          "hk_float": 9.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                6
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "9": {
+        "n": 9,
+        "metrics_evaluated": 573,
+        "elapsed_sec": 2.732,
+        "champion_name": "weighted_prism_2_1",
+        "distance_matrix": [
+          [
+            0,
+            2,
+            2,
+            2,
+            4,
+            4,
+            1,
+            3,
+            3
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            2,
+            4,
+            3,
+            1,
+            3
+          ],
+          [
+            2,
+            2,
+            0,
+            4,
+            4,
+            2,
+            3,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            4,
+            0,
+            2,
+            2,
+            1,
+            3,
+            3
+          ],
+          [
+            4,
+            2,
+            4,
+            2,
+            0,
+            2,
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            4,
+            2,
+            2,
+            2,
+            0,
+            3,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            0,
+            4,
+            4
+          ],
+          [
+            3,
+            1,
+            3,
+            3,
+            1,
+            3,
+            4,
+            0,
+            4
+          ],
+          [
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            4,
+            4,
+            0
+          ]
+        ],
+        "opt_exact": 14,
+        "opt_tour": [
+          0,
+          6,
+          3,
+          7,
+          4,
+          5,
+          8,
+          2,
+          1
+        ],
+        "hk_exact": "12",
+        "ratio_exact": "7/6",
+        "ratio_float": 1.1666666666666667,
+        "below_4_3_margin": "1/6",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "12",
+          "hk_float": 12.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                8
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "2"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                2,
+                8
+              ],
+              "val": "2"
+            },
+            {
+              "edge": [
+                5,
+                8
+              ],
+              "val": "2"
+            }
+          ]
+        }
+      },
+      "10": {
+        "n": 10,
+        "metrics_evaluated": 645,
+        "elapsed_sec": 3.653,
+        "champion_name": "weighted_pole_tri_21",
+        "distance_matrix": [
+          [
+            0,
+            3,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            2,
+            2,
+            1,
+            4,
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            0,
+            2,
+            4,
+            3,
+            2,
+            1,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            2,
+            0,
+            4,
+            3,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            4,
+            4,
+            0,
+            1,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            3,
+            3,
+            1,
+            0,
+            3,
+            4,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            2,
+            4,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            1,
+            3,
+            3,
+            4,
+            1,
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            4,
+            2,
+            2,
+            3,
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            3,
+            1,
+            3,
+            4,
+            3,
+            4,
+            1,
+            0
+          ]
+        ],
+        "opt_exact": 14,
+        "opt_tour": [
+          0,
+          8,
+          9,
+          3,
+          2,
+          7,
+          6,
+          4,
+          5,
+          1
+        ],
+        "hk_exact": "12",
+        "ratio_exact": "7/6",
+        "ratio_float": 1.1666666666666667,
+        "below_4_3_margin": "1/6",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "12",
+          "hk_float": 12.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                8
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                8
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                2,
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "cut": [
+                1,
+                4,
+                5
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_w": []
+        }
+      },
+      "11": {
+        "n": 11,
+        "metrics_evaluated": 537,
+        "elapsed_sec": 3.233,
+        "champion_name": "graph_tsp_champ_unit",
+        "distance_matrix": [
+          [
+            0,
+            4,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            0,
+            3,
+            2,
+            1,
+            3,
+            2,
+            1,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            2,
+            1,
+            0,
+            1,
+            3,
+            4,
+            3,
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            1,
+            2,
+            1,
+            0,
+            4,
+            3,
+            2,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            3,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            2,
+            3,
+            4,
+            3,
+            1,
+            0,
+            1,
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            1,
+            4,
+            3,
+            2,
+            2,
+            1,
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            3,
+            2,
+            3,
+            4,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            3,
+            4,
+            3,
+            3,
+            4,
+            3,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            4,
+            3,
+            2,
+            4,
+            3,
+            2,
+            2,
+            1,
+            0
+          ]
+        ],
+        "opt_exact": 14,
+        "opt_tour": [
+          0,
+          8,
+          9,
+          10,
+          7,
+          6,
+          5,
+          1,
+          4,
+          3,
+          2
+        ],
+        "hk_exact": "12",
+        "ratio_exact": "7/6",
+        "ratio_float": 1.1666666666666667,
+        "below_4_3_margin": "1/6",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "12",
+          "hk_float": 12.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                10
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                5,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                10
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [
+            {
+              "cut": [
+                2,
+                3,
+                4
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_w": []
+        }
+      },
+      "12": {
+        "n": 12,
+        "metrics_evaluated": 432,
+        "elapsed_sec": 2.171,
+        "champion_name": "weighted_prism_2_1",
+        "distance_matrix": [
+          [
+            0,
+            2,
+            2,
+            3,
+            5,
+            5,
+            1,
+            2,
+            3,
+            4,
+            3,
+            4
+          ],
+          [
+            2,
+            0,
+            2,
+            5,
+            3,
+            5,
+            3,
+            4,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            2,
+            0,
+            5,
+            5,
+            3,
+            3,
+            4,
+            3,
+            4,
+            1,
+            2
+          ],
+          [
+            3,
+            5,
+            5,
+            0,
+            2,
+            2,
+            2,
+            1,
+            4,
+            3,
+            4,
+            3
+          ],
+          [
+            5,
+            3,
+            5,
+            2,
+            0,
+            2,
+            4,
+            3,
+            2,
+            1,
+            4,
+            3
+          ],
+          [
+            5,
+            5,
+            3,
+            2,
+            2,
+            0,
+            4,
+            3,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            3,
+            2,
+            4,
+            4,
+            0,
+            1,
+            4,
+            5,
+            4,
+            5
+          ],
+          [
+            2,
+            4,
+            4,
+            1,
+            3,
+            3,
+            1,
+            0,
+            5,
+            4,
+            5,
+            4
+          ],
+          [
+            3,
+            1,
+            3,
+            4,
+            2,
+            4,
+            4,
+            5,
+            0,
+            1,
+            4,
+            5
+          ],
+          [
+            4,
+            2,
+            4,
+            3,
+            1,
+            3,
+            5,
+            4,
+            1,
+            0,
+            5,
+            4
+          ],
+          [
+            3,
+            3,
+            1,
+            4,
+            4,
+            2,
+            4,
+            5,
+            4,
+            5,
+            0,
+            1
+          ],
+          [
+            4,
+            4,
+            2,
+            3,
+            3,
+            1,
+            5,
+            4,
+            5,
+            4,
+            1,
+            0
+          ]
+        ],
+        "opt_exact": 18,
+        "opt_tour": [
+          0,
+          6,
+          7,
+          3,
+          9,
+          8,
+          4,
+          5,
+          11,
+          10,
+          2,
+          1
+        ],
+        "hk_exact": "15",
+        "ratio_exact": "6/5",
+        "ratio_float": 1.2,
+        "below_4_3_margin": "2/15",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "15",
+          "hk_float": 15.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                1
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                10
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                4,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                11
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "13": {
+        "n": 13,
+        "metrics_evaluated": 348,
+        "elapsed_sec": 1.91,
+        "champion_name": "weighted_pole_tri_21",
+        "distance_matrix": [
+          [
+            0,
+            4,
+            4,
+            4,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            0,
+            2,
+            2,
+            3,
+            2,
+            1,
+            5,
+            4,
+            3,
+            5,
+            4,
+            3
+          ],
+          [
+            4,
+            2,
+            0,
+            2,
+            5,
+            4,
+            3,
+            3,
+            2,
+            1,
+            5,
+            4,
+            3
+          ],
+          [
+            4,
+            2,
+            2,
+            0,
+            5,
+            4,
+            3,
+            5,
+            4,
+            3,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            5,
+            5,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            2,
+            4,
+            4,
+            1,
+            0,
+            1,
+            3,
+            4,
+            5,
+            3,
+            4,
+            5
+          ],
+          [
+            3,
+            1,
+            3,
+            3,
+            2,
+            1,
+            0,
+            4,
+            5,
+            4,
+            4,
+            5,
+            4
+          ],
+          [
+            1,
+            5,
+            3,
+            5,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            2,
+            4,
+            3,
+            4,
+            5,
+            1,
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          [
+            3,
+            3,
+            1,
+            3,
+            4,
+            5,
+            4,
+            2,
+            1,
+            0,
+            4,
+            5,
+            4
+          ],
+          [
+            1,
+            5,
+            5,
+            3,
+            2,
+            3,
+            4,
+            2,
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            4,
+            4,
+            2,
+            3,
+            4,
+            5,
+            3,
+            4,
+            5,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            3,
+            3,
+            1,
+            4,
+            5,
+            4,
+            4,
+            5,
+            4,
+            2,
+            1,
+            0
+          ]
+        ],
+        "opt_exact": 18,
+        "opt_tour": [
+          0,
+          10,
+          11,
+          12,
+          3,
+          2,
+          9,
+          8,
+          7,
+          4,
+          5,
+          6,
+          1
+        ],
+        "hk_exact": "15",
+        "ratio_exact": "6/5",
+        "ratio_float": 1.2,
+        "below_4_3_margin": "2/15",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "15",
+          "hk_float": 15.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                7
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                3,
+                12
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                5,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                11,
+                12
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                3,
+                12
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      },
+      "14": {
+        "n": 14,
+        "metrics_evaluated": 303,
+        "elapsed_sec": 1.995,
+        "champion_name": "graph_tsp_champ_unit",
+        "distance_matrix": [
+          [
+            0,
+            5,
+            1,
+            2,
+            3,
+            4,
+            1,
+            2,
+            3,
+            4,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            0,
+            4,
+            3,
+            2,
+            1,
+            4,
+            3,
+            2,
+            1,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            4,
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            4,
+            5,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            4,
+            3,
+            4,
+            5,
+            4
+          ],
+          [
+            3,
+            2,
+            2,
+            1,
+            0,
+            1,
+            4,
+            5,
+            4,
+            3,
+            4,
+            5,
+            4,
+            3
+          ],
+          [
+            4,
+            1,
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            3,
+            2,
+            5,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            4,
+            2,
+            3,
+            4,
+            5,
+            0,
+            1,
+            2,
+            3,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            3,
+            4,
+            5,
+            4,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            4
+          ],
+          [
+            3,
+            2,
+            4,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            1,
+            4,
+            5,
+            4,
+            3
+          ],
+          [
+            4,
+            1,
+            5,
+            4,
+            3,
+            2,
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            4,
+            2,
+            3,
+            4,
+            5,
+            2,
+            3,
+            4,
+            5,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            3,
+            4,
+            5,
+            4,
+            3,
+            4,
+            5,
+            4,
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            4,
+            5,
+            4,
+            3,
+            4,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            5,
+            4,
+            3,
+            2,
+            5,
+            4,
+            3,
+            2,
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        "opt_exact": 18,
+        "opt_tour": [
+          0,
+          10,
+          11,
+          12,
+          13,
+          9,
+          8,
+          7,
+          6,
+          1,
+          5,
+          4,
+          3,
+          2
+        ],
+        "hk_exact": "15",
+        "ratio_exact": "6/5",
+        "ratio_float": 1.2,
+        "below_4_3_margin": "2/15",
+        "certificate": {
+          "certified": true,
+          "method": "exact_rational_snap(D<=12)",
+          "hk_exact": "15",
+          "hk_float": 15.0,
+          "x_support": [
+            {
+              "edge": [
+                0,
+                2
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                0,
+                6
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                0,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                1,
+                9
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                1,
+                13
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                2,
+                10
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                3,
+                4
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                4,
+                5
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                6,
+                7
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                7,
+                8
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                9,
+                13
+              ],
+              "val": "1/2"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                11,
+                12
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                12,
+                13
+              ],
+              "val": "1"
+            }
+          ],
+          "dual_y": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "dual_z": [],
+          "dual_w": [
+            {
+              "edge": [
+                2,
+                3
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                8,
+                9
+              ],
+              "val": "1"
+            },
+            {
+              "edge": [
+                10,
+                11
+              ],
+              "val": "1"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "part3_structural_frontier": {
+    "boyd_carr_prism6_10_9": {
+      "theorem": "For EVERY metric c on 6 vertices, OPT(c) <= (10/9) * C(x_prism6), and 10/9 is tight",
+      "two_spoke_tours": [
+        [
+          0,
+          3,
+          5,
+          4,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          3,
+          5,
+          2,
+          0
+        ],
+        [
+          2,
+          5,
+          4,
+          3,
+          0,
+          1
+        ]
+      ],
+      "three_spoke_tours": [
+        [
+          0,
+          3,
+          4,
+          1,
+          2,
+          5
+        ],
+        [
+          0,
+          3,
+          5,
+          2,
+          1,
+          4
+        ],
+        [
+          1,
+          4,
+          3,
+          0,
+          2,
+          5
+        ],
+        [
+          1,
+          4,
+          5,
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          5,
+          3,
+          0,
+          1,
+          4
+        ],
+        [
+          2,
+          5,
+          4,
+          1,
+          0,
+          3
+        ]
+      ],
+      "weight_per_tour": "1/9",
+      "effective_spoke_coeff": "10/9",
+      "effective_triangle_coeff": "5/9 = (10/9)*(1/2)",
+      "tight_lower_bound_metric": "triangles=2, spokes=1, cross=3 => OPT=10, HK=9, gap=10/9",
+      "verified_exact": true
+    },
+    "carr_vempala_support_domination": {
+      "boyd_carr_prism6": {
+        "n": 6,
+        "support_hamiltonian_cycles": 3,
+        "support_domination_alpha_float": 1.3333333333333333,
+        "support_domination_alpha_exact": "4/3",
+        "exact_rational_verified": true,
+        "active_tours_count": 3
+      },
+      "metric_champ_n6": {
+        "n": 6,
+        "support_hamiltonian_cycles": 3,
+        "support_domination_alpha_float": 1.3333333333333333,
+        "support_domination_alpha_exact": "4/3",
+        "exact_rational_verified": true,
+        "active_tours_count": 3
+      },
+      "metric_champ_n7": {
+        "n": 7,
+        "support_hamiltonian_cycles": 2,
+        "support_domination_alpha_float": 2.0,
+        "support_domination_alpha_exact": "2",
+        "exact_rational_verified": true,
+        "active_tours_count": 1
+      },
+      "metric_champ_n8": {
+        "n": 8,
+        "support_hamiltonian_cycles": 1,
+        "support_domination_alpha_float": 2.0,
+        "support_domination_alpha_exact": "2",
+        "exact_rational_verified": true,
+        "active_tours_count": 1
+      },
+      "metric_champ_n9": {
+        "n": 9,
+        "support_hamiltonian_cycles": 0,
+        "support_domination_alpha": null,
+        "note": "Support graph is non-Hamiltonian (requires metric shortcut edges outside support)"
+      },
+      "metric_champ_n10": {
+        "n": 10,
+        "support_hamiltonian_cycles": 0,
+        "support_domination_alpha": null,
+        "note": "Support graph is non-Hamiltonian (requires metric shortcut edges outside support)"
+      }
+    }
+  },
+  "sharpest_mathematical_bottleneck": {
+    "summary": "Settling the full general 4/3 conjecture reduces via Wolsey-Christofides and Carr-Vempala / Boyd-Carr to proving that EVERY fractional extreme point x* of the Subtour Elimination Polytope SEP(n) admits a spanning-tree distribution mu (with E[cost(T)] <= C(x*)) whose average parity-correction (O(T)-join) cost is <= (1/3) * C(x*) \u2014 equivalently, that (4/3) * x* lies in the dominant of the sTSP polytope (after metric shortcutting).",
+    "specific_obstructions": [
+      "1. Non-Hamiltonian / shortcut-dependent supports: as verified on G_k (k >= 2) and extremal n >= 8 metrics, the support graph of x* is often non-Hamiltonian, so convex combinations of tours MUST use metric shortcut edges outside supp(x*) bounded via triangle inequality (blocking pure graph-edgewise domination without metric closure).",
+      "2. Global parity-correction correlation beyond 1/2: Edmonds' T-join polyhedron gives (1/2) * x* as a universal O(T)-join for EVERY spanning tree T (yielding 3/2), whereas beating 1/2 down to 1/3 requires exploiting negative correlation / hierarchy of near-minimum cuts (cactus / laminar 2-cuts and near-3-cuts) as in Karlin-Klein-Oveis Gharan (currently 3/2 - 10^-36 for general metric sTSP and 1.49993 for half-integral).",
+      "3. General fractional extreme points vs half-integral extreme points: even the Schalekamp-Williamson-van Zuylen conjecture (that worst-case integrality gap is achieved by half-integral extreme points) remains open in general, and closing 1.49993 -> 4/3 even on half-integral 3-edge-connected points requires a global 1/3-parity-correction decomposition across arbitrary cut hierarchies."
+    ]
+  }
+}

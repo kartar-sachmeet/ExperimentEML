@@ -37,3 +37,6 @@ import EML.BilinearFrontier
 import EML.IntegratorAlgebra
 import EML.SingleOperatorUniversality
 import EML.ComplexityLowerBounds
+import EML.HeldKarp43
+import EML.DalesZelazko
+import EML.HardyLittlewood

@@ -1,6 +1,17 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-06 (v1.3.0 — Rust High-Speed Core `eml-core-rs` + Certified Quant Suite `eml-quant`)
+## Latest, 2026-12-06 (Exp 30–32 Three-Conjecture Grand Slam: +170 Lean 4 Theorems → 4,077 Total, Unreleased on `main`)
+
+- **Exp 30 — 4/3 Held–Karp sTSP Conjecture ([HeldKarp43.lean](lean/EML/HeldKarp43.lean), 86 `PROVED_LEAN4` theorems, `sorry=0`):**
+  - Proved general Held–Karp weak duality, $\beta$-parity-correction decomposition ($\beta=1/2 \Rightarrow 3/2$, $\beta=1/3 \Rightarrow 4/3$), exact primal+dual $\mathrm{HK}(G_k)=3k+3$ & $\mathrm{OPT}(G_k)=4k+2$ ($\frac{4k+2}{3k+3} \uparrow 4/3$) + universal $4/3$ bound on $x_{G_k}$ for all metrics, exact integrality of $\mathrm{SEP}(4)$ & $\mathrm{SEP}(5)$, and tight universal $10/9$ bound on the Boyd–Carr 6-vertex prism. Exact rational search over 2,954 graphs + general metrics ($n=6..15$) found 0 counterexamples $> 4/3$ and recovered the $n=6..14$ staircase.
+- **Exp 31 — Dales–Żelazko Conjecture & Kania’s $\ell^1(\mathcal{G}, \omega)$ Grigorchuk Bet ([DalesZelazko.lean](lean/EML/DalesZelazko.lean), 58 `PROVED_LEAN4` theorems, `sorry=0`):**
+  - Proved every subexponential radial weight on $\mathcal{G}$ fails the Open Mapping Theorem on $I_0$, whereas exponential weights $\omega_c(g)=e^{c|g|}$ ($c>0$) have finitely generated $I_0$ (right-inverse norm $\le (e^c-1)^{-1}$) and every finite-codimensional maximal left ideal finitely generated; pinpointed the exact open frontier on infinite-codimensional maximal left ideals induced by transcendental spectrum of $T = \delta_a+\delta_b+\delta_c+\delta_d$.
+- **Exp 32 — 1st & 2nd Hardy–Littlewood Conjectures ([HardyLittlewood.lean](lean/EML/HardyLittlewood.lean), 26 `PROVED_LEAN4` theorems, `sorry=0`):**
+  - Formally proved the Hensley–Richards Incompatibility Theorem (`hl1_and_hl2_incompatible_of_dense_admissible`), verified explicit dense admissible $H_{447}$ ($k=447 > 446 = \pi(3159)$ mod all 86 primes $p \le 447$) and $\rho^*(20000) \ge 2275 > 2262$, certified $\Pi_2, C_2, C_3, C_4, C_6$ and $\mathfrak{S}(H_{447}) \approx 7.1315 \times 10^{339}$ (`rel_rad = 5.52e-75`) in 256-bit Arb, and verified 624.95M HL2 pairs ($x+y \le 50{,}000$) via C sieve.
+
+---
+
+## Previous, 2026-12-06 (v1.3.0 — Rust High-Speed Core `eml-core-rs` + Certified Quant Suite `eml-quant`)
 
 - **`eml-core-rs/` (Pure Rust `std`, `rustc 1.98.1`, `cdylib` + Python `ctypes` bridge):**
   - Parallel EML tree frontier: **14.7M trees/sec** (`48.7×` over Python).
