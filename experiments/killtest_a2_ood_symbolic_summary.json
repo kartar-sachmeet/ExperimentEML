@@ -1,0 +1,254 @@
+{
+  "summary": {
+    "pykan_spline": {
+      "in_domain_r2_ge_0.99": "10/12",
+      "ood_r2_ge_0.95": "0/12",
+      "ood_r2_ge_0.99": "0/12",
+      "median_id_r2": 0.9998,
+      "median_ood_r2": -1.0,
+      "total_time_s": 35.0
+    },
+    "pykan_symbolic": {
+      "in_domain_r2_ge_0.99": "5/12",
+      "ood_r2_ge_0.95": "0/12",
+      "ood_r2_ge_0.99": "0/12",
+      "median_id_r2": 0.9719,
+      "median_ood_r2": -1.0,
+      "total_time_s": 35.0
+    },
+    "complex_eml": {
+      "in_domain_r2_ge_0.99": "12/12",
+      "ood_r2_ge_0.95": "0/12",
+      "ood_r2_ge_0.99": "0/12",
+      "median_id_r2": 0.9999,
+      "median_ood_r2": -1.0,
+      "total_time_s": 99.2
+    },
+    "real_gp": {
+      "in_domain_r2_ge_0.99": "11/12",
+      "ood_r2_ge_0.95": "8/12",
+      "ood_r2_ge_0.99": "5/12",
+      "median_id_r2": 1.0,
+      "median_ood_r2": 0.9774,
+      "total_time_s": 21.7
+    }
+  },
+  "rows": [
+    {
+      "id": "Feyn_mul",
+      "expr": "x * y",
+      "id_r2": {
+        "pykan_spline": 0.9976,
+        "pykan_symbolic": 0.9969,
+        "complex_eml": 0.9985,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -0.9476,
+        "pykan_symbolic": 0.4967,
+        "complex_eml": -1.0,
+        "real_gp": 1.0
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Feyn_div",
+      "expr": "x / y",
+      "id_r2": {
+        "pykan_spline": 0.9992,
+        "pykan_symbolic": 0.9443,
+        "complex_eml": 0.9987,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": -1.0,
+        "real_gp": 1.0
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Feyn_inv1p",
+      "expr": "x / (1 + y)",
+      "id_r2": {
+        "pykan_spline": 0.9853,
+        "pykan_symbolic": 0.9996,
+        "complex_eml": 0.9982,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": -1.0,
+        "real_gp": 0.9658
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Feyn_planck",
+      "expr": "1 / (exp(x) - 1)",
+      "id_r2": {
+        "pykan_spline": 0.9999,
+        "pykan_symbolic": 0.9938,
+        "complex_eml": 1.0,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": -0.0353,
+        "real_gp": -1.0
+      },
+      "ood_winner": "complex_eml",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Neg_sin",
+      "expr": "sin(x)",
+      "id_r2": {
+        "pykan_spline": 1.0,
+        "pykan_symbolic": 0.987,
+        "complex_eml": 1.0,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": 0.2298,
+        "pykan_symbolic": -1.0,
+        "complex_eml": 0.9179,
+        "real_gp": 1.0
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Neg_cos",
+      "expr": "cos(x)",
+      "id_r2": {
+        "pykan_spline": 0.9998,
+        "pykan_symbolic": 0.9568,
+        "complex_eml": 0.9999,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": -1.0,
+        "real_gp": 1.0
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Neg_poly",
+      "expr": "x^2 - 1",
+      "id_r2": {
+        "pykan_spline": 0.9999,
+        "pykan_symbolic": 0.0789,
+        "complex_eml": 1.0,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": 0.2492,
+        "real_gp": 0.604
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "Neg_log1p",
+      "expr": "ln(x^2 + 1)",
+      "id_r2": {
+        "pykan_spline": 0.9999,
+        "pykan_symbolic": -0.001,
+        "complex_eml": 0.9999,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": 0.6198,
+        "real_gp": 1.0
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "FAILED"
+    },
+    {
+      "id": "Feyn_gauss",
+      "expr": "exp(-x^2/2)/sqrt(2*pi)",
+      "id_r2": {
+        "pykan_spline": 0.8966,
+        "pykan_symbolic": -0.0167,
+        "complex_eml": 0.9998,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": -1.0,
+        "real_gp": 0.9586
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "FAILED"
+    },
+    {
+      "id": "EML_gen",
+      "expr": "exp(x) - ln(y)",
+      "id_r2": {
+        "pykan_spline": 1.0,
+        "pykan_symbolic": 0.9963,
+        "complex_eml": 0.9997,
+        "real_gp": 0.9998
+      },
+      "ood_r2": {
+        "pykan_spline": -0.0652,
+        "pykan_symbolic": 0.2477,
+        "complex_eml": -1.0,
+        "real_gp": 0.4812
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "ML_LogSumExp",
+      "expr": "ln(exp(x) + exp(y))",
+      "id_r2": {
+        "pykan_spline": 0.999,
+        "pykan_symbolic": 0.9999,
+        "complex_eml": 0.9999,
+        "real_gp": 0.9886
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": 0.8855,
+        "complex_eml": -1.0,
+        "real_gp": 0.9889
+      },
+      "ood_winner": "real_gp",
+      "pykan_formula": "locked_ok"
+    },
+    {
+      "id": "ML_Sigmoid",
+      "expr": "1 / (1 + exp(-x))",
+      "id_r2": {
+        "pykan_spline": 0.9998,
+        "pykan_symbolic": -0.0008,
+        "complex_eml": 1.0,
+        "real_gp": 1.0
+      },
+      "ood_r2": {
+        "pykan_spline": -1.0,
+        "pykan_symbolic": -1.0,
+        "complex_eml": -1.0,
+        "real_gp": -1.0
+      },
+      "ood_winner": "pykan_spline",
+      "pykan_formula": "FAILED"
+    }
+  ]
+}

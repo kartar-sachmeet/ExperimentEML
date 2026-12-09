@@ -1,0 +1,37 @@
+{
+  "description": "20 frozen deterministic random seeds for Baseline 1b (random_20seed, randn sigma=1.0), fixed grad_out vector (Commit A2 D1), and disjoint dev set. Locked at Commit A2.",
+  "baseline1b_random_20_seeds": [
+    101, 202, 303, 404, 505,
+    606, 707, 808, 909, 1010,
+    1111, 1212, 1313, 1414, 1515,
+    1616, 1717, 1818, 1919, 2020
+  ],
+  "baseline1b_samples_per_seed": 10000,
+  "baseline1b_distribution": "randn_sigma_1",
+  "baseline1b_detection_threshold_seeds": 10,
+  "safe_abs_x_b1_b2_b4": 65504.0,
+  "safe_abs_x_b3_default": 20.0,
+  "fixed_grad_out_values": [
+    1.0,
+    -1.0,
+    0.5,
+    -2.0,
+    16384.0,
+    "min_subnormal"
+  ],
+  "two_input_b_slices": [
+    1.0,
+    -1.0,
+    0.5
+  ],
+  "dev_set_disjoint_activations": [
+    "tanh",
+    "sigmoid",
+    "elu",
+    "selu",
+    "hardswish",
+    "erfc",
+    "logit",
+    "tanh_mul_b"
+  ]
+}

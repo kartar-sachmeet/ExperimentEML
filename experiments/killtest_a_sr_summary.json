@@ -1,0 +1,290 @@
+{
+  "summary": {
+    "complex_eml": {
+      "r2_ge_0.99": "19/20",
+      "r2_ge_0.999": "16/20",
+      "median_r2": 0.99981,
+      "by_cat_r2_99": {
+        "feynman": 10,
+        "neg_trig": 5,
+        "eml_ml": 4
+      },
+      "total_time_s": 189.9
+    },
+    "real_eql": {
+      "r2_ge_0.99": "20/20",
+      "r2_ge_0.999": "16/20",
+      "median_r2": 0.99984,
+      "by_cat_r2_99": {
+        "feynman": 10,
+        "neg_trig": 5,
+        "eml_ml": 5
+      },
+      "total_time_s": 101.1
+    },
+    "pykan": {
+      "r2_ge_0.99": "20/20",
+      "r2_ge_0.999": "19/20",
+      "median_r2": 0.99992,
+      "by_cat_r2_99": {
+        "feynman": 10,
+        "neg_trig": 5,
+        "eml_ml": 5
+      },
+      "total_time_s": 86.5
+    },
+    "real_gp": {
+      "r2_ge_0.99": "19/20",
+      "r2_ge_0.999": "15/20",
+      "median_r2": 0.99999,
+      "by_cat_r2_99": {
+        "feynman": 10,
+        "neg_trig": 5,
+        "eml_ml": 4
+      },
+      "total_time_s": 24.2
+    }
+  },
+  "rows": [
+    {
+      "id": "Feyn_I.6.2a",
+      "cat": "feynman",
+      "expr": "exp(-x^2/2)/sqrt(2*pi)",
+      "r2": {
+        "complex_eml": 0.999,
+        "real_eql": 0.99944,
+        "pykan": 0.99964,
+        "real_gp": 0.99983
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_I.12.1",
+      "cat": "feynman",
+      "expr": "x * y",
+      "r2": {
+        "complex_eml": 0.99985,
+        "real_eql": 0.99994,
+        "pykan": 0.99995,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_I.12.2",
+      "cat": "feynman",
+      "expr": "x / y^2",
+      "r2": {
+        "complex_eml": 0.9992,
+        "real_eql": 0.99836,
+        "pykan": 0.99998,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_I.15.10",
+      "cat": "feynman",
+      "expr": "x / sqrt(1 - y^2)",
+      "r2": {
+        "complex_eml": 0.99684,
+        "real_eql": 0.99837,
+        "pykan": 0.99967,
+        "real_gp": 0.99772
+      },
+      "winner": "pykan"
+    },
+    {
+      "id": "Feyn_I.24.6",
+      "cat": "feynman",
+      "expr": "0.5 * x * y^2",
+      "r2": {
+        "complex_eml": 0.99976,
+        "real_eql": 0.9994,
+        "pykan": 0.99981,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_I.29.4",
+      "cat": "feynman",
+      "expr": "x / y",
+      "r2": {
+        "complex_eml": 0.99932,
+        "real_eql": 0.99899,
+        "pykan": 0.99989,
+        "real_gp": 0.99998
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_I.39.1",
+      "cat": "feynman",
+      "expr": "1.5 * x * y",
+      "r2": {
+        "complex_eml": 0.99975,
+        "real_eql": 0.99992,
+        "pykan": 0.99996,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_I.41.16",
+      "cat": "feynman",
+      "expr": "1 / (exp(x) - 1)",
+      "r2": {
+        "complex_eml": 0.99983,
+        "real_eql": 0.99999,
+        "pykan": 0.9999,
+        "real_gp": 0.99987
+      },
+      "winner": "real_eql"
+    },
+    {
+      "id": "Feyn_II.2.42",
+      "cat": "feynman",
+      "expr": "x - y",
+      "r2": {
+        "complex_eml": 0.99997,
+        "real_eql": 0.99998,
+        "pykan": 0.99994,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Feyn_II.11.27",
+      "cat": "feynman",
+      "expr": "x / (1 + y)",
+      "r2": {
+        "complex_eml": 0.99976,
+        "real_eql": 0.99942,
+        "pykan": 0.99953,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Neg_sin",
+      "cat": "neg_trig",
+      "expr": "sin(x)",
+      "r2": {
+        "complex_eml": 0.99997,
+        "real_eql": 0.99995,
+        "pykan": 0.99997,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Neg_cos",
+      "cat": "neg_trig",
+      "expr": "cos(x)",
+      "r2": {
+        "complex_eml": 0.99996,
+        "real_eql": 0.9999,
+        "pykan": 0.99996,
+        "real_gp": 0.99999
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Neg_poly",
+      "cat": "neg_trig",
+      "expr": "x^2 - 1",
+      "r2": {
+        "complex_eml": 0.99999,
+        "real_eql": 0.99995,
+        "pykan": 0.99995,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "Neg_log1p",
+      "cat": "neg_trig",
+      "expr": "ln(x^2 + 1)",
+      "r2": {
+        "complex_eml": 0.99992,
+        "real_eql": 0.99993,
+        "pykan": 0.99127,
+        "real_gp": 0.99827
+      },
+      "winner": "real_eql"
+    },
+    {
+      "id": "Heat_Core",
+      "cat": "neg_trig",
+      "expr": "exp(-x^2 / (4*y))",
+      "r2": {
+        "complex_eml": 0.9956,
+        "real_eql": 0.99674,
+        "pykan": 0.99991,
+        "real_gp": 0.99215
+      },
+      "winner": "pykan"
+    },
+    {
+      "id": "EML_gen",
+      "cat": "eml_ml",
+      "expr": "exp(x) - ln(y)",
+      "r2": {
+        "complex_eml": 0.99989,
+        "real_eql": 0.9997,
+        "pykan": 0.99997,
+        "real_gp": 1.0
+      },
+      "winner": "real_gp"
+    },
+    {
+      "id": "ML_LogSumExp",
+      "cat": "eml_ml",
+      "expr": "ln(exp(x) + exp(y))",
+      "r2": {
+        "complex_eml": 0.99979,
+        "real_eql": 0.99979,
+        "pykan": 0.99979,
+        "real_gp": 0.98293
+      },
+      "winner": "complex_eml"
+    },
+    {
+      "id": "ML_Sigmoid",
+      "cat": "eml_ml",
+      "expr": "1 / (1 + exp(-x))",
+      "r2": {
+        "complex_eml": 0.99996,
+        "real_eql": 0.99995,
+        "pykan": 0.99999,
+        "real_gp": 0.99997
+      },
+      "winner": "pykan"
+    },
+    {
+      "id": "ML_SiLU",
+      "cat": "eml_ml",
+      "expr": "x / (1 + exp(-x))",
+      "r2": {
+        "complex_eml": 0.99994,
+        "real_eql": 0.99999,
+        "pykan": 0.99998,
+        "real_gp": 0.99971
+      },
+      "winner": "real_eql"
+    },
+    {
+      "id": "EML_Power",
+      "cat": "eml_ml",
+      "expr": "x^y",
+      "r2": {
+        "complex_eml": 0.90285,
+        "real_eql": 0.99943,
+        "pykan": 0.99936,
+        "real_gp": 0.99533
+      },
+      "winner": "real_eql"
+    }
+  ]
+}

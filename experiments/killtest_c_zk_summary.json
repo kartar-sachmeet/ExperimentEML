@@ -1,0 +1,134 @@
+[
+  {
+    "workload": "Black-Scholes (1024x)",
+    "accuracy_max_err": 0.031615,
+    "multi_table_logup": {
+      "distinct_tables": 4,
+      "total_table_rows": 262144,
+      "n_lookups": 5120,
+      "field_muls": 18432,
+      "fft_k": 16,
+      "total_columns": 1299,
+      "prover_work_M": 1362.1
+    },
+    "hybrid_single_table_eml": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 6144,
+      "field_muls": 18432,
+      "fft_k": 16,
+      "total_columns": 1543,
+      "prover_work_M": 1617.95
+    },
+    "pure_eml_no_field_mul": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 73728,
+      "field_muls": 0,
+      "fft_k": 17,
+      "total_columns": 18439,
+      "prover_work_M": 41086.22
+    },
+    "hybrid_speedup_vs_multitable": 0.84,
+    "pure_eml_speedup_vs_multitable": 0.03
+  },
+  {
+    "workload": "Softmax-8 (1024x)",
+    "accuracy_max_err": 5.7e-05,
+    "multi_table_logup": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 8192,
+      "field_muls": 16384,
+      "fft_k": 16,
+      "total_columns": 2055,
+      "prover_work_M": 2154.82
+    },
+    "hybrid_single_table_eml": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 8192,
+      "field_muls": 16384,
+      "fft_k": 16,
+      "total_columns": 2055,
+      "prover_work_M": 2154.82
+    },
+    "pure_eml_no_field_mul": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 143360,
+      "field_muls": 0,
+      "fft_k": 18,
+      "total_columns": 35847,
+      "prover_work_M": 169147.37
+    },
+    "hybrid_speedup_vs_multitable": 1.0,
+    "pure_eml_speedup_vs_multitable": 0.01
+  },
+  {
+    "workload": "Balancer AMM (1024x)",
+    "accuracy_max_err": 0.014713,
+    "multi_table_logup": {
+      "distinct_tables": 2,
+      "total_table_rows": 131072,
+      "n_lookups": 2048,
+      "field_muls": 8192,
+      "fft_k": 16,
+      "total_columns": 523,
+      "prover_work_M": 548.41
+    },
+    "hybrid_single_table_eml": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 2048,
+      "field_muls": 8192,
+      "fft_k": 16,
+      "total_columns": 519,
+      "prover_work_M": 544.21
+    },
+    "pure_eml_no_field_mul": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 49152,
+      "field_muls": 0,
+      "fft_k": 16,
+      "total_columns": 12295,
+      "prover_work_M": 12892.24
+    },
+    "hybrid_speedup_vs_multitable": 1.01,
+    "pure_eml_speedup_vs_multitable": 0.04
+  },
+  {
+    "workload": "Combined DeFi+ZKML App",
+    "accuracy_max_err": 0.031615,
+    "multi_table_logup": {
+      "distinct_tables": 5,
+      "total_table_rows": 327680,
+      "n_lookups": 17408,
+      "field_muls": 49152,
+      "fft_k": 16,
+      "total_columns": 4375,
+      "prover_work_M": 4587.52
+    },
+    "hybrid_single_table_eml": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 18432,
+      "field_muls": 49152,
+      "fft_k": 16,
+      "total_columns": 4615,
+      "prover_work_M": 4839.18
+    },
+    "pure_eml_no_field_mul": {
+      "distinct_tables": 1,
+      "total_table_rows": 65536,
+      "n_lookups": 286720,
+      "field_muls": 0,
+      "fft_k": 19,
+      "total_columns": 71687,
+      "prover_work_M": 714108.04
+    },
+    "hybrid_speedup_vs_multitable": 0.95,
+    "pure_eml_speedup_vs_multitable": 0.01
+  }
+]

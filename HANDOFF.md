@@ -1,6 +1,44 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-06 (v1.4.0 Master Handoff — Public Research Suite + 4,077 Lean 4 Declarations, `sorry = 0`)
+## Latest, 2026-12-09 (Product Kill-Tests, Amy-15 Quantum Desk Check & Pre-Registered `eml-certify` Audit -> Rule 2 `INSUFFICIENT_EVIDENCE`)
+
+### 1. Executive Summary & Verdicts (Zero GPU Dollars Spent, Blinding 100% Intact)
+This session ran equal-footing kill-tests across the EML product portfolio, corrected every red-team discrepancy found by independent Claude/GPT audits, executed a zero-compute primary-source quantum desk check, and completed a formally pre-registered, OpenTimestamps-anchored Phase 0 audit of `eml-certify` on real LLM kernel repos (`Liger-Kernel`, `Unsloth`, `vLLM`, `SGLang`):
+
+| Track / Product | Verdict | Key Verified Evidence | Artifact |
+|---|---|---|---|
+| **A. `eml-certify` (Compiled-Kernel Numerics CI)** | **Rule 2: `INSUFFICIENT_EVIDENCE`** (`max_allowed_outcome = OSS_OR_BLOG_ONLY`, `$0` GPU spent) | Isolated Blinded Curator mechanically vetted all **69** Commit A2 candidates (`35` bug + `34` control across `Liger`/`Unsloth`/`vLLM`/`SGLang`, 2023–2026): only **`3 / 10`** eligible B1–B5 bug pairs (`3/15` primary Triton, `0/20` conditional `vLLM`/`SGLang`/`fp8.py`) and **`1 / 5`** eligible accepted controls (`1/3` primary, `0/31` conditional). **40/40** dev-set + scorer + mining tests pass. | [PHASE0_CURATOR_INSUFFICIENT_EVIDENCE_REPORT.md](EML-based%20Products/eml-certify/PHASE0_CURATOR_INSUFFICIENT_EVIDENCE_REPORT.md) · [PHASE0_RULE2_VERDICT.json](EML-based%20Products/eml-certify/PHASE0_RULE2_VERDICT.json) |
+| **B. Fault-Tolerant Quantum Synthesis (`B2`)** | **PARKED** (`$0` compute) | Fixed `T + T†` miscount (`18 T` EML vs `18 T` `Qiskit + PyZX 0.10.9` — exact `20/20` saturated tie; `Qiskit+PyZX` `8.5×` faster; `QFT_3` fails rounding at `f=0.9245`). Primary-source **Amy-15** ancilla-free desk check (`arXiv:1903.10477` + `arXiv:2402.14396`): `PyZX = 1,522 T`, `PyZX+TODD = 1,344 T` (`11.70%`), best SOTA = `1,213 T` (`20.30%`), **73.1%** (`226/309`) from global 12–24q `GF(2^k)` factorizations; the 12 non-`GF` circuits have only **`7.72%`** (`< 10%`) headroom. | [QUANTUM_DESK_CHECK_AMY15.md](EML-based%20Products/eml-quantum-circuits/QUANTUM_DESK_CHECK_AMY15.md) · [killtest_b2_ft_tcount.py](experiments/killtest_b2_ft_tcount.py) |
+| **C. `eml-fast-bilinear`** | **GATED** (requires real prover profile first) | Standalone kill-test plan frozen: `< 1.10×` end-to-end prover speedup (`< 9.09%` wall-time saving) kills commercial track. Lean proves **11** bilinear kernels (`cmat2_21mult` & `quat_8mult` pending); literature check (`Makarov 1986` = 22 commutative `3×3` vs Laderman 23) + real prover profile precede any new Lean work. | [KILLTEST_PLAN.md](EML-based%20Products/eml-fast-bilinear/KILLTEST_PLAN.md) |
+| **D. Killed Tracks (`Kill-Tests A, A2, B, C`)** | **KILLED** | Digital CMOS AI chip, ZK single-table EML (`0.01×–1.01×`), NISQ `{CX, U3}` synthesis, and continuous soft-DAG Complex-EML symbolic regression (`0/12` OOD vs `Real-GP` `8/12`). `MonotoneIntervals.lean` (`sorry = 0`, `10/10` exact `1.000×` on positive reals) kept as research-only (decoupled from `eml-certify` since positive-only with no FP rounding model). | [EXPERIMENT_EML_KILLTEST_REPORT.md](EXPERIMENT_EML_KILLTEST_REPORT.md) · [MonotoneIntervals.lean](lean/EML/MonotoneIntervals.lean) |
+
+### 2. Pre-Registration Chain of Custody (`sachmeetsb/eml-certify-prereg` — PRIVATE Repo)
+All protocol locks and receipts live in the separate **PRIVATE** repository `https://github.com/sachmeetsb/eml-certify-prereg` (local mirror in scratch; **public `ExperimentEML` `origin` was never pushed**):
+1. **Commit A0 (`7c2aff19380d9d5d68721aaf583c7bbfb8215a1d`, OTS-stamped):** Frozen rules, narrowed `20/13` strict pool (`mining_dryrun_counts.json`), `mining.py`, `score_audit.py`, and Rule 1–7 unit tests ([COMMIT_A0_SHA.txt](EML-based%20Products/eml-certify/COMMIT_A0_SHA.txt)).
+2. **Commit A1 (`59b71d871468233bf663bac04bcae763b6403192`, OTS-stamped):** Compiled-kernel adapter (`kernel_adapter.py`), Baseline 1 (`upstream_tests` + `random_20seed`), Baseline 2a (`equal_scope_float64`), Baseline 2b (`MPFR 4.2.2`), and `29/29` disjoint dev-set tests ([COMMIT_A1_SHA.txt](EML-based%20Products/eml-certify/COMMIT_A1_SHA.txt)).
+3. **Commit A2 (`ec653bf373a38e1830b9c06d4d26678d9841b308`, OTS-stamped):** Pre-mining amendment fixing every GPT & Claude review blocker (logged in [DEVIATIONS.md](EML-based%20Products/eml-certify/DEVIATIONS.md)):
+   - B2 wrong-sign/limit NEVER exempted for `|x| > 20` (`-32` vs `+32` at `tol=0` fails B2);
+   - Exact Arb `exp()` up to `65504` (`log(1+exp(1024))-1024` resolves cleanly to `0.0` at 256 bits);
+   - Separate `input_dtype`, `output_dtype`, and `fp8_overflow_mode in {"ieee_nan", "saturate"}`;
+   - D1 safe domain (`|x| <= 65504`, B3 `<= 20`, `grad_out = 16384.0`) + conditional `bwd_atol_per_unit_grad=False`;
+   - D2 two-input `act(a)*b` (`b in {1, -1, 0.5}`, `da` B4); D3 `randn(σ=1.0)` + `NOT_RUN`/`CRASH` Baseline 1 status;
+   - D4 MPFR 4.2.2 forward+backward oracle cross-check (`512->1024->2048b` escalation — empirically verified `698,922` points with `0` disagreements, and caught a real 266-bit-deep `bf16` subnormal Table-Maker's Dilemma `tanh(3*2^-133)*0.5` where Arb escalated to 512b and beat fixed-256b MPFR);
+   - D5 `< 5s` warm disk/memory Arb cache + exact `float64` identity fast-path; D6 `B5_UNSUPPORTED` on clean strided rejection;
+   - D7 180-day same-file bug-fix control exclusion + bounded `CTRL_MAX_DATE`; D8 opaque `sealed_wrappers/pair_XX_{A,B}.py` + headless GPG + hardened `score_audit.py` (duplicate/overlap/`>10+5` rejection, finite `>0` timings, manifest check, `blinded` defaulting `False`, `12` unique `scored_kernel_ids` before `KILL`).
+   - Verified: **`40 passed in 100.97s`** (`.venv/bin/pytest -v "EML-based Products/eml-certify/test_score_audit.py" "EML-based Products/eml-certify/test_commit_a1_devset.py"`).
+4. **Phase 0 Rule 2 Result (`6777f4c17c630c082095baf41e09e8adf5183e6d`):** Independent Blinded Curator report + `score_audit.py` JSON verdict (`Rule 2: INSUFFICIENT_EVIDENCE`, `$0` GPU spent).
+
+### 3. Commercial Takeaway & Immediate Next Options for Next Agent / Owner
+- **Core Empirical Finding:** Across `Liger-Kernel`, `Unsloth`, `vLLM`, and `SGLang` over ~4 years (2023–2026), pure-Python/Triton elementwise activation files had only **3** genuine numerical bug-fix commits (`B1–B5`) total (`0/20` in conditional `vLLM`/`SGLang`/`fp8.py`, where `7` were dynamic/block-scaled FP8 or GEMM reductions and `6` were C++/CUDA `torch.ops._C`/`sgl_kernel` dispatch). Standalone commercial validation for pure-elementwise Python/Triton activation verification is NOT supported by historical defect density.
+- **Clean Next Choices (No Active Pods, No Background Tasks, `$0` Ongoing Spend):**
+  1. **Share Rule 2 Curator Report with Claude/GPT** for post-mortem alignment before choosing the next commercial bet.
+  2. **Ship `eml-certify` strictly as OSS / technical blog** (respecting Rule 2's `OSS_OR_BLOG_ONLY` cap; optionally run a clearly non-commercial exploratory scan of HEAD kernels).
+  3. **Pivot commercial scope** to where actual LLM kernel numerical defects concentrate (C++/CUDA kernels + reductions / block-scaled FP8 / `torch.compile` Inductor under a brand-new v3 protocol) OR focus on a non-certify track (`eml-fast-bilinear` prover profiling per [KILLTEST_PLAN.md](EML-based%20Products/eml-fast-bilinear/KILLTEST_PLAN.md)).
+- **Workspace Hygiene Note:** Unrelated dirty working-tree files from other local tracks (`exp32`–`exp40`, `runpod_bundle*`, `lean/EML/BigDagLaws*`, `eml-core-rs/`, `rtl/` width-tightening, `.cursor/`) were deliberately left unstaged and untouched in this commit. `main` remains local-only (unpushed to public `origin`).
+
+---
+
+## Previous, 2026-12-06 (v1.4.0 Master Handoff — Public Research Suite + 4,077 Lean 4 Declarations, `sorry = 0`)
 
 ### 1. Public Research Milestones Shipped Across This Session (`v1.1.0` → `v1.4.0`)
 - **`v1.1.0` (Standalone Engineering Products Upgrade):**

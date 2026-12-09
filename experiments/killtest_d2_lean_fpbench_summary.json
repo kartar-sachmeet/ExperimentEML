@@ -1,0 +1,173 @@
+{
+  "positive_10_10_exact_1x": "10/10",
+  "positive_suite": [
+    {
+      "benchmark": "exp(x) - ln(y) [native EML]",
+      "eml_gates": 1,
+      "exact_width": 3.52611,
+      "native_iv_width": 3.52611,
+      "eml_iv_width": 3.52611,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "ln(x) [rLog]",
+      "eml_gates": 3,
+      "exact_width": 0.69315,
+      "native_iv_width": 0.69315,
+      "eml_iv_width": 0.69315,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "x - ln(y) [rSubLog]",
+      "eml_gates": 4,
+      "exact_width": 1.69315,
+      "native_iv_width": 1.69315,
+      "eml_iv_width": 1.69315,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "x * y [rMul]",
+      "eml_gates": 8,
+      "exact_width": 1.25,
+      "native_iv_width": 1.25,
+      "eml_iv_width": 1.25,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "x / y [rDiv]",
+      "eml_gates": 8,
+      "exact_width": 0.83333,
+      "native_iv_width": 0.83333,
+      "eml_iv_width": 0.83333,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "sqrt(x) [rSqrtPos]",
+      "eml_gates": 48,
+      "exact_width": 0.41421,
+      "native_iv_width": 0.41421,
+      "eml_iv_width": 0.41421,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "softplus(x) [rSoftplus]",
+      "eml_gates": 17,
+      "exact_width": 0.72734,
+      "native_iv_width": 0.72734,
+      "eml_iv_width": 0.72734,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "sigmoid(x) [rSigmoid]",
+      "eml_gates": 30,
+      "exact_width": 0.19512,
+      "native_iv_width": 0.19512,
+      "eml_iv_width": 0.19512,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "SiLU(x) [rSiLU]",
+      "eml_gates": 38,
+      "exact_width": 0.91513,
+      "native_iv_width": 0.91513,
+      "eml_iv_width": 0.91513,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "HeatCore exp(-x^2/(4y))",
+      "eml_gates": 59,
+      "exact_width": 0.18039,
+      "native_iv_width": 0.18039,
+      "eml_iv_width": 0.18039,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    }
+  ],
+  "stress_suite": [
+    {
+      "benchmark": "x / (x + 1) [2 occ of x]",
+      "eml_gates": 21,
+      "exact_width": 0.16667,
+      "native_iv_width": 0.66667,
+      "eml_iv_width": 0.66667,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 4.0,
+      "status": " 1.000x native |  4.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "LogSumExp(x,y) [pos add]",
+      "eml_gates": 35,
+      "exact_width": 0.5,
+      "native_iv_width": 0.5,
+      "eml_iv_width": 1.0,
+      "eml_vs_native": 2.0,
+      "eml_vs_exact": 2.0,
+      "status": " 2.000x native |  2.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "Softmax_1(x,y) [2 occ + add]",
+      "eml_gates": 41,
+      "exact_width": 0.24492,
+      "native_iv_width": 0.5211,
+      "eml_iv_width": 0.79727,
+      "eml_vs_native": 1.53,
+      "eml_vs_exact": 3.255,
+      "status": " 1.530x native |  3.255x exact (SOUND)"
+    },
+    {
+      "benchmark": "HeatCore sign-crossing [-1,1]",
+      "eml_gates": 59,
+      "exact_width": 0.22119,
+      "native_iv_width": 0.2212,
+      "eml_iv_width": null,
+      "eml_vs_native": null,
+      "eml_vs_exact": null,
+      "status": "DOMAIN_BLOWUP"
+    },
+    {
+      "benchmark": "x*y on wide [0.2, 2.5]",
+      "eml_gates": 8,
+      "exact_width": 6.21,
+      "native_iv_width": 6.21,
+      "eml_iv_width": 6.21,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    },
+    {
+      "benchmark": "SiLU on wide [0.1, 2.5]",
+      "eml_gates": 38,
+      "exact_width": 2.25786,
+      "native_iv_width": 2.25786,
+      "eml_iv_width": 2.25786,
+      "eml_vs_native": 1.0,
+      "eml_vs_exact": 1.0,
+      "status": " 1.000x native |  1.000x exact (SOUND)"
+    }
+  ],
+  "tcb_comparison": {
+    "eml_monotone_rule_count": 1,
+    "eml_soundness_theorem_lines": 25,
+    "native_multi_op_rule_count": 10,
+    "note": "EML replaces 10+ operator-specific monotonicity/sign-case lemmas (+,-,*,/,inv,exp,log,sqrt,pow,neg) with ONE single lemma `emlR_mono_bounds` on strictly-positive intervals; loses when expressions cross x<=0 or repeat x via `add_pos = a*(b/a+1)`."
+  }
+}

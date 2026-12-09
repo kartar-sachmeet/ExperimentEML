@@ -1,0 +1,199 @@
+{
+  "window": {
+    "since": "2023-01-01T00:00:00Z",
+    "until": "2026-12-07T23:59:59Z",
+    "ctrl_cutoff_180d": "2026-06-11T00:00:00+00:00"
+  },
+  "bar": {
+    "min_bug_candidates": 15,
+    "min_ctrl_candidates": 8
+  },
+  "pools": {
+    "pool_A1_pytorch_cpu_cpp": {
+      "aggregate": {
+        "total_unique_commits": 80,
+        "bug_candidates": 20,
+        "ctrl_candidates_180d": 14
+      },
+      "clears_15_8_bar": true,
+      "by_path": [
+        {
+          "repo": "pytorch/pytorch",
+          "path": "aten/src/ATen/native/cpu/Activation.cpp",
+          "total_unique_commits": 26,
+          "bug_candidates": 7,
+          "ctrl_candidates_180d": 4
+        },
+        {
+          "repo": "pytorch/pytorch",
+          "path": "aten/src/ATen/native/cpu/Gelu.h",
+          "total_unique_commits": 5,
+          "bug_candidates": 0,
+          "ctrl_candidates_180d": 3
+        },
+        {
+          "repo": "pytorch/pytorch",
+          "path": "aten/src/ATen/native/cpu/UnaryOpsKernel.cpp",
+          "total_unique_commits": 44,
+          "bug_candidates": 10,
+          "ctrl_candidates_180d": 10
+        },
+        {
+          "repo": "pytorch/pytorch",
+          "path": "aten/src/ATen/native/cpu/PowKernel.cpp",
+          "total_unique_commits": 21,
+          "bug_candidates": 9,
+          "ctrl_candidates_180d": 2
+        }
+      ]
+    },
+    "pool_A2_pytorch_inductor_py": {
+      "aggregate": {
+        "total_unique_commits": 589,
+        "bug_candidates": 3,
+        "ctrl_candidates_180d": 2
+      },
+      "clears_15_8_bar": false,
+      "by_path": [
+        {
+          "repo": "pytorch/pytorch",
+          "path": "torch/_inductor/decomposition.py",
+          "total_unique_commits": 300,
+          "bug_candidates": 0,
+          "ctrl_candidates_180d": 1
+        },
+        {
+          "repo": "pytorch/pytorch",
+          "path": "torch/_inductor/lowering.py",
+          "total_unique_commits": 300,
+          "bug_candidates": 3,
+          "ctrl_candidates_180d": 1
+        }
+      ]
+    },
+    "pool_B1_gpu_triton_strict_elem": {
+      "aggregate": {
+        "total_unique_commits": 301,
+        "bug_candidates": 35,
+        "ctrl_candidates_180d": 80
+      },
+      "clears_15_8_bar": true,
+      "by_path": [
+        {
+          "repo": "linkedin/Liger-Kernel",
+          "path": "src/liger_kernel/ops/geglu.py",
+          "total_unique_commits": 13,
+          "bug_candidates": 4,
+          "ctrl_candidates_180d": 3
+        },
+        {
+          "repo": "linkedin/Liger-Kernel",
+          "path": "src/liger_kernel/ops/swiglu.py",
+          "total_unique_commits": 16,
+          "bug_candidates": 3,
+          "ctrl_candidates_180d": 2
+        },
+        {
+          "repo": "linkedin/Liger-Kernel",
+          "path": "src/liger_kernel/ops/relu_squared.py",
+          "total_unique_commits": 1,
+          "bug_candidates": 0,
+          "ctrl_candidates_180d": 1
+        },
+        {
+          "repo": "linkedin/Liger-Kernel",
+          "path": "src/liger_kernel/ops/dyt.py",
+          "total_unique_commits": 7,
+          "bug_candidates": 2,
+          "ctrl_candidates_180d": 3
+        },
+        {
+          "repo": "unslothai/unsloth",
+          "path": "unsloth/kernels/geglu.py",
+          "total_unique_commits": 18,
+          "bug_candidates": 6,
+          "ctrl_candidates_180d": 2
+        },
+        {
+          "repo": "unslothai/unsloth",
+          "path": "unsloth/kernels/swiglu.py",
+          "total_unique_commits": 26,
+          "bug_candidates": 5,
+          "ctrl_candidates_180d": 2
+        },
+        {
+          "repo": "unslothai/unsloth",
+          "path": "unsloth/kernels/fp8.py",
+          "total_unique_commits": 90,
+          "bug_candidates": 10,
+          "ctrl_candidates_180d": 5
+        },
+        {
+          "repo": "vllm-project/vllm",
+          "path": "vllm/model_executor/layers/activation.py",
+          "total_unique_commits": 83,
+          "bug_candidates": 7,
+          "ctrl_candidates_180d": 30
+        },
+        {
+          "repo": "sgl-project/sglang",
+          "path": "python/sglang/srt/layers/activation.py",
+          "total_unique_commits": 78,
+          "bug_candidates": 5,
+          "ctrl_candidates_180d": 36
+        }
+      ]
+    },
+    "pool_B2_vllm_cuda_prebuilt": {
+      "aggregate": {
+        "total_unique_commits": 45,
+        "bug_candidates": 3,
+        "ctrl_candidates_180d": 27
+      },
+      "clears_15_8_bar": false,
+      "by_path": [
+        {
+          "repo": "vllm-project/vllm",
+          "path": "csrc/activation_kernels.cu",
+          "total_unique_commits": 28,
+          "bug_candidates": 1,
+          "ctrl_candidates_180d": 13
+        },
+        {
+          "repo": "vllm-project/vllm",
+          "path": "csrc/quantization/fp8/common.cu",
+          "total_unique_commits": 19,
+          "bug_candidates": 2,
+          "ctrl_candidates_180d": 15
+        }
+      ]
+    }
+  },
+  "mode_summary": {
+    "mode2_cpu_A1_cpp_only": {
+      "total_unique_commits": 80,
+      "bug_candidates": 20,
+      "ctrl_candidates_180d": 14
+    },
+    "mode2_cpu_A2_inductor_py_only": {
+      "total_unique_commits": 589,
+      "bug_candidates": 3,
+      "ctrl_candidates_180d": 2
+    },
+    "mode2_cpu_combined_A1_A2": {
+      "bug_candidates": 23,
+      "ctrl_candidates_180d": 16,
+      "clears_15_8_bar": true
+    },
+    "mode1_gpu_B1_pure_py_triton_only": {
+      "bug_candidates": 35,
+      "ctrl_candidates_180d": 80,
+      "clears_15_8_bar": true
+    },
+    "mode1_gpu_combined_B1_B2": {
+      "bug_candidates": 38,
+      "ctrl_candidates_180d": 107,
+      "clears_15_8_bar": true
+    }
+  }
+}
