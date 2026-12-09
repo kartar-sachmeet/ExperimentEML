@@ -33,3 +33,8 @@ This file transparently records every mathematical bug, numerical looseness, or 
 - **Fix & Current Status:**
   1. Replaced integer-constant multiplications in `certify_bilinear_scheme_arb` with `_safe_int_mul` double-and-add trees; all `9/9` Bet-2 kernels pass 256-bit Arb (`<= 1.17e-67` / `<= 1.80e-65`).
   2. Built exact BFS shortest paths (`_build_z_dem_shortest_paths`) over the rotated Z-detector hyperedges for MWPM decoding; Monte Carlo immediately recovered clean threshold suppression (`Lambda(3->5) = 4.25x` staggered vs `1.06x` naive at `p = 0.002`).
+
+### E-006: `EML-4S` "21.9% fewer forces than PEFRL" Was a Step-Grid Artifact (`2026-12-09`)
+- **Affected claim:** `README.md` results table, Exp 22–24 row: "`EML-4S` saves **21.9% forces / 22.1% wall-clock** vs Omelyan PEFRL at `rel_rms_dE <= 1e-5`".
+- **What happened:** The figure compared the cheapest passing runs on exp22's coarse `dt` grid (`exp22_liquid_argon_md_summary.json`): `EML-4S` 2,500 forces vs PEFRL 3,200. PEFRL's grid simply had no point between them. On exp23's finer grid (`exp23_argon_fg_respa_summary.json`), the two schemes need identical force counts at every target: 2,120 / 2,800 / 3,680 at `1e-4 / 1e-5 / 1e-6` (wall-clock 525.7 vs 528.3 ms at `1e-5`).
+- **Fix & Current Status:** README row rewritten to report the exp23 numbers: `EML-4S` ties PEFRL; `EML-5S` is 17% / 5% cheaper at `1e-4 / 1e-5` and 9% dearer at `1e-6`. The FG-4A and r-RESPA savings (published methods) are unchanged, now stated with their extra force-gradient and short-range passes. Consistent with the Dec 7 kill-test (`EXPERIMENT_EML_KILLTEST_REPORT.md`), which had already dropped the "cheaper MD" pitch.
