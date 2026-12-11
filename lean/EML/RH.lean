@@ -26,10 +26,9 @@ quantity in that inequality is an EML tree built from certified gadgets:
 What is and is not proved here:
 * the definitions compile and the small instances are bound by `rfl`;
 * `LagariasCriterion` is stated with Mathlib's `σ` and `harmonic`;
-* **not proved**: Lagarias's theorem `RiemannHypothesis ↔ LagariasCriterion`
-  (literature), and the bridge `LagariasCriterion ↔ RH_EML` (needs the gadget
-  specs of `Compact.lean` applied along the family, including that no
-  intermediate hits a gadget's excluded point).  Nor, of course, RH. -/
+* Lagarias's equivalence with RH is a literature result in this project;
+* `EML.RHDomainCheck` proves `¬ RH_EML`: the compact tree is undefined
+  at n=3. `EML.Programs.rh_program_iff` uses a different, defined program. -/
 
 namespace EML.RH
 

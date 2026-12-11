@@ -21,10 +21,10 @@ only loops over indices and forms integers from them:
 * ``L_n``      = (H_n + exp(H_n) log(H_n) + n(n+1)/2) - S_n
 * ``G_n``      = L_n - sqrt(L_n * L_n)   (= 0 iff L_n > 0, for real L_n != 0)
 
-**Statement:** RH  <=>  for every n >= 2, G_n is defined and G_n = 0.
-(Lagarias's theorem is literature, not formalised here; the gadget
-correctness that makes ``G_n`` compute this is proved per gadget in
-``Compact.lean``, but the bridge for the whole family is not yet proved.)
+The compact G_n construction fails its domain check at n=3: for d=2,
+j=1 the shifted root is exactly zero, and the adder takes its logarithm.
+Lean proves this in RHDomainCheck.lean. The separate EML program in
+Programs.lean computes L_n on its full intended domain.
 
 Every function here mirrors a Lean definition in ``lean/EML/RH.lean``
 node for node (left folds, the same gadgets), so the trees are the same.

@@ -1,6 +1,20 @@
 # Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
 
-## Latest, 2026-12-09 (Product Kill-Tests, Amy-15 Quantum Desk Check & Pre-Registered `eml-certify` Audit -> Rule 2 `INSUFFICIENT_EVIDENCE`)
+## Latest, 2026-12-11 (v1.5.0 Release — RH/Lagarias Domain & Abundancy Theorems, Wave/Phase & Buffered Argon RTL, and Portfolio Kill-Test Audit; 4,153 Lean 4 Declarations, `sorry = 0`)
+
+- **RH & Lagarias Formalization & Domain Regression (`EML.RHDomainCheck`, `EML.RHLagariasBounds`, `experiments/rh_divisor_filter.py`):**
+  - Formally proved `divisorT_three_two_undefined` and `compact_assertion_false` (`¬ RH_EML`) in [RHDomainCheck.lean](lean/EML/RHDomainCheck.lean): at $n=3, d=2, j=1$, the shifted root summand $1 + e^{-3\pi i} = 0$ hits the compact adder's logarithm singularity (invisible to 40-digit float probing away from $n=3$), while the separate EML program in `EML.Programs.rh_program_iff` remains defined for all $n \ge 1$.
+  - Proved explicit sufficient positivity theorems for `lagariasProgramTree` in [RHLagariasBounds.lean](lean/EML/RHLagariasBounds.lean): `program_positive_of_shifted_log_bound` ($\sigma(n) \le A + e^\gamma n \log A$ with $A = \log n + \gamma$), `program_positive_of_sigma_le_three_mul` ($\sigma(n) \le 3n$ for $n \ge 1024$, covering $3 \cdot 2^k$ for $k \ge 9$), `program_positive_of_bounded_abundancy` (cutoff $\exp(\exp(C/e^\gamma)-\gamma)$ for $\sigma(n)/n \le C$), and `program_positive_of_record_bound` (monotone record-transfer across intervals).
+  - Verified all $2 \le n \le 1{,}000{,}000$ in Arb ball arithmetic (`experiments/rh_divisor_filter.py`), including the 17-record interval sweep from $7{,}124$ to $1{,}000{,}000$.
+- **Wave/Phase EML & Buffered Neighbor-List Liquid-Argon RTL (`eml/verlet_compile.py`, `experiments/wave_*`, `experiments/nonlinear_wave_eml.py`, `experiments/argon_*`):**
+  - Compiled 4,096-step discrete lattice phase advances onto the 4-lane EML RTL ([wave_phase_eml.py](experiments/wave_phase_eml.py)): native wrapped-phase `eml(i*θ, 1)` takes **1 gate / 115 cycles** with **`1.36e-7`** worst error vs **85 gates / 3,379 cycles** and **`1.12e-3`** error (`8,200×` worse) for repeated squaring.
+  - Demonstrated Fourier wave propagation + EML nonlinear Lennard–Jones force corrections on a 64-particle ring ([nonlinear_wave_eml.py](experiments/nonlinear_wave_eml.py), cutting 8%-strain error from `36.0%` to `0.0192%` and reproducing second-harmonic generation `21.227%` vs `21.233%` reference, bit-exact on 4-lane RTL replay).
+  - Measured local linear-force lifetime in 108-atom liquid Argon ([argon_linear_lifetime.py](experiments/argon_linear_lifetime.py)) and built a BRAM-backed buffered neighbor-list Argon force RTL core ([argon_trajectory.sv](experiments/argon_trajectory/argon_trajectory.sv)) that cuts 700-step simulated clocks by **30.3%** (`17,379,201 → 12,115,258`, `1.43×` at equal clock) while matching every atom's position and velocity bit-for-bit across all 700 steps (`9,067` estimated logic cells, `218` DSP48E1, +6 BRAM36; physical routed $F_{\max}$ unmeasured; historical uninitialized-ROM caveats preserved in `argon_resident`).
+- **Portfolio Kill-Tests, Pre-Registered `eml-certify` Phase 0 Audit & `ERRATA` E-006:** Published alongside [MonotoneIntervals.lean](lean/EML/MonotoneIntervals.lean) (`10/10` exact positive-real intervals), bringing the tracked Lean 4.19.0 corpus to **4,153 declarations across 127 modules** (`sorry = 0`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
+
+---
+
+## Previous, 2026-12-09 (Product Kill-Tests, Amy-15 Quantum Desk Check & Pre-Registered `eml-certify` Audit -> Rule 2 `INSUFFICIENT_EVIDENCE`)
 
 ### 1. Executive Summary & Verdicts (Zero GPU Dollars Spent, Blinding 100% Intact)
 This session ran equal-footing kill-tests across the EML product portfolio, corrected every red-team discrepancy found by independent Claude/GPT audits, executed a zero-compute primary-source quantum desk check, and completed a formally pre-registered, OpenTimestamps-anchored Phase 0 audit of `eml-certify` on real LLM kernel repos (`Liger-Kernel`, `Unsloth`, `vLLM`, `SGLang`):

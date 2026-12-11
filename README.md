@@ -62,7 +62,7 @@ the side of the branch cut can change a result by `2πi`.
 |---|---|---|
 | Branch audit | Re-evaluated the constructions for `i`, `−i` and `π` with explicit branch tracking. The rerun preserved the reported Experiment 7 bounds. | [Gate 0 audit](experiments/exp8_gate0_summary.json) |
 | Vocabulary and cross-reference | Counted repeated subtrees as shared gates, learned reusable macros and checked all 152 evaluable equalities in the selected Fungrim sample. | [Vocabulary](experiments/exp8_vocabulary_summary.json) · [Fungrim audit](experiments/exp8_crossref_summary.json) |
-| Families and fixed points | Lean proved 112 of 115 nontrivial finite sum/product identities and the fixed-point equations for Ω, ln 2, 1/2, φ and √2. A separate circuit family encodes a Lagarias-style condition. Its equivalence to RH remains open in Lean. | [Family laws](experiments/exp8_family_laws_summary.json) · [Fixed points](#fixed-point-searches) · [RH experiment](experiments/exp8_rh_eml_summary.json) |
+| Families and fixed points | Lean proved 112 of 115 nontrivial finite sum/product identities and the fixed-point equations for Ω, ln 2, 1/2, φ and √2. Lean proves the program computes the Lagarias gap for all positive integers. The older compact circuit fails its domain check at n=3. | [Family laws](experiments/exp8_family_laws_summary.json) · [Fixed points](#fixed-point-searches) · [RH experiment](experiments/exp8_rh_eml_summary.json) |
 | Exact sectors | Derived the angular region for a recurring exp/log cancellation. For the sine example Lean proves equality throughout the stated sector, including the lower endpoint. | [Sector result](experiments/exp8_sector_domains_summary.json) |
 | [Operator ladder](#operator-ladder) | Built total real addition and subtraction, floor, a recurrent construction converging to Γ under its hypotheses, the two-point DFT and a Gaussian Fourier pair. | [Operator checks](experiments/ladder_operators_summary.json) · [Γ theorems](lean/EML/LadderGamma.lean) |
 | [Dictionary circuits](#dictionary) | Compiled 678 of 2,230 Fungrim equalities. Sharing subtrees reduced 27,910 separate gates to 5,014 across the dictionary. | [Compiler run](experiments/dictionary_circuits_summary.json) · [Minimum-size comparisons](experiments/dictionary_minimal_summary.json) |
@@ -798,35 +798,34 @@ the same with Π: bodies with ≤ 3 operations and closed forms with ≤ 4, over
   closed form within the budget (99.3% for products). Some need a larger
   budget (Σ k²). Some have no elementary closed form at all (Σ 1/k).
 
-**RH in EML form** (`eml/rh.py`, `lean/EML/RH.lean`,
-`experiments/exp8_rh_eml.py`). By Lagarias (2002), RH ⇔ σ(n) ≤ H_n +
-exp(H_n)·log(H_n) for all n ≥ 1, with equality only at n = 1. Inside EML
-trees:
-- `harmonicT n` is H_n, a sum of reciprocals.
-- `sigmaShiftT n` = Σ_{d≤n} Σ_{j<d} (1 + e^(−2πi·jn/d)) = σ(n) + n(n+1)/2.
-  Divisibility comes from roots of unity, and the +1 keeps every partial
-  sum non-zero.
-- `lagariasT n` = L_n = H_n + e^(H_n) log H_n − σ(n).
-- `gapT n` = L_n − √(L_n·L_n), which is 0 iff L_n > 0.
+**RH and the Lagarias program.** Lagarias proved that RH is equivalent to
+σ(n) ≤ H_n + exp(H_n)·log(H_n) for every n ≥ 1. In
+`lean/EML/Programs.lean`, `lagarias_program` proves that the EML program
+is defined and computes the difference between the two sides (right minus left)
+for every positive n. The theorem `rh_program_iff` identifies nonnegativity
+of this output for all n with Mathlib’s divisor sum and harmonic number
+inequality. Lagarias’s equivalence with RH is a literature result here.
 
-**`RH_EML : ∀ n ≥ 2, gapT n is defined and evaluates to 0`** is a Lean
-`Prop`, next to `LagariasCriterion`, which is stated with Mathlib's `σ` and
-`harmonic`.
-- The Python and Lean trees are identical: `rfl` checks `gapT 2` (3,066
-  nodes), `harmonicT 3`, `divisorT 2 2` and `rootT 1 2`.
-- Every tree for n ≤ 24 evaluates to L_n exactly (40 digits) and gapT n to
-  0. The inequality holds for 2 ≤ n ≤ 200,000; it is tightest at n = 12,
-  where σ(12)/B₁₂ = 0.9886.
-- **Size:** the gapT 24 tree has 2.4 × 10¹¹ nodes written out, but only
-  13,670 distinct subtrees. The formula grows exponentially (the addition
-  gadget copies its argument); the DAG grows about quadratically. RH is a
-  small *circuit* family, not a small formula family.
-- **Not proved:** Lagarias's theorem (`RiemannHypothesis ↔
-  LagariasCriterion`, literature) and the bridge `LagariasCriterion ↔
-  RH_EML`. The bridge needs the gadget specs along the whole family,
-  including that no intermediate is ever exactly e^e or 0, which is itself
-  a transcendence-type side condition. Evaluation can refute RH, never
-  prove it.
+[RHLagariasBounds.lean](lean/EML/RHLagariasBounds.lean) gives a sufficient
+test using only n, its divisor sum and Euler’s constant γ. Set
+A = log(n) + γ. For n ≥ 2 the program output is strictly positive whenever
+σ(n) ≤ A + exp(γ) n log(A). In particular, σ(n) ≤ 3n suffices for n ≥ 1024.
+More generally, for any fixed divisor-sum ratio bound C, strict positivity
+holds when n ≥ 2 and n ≥ exp(exp(C/exp(γ)) − γ). The record transfer theorem
+can certify an interval by checking its successive record ratios; run
+`.venv/bin/python -m experiments.rh_divisor_filter --record-start 7124`
+for the interval ending at one million.
+
+These bounds follow from the classical lower estimate A < H_n. To reproduce the
+finite interval-arithmetic check, run
+`.venv/bin/python -m experiments.rh_divisor_filter`.
+
+The earlier complex roots-of-unity construction in `eml/rh.py` and
+`lean/EML/RH.lean` has a domain failure. At n=3, d=2, the summand
+1+exp(−3πi) is exactly zero. The compact addition circuit takes its
+logarithm. `lean/EML/RHDomainCheck.lean` proves the gap circuit is undefined
+at n=3 and refutes the assertion `RH_EML` for that particular encoding.
+Agreement to 40 numerical digits can hide the singularity.
 
 <a id="fixed-point-searches"></a>
 

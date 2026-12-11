@@ -29,6 +29,9 @@ import EML.Primes
 import EML.Symmetry
 import EML.Operators
 import EML.Programs
+import EML.RHDomainCheck
+import EML.RHLagariasBounds
+import EML.MonotoneIntervals
 import EML.ForAll
 import EML.F16
 import EML.Khovanskii

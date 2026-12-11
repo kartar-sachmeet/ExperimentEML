@@ -50,8 +50,8 @@ Updated 2026-11-24 (circuits and Arb, derivatives, Lie groups, symmetries, the f
 |---|---|
 | 115 non-trivial sum/product closed forms (e.g. Σ log(1+1/k) = log(n+1), Σ 1/(k+k²) = n/(n+1), Π(1+1/k) = n+1) | 112 Lean (induction), 3 probe-true |
 | **Closed-form gap**: 95.7% of k-dependent sums (99.3% of products) have no closed form within 4 operations | measured (budget-relative) |
-| Divisibility inside EML: `Σ_{j<d} (1 + e^{−2πi jn/d}) = d + d·[d∣n]`, so σ(n) is an EML family with no number theory in the generator | probe-true (n ≤ 24 as trees) |
-| **RH in EML form**: `RH_EML := ∀ n ≥ 2, gapT n is defined and evaluates to 0` (Lagarias 2002), a Lean `Prop` bound to the Python trees by `rfl` | Lean definition; equivalence **not** proved |
+| Divisibility inside EML: `Σ_{j<d} (1 + e^{−2πi jn/d}) = d + d·[d∣n]`, so σ(n) is an EML family with no number theory in the generator | numerical probes through n=24; compact circuit undefined at n=3 |
+| **RH in EML form**: `RH_EML := ∀ n ≥ 2, gapT n is defined and evaluates to 0` (Lagarias 2002), a Lean `Prop` bound to the Python trees by `rfl` | compact assertion disproved at n=3 in RHDomainCheck.lean; see Programs.lean for the validated program |
 | `gapT 24`: 2.4 × 10¹¹ nodes as a formula, 13,670 as a DAG — RH is a small circuit family, not a small formula family | measured |
 | Lagarias inequality holds for 2 ≤ n ≤ 200,000; tightest at n = 12 (σ/B = 0.9886) | measured (known far beyond) |
 
@@ -221,8 +221,8 @@ what exists, what is missing, and how to measure that the gap is closed.
 
 ### 3. Verification — can it certify what it proposes?
 - **Have:** probes + 50/100-digit + random + cut-crossing searches; Lean cascade: mod-2πi forms ~100%, guarded statements 35/116 (`{1,x,y}`) and 412/1,173 (`{1,x,i}`), family laws 112/115.
-- **Missing:** a general exact domain solver to give Lean the right guards. `eml/sectors.py` now solves one recurring log-lift schema, with a Lean sufficient-sector theorem. Still open: the general `K(z)` and `arg` lemma pack; the `eq_of_exp_eq` step from the exp-lifted to the guarded statement; the bridge `LagariasCriterion ↔ RH_EML` for the roots-of-unity family (for the *program* form it is proved: `Programs.rh_program_iff`); Lean terms with sharing (`let`) for million-node trees.
-- **Closed when:** guarded Lean share > 90%; every family compiles with proved gadget correctness; RH_EML ↔ LagariasCriterion proved.
+- **Missing:** a general exact domain solver to give Lean the right guards. `eml/sectors.py` now solves one recurring log-lift schema, with a Lean sufficient-sector theorem. Still open: the general `K(z)` and `arg` lemma pack; the `eq_of_exp_eq` step from the exp-lifted to the guarded statement; a zero-safe replacement for the compact roots-of-unity sum (the current circuit fails at n=3; the program form is proved in `Programs.rh_program_iff`); Lean terms with sharing (`let`) for million-node trees.
+- **Closed when:** guarded Lean share > 90%; every family compiles with proved gadget correctness; a replacement roots-of-unity circuit proved correct on every intended input.
 
 ### 4. Novelty — can it tell new from known?
 - **Have:** normal-form screen (exp/Log mod 2πi), Fungrim audit, literature rule (spec 13).

@@ -1,0 +1,54 @@
+{
+  "flow": "Out-of-context Xilinx 7-series technology mapping, no I/O or clock buffers, no placement or routing.",
+  "yosys": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+  "runs": {
+    "eml": {
+      "primitive_counts": {
+        "CARRY4": 1306,
+        "DSP48E1": 186,
+        "FDRE": 3305,
+        "FDSE": 44,
+        "INV": 712,
+        "LUT1": 29,
+        "LUT2": 4492,
+        "LUT3": 1968,
+        "LUT4": 550,
+        "LUT5": 574,
+        "LUT6": 833,
+        "MUXF7": 139,
+        "MUXF8": 31,
+        "RAM128X1D": 384,
+        "RAM64M": 288,
+        "SRL16E": 487,
+        "SRLC32E": 466
+      },
+      "estimated_logic_cells": 4912,
+      "yosys_check_problems": 0
+    },
+    "newton": {
+      "primitive_counts": {
+        "CARRY4": 1080,
+        "DSP48E1": 201,
+        "FDRE": 2357,
+        "FDSE": 2,
+        "INV": 537,
+        "LUT1": 87,
+        "LUT2": 3885,
+        "LUT3": 488,
+        "LUT4": 346,
+        "LUT5": 258,
+        "LUT6": 402,
+        "MUXF7": 207,
+        "MUXF8": 43,
+        "RAM128X1D": 384,
+        "RAM64M": 288,
+        "SRL16E": 166,
+        "SRLC32E": 160
+      },
+      "estimated_logic_cells": 3020,
+      "yosys_check_problems": 0
+    }
+  },
+  "eml_edif_sha256_uncompressed": "68fa653271536b3dc223e98ee5df72f922feadb4249e2e99d84468928d4c1756",
+  "rom_validation_note": "Historical mapping. Re-elaboration with the original Yosys/slang command yielded uninitialized EML ROMs. The updated flow checks ROM contents before mapping. These historical EML figures require a new run."
+}
