@@ -224,7 +224,7 @@ class LawLibrary:
     def build(max_internals: int, leaves=("1", "x"), points: Points | None = None,
               verbose: bool = False) -> "LawLibrary":
         pts = points or Points.default()
-        cols = [leaf_values(s, pts.x, pts.y) for s in leaves]
+        cols = [leaf_values(s, pts.x, pts.y, pts.z) for s in leaves]
         vals = [np.stack([c[0] for c in cols])]
         ks = [np.stack([c[1] for c in cols])]
         bads = [np.stack([c[2] for c in cols])]

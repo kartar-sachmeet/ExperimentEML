@@ -1,0 +1,2801 @@
+{
+  "grades": {
+    "symbolic": "Exact SymPy coordinate identities on the specified domains",
+    "numerical": "BOUNDED_FINITE_CHECK; mpmath residuals are finite probes, not interval certificates",
+    "formal": "See individual algebraic and circuit statements in EML.GRToroidal"
+  },
+  "pg": {
+    "determinant": "-(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))**2*(b**2 + v_1**2)",
+    "inverse": "Matrix([[-1, -v(v_0, v_1, v_2), 0, 0], [-v(v_0, v_1, v_2), 1 - v(v_0, v_1, v_2)**2, 0, 0], [0, 0, 1/(b**2 + v_1**2), 0], [0, 0, 0, (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))**(-2)]])",
+    "christoffel": {
+      "000": "v(v_0, v_1, v_2)**2*Derivative(v(v_0, v_1, v_2), v_1)",
+      "001": "-v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_1)",
+      "002": "-v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "010": "-v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_1)",
+      "011": "Derivative(v(v_0, v_1, v_2), v_1)",
+      "012": "Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "020": "-v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "021": "Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "022": "v_1*v(v_0, v_1, v_2)",
+      "033": "v_1*(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*v(v_0, v_1, v_2)*cos(v_2)/sqrt(b**2 + v_1**2)",
+      "100": "v(v_0, v_1, v_2)**3*Derivative(v(v_0, v_1, v_2), v_1) - v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_1) - Derivative(v(v_0, v_1, v_2), v_0)",
+      "101": "-v(v_0, v_1, v_2)**2*Derivative(v(v_0, v_1, v_2), v_1)",
+      "102": "(-v(v_0, v_1, v_2)**2 - 1)*Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "110": "-v(v_0, v_1, v_2)**2*Derivative(v(v_0, v_1, v_2), v_1)",
+      "111": "v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_1)",
+      "112": "v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "120": "(-v(v_0, v_1, v_2)**2 - 1)*Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "121": "v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_2)/2",
+      "122": "v_1*(v(v_0, v_1, v_2)**2 - 1)",
+      "133": "v_1*(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(v(v_0, v_1, v_2)**2 - 1)*cos(v_2)/sqrt(b**2 + v_1**2)",
+      "200": "-v(v_0, v_1, v_2)*Derivative(v(v_0, v_1, v_2), v_2)/(b**2 + v_1**2)",
+      "201": "Derivative(v(v_0, v_1, v_2), v_2)/(2*(b**2 + v_1**2))",
+      "210": "Derivative(v(v_0, v_1, v_2), v_2)/(2*(b**2 + v_1**2))",
+      "212": "v_1/(b**2 + v_1**2)",
+      "221": "v_1/(b**2 + v_1**2)",
+      "233": "(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*sin(v_2)/sqrt(b**2 + v_1**2)",
+      "313": "v_1*cos(v_2)/((R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*sqrt(b**2 + v_1**2))",
+      "323": "-sqrt(b**2 + v_1**2)*sin(v_2)/(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))",
+      "331": "v_1*cos(v_2)/((R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*sqrt(b**2 + v_1**2))",
+      "332": "-sqrt(b**2 + v_1**2)*sin(v_2)/(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))"
+    },
+    "radial_null_velocities": [
+      "v-1",
+      "v+1"
+    ],
+    "eight_pi_Tkk_for_radial_null": [
+      "-(v_1*(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*Derivative(v(v_0, v_1, v_2), v_0) + v_1*sqrt(b**2 + v_1**2)*cos(v_2)*Derivative(v(v_0, v_1, v_2), v_0) + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2)**2 - 2*(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2) + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(-v_1**2/(b**2 + v_1**2) + 1) + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*Derivative(v(v_0, v_1, v_2), v_2)**2 + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*Derivative(v(v_0, v_1, v_2), (v_2, 2)) + sqrt(b**2 + v_1**2)*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2)**2*cos(v_2) - 2*sqrt(b**2 + v_1**2)*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2)*cos(v_2) + sqrt(b**2 + v_1**2)*(-v_1**2/(b**2 + v_1**2) + 1)*cos(v_2) - sqrt(b**2 + v_1**2)*sin(v_2)*Derivative(v(v_0, v_1, v_2), v_2))/((R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(b**2 + v_1**2))",
+      "-(v_1*(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*Derivative(v(v_0, v_1, v_2), v_0) + v_1*sqrt(b**2 + v_1**2)*cos(v_2)*Derivative(v(v_0, v_1, v_2), v_0) + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2)**2 + 2*(R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2) + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(-v_1**2/(b**2 + v_1**2) + 1) + (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*Derivative(v(v_0, v_1, v_2), v_2)**2 - (R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*Derivative(v(v_0, v_1, v_2), (v_2, 2)) + sqrt(b**2 + v_1**2)*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2)**2*cos(v_2) + 2*sqrt(b**2 + v_1**2)*(-v_1**2/(b**2 + v_1**2) + 1)*v(v_0, v_1, v_2)*cos(v_2) + sqrt(b**2 + v_1**2)*(-v_1**2/(b**2 + v_1**2) + 1)*cos(v_2) + sqrt(b**2 + v_1**2)*sin(v_2)*Derivative(v(v_0, v_1, v_2), v_2))/((R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*(b**2 + v_1**2))"
+    ],
+    "gaussian_curvature": "cos(v_2)/((R_0 + sqrt(b**2 + v_1**2)*cos(v_2))*sqrt(b**2 + v_1**2))",
+    "integrated_curvature": 0,
+    "domain": "rho>0, R0+rho*cos(theta)>0; a complete embedded ring torus requires rho<R0.",
+    "killing": "p_phi=R^2 dphi/d(lambda) is conserved along affine geodesics. Constant distinct phi follows for p_phi=0.",
+    "reference": "https://arxiv.org/abs/gr-qc/9802048",
+    "horizon_scope": "Local instantaneous cones. Global event horizons require a global causal construction."
+  },
+  "tensors": {
+    "coordinates": [
+      "v_0",
+      "v_1",
+      "v_2",
+      "v_3"
+    ],
+    "index_convention": "R^i_jkl, omitted entries zero",
+    "entries_each": 256,
+    "static": {
+      "0101": "-Derivative(F(v_1), (v_1, 2))/(2*F(v_1))",
+      "0110": "Derivative(F(v_1), (v_1, 2))/(2*F(v_1))",
+      "0202": "-H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2",
+      "0220": "H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2",
+      "0303": "-H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2",
+      "0330": "H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2",
+      "1001": "-F(v_1)*Derivative(F(v_1), (v_1, 2))/2",
+      "1010": "F(v_1)*Derivative(F(v_1), (v_1, 2))/2",
+      "1212": "(-2*F(v_1)*Derivative(H(v_1), (v_1, 2)) - Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*H(v_1)/2",
+      "1221": "-(-2*F(v_1)*Derivative(H(v_1), (v_1, 2)) - Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*H(v_1)/2",
+      "1313": "(-2*F(v_1)*Derivative(H(v_1), (v_1, 2)) - Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*H(v_1)/2",
+      "1331": "-(-2*F(v_1)*Derivative(H(v_1), (v_1, 2)) - Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*H(v_1)/2",
+      "2002": "-F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1))",
+      "2020": "F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1))",
+      "2112": "(F(v_1)*Derivative(H(v_1), (v_1, 2)) + Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2)/(F(v_1)*H(v_1))",
+      "2121": "-(F(v_1)*Derivative(H(v_1), (v_1, 2)) + Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2)/(F(v_1)*H(v_1))",
+      "2323": "-F(v_1)*Derivative(H(v_1), v_1)**2",
+      "2332": "F(v_1)*Derivative(H(v_1), v_1)**2",
+      "3003": "-F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1))",
+      "3030": "F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1))",
+      "3113": "(F(v_1)*Derivative(H(v_1), (v_1, 2)) + Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2)/(F(v_1)*H(v_1))",
+      "3131": "-(F(v_1)*Derivative(H(v_1), (v_1, 2)) + Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2)/(F(v_1)*H(v_1))",
+      "3223": "F(v_1)*Derivative(H(v_1), v_1)**2",
+      "3232": "-F(v_1)*Derivative(H(v_1), v_1)**2"
+    },
+    "cyclic": {
+      "0101": "(-F(v_1)*a(v_0)**2*Derivative(F(v_1), (v_1, 2))/2 + a(v_0)*Derivative(a(v_0), (v_0, 2)) - Derivative(a(v_0), v_0)**2)/(F(v_1)**2*a(v_0)**2)",
+      "0110": "-(-F(v_1)*a(v_0)**2*Derivative(F(v_1), (v_1, 2))/2 + a(v_0)*Derivative(a(v_0), (v_0, 2)) - Derivative(a(v_0), v_0)**2)/(F(v_1)**2*a(v_0)**2)",
+      "0202": "-H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 + H(v_1)**2*Derivative(a(v_0), (v_0, 2))/(F(v_1)*a(v_0)) - H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "0212": "-H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)**2*a(v_0))",
+      "0220": "H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 - H(v_1)**2*Derivative(a(v_0), (v_0, 2))/(F(v_1)*a(v_0)) + H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "0221": "H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)**2*a(v_0))",
+      "0303": "-H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 + H(v_1)**2*Derivative(a(v_0), (v_0, 2))/(F(v_1)*a(v_0)) - H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "0313": "-H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)**2*a(v_0))",
+      "0330": "H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 - H(v_1)**2*Derivative(a(v_0), (v_0, 2))/(F(v_1)*a(v_0)) + H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "0331": "H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)**2*a(v_0))",
+      "1001": "-F(v_1)*Derivative(F(v_1), (v_1, 2))/2 + Derivative(a(v_0), (v_0, 2))/a(v_0) - Derivative(a(v_0), v_0)**2/a(v_0)**2",
+      "1010": "F(v_1)*Derivative(F(v_1), (v_1, 2))/2 - Derivative(a(v_0), (v_0, 2))/a(v_0) + Derivative(a(v_0), v_0)**2/a(v_0)**2",
+      "1202": "H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*a(v_0))",
+      "1212": "-F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) - H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 + H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "1220": "-H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*a(v_0))",
+      "1221": "F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 - H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "1303": "H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*a(v_0))",
+      "1313": "-F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) - H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 + H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "1330": "-H(v_1)**2*Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*a(v_0))",
+      "1331": "F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/2 - H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "2002": "-F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1)) + Derivative(a(v_0), (v_0, 2))/a(v_0) - Derivative(a(v_0), v_0)**2/a(v_0)**2",
+      "2012": "-Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "2020": "F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1)) - Derivative(a(v_0), (v_0, 2))/a(v_0) + Derivative(a(v_0), v_0)**2/a(v_0)**2",
+      "2021": "Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "2102": "-Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "2112": "Derivative(H(v_1), (v_1, 2))/H(v_1) + Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*F(v_1)*H(v_1)) - Derivative(a(v_0), v_0)**2/(F(v_1)**2*a(v_0)**2)",
+      "2120": "Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "2121": "-Derivative(H(v_1), (v_1, 2))/H(v_1) - Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*F(v_1)*H(v_1)) + Derivative(a(v_0), v_0)**2/(F(v_1)**2*a(v_0)**2)",
+      "2323": "-F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "2332": "F(v_1)*Derivative(H(v_1), v_1)**2 - H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "3003": "-F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1)) + Derivative(a(v_0), (v_0, 2))/a(v_0) - Derivative(a(v_0), v_0)**2/a(v_0)**2",
+      "3013": "-Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "3030": "F(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*H(v_1)) - Derivative(a(v_0), (v_0, 2))/a(v_0) + Derivative(a(v_0), v_0)**2/a(v_0)**2",
+      "3031": "Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "3103": "-Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "3113": "Derivative(H(v_1), (v_1, 2))/H(v_1) + Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*F(v_1)*H(v_1)) - Derivative(a(v_0), v_0)**2/(F(v_1)**2*a(v_0)**2)",
+      "3130": "Derivative(F(v_1), v_1)*Derivative(a(v_0), v_0)/(2*F(v_1)*a(v_0))",
+      "3131": "-Derivative(H(v_1), (v_1, 2))/H(v_1) - Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1)/(2*F(v_1)*H(v_1)) + Derivative(a(v_0), v_0)**2/(F(v_1)**2*a(v_0)**2)",
+      "3223": "F(v_1)*Derivative(H(v_1), v_1)**2 - H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)",
+      "3232": "-F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(a(v_0), v_0)**2/(F(v_1)*a(v_0)**2)"
+    },
+    "substitution": {
+      "H": "sqrt(b**2 + v_1**2)",
+      "F": "-Lambda*(b**2 + v_1**2)/3 + kappa_0 - s/sqrt(b**2 + v_1**2)",
+      "a": "a_0*(epsilon*cos(omega*v_0) + 1)"
+    },
+    "specialized_static": {
+      "0101": "(-2*Lambda*b**4*sqrt(b**2 + v_1**2) - 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) + 3*b**2*s - 6*s*v_1**2)/(2*(b**2 + v_1**2)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "0110": "-(-2*Lambda*b**4*sqrt(b**2 + v_1**2) - 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) + 3*b**2*s - 6*s*v_1**2)/(2*(b**2 + v_1**2)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "0202": "-v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)/(6*(b**2 + v_1**2)**(3/2))",
+      "0220": "v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)/(6*(b**2 + v_1**2)**(3/2))",
+      "0303": "-v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)/(6*(b**2 + v_1**2)**(3/2))",
+      "0330": "v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)/(6*(b**2 + v_1**2)**(3/2))",
+      "1001": "(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)*(-2*Lambda*b**4*sqrt(b**2 + v_1**2) - 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) + 3*b**2*s - 6*s*v_1**2)/(18*(b**2 + v_1**2)**3)",
+      "1010": "-(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)*(-2*Lambda*b**4*sqrt(b**2 + v_1**2) - 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) + 3*b**2*s - 6*s*v_1**2)/(18*(b**2 + v_1**2)**3)",
+      "1212": "(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(6*(b**2 + v_1**2)**(3/2))",
+      "1221": "-(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(6*(b**2 + v_1**2)**(3/2))",
+      "1313": "(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(6*(b**2 + v_1**2)**(3/2))",
+      "1331": "-(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(6*(b**2 + v_1**2)**(3/2))",
+      "2002": "v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(18*(b**2 + v_1**2)**3)",
+      "2020": "-v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(18*(b**2 + v_1**2)**3)",
+      "2112": "(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(2*(b**2 + v_1**2)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2121": "-(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(2*(b**2 + v_1**2)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2323": "v_1**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(3*(b**2 + v_1**2)**(3/2))",
+      "2332": "-v_1**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(3*(b**2 + v_1**2)**(3/2))",
+      "3003": "v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(18*(b**2 + v_1**2)**3)",
+      "3030": "-v_1**2*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(18*(b**2 + v_1**2)**3)",
+      "3113": "(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(2*(b**2 + v_1**2)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3131": "-(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 4*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 2*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 6*b**2*kappa_0*sqrt(b**2 + v_1**2) + 6*b**2*s - 3*s*v_1**2)/(2*(b**2 + v_1**2)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3223": "-v_1**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(3*(b**2 + v_1**2)**(3/2))",
+      "3232": "v_1**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)/(3*(b**2 + v_1**2)**(3/2))"
+    },
+    "specialized_cyclic": {
+      "0101": "(-2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 - 4*Lambda**2*b**8*epsilon*cos(omega*v_0) - 2*Lambda**2*b**8 - 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 8*Lambda**2*b**6*v_1**2 - 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 12*Lambda**2*b**4*v_1**4 - 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 8*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 + 12*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) + 6*Lambda*b**6*kappa_0 + 18*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 3*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**4*kappa_0*v_1**2 - 3*Lambda*b**4*s*sqrt(b**2 + v_1**2) + 18*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**2*kappa_0*v_1**4 - 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 12*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 24*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 12*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 9*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 + 9*b**2*epsilon**2*s**2*cos(omega*v_0)**2 - 18*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) + 18*b**2*epsilon*s**2*cos(omega*v_0) - 9*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 9*b**2*s**2 + 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 - 18*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) - 36*epsilon*s**2*v_1**2*cos(omega*v_0) + 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 18*s**2*v_1**2)/(2*(b**2 + v_1**2)**2*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "0110": "-(-2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 - 4*Lambda**2*b**8*epsilon*cos(omega*v_0) - 2*Lambda**2*b**8 - 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 8*Lambda**2*b**6*v_1**2 - 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 12*Lambda**2*b**4*v_1**4 - 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 8*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 + 12*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) + 6*Lambda*b**6*kappa_0 + 18*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 3*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**4*kappa_0*v_1**2 - 3*Lambda*b**4*s*sqrt(b**2 + v_1**2) + 18*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**2*kappa_0*v_1**4 - 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 12*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 24*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 12*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 9*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 + 9*b**2*epsilon**2*s**2*cos(omega*v_0)**2 - 18*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) + 18*b**2*epsilon*s**2*cos(omega*v_0) - 9*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 9*b**2*s**2 + 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 - 18*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) - 36*epsilon*s**2*v_1**2*cos(omega*v_0) + 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 18*s**2*v_1**2)/(2*(b**2 + v_1**2)**2*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "0202": "-(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "0212": "3*epsilon*omega*v_1*sqrt(b**2 + v_1**2)*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "0220": "(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "0221": "-3*epsilon*omega*v_1*sqrt(b**2 + v_1**2)*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "0303": "-(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "0313": "3*epsilon*omega*v_1*sqrt(b**2 + v_1**2)*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "0330": "(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "0331": "-3*epsilon*omega*v_1*sqrt(b**2 + v_1**2)*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "1001": "(-2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 - 4*Lambda**2*b**8*epsilon*cos(omega*v_0) - 2*Lambda**2*b**8 - 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 8*Lambda**2*b**6*v_1**2 - 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 12*Lambda**2*b**4*v_1**4 - 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 8*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 + 12*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) + 6*Lambda*b**6*kappa_0 + 18*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 3*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**4*kappa_0*v_1**2 - 3*Lambda*b**4*s*sqrt(b**2 + v_1**2) + 18*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**2*kappa_0*v_1**4 - 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 12*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 24*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 12*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 9*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 + 9*b**2*epsilon**2*s**2*cos(omega*v_0)**2 - 18*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) + 18*b**2*epsilon*s**2*cos(omega*v_0) - 9*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 9*b**2*s**2 + 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 - 18*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) - 36*epsilon*s**2*v_1**2*cos(omega*v_0) + 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 18*s**2*v_1**2)/(18*(b**2 + v_1**2)**3*(epsilon*cos(omega*v_0) + 1)**2)",
+      "1010": "-(-2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 - 4*Lambda**2*b**8*epsilon*cos(omega*v_0) - 2*Lambda**2*b**8 - 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 8*Lambda**2*b**6*v_1**2 - 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 12*Lambda**2*b**4*v_1**4 - 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 8*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 + 12*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) + 6*Lambda*b**6*kappa_0 + 18*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 3*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**4*kappa_0*v_1**2 - 3*Lambda*b**4*s*sqrt(b**2 + v_1**2) + 18*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 36*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*Lambda*b**2*kappa_0*v_1**4 - 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 12*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 24*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 12*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 9*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 + 9*b**2*epsilon**2*s**2*cos(omega*v_0)**2 - 18*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) + 18*b**2*epsilon*s**2*cos(omega*v_0) - 9*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 9*b**2*s**2 + 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 - 18*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) - 36*epsilon*s**2*v_1**2*cos(omega*v_0) + 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 18*s**2*v_1**2)/(18*(b**2 + v_1**2)**3*(epsilon*cos(omega*v_0) + 1)**2)",
+      "1202": "-epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(6*sqrt(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1))",
+      "1212": "(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "1220": "epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(6*sqrt(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1))",
+      "1221": "-(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "1303": "-epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(6*sqrt(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1))",
+      "1313": "(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "1330": "epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(6*sqrt(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1))",
+      "1331": "-(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(6*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2002": "(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(18*(b**2 + v_1**2)**3*(epsilon*cos(omega*v_0) + 1)**2)",
+      "2012": "-epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2020": "-(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(18*(b**2 + v_1**2)**3*(epsilon*cos(omega*v_0) + 1)**2)",
+      "2021": "epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2102": "-epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2112": "(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(2*(b**2 + v_1**2)**2*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "2120": "epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2121": "-(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(2*(b**2 + v_1**2)**2*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "2323": "(Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 2*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + Lambda**2*b**6*v_1**2 + 3*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 6*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 3*Lambda**2*b**4*v_1**4 + 3*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 6*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 3*Lambda**2*b**2*v_1**6 + Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 2*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + Lambda**2*v_1**8 - 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*kappa_0*v_1**2 - 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 6*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 12*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 12*Lambda*b**2*kappa_0*v_1**4 + 6*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 6*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 12*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 6*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 9*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 27*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 9*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 27*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) + 9*b**2*kappa_0**2*v_1**2 + 9*epsilon**2*kappa_0**2*v_1**4*cos(omega*v_0)**2 - 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 9*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0**2*v_1**4*cos(omega*v_0) - 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0**2*v_1**4 - 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(3*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "2332": "-(Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 2*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + Lambda**2*b**6*v_1**2 + 3*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 6*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 3*Lambda**2*b**4*v_1**4 + 3*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 6*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 3*Lambda**2*b**2*v_1**6 + Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 2*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + Lambda**2*v_1**8 - 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*kappa_0*v_1**2 - 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 6*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 12*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 12*Lambda*b**2*kappa_0*v_1**4 + 6*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 6*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 12*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 6*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 9*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 27*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 9*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 27*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) + 9*b**2*kappa_0**2*v_1**2 + 9*epsilon**2*kappa_0**2*v_1**4*cos(omega*v_0)**2 - 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 9*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0**2*v_1**4*cos(omega*v_0) - 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0**2*v_1**4 - 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(3*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3003": "(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(18*(b**2 + v_1**2)**3*(epsilon*cos(omega*v_0) + 1)**2)",
+      "3013": "-epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3030": "-(-2*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 - 4*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) - 2*Lambda**2*b**6*v_1**2 - 6*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 - 12*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) - 6*Lambda**2*b**4*v_1**4 - 6*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 - 12*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) - 6*Lambda**2*b**2*v_1**6 - 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 - 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) - 2*Lambda**2*v_1**8 + 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 6*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 - 3*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) - 6*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 12*Lambda*b**2*kappa_0*v_1**4 - 3*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) + 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 - 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 + 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) - 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 6*Lambda*kappa_0*v_1**6 - 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 18*b**6*epsilon**2*omega**2*cos(omega*v_0)**2 - 18*b**6*epsilon*omega**2*cos(omega*v_0) - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*cos(omega*v_0)**2 - 54*b**4*epsilon*omega**2*v_1**2*cos(omega*v_0) - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*cos(omega*v_0)**2 - 54*b**2*epsilon*omega**2*v_1**4*cos(omega*v_0) - 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*cos(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 - 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*omega**2*v_1**6*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) - 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(18*(b**2 + v_1**2)**3*(epsilon*cos(omega*v_0) + 1)**2)",
+      "3031": "epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3103": "-epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3113": "(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(2*(b**2 + v_1**2)**2*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "3130": "epsilon*omega*v_1*(-2*Lambda*b**2*sqrt(b**2 + v_1**2) - 2*Lambda*v_1**2*sqrt(b**2 + v_1**2) + 3*s)*sin(omega*v_0)/(2*(b**2 + v_1**2)*(epsilon*cos(omega*v_0) + 1)*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3131": "-(2*Lambda**2*b**8*epsilon**2*cos(omega*v_0)**2 + 4*Lambda**2*b**8*epsilon*cos(omega*v_0) + 2*Lambda**2*b**8 + 8*Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 16*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + 8*Lambda**2*b**6*v_1**2 + 12*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 24*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 12*Lambda**2*b**4*v_1**4 + 8*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 16*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 8*Lambda**2*b**2*v_1**6 + 2*Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 4*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + 2*Lambda**2*v_1**8 - 12*Lambda*b**6*epsilon**2*kappa_0*cos(omega*v_0)**2 - 24*Lambda*b**6*epsilon*kappa_0*cos(omega*v_0) - 12*Lambda*b**6*kappa_0 - 30*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 + 12*Lambda*b**4*epsilon**2*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 60*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) + 24*Lambda*b**4*epsilon*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 30*Lambda*b**4*kappa_0*v_1**2 + 12*Lambda*b**4*s*sqrt(b**2 + v_1**2) - 24*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 15*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 48*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 30*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 24*Lambda*b**2*kappa_0*v_1**4 + 15*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 3*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 6*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 3*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 18*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 + 18*b**4*epsilon**2*kappa_0**2*cos(omega*v_0)**2 - 54*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 36*b**4*epsilon*kappa_0**2*cos(omega*v_0) + 18*b**4*kappa_0**2 + 18*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 36*b**2*epsilon**2*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 54*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon**2*s**2*cos(omega*v_0)**2 + 36*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) - 72*b**2*epsilon*kappa_0*s*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 36*b**2*epsilon*s**2*cos(omega*v_0) + 18*b**2*kappa_0**2*v_1**2 - 36*b**2*kappa_0*s*sqrt(b**2 + v_1**2) + 18*b**2*s**2 + 9*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 18*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 - 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 9*s**2*v_1**2)/(2*(b**2 + v_1**2)**2*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s)**2)",
+      "3223": "-(Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 2*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + Lambda**2*b**6*v_1**2 + 3*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 6*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 3*Lambda**2*b**4*v_1**4 + 3*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 6*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 3*Lambda**2*b**2*v_1**6 + Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 2*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + Lambda**2*v_1**8 - 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*kappa_0*v_1**2 - 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 6*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 12*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 12*Lambda*b**2*kappa_0*v_1**4 + 6*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 6*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 12*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 6*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 9*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 27*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 9*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 27*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) + 9*b**2*kappa_0**2*v_1**2 + 9*epsilon**2*kappa_0**2*v_1**4*cos(omega*v_0)**2 - 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 9*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0**2*v_1**4*cos(omega*v_0) - 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0**2*v_1**4 - 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(3*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))",
+      "3232": "(Lambda**2*b**6*epsilon**2*v_1**2*cos(omega*v_0)**2 + 2*Lambda**2*b**6*epsilon*v_1**2*cos(omega*v_0) + Lambda**2*b**6*v_1**2 + 3*Lambda**2*b**4*epsilon**2*v_1**4*cos(omega*v_0)**2 + 6*Lambda**2*b**4*epsilon*v_1**4*cos(omega*v_0) + 3*Lambda**2*b**4*v_1**4 + 3*Lambda**2*b**2*epsilon**2*v_1**6*cos(omega*v_0)**2 + 6*Lambda**2*b**2*epsilon*v_1**6*cos(omega*v_0) + 3*Lambda**2*b**2*v_1**6 + Lambda**2*epsilon**2*v_1**8*cos(omega*v_0)**2 + 2*Lambda**2*epsilon*v_1**8*cos(omega*v_0) + Lambda**2*v_1**8 - 6*Lambda*b**4*epsilon**2*kappa_0*v_1**2*cos(omega*v_0)**2 - 12*Lambda*b**4*epsilon*kappa_0*v_1**2*cos(omega*v_0) - 6*Lambda*b**4*kappa_0*v_1**2 - 12*Lambda*b**2*epsilon**2*kappa_0*v_1**4*cos(omega*v_0)**2 + 6*Lambda*b**2*epsilon**2*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 24*Lambda*b**2*epsilon*kappa_0*v_1**4*cos(omega*v_0) + 12*Lambda*b**2*epsilon*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 12*Lambda*b**2*kappa_0*v_1**4 + 6*Lambda*b**2*s*v_1**2*sqrt(b**2 + v_1**2) - 6*Lambda*epsilon**2*kappa_0*v_1**6*cos(omega*v_0)**2 + 6*Lambda*epsilon**2*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 12*Lambda*epsilon*kappa_0*v_1**6*cos(omega*v_0) + 12*Lambda*epsilon*s*v_1**4*sqrt(b**2 + v_1**2)*cos(omega*v_0) - 6*Lambda*kappa_0*v_1**6 + 6*Lambda*s*v_1**4*sqrt(b**2 + v_1**2) - 9*b**6*epsilon**2*omega**2*sin(omega*v_0)**2 - 27*b**4*epsilon**2*omega**2*v_1**2*sin(omega*v_0)**2 + 9*b**2*epsilon**2*kappa_0**2*v_1**2*cos(omega*v_0)**2 - 27*b**2*epsilon**2*omega**2*v_1**4*sin(omega*v_0)**2 + 18*b**2*epsilon*kappa_0**2*v_1**2*cos(omega*v_0) + 9*b**2*kappa_0**2*v_1**2 + 9*epsilon**2*kappa_0**2*v_1**4*cos(omega*v_0)**2 - 18*epsilon**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0)**2 - 9*epsilon**2*omega**2*v_1**6*sin(omega*v_0)**2 + 9*epsilon**2*s**2*v_1**2*cos(omega*v_0)**2 + 18*epsilon*kappa_0**2*v_1**4*cos(omega*v_0) - 36*epsilon*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2)*cos(omega*v_0) + 18*epsilon*s**2*v_1**2*cos(omega*v_0) + 9*kappa_0**2*v_1**4 - 18*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 9*s**2*v_1**2)/(3*(b**2 + v_1**2)**(3/2)*(epsilon*cos(omega*v_0) + 1)**2*(Lambda*b**2*sqrt(b**2 + v_1**2) + Lambda*v_1**2*sqrt(b**2 + v_1**2) - 3*kappa_0*sqrt(b**2 + v_1**2) + 3*s))"
+    },
+    "domain": "F!=0, b>0, a0>0, |epsilon|<1; no static chart claim at F=0.",
+    "mixed_weyl": {
+      "0101": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/(6*F(v_1)*H(v_1)**2)",
+      "0110": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/(6*F(v_1)*H(v_1)**2)",
+      "0202": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "0220": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "0303": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "0330": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "1001": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*F(v_1)/(6*H(v_1)**2)",
+      "1010": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*F(v_1)/(6*H(v_1)**2)",
+      "1212": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "1221": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "1313": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "1331": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/12",
+      "2002": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*F(v_1)/(12*H(v_1)**2)",
+      "2020": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*F(v_1)/(12*H(v_1)**2)",
+      "2112": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/(12*F(v_1)*H(v_1)**2)",
+      "2121": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/(12*F(v_1)*H(v_1)**2)",
+      "2323": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/6",
+      "2332": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/6",
+      "3003": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*F(v_1)/(12*H(v_1)**2)",
+      "3030": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))*F(v_1)/(12*H(v_1)**2)",
+      "3113": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/(12*F(v_1)*H(v_1)**2)",
+      "3131": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/(12*F(v_1)*H(v_1)**2)",
+      "3223": "(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/6",
+      "3232": "-(-2*F(v_1)*H(v_1)*Derivative(H(v_1), (v_1, 2)) + 2*F(v_1)*Derivative(H(v_1), v_1)**2 + H(v_1)**2*Derivative(F(v_1), (v_1, 2)) - 2*H(v_1)*Derivative(F(v_1), v_1)*Derivative(H(v_1), v_1))/6"
+    },
+    "mixed_components_checked": 256,
+    "trace_shift": "R_cyc = R/a^2 + 6*a''/(F*a^3) in conformal coordinate time",
+    "weyl_norm": "C2_cyc = C2/a^4"
+  },
+  "invariants": {
+    "static_invariants": {
+      "R": "(2*Lambda*b**4*sqrt(b**2 + v_1**2) + 6*Lambda*b**2*v_1**2*sqrt(b**2 + v_1**2) + 4*Lambda*v_1**4*sqrt(b**2 + v_1**2) - 4*b**2*kappa_0*sqrt(b**2 + v_1**2) + 3*b**2*s - 2*kappa_0*v_1**2*sqrt(b**2 + v_1**2))/(b**2 + v_1**2)**(5/2)",
+      "Ric2": "(8*Lambda**2*b**10 + 48*Lambda**2*b**8*v_1**2 + 120*Lambda**2*b**6*v_1**4 + 152*Lambda**2*b**4*v_1**6 + 96*Lambda**2*b**2*v_1**8 + 24*Lambda**2*v_1**10 - 32*Lambda*b**8*kappa_0 - 120*Lambda*b**6*kappa_0*v_1**2 + 24*Lambda*b**6*s*sqrt(b**2 + v_1**2) - 168*Lambda*b**4*kappa_0*v_1**4 + 60*Lambda*b**4*s*v_1**2*sqrt(b**2 + v_1**2) - 104*Lambda*b**2*kappa_0*v_1**6 + 36*Lambda*b**2*s*v_1**4*sqrt(b**2 + v_1**2) - 24*Lambda*kappa_0*v_1**8 + 36*b**6*kappa_0**2 + 60*b**4*kappa_0**2*v_1**2 - 60*b**4*kappa_0*s*sqrt(b**2 + v_1**2) + 27*b**4*s**2 + 36*b**2*kappa_0**2*v_1**4 - 24*b**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) + 12*kappa_0**2*v_1**6)/(6*(b**2 + v_1**2)**5)",
+      "K": "(4*Lambda**2*b**10 + 20*Lambda**2*b**8*v_1**2 + 44*Lambda**2*b**6*v_1**4 + 52*Lambda**2*b**4*v_1**6 + 32*Lambda**2*b**2*v_1**8 + 8*Lambda**2*v_1**10 - 16*Lambda*b**8*kappa_0 - 48*Lambda*b**6*kappa_0*v_1**2 + 12*Lambda*b**6*s*sqrt(b**2 + v_1**2) - 56*Lambda*b**4*kappa_0*v_1**4 + 24*Lambda*b**4*s*v_1**2*sqrt(b**2 + v_1**2) - 32*Lambda*b**2*kappa_0*v_1**6 + 12*Lambda*b**2*s*v_1**4*sqrt(b**2 + v_1**2) - 8*Lambda*kappa_0*v_1**8 + 24*b**6*kappa_0**2 + 24*b**4*kappa_0**2*v_1**2 - 48*b**4*kappa_0*s*sqrt(b**2 + v_1**2) + 27*b**4*s**2 + 12*b**2*kappa_0**2*v_1**4 + 24*b**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 36*b**2*s**2*v_1**2 + 12*kappa_0**2*v_1**6 - 24*kappa_0*s*v_1**4*sqrt(b**2 + v_1**2) + 36*s**2*v_1**4)/(3*(b**2 + v_1**2)**5)",
+      "C2": "(4*b**6*kappa_0**2 - 4*b**4*kappa_0**2*v_1**2 - 12*b**4*kappa_0*s*sqrt(b**2 + v_1**2) + 9*b**4*s**2 - 4*b**2*kappa_0**2*v_1**4 + 36*b**2*kappa_0*s*v_1**2*sqrt(b**2 + v_1**2) - 36*b**2*s**2*v_1**2 + 4*kappa_0**2*v_1**6 - 24*kappa_0*s*v_1**4*sqrt(b**2 + v_1**2) + 36*s**2*v_1**4)/(3*(b**2 + v_1**2)**5)"
+    },
+    "bulk_columns": [
+      "K",
+      "C2",
+      "Ric2",
+      "R^2"
+    ],
+    "bulk_nullspace": [
+      [
+        "3",
+        "-3",
+        "-6",
+        "1"
+      ]
+    ],
+    "throat_columns": [
+      "Ric2",
+      "K",
+      "C2",
+      "R^2",
+      "RJ",
+      "RH",
+      "J^2",
+      "JH",
+      "H^2"
+    ],
+    "throat_nullspace": [
+      [
+        "-6",
+        "3",
+        "-3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-9/8",
+        "15/16",
+        "-9/8",
+        "0",
+        "1/4",
+        "0",
+        "-1/4",
+        "1",
+        "0"
+      ],
+      [
+        "3/2",
+        "-9/8",
+        "9/8",
+        "0",
+        "-1/2",
+        "-1/2",
+        "1/2",
+        "0",
+        "1"
+      ]
+    ],
+    "J": "Lambda-kappa_0/b^2",
+    "H": "k/b^2",
+    "mass_eliminated": [
+      "6 Ric2=8H\u00b2-4HR+4J\u00b2-4JR+3R\u00b2",
+      "3 K=24H\u00b2+16HJ-12HR+8J\u00b2-8JR+3R\u00b2",
+      "3 C2=(R-4H-2J)\u00b2"
+    ],
+    "topology": "At fixed F, changing k=0 to k=1 adds 4/b^4 to throat K. Genus fixes k, while kappa_0=k is a separate Kottler ansatz.",
+    "stress": "G=8*pi*T. For k^mu=(1/F,1,0,0), 8*pi*Tkk=-2*b^2/rho^4. For static orthonormal radial null direction, 8*pi*(density+p_u)=-2*F*b^2/rho^4 (F>0).",
+    "throat_stress": "At fixed F the radial contraction is independent of angular genus. Setting kappa_0=k changes the orthonormal spherical-minus-toroidal throat value by -2/b\u00b2."
+  },
+  "gpu": {
+    "device": {
+      "active_backend": "vulkan",
+      "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+      "cuda_available": false,
+      "vulkan_available": true,
+      "fp64": true,
+      "int64": true,
+      "vulkan_error": "",
+      "cuda_error": "missing libcuda.so.1"
+    },
+    "backend": "vulkan",
+    "precision": "fp64",
+    "steps": 128,
+    "rays": 32,
+    "winding": [
+      0,
+      2,
+      0
+    ],
+    "periods": {
+      "u": 4,
+      "theta": "2*pi",
+      "phi": "2*pi"
+    },
+    "spatial_extension": "Use u modulo 4 with a smooth periodic extension of rho equal to sqrt(u\u00b2+1/4) on |u|<3/4; take R0=3. The orbit stays inside |u|<=1/2.",
+    "flow_construction": "D=1/2, P=4/3, p_theta=1, p_phi=0. u=D cos(q), p_u=P sin(q), theta=q+sin(2q)/6-2. n=sqrt(p_u\u00b2+1/rho\u00b2), dt/dq=P rho^4 n/D>0. Define v(t(q))=du/dt-p_u/n. Optional spatial dependence proportional to (1-cos(pi*(u-u(q))/2))*(2+cos(theta)) has zero first jet on orbit.",
+    "metric": "a(t)^2 g_PG, a=1+cos(0.7 t)/5. Conformal rescaling preserves the null paths; affine parameter changes. This orbit is a constructed example in the PG extension, separate from the diagonal static and cyclic curvature analysis.",
+    "time_rule": "Midpoint quadrature in q; output clock state is t/8. The spatial parametrization is analytic.",
+    "max_clock_quadrature_error": 0.0004676708427702181,
+    "parity": 1.532107773982716e-14,
+    "independent_map_error": 3.197442310920451e-14,
+    "invariant_errors": [
+      2.3092638912203256e-14,
+      6.394884621840902e-14,
+      2.5757174171303632e-14
+    ],
+    "gates_per_circuit": [
+      186,
+      1035,
+      1015,
+      607
+    ],
+    "joint_gates": 1918,
+    "gate_savings": 0.32536053464650017,
+    "events": [
+      {
+        "step": 0,
+        "flow": -1.2623919180516645,
+        "tube": 0.2701511529340699,
+        "theta_mod": 5.4347348783172,
+        "axis_distance": 3.3757393110563743,
+        "axis_distance_rate": 0.404824023607337,
+        "eight_pi_radial_plus_Tkk_pg": 1.8672120095924942,
+        "eight_pi_radial_plus_Tkk_cyclic": 2.0302750796902758,
+        "phi_A": 0.22,
+        "phi_B": 2.1,
+        "scale": 1.1980431992425276
+      },
+      {
+        "step": 32,
+        "flow": 1.2623919180516645,
+        "tube": -0.27015115293406755,
+        "theta_mod": 2.2931422247274096,
+        "axis_distance": 2.6242606889436257,
+        "axis_distance_rate": -0.4048240236073371,
+        "eight_pi_radial_plus_Tkk_pg": -8.929174239456117,
+        "eight_pi_radial_plus_Tkk_cyclic": -8.86578957885072,
+        "phi_A": 0.22,
+        "phi_B": 2.1,
+        "scale": 0.9827650267495547
+      },
+      {
+        "step": 64,
+        "flow": -1.2623919180516645,
+        "tube": 0.2701511529340699,
+        "theta_mod": 5.434734878317194,
+        "axis_distance": 3.3757393110563743,
+        "axis_distance_rate": 0.4048240236073371,
+        "eight_pi_radial_plus_Tkk_pg": 1.8672120095924947,
+        "eight_pi_radial_plus_Tkk_cyclic": 1.6225041657893249,
+        "phi_A": 0.22,
+        "phi_B": 2.1,
+        "scale": 0.8001060304968348
+      },
+      {
+        "step": 96,
+        "flow": 1.2623919180516643,
+        "tube": -0.270151152934074,
+        "theta_mod": 2.2931422247273883,
+        "axis_distance": 2.624260688943626,
+        "axis_distance_rate": -0.40482402360733794,
+        "eight_pi_radial_plus_Tkk_pg": -8.929174239456115,
+        "eight_pi_radial_plus_Tkk_cyclic": -8.854305591533123,
+        "phi_A": 0.22,
+        "phi_B": 2.1,
+        "scale": 0.9957694444874163
+      },
+      {
+        "step": 128,
+        "flow": -1.2623919180516643,
+        "tube": 0.2701511529340773,
+        "theta_mod": 5.4347348783171725,
+        "axis_distance": 3.375739311056374,
+        "axis_distance_rate": 0.4048240236073381,
+        "eight_pi_radial_plus_Tkk_pg": 1.867212009592496,
+        "eight_pi_radial_plus_Tkk_cyclic": 2.030468755419027,
+        "phi_A": 0.22,
+        "phi_B": 2.1,
+        "scale": 1.199439673101605
+      }
+    ],
+    "initial_azimuths": [
+      0.22,
+      0.22666666666666666,
+      0.23333333333333334,
+      0.24,
+      0.24666666666666667,
+      0.25333333333333335,
+      0.26,
+      0.26666666666666666,
+      0.2733333333333333,
+      0.28,
+      0.2866666666666667,
+      0.29333333333333333,
+      0.3,
+      0.30666666666666664,
+      0.31333333333333335,
+      0.32,
+      2.1,
+      2.106666666666667,
+      2.1133333333333333,
+      2.12,
+      2.126666666666667,
+      2.1333333333333333,
+      2.14,
+      2.146666666666667,
+      2.1533333333333333,
+      2.16,
+      2.166666666666667,
+      2.1733333333333333,
+      2.18,
+      2.186666666666667,
+      2.1933333333333334,
+      2.2
+    ],
+    "track_columns": [
+      "phase",
+      "t/8",
+      "theta_lift",
+      "phi",
+      "u",
+      "a"
+    ],
+    "representative_tracks": [
+      [
+        [
+          1.0,
+          0.025,
+          -0.8484504288623864,
+          0.22,
+          0.2701511529340699,
+          1.1980431992425276
+        ],
+        [
+          1.0,
+          0.025,
+          -0.8484504288623864,
+          2.1,
+          0.2701511529340699,
+          1.1980431992425276
+        ]
+      ],
+      [
+        [
+          1.0981747704246811,
+          0.03179188681555667,
+          -0.766718677676788,
+          0.22,
+          0.2276110114922857,
+          1.1968387326166312
+        ],
+        [
+          1.0981747704246811,
+          0.03179188681555667,
+          -0.766718677676788,
+          2.1,
+          0.2276110114922857,
+          1.1968387326166312
+        ]
+      ],
+      [
+        [
+          1.1963495408493625,
+          0.037977678086346334,
+          -0.6901789955120226,
+          0.22,
+          0.1828788515849964,
+          1.1954939573042647
+        ],
+        [
+          1.1963495408493625,
+          0.037977678086346334,
+          -0.6901789955120226,
+          2.1,
+          0.1828788515849964,
+          1.1954939573042647
+        ]
+      ],
+      [
+        [
+          1.2945243112740437,
+          0.043657263933513324,
+          -0.6179999580593596,
+          0.22,
+          0.13638546836519383,
+          1.1940526317950444
+        ],
+        [
+          1.2945243112740437,
+          0.043657263933513324,
+          -0.6179999580593596,
+          2.1,
+          0.13638546836519383,
+          1.1940526317950444
+        ]
+      ],
+      [
+        [
+          1.3926990816987248,
+          0.04895029395397188,
+          -0.549182563879258,
+          0.22,
+          0.0885786185291535,
+          1.1925326681278126
+        ],
+        [
+          1.3926990816987248,
+          0.04895029395397188,
+          -0.549182563879258,
+          2.1,
+          0.0885786185291535,
+          1.1925326681278126
+        ]
+      ],
+      [
+        [
+          1.490873852123406,
+          0.053988950914400036,
+          -0.4825986254664465,
+          0.22,
+          0.039918708174678796,
+          1.1909285830413712
+        ],
+        [
+          1.490873852123406,
+          0.053988950914400036,
+          -0.4825986254664465,
+          2.1,
+          0.039918708174678796,
+          1.1909285830413712
+        ]
+      ],
+      [
+        [
+          1.5890486225480869,
+          0.058912269230975145,
+          -0.4170341248630516,
+          0.22,
+          -0.00912564116130321,
+          1.189214384444306
+        ],
+        [
+          1.5890486225480869,
+          0.058912269230975145,
+          -0.4170341248630516,
+          2.1,
+          -0.00912564116130321,
+          1.189214384444306
+        ]
+      ],
+      [
+        [
+          1.687223392972768,
+          0.06386198924484132,
+          -0.3512358676878895,
+          0.22,
+          -0.058082105584319144,
+          1.1873460171290184
+        ],
+        [
+          1.687223392972768,
+          0.06386198924484132,
+          -0.3512358676878895,
+          2.1,
+          -0.058082105584319144,
+          1.1873460171290184
+        ]
+      ],
+      [
+        [
+          1.7853981633974492,
+          0.06897925491416457,
+          -0.2839596426937412,
+          0.22,
+          -0.10647920757964902,
+          1.1852631031740377
+        ],
+        [
+          1.7853981633974492,
+          0.06897925491416457,
+          -0.2839596426937412,
+          2.1,
+          -0.10647920757964902,
+          1.1852631031740377
+        ]
+      ],
+      [
+        [
+          1.8835729338221303,
+          0.07440111003956007,
+          -0.21401803610781478,
+          0.22,
+          -0.15385085659853193,
+          1.1828902685991167
+        ],
+        [
+          1.8835729338221303,
+          0.07440111003956007,
+          -0.21401803610781478,
+          2.1,
+          -0.15385085659853193,
+          1.1828902685991167
+        ]
+      ],
+      [
+        [
+          1.981747704246811,
+          0.08025583128379532,
+          -0.14032606327712527,
+          0.22,
+          -0.1997408377649369,
+          1.1801387465720117
+        ],
+        [
+          1.981747704246811,
+          0.08025583128379532,
+          -0.14032606327712527,
+          2.1,
+          -0.1997408377649369,
+          1.1801387465720117
+        ]
+      ],
+      [
+        [
+          2.079922474671492,
+          0.08665663027058379,
+          -0.06194286402024929,
+          0.22,
+          -0.24370720547421765,
+          1.176909143008331
+        ],
+        [
+          2.079922474671492,
+          0.08665663027058379,
+          -0.06194286402024929,
+          2.1,
+          -0.24370720547421765,
+          1.176909143008331
+        ]
+      ],
+      [
+        [
+          2.1780972450961733,
+          0.09369401542746969,
+          0.021892140643551272,
+          0.22,
+          -0.28532653957087084,
+          1.1730962072380482
+        ],
+        [
+          2.1780972450961733,
+          0.09369401542746969,
+          0.021892140643551272,
+          2.1,
+          -0.28532653957087084,
+          1.1730962072380482
+        ]
+      ],
+      [
+        [
+          2.2762720155208545,
+          0.10142790188733786,
+          0.11173001987063591,
+          0.22,
+          -0.324198023116104,
+          1.1685961143457306
+        ],
+        [
+          2.2762720155208545,
+          0.10142790188733786,
+          0.11173001987063591,
+          2.1,
+          -0.324198023116104,
+          1.1685961143457306
+        ]
+      ],
+      [
+        [
+          2.3744467859455356,
+          0.10988114942051341,
+          0.20789115571434236,
+          0.22,
+          -0.35994730247406204,
+          1.1633160890182621
+        ],
+        [
+          2.3744467859455356,
+          0.10988114942051341,
+          0.20789115571434236,
+          2.1,
+          -0.35994730247406204,
+          1.1633160890182621
+        ]
+      ],
+      [
+        [
+          2.4726215563702167,
+          0.11903638478653233,
+          0.3104529310223607,
+          0.22,
+          -0.39223009254198515,
+          1.1571852324034917
+        ],
+        [
+          2.4726215563702167,
+          0.11903638478653233,
+          0.3104529310223607,
+          2.1,
+          -0.39223009254198515,
+          1.1571852324034917
+        ]
+      ],
+      [
+        [
+          2.570796326794898,
+          0.12883759920766247,
+          0.4192467556572854,
+          0.22,
+          -0.42073549240394914,
+          1.1501644089699368
+        ],
+        [
+          2.570796326794898,
+          0.12883759920766247,
+          0.4192467556572854,
+          2.1,
+          -0.42073549240394914,
+          1.1501644089699368
+        ]
+      ],
+      [
+        [
+          2.668971097219579,
+          0.1391970933485771,
+          0.5338645453210487,
+          0.22,
+          -0.44518897947664704,
+          1.1422524944053651
+        ],
+        [
+          2.668971097219579,
+          0.1391970933485771,
+          0.5338645453210487,
+          2.1,
+          -0.44518897947664704,
+          1.1422524944053651
+        ]
+      ],
+      [
+        [
+          2.76714586764426,
+          0.1500069996825184,
+          0.6536744040056464,
+          0.22,
+          -0.46535505331193494,
+          1.1334867273284268
+        ],
+        [
+          2.76714586764426,
+          0.1500069996825184,
+          0.6536744040056464,
+          2.1,
+          -0.46535505331193494,
+          1.1334867273284268
+        ]
+      ],
+      [
+        [
+          2.8653206380689413,
+          0.16115313051912716,
+          0.7778449074023457,
+          0.22,
+          -0.48103950359487857,
+          1.1239366086049678
+        ],
+        [
+          2.8653206380689413,
+          0.16115313051912716,
+          0.7778449074023457,
+          2.1,
+          -0.48103950359487857,
+          1.1239366086049678
+        ]
+      ],
+      [
+        [
+          2.9634954084936225,
+          0.17252773355190865,
+          0.9053770540716071,
+          0.22,
+          -0.49209128049526274,
+          1.1136933553826984
+        ],
+        [
+          2.9634954084936225,
+          0.17252773355190865,
+          0.9053770540716071,
+          2.1,
+          -0.49209128049526274,
+          1.1136933553826984
+        ]
+      ],
+      [
+        [
+          3.0616701789183036,
+          0.18403747303762508,
+          1.0351426565081585,
+          0.22,
+          -0.4984039493600192,
+          1.1028591852654601
+        ],
+        [
+          3.0616701789183036,
+          0.18403747303762508,
+          1.0351426565081585,
+          2.1,
+          -0.4984039493600192,
+          1.1028591852654601
+        ]
+      ],
+      [
+        [
+          3.1598449493429848,
+          0.19560411454491833,
+          1.165927696754125,
+          0.22,
+          -0.49991671573712737,
+          1.091541187951699
+        ],
+        [
+          3.1598449493429848,
+          0.19560411454491833,
+          1.165927696754125,
+          2.1,
+          -0.49991671573712737,
+          1.091541187951699
+        ]
+      ],
+      [
+        [
+          3.258019719767666,
+          0.20715798271631503,
+          1.296478980428326,
+          0.22,
+          -0.4966150108594105,
+          1.0798523743612614
+        ],
+        [
+          3.258019719767666,
+          0.20715798271631503,
+          1.296478980428326,
+          2.1,
+          -0.4966150108594105,
+          1.0798523743612614
+        ]
+      ],
+      [
+        [
+          3.356194490192347,
+          0.2186273417358331,
+          1.4255522962835392,
+          0.22,
+          -0.48853063194973734,
+          1.0679184240296462
+        ],
+        [
+          3.356194490192347,
+          0.2186273417358331,
+          1.4255522962835392,
+          2.1,
+          -0.48853063194973734,
+          1.0679184240296462
+        ]
+      ],
+      [
+        [
+          3.454369260617028,
+          0.22992875821323144,
+          1.551960230546975,
+          0.22,
+          -0.47574143599637986,
+          1.055885014911953
+        ],
+        [
+          3.454369260617028,
+          0.22992875821323144,
+          1.551960230546975,
+          2.1,
+          -0.47574143599637986,
+          1.055885014911953
+        ]
+      ],
+      [
+        [
+          3.5525440310417093,
+          0.24096303570216815,
+          1.6746177985656474,
+          0.22,
+          -0.458370589947654,
+          1.0439197821709367
+        ],
+        [
+          3.5525440310417093,
+          0.24096303570216815,
+          1.6746177985656474,
+          2.1,
+          -0.458370589947654,
+          1.0439197821709367
+        ]
+      ],
+      [
+        [
+          3.6507188014663905,
+          0.25161876792001836,
+          1.7925841401581342,
+          0.22,
+          -0.43658538454688,
+          1.0322054161977419
+        ],
+        [
+          3.6507188014663905,
+          0.25161876792001836,
+          1.7925841401581342,
+          2.1,
+          -0.43658538454688,
+          1.0322054161977419
+        ]
+      ],
+      [
+        [
+          3.7488935718910716,
+          0.26178248634871215,
+          1.905098676343695,
+          0.22,
+          -0.4105956232310711,
+          1.0209245184858904
+        ],
+        [
+          3.7488935718910716,
+          0.26178248634871215,
+          1.905098676343695,
+          2.1,
+          -0.4105956232310711,
+          1.0209245184858904
+        ]
+      ],
+      [
+        [
+          3.847068342315753,
+          0.27135226460035433,
+          2.0116103379659735,
+          0.22,
+          -0.3806516016091478,
+          1.0102402494687732
+        ],
+        [
+          3.847068342315753,
+          0.27135226460035433,
+          2.0116103379659735,
+          2.1,
+          -0.3806516016091478,
+          1.0102402494687732
+        ]
+      ],
+      [
+        [
+          3.945243112740434,
+          0.2802510517825705,
+          2.1117987429716276,
+          0.22,
+          -0.3470416969783965,
+          1.000278087272895
+        ],
+        [
+          3.945243112740434,
+          0.2802510517825705,
+          2.1117987429716276,
+          2.1,
+          -0.3470416969783965,
+          1.000278087272895
+        ]
+      ],
+      [
+        [
+          4.043417883165115,
+          0.28843667808641493,
+          2.2055865085129707,
+          0.22,
+          -0.3100895910934529,
+          0.9911131129100879
+        ],
+        [
+          4.043417883165115,
+          0.28843667808641493,
+          2.2055865085129707,
+          2.1,
+          -0.3100895910934529,
+          0.9911131129100879
+        ]
+      ],
+      [
+        [
+          4.141592653589797,
+          0.2959068229208901,
+          2.2931422247274096,
+          0.22,
+          -0.27015115293406755,
+          0.9827650267495547
+        ],
+        [
+          4.141592653589797,
+          0.2959068229208901,
+          2.2931422247274096,
+          2.1,
+          -0.27015115293406755,
+          0.9827650267495547
+        ]
+      ],
+      [
+        [
+          4.239767424014477,
+          0.30269870973644686,
+          2.3748739759130078,
+          0.22,
+          -0.22761101149228358,
+          0.9752007029314411
+        ],
+        [
+          4.239767424014477,
+          0.30269870973644686,
+          2.3748739759130078,
+          2.1,
+          -0.22761101149228358,
+          0.9752007029314411
+        ]
+      ],
+      [
+        [
+          4.337942194439158,
+          0.3088845010072365,
+          2.4514136580777732,
+          0.22,
+          -0.18287885158499362,
+          0.9683423355079328
+        ],
+        [
+          4.337942194439158,
+          0.3088845010072365,
+          2.4514136580777732,
+          2.1,
+          -0.18287885158499362,
+          0.9683423355079328
+        ]
+      ],
+      [
+        [
+          4.436116964863839,
+          0.3145640868544035,
+          2.5235926955304357,
+          0.22,
+          -0.1363854683651916,
+          0.9620784646519707
+        ],
+        [
+          4.436116964863839,
+          0.3145640868544035,
+          2.5235926955304357,
+          2.1,
+          -0.1363854683651916,
+          0.9620784646519707
+        ]
+      ],
+      [
+        [
+          4.5342917352885195,
+          0.31985711687486207,
+          2.592410089710534,
+          0.22,
+          -0.08857861852915105,
+          0.9562753186080193
+        ],
+        [
+          4.5342917352885195,
+          0.31985711687486207,
+          2.592410089710534,
+          2.1,
+          -0.08857861852915105,
+          0.9562753186080193
+        ]
+      ],
+      [
+        [
+          4.6324665057132,
+          0.3248957738352902,
+          2.658994028123347,
+          0.22,
+          -0.039918708174676576,
+          0.9507866737127584
+        ],
+        [
+          4.6324665057132,
+          0.3248957738352902,
+          2.658994028123347,
+          2.1,
+          -0.039918708174676576,
+          0.9507866737127584
+        ]
+      ],
+      [
+        [
+          4.730641276137881,
+          0.32981909215186533,
+          2.724558528726742,
+          0.22,
+          0.009125641161305986,
+          0.9454614805348558
+        ],
+        [
+          4.730641276137881,
+          0.32981909215186533,
+          2.724558528726742,
+          2.1,
+          0.009125641161305986,
+          0.9454614805348558
+        ]
+      ],
+      [
+        [
+          4.828816046562562,
+          0.3347688121657315,
+          2.790356785901903,
+          0.22,
+          0.05808210558432103,
+          0.9401495259941148
+        ],
+        [
+          4.828816046562562,
+          0.3347688121657315,
+          2.790356785901903,
+          2.1,
+          0.05808210558432103,
+          0.9401495259941148
+        ]
+      ],
+      [
+        [
+          4.926990816987242,
+          0.33988607783505476,
+          2.857633010896051,
+          0.22,
+          0.10647920757965101,
+          0.934706154280172
+        ],
+        [
+          4.926990816987242,
+          0.33988607783505476,
+          2.857633010896051,
+          2.1,
+          0.10647920757965101,
+          0.934706154280172
+        ]
+      ],
+      [
+        [
+          5.025165587411923,
+          0.34530793296045026,
+          2.9275746174819783,
+          0.22,
+          0.1538508565985336,
+          0.928997376676282
+        ],
+        [
+          5.025165587411923,
+          0.34530793296045026,
+          2.9275746174819783,
+          2.1,
+          0.1538508565985336,
+          0.928997376676282
+        ]
+      ],
+      [
+        [
+          5.123340357836604,
+          0.3511626542046855,
+          3.001266590312667,
+          0.22,
+          0.19974083776493823,
+          0.922906478903128
+        ],
+        [
+          5.123340357836604,
+          0.3511626542046855,
+          3.001266590312667,
+          2.1,
+          0.19974083776493823,
+          0.922906478903128
+        ]
+      ],
+      [
+        [
+          5.221515128261284,
+          0.357563453191474,
+          3.079649789569544,
+          0.22,
+          0.2437072054742181,
+          0.9163425234155054
+        ],
+        [
+          5.221515128261284,
+          0.357563453191474,
+          3.079649789569544,
+          2.1,
+          0.2437072054742181,
+          0.9163425234155054
+        ]
+      ],
+      [
+        [
+          5.319689898685965,
+          0.3646008383483599,
+          3.163484794233344,
+          0.22,
+          0.2853265395708715,
+          0.909250112187808
+        ],
+        [
+          5.319689898685965,
+          0.3646008383483599,
+          3.163484794233344,
+          2.1,
+          0.2853265395708715,
+          0.909250112187808
+        ]
+      ],
+      [
+        [
+          5.417864669110646,
+          0.37233472480822805,
+          3.2533226734604273,
+          0.22,
+          0.3241980231161048,
+          0.9016187031180585
+        ],
+        [
+          5.417864669110646,
+          0.37233472480822805,
+          3.2533226734604273,
+          2.1,
+          0.3241980231161048,
+          0.9016187031180585
+        ]
+      ],
+      [
+        [
+          5.5160394395353265,
+          0.3807879723414036,
+          3.349483809304134,
+          0.22,
+          0.3599473024740626,
+          0.8934890125156252
+        ],
+        [
+          5.5160394395353265,
+          0.3807879723414036,
+          3.349483809304134,
+          2.1,
+          0.3599473024740626,
+          0.8934890125156252
+        ]
+      ],
+      [
+        [
+          5.614214209960007,
+          0.3899432077074225,
+          3.452045584612152,
+          0.22,
+          0.3922300925419848,
+          0.8849539444312815
+        ],
+        [
+          5.614214209960007,
+          0.3899432077074225,
+          3.452045584612152,
+          2.1,
+          0.3922300925419848,
+          0.8849539444312815
+        ]
+      ],
+      [
+        [
+          5.712388980384688,
+          0.39974442212855266,
+          3.560839409247076,
+          0.22,
+          0.4207354924039489,
+          0.8761523128479807
+        ],
+        [
+          5.712388980384688,
+          0.39974442212855266,
+          3.560839409247076,
+          2.1,
+          0.4207354924039489,
+          0.8761523128479807
+        ]
+      ],
+      [
+        [
+          5.810563750809369,
+          0.4101039162694673,
+          3.6754571989108378,
+          0.22,
+          0.4451889794766477,
+          0.8672553475314269
+        ],
+        [
+          5.810563750809369,
+          0.4101039162694673,
+          3.6754571989108378,
+          2.1,
+          0.4451889794766477,
+          0.8672553475314269
+        ]
+      ],
+      [
+        [
+          5.908738521234049,
+          0.4209138226034086,
+          3.795267057595435,
+          0.22,
+          0.46535505331193316,
+          0.8584481839236711
+        ],
+        [
+          5.908738521234049,
+          0.4209138226034086,
+          3.795267057595435,
+          2.1,
+          0.46535505331193316,
+          0.8584481839236711
+        ]
+      ],
+      [
+        [
+          6.00691329165873,
+          0.43205995344001735,
+          3.9194375609921326,
+          0.22,
+          0.48103950359487824,
+          0.8499104316172399
+        ],
+        [
+          6.00691329165873,
+          0.43205995344001735,
+          3.9194375609921326,
+          2.1,
+          0.48103950359487824,
+          0.8499104316172399
+        ]
+      ],
+      [
+        [
+          6.105088062083411,
+          0.44343455647279884,
+          4.046969707661393,
+          0.22,
+          0.4920912804952622,
+          0.841800558381204
+        ],
+        [
+          6.105088062083411,
+          0.44343455647279884,
+          4.046969707661393,
+          2.1,
+          0.4920912804952622,
+          0.841800558381204
+        ]
+      ],
+      [
+        [
+          6.203262832508091,
+          0.45494429595851527,
+          4.1767353100979445,
+          0.22,
+          0.4984039493600192,
+          0.8342476029455055
+        ],
+        [
+          6.203262832508091,
+          0.45494429595851527,
+          4.1767353100979445,
+          2.1,
+          0.4984039493600192,
+          0.8342476029455055
+        ]
+      ],
+      [
+        [
+          6.301437602932772,
+          0.4665109374658085,
+          4.307520350343914,
+          0.22,
+          0.49991671573712726,
+          0.8273508301336538
+        ],
+        [
+          6.301437602932772,
+          0.4665109374658085,
+          4.307520350343914,
+          2.1,
+          0.49991671573712726,
+          0.8273508301336538
+        ]
+      ],
+      [
+        [
+          6.399612373357453,
+          0.4780648056372052,
+          4.4380716340181126,
+          0.22,
+          0.49661501085940996,
+          0.8211845726119242
+        ],
+        [
+          6.399612373357453,
+          0.4780648056372052,
+          4.4380716340181126,
+          2.1,
+          0.49661501085940996,
+          0.8211845726119242
+        ]
+      ],
+      [
+        [
+          6.4977871437821335,
+          0.4895341646567233,
+          4.567144949873324,
+          0.22,
+          0.48853063194973734,
+          0.8158034853695226
+        ],
+        [
+          6.4977871437821335,
+          0.4895341646567233,
+          4.567144949873324,
+          2.1,
+          0.48853063194973734,
+          0.8158034853695226
+        ]
+      ],
+      [
+        [
+          6.595961914206814,
+          0.5008355811341216,
+          4.69355288413676,
+          0.22,
+          0.4757414359963805,
+          0.8112440970902086
+        ],
+        [
+          6.595961914206814,
+          0.5008355811341216,
+          4.69355288413676,
+          2.1,
+          0.4757414359963805,
+          0.8112440970902086
+        ]
+      ],
+      [
+        [
+          6.694136684631495,
+          0.5118698586230583,
+          4.816210452155431,
+          0.22,
+          0.458370589947655,
+          0.8075215575136934
+        ],
+        [
+          6.694136684631495,
+          0.5118698586230583,
+          4.816210452155431,
+          2.1,
+          0.458370589947655,
+          0.8075215575136934
+        ]
+      ],
+      [
+        [
+          6.792311455056176,
+          0.5225255908409085,
+          4.934176793747917,
+          0.22,
+          0.436585384546881,
+          0.8046239141991358
+        ],
+        [
+          6.792311455056176,
+          0.5225255908409085,
+          4.934176793747917,
+          2.1,
+          0.436585384546881,
+          0.8046239141991358
+        ]
+      ],
+      [
+        [
+          6.890486225480856,
+          0.5326893092696023,
+          5.046691329933481,
+          0.22,
+          0.4105956232310731,
+          0.8025079967374487
+        ],
+        [
+          6.890486225480856,
+          0.5326893092696023,
+          5.046691329933481,
+          2.1,
+          0.4105956232310731,
+          0.8025079967374487
+        ]
+      ],
+      [
+        [
+          6.988660995905537,
+          0.5422590875212445,
+          5.153202991555759,
+          0.22,
+          0.38065160160914924,
+          0.8011002670664338
+        ],
+        [
+          6.988660995905537,
+          0.5422590875212445,
+          5.153202991555759,
+          2.1,
+          0.38065160160914924,
+          0.8011002670664338
+        ]
+      ],
+      [
+        [
+          7.086835766330218,
+          0.5511578747034602,
+          5.253391396561413,
+          0.22,
+          0.3470416969783984,
+          0.8003036184349375
+        ],
+        [
+          7.086835766330218,
+          0.5511578747034602,
+          5.253391396561413,
+          2.1,
+          0.3470416969783984,
+          0.8003036184349375
+        ]
+      ],
+      [
+        [
+          7.185010536754898,
+          0.5593435010073047,
+          5.347179162102757,
+          0.22,
+          0.3100895910934558,
+          0.8000085914634765
+        ],
+        [
+          7.185010536754898,
+          0.5593435010073047,
+          5.347179162102757,
+          2.1,
+          0.3100895910934558,
+          0.8000085914634765
+        ]
+      ],
+      [
+        [
+          7.283185307179579,
+          0.5668136458417798,
+          5.434734878317194,
+          0.22,
+          0.2701511529340699,
+          0.8001060304968348
+        ],
+        [
+          7.283185307179579,
+          0.5668136458417798,
+          5.434734878317194,
+          2.1,
+          0.2701511529340699,
+          0.8001060304968348
+        ]
+      ],
+      [
+        [
+          7.38136007760426,
+          0.5736055326573366,
+          5.516466629502792,
+          0.22,
+          0.22761101149228724,
+          0.8004982054318202
+        ],
+        [
+          7.38136007760426,
+          0.5736055326573366,
+          5.516466629502792,
+          2.1,
+          0.22761101149228724,
+          0.8004982054318202
+        ]
+      ],
+      [
+        [
+          7.4795348480289405,
+          0.5797913239281263,
+          5.593006311667557,
+          0.22,
+          0.18287885158499784,
+          0.8011064978799829
+        ],
+        [
+          7.4795348480289405,
+          0.5797913239281263,
+          5.593006311667557,
+          2.1,
+          0.18287885158499784,
+          0.8011064978799829
+        ]
+      ],
+      [
+        [
+          7.577709618453621,
+          0.5854709097752933,
+          5.665185349120221,
+          0.22,
+          0.1363854683651956,
+          0.8018751802856579
+        ],
+        [
+          7.577709618453621,
+          0.5854709097752933,
+          5.665185349120221,
+          2.1,
+          0.1363854683651956,
+          0.8018751802856579
+        ]
+      ],
+      [
+        [
+          7.675884388878302,
+          0.5907639397957518,
+          5.734002743300321,
+          0.22,
+          0.08857861852915572,
+          0.8027719755870195
+        ],
+        [
+          7.675884388878302,
+          0.5907639397957518,
+          5.734002743300321,
+          2.1,
+          0.08857861852915572,
+          0.8027719755870195
+        ]
+      ],
+      [
+        [
+          7.774059159302983,
+          0.59580259675618,
+          5.800586681713133,
+          0.22,
+          0.039918708174680684,
+          0.8037866648794709
+        ],
+        [
+          7.774059159302983,
+          0.59580259675618,
+          5.800586681713133,
+          2.1,
+          0.039918708174680684,
+          0.8037866648794709
+        ]
+      ],
+      [
+        [
+          7.872233929727663,
+          0.6007259150727551,
+          5.866151182316526,
+          0.22,
+          -0.009125641161300324,
+          0.8049290198755852
+        ],
+        [
+          7.872233929727663,
+          0.6007259150727551,
+          5.866151182316526,
+          2.1,
+          -0.009125641161300324,
+          0.8049290198755852
+        ]
+      ],
+      [
+        [
+          7.970408700152344,
+          0.6056756350866213,
+          5.931949439491689,
+          0.22,
+          -0.05808210558431637,
+          0.8062269652153362
+        ],
+        [
+          7.970408700152344,
+          0.6056756350866213,
+          5.931949439491689,
+          2.1,
+          -0.05808210558431637,
+          0.8062269652153362
+        ]
+      ],
+      [
+        [
+          8.068583470577025,
+          0.6107929007559445,
+          5.999225664485835,
+          0.22,
+          -0.10647920757964635,
+          0.8077253450176152
+        ],
+        [
+          8.068583470577025,
+          0.6107929007559445,
+          5.999225664485835,
+          2.1,
+          -0.10647920757964635,
+          0.8077253450176152
+        ]
+      ],
+      [
+        [
+          8.166758241001705,
+          0.61621475588134,
+          6.069167271071763,
+          0.22,
+          -0.15385085659853015,
+          0.8094851449414027
+        ],
+        [
+          8.166758241001705,
+          0.61621475588134,
+          6.069167271071763,
+          2.1,
+          -0.15385085659853015,
+          0.8094851449414027
+        ]
+      ],
+      [
+        [
+          8.264933011426386,
+          0.6220694771255753,
+          6.1428592439024525,
+          0.22,
+          -0.19974083776493423,
+          0.811582598505777
+        ],
+        [
+          8.264933011426386,
+          0.6220694771255753,
+          6.1428592439024525,
+          2.1,
+          -0.19974083776493423,
+          0.811582598505777
+        ]
+      ],
+      [
+        [
+          8.363107781851067,
+          0.6284702761123637,
+          6.221242443159328,
+          0.22,
+          -0.24370720547421454,
+          0.8141073345055725
+        ],
+        [
+          8.363107781851067,
+          0.6284702761123637,
+          6.221242443159328,
+          2.1,
+          -0.24370720547421454,
+          0.8141073345055725
+        ]
+      ],
+      [
+        [
+          8.461282552275748,
+          0.6355076612692496,
+          6.305077447823129,
+          0.22,
+          -0.2853265395708675,
+          0.817158654717439
+        ],
+        [
+          8.461282552275748,
+          0.6355076612692496,
+          6.305077447823129,
+          2.1,
+          -0.2853265395708675,
+          0.817158654717439
+        ]
+      ],
+      [
+        [
+          8.559457322700428,
+          0.6432415477291178,
+          6.394915327050211,
+          0.22,
+          -0.32419802311610146,
+          0.8208392519976764
+        ],
+        [
+          8.559457322700428,
+          0.6432415477291178,
+          6.394915327050211,
+          2.1,
+          -0.32419802311610146,
+          0.8208392519976764
+        ]
+      ],
+      [
+        [
+          8.657632093125109,
+          0.6516947952622933,
+          6.491076462893915,
+          0.22,
+          -0.35994730247406015,
+          0.8252462739629371
+        ],
+        [
+          8.657632093125109,
+          0.6516947952622933,
+          6.491076462893915,
+          2.1,
+          -0.35994730247406015,
+          0.8252462739629371
+        ]
+      ],
+      [
+        [
+          8.75580686354979,
+          0.6608500306283123,
+          6.593638238201935,
+          0.22,
+          -0.3922300925419825,
+          0.8304605959272922
+        ],
+        [
+          8.75580686354979,
+          0.6608500306283123,
+          6.593638238201935,
+          2.1,
+          -0.3922300925419825,
+          0.8304605959272922
+        ]
+      ],
+      [
+        [
+          8.85398163397447,
+          0.670651245049442,
+          6.702432062836856,
+          0.22,
+          -0.4207354924039466,
+          0.8365362599026485
+        ],
+        [
+          8.85398163397447,
+          0.670651245049442,
+          6.702432062836856,
+          2.1,
+          -0.4207354924039466,
+          0.8365362599026485
+        ]
+      ],
+      [
+        [
+          8.952156404399151,
+          0.6810107391903557,
+          6.81704985250062,
+          0.22,
+          -0.4451889794766454,
+          0.8434927776366856
+        ],
+        [
+          8.952156404399151,
+          0.6810107391903557,
+          6.81704985250062,
+          2.1,
+          -0.4451889794766454,
+          0.8434927776366856
+        ]
+      ],
+      [
+        [
+          9.050331174823832,
+          0.691820645524297,
+          6.936859711185214,
+          0.22,
+          -0.46535505331193305,
+          0.8513127912013352
+        ],
+        [
+          9.050331174823832,
+          0.691820645524297,
+          6.936859711185214,
+          2.1,
+          -0.46535505331193305,
+          0.8513127912013352
+        ]
+      ],
+      [
+        [
+          9.148505945248512,
+          0.7029667763609058,
+          7.061030214581914,
+          0.22,
+          -0.4810395035948777,
+          0.8599460870303322
+        ],
+        [
+          9.148505945248512,
+          0.7029667763609058,
+          7.061030214581914,
+          2.1,
+          -0.4810395035948777,
+          0.8599460870303322
+        ]
+      ],
+      [
+        [
+          9.246680715673193,
+          0.7143413793936872,
+          7.188562361251174,
+          0.22,
+          -0.4920912804952615,
+          0.8693184649698442
+        ],
+        [
+          9.246680715673193,
+          0.7143413793936872,
+          7.188562361251174,
+          2.1,
+          -0.4920912804952615,
+          0.8693184649698442
+        ]
+      ],
+      [
+        [
+          9.344855486097874,
+          0.7258511188794037,
+          7.318327963687725,
+          0.22,
+          -0.4984039493600192,
+          0.8793415641850746
+        ],
+        [
+          9.344855486097874,
+          0.7258511188794037,
+          7.318327963687725,
+          2.1,
+          -0.4984039493600192,
+          0.8793415641850746
+        ]
+      ],
+      [
+        [
+          9.443030256522555,
+          0.7374177603866969,
+          7.449113003933691,
+          0.22,
+          -0.4999167157371265,
+          0.8899189544883632
+        ],
+        [
+          9.443030256522555,
+          0.7374177603866969,
+          7.449113003933691,
+          2.1,
+          -0.4999167157371265,
+          0.8899189544883632
+        ]
+      ],
+      [
+        [
+          9.541205026947235,
+          0.7489716285580936,
+          7.579664287607892,
+          0.22,
+          -0.49661501085941084,
+          0.9009456071415725
+        ],
+        [
+          9.541205026947235,
+          0.7489716285580936,
+          7.579664287607892,
+          2.1,
+          -0.49661501085941084,
+          0.9009456071415725
+        ]
+      ],
+      [
+        [
+          9.639379797371916,
+          0.7604409875776117,
+          7.7087376034631045,
+          0.22,
+          -0.48853063194973845,
+          0.912301711711931
+        ],
+        [
+          9.639379797371916,
+          0.7604409875776117,
+          7.7087376034631045,
+          2.1,
+          -0.48853063194973845,
+          0.912301711711931
+        ]
+      ],
+      [
+        [
+          9.737554567796597,
+          0.77174240405501,
+          7.8351455377265395,
+          0.22,
+          -0.4757414359963824,
+          0.9238455128614849
+        ],
+        [
+          9.737554567796597,
+          0.77174240405501,
+          7.8351455377265395,
+          2.1,
+          -0.4757414359963824,
+          0.9238455128614849
+        ]
+      ],
+      [
+        [
+          9.835729338221277,
+          0.7827766815439468,
+          7.957803105745212,
+          0.22,
+          -0.4583705899476578,
+          0.9354110022758291
+        ],
+        [
+          9.835729338221277,
+          0.7827766815439468,
+          7.957803105745212,
+          2.1,
+          -0.4583705899476578,
+          0.9354110022758291
+        ]
+      ],
+      [
+        [
+          9.933904108645958,
+          0.7934324137617972,
+          8.075769447337699,
+          0.22,
+          -0.4365853845468831,
+          0.9468142060560465
+        ],
+        [
+          9.933904108645958,
+          0.7934324137617972,
+          8.075769447337699,
+          2.1,
+          -0.4365853845468831,
+          0.9468142060560465
+        ]
+      ],
+      [
+        [
+          10.032078879070639,
+          0.803596132190491,
+          8.18828398352326,
+          0.22,
+          -0.41059562323107524,
+          0.9578678868726258
+        ],
+        [
+          10.032078879070639,
+          0.803596132190491,
+          8.18828398352326,
+          2.1,
+          -0.41059562323107524,
+          0.9578678868726258
+        ]
+      ],
+      [
+        [
+          10.13025364949532,
+          0.8131659104421334,
+          8.29479564514554,
+          0.22,
+          -0.3806516016091517,
+          0.968400987438693
+        ],
+        [
+          10.13025364949532,
+          0.8131659104421334,
+          8.29479564514554,
+          2.1,
+          -0.3806516016091517,
+          0.968400987438693
+        ]
+      ],
+      [
+        [
+          10.22842841992,
+          0.8220646976243495,
+          8.394984050151193,
+          0.22,
+          -0.34704169697840126,
+          0.9782776018606394
+        ],
+        [
+          10.22842841992,
+          0.8220646976243495,
+          8.394984050151193,
+          2.1,
+          -0.34704169697840126,
+          0.9782776018606394
+        ]
+      ],
+      [
+        [
+          10.32660319034468,
+          0.830250323928194,
+          8.488771815692536,
+          0.22,
+          -0.3100895910934589,
+          0.9874108948777938
+        ],
+        [
+          10.32660319034468,
+          0.830250323928194,
+          8.488771815692536,
+          2.1,
+          -0.3100895910934589,
+          0.9874108948777938
+        ]
+      ],
+      [
+        [
+          10.424777960769362,
+          0.8377204687626691,
+          8.576327531906974,
+          0.22,
+          -0.270151152934074,
+          0.9957694444874163
+        ],
+        [
+          10.424777960769362,
+          0.8377204687626691,
+          8.576327531906974,
+          2.1,
+          -0.270151152934074,
+          0.9957694444874163
+        ]
+      ],
+      [
+        [
+          10.522952731194042,
+          0.8445123555782259,
+          8.658059283092573,
+          0.22,
+          -0.22761101149229035,
+          1.003375881843863
+        ],
+        [
+          10.522952731194042,
+          0.8445123555782259,
+          8.658059283092573,
+          2.1,
+          -0.22761101149229035,
+          1.003375881843863
+        ]
+      ],
+      [
+        [
+          10.621127501618723,
+          0.8506981468490156,
+          8.734598965257337,
+          0.22,
+          -0.1828788515850025,
+          1.0102995704927933
+        ],
+        [
+          10.621127501618723,
+          0.8506981468490156,
+          8.734598965257337,
+          2.1,
+          -0.1828788515850025,
+          1.0102995704927933
+        ]
+      ],
+      [
+        [
+          10.719302272043404,
+          0.8563777326961826,
+          8.80677800271,
+          0.22,
+          -0.13638546836519905,
+          1.0166459859814432
+        ],
+        [
+          10.719302272043404,
+          0.8563777326961826,
+          8.80677800271,
+          2.1,
+          -0.13638546836519905,
+          1.0166459859814432
+        ]
+      ],
+      [
+        [
+          10.817477042468084,
+          0.8616707627166413,
+          8.875595396890105,
+          0.22,
+          -0.08857861852915982,
+          1.0225454340068083
+        ],
+        [
+          10.817477042468084,
+          0.8616707627166413,
+          8.875595396890105,
+          2.1,
+          -0.08857861852915982,
+          1.0225454340068083
+        ]
+      ],
+      [
+        [
+          10.915651812892765,
+          0.8667094196770697,
+          8.942179335302917,
+          0.22,
+          -0.039918708174686124,
+          1.0281430408794936
+        ],
+        [
+          10.915651812892765,
+          0.8667094196770697,
+          8.942179335302917,
+          2.1,
+          -0.039918708174686124,
+          1.0281430408794936
+        ]
+      ],
+      [
+        [
+          11.013826583317446,
+          0.871632737993645,
+          9.007743835906311,
+          0.22,
+          0.009125641161296327,
+          1.0335909053620294
+        ],
+        [
+          11.013826583317446,
+          0.871632737993645,
+          9.007743835906311,
+          2.1,
+          0.009125641161296327,
+          1.0335909053620294
+        ]
+      ],
+      [
+        [
+          11.112001353742126,
+          0.8765824580075112,
+          9.07354209308147,
+          0.22,
+          0.05808210558431326,
+          1.0390422392101715
+        ],
+        [
+          11.112001353742126,
+          0.8765824580075112,
+          9.07354209308147,
+          2.1,
+          0.05808210558431326,
+          1.0390422392101715
+        ]
+      ],
+      [
+        [
+          11.210176124166807,
+          0.8816997236768347,
+          9.140818318075617,
+          0.22,
+          0.10647920757964235,
+          1.04464651380089
+        ],
+        [
+          11.210176124166807,
+          0.8816997236768347,
+          9.140818318075617,
+          2.1,
+          0.10647920757964235,
+          1.04464651380089
+        ]
+      ],
+      [
+        [
+          11.308350894591488,
+          0.8871215788022302,
+          9.210759924661545,
+          0.22,
+          0.15385085659852582,
+          1.0505442667699483
+        ],
+        [
+          11.308350894591488,
+          0.8871215788022302,
+          9.210759924661545,
+          2.1,
+          0.15385085659852582,
+          1.0505442667699483
+        ]
+      ],
+      [
+        [
+          11.406525665016169,
+          0.8929763000464654,
+          9.284451897492234,
+          0.22,
+          0.1997408377649319,
+          1.0568603987006253
+        ],
+        [
+          11.406525665016169,
+          0.8929763000464654,
+          9.284451897492234,
+          2.1,
+          0.1997408377649319,
+          1.0568603987006253
+        ]
+      ],
+      [
+        [
+          11.50470043544085,
+          0.8993770990332539,
+          9.362835096749109,
+          0.22,
+          0.24370720547421176,
+          1.0636954718880838
+        ],
+        [
+          11.50470043544085,
+          0.8993770990332539,
+          9.362835096749109,
+          2.1,
+          0.24370720547421176,
+          1.0636954718880838
+        ]
+      ],
+      [
+        [
+          11.60287520586553,
+          0.9064144841901398,
+          9.446670101412908,
+          0.22,
+          0.2853265395708655,
+          1.0711155478369108
+        ],
+        [
+          11.60287520586553,
+          0.9064144841901398,
+          9.446670101412908,
+          2.1,
+          0.2853265395708655,
+          1.0711155478369108
+        ]
+      ],
+      [
+        [
+          11.70104997629021,
+          0.914148370650008,
+          9.53650798063999,
+          0.22,
+          0.32419802311609847,
+          1.0791421962777135
+        ],
+        [
+          11.70104997629021,
+          0.914148370650008,
+          9.53650798063999,
+          2.1,
+          0.32419802311609847,
+          1.0791421962777135
+        ]
+      ],
+      [
+        [
+          11.799224746714891,
+          0.9226016181831835,
+          9.632669116483699,
+          0.22,
+          0.35994730247405704,
+          1.0877451330565586
+        ],
+        [
+          11.799224746714891,
+          0.9226016181831835,
+          9.632669116483699,
+          2.1,
+          0.35994730247405704,
+          1.0877451330565586
+        ]
+      ],
+      [
+        [
+          11.897399517139572,
+          0.9317568535492025,
+          9.735230891791712,
+          0.22,
+          0.3922300925419798,
+          1.096840138883818
+        ],
+        [
+          11.897399517139572,
+          0.9317568535492025,
+          9.735230891791712,
+          2.1,
+          0.3922300925419798,
+          1.096840138883818
+        ]
+      ],
+      [
+        [
+          11.995574287564253,
+          0.9415580679703321,
+          9.844024716426638,
+          0.22,
+          0.4207354924039447,
+          1.1062942030549614
+        ],
+        [
+          11.995574287564253,
+          0.9415580679703321,
+          9.844024716426638,
+          2.1,
+          0.4207354924039447,
+          1.1062942030549614
+        ]
+      ],
+      [
+        [
+          12.093749057988934,
+          0.9519175621112459,
+          9.958642506090397,
+          0.22,
+          0.4451889794766436,
+          1.1159381910650032
+        ],
+        [
+          12.093749057988934,
+          0.9519175621112459,
+          9.958642506090397,
+          2.1,
+          0.4451889794766436,
+          1.1159381910650032
+        ]
+      ],
+      [
+        [
+          12.191923828413614,
+          0.9627274684451874,
+          10.078452364774995,
+          0.22,
+          0.4653550533119306,
+          1.1255851034981816
+        ],
+        [
+          12.191923828413614,
+          0.9627274684451874,
+          10.078452364774995,
+          2.1,
+          0.4653550533119306,
+          1.1255851034981816
+        ]
+      ],
+      [
+        [
+          12.290098598838295,
+          0.9738735992817962,
+          10.202622868171693,
+          0.22,
+          0.481039503594875,
+          1.135049938599543
+        ],
+        [
+          12.290098598838295,
+          0.9738735992817962,
+          10.202622868171693,
+          2.1,
+          0.481039503594875,
+          1.135049938599543
+        ]
+      ],
+      [
+        [
+          12.388273369262976,
+          0.9852482023145777,
+          10.330155014840951,
+          0.22,
+          0.4920912804952605,
+          1.1441662606481113
+        ],
+        [
+          12.388273369262976,
+          0.9852482023145777,
+          10.330155014840951,
+          2.1,
+          0.4920912804952605,
+          1.1441662606481113
+        ]
+      ],
+      [
+        [
+          12.486448139687656,
+          0.9967579418002936,
+          10.459920617277502,
+          0.22,
+          0.4984039493600183,
+          1.1527955423233345
+        ],
+        [
+          12.486448139687656,
+          0.9967579418002936,
+          10.459920617277502,
+          2.1,
+          0.4984039493600183,
+          1.1527955423233345
+        ]
+      ],
+      [
+        [
+          12.584622910112337,
+          1.0083245833075871,
+          10.59070565752347,
+          0.22,
+          0.49991671573712726,
+          1.1608281636870852
+        ],
+        [
+          12.584622910112337,
+          1.0083245833075871,
+          10.59070565752347,
+          2.1,
+          0.49991671573712726,
+          1.1608281636870852
+        ]
+      ],
+      [
+        [
+          12.682797680537018,
+          1.0198784514789838,
+          10.721256941197671,
+          0.22,
+          0.49661501085941084,
+          1.1681785136067768
+        ],
+        [
+          12.682797680537018,
+          1.0198784514789838,
+          10.721256941197671,
+          2.1,
+          0.49661501085941084,
+          1.1681785136067768
+        ]
+      ],
+      [
+        [
+          12.780972450961698,
+          1.0313478104985019,
+          10.850330257052885,
+          0.22,
+          0.48853063194973956,
+          1.174779071300922
+        ],
+        [
+          12.780972450961698,
+          1.0313478104985019,
+          10.850330257052885,
+          2.1,
+          0.48853063194973956,
+          1.174779071300922
+        ]
+      ],
+      [
+        [
+          12.87914722138638,
+          1.0426492269759005,
+          10.976738191316318,
+          0.22,
+          0.47574143599638297,
+          1.1805780857491817
+        ],
+        [
+          12.87914722138638,
+          1.0426492269759005,
+          10.976738191316318,
+          2.1,
+          0.47574143599638297,
+          1.1805780857491817
+        ]
+      ],
+      [
+        [
+          12.97732199181106,
+          1.0536835044648372,
+          11.099395759334993,
+          0.22,
+          0.45837058994765856,
+          1.1855425804797157
+        ],
+        [
+          12.97732199181106,
+          1.0536835044648372,
+          11.099395759334993,
+          2.1,
+          0.45837058994765856,
+          1.1855425804797157
+        ]
+      ],
+      [
+        [
+          13.07549676223574,
+          1.0643392366826872,
+          11.217362100927478,
+          0.22,
+          0.43658538454688434,
+          1.1896647519746055
+        ],
+        [
+          13.07549676223574,
+          1.0643392366826872,
+          11.217362100927478,
+          2.1,
+          0.43658538454688434,
+          1.1896647519746055
+        ]
+      ],
+      [
+        [
+          13.173671532660421,
+          1.074502955111381,
+          11.32987663711304,
+          0.22,
+          0.41059562323107746,
+          1.1929676642420661
+        ],
+        [
+          13.173671532660421,
+          1.074502955111381,
+          11.32987663711304,
+          2.1,
+          0.41059562323107746,
+          1.1929676642420661
+        ]
+      ],
+      [
+        [
+          13.271846303085102,
+          1.0840727333630231,
+          11.43638829873532,
+          0.22,
+          0.3806516016091541,
+          1.1955064864304132
+        ],
+        [
+          13.271846303085102,
+          1.0840727333630231,
+          11.43638829873532,
+          2.1,
+          0.3806516016091541,
+          1.1955064864304132
+        ]
+      ],
+      [
+        [
+          13.370021073509783,
+          1.0929715205452393,
+          11.536576703740977,
+          0.22,
+          0.3470416969784047,
+          1.1973637310943102
+        ],
+        [
+          13.370021073509783,
+          1.0929715205452393,
+          11.536576703740977,
+          2.1,
+          0.3470416969784047,
+          1.1973637310943102
+        ]
+      ],
+      [
+        [
+          13.468195843934463,
+          1.1011571468490837,
+          11.63036446928232,
+          0.22,
+          0.3100895910934629,
+          1.19863953284576
+        ],
+        [
+          13.468195843934463,
+          1.1011571468490837,
+          11.63036446928232,
+          2.1,
+          0.3100895910934629,
+          1.19863953284576
+        ]
+      ],
+      [
+        [
+          13.566370614359144,
+          1.108627291683559,
+          11.717920185496759,
+          0.22,
+          0.2701511529340773,
+          1.199439673101605
+        ],
+        [
+          13.566370614359144,
+          1.108627291683559,
+          11.717920185496759,
+          2.1,
+          0.2701511529340773,
+          1.199439673101605
+        ]
+      ]
+    ]
+  },
+  "high_precision": {
+    "decimal_digits": 110,
+    "residual_max": "8.51591968e-109",
+    "comparisons": 25,
+    "checks": "null norm, three optical Hamilton equations, and throat Ricci syzygy"
+  }
+}

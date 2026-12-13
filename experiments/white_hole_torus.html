@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light in a toroidal universe</title>
+<style>
+:root{color-scheme:dark;--fg:#e6ede9;--muted:#aec1bb;--bg:#101a1c;--line:#354749;--ray:#f9c664;--mint:#79d7b6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif}main{max-width:1220px;padding:clamp(18px,4vw,52px);margin:auto}h1,h2,p{margin:0}h1{font:500 clamp(34px,5vw,62px)/1.12 Georgia,serif;letter-spacing:-.035em;margin-bottom:10px}p{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:24px;margin:24px 0}figure{margin:0;background:#101719;border:1px solid var(--line);border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:auto}figcaption{padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}aside{padding:18px;background:#182427;border:1px solid var(--line);border-radius:12px}h2{font-size:20px;font-weight:600}.control{display:block;margin-top:14px}.control output{float:right;color:var(--ray);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--mint)}label.check{display:block;margin-top:10px}input[type=checkbox]{accent-color:var(--mint)}#outcome{color:var(--mint);font-weight:650;font-size:20px}#summary{min-height:3em;font-size:14px;margin-top:4px}.rule{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}button{border:1px solid var(--line);background:#25373a;color:var(--fg);padding:6px 10px;border-radius:6px;cursor:pointer}button:hover{border-color:var(--mint)}.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer}details p{max-width:85ch;margin-top:8px}a{color:var(--mint)}@media(max-width:760px){.grid{grid-template-columns:1fr}} 
+</style>
+<main>
+<h1>Light in a toroidal universe</h1>
+<p>Follow light past the rim and around a universe with periodic space.</p>
+<div class="grid"><figure><canvas id="view" width="840" height="640" aria-label="Meridional cross-section of the photon trajectory and torus"></canvas>
+<figcaption>Side view through the rotation axis. The two green circles are opposite sections of one continuous rim. Distances use one gravitational radius, GM/c², as the unit.</figcaption></figure>
+<aside><div id="outcome" aria-live="polite"></div><p id="summary"></p>
+<label class="control">Launch angle <output id="angleO"></output><input id="angle" type="range" min="0" max="90" step=".1" value="20"></label>
+<label class="control">Launch radius <output id="launchO"></output><input id="launch" type="range" min="2.1" max="3.8" step=".05" value="2.5"></label>
+<label class="control">Rim radius <output id="rimO"></output><input id="rim" type="range" min="2.9" max="7" step=".05" value="3.5"></label>
+<label class="control">Tube thickness (radius) <output id="tubeO"></output><input id="tube" type="range" min=".1" max=".8" step=".05" value=".4"></label>
+<label class="check rule"><input type="checkbox" id="closed" checked> Join opposite faces of space</label>
+<label class="check"><input type="checkbox" id="flat"> Show initial straight direction</label>
+<label class="check"><input type="checkbox" id="route" checked> Return rim hits to the outlet</label>
+<div class="examples"><button data-angle="62">Rim hit</button><button data-angle="20">Beyond the rim</button><button data-angle="45">Return to rim</button><button data-angle="84">Inward turn</button></div>
+</aside></div>
+<details open><summary>What the model assumes</summary><p>In closed mode, space is a cube of side 24 with opposite faces identified (a three-torus). The square shows a slice through that space. The blue edge is a map seam: a photon crossing it continues at the opposite edge with the same direction. Each such crossing increments the counter. The green rim is a local object inside this space. Time runs forward throughout.</p><p>The central field is spherical, static and nonrotating. A photon begins on the north axis outside r = 2, as measured by a stationary local observer. At 0° it points directly outward. At 90° it starts tangent to the sphere. The rim collects any ray that intersects its tube. Its own gravity and the outlet’s emission mechanism are omitted.</p>
+<p>The return switch adds an explicit rule: the rim absorbs a photon and the outlet emits one at the same local angle and frequency, aimed toward the opposite side. Dotted links mark that rule only. The display shows two exterior passes. The interior travel time, energy exchange, and a spacetime that could realize the connection remain unspecified.</p></details>
+<details><summary>Equations and stopping conditions</summary><p>In units G = c = M = 1, set the conserved photon energy to one. For launch angle α at radius r₀, the impact parameter is b = r₀ sin(α)/√(1−2/r₀). Integrate dr/dλ = v, dv/dλ = b²(r−3)/r⁴ and dφ/dλ = b/r², starting with v = cos(α). Here λ labels points along the ray. In the Schwarzschild region the conserved check is v² + (1−2/r)b²/r² = 1. The solver uses fourth-order Runge–Kutta and refines the first rim intersection.</p>
+<p>The plotted section uses x = r sin φ and z = r cos φ, with the torus defined in these coordinates by (|x|−R)²+z² ≤ a². This is a coordinate diagram. In open mode an outward ray beyond both the rim and r = 3 will escape. In periodic mode we keep the Schwarzschild field through r = 8, then taper its mass term smoothly to zero at r = 10 so opposite faces match in flat space. With F = 1 − 2w(r)/r, the radial acceleration is b²(F/r³ − F′/(2r²)). The energy check uses F. We translate both position and ray direction into the next copy at each seam and recompute angular momentum about its center. Tracing stops after 288 units of affine parameter or six turns before the first face crossing. This prescribed static metric models circulation; it contains no cosmological expansion, contraction, or matter model for the transition layer. An inward ray reaching r = 2 ends at the future horizon of the reference geometry. That endpoint is distinct from the past horizon of the white hole. <a href="https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S1.html">Schwarzschild light trajectories</a></p></details>
+</main>
+<script>
+"use strict";
+const HALF_CELL=12, TRACE_SPAN=288;
+function field(r,closed){
+  if(!closed || r<=8)return [1-2/r,2/(r*r)];
+  if(r>=10)return [1,0];
+  const t=(r-8)/2, w=1-t*t*t*(10-15*t+6*t*t), dw=-15*t*t*(1-t)*(1-t);
+  return [1-2*w/r,2*w/(r*r)-2*dw/r];
+}
+function advance(s,h,b,closed){
+  function slope([r,v]){const [F,dF]=field(r,closed);return [v,b*b*(F/r**3-dF/(2*r*r)),b/(r*r)];}
+  function add(x,k,t){return x.map((y,i)=>y+t*k[i]);}
+  const a=slope(s),c=slope(add(s,a,h/2)),d=slope(add(s,c,h/2)),e=slope(add(s,d,h));
+  return s.map((v,i)=>v+h*(a[i]+2*c[i]+2*d[i]+e[i])/6);
+}
+function position([r,v,phi]){return [r*Math.sin(phi),r*Math.cos(phi)];}
+function trace({angle,launch,rim,tube,closed=true},resolution=1){
+  const alpha=angle*Math.PI/180;let b=launch*Math.sin(alpha)/Math.sqrt(1-2/launch);
+  let s=[launch,Math.cos(alpha),0],path=[position(s)],maxError=0;
+  const gap=([x,z])=>Math.hypot(Math.abs(x)-rim,z)-tube;
+  let wraps=0,elapsed=0,sweep=0;
+  function result(kind){return {kind,path,b,maxError,wraps,elapsed,phi:sweep};}
+  for(let i=0;i<60000;i++){
+    const h=Math.min(TRACE_SPAN-elapsed,resolution*Math.min(.018*s[0],.015*s[0]**2/Math.max(Math.abs(b),1e-9),closed && s[0]>7.85 && s[0]<10.2?.025:(s[0]>rim+tube+1?.18:tube*.20)));
+    const prev=s;
+    s=advance(s,h,b,closed);
+    const [r,v,phi]=s;
+    maxError=Math.max(maxError,Math.abs(v*v+field(r,closed)[0]*b*b/(r*r)-1));
+    // Check closest approach to the tube even when both step endpoints lie outside.
+    const u=path[path.length-1],w=position(s),dx=w[0]-u[0],dz=w[1]-u[1];
+    for(const side of [-1,1]){
+      const t=Math.max(0,Math.min(1,((side*rim-u[0])*dx-u[1]*dz)/(dx*dx+dz*dz||1)));
+      if(Math.hypot(u[0]+t*dx-side*rim,u[1]+t*dz)<=tube){
+        let lo=0,hi=t;
+        if(gap(position(advance(prev,h*hi,b,closed)))>0){if(gap(w)>0)continue;hi=1;}
+        for(let n=0;n<24;n++){const m=(lo+hi)/2;if(gap(position(advance(prev,h*m,b,closed)))<=0)hi=m;else lo=m;}
+        s=advance(prev,h*hi,b,closed);sweep+=Math.abs(s[2]-prev[2]);elapsed+=h*hi;path.push(position(s));return result("hit");
+      }
+    }
+    if(closed && w.some(c=>Math.abs(c)>HALF_CELL)){
+      // In this flat band Cartesian velocity is constant. Locate the earliest
+      // face crossing, translate to the paired face, and retain that velocity.
+      const [pr,pv,pa]=prev, sn=Math.sin(pa),cs=Math.cos(pa);
+      const vel=[pv*sn+b/pr*cs,pv*cs-b/pr*sn];
+      const times=vel.map((v,i)=>Math.abs(v)<1e-14?Infinity:((v>0?HALF_CELL:-HALF_CELL)-u[i])/v);
+      const dt=Math.max(0,Math.min(...times));
+      const exit=u.map((c,i)=>c+dt*vel[i]);
+      const entry=exit.map((c,i)=>Math.abs(times[i]-dt)<1e-8?-Math.sign(vel[i])*HALF_CELL:c);
+      path.push(exit,null,entry);
+      const [x,z]=entry, radius=Math.hypot(x,z);
+      b=z*vel[0]-x*vel[1];s=[radius,(x*vel[0]+z*vel[1])/radius,Math.atan2(x,z)];
+      wraps++;elapsed+=dt;
+      continue;
+    }
+    sweep+=Math.abs(phi-prev[2]);elapsed+=h;
+    path.push(w);
+    if(r<=2)return result("inward");
+    if(!closed&&r>Math.max(13,rim+tube+1)&&v>0)return result("escape");
+    if(elapsed>=TRACE_SPAN)return result("limit");
+    if(wraps===0 && sweep>12*Math.PI)return result("orbit");
+  }
+  return result("limit");
+}
+const el=id=>document.getElementById(id);
+const names=["angle","launch","rim","tube"];
+function render(){
+  const p=Object.fromEntries(names.map(k=>[k,Number(el(k).value)]));
+  names.forEach(k=>el(k+"O").value=k==="angle"?p[k].toFixed(1)+"°":p[k].toFixed(2));
+  p.closed=el("closed").checked;
+  const {kind,path,phi,wraps,elapsed}=trace(p),linked=el("route").checked&&kind==="hit";
+  el("outcome").textContent=({hit:linked?"Rim hit → second pass":"Rim hit",escape:"Escapes the torus",inward:"Turns inward",orbit:"Near the photon orbit",limit:"Still circulating at cutoff"})[kind];
+  el("summary").textContent=(p.closed?"Seam crossings: "+wraps+". ":"")+({hit:"First contact at r = "+Math.hypot(...path.at(-1)).toFixed(3)+", after sweeping "+(phi*180/Math.PI).toFixed(1)+"° around the center.",
+    escape:"Clears the rim and continues to larger radius.",inward:"Misses the rim and reaches the inner cutoff at r = 2.",
+    orbit:"Completed six turns without reaching a boundary.",limit:"No rim or horizon hit in the traced interval (affine length "+elapsed.toFixed(0)+")."})[kind];
+  const canvas=el("view"),ctx=canvas.getContext("2d");const W=canvas.width,H=canvas.height,S=p.closed?24:Math.min(46,365/(p.rim+p.tube+1)),X=W/2,Y=H*.5;
+  const point=([x,z])=>[X+S*x,Y-S*z];
+  function line(points,color,width=2,dash=[]){ctx.beginPath();ctx.setLineDash(dash);let pen=false;for(const v of points){if(v===null){pen=false;continue;}if(pen)ctx.lineTo(...point(v));else ctx.moveTo(...point(v));pen=true;}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([]);}
+  function circle(x,z,r,fill,stroke){ctx.beginPath();ctx.arc(...point([x,z]),r*S,0,2*Math.PI);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();}}
+  function label(x,z,str,color){ctx.font="16px system-ui";ctx.fillStyle=color;ctx.textAlign="center";ctx.fillText(str,...point([x,z]));}
+  ctx.fillStyle="#101719";ctx.fillRect(0,0,W,H);
+  for(let i=-12;i<=12;i++){line([[i,-10],[i,10]],"#1c2a2c",1);line([[-12,i],[12,i]],"#1c2a2c",1);}
+  if(p.closed)line([[-12,-12],[-12,12],[12,12],[12,-12],[-12,-12]],"#71a6dc",2,[6,5]);
+  circle(0,0,2,"#263437","#678283");label(0,0,"r = 2","#b0c5c1");
+  for(const s of [-1,1]){circle(s*p.rim,0,p.tube,"#214e44","#79d7b6");label(s*p.rim,-p.tube-.42,"Rim","#91cfb9");}
+  if(el("flat").checked){const a=p.angle*Math.PI/180;line([[0,p.launch],[16*Math.sin(a),p.launch+16*Math.cos(a)]],"#a4aeaa",1.8,[7,6]);}
+  line(path,"#f9c664",3);
+  if(linked){line([path.at(-1),[0,p.launch]],"#e3a5db",2,[2,6]);line(path.map(v=>v?[-v[0],v[1]]:null),"#e3a5db",3);}
+  circle(0,p.launch,.085,"#fff0c8");label(-.65,p.launch+.28,"Outlet","#f9d991");
+  if(p.closed){for(let i=1;i<path.length-1;i++)if(path[i]===null){
+    circle(...path[i-1],.11,"#81b9f3");circle(...path[i+1],.11,"#81b9f3");
+  }}
+  if(kind==="hit"){circle(...path.at(-1),.07,"#fff0c8");}
+}
+for(const input of document.querySelectorAll("input"))input.addEventListener("input",render);
+for(const button of document.querySelectorAll("button"))button.onclick=()=>{el("launch").value=2.5;el("rim").value=3.5;el("tube").value=.4;el("angle").value=button.dataset.angle;render();};
+render();
+</script>
+</html>

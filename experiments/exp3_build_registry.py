@@ -34,12 +34,11 @@ def build(
     )
     t1 = time.perf_counter()
 
-    minted: list[Token] = []
     with Registry(db_path) as reg:
-        for cls in result["classes"]:
-            name = identify(cls.signature)
-            tok = reg.mint(cls, name=name, source_experiment=SOURCE_EXPERIMENT)
-            minted.append(tok)
+        minted: list[Token] = reg.mint_many(
+            (cls, identify(cls.signature), SOURCE_EXPERIMENT)
+            for cls in result["classes"]
+        )
         stats = reg.stats()
     t2 = time.perf_counter()
 

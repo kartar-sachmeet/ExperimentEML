@@ -18,40 +18,43 @@ EML_MARKER = 0xFF
 
 
 def serialize(node: Node) -> bytes:
+    """Prefix bytes of ``node``.  Iterative (no recursion limit)."""
     out = bytearray()
-    _ser(node, out)
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, Leaf):
+            out.append(n.id)
+        else:
+            out.append(EML_MARKER)
+            stack.append(n.right)
+            stack.append(n.left)
     return bytes(out)
 
 
-def _ser(node: Node, out: bytearray) -> None:
-    if isinstance(node, Leaf):
-        out.append(node.id)
-    else:
-        out.append(EML_MARKER)
-        _ser(node.left, out)
-        _ser(node.right, out)
-
-
 def deserialize(data: bytes) -> Node:
-    pos = [0]
-    tree = _deser(data, pos)
-    if pos[0] != len(data):
-        raise ValueError(f"trailing bytes after position {pos[0]}")
-    return tree
-
-
-def _deser(data: bytes, pos: list[int]) -> Node:
-    if pos[0] >= len(data):
-        raise ValueError("unexpected end of data")
-    b = data[pos[0]]
-    pos[0] += 1
-    if b == EML_MARKER:
-        left = _deser(data, pos)
-        right = _deser(data, pos)
-        return EML(left, right)
-    if 0 <= b < NUM_LEAVES or b in MACRO_LEAVES:
-        return Leaf(b)
-    raise ValueError(f"invalid byte {b:#x} at position {pos[0] - 1}")
+    """Inverse of ``serialize``.  Iterative (no recursion limit)."""
+    pending: list[list[Node]] = []      # open EML nodes and their children so far
+    leaves: dict[int, Leaf] = {}
+    for pos, b in enumerate(data):
+        if b == EML_MARKER:
+            pending.append([])
+            continue
+        if not (0 <= b < NUM_LEAVES or b in MACRO_LEAVES):
+            raise ValueError(f"invalid byte {b:#x} at position {pos}")
+        node: Node = leaves.get(b) or leaves.setdefault(b, Leaf(b))
+        while pending:
+            top = pending[-1]
+            top.append(node)
+            if len(top) < 2:
+                break
+            pending.pop()
+            node = EML(top[0], top[1])
+        else:
+            if pos + 1 != len(data):
+                raise ValueError(f"trailing bytes after position {pos + 1}")
+            return node
+    raise ValueError("unexpected end of data")
 
 
 def canonical_of_cluster(members: Iterable[Node]) -> Node:

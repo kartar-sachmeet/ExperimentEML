@@ -1,6 +1,6 @@
 {
   "title": "ExperimentEML: Automated Math-to-Hardware Discovery, 256-Bit Arb Certification, Lean 4 Proofs & Quantum Synthesis",
-  "description": "Closed-loop mathematical discovery, 256-bit Arb interval certification, Lean 4.19.0 formal verification (4,153 declarations across 127 modules, sorry=0), pure-Rust high-speed engine (eml-core-rs), and C99/Verilog/Circom/Arkworks/Stim/OpenQASM 3.0 codegen. v1.5.0 adds: (1) RH & Lagarias domain audit and divisor-ratio bounds (EML.RHDomainCheck, EML.RHLagariasBounds, experiments/rh_divisor_filter.py: formal proof refuting the compact RH_EML tree at n=3 where 1+exp(-3*pi*i)=0, shifted-log / bounded-abundancy / record-transfer positivity theorems for the validated Lagarias program, and Arb interval verification for 2 <= n <= 1,000,000); (2) Wave/Fourier phase EML & buffered neighbor-list liquid-Argon RTL suite (eml/verlet_compile.py, wave_chain, wave_phase_eml, nonlinear_wave_eml, argon_trajectory: 1-gate wrapped-phase Fourier mode advance with 8,200x lower RTL error vs Cartesian squaring, nonlinear wave + EML force corrections, and buffered neighbor-list 108-atom 700-step Argon RTL cutting simulated clocks by 30.3% from 17,379,201 to 12,115,258 bit-identically); and (3) Equal-footing portfolio kill-tests, Amy-15 quantum T-count desk check, pre-registered OpenTimestamps-anchored eml-certify Phase 0 audit, ERRATA E-006 correction, and Lean 4 EML.MonotoneIntervals.",
+  "description": "Closed-loop mathematical discovery, 256-bit Arb interval certification, Lean 4.19.0 formal verification (4,382 declarations across 133 modules, sorry=0), pure-Rust & Vulkan/CUDA GPU engine (eml-core-rs), and C99/Verilog/Circom/Arkworks/Stim/OpenQASM 3.0 codegen. v1.6.0 adds: (1) Pure-Rust DAG/TreeN Gödel-Card & Zero-Crate Vulkan/CUDA fp64/int64 GPU Engine (eml-core-rs/src/{bigint,dag,dagn,exact_eval,godel,cards,commonalities,gpu}.rs, eml/tree_n.py, lean/EML/TreeN.lean: O(D log D)-bit DAG Gödel codec, SplitMix64 signed dedup fix, cross-model DAG commonality miner, and hardware Vulkan 1.2+ fp64/int64 wavefront eval & multi-step trajectory rollout); (2) 3-Layer Math IR, 4 Hard Anti-Circle Rules, Semantic Decompiler, Variational Science Compiler & Blind GPU MITM Decoder (eml/{math_ir,anti_circle,compiler_pipeline,decompiler,lagrangian_compiler,ir_mitm_decoder}.py: 32/32 blind Math & Physics/Chem/Bio EML recovery up to 314 gates, plus EML.DiscoveredMathRun with 35 theorems & noncommutative M_2(C) Zassenhaus transfer classification); (3) Four-Track 4D General Relativity Spacetime & Quantum-Horizon Formal Suite (EML.GRQuantumIdentities [39 thms], EML.GRKerrSpacetime [27 thms: 4-var Kerr K^2+P^2=144s^4/Sigma^6 Chern-Pontryagin norm & rotating Kerr-bounce throat mass-elimination syzygies], EML.GRToroidalBounce [28 thms: 4-coord toroidal Painleve-Gullstrand white-hole exit W, dual entrances A/B, NEC bounds & cyclic Vulkan ray rollout], and EML.GRWaveBKLSpacetime [35 thms: 4-coord Brinkmann pp-wave nilpotent VSI/Bel-Robinson, vacuum Kasner t^4 K = -16 p1 p2 p3 & BKL u-map]); and (4) Materials, Radiation Chemistry & 5-Rung Script of Emergence (eml/emergence_script.py: 29 models, 35.28% shared EML gate reduction, and 1,024-trajectory Vulkan fp64 Rung-4 Epistemic Error Catastrophe -> Rung-5 Proof-Carrying Matter-Compute Closure phase diagram).",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -13,13 +13,13 @@
     "formal verification",
     "Lean 4",
     "Arb interval arithmetic",
+    "general relativity",
+    "Kerr spacetime",
+    "symbolic regression",
+    "Vulkan GPU compute",
     "symplectic integrators",
     "bilinear tensor rank",
-    "FHE",
-    "quantum error correction",
-    "quantum query complexity",
-    "OpenQASM 3",
-    "Verilog RTL"
+    "OpenQASM 3"
   ],
   "access_right": "open"
 }

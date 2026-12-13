@@ -1,0 +1,435 @@
+{
+  "coordinates": [
+    "t",
+    "r",
+    "chi=cos(theta)",
+    "phi"
+  ],
+  "orientation": "epsilon^0123=-1/Sigma",
+  "jet": "u=sqrt(r\u00b2+b\u00b2), w=r/u, dw/dr=(1-w\u00b2)/u. Kerr exterior uses u=r,w=1. At the throat u=b,w=0.",
+  "domain": "Boyer\u2013Lindquist chart off axis and Delta=0; rational invariant limits extend where Sigma is positive. For Kerr nodal cones assume nonzero mass and Sigma>0.",
+  "metric_source": "https://arxiv.org/abs/2102.01105",
+  "classification": {
+    "kerr": "classical Petrov-D identity",
+    "throat": "mass-eliminating polynomial relations in this parameterization; no historical priority claim",
+    "gpu": "measured structural sharing of this EML lowering",
+    "lean": "PROVED_LEAN4 for algebraic formulas and guarded tree evaluations; tensor reduction independently checked in Python"
+  },
+  "general": {
+    "R": "-(w - 1)*(w + 1)*(a**4*c**4*s + 2*a**2*c**2*s*u**2 + 2*a**2*c**2*u**3 - 4*a**2*u**3 + 3*s*u**4 - 2*u**5)/(u*(a**2*c**2 + u**2)**3)",
+    "Ric2": "(w - 1)**2*(w + 1)**2*(a**8*c**8*s**2 + 8*a**6*c**6*s**2*u**2 - 4*a**6*c**4*s*u**3 + 22*a**4*c**4*s**2*u**4 - 12*a**4*c**4*s*u**5 + 8*a**4*c**4*u**6 - 8*a**4*c**2*s*u**5 - 16*a**4*c**2*u**6 + 16*a**4*u**6 - 8*a**2*c**2*s*u**7 - 20*a**2*s*u**7 + 16*a**2*u**8 + 9*s**2*u**8 - 12*s*u**9 + 8*u**10)/(2*u**2*(a**2*c**2 + u**2)**6)",
+    "K": "(a**8*c**8*s**2*w**4 - 2*a**8*c**8*s**2*w**2 + a**8*c**8*s**2 + 12*a**6*c**6*s**2*u**2*w**4 - 24*a**6*c**6*s**2*u**2*w**2 - 4*a**6*c**6*s*u**3*w**4 + 8*a**6*c**6*s*u**3*w**2 - 4*a**6*c**6*s*u**3 + 4*a**6*c**4*s*u**3*w**4 - 8*a**6*c**4*s*u**3*w**2 + 4*a**6*c**4*s*u**3 + 34*a**4*c**4*s**2*u**4*w**4 + 96*a**4*c**4*s**2*u**4*w**2 + 50*a**4*c**4*s**2*u**4 - 32*a**4*c**4*s*u**5*w**4 + 16*a**4*c**4*s*u**5*w**2 + 16*a**4*c**4*s*u**5 + 12*a**4*c**4*u**6*w**4 - 24*a**4*c**4*u**6*w**2 + 12*a**4*c**4*u**6 + 40*a**4*c**2*s*u**5*w**4 + 16*a**4*c**2*s*u**5*w**2 - 56*a**4*c**2*s*u**5 - 16*a**4*c**2*u**6*w**4 + 32*a**4*c**2*u**6*w**2 - 16*a**4*c**2*u**6 + 16*a**4*u**6*w**4 - 32*a**4*u**6*w**2 + 16*a**4*u**6 - 52*a**2*c**2*s**2*u**6*w**4 - 144*a**2*c**2*s**2*u**6*w**2 + 16*a**2*c**2*s**2*u**6 + 20*a**2*c**2*s*u**7*w**4 + 24*a**2*c**2*s*u**7*w**2 - 44*a**2*c**2*s*u**7 + 8*a**2*c**2*u**8*w**4 - 16*a**2*c**2*u**8*w**2 + 8*a**2*c**2*u**8 - 44*a**2*s*u**7*w**4 + 56*a**2*s*u**7*w**2 - 12*a**2*s*u**7 + 16*a**2*u**8*w**4 - 32*a**2*u**8*w**2 + 16*a**2*u**8 + 33*s**2*u**8*w**4 - 30*s**2*u**8*w**2 + 9*s**2*u**8 - 32*s*u**9*w**4 + 48*s*u**9*w**2 - 16*s*u**9 + 12*u**10*w**4 - 24*u**10*w**2 + 12*u**10)/(u**2*(a**2*c**2 + u**2)**6)",
+    "P": "4*a*c*s*w*(-a**2*c**2 + 3*u**2)*(-a**4*c**4*s*w**2 + a**4*c**4*s - 8*a**2*c**2*s*u**2*w**2 - 10*a**2*c**2*s*u**2 + 4*a**2*c**2*u**3*w**2 - 4*a**2*c**2*u**3 - 8*a**2*u**3*w**2 + 8*a**2*u**3 + 9*s*u**4*w**2 - 3*s*u**4 - 4*u**5*w**2 + 4*u**5)/(u*(a**2*c**2 + u**2)**6)",
+    "ricci": [
+      "s*(w - 1)*(w + 1)*(a**6*c**4 - a**4*c**4*s*u - a**4*c**4*u**2 + 6*a**4*c**2*u**2 - 4*a**2*c**2*s*u**3 + 6*a**2*c**2*u**4 - 3*a**2*u**4 + s*u**5 - u**6)/(2*u*(a**2*c**2 + u**2)**4)",
+      "0",
+      "0",
+      "a*s*(c - 1)*(c + 1)*(w - 1)*(w + 1)*(a**6*c**4 - a**4*c**4*s*u + a**4*c**4*u**2 + 6*a**4*c**2*u**2 - 4*a**2*c**2*s*u**3 + 6*a**2*c**2*u**4 - 3*a**2*u**4 + s*u**5 - 3*u**6)/(2*u*(a**2*c**2 + u**2)**4)",
+      "(w - 1)*(w + 1)*(a**4*c**4*s + 4*a**2*c**2*s*u**2 - 4*a**2*u**3 + 3*s*u**4 - 4*u**5)/(2*u*(a**2*c**2 + u**2)**2*(-a**2 + s*u - u**2))",
+      "0",
+      "0",
+      "u*(w - 1)*(w + 1)*(-a**2*c**2*s + 2*a**2*c**2*u - 2*a**2*u + s*u**2)/((c - 1)*(c + 1)*(a**2*c**2 + u**2)**2)",
+      "0",
+      "s*(c - 1)*(c + 1)*(w - 1)*(w + 1)*(a**8*c**6 - a**8*c**4 - a**6*c**6*s*u + a**6*c**6*u**2 + a**6*c**4*s*u + 3*a**6*c**4*u**2 - 6*a**6*c**2*u**2 - 4*a**4*c**4*s*u**3 + 4*a**4*c**4*u**4 + 4*a**4*c**2*s*u**3 - 9*a**4*c**2*u**4 + 3*a**4*u**4 + a**2*c**2*s*u**5 - 3*a**2*c**2*u**6 - a**2*s*u**5 + 5*a**2*u**6 + 2*u**8)/(2*u*(a**2*c**2 + u**2)**4)"
+    ],
+    "omega": "-a*s*u/(-a**4*c**2 + a**2*c**2*s*u - a**2*c**2*u**2 - a**2*s*u - a**2*u**2 - u**4)"
+  },
+  "kerr": {
+    "K": "12*s**2*(-a*c + u)*(a*c + u)*(a**2*c**2 - 4*a*c*u + u**2)*(a**2*c**2 + 4*a*c*u + u**2)/(a**2*c**2 + u**2)**6",
+    "P": "24*a*c*s**2*u*(-3*a**2*c**2 + u**2)*(-a**2*c**2 + 3*u**2)/(a**2*c**2 + u**2)**6",
+    "Ric2": "0",
+    "R": "0"
+  },
+  "throat": {
+    "K": "(a**8*c**8*s**2 - 4*a**6*c**6*s*u**3 + 4*a**6*c**4*s*u**3 + 50*a**4*c**4*s**2*u**4 + 16*a**4*c**4*s*u**5 + 12*a**4*c**4*u**6 - 56*a**4*c**2*s*u**5 - 16*a**4*c**2*u**6 + 16*a**4*u**6 + 16*a**2*c**2*s**2*u**6 - 44*a**2*c**2*s*u**7 + 8*a**2*c**2*u**8 - 12*a**2*s*u**7 + 16*a**2*u**8 + 9*s**2*u**8 - 16*s*u**9 + 12*u**10)/(u**2*(a**2*c**2 + u**2)**6)",
+    "P": "0",
+    "Ric2": "(a**8*c**8*s**2 + 8*a**6*c**6*s**2*u**2 - 4*a**6*c**4*s*u**3 + 22*a**4*c**4*s**2*u**4 - 12*a**4*c**4*s*u**5 + 8*a**4*c**4*u**6 - 8*a**4*c**2*s*u**5 - 16*a**4*c**2*u**6 + 16*a**4*u**6 - 8*a**2*c**2*s*u**7 - 20*a**2*s*u**7 + 16*a**2*u**8 + 9*s**2*u**8 - 12*s*u**9 + 8*u**10)/(2*u**2*(a**2*c**2 + u**2)**6)",
+    "R": "(a**4*c**4*s + 2*a**2*c**2*s*u**2 + 2*a**2*c**2*u**3 - 4*a**2*u**3 + 3*s*u**4 - 2*u**5)/(u*(a**2*c**2 + u**2)**3)"
+  },
+  "horizon": {
+    "r_plus": "(s+sqrt(s\u00b2-4a\u00b2))/2 for s>0 and 2|a|\u2264s",
+    "ergosurface": "(s+sqrt(s\u00b2-4a\u00b2 chi\u00b2))/2",
+    "area": "4 pi s r_plus",
+    "omega": "a/(s r_plus)",
+    "irreducible_mass_squared": "s r_plus/4",
+    "entropy": "pi s r_plus in Planck units"
+  },
+  "compact_trees": {
+    "sixth_tree": {
+      "dag_size": 20,
+      "unfolded_gates": 40,
+      "residual": "1.666510961808712255932776129051380397960890913254663979720996591070931467388293523481e-111"
+    },
+    "horizon_tree": {
+      "dag_size": 16,
+      "unfolded_gates": 16,
+      "residual": "0.0"
+    }
+  },
+  "ricci_order": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "cones": {
+    "z": "a chi",
+    "K=0": "r=\u00b1z or r/z=\u00b1(2\u00b1sqrt(3))",
+    "P=0": "r z=0 or r\u00b2=3z\u00b2 or 3r\u00b2=z\u00b2"
+  },
+  "throat_coordinates": "d=(a chi/b)\u00b2, h=(a/b)\u00b2, m=s/b",
+  "relations": {
+    "kerr_norm": {
+      "coefficients": [
+        1,
+        1,
+        -144
+      ],
+      "samples": 12,
+      "column_scaled_singular_values": [
+        1.731034422496296,
+        0.05932813946952042,
+        2.0917438531601882e-16
+      ],
+      "columns": [
+        "K\u00b2",
+        "P\u00b2",
+        "s\u2074/\u03a3\u2076"
+      ]
+    },
+    "Ric2": {
+      "coefficients": [
+        1,
+        -1,
+        -1
+      ],
+      "samples": 12,
+      "column_scaled_singular_values": [
+        1.6666975205992782,
+        0.4712954220318918,
+        1.5393137670563412e-16
+      ],
+      "columns": [
+        "A\u00b2(Q-E)",
+        "C(R-B)\u00b2",
+        "DA(R-B)"
+      ],
+      "definitions": {
+        "A": "d**2 + 2*d + 3",
+        "B": "2*d - 4*h - 2",
+        "C": "d**4 + 8*d**3 + 22*d**2 + 9",
+        "D": "-4*d**2*h - 12*d**2 - 8*d*h - 8*d - 20*h - 12",
+        "E": "8*d**2 - 16*d*h + 16*h**2 + 16*h + 8"
+      },
+      "scale": "R=b\u00b2(1+d)\u00b3 scalarR; Q=2b\u2074(1+d)\u2076 Ric2"
+    },
+    "K": {
+      "coefficients": [
+        1,
+        -1,
+        -1
+      ],
+      "samples": 12,
+      "column_scaled_singular_values": [
+        1.6505124068564625,
+        0.5251750135077706,
+        1.0730560993963068e-16
+      ],
+      "columns": [
+        "A\u00b2(Q-E)",
+        "C(R-B)\u00b2",
+        "DA(R-B)"
+      ],
+      "definitions": {
+        "A": "d**2 + 2*d + 3",
+        "B": "2*d - 4*h - 2",
+        "C": "d**4 + 50*d**2 + 16*d + 9",
+        "D": "-4*d**3 + 4*d**2*h + 16*d**2 - 56*d*h - 44*d - 12*h - 16",
+        "E": "12*d**2 - 16*d*h + 8*d + 16*h**2 + 16*h + 12"
+      },
+      "scale": "R=b\u00b2(1+d)\u00b3 scalarR; Q=b\u2074(1+d)\u2076 K"
+    }
+  },
+  "precision_digits": 110,
+  "mpmath_residuals": {
+    "coordinate_R": "4.989796687509551624894594198727315056538980548020330001084043076382510346186193909709e-111",
+    "coordinate_Ric2": "4.158163906257959687412161832272762547115817123350275000903369230318758621821828258091e-111",
+    "coordinate_K": "1.496939006252865487468378259618194516961694164406099000325212922914753103855858172913e-110",
+    "coordinate_P": "1.663265562503183874964864732909105018846326849340110000361347692127503448728731303236e-110",
+    "ricci_0": "4.158163906257959687412161832272762547115817123350275000903369230318758621821828258091e-112",
+    "ricci_1": "0",
+    "ricci_2": "0",
+    "ricci_3": "8.836098300798164335750843893579620412621111387119334376919659614427362071371385048443e-112",
+    "ricci_4": "2.162245231254139037454324152781836524500224904142143000469751999765754483347350694207e-110",
+    "ricci_5": "1.406628883913825425507395369823520455391522511258335215149342872443767565038165340432e-111",
+    "ricci_6": "0",
+    "ricci_7": "4.5739802968837556561533780155000388018273988356853025009937061533506344840040110839e-111",
+    "ricci_8": "0",
+    "ricci_9": "1.663265562503183874964864732909105018846326849340110000361347692127503448728731303236e-111",
+    "norm": "6.653062250012735499859458931636420075385307397360440001445390768510013794914925212945e-111",
+    "weyl_sixth": "8.732144203141715343565539847772801348943215959035577501897075383669393105825839341991e-111",
+    "mass_inversion": "1.663265562503183874964864732909105018846326849340110000361347692127503448728731303236e-111",
+    "mass_free_Ric2": "1.596734940003056519966270143592740818092473775366505600346893784442403310779582051107e-109",
+    "mass_free_K": "1.064489960002037679977513429061827212061649183577670400231262522961602207186388034071e-109",
+    "throat_odd": "0",
+    "spherical_ricci": "9.979593375019103249789188397454630113077961096040660002168086152765020692372387819418e-111",
+    "spherical_K": "3.991837350007641299915675358981852045231184438416264000867234461106008276948955127767e-110",
+    "ergo_gap": "1.871173757816081859335472824522743146202117705507623750406516153643441379819822716141e-111",
+    "area": "5.322449800010188399887567145309136060308245917888352001156312614808011035931940170356e-110",
+    "entropy": "1.330612450002547099971891786327284015077061479472088000289078153702002758982985042589e-110",
+    "irreducible_mass_squared": "4.158163906257959687412161832272762547115817123350275000903369230318758621821828258091e-112",
+    "omega": "6.237245859386939531118242748409143820673725685025412501355053845478137932732742387136e-112"
+  },
+  "gpu": {
+    "outputs": [
+      "K",
+      "P",
+      "throat_R",
+      "throat_Ric2",
+      "throat_K",
+      "norm",
+      "omega"
+    ],
+    "inputs": [
+      "r (b at throat)",
+      "chi",
+      "a",
+      "s"
+    ],
+    "points": [
+      [
+        1.18,
+        0.53,
+        0.63,
+        0.87
+      ],
+      [
+        1.27,
+        0.57,
+        0.61,
+        0.92
+      ],
+      [
+        1.39,
+        0.62,
+        0.7,
+        0.96
+      ]
+    ],
+    "device": "AMD Radeon Graphics (RADV NAVI14)",
+    "backend": "vulkan",
+    "fp64": true,
+    "wavefronts": 196,
+    "individual": [
+      326,
+      278,
+      294,
+      715,
+      802,
+      163,
+      188
+    ],
+    "shared": 1807,
+    "separate": 2766,
+    "cpu_error": [
+      2.9977269810134335e-15,
+      1.77687021353351e-15,
+      8.338851574195615e-16,
+      1.3467794599617484e-15,
+      3.1445243616101606e-15,
+      1.158072708869188e-14,
+      2.498022554786061e-16
+    ],
+    "gpu_error": [
+      5.134854354587285e-15,
+      1.5099312225739775e-14,
+      2.9977431357533652e-15,
+      5.1108308087719764e-15,
+      1.2439006989266543e-14,
+      7.462166072787353e-14,
+      5.273569195654581e-16
+    ],
+    "gpu_cpu_error": [
+      8.132383655379272e-15,
+      1.4654943925052066e-14,
+      3.58046925441613e-15,
+      3.774758283725532e-15,
+      1.176836406102666e-14,
+      7.904787935331115e-14,
+      7.771561172376096e-16
+    ]
+  },
+  "lean": {
+    "holomorphic_sixth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "numerator_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "curvature_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "even_nodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "odd_nodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "static_tidal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "static_parity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "throat_mass_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "throat_ricci_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "throat_kretsch_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spherical_ricci": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spherical_kretsch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "throat_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reflection_throat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ergo_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ergo_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "horizon_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "horizon_area": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "irreducible_mass_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "horizon_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "horizon_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dragging_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dragging_horizon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sixth_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "horizon_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

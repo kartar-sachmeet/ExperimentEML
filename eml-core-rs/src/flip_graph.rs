@@ -53,7 +53,7 @@ fn walk(sym: bool, steps: usize, mut seed: u64) -> (usize, usize, usize, Scheme)
         // u*v*w + u*x*y = u*(v+x)*w + u*x*(y-w).
         let mut left = s[i];
         let mut right = s[j];
-        let sign = if rand(&mut seed) % 2 == 0 { 1 } else { -1 };
+        let sign = if rand(&mut seed).is_multiple_of(2) { 1 } else { -1 };
         for k in 0..9 {
             left[b][k] += sign * right[b][k];
             right[c][k] -= sign * left[c][k];
@@ -83,7 +83,7 @@ fn walk(sym: bool, steps: usize, mut seed: u64) -> (usize, usize, usize, Scheme)
             best.3 = s;
         }
         // Restart from incumbent to limit coefficient growth.
-        if rand(&mut seed) % 32 == 0 {
+        if rand(&mut seed).is_multiple_of(32) {
             s = best.3;
             rank = best.0;
         }

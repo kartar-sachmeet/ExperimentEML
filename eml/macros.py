@@ -22,14 +22,51 @@ def expansion(leaf_id: int) -> Node:
 
 
 def has_macro(t: Node) -> bool:
-    if isinstance(t, Leaf):
-        return t.id in MACRO_LEAVES
-    return has_macro(t.left) or has_macro(t.right)
+    """True if any leaf of ``t`` is a macro.  Iterative; shared subtrees once."""
+    seen: set[int] = set()
+    stack = [t]
+    while stack:
+        n = stack.pop()
+        if id(n) in seen:
+            continue
+        seen.add(id(n))
+        if isinstance(n, Leaf):
+            if n.id in MACRO_LEAVES:
+                return True
+        else:
+            stack.append(n.right)
+            stack.append(n.left)
+    return False
 
 
 def expand(t: Node) -> Node:
+    """Replace every macro leaf by its pure-EML expansion.
+
+    Iterative and memoized by object identity.  Subtrees without macros are
+    returned as the same objects, so ``expand(t) is t`` when ``t`` has none,
+    and sharing in the input is kept in the output.
+    """
     if isinstance(t, Leaf):
         return expansion(t.id) if t.id in MACRO_LEAVES else t
-    if not has_macro(t):
-        return t
-    return EML(expand(t.left), expand(t.right))
+    memo: dict[int, Node] = {}
+    stack = [t]
+    while stack:
+        n = stack[-1]
+        k = id(n)
+        if k in memo:
+            stack.pop()
+            continue
+        if isinstance(n, Leaf):
+            memo[k] = expansion(n.id) if n.id in MACRO_LEAVES else n
+            stack.pop()
+            continue
+        l, r = n.left, n.right
+        if id(l) not in memo:
+            stack.append(l)
+        elif id(r) not in memo:
+            stack.append(r)
+        else:
+            el, er = memo[id(l)], memo[id(r)]
+            memo[k] = n if (el is l and er is r) else EML(el, er)
+            stack.pop()
+    return memo[id(t)]

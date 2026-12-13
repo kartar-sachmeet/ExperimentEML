@@ -3,14 +3,17 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterator
+from typing import Iterable, Iterator
 
 from eml.canonical import canonical_of_cluster, deserialize, serialize
 from eml.cluster import EquivalenceClass
 from eml.godel import godel_encode
+from eml.macros import expand
 from eml.signature import Signature
 from eml.tree import Node, depth as tree_depth, node_count
 
@@ -53,6 +56,45 @@ CREATE TABLE IF NOT EXISTS schema_version (
 """
 
 
+# ---- token_id <-> decimal TEXT ----------------------------------------------
+#
+# token_id is stored as decimal TEXT (schema v2).  Gadget trees such as
+# ``compact.pi_compact_tree()`` have Gödel numbers of 382,421 digits, past
+# CPython's default 4,300-digit int<->str limit, so large values are converted
+# with the limit lifted for the duration of the call.
+
+_DIGIT_LIMIT_SAFE = 4000
+_BITS_SAFE = 13_000          # < 4000 * log2(10) ~ 13,288, so str() is always safe
+
+
+@contextmanager
+def _unlimited_int_digits():
+    get = getattr(sys, "get_int_max_str_digits", None)
+    if get is None:                       # Python < 3.11: no limit exists
+        yield
+        return
+    old = get()
+    sys.set_int_max_str_digits(0)
+    try:
+        yield
+    finally:
+        sys.set_int_max_str_digits(old)
+
+
+def _int_to_dec(n: int) -> str:
+    if n.bit_length() <= _BITS_SAFE:
+        return str(n)
+    with _unlimited_int_digits():
+        return str(n)
+
+
+def _dec_to_int(s: str) -> int:
+    if len(s) <= _DIGIT_LIMIT_SAFE:
+        return int(s)
+    with _unlimited_int_digits():
+        return int(s)
+
+
 def _signature_to_json(sig: Signature) -> str:
     return json.dumps([[r, i] for r, i in sig], separators=(",", ":"))
 
@@ -85,13 +127,19 @@ class Registry:
 
     # ---- writes -----------------------------------------------------------
 
-    def mint(
+    def _insert(
         self,
         cluster: EquivalenceClass,
         name: str | None,
         source_experiment: str,
-    ) -> Token:
-        canon = canonical_of_cluster(cluster.members)
+    ) -> int:
+        """INSERT one class (no commit); return its token_id.
+
+        Macro leaves are expanded first, so ``canonical_bytes``, ``depth`` and
+        ``node_count`` describe the same pure-EML tree that ``godel_encode``
+        numbers.
+        """
+        canon = canonical_of_cluster([expand(m) for m in cluster.members])
         canon_bytes = serialize(canon)
         token_id = godel_encode(canon)
         sig_json = _signature_to_json(cluster.signature)
@@ -108,14 +156,37 @@ class Registry:
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(token_id) DO NOTHING
             """,
-            (str(token_id), canon_bytes, sig_json, name, d, nc, cs, source_experiment, ts),
+            (_int_to_dec(token_id), canon_bytes, sig_json, name, d, nc, cs,
+             source_experiment, ts),
         )
+        return token_id
+
+    def mint(
+        self,
+        cluster: EquivalenceClass,
+        name: str | None,
+        source_experiment: str,
+    ) -> Token:
+        token_id = self._insert(cluster, name, source_experiment)
         self.conn.commit()
         return self.get(token_id)
 
+    def mint_many(
+        self,
+        items: Iterable[tuple[EquivalenceClass, str | None, str]],
+    ) -> list[Token]:
+        """Mint ``(cluster, name, source_experiment)`` items in one transaction.
+
+        Same per-item semantics as ``mint`` (an existing token_id is kept and
+        returned unchanged); all inserts commit together or not at all.
+        """
+        with self.conn:
+            ids = [self._insert(c, name, src) for c, name, src in items]
+        return [self.get(t) for t in ids]
+
     def set_name(self, token_id: int, name: str) -> None:
         self.conn.execute(
-            "UPDATE tokens SET name = ? WHERE token_id = ?", (name, str(token_id))
+            "UPDATE tokens SET name = ? WHERE token_id = ?", (name, _int_to_dec(token_id))
         )
         self.conn.commit()
 
@@ -123,14 +194,15 @@ class Registry:
 
     def get(self, token_id: int) -> Token:
         row = self.conn.execute(
-            "SELECT * FROM tokens WHERE token_id = ?", (str(token_id),)
+            "SELECT * FROM tokens WHERE token_id = ?", (_int_to_dec(token_id),)
         ).fetchone()
         if row is None:
             raise KeyError(f"no token with id {token_id}")
         return self._row_to_token(row)
 
     def lookup_by_tree(self, tree: Node) -> Token | None:
-        canon_bytes = serialize(tree)
+        """Token whose canonical tree is ``tree`` (macro or expanded form)."""
+        canon_bytes = serialize(expand(tree))
         row = self.conn.execute(
             "SELECT * FROM tokens WHERE canonical_bytes = ?", (canon_bytes,)
         ).fetchone()
@@ -150,7 +222,11 @@ class Registry:
         return self._row_to_token(row) if row else None
 
     def all_tokens(self) -> Iterator[Token]:
-        for row in self.conn.execute("SELECT * FROM tokens ORDER BY token_id"):
+        # token_id is decimal TEXT with no leading zeros: numeric order is
+        # (length, text).
+        for row in self.conn.execute(
+            "SELECT * FROM tokens ORDER BY length(token_id), token_id"
+        ):
             yield self._row_to_token(row)
 
     def stats(self) -> dict:
@@ -158,8 +234,11 @@ class Registry:
         n_named = self.conn.execute(
             "SELECT COUNT(*) FROM tokens WHERE name IS NOT NULL"
         ).fetchone()[0]
-        ids = [int(r[0]) for r in self.conn.execute("SELECT token_id FROM tokens")]
-        max_id = max(ids) if ids else None
+        row = self.conn.execute(
+            "SELECT token_id FROM tokens "
+            "ORDER BY length(token_id) DESC, token_id DESC LIMIT 1"
+        ).fetchone()
+        max_id = _dec_to_int(row[0]) if row else None
         depth_dist = dict(
             self.conn.execute(
                 "SELECT depth, COUNT(*) FROM tokens GROUP BY depth ORDER BY depth"
@@ -193,7 +272,7 @@ class Registry:
             d, nc, cs, src, created,
         ) = row
         return Token(
-            token_id=int(token_id),
+            token_id=_dec_to_int(token_id),
             canonical_tree=deserialize(canon_bytes),
             signature=_signature_from_json(sig_json),
             name=name,

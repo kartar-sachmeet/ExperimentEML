@@ -9,7 +9,7 @@ from typing import Mapping
 
 from eml.tree import EML, Leaf, Node
 
-EVALUABLE_LEAVES: set[int] = {0, 1, 2, 3}
+EVALUABLE_LEAVES: set[int] = {0, 1, 2, 3, 8}
 
 
 def eval_tree(node: Node, env: Mapping[str, complex]) -> complex:
@@ -22,6 +22,8 @@ def eval_tree(node: Node, env: Mapping[str, complex]) -> complex:
             return complex(env["y"])
         if node.id == 3:
             return complex(env["z"])
+        if node.id == 8:
+            return complex(0, 1)
         raise ValueError(
             f"Leaf id {node.id} is a structural marker and is not numerically evaluable"
         )

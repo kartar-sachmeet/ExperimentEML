@@ -127,7 +127,7 @@ pub unsafe extern "C" fn eml_eval_alpha_batch(
         return -1;
     }
     let codes = std::slice::from_raw_parts(codes, k * WIDTH);
-    if !codes.chunks_exact(WIDTH).all(valid) {
+    if !codes.as_chunks::<WIDTH>().0.iter().all(|code| valid(code)) {
         return -2;
     }
     let x = std::slice::from_raw_parts(x, n * 7);
@@ -146,7 +146,7 @@ pub unsafe extern "C" fn eml_eval_alpha_batch(
     std::thread::scope(|scope| {
         for (rows, formulas) in out.chunks_mut(chunk).zip(codes.chunks(chunk * WIDTH)) {
             scope.spawn(move || {
-                for (row, formula) in rows.iter_mut().zip(formulas.chunks_exact(WIDTH)) {
+                for (row, formula) in rows.iter_mut().zip(formulas.as_chunks::<WIDTH>().0.iter()) {
                     *row = score(formula, x, y, cost, exit_cost);
                 }
             });

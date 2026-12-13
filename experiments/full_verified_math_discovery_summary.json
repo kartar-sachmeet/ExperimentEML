@@ -1,0 +1,3185 @@
+{
+  "native_decks": {
+    "onexyz": {
+      "candidates": 15764,
+      "bad": 1940,
+      "ambiguous": 0,
+      "cards": 13693,
+      "blob_bytes": 120181,
+      "semantic_classes": 30733,
+      "fingerprint_pairs": 17905
+    },
+    "onexyi": {
+      "candidates": 15764,
+      "bad": 800,
+      "ambiguous": 8,
+      "cards": 14832,
+      "blob_bytes": 1357736,
+      "semantic_classes": 28595,
+      "fingerprint_pairs": 17925
+    }
+  },
+  "seed_rules": [
+    "exponential retract",
+    "base exponential retract",
+    "base normalization",
+    "left strictification of log-exp"
+  ],
+  "categories": {
+    "three_log": 4,
+    "three_variable": 12,
+    "winding": 3,
+    "negated": 5,
+    "phase_i": 6
+  },
+  "exclusions": {
+    "undefined_heldout": 17,
+    "rule1": 8,
+    "kernel": 3
+  },
+  "rule4_target_controls": {
+    "erf": "IMPOSSIBLE_INFINITE_SIZE",
+    "gamma": "IMPOSSIBLE_INFINITE_SIZE",
+    "bessel_J0": "IMPOSSIBLE_INFINITE_SIZE"
+  },
+  "laws": [
+    {
+      "category": "three_log",
+      "lhs": [
+        "h",
+        [
+          "h",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ],
+        [
+          "y"
+        ]
+      ],
+      "rhs": [
+        "h",
+        [
+          "h",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "equation": "((x - Log(z)) - Log(y)) = ((x - Log(y)) - Log(z))",
+      "theorem": "EML.DiscoveredMathRun.three_log_01",
+      "dag_godel_ids": [
+        "2288869340220293",
+        "2288868267002694"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 8,
+        "rhs_dag_size": 8,
+        "lhs_tree_size": 8,
+        "rhs_tree_size": 8,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 9.449650255111442e-52,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 2.220446049250313e-15,
+        "dual_nilpotent_jet": 2.220446049250313e-15,
+        "matrix_2x2_noncomm": 3.072527575824585e-15,
+        "tropical_dequant_limit": 5.551115123125783e-16,
+        "padic_rescaled": 3623287.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.843724279454923e-15,
+          "commuting_frobenius": 2.482534153247273e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 3.072527575824585e-15,
+          "commuting_frobenius": 2.220446049250313e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 1.9004139904494584e-15,
+          "commuting_frobenius": 0.0
+        }
+      ],
+      "padic_status": "residue_mismatch",
+      "matrix_domain_proof": "On the common domain of the principal matrix logarithms, exp(Log(A))=A. A scalar multiple of the identity commutes with every matrix, so exponentiating the generated logTree(A) likewise recovers A. Each H(U,V) therefore equals U-Log(V). Expanding the indicated H nodes gives identical signed sums of matrix terms on the two sides by commutativity of matrix addition.",
+      "decompiled": {
+        "lhs_gadget": "x - Log(y) - Log(z)",
+        "rhs_gadget": "x - Log(y) - Log(z)",
+        "common_human_math": "x - ln(y) - ln(z)",
+        "common_latex": "x - \\log{\\left(y \\right)} - \\log{\\left(z \\right)}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x - ln(y) - ln(z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": false,
+        "governance_reason": "no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_log",
+      "lhs": [
+        "a",
+        [
+          "h",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "rhs": [
+        "a",
+        [
+          "x"
+        ],
+        [
+          "h",
+          [
+            "z"
+          ],
+          [
+            "y"
+          ]
+        ]
+      ],
+      "equation": "((x - Log(y)) + z) = (x + (z - Log(y)))",
+      "theorem": "EML.DiscoveredMathRun.three_log_02",
+      "dag_godel_ids": [
+        "1327306741640797889101997543863869397892051517797569413176233121418678172041159091886986055",
+        "790227830203517779755226284316973090997007290163620856919586600524055883223473990072982855"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 34,
+        "rhs_dag_size": 34,
+        "lhs_tree_size": 45,
+        "rhs_tree_size": 41,
+        "compression_ratio": 1.2647058823529411,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 5.221713989930204e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.119291619286993e-15,
+        "dual_nilpotent_jet": 9.314771176605063e-14,
+        "matrix_2x2_noncomm": 0.005722548968209531,
+        "tropical_dequant_limit": 1.3322676295501878e-15,
+        "padic_rescaled": null
+      },
+      "matrix_class": "commutator_sensitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 0.0018645498546849542,
+          "commuting_frobenius": 1.2560739669470201e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 0.002821785663852787,
+          "commuting_frobenius": 0.0
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 0.005722548968209531,
+          "commuting_frobenius": 1.3322676295501878e-15
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x + z - Log(y)",
+        "rhs_gadget": "x + z - Log(y)",
+        "common_human_math": "x + z - ln(y)",
+        "common_latex": "x + z - \\log{\\left(y \\right)}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x + z - ln(y) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": false
+      }
+    },
+    {
+      "category": "three_log",
+      "lhs": [
+        "h",
+        [
+          "g",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ],
+        [
+          "y"
+        ]
+      ],
+      "rhs": [
+        "h",
+        [
+          "g",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "equation": "((exp(x) - Log(z)) - Log(y)) = ((exp(x) - Log(y)) - Log(z))",
+      "theorem": "EML.DiscoveredMathRun.three_log_03",
+      "dag_godel_ids": [
+        "1631237390",
+        "1490102991"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 5,
+        "rhs_dag_size": 5,
+        "lhs_tree_size": 5,
+        "rhs_tree_size": 5,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 7.268390868536123e-52,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.944109290391274e-15,
+        "dual_nilpotent_jet": 2.0097183471152322e-14,
+        "matrix_2x2_noncomm": 4.9511381810210934e-15,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": 5860461.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 2.109420330557062e-15,
+          "commuting_frobenius": 0.0
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 1.4272842910316713e-15,
+          "commuting_frobenius": 0.0
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 4.9511381810210934e-15,
+          "commuting_frobenius": 4.440892098500626e-16
+        }
+      ],
+      "padic_status": "residue_mismatch",
+      "decompiled": {
+        "lhs_gadget": "exp(x) - Log(y) - Log(z)",
+        "rhs_gadget": "exp(x) - Log(y) - Log(z)",
+        "common_human_math": "exp(x) - ln(y) - ln(z)",
+        "common_latex": "e^{x} - \\log{\\left(y \\right)} - \\log{\\left(z \\right)}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to exp(x) - ln(y) - ln(z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": false,
+        "governance_reason": "no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_log",
+      "lhs": [
+        "a",
+        [
+          "y"
+        ],
+        [
+          "h",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "rhs": [
+        "a",
+        [
+          "x"
+        ],
+        [
+          "h",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "(y + (x - Log(z))) = (x + (y - Log(z)))",
+      "theorem": "EML.DiscoveredMathRun.three_log_04",
+      "dag_godel_ids": [
+        "1478589685944269989762881472136993727832052283603987861407706240091955384488369990072982855",
+        "790227825326168436619615440830526099914501616110553773956312124458675877646769990072982855"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 34,
+        "rhs_dag_size": 34,
+        "lhs_tree_size": 41,
+        "rhs_tree_size": 41,
+        "compression_ratio": 1.2058823529411764,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.1958471788226603e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.354337211075899e-15,
+        "dual_nilpotent_jet": 7.354337211075899e-15,
+        "matrix_2x2_noncomm": 0.0019881685138766728,
+        "tropical_dequant_limit": 3.3306690738754696e-15,
+        "padic_rescaled": null
+      },
+      "matrix_class": "commutator_sensitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 0.0019881685138766728,
+          "commuting_frobenius": 8.881784197001252e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 0.0011007304692202992,
+          "commuting_frobenius": 0.0
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 0.0017665352942489634,
+          "commuting_frobenius": 4.440892098500626e-16
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x + y - Log(z)",
+        "rhs_gadget": "x + y - Log(z)",
+        "common_human_math": "x + y - ln(z)",
+        "common_latex": "x + y - \\log{\\left(z \\right)}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x + y - ln(z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": false
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "m",
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "x"
+        ],
+        [
+          "d",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x / y) * z) = (x / (y / z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_01",
+      "dag_godel_ids": [
+        "917214250817152674435911993048838899",
+        "1328314569179837907070075092408883389"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 16,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 16,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 8.514960820136165e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 2.1316282072803006e-14,
+        "dual_nilpotent_jet": 8.526512829121202e-14,
+        "matrix_2x2_noncomm": 1.1002972174028907e-14,
+        "tropical_dequant_limit": 7.771561172376096e-16,
+        "padic_rescaled": null
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 5.301587627486375e-15,
+          "commuting_frobenius": 5.551115123125783e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 7.248595029204228e-15,
+          "commuting_frobenius": 7.021666937153402e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 1.1002972174028907e-14,
+          "commuting_frobenius": 7.447602459741819e-16
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x*z/y",
+        "rhs_gadget": "x*z/y",
+        "common_human_math": "x*z/y",
+        "common_latex": "\\frac{x z}{y}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x*z/y globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "m",
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ],
+        [
+          "y"
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "x"
+        ],
+        [
+          "d",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x / z) * y) = (x * (y / z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_02",
+      "dag_godel_ids": [
+        "1328314566267009316380231681639927023",
+        "506113938712258861596692954069280755"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 16,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 16,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.4322525997077713e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.1006651902636034e-14,
+        "dual_nilpotent_jet": 1.1006651902636034e-14,
+        "matrix_2x2_noncomm": 4.825861698632076e-15,
+        "tropical_dequant_limit": 2.886579864025407e-15,
+        "padic_rescaled": 4636800.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 2.2387411775836725e-15,
+          "commuting_frobenius": 3.3306690738754696e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 4.825861698632076e-15,
+          "commuting_frobenius": 1.4895204919483639e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 2.610678365804848e-15,
+          "commuting_frobenius": 0.0
+        }
+      ],
+      "padic_status": "residue_mismatch",
+      "decompiled": {
+        "lhs_gadget": "x*y/z",
+        "rhs_gadget": "x*y/z",
+        "common_human_math": "x*y/z",
+        "common_latex": "\\frac{x y}{z}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x*y/z globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "a",
+        [
+          "a",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ],
+        [
+          "y"
+        ]
+      ],
+      "rhs": [
+        "a",
+        [
+          "x"
+        ],
+        [
+          "a",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x + z) + y) = (x + (y + z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_03",
+      "dag_godel_ids": [
+        "13348183779413256870838049877290716426066039483774842372430208150942248109299985614586215570992034274420607374609530130801389773938738695862768587223891",
+        "13348183695588313372735615935922562000168638511888562639451263005150561476199318519317598278495112777916798267117109284806289145758378368717768598743315"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 52,
+        "rhs_dag_size": 52,
+        "lhs_tree_size": 111,
+        "rhs_tree_size": 74,
+        "compression_ratio": 1.7788461538461537,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.4091975523720138e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 6.0645932720149176e-15,
+        "dual_nilpotent_jet": 6.0645932720149176e-15,
+        "matrix_2x2_noncomm": 0.0015928299970998003,
+        "tropical_dequant_limit": 2.6645352591003757e-15,
+        "padic_rescaled": null
+      },
+      "matrix_class": "commutator_sensitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 0.0011899170429906585,
+          "commuting_frobenius": 4.440892098500626e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 0.001268341467191992,
+          "commuting_frobenius": 8.881784197001252e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 0.0015928299970998003,
+          "commuting_frobenius": 8.881784197001252e-16
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x + y + z",
+        "rhs_gadget": "x + y + z",
+        "common_human_math": "x + y + z",
+        "common_latex": "x + y + z",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x + y + z globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": false
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "d",
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "x"
+        ],
+        [
+          "d",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x * y) / z) = (x * (y / z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_04",
+      "dag_godel_ids": [
+        "1328314563786315330505837881728204053",
+        "506113938712258861596692954069280755"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 16,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 16,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 4.2066629832704705e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": true
+      },
+      "max_defects": {
+        "complex_principal": 5.4930801582266845e-15,
+        "dual_nilpotent_jet": 5.4930801582266845e-15,
+        "matrix_2x2_noncomm": 4.344235405504136e-15,
+        "tropical_dequant_limit": 2.6645352591003757e-15,
+        "padic_rescaled": 0.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.7493220373703764e-15,
+          "commuting_frobenius": 0.0
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 2.687080972264189e-15,
+          "commuting_frobenius": 4.440892098500626e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 4.344235405504136e-15,
+          "commuting_frobenius": 4.440892098500626e-16
+        }
+      ],
+      "padic_status": "passed",
+      "decompiled": {
+        "lhs_gadget": "x*y/z",
+        "rhs_gadget": "x*y/z",
+        "common_human_math": "x*y/z",
+        "common_latex": "\\frac{x y}{z}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x*y/z globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "d",
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "x"
+        ],
+        [
+          "m",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x / y) / z) = (x / (y * z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_05",
+      "dag_godel_ids": [
+        "1328314566699143553268803041636597653",
+        "917214641122641513055159492106803389"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 16,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 16,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.1165251297017247e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 6.930909284789677e-15,
+        "dual_nilpotent_jet": 1.9076132201879636e-14,
+        "matrix_2x2_noncomm": 5.60772172314966e-15,
+        "tropical_dequant_limit": 4.336808689942018e-19,
+        "padic_rescaled": 8110625.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 4.286832194836752e-15,
+          "commuting_frobenius": 4.710277376051325e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 4.492052198855181e-15,
+          "commuting_frobenius": 4.002966042486721e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 5.60772172314966e-15,
+          "commuting_frobenius": 4.002966042486721e-16
+        }
+      ],
+      "padic_status": "residue_mismatch",
+      "decompiled": {
+        "lhs_gadget": "x/(y*z)",
+        "rhs_gadget": "x/(y*z)",
+        "common_human_math": "x/(y*z)",
+        "common_latex": "\\frac{x}{y z}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x/(y*z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "r",
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "d",
+            [
+              "y"
+            ],
+            [
+              "z"
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "y"
+        ],
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "(1/(x / (y / z))) = (y / (x * z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_06",
+      "dag_godel_ids": [
+        "132117181480783958470076627555065897301164982571458258349665",
+        "506114325672784871110839803515715265"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 24,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 24,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 3.290459945919603e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 2.4868995751603507e-14,
+        "dual_nilpotent_jet": 8.171241461241152e-14,
+        "matrix_2x2_noncomm": 1.180065070609321e-14,
+        "tropical_dequant_limit": 1.5178830414797062e-18,
+        "padic_rescaled": null
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.0308402857709143e-14,
+          "commuting_frobenius": 5.551115123125783e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 1.180065070609321e-14,
+          "commuting_frobenius": 3.3306690738754696e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 8.522814146423533e-15,
+          "commuting_frobenius": 9.42055475210265e-16
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "y/(x*z)",
+        "rhs_gadget": "y/(x*z)",
+        "common_human_math": "y/(x*z)",
+        "common_latex": "\\frac{y}{x z}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to y/(x*z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "r",
+        [
+          "d",
+          [
+            "z"
+          ],
+          [
+            "m",
+            [
+              "x"
+            ],
+            [
+              "y"
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "x"
+        ],
+        [
+          "d",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "(1/(z / (x * y))) = (x * (y / z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_07",
+      "dag_godel_ids": [
+        "48934621235703610905807303868999841214195399783589586349665",
+        "506113938712258861596692954069280755"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 24,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 24,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.4091975523720138e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.9860273225978185e-14,
+        "dual_nilpotent_jet": 3.0664673470028113e-14,
+        "matrix_2x2_noncomm": 8.91214516080694e-15,
+        "tropical_dequant_limit": 2.886579864025407e-15,
+        "padic_rescaled": null
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.5184595060576654e-15,
+          "commuting_frobenius": 1.3322676295501878e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 8.91214516080694e-15,
+          "commuting_frobenius": 2.2452871135843694e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 8.544814106889886e-15,
+          "commuting_frobenius": 1.2008898127460164e-15
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x*y/z",
+        "rhs_gadget": "x*y/z",
+        "common_human_math": "x*y/z",
+        "common_latex": "\\frac{x y}{z}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x*y/z globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "d",
+        [
+          "r",
+          [
+            "y"
+          ]
+        ],
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "rhs": [
+        "r",
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "m",
+            [
+              "y"
+            ],
+            [
+              "z"
+            ]
+          ]
+        ]
+      ],
+      "equation": "((1/y) / (x * z)) = (1/(x * (y * z)))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_08",
+      "dag_godel_ids": [
+        "48934621530396468009275345967310486096599846407832765686525",
+        "48934582086643054420252139584791196352420508019868882349665"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 24,
+        "rhs_dag_size": 24,
+        "lhs_tree_size": 24,
+        "rhs_tree_size": 24,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 3.2272580191956644e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.3322676295501878e-15,
+        "dual_nilpotent_jet": 6.217248937900877e-15,
+        "matrix_2x2_noncomm": 7.701006664217946e-15,
+        "tropical_dequant_limit": 3.8116482626443515e-21,
+        "padic_rescaled": null
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 7.701006664217946e-15,
+          "commuting_frobenius": 0.0
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 4.273771244132779e-15,
+          "commuting_frobenius": 1.1102230246251565e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 2.159978945122623e-15,
+          "commuting_frobenius": 4.742874840267547e-16
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "1/(x*y*z)",
+        "rhs_gadget": "1/(x*y*z)",
+        "common_human_math": "1/(x*y*z)",
+        "common_latex": "\\frac{1}{x y z}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to 1/(x*y*z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "a",
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "x"
+        ],
+        [
+          "a",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x * y) + (x * z)) = (x * (y + z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_09",
+      "dag_godel_ids": [
+        "258677755481044082946793255172285648507770511588305929834867223440626454875936745628140999782685153068069134204979591",
+        "10047584039316343081695359651841744340273378205470605215242054251092146819073660499720215656082097496311"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 42,
+        "rhs_dag_size": 38,
+        "lhs_tree_size": 61,
+        "rhs_tree_size": 45,
+        "compression_ratio": 1.325,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.3205207564969497e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 2.8090178362682515e-14,
+        "dual_nilpotent_jet": 2.8090178362682515e-14,
+        "matrix_2x2_noncomm": 6.689433615408706e-15,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 6.417608279905288e-15,
+          "commuting_frobenius": 1.1102230246251565e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 6.689433615408706e-15,
+          "commuting_frobenius": 8.881784197001252e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 4.631117868887587e-15,
+          "commuting_frobenius": 8.881784197001252e-16
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x*y + x*z",
+        "rhs_gadget": "x*(y + z)",
+        "common_human_math": "x*(y + z)",
+        "common_latex": "x \\left(y + z\\right)",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x*(y + z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "a",
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "d",
+          [
+            "z"
+          ],
+          [
+            "y"
+          ]
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "a",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ],
+        [
+          "y"
+        ]
+      ],
+      "equation": "((x / y) + (z / y)) = ((x + z) / y)",
+      "theorem": "EML.DiscoveredMathRun.three_variable_10",
+      "dag_godel_ids": [
+        "486275670969155994057146380668938680357320654874058163750804055338613279677207256973693580621841937105957134204979591",
+        "18849610550073001201967234257222162105370512493354981843369129664342897457269781945055255652733143821211"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 42,
+        "rhs_dag_size": 38,
+        "lhs_tree_size": 61,
+        "rhs_tree_size": 45,
+        "compression_ratio": 1.325,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 5.645802300211793e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.105427357601002e-15,
+        "dual_nilpotent_jet": 7.105427357601002e-14,
+        "matrix_2x2_noncomm": 6.610858703449001e-15,
+        "tropical_dequant_limit": 2.0816681711721685e-17,
+        "padic_rescaled": null
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 6.610858703449001e-15,
+          "commuting_frobenius": 8.881784197001252e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 5.676787148938326e-15,
+          "commuting_frobenius": 1.4895204919483639e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 3.8889676003148196e-15,
+          "commuting_frobenius": 1.1102230246251565e-15
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x/y + z/y",
+        "rhs_gadget": "(x + z)/y",
+        "common_human_math": "(x + z)/y",
+        "common_latex": "\\frac{x + z}{y}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to (x + z)/y globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "m",
+        [
+          "d",
+          [
+            "z"
+          ],
+          [
+            "x"
+          ]
+        ],
+        [
+          "y"
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "y"
+        ],
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((z / x) * y) = (y / (x / z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_11",
+      "dag_godel_ids": [
+        "506113941192953213871279211808247023",
+        "1328314566267009316380231638733635265"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 16,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 16,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.0045735325691467e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.0658141036401503e-14,
+        "dual_nilpotent_jet": 1.2080532582046505e-14,
+        "matrix_2x2_noncomm": 1.610547757657278e-14,
+        "tropical_dequant_limit": 8.881784197001252e-16,
+        "padic_rescaled": 7283225.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.170081659189786e-14,
+          "commuting_frobenius": 2.1065000811460206e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 1.610547757657278e-14,
+          "commuting_frobenius": 2.8435583831733384e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 7.280696650777527e-15,
+          "commuting_frobenius": 1.897149936107019e-15
+        }
+      ],
+      "padic_status": "residue_mismatch",
+      "decompiled": {
+        "lhs_gadget": "y*z/x",
+        "rhs_gadget": "y*z/x",
+        "common_human_math": "y*z/x",
+        "common_latex": "\\frac{y z}{x}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to y*z/x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "three_variable",
+      "lhs": [
+        "m",
+        [
+          "m",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ],
+        [
+          "z"
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "x"
+        ],
+        [
+          "m",
+          [
+            "y"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "equation": "((x * y) * z) = (x * (y * z))",
+      "theorem": "EML.DiscoveredMathRun.three_variable_12",
+      "dag_godel_ids": [
+        "506114322759956280420996392746758899",
+        "506113935799430638833727794160887155"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 16,
+        "rhs_dag_size": 16,
+        "lhs_tree_size": 16,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 8.997574792532277e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.1368683772161603e-13,
+        "dual_nilpotent_jet": 1.1368683772161603e-13,
+        "matrix_2x2_noncomm": 1.3586803954955654e-14,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": 7184700.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.3586803954955654e-14,
+          "commuting_frobenius": 1.3322676295501878e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 6.9774083859191304e-15,
+          "commuting_frobenius": 9.930136612989092e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 1.277171540745891e-14,
+          "commuting_frobenius": 4.440892098500626e-16
+        }
+      ],
+      "padic_status": "residue_mismatch",
+      "decompiled": {
+        "lhs_gadget": "x*y*z",
+        "rhs_gadget": "x*y*z",
+        "common_human_math": "x*y*z",
+        "common_latex": "x y z",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to x*y*z globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "winding",
+      "lhs": [
+        "r",
+        [
+          "p",
+          [
+            "s",
+            [
+              "one"
+            ],
+            [
+              "x"
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "p",
+        [
+          "s",
+          [
+            "x"
+          ],
+          [
+            "one"
+          ]
+        ]
+      ],
+      "equation": "(1/exp((1 - Log(exp(x))))) = exp((x - Log(exp(1))))",
+      "theorem": "EML.DiscoveredMathRun.winding_01",
+      "dag_godel_ids": [
+        "9719793676415011577549841",
+        "54175612655"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 12,
+        "rhs_dag_size": 6,
+        "lhs_tree_size": 14,
+        "rhs_tree_size": 6,
+        "compression_ratio": 1.1111111111111112,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.494120894907167e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": true,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": true
+      },
+      "max_defects": {
+        "complex_principal": 3.056159864571351e-14,
+        "dual_nilpotent_jet": 3.1627134359917004e-14,
+        "matrix_2x2_noncomm": 6.140760371413651e-15,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": 0.0
+      },
+      "matrix_class": "matrix_surviving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": 1.2025125157330157e-15,
+          "commuting_frobenius": 2.220446049250313e-16
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": 6.140760371413651e-15,
+          "commuting_frobenius": 4.577566798522237e-16
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": 9.992007221626409e-16,
+          "commuting_frobenius": 1.336885555457667e-15
+        }
+      ],
+      "padic_status": "passed",
+      "decompiled": {
+        "lhs_gadget": "exp(x - 1)",
+        "rhs_gadget": "exp(x - 1)",
+        "common_human_math": "exp(x - 1)",
+        "common_latex": "e^{x - 1}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to exp(x - 1) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": true
+      }
+    },
+    {
+      "category": "winding",
+      "lhs": [
+        "p",
+        [
+          "a",
+          [
+            "x"
+          ],
+          [
+            "s",
+            [
+              "z"
+            ],
+            [
+              "x"
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "p",
+        [
+          "z"
+        ]
+      ],
+      "equation": "exp((x + (z - Log(exp(x))))) = exp(z)",
+      "theorem": "EML.DiscoveredMathRun.winding_02",
+      "dag_godel_ids": [
+        "2569659453345567063074766105112842830852596680034722371120236035259027171172079920597097166218240",
+        "32"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 36,
+        "rhs_dag_size": 1,
+        "lhs_tree_size": 43,
+        "rhs_tree_size": 1,
+        "compression_ratio": 1.1891891891891893,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 9.118515744914656e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.663250552189936e-13,
+        "dual_nilpotent_jet": 7.733912721651323e-13,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "exp(z)",
+        "rhs_gadget": "exp(z)",
+        "common_human_math": "exp(z)",
+        "common_latex": "e^{z}",
+        "recognized_function": "exp(z)",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: exp(z)] Global conjugate-gadget commutation/swap: both circuits collapse to exp(z) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "winding",
+      "lhs": [
+        "r",
+        [
+          "d",
+          [
+            "s",
+            [
+              "x"
+            ],
+            [
+              "y"
+            ]
+          ],
+          [
+            "y"
+          ]
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "y"
+        ],
+        [
+          "s",
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ]
+      ],
+      "equation": "(1/((x - Log(exp(y))) / y)) = (y / (x - Log(exp(y))))",
+      "theorem": "EML.DiscoveredMathRun.winding_03",
+      "dag_godel_ids": [
+        "125316467164760302482525612803140923167627129548028",
+        "7465539105406093907147887236"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 21,
+        "rhs_dag_size": 13,
+        "lhs_tree_size": 21,
+        "rhs_tree_size": 13,
+        "compression_ratio": 1.0,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 6.850581392857667e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.842320109997861e-14,
+        "dual_nilpotent_jet": 1.4210854715202004e-14,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "y/(x - y)",
+        "rhs_gadget": "y/(x - y)",
+        "common_human_math": "y/(x - y)",
+        "common_latex": "\\frac{y}{x - y}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to y/(x - y) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "negated",
+      "lhs": [
+        "r",
+        [
+          "k",
+          [
+            "r",
+            [
+              "x"
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "k",
+        [
+          "x"
+        ]
+      ],
+      "equation": "(1/(-(1/x))) = (-x)",
+      "theorem": "EML.DiscoveredMathRun.negated_01",
+      "dag_godel_ids": [
+        "8331971061315555905076592064441760599411494798742270379717246159130",
+        "180698296667140812816272959338518"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 27,
+        "rhs_dag_size": 15,
+        "lhs_tree_size": 32,
+        "rhs_tree_size": 16,
+        "compression_ratio": 1.1428571428571428,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 6.629914808304864e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.1849778104645678e-14,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "-x",
+        "rhs_gadget": "-x",
+        "common_human_math": "-x",
+        "common_latex": "-x",
+        "recognized_function": "-x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: -x] Global conjugate-gadget commutation/swap: both circuits collapse to -x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "negated",
+      "lhs": [
+        "k",
+        [
+          "k",
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "x"
+      ],
+      "equation": "(-(-x)) = x",
+      "theorem": "EML.DiscoveredMathRun.negated_02",
+      "dag_godel_ids": [
+        "19490355100976242611761793017861501485517330",
+        "1"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 19,
+        "rhs_dag_size": 0,
+        "lhs_tree_size": 32,
+        "rhs_tree_size": 0,
+        "compression_ratio": 1.6842105263157894,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 6.859038596567008e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.3880896084195433e-14,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x",
+        "rhs_gadget": "x",
+        "common_human_math": "x",
+        "common_latex": "x",
+        "recognized_function": "x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: x] Global conjugate-gadget commutation/swap: both circuits collapse to x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": false,
+        "governance_reason": "no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "negated",
+      "lhs": [
+        "a",
+        [
+          "n",
+          [
+            "x"
+          ]
+        ],
+        [
+          "n",
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "h",
+        [
+          "n",
+          [
+            "x"
+          ]
+        ],
+        [
+          "x"
+        ]
+      ],
+      "equation": "((-Log(x)) + (-Log(x))) = ((-Log(x)) - Log(x))",
+      "theorem": "EML.DiscoveredMathRun.negated_03",
+      "dag_godel_ids": [
+        "194221004029766824842034380489591843060597154438567649282900191147492572260941190",
+        "32982471801937034874811"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 31,
+        "rhs_dag_size": 11,
+        "lhs_tree_size": 58,
+        "rhs_tree_size": 11,
+        "compression_ratio": 1.6428571428571428,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 4.3375930406215287e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 4.528839093602941e-15,
+        "dual_nilpotent_jet": 4.528839093602941e-15,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "-2*Log(x)",
+        "rhs_gadget": "-2*Log(x)",
+        "common_human_math": "-2*ln(x)",
+        "common_latex": "- 2 \\log{\\left(x \\right)}",
+        "recognized_function": null,
+        "mechanism": "conjugate_base_normalization",
+        "plain_english": "Global conjugate base-invariance: both circuits compute -2*ln(x) anywhere in C (off zero log arguments) by switching the hidden exp-log detour base.",
+        "is_substitution_or_whiskered": false,
+        "governance_reason": "no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "negated",
+      "lhs": [
+        "m",
+        [
+          "k",
+          [
+            "x"
+          ]
+        ],
+        [
+          "k",
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "x"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "equation": "((-x) * (-x)) = (x * x)",
+      "theorem": "EML.DiscoveredMathRun.negated_04",
+      "dag_godel_ids": [
+        "7408731920010097525589441330899100969032968771239833326",
+        "1468178604318891"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 23,
+        "rhs_dag_size": 8,
+        "lhs_tree_size": 40,
+        "rhs_tree_size": 8,
+        "compression_ratio": 1.5483870967741935,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.0482185823436428e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 6.104571169430381e-14,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "x^2",
+        "rhs_gadget": "x^2",
+        "common_human_math": "x^2",
+        "common_latex": "x^2",
+        "recognized_function": "x^2",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: x^2] Global conjugate-gadget commutation/swap: both circuits collapse to x^2 globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "negated",
+      "lhs": [
+        "r",
+        [
+          "r",
+          [
+            "n",
+            [
+              "x"
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "n",
+        [
+          "x"
+        ]
+      ],
+      "equation": "(1/(1/(-Log(x)))) = (-Log(x))",
+      "theorem": "EML.DiscoveredMathRun.negated_05",
+      "dag_godel_ids": [
+        "120525966346911545594106491223699961214572994",
+        "6724254909599"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 19,
+        "rhs_dag_size": 7,
+        "lhs_tree_size": 23,
+        "rhs_tree_size": 7,
+        "compression_ratio": 1.1538461538461537,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 0.0,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": true,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.562566735475685e-15,
+        "dual_nilpotent_jet": 3.5538350739272204e-15,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "-Log(x)",
+        "rhs_gadget": "-Log(x)",
+        "common_human_math": "-ln(x)",
+        "common_latex": "-\\ln x",
+        "recognized_function": "-ln(x)",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: -ln(x)] Global conjugate-gadget commutation/swap: both circuits collapse to -ln(x) globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": false,
+        "governance_reason": "no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "phase_i",
+      "lhs": [
+        "k",
+        [
+          "m",
+          [
+            "i"
+          ],
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "x"
+        ],
+        [
+          "i"
+        ]
+      ],
+      "equation": "(-(i * x)) = (x / i)",
+      "theorem": "EML.DiscoveredMathRun.phase_i_01",
+      "dag_godel_ids": [
+        "2425909352615470599593332928929009080735155506156760786396331520713081932898238748335780629305301547928030",
+        "36367190028400987323606954071804660714474812567776975198721058929686566679095320653"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 39,
+        "rhs_dag_size": 32,
+        "lhs_tree_size": 57,
+        "rhs_tree_size": 41,
+        "compression_ratio": 1.380281690140845,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.2417270261003822e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 2.3402279449867432e-14,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "-I*x",
+        "rhs_gadget": "-I*x",
+        "common_human_math": "-i*x",
+        "common_latex": "- i x",
+        "recognized_function": "-i*x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: -i*x] Global conjugate-gadget commutation/swap: both circuits collapse to -i*x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "phase_i",
+      "lhs": [
+        "r",
+        [
+          "d",
+          [
+            "i"
+          ],
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "d",
+        [
+          "x"
+        ],
+        [
+          "i"
+        ]
+      ],
+      "equation": "(1/(i / x)) = (x / i)",
+      "theorem": "EML.DiscoveredMathRun.phase_i_02",
+      "dag_godel_ids": [
+        "10047583914267241619009544545040283813283435363696304709833365123216322747637805657612418054036091989861",
+        "36367190028400987323606954071804660714474812567776975198721058929686566679095320653"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 38,
+        "rhs_dag_size": 32,
+        "lhs_tree_size": 49,
+        "rhs_tree_size": 41,
+        "compression_ratio": 1.2857142857142858,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.3622706046656464e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 7.32410687763558e-15,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 1.0345527803871338e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 3.5102299922085812e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 1.80944215311192e-15
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "-I*x",
+        "rhs_gadget": "-I*x",
+        "common_human_math": "-i*x",
+        "common_latex": "- i x",
+        "recognized_function": "-i*x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: -i*x] Global conjugate-gadget commutation/swap: both circuits collapse to -i*x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "phase_i",
+      "lhs": [
+        "k",
+        [
+          "d",
+          [
+            "i"
+          ],
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "r",
+        [
+          "m",
+          [
+            "i"
+          ],
+          [
+            "x"
+          ]
+        ]
+      ],
+      "equation": "(-(i / x)) = (1/(i * x))",
+      "theorem": "EML.DiscoveredMathRun.phase_i_03",
+      "dag_godel_ids": [
+        "2425909352615470599592852069644992835665804271990239426274109536580966196645539553257595562858676887588830",
+        "1158435891871441691554966815685081729960603699019684562581161219039412319287277378493628035434205261761"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 39,
+        "rhs_dag_size": 38,
+        "lhs_tree_size": 57,
+        "rhs_tree_size": 49,
+        "compression_ratio": 1.3766233766233766,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.207264476270543e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.344467571629319e-13,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "-I/x",
+        "rhs_gadget": "-I/x",
+        "common_human_math": "-I/x",
+        "common_latex": "- \\frac{i}{x}",
+        "recognized_function": null,
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "Global conjugate-gadget commutation/swap: both circuits collapse to -I/x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "phase_i",
+      "lhs": [
+        "k",
+        [
+          "d",
+          [
+            "x"
+          ],
+          [
+            "i"
+          ]
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "i"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "equation": "(-(x / i)) = (i * x)",
+      "theorem": "EML.DiscoveredMathRun.phase_i_04",
+      "dag_godel_ids": [
+        "2425909352615470599593332928929009080735155506156760786396331520713081932898238640486496725032923779211230",
+        "36367190028400987323606954071804660714474812567776975198721058929686570467620418283"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 39,
+        "rhs_dag_size": 32,
+        "lhs_tree_size": 57,
+        "rhs_tree_size": 41,
+        "compression_ratio": 1.380281690140845,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 1.2323579863698216e-50,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.865174681370263e-14,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": null
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "I*x",
+        "rhs_gadget": "I*x",
+        "common_human_math": "i*x",
+        "common_latex": "i x",
+        "recognized_function": "i*x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: i*x] Global conjugate-gadget commutation/swap: both circuits collapse to i*x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "phase_i",
+      "lhs": [
+        "d",
+        [
+          "i"
+        ],
+        [
+          "r",
+          [
+            "x"
+          ]
+        ]
+      ],
+      "rhs": [
+        "m",
+        [
+          "i"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "equation": "(i / (1/x)) = (i * x)",
+      "theorem": "EML.DiscoveredMathRun.phase_i_05",
+      "dag_godel_ids": [
+        "10047583967697687967771498522305330171646889351213231386627861516402021745681241119695978328018993508411",
+        "36367190028400987323606954071804660714474812567776975198721058929686570467620418283"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 38,
+        "rhs_dag_size": 32,
+        "lhs_tree_size": 49,
+        "rhs_tree_size": 41,
+        "compression_ratio": 1.2857142857142858,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 2.6727647100921956e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        0,
+        1
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": false,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 4.572178254219406e-15,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": null,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 4.914116138540756e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 4.688988039878021e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 2.068488811777981e-15
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "I*x",
+        "rhs_gadget": "I*x",
+        "common_human_math": "i*x",
+        "common_latex": "i x",
+        "recognized_function": "i*x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: i*x] Global conjugate-gadget commutation/swap: both circuits collapse to i*x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    },
+    {
+      "category": "phase_i",
+      "lhs": [
+        "d",
+        [
+          "d",
+          [
+            "i"
+          ],
+          [
+            "x"
+          ]
+        ],
+        [
+          "i"
+        ]
+      ],
+      "rhs": [
+        "r",
+        [
+          "x"
+        ]
+      ],
+      "equation": "((i / x) / i) = (1/x)",
+      "theorem": "EML.DiscoveredMathRun.phase_i_06",
+      "dag_godel_ids": [
+        "2425909398801825519744257344620542257564877731128311861272248103668185867558517955593895043322966072844730",
+        "1468177613117841"
+      ],
+      "rule1_admitted": true,
+      "rule1": "no basis derivation found",
+      "rule2": {
+        "admitted": true,
+        "lhs_dag_size": 39,
+        "rhs_dag_size": 8,
+        "lhs_tree_size": 82,
+        "rhs_tree_size": 8,
+        "compression_ratio": 1.9148936170212767,
+        "reason": "within circuit budget"
+      },
+      "max_relative_error": 7.366920895255757e-51,
+      "precision_digits": 50,
+      "high_precision_probes": 6,
+      "inner_winding_turns": [
+        -1,
+        0
+      ],
+      "holds_in": {
+        "complex_principal": true,
+        "dual_nilpotent_jet": false,
+        "matrix_2x2_noncomm": false,
+        "tropical_dequant_limit": true,
+        "padic_rescaled": false
+      },
+      "max_defects": {
+        "complex_principal": 1.2002411077028713e-15,
+        "dual_nilpotent_jet": null,
+        "matrix_2x2_noncomm": null,
+        "tropical_dequant_limit": 6.505213034913027e-19,
+        "padic_rescaled": null
+      },
+      "matrix_class": "unresolved_on_matrix_domain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "matrix_trials": [
+        {
+          "t": 0.05,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 2.685001124853647e-15
+        },
+        {
+          "t": 0.15,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 1.3343725672766145e-15
+        },
+        {
+          "t": 0.3,
+          "noncommuting_frobenius": null,
+          "commuting_frobenius": null,
+          "central_i_macro_frobenius": 3.857213571509661e-15
+        }
+      ],
+      "padic_status": "unresolved",
+      "decompiled": {
+        "lhs_gadget": "1/x",
+        "rhs_gadget": "1/x",
+        "common_human_math": "1/x",
+        "common_latex": "\\frac{1}{x}",
+        "recognized_function": "1/x",
+        "mechanism": "conjugate_gadget_commutation",
+        "plain_english": "[Recognized function: 1/x] Global conjugate-gadget commutation/swap: both circuits collapse to 1/x globally because exp(Log_c(u)) = u cancels the detour base c identically.",
+        "is_substitution_or_whiskered": true,
+        "governance_reason": "common outer context; no basis derivation found",
+        "holds_in_matrix_2x2": null
+      }
+    }
+  ],
+  "transfer_scope": "Finite probes; null defect denotes undefined or unresolved.",
+  "matrix_probes": [
+    {
+      "t": 0.05,
+      "commutator_frobenius": 0.07071067811865474
+    },
+    {
+      "t": 0.15,
+      "commutator_frobenius": 0.04242640687119283
+    },
+    {
+      "t": 0.3,
+      "commutator_frobenius": 0.0
+    }
+  ]
+}

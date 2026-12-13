@@ -21,13 +21,13 @@ OMEGA = 0.5671432904097838  # Omega constant, Ω*exp(Ω) = 1
 # All probes have non-trivial imaginary parts AND |y| > 0.5, keeping us off
 # the principal branch cut of ln (the negative real axis).
 PROBES: list[dict[str, complex]] = [
-    {"x": complex(EULER_MASCHERONI,  0.3),  "y": complex(GLAISHER_KINKELIN, 0.7)},
-    {"x": complex(OMEGA,             1.1),  "y": complex(1.4,               0.2)},
-    {"x": complex(0.4,               0.9),  "y": complex(1.6,               0.5)},
-    {"x": complex(1.7,               0.5),  "y": complex(0.8,               1.3)},
-    {"x": complex(-0.6,              0.8),  "y": complex(2.1,               0.4)},
-    {"x": complex(0.2,              -0.7),  "y": complex(1.1,              -0.6)},
-    {"x": complex(-1.1,              0.4),  "y": complex(0.9,               1.0)},
+    {"x": complex(EULER_MASCHERONI,  0.3),  "y": complex(GLAISHER_KINKELIN, 0.7),  "z": complex(1.3,               0.6)},
+    {"x": complex(OMEGA,             1.1),  "y": complex(1.4,               0.2),  "z": complex(0.7,              -0.9)},
+    {"x": complex(0.4,               0.9),  "y": complex(1.6,               0.5),  "z": complex(-0.8,              1.2)},
+    {"x": complex(1.7,               0.5),  "y": complex(0.8,               1.3),  "z": complex(1.9,              -0.4)},
+    {"x": complex(-0.6,              0.8),  "y": complex(2.1,               0.4),  "z": complex(0.5,               1.5)},
+    {"x": complex(0.2,              -0.7),  "y": complex(1.1,              -0.6),  "z": complex(-1.3,             -0.5)},
+    {"x": complex(-1.1,              0.4),  "y": complex(0.9,               1.0),  "z": complex(1.5,               0.8)},
 ]
 
 ROUND_DIGITS = 12

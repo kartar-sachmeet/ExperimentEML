@@ -1,0 +1,1120 @@
+{
+  "precision_digits": 110,
+  "acceptance_absolute": "1e-80",
+  "verification": "Numerical residuals are maxima over three finite probes. Lean checks the algebra after the Metric4D tensor reduction and the named tree lemmas under their guards. Circuit rankings use the listed candidates only.",
+  "compression_conventions": "Identity rows compare the unfolded output with the shared DAG. Circuit rows compare baseline and winning DAG gate counts. Novel EML compression denotes a measured improvement within this catalog.",
+  "formal_scope": "PROVED_LEAN4 applies to the named statements with their hypotheses. The optimized Bose\u2013Fermi circuit has a direct evaluation theorem. Other circuit realizations have finite numerical checks; the boost and derivative reductions also use the stated parametrizations.",
+  "references": [
+    "https://arxiv.org/abs/2011.03932",
+    "https://arxiv.org/abs/1812.07114"
+  ],
+  "geometry_scope": "Static charged de Sitter family and spherical Simpson\u2013Visser bounce. The spherical throat extends in scalar invariants through the null throat a=s.",
+  "geometry": {
+    "charged": {
+      "sections": [
+        "-(-Lambda*r**4 + 9*q**2 - 3*r*s)/(3*r**4)",
+        "(2*Lambda*r**4 + 6*q**2 - 3*r*s)/(6*r**4)",
+        "(2*Lambda*r**4 + 6*q**2 - 3*r*s)/(6*r**4)",
+        "(2*Lambda*r**4 + 6*q**2 - 3*r*s)/(6*r**4)",
+        "(2*Lambda*r**4 + 6*q**2 - 3*r*s)/(6*r**4)",
+        "-(-Lambda*r**4 + 3*q**2 - 3*r*s)/(3*r**4)"
+      ],
+      "R": "4*Lambda",
+      "Ric2": "4*(Lambda**2*r**8 + q**4)/r**8",
+      "S2": "4*q**4/r**8",
+      "K": "4*(2*Lambda**2*r**8 + 42*q**4 - 36*q**2*r*s + 9*r**2*s**2)/(3*r**8)",
+      "C2": "12*(2*q**2 - r*s)**2/r**8"
+    },
+    "bounce": {
+      "sections": [
+        "s*(-a**2 + 2*r**2)/(2*(a**2 + r**2)**(5/2))",
+        "-r**2*s/(2*(a**2 + r**2)**(5/2))",
+        "-r**2*s/(2*(a**2 + r**2)**(5/2))",
+        "-(-2*a**2*s + 2*a**2*sqrt(a**2 + r**2) + r**2*s)/(2*(a**2 + r**2)**(5/2))",
+        "-(-2*a**2*s + 2*a**2*sqrt(a**2 + r**2) + r**2*s)/(2*(a**2 + r**2)**(5/2))",
+        "(a**2*sqrt(a**2 + r**2) + r**2*s)/(a**2 + r**2)**(5/2)"
+      ],
+      "R": "a**2*(3*s - 2*sqrt(a**2 + r**2))/(a**2 + r**2)**(5/2)",
+      "Ric2": "a**4*(8*a**2 + 8*r**2 + 9*s**2 - 12*s*sqrt(a**2 + r**2))/(2*(a**2 + r**2)**5)",
+      "S2": "3*a**4*(4*a**2 + 4*r**2 + 3*s**2 - 4*s*sqrt(a**2 + r**2))/(4*(a**2 + r**2)**5)",
+      "K": "(12*a**6 + 12*a**4*r**2 + 9*a**4*s**2 - 16*a**4*s*sqrt(a**2 + r**2) - 12*a**2*r**2*s**2 + 16*a**2*r**2*s*sqrt(a**2 + r**2) + 12*r**4*s**2)/(a**2 + r**2)**5",
+      "C2": "(16*a**6 + 16*a**4*r**2 + 9*a**4*s**2 - 24*a**4*s*sqrt(a**2 + r**2) - 36*a**2*r**2*s**2 + 48*a**2*r**2*s*sqrt(a**2 + r**2) + 36*r**4*s**2)/(3*(a**2 + r**2)**5)"
+    }
+  },
+  "optics": {
+    "derivative": "r*(3*s - 2*sqrt(a**2 + r**2))/(a**2 + r**2)**(5/2)",
+    "outer_radius": "sqrt(-a**2 + 9*s**2/4)",
+    "b2": "27*s**2/4",
+    "lambda2": "4*(-2*a + 3*s)*(2*a + 3*s)/(243*s**4)",
+    "throat_lambda2": "(-2*a + 3*s)*(-a + s)/(2*a**4)"
+  },
+  "relations": {
+    "charged_decomposition": {
+      "columns": [
+        "4*(2*Lambda**2*r**8 + 42*q**4 - 36*q**2*r*s + 9*r**2*s**2)/(3*r**8)",
+        "12*(2*q**2 - r*s)**2/r**8",
+        "4*(Lambda**2*r**8 + q**4)/r**8",
+        "16*Lambda**2"
+      ],
+      "singular_values": [
+        1.779278383014598,
+        0.9133282086365989,
+        0.00013800587077151847,
+        4.778929042210795e-17
+      ],
+      "integer_nullspace": [
+        [
+          3,
+          -3,
+          -6,
+          1
+        ]
+      ]
+    },
+    "throat_ricci": {
+      "columns": [
+        "(8*a**2 - 12*a*s + 9*s**2)/(2*a**6)",
+        "(-2*a + 3*s)**2/a**6",
+        "a**(-4)"
+      ],
+      "singular_values": [
+        1.6829120528177681,
+        0.4096425545285607,
+        2.3157659555497438e-16
+      ],
+      "integer_nullspace": [
+        [
+          -2,
+          1,
+          4
+        ]
+      ]
+    },
+    "throat_kretschmann": {
+      "columns": [
+        "(12*a**6 - 16*a**5*s + 9*a**4*s**2)/a**10",
+        "(-2*a + 3*s)**2/a**6",
+        "(-2*a + 3*s)/a**5",
+        "a**(-4)"
+      ],
+      "singular_values": [
+        1.9557596262727346,
+        0.41461264308747137,
+        0.0556833945943918,
+        1.0096959407603905e-16
+      ],
+      "integer_nullspace": [
+        [
+          -3,
+          3,
+          -4,
+          16
+        ]
+      ]
+    },
+    "thermal_pslq": {
+      "columns": [
+        "nB(u)",
+        "nF(u)",
+        "nB(2u)"
+      ],
+      "relation": [
+        1,
+        -1,
+        -2
+      ]
+    }
+  },
+  "identities": [
+    {
+      "lean_theorem": "EML.GRQuantum.sectional_decomposition",
+      "lhs": "4*(2*Lambda**2*r**8 + 42*q**4 - 36*q**2*r*s + 9*r**2*s**2)/(3*r**8)",
+      "rhs": "-16*Lambda**2/3 + 12*(2*q**2 - r*s)**2/r**8 + 8*(Lambda**2*r**8 + q**4)/r**8",
+      "domain": "r>0; scalar continuation across coordinate horizons",
+      "classification": "classical_curvature_identity",
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "dag_outputs": [
+        "-16*Lambda**2/3 + 12*(2*q**2 - r*s)**2/r**8 + 8*(Lambda**2*r**8 + q**4)/r**8"
+      ],
+      "dag_inputs": [
+        "Lambda",
+        "q",
+        "r",
+        "s"
+      ],
+      "dag_size": 326,
+      "tree_internals": 1713,
+      "compression_ratio": 5.254601226993865
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.charged_scalar",
+      "lhs": "4*Lambda",
+      "rhs": "4*Lambda",
+      "domain": "r>0; scalar continuation across coordinate horizons",
+      "classification": "classical_curvature_identity",
+      "residual": "0.0",
+      "dag_outputs": [
+        "4*Lambda"
+      ],
+      "dag_inputs": [
+        "Lambda"
+      ],
+      "dag_size": 24,
+      "tree_internals": 27,
+      "compression_ratio": 1.125
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.charged_traceless",
+      "lhs": "4*q**4/r**8",
+      "rhs": "4*q**4/r**8",
+      "domain": "r>0; scalar continuation across coordinate horizons",
+      "classification": "classical_curvature_identity",
+      "residual": "0.0",
+      "dag_outputs": [
+        "4*q**4/r**8"
+      ],
+      "dag_inputs": [
+        "q",
+        "r"
+      ],
+      "dag_size": 79,
+      "tree_internals": 179,
+      "compression_ratio": 2.2658227848101267
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.charged_kretschmann",
+      "lhs": "4*(2*Lambda**2*r**8 + 42*q**4 - 36*q**2*r*s + 9*r**2*s**2)/(3*r**8)",
+      "rhs": "8*Lambda**2/3 + 8*q**4/r**8 + (-24*q**2/r**4 + 12*s/r**3)*(-2*q**2/r**4 + s/r**3)",
+      "domain": "r>0; scalar continuation across coordinate horizons",
+      "classification": "classical_curvature_identity",
+      "residual": "1.66326556250318387496486473290910501884632684934011000036134769212750344872873130323634253e-111",
+      "dag_outputs": [
+        "8*Lambda**2/3 + 8*q**4/r**8 + (-24*q**2/r**4 + 12*s/r**3)*(-2*q**2/r**4 + s/r**3)"
+      ],
+      "dag_inputs": [
+        "Lambda",
+        "q",
+        "r",
+        "s"
+      ],
+      "dag_size": 313,
+      "tree_internals": 2128,
+      "compression_ratio": 6.798722044728435
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.charged_weyl",
+      "lhs": "12*(2*q**2 - r*s)**2/r**8",
+      "rhs": "(-24*q**2/r**4 + 12*s/r**3)*(-2*q**2/r**4 + s/r**3)",
+      "domain": "r>0; scalar continuation across coordinate horizons",
+      "classification": "classical_curvature_identity",
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "dag_outputs": [
+        "(-24*q**2/r**4 + 12*s/r**3)*(-2*q**2/r**4 + s/r**3)"
+      ],
+      "dag_inputs": [
+        "q",
+        "r",
+        "s"
+      ],
+      "dag_size": 192,
+      "tree_internals": 755,
+      "compression_ratio": 3.9322916666666665
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.conformal_balance",
+      "lhs": "0",
+      "rhs": "0",
+      "domain": "r>0; scalar continuation across coordinate horizons",
+      "classification": "classical_curvature_identity",
+      "residual": "0",
+      "dag_outputs": [
+        "2*q**2/s"
+      ],
+      "dag_inputs": [
+        "q",
+        "s"
+      ],
+      "dag_size": 39,
+      "tree_internals": 41,
+      "compression_ratio": 1.0512820512820513
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.throat_scalar",
+      "lhs": "(-2*a + 3*s)/a**3",
+      "rhs": "-2/a**2 + 3*s/a**3",
+      "domain": "a>0, s>0; throat invariant limit at r=0",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "0.0",
+      "dag_outputs": [
+        "-2/a**2 + 3*s/a**3"
+      ],
+      "dag_inputs": [
+        "a",
+        "s"
+      ],
+      "dag_size": 86,
+      "tree_internals": 209,
+      "compression_ratio": 2.4302325581395348
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.throat_ricci_syzygy",
+      "lhs": "-(-2*a + 3*s)**2/a**6 + (8*a**2 - 12*a*s + 9*s**2)/a**6",
+      "rhs": "4/a**4",
+      "domain": "a>0, s>0; throat invariant limit at r=0",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "8.51591968001630143982010743249461769649319346862136320185010018369281765749110427257007377e-109",
+      "dag_outputs": [
+        "4/a**4"
+      ],
+      "dag_inputs": [
+        "a"
+      ],
+      "dag_size": 47,
+      "tree_internals": 83,
+      "compression_ratio": 1.7659574468085106
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.throat_kretsch_syzygy",
+      "lhs": "3*(12*a**6 - 16*a**5*s + 9*a**4*s**2)/a**10",
+      "rhs": "16/a**4 - 4*(-2*a + 3*s)/a**5 + 3*(-2*a + 3*s)**2/a**6",
+      "domain": "a>0, s>0; throat invariant limit at r=0",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "3.40636787200652057592804297299784707859727738744854528074004007347712706299644170902802951e-108",
+      "dag_outputs": [
+        "16/a**4 - 4*(-2*a + 3*s)/a**5 + 3*(-2*a + 3*s)**2/a**6"
+      ],
+      "dag_inputs": [
+        "a",
+        "s"
+      ],
+      "dag_size": 220,
+      "tree_internals": 1451,
+      "compression_ratio": 6.595454545454546
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.throat_scaled_limit",
+      "lhs": "(12*a**6 - 16*a**5*s + 9*a**4*s**2)/a**4",
+      "rhs": "12*a**2 - 16*a*s + 9*s**2",
+      "domain": "a>0, s>0; throat invariant limit at r=0",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "9.9795933750191032497891883974546301130779610960406600021680861527650206923723878194180552e-111",
+      "dag_outputs": [
+        "12*a**2 - 16*a*s + 9*s**2"
+      ],
+      "dag_inputs": [
+        "a",
+        "s"
+      ],
+      "dag_size": 146,
+      "tree_internals": 693,
+      "compression_ratio": 4.7465753424657535
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.throat_singular_bound",
+      "lhs": "-11*s**2 + 3*(12*a**6 - 16*a**5*s + 9*a**4*s**2)/a**4",
+      "rhs": "(6*a - 4*s)**2",
+      "domain": "a>0, s>0; throat invariant limit at r=0",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "1.99591867500382064995783767949092602261559221920813200043361723055300413847447756388361104e-110",
+      "dag_outputs": [
+        "(6*a - 4*s)**2"
+      ],
+      "dag_inputs": [
+        "a",
+        "s"
+      ],
+      "dag_size": 78,
+      "tree_internals": 304,
+      "compression_ratio": 3.8974358974358974
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.photon_stationary",
+      "lhs": "r*(3*s - 2*sqrt(a**2 + r**2))/(a**2 + r**2)**(5/2)",
+      "rhs": "r*(3*s - 2*sqrt(a**2 + r**2))/(a**2 + r**2)**(5/2)",
+      "domain": "outer branch 0<a<3s/2; throat instability for a>3s/2; marginal at equality",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "0.0",
+      "dag_outputs": [
+        "r*(3*s - 2*sqrt(a**2 + r**2))/(a**2 + r**2)**(5/2)"
+      ],
+      "dag_inputs": [
+        "a",
+        "r",
+        "s"
+      ],
+      "dag_size": 159,
+      "tree_internals": 477,
+      "compression_ratio": 3.0
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.photon_impact",
+      "lhs": "27*s**2/4",
+      "rhs": "27*s**2/4",
+      "domain": "outer branch 0<a<3s/2; throat instability for a>3s/2; marginal at equality",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "0.0",
+      "dag_outputs": [
+        "27*s**2/4"
+      ],
+      "dag_inputs": [
+        "s"
+      ],
+      "dag_size": 77,
+      "tree_internals": 150,
+      "compression_ratio": 1.948051948051948
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.photon_lyapunov",
+      "lhs": "(-2*a + 3*s)*(2*a + 3*s)/(9*s**2)",
+      "rhs": "-4*a**2/(9*s**2) + 1",
+      "domain": "outer branch 0<a<3s/2; throat instability for a>3s/2; marginal at equality",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+      "dag_outputs": [
+        "-4*a**2/(9*s**2) + 1"
+      ],
+      "dag_inputs": [
+        "a",
+        "s"
+      ],
+      "dag_size": 114,
+      "tree_internals": 186,
+      "compression_ratio": 1.631578947368421
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.throat_photon_instability",
+      "lhs": "(-2*a + 3*s)*(-a + s)/(2*a**4)",
+      "rhs": "(a - s)*(2*a - 3*s)/(2*a**4)",
+      "domain": "outer branch 0<a<3s/2; throat instability for a>3s/2; marginal at equality",
+      "classification": "multi_param_bounce_curvature_syzygy",
+      "residual": "0.0",
+      "dag_outputs": [
+        "(a - s)*(2*a - 3*s)/(2*a**4)"
+      ],
+      "dag_inputs": [
+        "a",
+        "s"
+      ],
+      "dag_size": 136,
+      "tree_internals": 274,
+      "compression_ratio": 2.014705882352941
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.horizon_doubling",
+      "lhs": "-1/(exp(u) + 1) + 1/(exp(u) - 1)",
+      "rhs": "2/(exp(2*u) - 1)",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "1.66326556250318387496486473290910501884632684934011000036134769212750344872873130323634253e-111",
+      "dag_outputs": [
+        "2/(exp(2*u) - 1)"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 55,
+      "tree_internals": 108,
+      "compression_ratio": 1.9636363636363636
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.pauli_partition",
+      "lhs": "(1 - 1/(exp(u) + 1))/(exp(u) - 1)",
+      "rhs": "exp(u)/(exp(2*u) - 1)",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "1.66326556250318387496486473290910501884632684934011000036134769212750344872873130323634253e-111",
+      "dag_outputs": [
+        "exp(u)/(exp(2*u) - 1)"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 60,
+      "tree_internals": 100,
+      "compression_ratio": 1.6666666666666667
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.particle_hole",
+      "lhs": "1/(exp(u) + 1) + 1/(1 + exp(-u))",
+      "rhs": "1",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "0.0",
+      "dag_outputs": [
+        "1/(1 + exp(-u))"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 49,
+      "tree_internals": 68,
+      "compression_ratio": 1.3877551020408163
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.thermal_coth",
+      "lhs": "coth(u/2)",
+      "rhs": "1 + 2/(exp(u) - 1)",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "dag_outputs": [
+        "1 + 2/(exp(u) - 1)"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 71,
+      "tree_internals": 128,
+      "compression_ratio": 1.8028169014084507
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.squeeze_occupation",
+      "lhs": "exp(-u)/(1 - exp(-u))",
+      "rhs": "1/(exp(u) - 1)",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "1.66326556250318387496486473290910501884632684934011000036134769212750344872873130323634253e-111",
+      "dag_outputs": [
+        "1/(exp(u) - 1)"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 43,
+      "tree_internals": 74,
+      "compression_ratio": 1.7209302325581395
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.squeeze_amplification",
+      "lhs": "1/(1 - exp(-u))",
+      "rhs": "1 + 1/(exp(u) - 1)",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "dag_outputs": [
+        "1 + 1/(exp(u) - 1)"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 63,
+      "tree_internals": 111,
+      "compression_ratio": 1.7619047619047619
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.fermi_half_tanh",
+      "lhs": "tanh(u/2)",
+      "rhs": "1 - 2/(exp(u) + 1)",
+      "domain": "real u=omega/T>0; tanh(squeeze)=exp(-u/2)",
+      "classification": "gr_qm_horizon_duality",
+      "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+      "dag_outputs": [
+        "1 - 2/(exp(u) + 1)"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 69,
+      "tree_internals": 110,
+      "compression_ratio": 1.5942028985507246
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.boost_composition",
+      "lhs": "Matrix([[sinh(u)*sinh(v) + cosh(u)*cosh(v), sinh(u)*cosh(v) + sinh(v)*cosh(u)], [sinh(u)*cosh(v) + sinh(v)*cosh(u), sinh(u)*sinh(v) + cosh(u)*cosh(v)]])",
+      "rhs": "Matrix([[cosh(u + v), sinh(u + v)], [sinh(u + v), cosh(u + v)]])",
+      "domain": "real probe parameters; translation tested on psi(x)=exp(x)",
+      "classification": "classical_spinor_operator_identity",
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "dag_outputs": [
+        "cosh(u + v)",
+        "sinh(u + v)",
+        "sinh(u + v)",
+        "cosh(u + v)"
+      ],
+      "dag_inputs": [
+        "u",
+        "v"
+      ],
+      "dag_size": 60,
+      "tree_internals": 492,
+      "compression_ratio": 8.2
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.rotor_projector",
+      "lhs": "Matrix([[sinh(u)/2 + cosh(u)/2, sinh(u)/2 + cosh(u)/2], [sinh(u)/2 + cosh(u)/2, sinh(u)/2 + cosh(u)/2]])",
+      "rhs": "Matrix([[exp(u)/2, exp(u)/2], [exp(u)/2, exp(u)/2]])",
+      "domain": "real probe parameters; translation tested on psi(x)=exp(x)",
+      "classification": "classical_spinor_operator_identity",
+      "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+      "dag_outputs": [
+        "exp(u)/2",
+        "exp(u)/2",
+        "exp(u)/2",
+        "exp(u)/2"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 24,
+      "tree_internals": 104,
+      "compression_ratio": 4.333333333333333
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.angle_projector",
+      "lhs": "Matrix([[I*sin(u)/2 + cos(u)/2, -sin(u)/2 + I*cos(u)/2], [sin(u)/2 - I*cos(u)/2, I*sin(u)/2 + cos(u)/2]])",
+      "rhs": "Matrix([[exp(I*u)/2, I*exp(I*u)/2], [-I*exp(I*u)/2, exp(I*u)/2]])",
+      "domain": "real probe parameters; translation tested on psi(x)=exp(x)",
+      "classification": "classical_spinor_operator_identity",
+      "residual": "0.0",
+      "dag_outputs": [
+        "exp(I*u)/2",
+        "I*exp(I*u)/2",
+        "-I*exp(I*u)/2",
+        "exp(I*u)/2"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 84,
+      "tree_internals": 364,
+      "compression_ratio": 4.333333333333333
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.rotor_determinant",
+      "lhs": "sin(u)**2 + cos(u)**2",
+      "rhs": "1",
+      "domain": "real probe parameters; translation tested on psi(x)=exp(x)",
+      "classification": "classical_spinor_operator_identity",
+      "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+      "dag_outputs": [
+        "sin(u)**2 + cos(u)**2"
+      ],
+      "dag_inputs": [
+        "u"
+      ],
+      "dag_size": 104,
+      "tree_internals": 937,
+      "compression_ratio": 9.009615384615385
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.rotor_boost_commutator",
+      "lhs": "Matrix([[-2*sin(u)*sinh(v), 0], [0, 2*sin(u)*sinh(v)]])",
+      "rhs": "Matrix([[-2*sin(u)*sinh(v), 0], [0, 2*sin(u)*sinh(v)]])",
+      "domain": "real probe parameters; translation tested on psi(x)=exp(x)",
+      "classification": "classical_spinor_operator_identity",
+      "residual": "0.0",
+      "dag_outputs": [
+        "-2*sin(u)*sinh(v)",
+        "0",
+        "0",
+        "2*sin(u)*sinh(v)"
+      ],
+      "dag_inputs": [
+        "u",
+        "v"
+      ],
+      "dag_size": 112,
+      "tree_internals": 492,
+      "compression_ratio": 4.392857142857143
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.weyl_translation",
+      "lhs": "(u + x)*exp(x)",
+      "rhs": "u*exp(x) + x*exp(x)",
+      "domain": "real probe parameters; translation tested on psi(x)=exp(x)",
+      "classification": "classical_spinor_operator_identity",
+      "residual": "1.66326556250318387496486473290910501884632684934011000036134769212750344872873130323634253e-111",
+      "dag_outputs": [
+        "u*exp(x) + x*exp(x)"
+      ],
+      "dag_inputs": [
+        "u",
+        "x"
+      ],
+      "dag_size": 47,
+      "tree_internals": 64,
+      "compression_ratio": 1.3617021276595744
+    }
+  ],
+  "circuits": [
+    {
+      "lean_theorem": "EML.GRQuantum.rapidity_eml",
+      "target": "rapidity_eml",
+      "classification": "novel_eml_dag_compression",
+      "decompiled": "ln((x + 1)*(y + 1)/((1 - x)*(1 - y)))/2",
+      "form": "compact half log of ratio product",
+      "dag_size": 59,
+      "tree_internals": 80,
+      "residual": "2.4948983437547758124472970993636575282694902740101650005420215381912551730930969548545138e-111",
+      "within_budget": true,
+      "candidates": [
+        {
+          "form": "half log of composed velocity ratio",
+          "dag_size": 124,
+          "tree_internals": 298,
+          "residual": "1.66326556250318387496486473290910501884632684934011000036134769212750344872873130323634253e-111",
+          "within_budget": true
+        },
+        {
+          "form": "sum of half logs",
+          "dag_size": 143,
+          "tree_internals": 357,
+          "residual": "2.4948983437547758124472970993636575282694902740101650005420215381912551730930969548545138e-111",
+          "within_budget": true
+        },
+        {
+          "form": "half log of ratio product",
+          "dag_size": 126,
+          "tree_internals": 224,
+          "residual": "2.4948983437547758124472970993636575282694902740101650005420215381912551730930969548545138e-111",
+          "within_budget": true
+        },
+        {
+          "form": "compact half log of ratio product",
+          "dag_size": 59,
+          "tree_internals": 80,
+          "residual": "2.4948983437547758124472970993636575282694902740101650005420215381912551730930969548545138e-111",
+          "within_budget": true
+        }
+      ],
+      "winner": 3,
+      "domain": "real probe inputs with positive lapse and |beta|<1; compact gadget guards apply",
+      "compression_ratio": 2.1016949152542375
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.doppler_composition",
+      "target": "doppler_composition",
+      "classification": "novel_eml_dag_compression",
+      "decompiled": "sqrt((x + 1)*(y + 1)/((1 - x)*(1 - y)))",
+      "form": "compact square root of ratio product",
+      "dag_size": 70,
+      "tree_internals": 101,
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "within_budget": true,
+      "candidates": [
+        {
+          "form": "square root of composed velocity ratio",
+          "dag_size": 131,
+          "tree_internals": 319,
+          "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+          "within_budget": true
+        },
+        {
+          "form": "product of square roots",
+          "dag_size": 147,
+          "tree_internals": 286,
+          "residual": "6.65306225001273549985945893163642007538530739736044000144539076851001379491492521294537013e-111",
+          "within_budget": true
+        },
+        {
+          "form": "square root of ratio product",
+          "dag_size": 133,
+          "tree_internals": 245,
+          "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+          "within_budget": true
+        },
+        {
+          "form": "compact square root of ratio product",
+          "dag_size": 70,
+          "tree_internals": 101,
+          "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+          "within_budget": true
+        }
+      ],
+      "winner": 3,
+      "domain": "real probe inputs with positive lapse and |beta|<1; compact gadget guards apply",
+      "compression_ratio": 1.8714285714285714
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.redshift_chain",
+      "target": "redshift_chain",
+      "classification": "novel_eml_dag_compression",
+      "decompiled": "sqrt(x/z)",
+      "form": "endpoint lapse ratio",
+      "dag_size": 40,
+      "tree_internals": 49,
+      "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+      "within_budget": true,
+      "candidates": [
+        {
+          "form": "two lapse ratios",
+          "dag_size": 69,
+          "tree_internals": 106,
+          "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+          "within_budget": true
+        },
+        {
+          "form": "endpoint lapse ratio",
+          "dag_size": 40,
+          "tree_internals": 49,
+          "residual": "3.32653112500636774992972946581821003769265369868022000072269538425500689745746260647268507e-111",
+          "within_budget": true
+        }
+      ],
+      "winner": 1,
+      "domain": "real probe inputs with positive lapse and |beta|<1; compact gadget guards apply",
+      "compression_ratio": 1.725
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.surface_gravity",
+      "target": "surface_gravity",
+      "classification": "novel_eml_dag_compression",
+      "decompiled": "(-3*x**2*z + 1 - y**2/x**2)/(2*x)",
+      "form": "horizon-reduced charge and lapse terms",
+      "dag_size": 123,
+      "tree_internals": 270,
+      "residual": "4.9897966875095516248945941987273150565389805480203300010840430763825103461861939097090276e-111",
+      "within_budget": true,
+      "candidates": [
+        {
+          "form": "half metric derivative with horizon mass",
+          "dag_size": 189,
+          "tree_internals": 1159,
+          "residual": "9.14796059376751131230675603100007760365479767137060500198741230670126896800802216779988393e-111",
+          "within_budget": true
+        },
+        {
+          "form": "horizon-reduced charge and lapse terms",
+          "dag_size": 123,
+          "tree_internals": 270,
+          "residual": "4.9897966875095516248945941987273150565389805480203300010840430763825103461861939097090276e-111",
+          "within_budget": true
+        }
+      ],
+      "winner": 1,
+      "domain": "real probe inputs with positive lapse and |beta|<1; compact gadget guards apply",
+      "compression_ratio": 1.5365853658536586
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.compact_horizon_doubling",
+      "target": "horizon_tree_doubling",
+      "classification": "novel_eml_dag_compression",
+      "decompiled": "2/(exp(2*x) - 1)",
+      "form": "compact doubled Bose denominator",
+      "dag_size": 24,
+      "tree_internals": 36,
+      "residual": "6.65306225001273549985945893163642007538530739736044000144539076851001379491492521294537013e-111",
+      "within_budget": true,
+      "candidates": [
+        {
+          "form": "difference of occupations",
+          "dag_size": 91,
+          "tree_internals": 226,
+          "residual": "9.9795933750191032497891883974546301130779610960406600021680861527650206923723878194180552e-111",
+          "within_budget": true
+        },
+        {
+          "form": "doubled Bose term",
+          "dag_size": 57,
+          "tree_internals": 106,
+          "residual": "6.65306225001273549985945893163642007538530739736044000144539076851001379491492521294537013e-111",
+          "within_budget": true
+        },
+        {
+          "form": "compact doubled Bose denominator",
+          "dag_size": 24,
+          "tree_internals": 36,
+          "residual": "6.65306225001273549985945893163642007538530739736044000144539076851001379491492521294537013e-111",
+          "within_budget": true
+        }
+      ],
+      "winner": 2,
+      "domain": "real probe inputs with positive lapse and |beta|<1; compact gadget guards apply",
+      "compression_ratio": 3.7916666666666665
+    },
+    {
+      "lean_theorem": "EML.GRQuantum.fermi_tree_reflection",
+      "target": "fermi_tree_reflection",
+      "classification": "novel_eml_dag_compression",
+      "decompiled": "sigmoid(x)",
+      "form": "compact reflected Fermi denominator",
+      "dag_size": 23,
+      "tree_internals": 34,
+      "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+      "within_budget": true,
+      "candidates": [
+        {
+          "form": "negative argument",
+          "dag_size": 43,
+          "tree_internals": 79,
+          "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+          "within_budget": true
+        },
+        {
+          "form": "particle-hole complement",
+          "dag_size": 61,
+          "tree_internals": 100,
+          "residual": "0.0",
+          "within_budget": true
+        },
+        {
+          "form": "compact reflected Fermi denominator",
+          "dag_size": 23,
+          "tree_internals": 34,
+          "residual": "8.31632781251591937482432366454552509423163424670055000180673846063751724364365651618171266e-112",
+          "within_budget": true
+        }
+      ],
+      "winner": 2,
+      "domain": "real probe inputs with positive lapse and |beta|<1; compact gadget guards apply",
+      "compression_ratio": 1.8695652173913044
+    }
+  ],
+  "commonalities": {
+    "model_order": [
+      "rapidity_eml",
+      "doppler_composition",
+      "redshift_chain",
+      "surface_gravity",
+      "horizon_tree_doubling",
+      "fermi_tree_reflection"
+    ],
+    "shared_dag_gates": [
+      [
+        59,
+        53,
+        16,
+        18,
+        12,
+        8
+      ],
+      [
+        53,
+        70,
+        20,
+        22,
+        12,
+        12
+      ],
+      [
+        16,
+        20,
+        40,
+        19,
+        12,
+        11
+      ],
+      [
+        18,
+        22,
+        19,
+        123,
+        16,
+        12
+      ],
+      [
+        12,
+        12,
+        12,
+        16,
+        24,
+        5
+      ],
+      [
+        8,
+        12,
+        11,
+        12,
+        5,
+        23
+      ]
+    ]
+  },
+  "kernel_dependencies": {
+    "sectional_decomposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "charged_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "charged_traceless": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "charged_kretschmann": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "charged_weyl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "conformal_balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_ricci_syzygy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_kretsch_syzygy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_scaled_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "photon_impact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "photon_lyapunov": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_photon_instability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "photon_stationary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throat_singular_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "redshift_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rapidity_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rapidity_eml": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "doppler_composition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "horizon_doubling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pauli_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "particle_hole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thermal_coth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squeeze_occupation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "boseDen_eval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "horizon_tree_doubling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compact_horizon_doubling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fermi_tree_defined": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fermi_tree_reflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squeeze_amplification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fermi_half_tanh": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "surface_gravity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weyl_translation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "boost_composition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rotor_projector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rotor_boost_commutator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rotor_determinant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "angle_projector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
