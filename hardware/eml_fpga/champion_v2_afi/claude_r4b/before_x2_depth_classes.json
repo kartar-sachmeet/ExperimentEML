@@ -1,0 +1,45 @@
+{
+ "FF->slotbank URAM": {
+  "est_ns": 3.2,
+  "lut": 8,
+  "carry4": 0,
+  "muxf": 0,
+  "start": "Q:valid[11]",
+  "end": "lanes[1].banks[1].bank.mem.0.0"
+ },
+ "FF->program URAM": {
+  "est_ns": 2.4,
+  "lut": 6,
+  "carry4": 0,
+  "muxf": 0,
+  "start": "Q:valid[11]",
+  "end": "instruction_store[4].bank.prog.0.0"
+ },
+ "port->URAM": null,
+ "program URAM->decode FF": null,
+ "slotbank URAM->FF": null,
+ "interp->xm/logmant": {
+  "est_ns": 2.55,
+  "lut": 4,
+  "carry4": 11,
+  "muxf": 0,
+  "start": "Q:lanes[1].math.log_i.g1[5]",
+  "end": "Q:lanes[1].math.logmant[31]"
+ },
+ "total->aligned": {
+  "est_ns": 5.05,
+  "lut": 12,
+  "carry4": 1,
+  "muxf": 0,
+  "start": "Q:lanes[0].math.total[30]",
+  "end": "Q:lanes[0].math.aligned[31]"
+ },
+ "le1/lm1->minor": {
+  "est_ns": 3.85,
+  "lut": 9,
+  "carry4": 1,
+  "muxf": 0,
+  "start": "Q:lanes[1].math.le1[1]",
+  "end": "Q:lanes[1].math.minor[14]"
+ }
+}

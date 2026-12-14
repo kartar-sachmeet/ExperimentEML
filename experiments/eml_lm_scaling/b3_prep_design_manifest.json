@@ -1,0 +1,700 @@
+{
+  "track": "B3-Prep-A",
+  "status": "CPU harness verified. Scaling exponents and hardware energy frontier await campaign data.",
+  "architecture_ladder": [
+    {
+      "target_N": 25000,
+      "width": 32,
+      "hidden": 64,
+      "layers": 1,
+      "heads": 4,
+      "N_total": 25056,
+      "N_non_emb": 16864
+    },
+    {
+      "target_N": 100000,
+      "width": 60,
+      "hidden": 164,
+      "layers": 2,
+      "heads": 4,
+      "N_total": 100064,
+      "N_non_emb": 84704
+    },
+    {
+      "target_N": 400000,
+      "width": 96,
+      "hidden": 412,
+      "layers": 3,
+      "heads": 4,
+      "N_total": 399988,
+      "N_non_emb": 375412
+    },
+    {
+      "target_N": 1600000,
+      "width": 200,
+      "hidden": 532,
+      "layers": 4,
+      "heads": 4,
+      "N_total": 1599984,
+      "N_non_emb": 1548784
+    },
+    {
+      "target_N": 6400000,
+      "width": 344,
+      "hidden": 816,
+      "layers": 6,
+      "heads": 4,
+      "N_total": 6400112,
+      "N_non_emb": 6312048
+    },
+    {
+      "target_N": 25000000,
+      "width": 544,
+      "hidden": 1748,
+      "layers": 8,
+      "heads": 4,
+      "N_total": 24999072,
+      "N_non_emb": 24859808
+    },
+    {
+      "target_N": 100000000,
+      "width": 740,
+      "hidden": 4124,
+      "layers": 12,
+      "heads": 4,
+      "N_total": 100000064,
+      "N_non_emb": 99810624
+    }
+  ],
+  "parameter_definition": "Count every trainable scalar. Only the 256-row token lookup is excluded from N_non_emb. Each output head is untied and included. Four signed matrices per EML group times four disjoint input groups exactly match each dense layer. No padding parameters.",
+  "forward_contract": "Dense control uses Pre-LN, scaled dot-product attention and GELU. EML uses grouped signed4, reference-coordinate centering, tropical content scores, normalized log-domain value mixing and softplus. Both use identical causal log-lag position biases. Byte embedding lookup and causal routing are address/control operations. CPU/GPU training uses autograd; only the mathematical EML forward and the emulated optimizer have the multiplication-free claim.",
+  "slice_verification": [
+    {
+      "seed": 0,
+      "max_abs_error": 0.0,
+      "gates": 33872,
+      "wavefront_depth": 697,
+      "min_ln_arg": 2.6217273894613575e-07,
+      "max_exp_arg": 16.154262241479262,
+      "gate0_pole_violations": 0,
+      "multiplications": 0
+    },
+    {
+      "seed": 17,
+      "max_abs_error": 1.1102230246251565e-15,
+      "gates": 33872,
+      "wavefront_depth": 697,
+      "min_ln_arg": 2.6217273894613575e-07,
+      "max_exp_arg": 16.154262241479262,
+      "gate0_pole_violations": 0,
+      "multiplications": 0
+    },
+    {
+      "seed": 222,
+      "max_abs_error": 4.440892098500626e-16,
+      "gates": 33872,
+      "wavefront_depth": 697,
+      "min_ln_arg": 2.6217273894613575e-07,
+      "max_exp_arg": 16.154262241479262,
+      "gate0_pole_violations": 0,
+      "multiplications": 0
+    }
+  ],
+  "optimizer": {
+    "implementation": "B1 GPT binary32 barrel core",
+    "betas": [
+      "7/8",
+      "31/32"
+    ],
+    "epsilon": "2^-24 added after square root",
+    "decay": "2^-17 per update",
+    "lr": "2^-10 default; five-bit shift",
+    "bias_step_policy": "Supply min(t,1023) to the 10-bit step_index port. Both bias corrections have rounded to zero at saturation.",
+    "pin_replay": "18 exact output words for 6 consecutive CXXRTL transactions, with positive, negative and zero gradients. 384 additional oracle output words across 8 step indices and 16 parameters.",
+    "qualification": "Tests cover the optimizer with a supplied binary32 gradient. They do not establish bit equivalence of PyTorch autodiff, loss reduction, or the full training pipeline to B1.",
+    "rtl_sha256": {
+      "champion_adamw_unit.v": "79fc02b35d08c9dd1af0ca5f48c0f471cfcb46fb111539f4ab85c7a61b12339a",
+      "champion_bwd_cell.v": "3425157587af583953fe09ba11a018fe5a4d2524b1597dcb0906b917f6eadb55"
+    }
+  },
+  "corpus": {
+    "local": "Tracked Markdown, reStructuredText, Lean, Rust and Python plus seeded multistep integer derivations. Real source bytes and synthetic templates can share language. Content leakage checks operate on documents, frames and contiguous byte substrings, not semantic paraphrases.",
+    "external": "Optional Python datasets with streaming and a pinned hub revision for WikiText-2/103, TinyStories or OpenWebText. Only upstream train is used to construct the study partitions. These four hub downloads were not exercised locally.",
+    "shakespeare": {
+      "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "download_checked": true,
+      "context": 32,
+      "accepted_windows": {
+        "train": 29780,
+        "val": 1857,
+        "test": 1520
+      }
+    },
+    "sealed_test": "Training and fitting read train and val only. Reserve test for independent confirmation after freezing architecture, optimizer and fit criteria."
+  },
+  "campaign": {
+    "proposed_context": 128,
+    "proposed_batch": 8,
+    "proposed_training_tokens": [
+      262144,
+      1048576,
+      4194304,
+      16777216
+    ],
+    "proposed_seeds": [
+      7,
+      31,
+      59,
+      83,
+      101
+    ],
+    "hardware_launch": "No provisioning in this task",
+    "sharding": "One worker per architecture/rung/seed. Use the same code, ROMs, corpus snapshot, torch version, context, batch size, lr and stream seed. One increasing-budget run produces nested token prefixes with identical optimizer steps.",
+    "example": "python -m experiments.eml_lm_scaling.run_scaling_sweep --device cuda --architectures PureEMLLM_ShiftAdamW --rungs 0 --seeds 7 --context 128 --batch 8 --budgets 262144 1048576 4194304 16777216 --val-tokens 131072 --source wikitext-103 --revision <40-hex-hub-commit> --source-bytes 100000000 --output worker.json",
+    "aggregation": "python -m experiments.eml_lm_scaling.run_scaling_sweep --merge worker-*.json --bootstrap 500 --alpha-margin 0.05 --calibration calibration.json --output campaign.json",
+    "inference": "Report both fixed-D and joint fits with bootstrap intervals and largest-N out-of-sample error. Paired alpha-difference interval must lie inside the preregistered +/-0.05 equivalence margin. Poor convergence, insufficient coverage of the data-limited regime or a wide interval leaves the hypothesis open. Proposed D grid is an initial sweep; 16.8M tokens at 100M parameters cannot establish the global compute-optimal frontier.",
+    "costs": "Measure operations and end-to-end energy per training run on RTX 4090 (enable --dense-math tf32 for a separately labeled control and verify Tensor Core utilization). For AWS F2 VU47P use complete B1+B2 scheduled cycles and HBM traffic with calibrated clock/power. For 7nm EML ASIC provide PVT-specific synthesized energy and distinguish projections from measured board joules.",
+    "calibration_schema": {
+      "platforms": {
+        "<platform>": {
+          "provenance": "calibration identifier, units and conditions",
+          "clock_hz": "number",
+          "pJ_per_op": "number",
+          "pJ_per_hbm_byte": "number",
+          "static_W": "number",
+          "usd_per_hour": "number",
+          "LUT": "optional count",
+          "URAM": "optional count"
+        }
+      },
+      "runs": [
+        {
+          "architecture": "model name",
+          "seed": "integer",
+          "N_total": "integer",
+          "D": "integer",
+          "platform": "<platform>",
+          "operation_unit": "FLOP or EML gate",
+          "counters": {
+            "cycles": "integer",
+            "ops": "integer",
+            "hbm_bytes": "integer"
+          },
+          "measurement_alternative_to_counters": {
+            "source": "meter and profiler capture",
+            "seconds": "number",
+            "joules": "number",
+            "operations": "number"
+          }
+        }
+      ]
+    },
+    "qualification": "Use the literal key measurement in place of counters for board telemetry. Fixed per-operation energy is a calibrated model. The analytic optimum assumes C=k*N*D and can be fractional or outside the observed grid. Empirical frontiers use only observed nondominated points."
+  },
+  "pytest": {
+    "command": ".venv/bin/pytest tests/test_eml_lm_scaling_harness.py -v -p no:cacheprovider",
+    "passed": 10
+  },
+  "cpu_smoke": {
+    "protocol": {
+      "dense_math": "ieee",
+      "corpus": {
+        "context": 16,
+        "vocab": 256,
+        "split_seed": 41,
+        "splits": {
+          "test": {
+            "documents": 35,
+            "windows": 12688,
+            "rejected": 21126,
+            "documents_sha256": "27ccf2d5ea3b89580c0e829b8dae23e1ba603c757142ae8b4e848e2d37070252",
+            "bytes_sha256": "70b1a2671825b419d724d8aeeaea58bf9dc94e5b9949a81ee3dce606e4d12c83"
+          },
+          "val": {
+            "documents": 40,
+            "windows": 15959,
+            "rejected": 29792,
+            "documents_sha256": "88db2d0396ce1c641bb4ec18ca334d7af8670d0fdb088a374bd213c6560dbffb",
+            "bytes_sha256": "d1401a5db7ef9a1f49cf52fbd8ae0e5463720d5cad8bb96263e08ed388e43b54"
+          },
+          "train": {
+            "documents": 713,
+            "windows": 184269,
+            "rejected": 480513,
+            "documents_sha256": "e4e5b088eb72968ed3335164a9a172a8d6fbb2dd1506b9eb2c62b6403c593d95",
+            "bytes_sha256": "fc2ccda42aa493b6bdd522da91ae5bbbd02b0079b39f8624390b6eb67f84da48"
+          }
+        },
+        "excluded_cross_split_substring_length": 17
+      },
+      "lr": 0.0009765625,
+      "batch": 2,
+      "stream_seed": 73,
+      "validation_tokens": 64,
+      "torch_version": "2.15.0+cpu",
+      "source": "local",
+      "revision": null,
+      "optimizer_contract": "binary32-dyadic-v1",
+      "tokenizer": "raw bytes",
+      "implementation_sha256": {
+        "models.py": "b3a850b1d76e5a13bb5ba6eaa69ca789f21a975a33c61b3e0ce918c7c7ab3778",
+        "optimizer.py": "8e21b970b4906cf430a7e0c1c318fbb79790d112434237712a13762894aca876",
+        "corpus.py": "50d820c2c912b9cb7835f0c7509064cdabe633a50d9f70c87e656df97724bf72",
+        "run_scaling_sweep.py": "44a9e339227fb27dfc32da26e14a0287065faa81b561ee5577cacc7d7860954d",
+        "fast_lse_kernel.py": "4d0d9e280f422dbef01dea15a2efddd60968ae03492b3813b444c65464ad2872",
+        "log.hex": "5db7875c13db2ab65b85f1f277f77d2b124b77ff9eb80e38ca748692c9f656ec",
+        "exp.hex": "44469008bd0f8a62933483f7616db2db5ba5e7ade0a9282ca11a0a78494f8cec",
+        "bias1.hex": "fd49f7f11e4bf2df3bb08ff28b0ab1d233a7ad3e6d5e9993c36fea1b848f0d51",
+        "bias2.hex": "3852d8109c192f845cb942ebebd47c18ab8a54e8de8ac446cb16cbe7b5f178fe"
+      }
+    },
+    "observations": [
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 8,
+          "hidden": 16,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 4920,
+        "N_non_emb": 2872,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.639134243868039,
+        "BPB": 8.135551008535554,
+        "train_seconds": 0.005663565010763705
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 8,
+          "hidden": 16,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 4920,
+        "N_non_emb": 2872,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.636408926401614,
+        "BPB": 8.131619206541895,
+        "train_seconds": 0.008436533971689641
+      },
+      {
+        "architecture": "PureEMLLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 8,
+          "hidden": 16,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 4920,
+        "N_non_emb": 2872,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.587902996306179,
+        "BPB": 8.061639941739504,
+        "train_seconds": 0.0159529410302639
+      },
+      {
+        "architecture": "PureEMLLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 8,
+          "hidden": 16,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 4920,
+        "N_non_emb": 2872,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.583748182675803,
+        "BPB": 8.055645812719144,
+        "train_seconds": 0.03010751912370324
+      },
+      {
+        "architecture": "PureEMLLM_ShiftAdamW",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 8,
+          "hidden": 16,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 4920,
+        "N_non_emb": 2872,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.587902995606161,
+        "BPB": 8.061639940729592,
+        "train_seconds": 0.09879096003714949
+      },
+      {
+        "architecture": "PureEMLLM_ShiftAdamW",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 8,
+          "hidden": 16,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 4920,
+        "N_non_emb": 2872,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.583748177517578,
+        "BPB": 8.055645805277399,
+        "train_seconds": 0.13740212400443852
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 12,
+          "hidden": 24,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 7636,
+        "N_non_emb": 4564,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.496609506232042,
+        "BPB": 7.929931276344101,
+        "train_seconds": 0.0038092719623818994
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 12,
+          "hidden": 24,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 7636,
+        "N_non_emb": 4564,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.488812229774896,
+        "BPB": 7.918682184266936,
+        "train_seconds": 0.006639003986492753
+      },
+      {
+        "architecture": "PureEMLLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 12,
+          "hidden": 24,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 7636,
+        "N_non_emb": 4564,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.7082306269778265,
+        "BPB": 8.23523601779141,
+        "train_seconds": 0.014632935053668916
+      },
+      {
+        "architecture": "PureEMLLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 12,
+          "hidden": 24,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 7636,
+        "N_non_emb": 4564,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.704374430903849,
+        "BPB": 8.229672702838787,
+        "train_seconds": 0.028863743063993752
+      },
+      {
+        "architecture": "PureEMLLM_ShiftAdamW",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 12,
+          "hidden": 24,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 7636,
+        "N_non_emb": 4564,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.7082306209596325,
+        "BPB": 8.23523600910899,
+        "train_seconds": 0.041677504079416394
+      },
+      {
+        "architecture": "PureEMLLM_ShiftAdamW",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 12,
+          "hidden": 24,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 7636,
+        "N_non_emb": 4564,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.704374412169941,
+        "BPB": 8.22967267581147,
+        "train_seconds": 0.0790924800094217
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 16,
+          "hidden": 32,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 10608,
+        "N_non_emb": 6512,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.587537423956805,
+        "BPB": 8.061112532323977,
+        "train_seconds": 0.0037209029542282224
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 16,
+          "hidden": 32,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 10608,
+        "N_non_emb": 6512,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.582002609845212,
+        "BPB": 8.053127483452938,
+        "train_seconds": 0.006575935985893011
+      },
+      {
+        "architecture": "PureEMLLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 16,
+          "hidden": 32,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 10608,
+        "N_non_emb": 6512,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.587368594234379,
+        "BPB": 8.060868962520678,
+        "train_seconds": 0.016101240064017475
+      },
+      {
+        "architecture": "PureEMLLM",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 16,
+          "hidden": 32,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 10608,
+        "N_non_emb": 6512,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.58335018651158,
+        "BPB": 8.055071625626725,
+        "train_seconds": 0.0313168071443215
+      },
+      {
+        "architecture": "PureEMLLM_ShiftAdamW",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 16,
+          "hidden": 32,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 10608,
+        "N_non_emb": 6512,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 32,
+        "steps": 1,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.587368586048546,
+        "BPB": 8.060868950711017,
+        "train_seconds": 0.04106787999626249
+      },
+      {
+        "architecture": "PureEMLLM_ShiftAdamW",
+        "seed": 7,
+        "stream_seed": 73,
+        "shape": {
+          "width": 16,
+          "hidden": 32,
+          "layers": 1,
+          "heads": 2
+        },
+        "N_total": 10608,
+        "N_non_emb": 6512,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 64,
+        "steps": 2,
+        "context": 16,
+        "val_tokens": 64,
+        "val_nll_nats": 5.583350179493766,
+        "BPB": 8.05507161550216,
+        "train_seconds": 0.08102883002720773
+      }
+    ],
+    "fits": {
+      "PureEMLLM": {
+        "D=32": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        },
+        "D=64": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        },
+        "joint": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        }
+      },
+      "PureEMLLM_ShiftAdamW": {
+        "D=32": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        },
+        "D=64": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        },
+        "joint": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        }
+      },
+      "StandardTransformerLM": {
+        "D=32": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        },
+        "D=64": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        },
+        "joint": {
+          "status": "insufficient evidence",
+          "reason": "need an independent N by D experimental grid"
+        }
+      }
+    },
+    "conditional_optima": {},
+    "optimizer_exponent_comparison": {
+      "status": "insufficient evidence",
+      "reason": "need at least three paired seeds across the complete factorial grid"
+    },
+    "cost_frontiers": []
+  }
+}

@@ -1,0 +1,8 @@
+# running in M1_trap_ignores_zero_flag_gate0_pipeline_prove/model/
+read_rtlil design_prep.il
+hierarchy -smtcheck
+delete */t:$print
+formalff -assume
+dffunmap
+stat
+write_smt2 -wires design_smt2.smt2

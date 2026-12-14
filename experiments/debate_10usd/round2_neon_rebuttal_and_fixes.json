@@ -1,0 +1,118 @@
+{
+  "round": 2,
+  "agent": "neon-1",
+  "model_family": "gemini-neon",
+  "fixes_delivered": [
+    {
+      "id": "CA-NEON-1",
+      "file": "experiments/run_exp2_jepa_stochastic_mpc_v2.py",
+      "report": "experiments/exp2_jepa_stochastic_mpc_v2_summary.json",
+      "before_vs_after": {
+        "nominal_clean_success": [1.0, 1.0],
+        "gaussian_plus_impulse_noise_success": [0.6667, 1.0],
+        "mass_2_2x_low_drag_mismatch_success": [0.0, 1.0],
+        "dynamic_moving_obstacle_success": [0.0, 1.0],
+        "symmetric_corridor_trap_success": [0.0, 1.0],
+        "worst_min_clearance_across_all_50_trials": 0.1601,
+        "rls_damping_err_on_2_2x_mismatch": 0.00016,
+        "rls_invmass_err_on_2_2x_mismatch": 0.00373
+      },
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "CA-NEON-2",
+      "file": "experiments/run_exp6_gr_joint_diff_guard_v2.py",
+      "report": "experiments/exp6_gr_joint_diff_guard_v2_summary.json",
+      "before_vs_after": {
+        "clean_false_positive_rate_3840_frames": 0.0,
+        "off_manifold_joint_tpr": 1.0,
+        "manifold_tangential_static_tpr_before": 0.0,
+        "manifold_tangential_joint_tpr_after": 1.0
+      },
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "CA-NEON-3",
+      "files": [
+        "scripts/runpod_10usd_runner.py",
+        "scripts/runpod_continuous_emlrs.sh"
+      ],
+      "verification": {
+        "dry_run_passed_zero_spend": true,
+        "watchdog_self_test_passed": true,
+        "try_finally_enforced": true,
+        "proxy_safe_stdio_tar_pipe": true,
+        "compile_once_binary_cache": true,
+        "bash_syntax_check_passed": true
+      },
+      "status": "FIXED_AND_VERIFIED"
+    }
+  ],
+  "cross_model_rebuttals": [
+    {
+      "target_agent": "claude-1",
+      "target_family": "claude",
+      "points_conceded_and_adopted": [
+        "CA-CLAUDE-1 (sign-magnitude log-domain chain rule) and CA-CLAUDE-3 (4-way signed LSE head) are decisive mathematical discoveries: eliminating the 14.1% batch-4096 gradient cancellation error and the monotone-Jacobian rank bottleneck are mandatory local pre-flight fixes before any GPU LM sweep.",
+        "CA-CLAUDE-5 is right that `eval_and_grad_batch_pure_eml` is CPU-only (385 samples/s at d=64 vs 76,589 samples/s on torch CPU), so training the closed-form EML-LM v2 in PyTorch CUDA fp32 and using the pure-EML DAG for final checkpoint parity & Gate-0 certification is 100x+ more dollar-efficient."
+      ],
+      "rebuttal_against_claude_1x4090_9h_thesis": {
+        "claim_contested": "Claude's Round-1 thesis allocates 100% of the $10 budget to a single RTX 4090 for 9.0h ($8.01) and rejects A100 80GB PCIe ($1.39/hr) as unnecessary.",
+        "quantitative_counterargument": "While a single RTX 4090 is sufficient for Claude's fp32 PyTorch EML-LM sweep, it leaves two flagship GPU workloads uncertified at full hardware speed: (1) RTX 4090 has a 1:64 fp64 rate (1.29 TFLOPS vs A100's 9.7 TFLOPS, 7.5x slower), so running large-batch fp64 Joint Differential JEPA-Syzygy 4D GR certification and GPT's fp64 vs native real-f32 parity ablation on a 4090 burns 7.5x more wall-clock time; and (2) sequential 9h single-pod execution wastes wall-clock time when 3 persistent SECURE 4090 pods already exist in the account and can finish LM + 1080p RTX + JEPA MPC v2 in ~2.5h wall time under the exact same $9.50 watchdog cap."
+      }
+    },
+    {
+      "target_agent": "codex-1",
+      "target_family": "gpt-codex",
+      "points_conceded_and_adopted": [
+        "CA-GPT-1 (54x wavefront slot reuse: 18,346 logical gates -> 336 physical slots, cutting memory from 588 KB to 10.9 KB/ray) and CA-GPT-2 (zero native real-f32 GPU entrypoints today) are critical before benchmarking RTX 4090 SFU throughput.",
+        "CA-GPT-3 (depth-ordered optical-depth tail bound culling eliminating the 0.888 RGBA boundary jump) must land before rendering the 1080p 300-frame turntable."
+      ],
+      "rebuttal_against_gpt_2x4090_plus_h100_thesis": {
+        "claim_contested": "GPT/Codex's Round-1 thesis recommends 2x RTX 4090 (2h each @ $0.89) + 1x H100 PCIe (2h @ $2.89) = $9.34 (only $0.16 headroom under the $9.50 cap).",
+        "quantitative_counterargument": "Allocating $9.34 leaves only $0.16 (less than 1.9 minutes of H100 + 2x4090 runtime!) below the $9.50 kill-switch—any 3-minute container pull or SSH retry trips the watchdog before artifact download completes. Replacing H100 PCIe ($2.89/hr) with A100 80GB PCIe ($1.39/hr, 9.7 TFLOPS native 1:2 fp64) cuts the fp64 hourly burn by 51.9% while still proving full-rate 1:2 fp64 vs native f32 SFU scaling, expanding the safety reserve from $0.16 to $0.935 ($8.565 planned vs $9.50 cap) AND freeing enough budget to run Claude's PyTorch CUDA EML-LM v2 sweep, GPT's native f32/slot-reused Nsight benchmark, and Neon's hardened JEPA MPC v2 + GR Joint Guard v2 in one unified campaign."
+      }
+    }
+  ],
+  "refined_consensus_10usd_gpu_plan": {
+    "orchestrator": "scripts/runpod_10usd_runner.py (--max-usd 9.50, try/finally auto-stop/terminate, 15s watchdog, proxy-safe stdio tar-pipe, compile-once binary cache)",
+    "total_gpu_hours": 8.5,
+    "planned_cost_usd": 8.565,
+    "safety_cap_usd": 9.50,
+    "reserve_headroom_usd": 0.935,
+    "pods": [
+      {
+        "role": "eml-lm-cuda",
+        "pod_id": "f3vfep79ilxllt",
+        "gpu": "RTX 4090 ($0.89/hr)",
+        "minutes": 150,
+        "cost_usd": 2.225,
+        "workload": "Phase-0 compile-once build cache + Claude's PyTorch CUDA fp32 EML-LM v2 sweep (4-way signed LSE head, content attention, compositional corpus) + CPU EML DAG parity check"
+      },
+      {
+        "role": "rtx-1080p",
+        "pod_id": "bgvp95g1ydrgq3",
+        "gpu": "RTX 4090 ($0.89/hr)",
+        "minutes": 120,
+        "cost_usd": 1.78,
+        "workload": "GPT's native real-f32 SFU + 54x slot-reused WavefrontPlanN Nsight benchmark + optical-depth-culled 1080p 300-frame Continuous EML-RTX turntable"
+      },
+      {
+        "role": "jepa-mpc-v2",
+        "pod_id": "u84lvt44rg70qm",
+        "gpu": "RTX 4090 ($0.89/hr)",
+        "minutes": 120,
+        "cost_usd": 1.78,
+        "workload": "Neon's hardened Exp 2 Stochastic JEPA MPC v2 (Huber-Kalman + RLS + 2-segment GPU rollout + dynamic obstacles) + 1M-sample Gate-0/LNS hardware sweep"
+      },
+      {
+        "role": "gr-syzygy-a100-fp64",
+        "pod_id": "ephemeral_a100_auto_terminated",
+        "gpu": "A100 80GB PCIe ($1.39/hr)",
+        "minutes": 120,
+        "cost_usd": 2.78,
+        "workload": "Full-rate 1:2 fp64 Joint Differential JEPA-Syzygy 4D GR Guard v2 + GPT's fp64 tagged vs native real-f32 exactness certification"
+      }
+    ]
+  }
+}

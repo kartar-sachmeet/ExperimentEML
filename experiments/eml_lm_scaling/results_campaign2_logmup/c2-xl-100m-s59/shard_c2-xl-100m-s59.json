@@ -1,0 +1,396 @@
+{
+  "protocol": {
+    "dense_math": "ieee",
+    "corpus": {
+      "context": 128,
+      "excluded_cross_split_substring_length": 63,
+      "split_seed": 41,
+      "splits": {
+        "test": {
+          "bytes_sha256": "9cde67afdfc1a89fa56d19bc0a97b2d03f5af6047133fa9fa2fcb9b312c1b60a",
+          "documents": 454,
+          "documents_sha256": "17a503747acec407d5f79be8d54c759a497b3dcedbcd799bd329bb2a2d547ce6",
+          "rejected": 271,
+          "windows": 5274
+        },
+        "train": {
+          "bytes_sha256": "789ced10a164807e2d82a94344e82a6421c00ffdfad6ec32ec9ebff613e02b58",
+          "documents": 8411,
+          "documents_sha256": "b613b03ac910157110d734a68f248fb67bf6a502c39fd1a0544dcb2f28176894",
+          "rejected": 49899,
+          "windows": 58222
+        },
+        "val": {
+          "bytes_sha256": "5bbb277f5b37053f41a42943476b08c89d02e5c923396bc440bc38352a56f07a",
+          "documents": 484,
+          "documents_sha256": "6ae430cc5278cb3d35dc66498f834f010f0fbe2410f8731765a8d8f65f5086f2",
+          "rejected": 3357,
+          "windows": 3885
+        }
+      },
+      "vocab": 256
+    },
+    "lr": 0.0009765625,
+    "batch": 16,
+    "stream_seed": 73,
+    "validation_tokens": 16384,
+    "torch_version": "2.4.1+cu124",
+    "source": "local",
+    "revision": null,
+    "optimizer_contract": "binary32-dyadic-v1",
+    "tokenizer": "raw bytes",
+    "lr_eml": 0.03125,
+    "dense_grad_clip": 1.0,
+    "implementation_sha256": {
+      "models.py": "91a72b1cb35f45eb6986bf46564dc6e73b7dd5a663cfa1bb6849a7406adfb1fd",
+      "optimizer.py": "c810b5725faf331031d337bb7452002ededcf7041d7a14cd304fb2f33d8ec245",
+      "corpus.py": "1ad6cd8a4cea9bce9b7e35c2577962b090cb4f510af958967d665287d02a6ff7",
+      "run_scaling_sweep.py": "58c5b7a25b3b68ff634153c5d67b559ac3895dd9055d74d4c640d85f72449893",
+      "fast_lse_kernel.py": "37c546369da02b74844c44437840cb9f2d532b9c731fd968be1b6521b75c84ec",
+      "log.hex": "5db7875c13db2ab65b85f1f277f77d2b124b77ff9eb80e38ca748692c9f656ec",
+      "exp.hex": "44469008bd0f8a62933483f7616db2db5ba5e7ade0a9282ca11a0a78494f8cec",
+      "bias1.hex": "fd49f7f11e4bf2df3bb08ff28b0ab1d233a7ad3e6d5e9993c36fea1b848f0d51",
+      "bias2.hex": "3852d8109c192f845cb942ebebd47c18ab8a54e8de8ac446cb16cbe7b5f178fe"
+    }
+  },
+  "observations": [
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.14675083660079,
+      "BPB": 4.539801826877157,
+      "train_seconds": 7.199024631641805
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.776959698344344,
+      "BPB": 4.006305985549897,
+      "train_seconds": 14.005927993217483
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5207009561821354,
+      "BPB": 3.636602769048035,
+      "train_seconds": 27.71123161003925
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.3385891663025773,
+      "BPB": 3.373870992901384,
+      "train_seconds": 55.40494209481403
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.7778575587643757,
+      "BPB": 4.007601324325287,
+      "train_seconds": 12.718550096498802
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.54678294054197,
+      "BPB": 3.674231118540512,
+      "train_seconds": 25.373758545145392
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.386550500987932,
+      "BPB": 3.443064572606361,
+      "train_seconds": 50.7818205493968
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.184361137064677,
+      "BPB": 3.151366979953787,
+      "train_seconds": 102.09254558617249
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.7779001585659584,
+      "BPB": 4.007662782847773,
+      "train_seconds": 54.89104297221638
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.538923693422691,
+      "BPB": 3.662892621696407,
+      "train_seconds": 109.59289805102162
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.420069112874752,
+      "BPB": 3.491421707752958,
+      "train_seconds": 218.6467694954481
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA RTX A6000",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.1917534030173,
+      "BPB": 3.162031765384568,
+      "train_seconds": 436.7668362550903
+    }
+  ],
+  "fits": {
+    "LogMuP_PureEML_LM": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    },
+    "StandardTransformerLM_MuP": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    }
+  },
+  "conditional_optima": {},
+  "optimizer_exponent_comparison": {
+    "status": "insufficient evidence",
+    "reason": "need at least three paired seeds across the complete factorial grid"
+  },
+  "cost_frontiers": []
+}

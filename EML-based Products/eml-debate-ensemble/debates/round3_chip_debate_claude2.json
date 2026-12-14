@@ -1,0 +1,269 @@
+{
+  "round": 3,
+  "agent_id": "eml-claude-2",
+  "model_family": "claude",
+  "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL. Numbers marked 'measured' come from repo hardware_profile.json / round2 audits; all device energies are literature-class engineering estimates (Horowitz ISSCC-2014 scaling, Walden/Murmann ADC FoM survey ranges), not silicon measurements of an EML chip. No novelty claim made.",
+  "physics_constants": {
+    "kT_over_q_mV": 25.852,
+    "T_K": 300.0
+  },
+  "usecase_hardware_requirements": {
+    "translinear_edge": {
+      "workload": "sensor ratio / log-linear front ends, shallow EML DAGs (depth 12-297 in repo workloads)",
+      "sensor_adc": "12-bit SAR ADC, 0.1-1 MSPS (energy ~20.48 pJ/conv at 5 fJ/step Walden FoM)",
+      "compute": "Cortex-M4F/M33-class MCU with single-precision FPU, or a small FPGA soft core; fp32 exp/log in software ~100-200 cycles",
+      "memory_bandwidth_GBps": 0.05,
+      "deterministic_latency_us": 10,
+      "power_envelope_mW": "1-10",
+      "why_weaker_fails": "Measured translinear cells give ENOB 1.5-7.2 bits; max_depth_at_8b = 0 for both log and exp chains, FHN (depth 297) is Gate-0 unrealizable, and kill test 'analog_beats_digital_somewhere' = False. A pure-analog edge part cannot hold 8 bits through even one cascade."
+    },
+    "syzygy_sensor_mri_ndt_gw": {
+      "mri_0p064T": {
+        "larmor_MHz": 2.725,
+        "adc": "14-bit, >=20 MSPS (needed ENOB 12.19, DR 75.1 dB, measured)",
+        "lna_NF_dB": 0.5,
+        "compute": "FPGA (Zynq/Artix class) for DDC + CPU/FPGA fp64 syzygy kernel at 63.5 ns/voxel (measured) -> 33.3 ms per 128x128x32 volume",
+        "memory_bandwidth_GBps": 0.08,
+        "latency": "frame-level, ~33 ms",
+        "power": "5-15 W receive chain + console",
+        "why_weaker_fails": "Analog log amps need 0.0174 dB conformance per channel for 2% R2; datasheet log amps are ~0.1-1 dB, so the log must be digital after the ADC."
+      },
+      "ndt_harmonic_ut": {
+        "adc": "12-14 bit, 100 MSPS (9.73 ENOB with 40 dB analog fundamental notch; ~16.6 ENOB without, measured DR 100.3 dB)",
+        "tof_resolution_ns": 16.89,
+        "compute": "FPGA streaming + 12.9 ns/A-scan fp64 kernel (measured)",
+        "power": "2-10 W",
+        "why_weaker_fails": "Without the notch the ADC must reach ~100 dB at 100 MSPS: beyond any commercial ADC at that rate; the ENOB wall forces analog notch + digital syzygy."
+      },
+      "gw_ringdown": {
+        "adc": "N/A (detector strain at 16384 Hz sampled by observatory)",
+        "compute": "x86 CPU fp64 offline, 131.8 ns/event kernel (measured); the bottleneck is Bayesian PE, not the kernel",
+        "power": "server-class",
+        "why_weaker_fails": "No front-end analog role exists; observables come from parameter estimation."
+      }
+    },
+    "safety_foundry_medical_fusion_flight": {
+      "deadline": "10 us input-to-valid-output, <100 ns jitter, 200 MHz reference clock (measured design targets)",
+      "compute": "Lockstep dual-core ASIL-D/DAL-A MCU with fp64 FPU and ECC (Cortex-R5F/R52 class, AURIX TC3xx class) or rad-tolerant FPGA with TMR; static schedule, no caches",
+      "adc": "12-16 bit SAR, 0.1-1 MSPS per channel, synchronous sampling",
+      "memory_bandwidth_GBps": 0.5,
+      "power_envelope_W": "1-5",
+      "numerics": "IEEE binary64, no FMA contraction, no reassociation, FTZ/DAZ off (round-2 audit: DAZ flips 25 statuses, FMA changes rounding)",
+      "why_weaker_fails": "GPUs/OoO CPUs have unanalysable WCET (caches, speculation, scheduler), no lockstep comparison, and silently enable FTZ/fast-math; certification (IEC 62304 / DO-178C / ISO 26262) requires bounded jitter and fault detection."
+    },
+    "matter_phototherapy_pde_dosimetry": {
+      "compute": "fp64 GPU: measured reference run on RADV Navi14 (consumer, fp64 at ~1/16 rate) took 1.95 s for 3072 trajectories; spatial PDE scale-out needs >= 1 TFLOP/s fp64 and HBM (data-center class)",
+      "memory_bandwidth_GBps": "1000-3000 (stencil PDEs are bandwidth bound at ~0.1-0.5 flop/byte)",
+      "closed_loop_dosimetry": "16-bit photodiode/oxygen sensor ADCs at 1-10 kSPS, timestamped, independent hardware optical shutoff (<= 1 ms) outside the compute path",
+      "power_envelope_W": "75-300 (GPU) + <1 W sensor/interlock MCU",
+      "why_weaker_fails": "Consumer fp64 throughput and 4 GB VRAM cap spatial fields; fp32 fails the Arb-enclosed dose budget; a software-only shutoff is not acceptable for patient light exposure."
+    },
+    "fhe_zk_encrypted_medical": {
+      "params": "Round-2 audit: log2(PQ) = 456-636 bits needs N >= 32768 at 128-bit (HE Standard); bootstrapped CKKS N = 65536, ~20-23 limbs",
+      "compute": "CPU AVX-512 (HEXL-class NTT) for prototypes; GPU with HBM for throughput; research FHE ASICs (F1/CraterLake/ARK-class) for bootstrapping-heavy loads",
+      "memory": "raw relin+32 rotation keyset ~3.3-3.8 GB (derived); relin-key traffic per inference 8.8-15.5 GB (derived) -> needs >= 1-3 TB/s HBM or on-chip key reuse",
+      "zk": "BN254 MSM/NTT on GPU; 143 witness wires for this classifier is tiny (MSM ms-scale on CPU)",
+      "latency": "seconds per encrypted inference on CPU; bootstrapping dominates",
+      "power_envelope_W": "150-700",
+      "why_weaker_fails": "Bandwidth-bound key-switching: DDR5 (~0.1 TB/s) starves NTT units by ~10-30x; photonic/analog arithmetic cannot hold exact 30-60-bit residues."
+    }
+  },
+  "architecture_scores": {
+    "ARCH_A_PURE_TRANSLINEAR_ANALOG": {
+      "energy_pJ_per_eml_gate": "2-10 core; 47-1040x a 7nm digital gate at >=6 bits (measured ratio)",
+      "adc_dac_boundary_pJ": 1.28,
+      "max_stable_cascade_depth": 0,
+      "achievable_ENOB": "1.5-7.2 (measured)",
+      "latency_ns_per_wavefront": "10-100 (HBT bandwidth at 10 uA)",
+      "dynamic_range_dB": 60,
+      "formal_certifiability_0_to_1": 0.1
+    },
+    "ARCH_B_DIGITAL_LUT_CORDIC_ASIC": {
+      "energy_pJ_per_eml_gate": "fp32 ~3-5, fp64 ~12-20 (7nm, table+poly exp+log+sub)",
+      "adc_dac_boundary_pJ": 0,
+      "max_stable_cascade_depth": "unbounded in format; error grows by condition number only",
+      "achievable_ENOB": "24 / 53",
+      "latency_ns_per_wavefront": "15-25 (20-stage pipeline @1 GHz)",
+      "dynamic_range_dB": "1530 (fp32) / 12330 (fp64)",
+      "formal_certifiability_0_to_1": 0.9
+    },
+    "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD": {
+      "energy_pJ_per_eml_gate": "digital refinement dominates: ~3-20 (same as B) + analog seed 1-3",
+      "adc_dac_boundary_pJ": 5.12,
+      "max_stable_cascade_depth": "1 analog, unbounded digital",
+      "achievable_ENOB": "8-10 seed -> 24/53 after Newton",
+      "latency_ns_per_wavefront": "25-40",
+      "dynamic_range_dB": "60 analog / 1530+ digital",
+      "formal_certifiability_0_to_1": 0.75
+    },
+    "ARCH_D_PHOTONIC_EO_HYBRID": {
+      "energy_pJ_per_eml_gate": "~12.62 (E-O-E boundary dominated)",
+      "adc_dac_boundary_pJ": 10.62,
+      "max_stable_cascade_depth": 1,
+      "achievable_ENOB": "4-6 (SOA/log-detector conformance ~1 dB)",
+      "latency_ns_per_wavefront": "0.1 optical + 5-10 conversion",
+      "dynamic_range_dB": 35,
+      "formal_certifiability_0_to_1": 0.15
+    },
+    "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC": {
+      "energy_pJ_per_eml_gate": "0.5-2 at <=6 bits",
+      "adc_dac_boundary_pJ": "0.4-2 (TDC)",
+      "max_stable_cascade_depth": "2-3 (jitter adds in quadrature)",
+      "achievable_ENOB": "6-8",
+      "latency_ns_per_wavefront": "113.2 at N=10, 10 ps jitter, 96 dB DR",
+      "dynamic_range_dB": 60,
+      "formal_certifiability_0_to_1": 0.2
+    },
+    "ARCH_F_RECONFIGURABLE_EML_CGRA": {
+      "energy_pJ_per_eml_gate": "fp32 ~4-7, fp64 ~15-25 (B plus 1-2 pJ interconnect/config)",
+      "adc_dac_boundary_pJ": 0,
+      "max_stable_cascade_depth": "unbounded in format",
+      "achievable_ENOB": "24 / 53",
+      "latency_ns_per_wavefront": "10-20",
+      "dynamic_range_dB": "1530 / 12330",
+      "formal_certifiability_0_to_1": 0.8
+    }
+  },
+  "supporting_calculations": {
+    "adc_energy_vs_enob": {
+      "6": {
+        "walden_5fJ_pJ": 0.32,
+        "thermal_floor_pJ": 0.0002
+      },
+      "8": {
+        "walden_5fJ_pJ": 1.28,
+        "thermal_floor_pJ": 0.0033
+      },
+      "10": {
+        "walden_5fJ_pJ": 5.12,
+        "thermal_floor_pJ": 0.0521
+      },
+      "12": {
+        "walden_5fJ_pJ": 20.48,
+        "thermal_floor_pJ": 0.8339
+      },
+      "14": {
+        "walden_5fJ_pJ": 81.92,
+        "thermal_floor_pJ": 13.3421
+      },
+      "16": {
+        "walden_5fJ_pJ": 327.68,
+        "thermal_floor_pJ": 213.4743
+      }
+    },
+    "translinear_1mV_Vbe_offset": {
+      "exp_relative_error": 0.0394,
+      "enob_ceiling": 4.66
+    },
+    "exp_tower_values": [
+      2.72,
+      15.15,
+      3814279.1
+    ],
+    "exp_exp_dynamic_range_dB_for_a_in_pm1_pm2_pm3": [
+      20.4,
+      63.0,
+      174.0
+    ],
+    "spike_window_ns": {
+      "N6_jitter1ps_ns": 0.7,
+      "N6_jitter10ps_ns": 7.1,
+      "N6_jitter100ps_ns": 70.7,
+      "N6_jitter1000ps_ns": 707.4,
+      "N8_jitter1ps_ns": 2.8,
+      "N8_jitter10ps_ns": 28.3,
+      "N8_jitter100ps_ns": 282.9,
+      "N8_jitter1000ps_ns": 2829.4,
+      "N10_jitter1ps_ns": 11.3,
+      "N10_jitter10ps_ns": 113.2,
+      "N10_jitter100ps_ns": 1131.8,
+      "N10_jitter1000ps_ns": 11317.7
+    },
+    "photonic_eoe_pJ_breakdown": {
+      "dac_pJ_8b": 1.5,
+      "modulator_driver_pJ": 0.5,
+      "tia_pJ": 1.0,
+      "adc_pJ_8b": 6.12
+    }
+  },
+  "counterarguments": [
+    {
+      "id": "R3-CA1",
+      "target": "ARCH_A / Proposal A (translinear) and any analog-compute claim",
+      "claim_attacked": "Analog exp/ln is cheaper than digital and cascades for DagArenaN DAGs.",
+      "physics": "I_C = I_S exp(V_BE/U_T), U_T = 25.85 mV. A 1 mV V_BE offset (typical untrimmed HBT pair) gives a 3.9% exp-current error, an ENOB ceiling of 4.66 bits before any cascade. exp(exp(a)) multiplies relative error by |a| e^a and the range explodes: for a in [-1,1], [-2,2], [-3,3] the output spans [20.4, 63.0, 174.0] dB, while a current-mode cell spans ~120 dB (pA leakage to mA). Depth-3 towers rail.",
+      "evidence": "Repo measured: exp-chain ENOB 3.07 -> 2.06 -> 1.50 for depth 1-3 untrimmed; max_depth_at_8b = 0; energy crossover only at >= 15 bits, which the cell cannot reach; exp_tower depth 3 = rail (None).",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "R3-CA2",
+      "target": "ARCH_E / Proposal E (gemini-neon spike-time)",
+      "claim_attacked": "9.5 ns latency at up to 10.5 ENOB with 96 dB dynamic range and 6-deep cascades.",
+      "physics": "Time-to-first-spike log coding: relative resolution delta x/x = sigma_t/tau, so tau >= sigma_t 2^N and the window is T = tau ln(D). 96 dB DR -> ln D = 11.05. Meeting 9.5 ns at N = 10.5 needs sigma_t <= 0.59 ps, about 100x below RC-neuron/comparator jitter (10 ps-1 ns). At 10 ps jitter the window is 113.2 ns; at 100 ps it is 1131.8 ns. Six cascaded stages add jitter as sqrt(6) = 2.45x, i.e. -1.3 bits.",
+      "evidence": "Proposal E metrics block: latency_ns 9.5, enob_max 10.5, dynamic_range_dB 96, cascade_depth_max 6.",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "R3-CA3",
+      "target": "ARCH_D photonic E-O-E hybrid",
+      "claim_attacked": "Photonics accelerates EML / small DAG evaluation.",
+      "physics": "MZIs are linear; exp/ln needs SOA gain saturation or log detectors (~1 dB conformance -> 4-6 ENOB). Every EML gate whose inputs/outputs re-enter electronics pays 2 DACs + driver + TIA + ADC ~= 10.6 pJ at 8 bits, versus ~3-5 pJ for a complete fp32 exp+log+sub at 7nm. DagArenaN DAGs have tens to hundreds of nodes and data-dependent guards (Gate-0 branch cuts), so there is no long linear section to amortise the conversion. The only defensible photonic role is key/data broadcast (FHE), which is not EML arithmetic.",
+      "evidence": "FHE round-2 audit: photonic modular arithmetic rejected for exact residues; optical key broadcast is EML-independent.",
+      "verdict": "FALSIFIED"
+    },
+    {
+      "id": "R3-CA4",
+      "target": "ARCH_C mixed-signal predictor (Proposal C) when used for precision sensing",
+      "claim_attacked": "An analog log front end + digital guard beats ADC + digital log for MRI/NDT syzygies.",
+      "physics": "Walden FoM wall: E_ADC = FoM 2^ENOB: at 5 fJ/step 10 b = 5.12 pJ, 12 b = 20.48 pJ, 16 b = 327.7 pJ; thermal floor 8kT*SNR rises 4x/bit. So the analog stage pays off only when it removes ADC bits (dynamic-range compression/notch), never by computing the syzygy, whose required log conformance (0.0174 dB MRI, 0.097 dB NDT, measured) is 10-60x tighter than log amplifiers.",
+      "evidence": "Syzygy hardware_profile verdicts: MRI NOT RECOMMENDED, NDT MARGINAL (notch only).",
+      "verdict": "SCOPE_NARROWED"
+    },
+    {
+      "id": "R3-CA5",
+      "target": "ARCH_B naive LUT ASIC",
+      "claim_attacked": "A big LUT per transcendental is the cheapest deterministic digital route.",
+      "physics": "A wavefront of W EML gates needs 2W table reads per cycle; dual-port SRAM serves 2, so W >= 8 lanes either serialise (W/2 cycles, breaks the static schedule) or replicate the table W/2 times. A 4K x 32 b table (16 KB) replicated 32x is 512 KB of SRAM, roughly 0.1+ mm^2 at 7nm plus ~5-10 pJ per 32 b read from a 16 KB bank, which exceeds the arithmetic. Tang-style 32-64 entry register tables + degree 3-5 polynomial (one FMA chain) avoid port contention.",
+      "evidence": "engineering estimate (Horowitz-class SRAM read energies)",
+      "verdict": "SCOPE_NARROWED"
+    }
+  ],
+  "recommended_chip_architecture": {
+    "name": "ARCH_F' Deterministic EML Wavefront CGRA with Certified Interval Lane (F core, B discipline, C only at the sensor boundary)",
+    "block_diagram": [
+      "1. Sensor boundary (optional, off-die or chiplet): commercial 12-16 b ADCs; analog only for dynamic-range compression or fundamental notch where it removes ADC bits (NDT).",
+      "2. Gate-0 domain/pole guard unit: zero/sign/NaN detect on every Log input, near-negative-real-axis flag for complex Log, exact-phase tag bits (real, real + q*pi*i) forwarded with each value; guard trips latch status and stop the wavefront.",
+      "3. EML tile array (e.g. 8x8 tiles): each tile has a fused EXP2/LOG2 unit (32-64 entry register table + degree-3/5 polynomial via one FMA chain, range reduction by exponent split), an adder for the subtraction, a base-change multiplier (ln2 / log2 e), and for complex mode a CORDIC atan2.",
+      "4. Precision hierarchy per tile: bf16/fp32 fast lane for search and proposers (Exp 9 ranking, transformer seeds); fp64 lane with directed rounding (RU/RD in the same cycle) = interval lane for certified evaluation; an optional microcoded multi-word (128-256 b) Arb-style ball unit shared per tile row for the rare escalations.",
+      "5. Static wavefront scheduler: DagArenaN levels compiled to a fixed issue schedule; no caches, no speculation; banked scratchpad SRAM (2 banks per tile, ping-pong) holds the arena; data-independent iteration counts give analysable WCET.",
+      "6. Side tiles: 64-bit Barrett/Montgomery modmul + small-integer bilinear (U,V,W in {-2..2}) MAC arrays for the FHE/ZK and fast-bilinear workloads; NTT runs on these, not on the EML tiles.",
+      "7. Safety wrapper (configurable): dual-tile lockstep compare, SECDED ECC on scratchpad, TMR guard FSMs, watchdog; IEEE binary64 with FMA-contraction and reassociation disabled in certified mode."
+    ],
+    "precision_hierarchy": {
+      "search": "bf16/fp32, ~1-4 pJ/gate",
+      "production": "fp64 RNE, ~15-25 pJ/gate",
+      "certified": "fp64 interval (directed rounding), ~2x fp64",
+      "escalation": "128-256 b ball microcode, ~100x fp64, used on guard-flagged nodes only"
+    },
+    "targets_analytical": {
+      "energy_pJ_per_eml_gate_fp32": 5,
+      "energy_pJ_per_eml_gate_fp64_interval": 40,
+      "latency_ns_per_wavefront": 15,
+      "cascade_depth": "unbounded (error tracked by interval lane)",
+      "dynamic_range_dB": 12330,
+      "formal_certifiability_0_to_1": 0.9
+    },
+    "why_it_wins": [
+      "It is the only option that keeps >= 24 ENOB at any DAG depth (A: 0 stable stages at 8 b measured; E: 2-3; D: 1).",
+      "No E-O-E or ADC cost inside the DAG: conversion happens once, at the sensor, where the Walden wall is paid anyway.",
+      "Certifiable: the safety-foundry round-2 audit showed fp64 roundoff certificates hold under strict IEEE settings (worst ratio ~0.46 of the bound), and interval lanes make Gate-0 branch decisions exact or flagged.",
+      "Covers all 5 use cases with one ISA: edge (fp32 lane at mW scale in a 2x2 tile build), sensors (streaming wavefront at 12-130 ns/frame kernels, measured), safety (lockstep + static schedule), PDE (fp64 lanes, HBM in a large build), FHE/ZK (modmul side tiles).",
+      "Its weakness is energy at very low precision (4-6 b), where spike or analog cores could be 10-100x cheaper. None of the 5 use cases needs that regime: the lowest requirement is the 9.7-ENOB notched NDT front end, and it is met by an ADC."
+    ],
+    "falsification_tests_to_run_next": [
+      "Synthesise one EML tile (fp32 + fp64 interval) in an open PDK (SKY130/GF180) with OpenROAD and measure pJ/gate and area, scaled to 7nm only with a stated factor.",
+      "Run DagArenaN workloads (FHN depth 297, sm_partition_lse depth 12) on an FPGA prototype and compare WCET and energy with the Cortex-R and GPU baselines.",
+      "Compare interval-lane widths against Arb enclosures on the Exp 8 corpus."
+    ]
+  }
+}

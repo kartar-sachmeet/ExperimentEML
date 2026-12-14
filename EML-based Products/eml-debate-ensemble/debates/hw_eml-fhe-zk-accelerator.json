@@ -1,0 +1,136 @@
+{
+  "product": "eml-fhe-zk-accelerator",
+  "version": "1.0.0",
+  "epistemic_note": "Round-2 audit (eml-claude-1) rewrite. MEASURED = live toy Ring-LWE CKKS / BN254 R1CS runs (fhe_zk_report.json, N=256/512). DERIVED = closed-form from MEASURED numbers plus the assumption named next to it. UNCITED_ESTIMATE = Round-1 device-physics figures with no source in this repo. No number here is a silicon measurement.",
+  "measured_algorithmic_leverage": {
+    "grade": "MEASURED",
+    "ct_mul_keyswitches": {
+      "naive_horner": 156,
+      "naive_pow2": 155,
+      "eml": 88
+    },
+    "ct_mul_saving_pct_vs_horner": 43.59,
+    "ct_mul_saving_pct_vs_competent_pow2": 43.23,
+    "multiplicative_depth": {
+      "naive_horner": 8,
+      "naive_pow2": 5,
+      "eml": 5
+    },
+    "depth_saving_pct_vs_horner": 37.5,
+    "depth_saving_pct_vs_competent_pow2": 0.0,
+    "log2_Q_saving_pct_vs_horner": 28.85,
+    "r1cs_constraints": {
+      "naive_horner": 157,
+      "naive_pow2": 156,
+      "eml": 89,
+      "includes_public_output_binding_row": true
+    },
+    "r1cs_constraint_saving_pct": 43.31,
+    "r1cs_saving_pct_vs_competent_pow2": 42.95,
+    "attribution": "The 8 -> 5 depth / log2(Q) saving is entirely the activation schedule (sequential Horner vs any depth-3 schedule); the EML bilinear kernels are depth 1 like the naive ones and contribute only the ct_mul saving."
+  },
+  "leveled_ckks_security_sizing": {
+    "grade": "DERIVED (measured log2 P*Q + HE Standard 128-bit table)",
+    "he_standard_max_log2_pq": {
+      "1024": 27,
+      "2048": 54,
+      "4096": 109,
+      "8192": 218,
+      "16384": 438,
+      "32768": 881
+    },
+    "schedules": {
+      "naive_horner": {
+        "log2_Q_bits": 312.0,
+        "log2_PQ_keyswitch_bits": 636.0,
+        "min_ring_dim_128bit_he_standard": 32768
+      },
+      "naive_pow2": {
+        "log2_Q_bits": 222.0,
+        "log2_PQ_keyswitch_bits": 456.0,
+        "min_ring_dim_128bit_he_standard": 32768
+      },
+      "eml": {
+        "log2_Q_bits": 222.0,
+        "log2_PQ_keyswitch_bits": 456.0,
+        "min_ring_dim_128bit_he_standard": 32768
+      }
+    },
+    "finding": "Security must be sized on P*Q (the hybrid key-switching modulus, P > 2^12 Q_L), not on Q alone as Round 1 reported. On the toy modulus chain all three schedules land in the same HE-Standard ring dimension class unless the depth difference crosses a table boundary; see min_ring_dim_128bit_he_standard."
+  },
+  "cryptographic_hardware_bottlenecks": {
+    "production_bootstrapped_params": {
+      "grade": "DERIVED",
+      "assumptions": {
+        "ring_dim_N": 65536,
+        "word_size_bits": 64,
+        "bootstrapping_depth_levels": 14,
+        "dnum": 4,
+        "rotation_keys_for_bootstrap": 32
+      },
+      "per_schedule": {
+        "naive_horner": {
+          "rns_limbs": 23,
+          "ciphertext_mb": 23.0,
+          "relin_key_mb": 116.0,
+          "raw_bootstrap_keyset_mb_relin_plus_32_rot": 3828.0,
+          "relin_key_bytes_streamed_mb_per_inference": 18096.0
+        },
+        "naive_pow2": {
+          "rns_limbs": 20,
+          "ciphertext_mb": 20.0,
+          "relin_key_mb": 100.0,
+          "raw_bootstrap_keyset_mb_relin_plus_32_rot": 3300.0,
+          "relin_key_bytes_streamed_mb_per_inference": 15500.0
+        },
+        "eml": {
+          "rns_limbs": 20,
+          "ciphertext_mb": 20.0,
+          "relin_key_mb": 100.0,
+          "raw_bootstrap_keyset_mb_relin_plus_32_rot": 3300.0,
+          "relin_key_bytes_streamed_mb_per_inference": 8800.0
+        }
+      },
+      "rns_limb_saving_pct_vs_horner": 13.04,
+      "rns_limb_saving_pct_vs_competent_pow2": 0.0,
+      "round1_claim_withdrawn": "Round 1 scaled 24 limbs by the 37.5% depth saving to 15 limbs (-38% SRAM and evk bandwidth). Bootstrapping depth does not shrink with application depth, and the depth saving is from the Horner baseline, so the derived saving is 13.04% vs Horner and 0.0% vs a competent baseline. Round 1 also divided the bootstrap keyset by an unexplained factor 8; the raw keyset is shown.",
+      "what_eml_actually_cuts": "Key-switch count (one relinearization per ct_mul): relin-key bytes streamed per inference fall by the ct_mul ratio at a fixed keyset size."
+    },
+    "ntt_memory_bandwidth_wall": {
+      "grade": "UNCITED_ESTIMATE",
+      "hbm3e_bandwidth_gb_s": 3350.0,
+      "key_switching_arithmetic_intensity_ops_per_byte": 0.25,
+      "on_chip_ntt_arithmetic_intensity_ops_per_byte": 3.0,
+      "bottleneck_diagnosis": "Streaming evaluation keys from HBM during key-switching keeps arithmetic intensity low (Round-1 estimate ~0.25 OP/byte; not derived in this repo). EML lowers the number of key-switches per inference (MEASURED ct_mul ratio), not the per-switch intensity or the keyset size."
+    },
+    "zk_prover_sizing": {
+      "grade": "MEASURED",
+      "ntt_domain_naive": 256,
+      "ntt_domain_eml": 128,
+      "witness_wires_naive": 211,
+      "witness_wires_eml": 143,
+      "msm_size_saving_pct": 32.23,
+      "finding": "The NTT domain halves only because of power-of-two rounding at this size. MSM work scales with witness wires (53 private inputs are fixed), so the saving is 32.23%, not 'nearly 2x' as Round 1 claimed."
+    }
+  },
+  "round1_chip_architecture_thesis": {
+    "proposal_id": "Proposal D",
+    "title": "Electro-Optic / Photonic + NTT Wide-Word Modular Arithmetic Hybrid",
+    "grade": "UNCITED_ESTIMATE (architecture hypothesis; no device measurement)",
+    "core_partitioning": {
+      "digital_rns_ntt_tiles": "Exact 64-bit RNS Montgomery/Barrett modular multiplier arrays and 256-bit BN254 MSM/NTT engines in CMOS with banked SRAM for key-switching.",
+      "electro_optic_photonic_fabric": "WDM silicon-photonic broadcast of bootstrapping/rotation keys across NTT tiles. Round-2 note: the Round-1 idea of running EML U/V/W linear maps optically on CRT residues is dropped; residues mod a 30-60 bit prime need exact integer arithmetic that 8-12 ENOB analog links cannot provide."
+    },
+    "honest_tradeoff_analysis": {
+      "where_eoe_conversion_hurts": [
+        "Exact 64-bit modular reduction (mod q_i) and 256-bit BN254 carries cannot be done in analog photonics: DAC/ADC ENOB of ~8-12 bits at >20 GHz cannot hold an exact residue.",
+        "Per-butterfly E-O-E conversion inside an NTT stage would cost ~5-15 pJ/op of TIA/ADC/DAC power against ~0.3 pJ/op for CMOS butterflies (UNCITED_ESTIMATE).",
+        "Proposal D therefore rejects photonic modular multipliers."
+      ],
+      "where_photonics_might_win": [
+        "Optical key broadcast (co-packaged optics, ~0.5-1.0 pJ/bit, UNCITED_ESTIMATE) attacks evaluation-key bandwidth. This is independent of EML.",
+        "EML's measured contribution is fewer key-switches per inference (155 -> 88 vs a competent baseline) and fewer R1CS constraints (42.95% vs competent baseline). It does not shrink the keyset, the limb count or the ring dimension."
+      ]
+    }
+  }
+}

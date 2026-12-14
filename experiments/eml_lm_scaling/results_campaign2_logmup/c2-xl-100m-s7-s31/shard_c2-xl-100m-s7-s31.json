@@ -1,0 +1,660 @@
+{
+  "protocol": {
+    "dense_math": "ieee",
+    "corpus": {
+      "context": 128,
+      "excluded_cross_split_substring_length": 63,
+      "split_seed": 41,
+      "splits": {
+        "test": {
+          "bytes_sha256": "9cde67afdfc1a89fa56d19bc0a97b2d03f5af6047133fa9fa2fcb9b312c1b60a",
+          "documents": 454,
+          "documents_sha256": "17a503747acec407d5f79be8d54c759a497b3dcedbcd799bd329bb2a2d547ce6",
+          "rejected": 271,
+          "windows": 5274
+        },
+        "train": {
+          "bytes_sha256": "789ced10a164807e2d82a94344e82a6421c00ffdfad6ec32ec9ebff613e02b58",
+          "documents": 8411,
+          "documents_sha256": "b613b03ac910157110d734a68f248fb67bf6a502c39fd1a0544dcb2f28176894",
+          "rejected": 49899,
+          "windows": 58222
+        },
+        "val": {
+          "bytes_sha256": "5bbb277f5b37053f41a42943476b08c89d02e5c923396bc440bc38352a56f07a",
+          "documents": 484,
+          "documents_sha256": "6ae430cc5278cb3d35dc66498f834f010f0fbe2410f8731765a8d8f65f5086f2",
+          "rejected": 3357,
+          "windows": 3885
+        }
+      },
+      "vocab": 256
+    },
+    "lr": 0.0009765625,
+    "batch": 16,
+    "stream_seed": 73,
+    "validation_tokens": 16384,
+    "torch_version": "2.4.1+cu124",
+    "source": "local",
+    "revision": null,
+    "optimizer_contract": "binary32-dyadic-v1",
+    "tokenizer": "raw bytes",
+    "lr_eml": 0.03125,
+    "dense_grad_clip": 1.0,
+    "implementation_sha256": {
+      "models.py": "91a72b1cb35f45eb6986bf46564dc6e73b7dd5a663cfa1bb6849a7406adfb1fd",
+      "optimizer.py": "c810b5725faf331031d337bb7452002ededcf7041d7a14cd304fb2f33d8ec245",
+      "corpus.py": "1ad6cd8a4cea9bce9b7e35c2577962b090cb4f510af958967d665287d02a6ff7",
+      "run_scaling_sweep.py": "58c5b7a25b3b68ff634153c5d67b559ac3895dd9055d74d4c640d85f72449893",
+      "fast_lse_kernel.py": "37c546369da02b74844c44437840cb9f2d532b9c731fd968be1b6521b75c84ec",
+      "log.hex": "5db7875c13db2ab65b85f1f277f77d2b124b77ff9eb80e38ca748692c9f656ec",
+      "exp.hex": "44469008bd0f8a62933483f7616db2db5ba5e7ade0a9282ca11a0a78494f8cec",
+      "bias1.hex": "fd49f7f11e4bf2df3bb08ff28b0ab1d233a7ad3e6d5e9993c36fea1b848f0d51",
+      "bias2.hex": "3852d8109c192f845cb942ebebd47c18ab8a54e8de8ac446cb16cbe7b5f178fe"
+    }
+  },
+  "observations": [
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.166805357335594,
+      "BPB": 4.568734384488663,
+      "train_seconds": 3.5642722839838825
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.7709539302359856,
+      "BPB": 3.9976414936832394,
+      "train_seconds": 6.876097765052691
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5343670938126084,
+      "BPB": 3.6563188380356246,
+      "train_seconds": 13.504604868183378
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.320689546365479,
+      "BPB": 3.3480472999843345,
+      "train_seconds": 26.793973273364827
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.164722794103726,
+      "BPB": 4.56572988084171,
+      "train_seconds": 3.3138083439553156
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.7785991658588394,
+      "BPB": 4.008671237202758,
+      "train_seconds": 6.637098177976441
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.545347160548132,
+      "BPB": 3.6721597258635947,
+      "train_seconds": 13.298785935796332
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.345967276198222,
+      "BPB": 3.384515355458964,
+      "train_seconds": 26.648314112972002
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.8478574373788086,
+      "BPB": 4.108589802065159,
+      "train_seconds": 5.196804609382525
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.598836677195498,
+      "BPB": 3.7493287862702966,
+      "train_seconds": 10.340177110570949
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4811800364466396,
+      "BPB": 3.5795861341342645,
+      "train_seconds": 20.61027774825925
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2106226423915913,
+      "BPB": 3.1892543234552053,
+      "train_seconds": 41.14816793729551
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.815079045995313,
+      "BPB": 4.061300579367872,
+      "train_seconds": 5.13035343500087
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5683728787546745,
+      "BPB": 3.70537881533308,
+      "train_seconds": 10.261759408924263
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4254400871982544,
+      "BPB": 3.499170385774217,
+      "train_seconds": 20.524445154878777
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.201343242608299,
+      "BPB": 3.175866979405423,
+      "train_seconds": 41.05053143238183
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.839610712108807,
+      "BPB": 4.096692292414554,
+      "train_seconds": 19.911621691077016
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5922796142286813,
+      "BPB": 3.739868944045274,
+      "train_seconds": 39.66572486789664
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4050969665580793,
+      "BPB": 3.4698214665104303,
+      "train_seconds": 79.27103080553934
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2185353965093064,
+      "BPB": 3.2006700145806066,
+      "train_seconds": 158.41669906151947
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.8195363371298647,
+      "BPB": 4.0677310911834885,
+      "train_seconds": 19.79550407885108
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5832115997727687,
+      "BPB": 3.7267865645590192,
+      "train_seconds": 39.577659313275944
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4009323922711436,
+      "BPB": 3.4638132558392543,
+      "train_seconds": 79.15239887213102
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4090",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.18697209587198,
+      "BPB": 3.1551337972770486,
+      "train_seconds": 158.21520408708602
+    }
+  ],
+  "fits": {
+    "LogMuP_PureEML_LM": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    },
+    "StandardTransformerLM_MuP": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    }
+  },
+  "conditional_optima": {},
+  "optimizer_exponent_comparison": {
+    "status": "insufficient evidence",
+    "reason": "need at least three paired seeds across the complete factorial grid"
+  },
+  "cost_frontiers": []
+}

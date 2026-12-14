@@ -1,0 +1,56 @@
+SBY 11:56:25 [eml_gate0_reachability_cover] Removing directory '/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/hardware/eml_fpga/formal/eml_gate0_reachability_cover'.
+SBY 11:56:25 [eml_gate0_reachability_cover] Copy '/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/hardware/eml_fpga/formal/eml_gate0_formal.v' to '/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/hardware/eml_fpga/formal/eml_gate0_reachability_cover/src/eml_gate0_formal.v'.
+SBY 11:56:25 [eml_gate0_reachability_cover] engine_0: smtbmc z3
+SBY 11:56:25 [eml_gate0_reachability_cover] base: starting process "cd eml_gate0_reachability_cover/src; yowasp-yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:56:26 [eml_gate0_reachability_cover] base: finished (returncode=0)
+SBY 11:56:26 [eml_gate0_reachability_cover] prep: starting process "cd eml_gate0_reachability_cover/model; yowasp-yosys -ql design_prep.log design_prep.ys"
+SBY 11:56:26 [eml_gate0_reachability_cover] prep: finished (returncode=0)
+SBY 11:56:26 [eml_gate0_reachability_cover] smt2: starting process "cd eml_gate0_reachability_cover/model; yowasp-yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:56:26 [eml_gate0_reachability_cover] smt2: finished (returncode=0)
+SBY 11:56:26 [eml_gate0_reachability_cover] engine_0: starting process "cd eml_gate0_reachability_cover; yowasp-yosys-smtbmc -s z3 --presat -c --noprogress -t 10  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Solver: z3
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Reached cover statement in step 6 at eml_gate0_guard: eml_gate0_formal.v:164.13-164.48 (_witness_.check_eml_gate0_formal_v_164_cover_166)
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Reached cover statement in step 6 at eml_gate0_guard: eml_gate0_formal.v:165.13-165.72 (_witness_.check_eml_gate0_formal_v_165_cover_168)
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Reached cover statement in step 6 at eml_gate0_guard: eml_gate0_formal.v:167.13-167.66 (_witness_.check_eml_gate0_formal_v_167_cover_178)
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Reached cover statement in step 6 at eml_gate0_guard: eml_gate0_formal.v:166.13-166.71 (_witness_.check_eml_gate0_formal_v_166_cover_173)
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: ##   0:00:00  Status: passed
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: finished (returncode=0)
+SBY 11:56:27 [eml_gate0_reachability_cover] engine_0: Status returned by engine: pass
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: cover trace: eml_gate0_reachability_cover/engine_0/trace0.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_164_cover_166 at eml_gate0_formal.v:164.13-164.48 step 6
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: cover trace: eml_gate0_reachability_cover/engine_0/trace1.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_165_cover_168 at eml_gate0_formal.v:165.13-165.72 step 6
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: cover trace: eml_gate0_reachability_cover/engine_0/trace2.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_167_cover_178 at eml_gate0_formal.v:167.13-167.66 step 6
+SBY 11:56:27 [eml_gate0_reachability_cover] summary: cover trace: eml_gate0_reachability_cover/engine_0/trace3.vcd
+SBY 11:56:27 [eml_gate0_reachability_cover] summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_166_cover_173 at eml_gate0_formal.v:166.13-166.71 step 6
+SBY 11:56:27 [eml_gate0_reachability_cover] DONE (PASS, rc=0)

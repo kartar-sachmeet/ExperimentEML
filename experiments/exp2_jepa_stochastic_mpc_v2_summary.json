@@ -1,0 +1,80 @@
+{
+  "experiment": "exp2_jepa_stochastic_mpc_v2",
+  "fixes": "CA-NEON-1",
+  "gpu_backend": {
+    "active_backend": "vulkan",
+    "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+    "cuda_available": false,
+    "vulkan_available": true,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "",
+    "cuda_error": "missing libcuda.so.1"
+  },
+  "upgrades": [
+    "Huber-gated Kalman state observer + 2-parameter RLS (damping, inv_mass) disturbance estimator",
+    "2-segment piecewise-constant (6+6=12 steps) chained GPU continuous_jepa_rollout",
+    "Causal finite-difference dynamic obstacle velocity tracker"
+  ],
+  "round1_before_success_rates": {
+    "nominal_clean": 1.0,
+    "gaussian_plus_impulse_sensor_noise": 0.6667,
+    "mass_2_2x_low_drag_mismatch": 0.0,
+    "dynamic_moving_obstacle": 0.0,
+    "symmetric_corridor_trap": 0.0
+  },
+  "round2_v2_suites": {
+    "nominal_clean": {
+      "trials": 10,
+      "success_rate": 1.0,
+      "collision_free_rate": 1.0,
+      "mean_goal_error": 0.03262,
+      "worst_min_clearance": 0.1601,
+      "mean_rls_damping_err": 0.0,
+      "mean_rls_invmass_err": 0.0,
+      "mean_gpu_2seg_rollout_ms": 35.372
+    },
+    "gaussian_plus_impulse_sensor_noise": {
+      "trials": 10,
+      "success_rate": 1.0,
+      "collision_free_rate": 1.0,
+      "mean_goal_error": 0.03685,
+      "worst_min_clearance": 0.17634,
+      "mean_rls_damping_err": 0.08512,
+      "mean_rls_invmass_err": 0.27874,
+      "mean_gpu_2seg_rollout_ms": 35.348
+    },
+    "mass_2_2x_low_drag_mismatch": {
+      "trials": 10,
+      "success_rate": 1.0,
+      "collision_free_rate": 1.0,
+      "mean_goal_error": 0.0327,
+      "worst_min_clearance": 0.19631,
+      "mean_rls_damping_err": 0.00016,
+      "mean_rls_invmass_err": 0.00373,
+      "mean_gpu_2seg_rollout_ms": 32.891
+    },
+    "dynamic_moving_obstacle": {
+      "trials": 10,
+      "success_rate": 1.0,
+      "collision_free_rate": 1.0,
+      "mean_goal_error": 0.02524,
+      "worst_min_clearance": 0.19499,
+      "mean_rls_damping_err": 0.0,
+      "mean_rls_invmass_err": 0.0,
+      "mean_gpu_2seg_rollout_ms": 31.731
+    },
+    "symmetric_corridor_trap": {
+      "trials": 10,
+      "success_rate": 1.0,
+      "collision_free_rate": 1.0,
+      "mean_goal_error": 0.02948,
+      "worst_min_clearance": 0.17236,
+      "mean_rls_damping_err": 0.0,
+      "mean_rls_invmass_err": 0.0,
+      "mean_gpu_2seg_rollout_ms": 35.148
+    }
+  },
+  "all_suites_ge_90pct_success": true,
+  "elapsed_seconds": 86.528
+}

@@ -1,0 +1,257 @@
+{
+ "round": 1,
+ "agent": "claude-1",
+ "model_family": "claude",
+ "epistemic_grade": "EMPIRICAL_BENCHMARK (16-thread CPU, torch 2.15 CPU, float64) + closed-form identities; GPU figures are ANALYTICAL_HARDWARE_MODEL",
+ "targets_audited": [
+  "experiments/run_exp1_continuous_eml_lm.py",
+  "experiments/exp1_continuous_eml_lm_summary.json",
+  "eml-core-rs/src/continuous_train.rs (eval_and_grad_row_pure_eml, build_continuous_causal_lm_dag)",
+  "eml-core-rs/src/continuous.rs (EmlBuilder primitives add/neg/lse2/lse_many/log_mul_pos)",
+  "lean/EML/ContinuousModels.lean"
+ ],
+ "reproduction": {
+  "command": ".venv/bin/python experiments/debate_10usd/killtest_claude_r1.py",
+  "wall_seconds": 264,
+  "retrained_exp1": {
+   "train_acc": 1.0,
+   "val_acc": 0.9881,
+   "val_nll_nats": 0.0789,
+   "matches_summary_json": true
+  },
+  "A0_equivalence": "a 25-line float64 torch closed form reproduces the 15,380-gate DAG outputs to 1.06e-13 on all 504 val rows; every later probe uses it as the reference"
+ },
+ "counterarguments": [
+  {
+   "id": "CA-CLAUDE-1",
+   "severity": "CRITICAL",
+   "claim_attacked": "Pure-EML reverse-mode autodiff matches central finite differences (< 1e-9) on all 417 parameters, so Exp 1 is trained by exact gradients.",
+   "executable_witness": "experiments/debate_10usd/killtest_claude_r1.py :: a3_throughput -> gradient_accuracy_vs_torch_autograd (FD arbiter on the 3 worst entries)",
+   "measured_metric_before": {
+    "B48_trained_params": {
+     "rel_l2_error_vs_autograd": 0.0153,
+     "median_rel_error": 4.1e-05,
+     "max_rel_error": 1.85,
+     "frac_params_rel_err_gt_1e-6": 0.89
+    },
+    "B4096_trained_params": {
+     "rel_l2_error_vs_autograd": 0.141,
+     "median_rel_error": 0.0011,
+     "max_rel_error": 8.1,
+     "frac_params_rel_err_gt_1e-6": 0.988
+    },
+    "fd_arbiter_examples": {
+     "lam_q_B4096": {
+      "pure_eml": 0.010844,
+      "torch": 0.012987,
+      "central_fd": 0.012987
+     },
+     "emb[13,4]_B4096": {
+      "pure_eml": 0.000426,
+      "torch": 0.0001154,
+      "central_fd": 0.0001154
+     },
+     "emb[7,2]_B4096_sign_flip": {
+      "pure_eml": -0.000178,
+      "torch": 3.07e-05,
+      "central_fd": 3.07e-05
+     },
+     "head[6,12]_B48_sign_flip": {
+      "pure_eml": 2.25e-06,
+      "torch": -2.64e-06,
+      "central_fd": -2.64e-06
+     }
+    },
+    "why_the_exp1_check_missed_it": "verify_pure_eml_gradients uses B=6, random untrained parameters and an ABSOLUTE 1e-6 threshold; the error appears on trained parameters and grows ~sqrt(B) (48 -> 4096 = 85x rows gives 9.2x error = sqrt(85))",
+    "probable_mechanism": "each backward edge forms adj*exp(lv) as exp(ln_softplus(adj)+lv) - exp(ln_softplus(-adj)+lv): two ~0.693*exp(lv) numbers whose difference carries an absolute error ~1e-16*exp(lv) independent of adj. Micro test: relative error 2.9e-11 at adj=1e-6, 2.2e-5 at 1e-12, 0.11 at 1e-16. The 1/B seeds do not shrink this floor, so per-row noise accumulates over the batch."
+   },
+   "proposed_fix": "Keep the multiplication-free story but use sign-magnitude log-domain chain rule: bar[l] += sgn(adj)*exp(ln|adj| + lv); bar[r] -= sgn(adj)*exp(ln|adj| - ln rv) (a sign bit, not a multiply), which is accurate to a few ulp. Replace the Exp 1 check with: trained parameters, B in {6, 48, 4096}, RELATIVE tolerance 1e-8 on rel-L2, and a torch-autograd reference test in pytest."
+  },
+  {
+   "id": "CA-CLAUDE-2",
+   "severity": "CRITICAL",
+   "claim_attacked": "The 1-layer n_ctx=4 causal EML-LM learned continuous, time-invariant algebraic structure (high held-out accuracy, exact multi-equation rollouts).",
+   "executable_witness": "experiments/debate_10usd/killtest_claude_r1.py :: a1_memorization",
+   "measured_metric_before": {
+    "cycle_structure": "27/27 distinct 4-char contexts in 'eml(x,y)=e(x)-l(y)+0;1-t=z;', each with a unique next char; a 27-row lookup table scores 100% on train AND val (val differs only in timestamp jitter, never in symbols)",
+    "val_heldout_jitter": {
+     "model_acc": 0.988,
+     "nll": 0.079,
+     "fourgram_lookup_acc": 1.0
+    },
+    "variable_swap_eml(z,t)=e(z)-l(t)+0;1-y=x;": {
+     "model_acc": 0.444,
+     "nll": 4.75,
+     "acc_on_variable_targets": 0.0,
+     "frac_variable_errors_predicting_the_TRAINING_variable": 0.816,
+     "acc_on_non_variable_targets": 0.574,
+     "fourgram_lookup_acc": 0.117
+    },
+    "time_dilation_3x": {
+     "model_acc": 0.71,
+     "nll": 0.981,
+     "fourgram_lookup_acc": 1.0
+    },
+    "time_compression_1/3x": {
+     "model_acc": 0.79,
+     "nll": 0.633,
+     "fourgram_lookup_acc": 1.0
+    },
+    "equal_dt_0.7_no_cadence": {
+     "model_acc": 1.0,
+     "nll": 0.068
+    }
+   },
+   "interpretation": "Symbol content alone (equal dt) gives 100%, so timing carries no needed information; rescaling time by 3x costs 28 points, so the model is NOT time-invariant; renaming variables gives 0% on every variable slot and 82% of those errors emit the memorized training variable. This is periodic 4-gram memorization with a timing nuisance, not compositional algebra.",
+   "proposed_fix": "Procedurally generated, non-periodic equation corpus with held-out variable renamings, held-out operator nesting depth and held-out time scales; report the n-gram lookup baseline beside every accuracy; rollouts must start from unseen prompts."
+  },
+  {
+   "id": "CA-CLAUDE-3",
+   "severity": "HIGH",
+   "claim_attacked": "The tropical LSE(h+W_pos) - LSE(-h+W_neg) head is a multiplication-free replacement for a linear projection W@h that scales to d_model = 64..128.",
+   "executable_witness": "experiments/debate_10usd/killtest_claude_r1.py :: a2_head",
+   "measured_metric_before": {
+    "identity": "d logit_v/d h_j = softmax_j(h+W_pos[v]) + softmax_j(-h+W_neg[v]) >= 0 and sums to exactly 2 (measured min entry 1.5e-4, row sums 2.000000): every logit is non-decreasing in every h_j and h -> h+c*1 shifts all logits by 2c (log-prob change 5.3e-15 for c=5), so the softmax is blind to one direction and no logit can decrease in any coordinate",
+    "fit_random_linear_target_heldout_KL_nats": {
+     "d8": {
+      "lse_head": 0.617,
+      "linear_head": 1.4e-16
+     },
+     "d32": {
+      "lse_head": 1.017,
+      "linear_head": 7.8e-18
+     },
+     "d64": {
+      "lse_head": 1.135,
+      "linear_head": 2.3e-18
+     },
+     "d128": {
+      "lse_head": 1.217,
+      "linear_head": 2.6e-08
+     }
+    },
+    "top1_agreement_lse_head": {
+     "d8": 0.522,
+     "d32": 0.418,
+     "d64": 0.325,
+     "d128": 0.293
+    },
+    "init_softmax_participation_ratio_over_d": {
+     "d8": 0.34,
+     "d32": 0.17,
+     "d64": 0.13,
+     "d128": 0.1
+    }
+   },
+   "interpretation": "The expressivity gap WIDENS with d_model (KL 0.62 -> 1.22 nats) and only ~10% of coordinates carry gradient per logit at d=128. The rank/monotonicity bottleneck is the dominant failure; classical winner-take-all saturation is secondary at init (top-1 gradient share 0.57 -> 0.25).",
+   "proposed_fix": "Four-way signed head: logit_v = LSE_j(h_j+A_vj, -h_j+B_vj) - LSE_j(h_j+C_vj, -h_j+D_vj) + b_v (Jacobian entries can be negative), or a sign-magnitude log-domain linear map; add a mean-centering (LayerNorm-like) step and re-run the linear-target fit as a regression test."
+  },
+  {
+   "id": "CA-CLAUDE-4",
+   "severity": "HIGH",
+   "claim_attacked": "Exp 1 is a causal continuous-wavepacket transformer with attention.",
+   "executable_witness": "experiments/debate_10usd/killtest_claude_r1.py :: a0_equivalence + build_continuous_causal_lm_dag source",
+   "measured_metric_before": {
+    "dag_vs_closed_form_max_abs_diff": 1.06e-13,
+    "attention_logit": "alpha_m = -(softplus(lam_q)*softplus(dt_m) + logaddexp(lam_q, lam_sym[tok_m])): depends only on the key's arrival lag and token width plus ONE global scalar lam_q; there is no query content and no query-key interaction"
+   },
+   "proposed_fix": "Add a content term (log-domain q.k via sign-magnitude sums, or the four-way LSE above applied to query/key embeddings), multiple heads and a residual/MLP block before calling it attention; ablate dt-only vs content attention on the CA-CLAUDE-2 probe set."
+  },
+  {
+   "id": "CA-CLAUDE-5",
+   "severity": "HIGH",
+   "claim_attacked": "The pure-EML forward+backward kernel (98 M gate-evals/s) is a competitive training engine and a $10 GPU campaign will scale it.",
+   "executable_witness": "experiments/debate_10usd/killtest_claude_r1.py :: a3_throughput -> throughput, ten_dollar_projection",
+   "measured_metric_before": {
+    "n_ctx4_d8_V16_B2048": {
+     "dag_gates": 15380,
+     "pure_eml_samples_per_s": 3516,
+     "torch_cpu_samples_per_s": 434453,
+     "torch_speedup": 123.6
+    },
+    "n_ctx4_d64_V16_B512": {
+     "dag_gates": 120716,
+     "pure_eml_samples_per_s": 385,
+     "torch_cpu_samples_per_s": 76589,
+     "torch_speedup": 199.1
+    },
+    "n_ctx8_d64_V64_B256": {
+     "dag_gates": 425604,
+     "pure_eml_samples_per_s": 91,
+     "torch_cpu_samples_per_s": 15532,
+     "torch_speedup": 170.1
+    },
+    "gpu_path": "eval_and_grad_batch_pure_eml is std::thread CPU only (crate::workers(16, batch)); a rented GPU sits at 0% on this path",
+    "ten_dollar_pure_eml_samples_d64": {
+     "RTX4090_10.4h": 14400000.0,
+     "A100_6.6h": 9100000.0,
+     "H100_3.3h": 5700000.0
+    },
+    "transcendentals_per_backward_edge": {
+     "pure_eml": 11,
+     "ordinary": "1 multiply (exp(lv) cached)"
+    }
+   },
+   "proposed_fix": "Train the closed form (A0-equivalent to 1e-13) in torch fp32 on CUDA; keep the EML DAG as the certified CPU evaluator for final checkpoints (forward parity + Gate-0 pole audit). Only port the wavefront backward to CUDA after CA-CLAUDE-1 is fixed and if the multiplication-free claim is itself the research object."
+  },
+  {
+   "id": "CA-CLAUDE-6",
+   "severity": "MEDIUM",
+   "claim_attacked": "'Zero multiplications forward and backward' implies lower hardware cost.",
+   "executable_witness": "continuous_train.rs eval_and_grad_row_pure_eml (per-edge cost) + experiments/debate_10usd/killtest_claude_r1.py throughput rows",
+   "measured_metric_before": {
+    "per_backward_edge": "2 ln_softplus (exp+ln1p+ln each) + 4 exp + 1 ln = 11 libm transcendentals, each a range-reduced polynomial of ~10-20 FMAs; ordinary reverse mode needs 1 multiply",
+    "gates_vs_flops_d8": "15,380 EML gates for a model whose closed form is ~1.5k flops/sample"
+   },
+   "proposed_fix": "Report cost in transcendentals and measured joules/sample against an fp32 multiply baseline; state 'multiplication-free at the EML-gate level' instead of implying cheaper silicon."
+  },
+  {
+   "id": "CA-CLAUDE-7",
+   "severity": "MEDIUM",
+   "claim_attacked": "lean/EML/ContinuousModels.lean certifies the continuous models / their autodiff.",
+   "executable_witness": "grep: no theorem mentions the DAG, the causal LM, ln_softplus_pure or the float backward; 'ContinuousModels' is imported by no other Lean file (not reached from the library root, so a default lake build may not check it); 0 sorry",
+   "measured_metric_before": {
+    "theorems": "generic real lemmas only: eml_one_right, hasDerivAt_eml_left/right, signed_log_chain_*, softplus_pos/decomp, quarter_square_mul, beer_lambert_*, bregmanIS_*, gaussian_product_exponent, hasDerivAt_causal_wavepacket",
+    "coverage_of_CA_CLAUDE_1": "none: signed_log_chain_* are exact-real identities and say nothing about float cancellation"
+   },
+   "proposed_fix": "Import it from the library root so CI builds it; add a theorem that the sign-magnitude chain rule equals adj*exp(lv) exactly over the reals, and a statement binding the LM closed form (softmax-attention + LSE head) to the DAG semantics; keep float accuracy as an empirical test, graded as such."
+  }
+ ],
+ "ten_dollar_gpu_thesis": {
+  "recommended_gpus": [
+   "1x RTX 4090 24GB SECURE @ $0.89/hr (reuse u84lvt44rg70qm if its host has a free GPU on resume; else a fresh 4090 pod; do NOT resume all three EXITED pods)"
+  ],
+  "rejected": {
+   "A100_80GB_$1.39": "only wins on fp64 (9.7 vs 1.3 TFLOPS) and 80 GB HBM; the model is <1M params and fp32_sfu val accuracy equals fp64 (0.988), so fp64 throughput is not needed; 1.56x the price for no gain",
+   "H100_80GB_$2.69": "3.0x the 4090 price; at <=128-dim, kernel-launch- and Python-bound small models it cannot use its tensor cores; 3.3 usable hours under the cap",
+   "three_parallel_4090s": "3x burn for sweeps that fit sequentially in one 9 h window; parallelism only pays after CA-CLAUDE-1..3 fixes are validated locally"
+  },
+  "gpu_hours": 9.0,
+  "estimated_cost_usd": 8.01,
+  "safety_cap_usd": 9.5,
+  "budget_math": "9.0 h x $0.89 = $8.01 compute; +$0.25 allowance for exited-pod volume storage; $1.24 headroom under the $9.50 cap. Auto-stop the pod at 9.0 h (runpodctl stop pod / timeout wrapper) and checkpoint every 15 min to the network volume.",
+  "preconditions_local_cost_zero": [
+   "Fix CA-CLAUDE-1 (sign-magnitude chain rule) and pass a torch-autograd relative-gradient test at B=4096 before any GPU spend",
+   "Build the procedural non-periodic corpus and the CA-CLAUDE-2 probe set (variable renaming, time dilation, n-gram baseline)",
+   "Implement the four-way signed head + content attention in the torch closed form, verified against the EML DAG to <1e-10 on CPU"
+  ],
+  "workload_split": {
+   "boot_image_pull_and_cargo_build_h": 0.25,
+   "baseline_reproduction_on_gpu_h": 0.5,
+   "torch_fp32_cuda_training_sweeps_h": 5.5,
+   "sweep_grid": "d_model {64,128} x n_ctx {16,32} x head {tropical_lse, four_way_signed, linear} x attention {dt_only, content}; ~2.5e8 samples per run budget at an estimated >=1e5 samples/s fp32 (ANALYTICAL; to be measured in the first 30 min, abort sweeps that miss it)",
+   "compositional_heldout_eval_h": 1.0,
+   "eml_dag_cpu_parity_and_gate0_audit_of_final_checkpoints_h": 1.0,
+   "buffer_h": 0.75
+  },
+  "expected_deliverables": [
+   "Corrected pure-EML backward with a relative-gradient regression test (B=6..4096) against torch autograd",
+   "Exp 1b report: accuracy/NLL on renamed variables, 3x / 1/3x time scaling and unseen prompts, each beside the n-gram lookup baseline",
+   "Head ablation table: tropical LSE vs four-way signed vs linear at d_model 64/128 (KL to linear targets and LM NLL)",
+   "Attention ablation: dt-only vs content attention on the compositional probe set",
+   "Measured fp32 CUDA samples/s and $/1e9 tokens, compared with the 385 samples/s CPU pure-EML path at d=64",
+   "Final checkpoints re-evaluated through the EML DAG on CPU: forward parity <1e-10 (fp64), fp32_sfu parity, zero Gate-0 pole violations",
+   "Kill criterion stated up front: if the best EML-head model stays >0.1 nats behind the linear-head control on held-out compositional data, report the multiplication-free head as an expressivity cost, not a win"
+  ]
+ }
+}

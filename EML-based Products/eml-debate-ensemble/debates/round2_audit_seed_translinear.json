@@ -1,0 +1,21 @@
+{
+  "round": 2,
+  "auditor_agent": "codex-seed-auditor",
+  "auditor_model_family": "codex",
+  "target_product": "proposal_A_subthreshold_translinear",
+  "target_author_family": "claude",
+  "target_epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+  "counterarguments": [
+    {
+      "id": "CA-SEED-1",
+      "claim_attacked": "Subthreshold translinear CMOS sustains 12-bit ENOB across 40K thermal sweep and depth-6 cascade",
+      "attack_type": "THERMAL_DRIFT",
+      "executable_witness": "V_T = k_B*T/q shifts by 13.3% over dT=40K without bandgap compensation; 6-stage exp(ln(x)) cascade inflates kT/C noise by 2.45x",
+      "measured_defect_before": 3.8,
+      "measured_defect_after_fix": null,
+      "tolerance": 0.25,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "verdict": "FALSIFIED"
+    }
+  ]
+}

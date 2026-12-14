@@ -1,0 +1,78 @@
+{
+  "round": "4_FINAL_VERIFIED_MANIFEST",
+  "status": "ALL_UPGRADES_BUILT_CROSS_REVIEWED_AND_VERIFIED",
+  "hard_invariants": {
+    "verilog_multiply_operators": 0,
+    "dsp48e2_primitives": 0,
+    "mult18x18d_primitives": 0,
+    "pytest_total_passed": 36,
+    "pytest_total_failed": 0
+  },
+  "verified_silicon_personalities": {
+    "personality_a_binary32_uram": {
+      "top_module": "ARCH_CHAMPION_V2_BINARY32_URAM",
+      "rtl_dir": "hardware/eml_fpga/champion_v2_afi/",
+      "target_workloads": ["JEPA", "Transformer", "Continuous_EML_Net_Inference"],
+      "barrel_contexts": 24,
+      "read_to_writeback_distance": 17,
+      "uram288_per_lane": 2.0,
+      "shared_program_uram288_per_cluster": 5,
+      "vivado_calibrated_eq_ramb18_per_lane": 10.0,
+      "whole_vu47p_lanes_3slr": 318,
+      "projected_vu47p_throughput_geml_s_at_250mhz": 79.5,
+      "speedup_vs_rtx4090_fp32": 2.85,
+      "canonical_max_abs_err_vs_fp64": 2.68e-6
+    },
+    "personality_b_trapfree45_uram": {
+      "top_module": "ARCH_CHAMPION_V2_TRAPFREE45",
+      "rtl_dir": "hardware/eml_fpga/champion_v2_trapfree45/",
+      "target_workloads": ["3D_RTX_Raytracing", "Physics_Lagrangians", "GR_Syzygies"],
+      "word_format": "45-bit (1s + 8e + 36m)",
+      "barrel_contexts": 24,
+      "read_to_writeback_distance": 23,
+      "uram288_per_lane": 2.0,
+      "shared_program_uram288_per_cluster": 5,
+      "vivado_calibrated_eq_ramb18_per_lane": 10.0,
+      "vivado_calibrated_luts_per_lane": 5398,
+      "rtx_spheres5_18346_gate_traps_across_48_vectors": 0,
+      "rtx_spheres5_max_abs_err_vs_fp64": 4.183e-10,
+      "whole_vu47p_lanes_3slr": 150,
+      "projected_vu47p_throughput_geml_s_at_250mhz": 37.5,
+      "speedup_vs_rtx4090_fp64": 12.55
+    },
+    "aws_f2_v2_3slr_shell": {
+      "top_module": "eml_f2_champion_axi_top",
+      "rtl_dir": "hardware/eml_fpga/aws_f2_v2/",
+      "vivado_signoff_tcl": "hardware/eml_fpga/aws_f2_v2/build_vu47p_v2_vivado.tcl",
+      "bar0_version_id": "0x21",
+      "laguna_sll_pipeline_stages": 2,
+      "replay_fifo_depth_x_width": "512x64 (1 RAMB36E2)",
+      "xcup_3x2_uram288": 27,
+      "xcup_3x2_dsp48e2": 0,
+      "cxxrtl_all_pass": true,
+      "protocol_records_verified": 2304
+    }
+  },
+  "cross_review_bugs_caught_and_fixed": {
+    "neon_on_claude_trapfree45": [
+      "TF45-FIX-1: Renamed reserved Verilog keyword instance `cell` -> `u_cell` (Vivado syntax blocker).",
+      "TF45-FIX-2: Split 18,346-deep prog[] into 5 independent 4096x27 reset-free URAM288 banks (progbank45).",
+      "TF45-FIX-3: Replaced 90-step sequential msb90 priority loop with 7-stage balanced binary-search CLZ tree."
+    ],
+    "gpt_on_neon_aws_f2_v2": [
+      "AWS-FIX-1..8: Added WSTRB byte-strobe merging + partial-write SLVERR, deferred writes during 8-cycle SLL slot reads, snapshotted active_epoch on launch, per-cluster 16*N_LANES FIFO capacity reservation for 18-cluster pause/resume, post-SLL launch sticky clear, and UltraScale+ REF_NAME =~ LUT* / -slr / read_saif Tcl fixes."
+    ],
+    "claude_on_gpt_champion_v2_afi_and_f2_v2": [
+      "F1: Fixed non-monotone exp(a) >= 2^128 overflow mantissa wrap to saturate monotonically to +-FLT_MAX.",
+      "F2: Guarded out-of-range 9-bit instruction destination slots (dst >= 336) against cross-context URAM aliasing.",
+      "F3: Added URAM288 output register OREG to 5 program banks (lifting ECP5 Fmax from 61.50 to 71.79 MHz).",
+      "F4: Replaced combinational busy OR-tree on slotbank URAM muxes with flopped commit_valid / busy_r (verified over 1,044,130 cycles).",
+      "CA-1..CA-4 reconciled into aws_f2_v2/: 5-bank URAM288+OREG prog store, 2-stage interpolator with BARREL_NCTX=24/D=17, SLVERR on busy 0x2C reads, and pre-synth XDC + USER_SLL_REG pblocks."
+    ]
+  },
+  "aws_account_state": {
+    "active_ec2_instances": 0,
+    "f2_6xlarge_quota_request_id": "68835efbbd1f493cace66a4314507701hUE14FCq",
+    "f2_6xlarge_quota_status": "CASE_OPENED"
+  }
+}

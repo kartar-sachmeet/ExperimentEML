@@ -1,0 +1,63 @@
+{
+  "active_backend": "vulkan_compute",
+  "gpu": {"active_backend":"vulkan","device_name":"AMD Radeon Graphics (RADV NAVI14)","cuda_available":false,"vulkan_available":true,"fp64":true,"int64":true,"vulkan_error":"","cuda_error":"missing libcuda.so.1"},
+  "zero_multiplications": true,
+  "zero_complex_macro_i": true,
+  "continuous_domain": true,
+  "models": {
+    "continuous_eml_transformer": {
+      "streams": 4,
+      "batch": 4096,
+      "num_vars": 22,
+      "num_outputs": 6,
+      "dag_gates": 4537,
+      "wavefront_depth": 803,
+      "max_level_width": 47,
+      "gpu_ms": 90.1252,
+      "cpu_ms": 152.0306,
+      "throughput_mega_eml_gates_per_sec": 206.1970,
+      "gpu_cpu_max_abs_err": 4.884981e-15,
+      "godel_hex_prefix": "11fe21be517e813ef13e423cf23ce1fd90023cd23cc1fde0"
+    },
+    "continuous_eml_jepa": {
+      "latent_dim": 4,
+      "batch": 4096,
+      "num_vars": 15,
+      "num_outputs": 6,
+      "dag_gates": 1947,
+      "wavefront_depth": 363,
+      "max_level_width": 16,
+      "gpu_ms": 46.2766,
+      "cpu_ms": 140.6458,
+      "throughput_mega_eml_gates_per_sec": 172.3316,
+      "gpu_cpu_max_abs_err": 4.307665e-14,
+      "rollout_16step": {
+        "batch": 2048,
+        "steps": 16,
+        "step_dag_gates": 799,
+        "wavefront_depth": 141,
+        "gpu_ms": 67.2779,
+        "throughput_mega_eml_gates_per_sec": 389.1563,
+        "gpu_cpu_max_abs_err": 3.996803e-15
+      },
+      "godel_hex_prefix": "109aa07e4069804d609cc0faa0fa909d3000fa80fa709d80"
+    },
+    "continuous_eml_rtx": {
+      "spheres": 3,
+      "resolution": [64, 64],
+      "rays": 4096,
+      "num_vars": 33,
+      "num_outputs": 4,
+      "dag_gates": 11974,
+      "wavefront_depth": 765,
+      "max_level_width": 81,
+      "gpu_ms": 295.9630,
+      "cpu_ms": 531.6127,
+      "throughput_mega_eml_gates_per_sec": 165.7150,
+      "gpu_cpu_max_abs_err": 1.615375e-14,
+      "rendered_ppm": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/continuous_emlrs_rtx_frame.ppm",
+      "godel_hex_prefix": "15af35de75cbe5b955de624005de5005de45de324005de25"
+    }
+  },
+  "commonalities": {"models":["continuous_eml_transformer","continuous_eml_jepa","continuous_eml_rtx"],"zero_multiplications":true,"zero_complex_macro_i":true,"separate_dag_gates":[605,169,613],"separate_total_gates":1387,"joint_shared_dag_gates":1012,"shared_gate_reduction_pct":27.0368,"primitive_kernel_commonalities":{"model_dag_sizes":[67, 5, 23],"model_tree_internals":[207, 6, 31],"joint_dag_size":81,"pairwise_shared":[67, 0, 13, 0, 5, 1, 13, 1, 23],"kernels":[{"sub_dag_size":11,"tree_internals":12,"model_count":2,"models":[0, 2],"dag_godel_hex":"10b0a0000090800070000060105040000030200010000000b00","tree_hex":"ff00ffff00ff00ffffff00ffff00ff00ff000000ff00000000"},{"sub_dag_size":3,"tree_internals":3,"model_count":2,"models":[0, 2],"dag_godel_hex":"1030200000100000300","tree_hex":"ff00ffff000000"}],"motifs":[{"pattern":"E(E(1,E(E(1,#0),1)),E(E(E(1,#1),E(#2,1)),1))","pattern_internals":8,"hole_count":3,"model_count":2,"models":[0, 2]},{"pattern":"E(E(1,E(E(1,1),1)),E(E(E(1,#0),E(#1,1)),1))","pattern_internals":8,"hole_count":2,"model_count":2,"models":[0, 2]},{"pattern":"E(E(E(1,E(#0,1)),E(E(#1,#2),1)),1)","pattern_internals":6,"hole_count":3,"model_count":2,"models":[0, 2]},{"pattern":"E(1,E(E(E(1,#0),E(1,1)),1))","pattern_internals":5,"hole_count":1,"model_count":2,"models":[0, 2]},{"pattern":"E(E(1,E(#0,1)),E(E(#1,#2),1))","pattern_internals":5,"hole_count":3,"model_count":2,"models":[0, 2]},{"pattern":"E(E(1,E(E(1,#0),1)),E(#1,1))","pattern_internals":5,"hole_count":2,"model_count":2,"models":[0, 1]}]}}
+}

@@ -1,0 +1,45 @@
+{
+ "FF->slotbank URAM": null,
+ "FF->program URAM": null,
+ "port->URAM": {
+  "est_ns": 2.0,
+  "lut": 5,
+  "carry4": 0,
+  "muxf": 0,
+  "start": "$iopadmap$$paramod\\ARCH_CHAMPION_V2_BINARY32_URAM\\N_LANES=s3",
+  "end": "lanes[1].banks[1].bank.mem.0.0"
+ },
+ "program URAM->decode FF": {
+  "est_ns": 1.95,
+  "lut": 4,
+  "carry4": 3,
+  "muxf": 0,
+  "start": "Q:instruction_store[3].bank.q[19]",
+  "end": "Q:tags[16][11]"
+ },
+ "slotbank URAM->FF": null,
+ "interp->xm/logmant": {
+  "est_ns": 2.95,
+  "lut": 5,
+  "carry4": 11,
+  "muxf": 0,
+  "start": "Q:lanes[1].math.exp_i.g1[5]",
+  "end": "Q:lanes[1].math.xm[31]"
+ },
+ "total->aligned": {
+  "est_ns": 5.2,
+  "lut": 13,
+  "carry4": 0,
+  "muxf": 0,
+  "start": "Q:lanes[1].math.total[30]",
+  "end": "Q:lanes[1].math.aligned[31]"
+ },
+ "le1/lm1->minor": {
+  "est_ns": 3.85,
+  "lut": 9,
+  "carry4": 1,
+  "muxf": 0,
+  "start": "Q:lanes[1].math.le1[1]",
+  "end": "Q:lanes[1].math.minor[14]"
+ }
+}

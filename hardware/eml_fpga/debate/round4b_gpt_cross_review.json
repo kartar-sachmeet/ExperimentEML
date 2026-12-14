@@ -1,0 +1,642 @@
+{
+  "round": "4B",
+  "agent_id": "codex",
+  "terminal": "t4d",
+  "scope": "Claude TrapFree45 read-only review and Neon AWS F2 v2 shell in-place repair",
+  "reviewed_sha256": {
+    "hardware/eml_fpga/aws_f2_v2/build_vu47p_v2_vivado.tcl": "bff139d1383f397b93c20c1c031ea9cc827896724023eea669ce91b3f31e0f87",
+    "hardware/eml_fpga/aws_f2_v2/champion_cluster_slr.v": "f645bcb10df5ccb3022ccc270e64cc8090955b0495dcb15458493c208514c947",
+    "hardware/eml_fpga/aws_f2_v2/eml_f2_champion_axi_top.v": "bf52e49ffa2e9011d67ab4f03f2204ca3200eab57f7d8c65d3383a778fe26999",
+    "hardware/eml_fpga/champion_v2_trapfree45/adversarial_stress45.cc": "893a2b25ccac3df3c9868bd6ee2f72e428d51135b1b4ed943561229461471209",
+    "hardware/eml_fpga/champion_v2_trapfree45/bench45.cc": "a7e79c01c64cc061f6fa0b0a6b691050a63f2db64e721c74eb3e6215c831c067",
+    "hardware/eml_fpga/champion_v2_trapfree45/cell45_cxxrtl.cc": "a63ccbf512ea9329797df8aeaf00a83391e264e9afc2b108ed381afb6f851050",
+    "hardware/eml_fpga/champion_v2_trapfree45/cellbench45.cc": "959b06a5c85733777ae72278c04069baa193a4d409bb415879bc10b93b8506f6",
+    "hardware/eml_fpga/champion_v2_trapfree45/cellvec45.py": "1f5b344bc70d8910d25df3d17a3893e76a47452046d72d40bec9f3078600ba98",
+    "hardware/eml_fpga/champion_v2_trapfree45/model45.py": "2ffc28d3a2fd073254539f679d88a0b57f1104ffecb4380f4f6e57b39d49e559",
+    "hardware/eml_fpga/champion_v2_trapfree45/model45_cxxrtl.cc": "aa5c7bd93706f3978e3ea8ae61eb5518cdcf2a407c7138683e629e2d756cf2da",
+    "hardware/eml_fpga/champion_v2_trapfree45/nl.hex": "cf25c682586afc590a32d0d34a1a5b33756de33f1e0980ab1a593410f78c4a59",
+    "hardware/eml_fpga/champion_v2_trapfree45/report45.py": "7dc750a74078161e3b0fa7ff18cc32463817c1c07cf8278ed506efa5f40afad7",
+    "hardware/eml_fpga/champion_v2_trapfree45/rom1.hex": "92e3cbf8e60d023421a1d2032f51593a5bb12443bf0298d224f323361d77da15",
+    "hardware/eml_fpga/champion_v2_trapfree45/rom2.hex": "f0ba769231b9926606395cecc901a89e6742f9e0871e3da35c8266224791063a",
+    "hardware/eml_fpga/champion_v2_trapfree45/synth_ecp5_n1.json": "908dcfbf7561204dc23049e1e844a54eedd8bac959bd5abfc53b1697eba0019d",
+    "hardware/eml_fpga/champion_v2_trapfree45/synth_xcup_n1.json": "bbfbe9b8d7821725a41a01cd4b9f57fe6180f1168fae4bf3cb46b9b55be1f794",
+    "hardware/eml_fpga/champion_v2_trapfree45/synth_xcup_n4.json": "2c2acf582b67bd1c1618ed6c7b999e1ecf7a50d99edc6c02de7a53d15c06d91c",
+    "hardware/eml_fpga/champion_v2_trapfree45/t1.hex": "293c360634385ef8ae0232419c5e3a531e8762741ab35b07a31305e9c9e00370",
+    "hardware/eml_fpga/champion_v2_trapfree45/t2.hex": "72128f4cb01408e9ced8f9f912dbb3f0fba9fe4603ff08c588cea94b268c8323",
+    "hardware/eml_fpga/champion_v2_trapfree45/trapfree45_cell.v": "9036828b0e291926c99e851295df87cf2ee724361c42982cdd6d50dfbbc2ace5",
+    "hardware/eml_fpga/champion_v2_trapfree45/trapfree45_top.v": "829cd7b04a03c8ad24fbc01319cf3c1fdf1c3242b2b19b2fd46b785d617dc185",
+    "hardware/eml_fpga/debate/round4a_claude_trapfree45.json": "6770a17b89e5f024adc1524380d66136380113016df4159d4c3b3b40588139f4",
+    "hardware/eml_fpga/debate/round4a_gpt_champion_v2.json": "96ca8d810042aab6ed640dc5792dd6e92bf9679599718fcf126756cc8c1dba90",
+    "hardware/eml_fpga/debate/round4a_neon_f2_v2_shell.json": "b4b6893848252fc52c01d990ee59e1cc1f8c8bd2e7b4f0913f379a5062c59054"
+  },
+  "trapfree45": {
+    "active_multiply_tokens": {
+      "trapfree45_top.v": 0,
+      "trapfree45_cell.v": 0
+    },
+    "original_synthesis_stats": {
+      "1": {
+        "DSP48E2": 0,
+        "URAM288": 4,
+        "RAMB18E2": 6,
+        "RAMB36E2": 2
+      },
+      "4": {
+        "DSP48E2": 0,
+        "URAM288": 13,
+        "RAMB18E2": 24,
+        "RAMB36E2": 8
+      }
+    },
+    "bank": "Synchronous port A selects wa on writes and holds qa, else reads ra. Port B registers its read. All qa/qb consumers pass through a0/a1/b0/b1. Host readout selects registered a1/a0. RTL permits OREG absorption; actual VU47P OREG packing requires an implemented netlist.",
+    "scheduler": {
+      "writeback_distance": 23,
+      "contexts": 24,
+      "parity": "odd",
+      "margin_cycles": 1,
+      "full_program_restart": {
+        "passes": 2,
+        "contexts_per_lane": 24,
+        "lanes": 2,
+        "gates": 18346,
+        "max_abs_error": 1.05667e-11
+      },
+      "retirement": "440304 ordered, consecutive commit tags per pass, covering every PC across all five banks. Last gate writes slot 335; first gate of next run consumes its lane/context-specific value."
+    },
+    "cancellation": {
+      "oracle": "mpmath at 85 decimal digits using decoded hardware operands, both residual signs",
+      "vectors": 1303,
+      "kappa_range": [
+        1000751940.5713037,
+        90982940261.74284
+      ],
+      "max_abs_error": 1.3627677894945943e-14,
+      "max_relative_error_witness": {
+        "kind": "cancel",
+        "a": "0x17e000000000",
+        "b": "0x7fd584c8cec",
+        "result": "0x15ad59653a05",
+        "flags": [
+          0,
+          0,
+          0
+        ],
+        "reference": -1.3332843673207564e-11,
+        "relative_error": 0.0010221121950708353,
+        "absolute_error": 1.3627662113358483e-14,
+        "kappa": 90982940261.74284
+      },
+      "sign_mismatches": 0,
+      "unexpected_flags": 0,
+      "interpretation": "A residual can retain only about ten relative bits here even when neither range nor domain flag is set. The fixture-level zero-trap result does not guarantee full significand accuracy near cancellation."
+    },
+    "range_and_gate0": {
+      "vectors": 19,
+      "flag_mismatches": 0,
+      "input_coverage": "Adjacent encoded a around exp(a)=2^-126, 2^126 and 2^128 at b=1. Separate log tests at 2^-126, 2^126, zero and -1.",
+      "witnesses": [
+        {
+          "kind": "boundary",
+          "a": "0x1855d589f2fc",
+          "b": "0x7f000000000",
+          "result": "0x1000000094",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 1.1754943533583314e-38,
+          "relative_error": 3.744153866536496e-12,
+          "absolute_error": 4.401231728218415e-50,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x1855d589f2fd",
+          "b": "0x7f000000000",
+          "result": "0x1000000054",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 1.175494352263567e-38,
+          "relative_error": 3.744152294443348e-12,
+          "absolute_error": 4.401229876132832e-50,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x1855d589f2fe",
+          "b": "0x7f000000000",
+          "result": "0x1000000014",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 1.1754943511688026e-38,
+          "relative_error": 3.744151589711937e-12,
+          "absolute_error": 4.401229043626074e-50,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x1855d589f2ff",
+          "b": "0x7f000000000",
+          "result": "0x0",
+          "flags": [
+            0,
+            0,
+            1
+          ],
+          "reference": 1.1754943500740382e-38,
+          "relative_error": 1.0,
+          "absolute_error": 1.1754943500740382e-38,
+          "expected_flags": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x1855d589f300",
+          "b": "0x7f000000000",
+          "result": "0x0",
+          "flags": [
+            0,
+            0,
+            1
+          ],
+          "reference": 1.1754943489792737e-38,
+          "relative_error": 1.0,
+          "absolute_error": 1.1754943489792737e-38,
+          "expected_flags": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x855d589f2fc",
+          "b": "0x7f000000000",
+          "result": "0xfcffffffed7",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 8.507059154670098e+37,
+          "relative_error": 3.5318084016826824e-12,
+          "absolute_error": 3.0045302996075427e+26,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x855d589f2fd",
+          "b": "0x7f000000000",
+          "result": "0xfcfffffff57",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 8.507059162592914e+37,
+          "relative_error": 3.531806822813266e-12,
+          "absolute_error": 3.004528959252176e+26,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x855d589f2fe",
+          "b": "0x7f000000000",
+          "result": "0xfcfffffffd7",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 8.50705917051573e+37,
+          "relative_error": 3.53180611130559e-12,
+          "absolute_error": 3.0045283567665715e+26,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x855d589f2ff",
+          "b": "0x7f000000000",
+          "result": "0xfd00000002c",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 8.507059178438546e+37,
+          "relative_error": 3.7441513423923354e-12,
+          "absolute_error": 3.1851717042761716e+26,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x855d589f300",
+          "b": "0x7f000000000",
+          "result": "0xfd00000006c",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 8.507059186361363e+37,
+          "relative_error": 3.744150312400272e-12,
+          "absolute_error": 3.18517083102225e+26,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x8562e42fef8",
+          "b": "0x7f000000000",
+          "result": "0xfeffffffee3",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 3.4028236621539383e+38,
+          "relative_error": 2.3861830024453343e-13,
+          "absolute_error": 8.119759982950514e+25,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x8562e42fef9",
+          "b": "0x7f000000000",
+          "result": "0xfefffffff63",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 3.4028236653230648e+38,
+          "relative_error": 2.386168026902802e-13,
+          "absolute_error": 8.119709031382099e+25,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x8562e42fefa",
+          "b": "0x7f000000000",
+          "result": "0xfefffffffe3",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 3.4028236684921913e+38,
+          "relative_error": 2.38616172497767e-13,
+          "absolute_error": 8.11968759460417e+25,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x8562e42fefb",
+          "b": "0x7f000000000",
+          "result": "0xfefffffffff",
+          "flags": [
+            0,
+            1,
+            0
+          ],
+          "reference": 3.402823671661318e+38,
+          "relative_error": 7.278343773037343e-10,
+          "absolute_error": 2.476692048138022e+29,
+          "expected_flags": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "kind": "boundary",
+          "a": "0x8562e42fefc",
+          "b": "0x7f000000000",
+          "result": "0xfefffffffff",
+          "flags": [
+            0,
+            1,
+            0
+          ],
+          "reference": 3.402823674830445e+38,
+          "relative_error": 1.6591569508076833e-09,
+          "absolute_error": 5.645818552467876e+29,
+          "expected_flags": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "kind": "log",
+          "a": "0x0",
+          "b": "0x0",
+          "result": "0x8561589f2fe",
+          "flags": [
+            1,
+            0,
+            0
+          ],
+          "expected_flags": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "log",
+          "a": "0x0",
+          "b": "0x17f000000000",
+          "result": "0x7f000000000",
+          "flags": [
+            1,
+            0,
+            0
+          ],
+          "expected_flags": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "log",
+          "a": "0x0",
+          "b": "0x1000000000",
+          "result": "0x8561589f2fe",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": 88.3365447505531,
+          "relative_error": 3.3370385602823636e-12,
+          "absolute_error": 2.947824561147043e-10,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "log",
+          "a": "0x0",
+          "b": "0xfd000000000",
+          "result": "0x18559589f2fe",
+          "flags": [
+            0,
+            0,
+            0
+          ],
+          "reference": -86.3365447505531,
+          "relative_error": 3.4143415973664596e-12,
+          "absolute_error": 2.947824561147043e-10,
+          "expected_flags": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "interface_limit": "Top accepts a nonzero length above the 18346 installed instructions. Host must constrain program length, slot, lane and context indices. Full-length test used legal inputs.",
+    "reproduce": "bash hardware/eml_fpga/gpt_r4b_probes/run.sh",
+    "independently_rebuilt_xcup": {
+      "1": {
+        "DSP48E2": 0,
+        "URAM288": 7,
+        "RAMB18E2": 6,
+        "RAMB36E2": 2
+      },
+      "4": {
+        "DSP48E2": 0,
+        "URAM288": 13,
+        "RAMB18E2": 24,
+        "RAMB36E2": 8
+      }
+    },
+    "synthesis_revision_finding": "The supplied one-lane report reviewed here had four URAM288 cells. Rebuilding the reviewed banked RTL yields seven for one lane and thirteen for four lanes, five shared program banks plus two slot banks per lane."
+  },
+  "shell": {
+    "fixes": [
+      [
+        "AW/W",
+        "The original separate channel buffers preserved address/data but ignored WSTRB. Capture strobes with W and merge byte writes. Null strobes have no effect; partial instruction/slot payloads get SLVERR."
+      ],
+      [
+        "Slot read race",
+        "A write changing selectors during the eight-cycle return previously redirected the pending read. Accept AW/W into their buffers and defer write execution through slot capture."
+      ],
+      [
+        "Epoch race",
+        "Collector previously tagged each record with the live RW epoch. Snapshot epoch on launch and retain it until next accepted batch."
+      ],
+      [
+        "Admission",
+        "Old reservation became one record at or above capacity. Reserve min(512, max_batch) at start, then reserve 16*N_LANES free entries before granting each cluster. Host drains while busy for oversized batches."
+      ],
+      [
+        "Rejected commands",
+        "Return SLVERR on busy/invalid length/insufficient capacity START, conflicting clear/start, partial payload or out-of-range payload address."
+      ],
+      [
+        "Scale",
+        "Negative replication width above 16 clusters in 0x54. Preserve low mask and capacity there, expose full sticky mask at 0x58."
+      ],
+      [
+        "Sticky flags",
+        "Previous batch flags could propagate back through SLL immediately after a new start. Accumulate during compute after launch synchronization."
+      ],
+      [
+        "Regression oracle",
+        "Check individual RTX coordinates, Gate-0 flag, uniqueness and first PC. Existing zero post-replay error measures substitution of the FP64 reference; it is not independent FP64 validation."
+      ]
+    ],
+    "cluster_assessment": "Per-lane state captures simultaneous commits independently by context with sticky flags and first fault PC. Each cluster serializes occupied (ctx,lane) entries and the top grants one cluster at a time. No change to the local capture logic was required.",
+    "cxxrtl": {
+      "protocol_configurations": [
+        {
+          "clusters": 3,
+          "lanes": 4,
+          "records_verified": 1152
+        },
+        {
+          "clusters": 18,
+          "lanes": 2,
+          "records_verified": 1152
+        }
+      ],
+      "checks": [
+        "AW-before-W and W-before-AW with signal changes after acceptance and byte masking",
+        "stalled B and R responses, outstanding slot read concurrent with selector rewrite",
+        "exact ordered tuples for every simultaneous fault through FIFO ring wrap",
+        "epoch FFFF to 0000 with in-flight epoch rewrite",
+        "512-entry physical full, oversized batch pause and resume, rejected admission",
+        "coherent peek halves across arrivals until POP and clean-batch sticky reset"
+      ],
+      "fixture_report": {
+        "top": "eml_f2_champion_axi_top",
+        "n_clusters": 3,
+        "n_lanes_per_cluster": 2,
+        "n_ctx": 16,
+        "concurrent_streams": 96,
+        "bar0_version_id": "0x21",
+        "bar0_reported_clusters": 3,
+        "bar0_reported_lanes": 2,
+        "all_pass": true,
+        "single_ray_isolation_record": {
+          "epoch_id": 103,
+          "cluster_id": 2,
+          "ctx_id": 11,
+          "lane_id": 1,
+          "fault_flags": 7,
+          "first_fault_pc": 0
+        },
+        "rtx_pc4988_exact_matches": 96,
+        "tests": [
+          {
+            "name": "jepa_dim4_96streams_3slr",
+            "cycles": 31292,
+            "streams": 96,
+            "replay_fifo_count": 0,
+            "replayed_rays": 0,
+            "replay_overflow_err": 0,
+            "peek_coherent": true,
+            "max_abs_err_hw": 2.231914635775e-06,
+            "max_abs_err_after_replay": 2.231914635775e-06,
+            "first_fault_pc_min": -1,
+            "first_fault_pc_max": -1,
+            "pass": true
+          },
+          {
+            "name": "transformer_s3_96streams_3slr",
+            "cycles": 59004,
+            "streams": 96,
+            "replay_fifo_count": 0,
+            "replayed_rays": 0,
+            "replay_overflow_err": 0,
+            "peek_coherent": true,
+            "max_abs_err_hw": 2.564474008482e-06,
+            "max_abs_err_after_replay": 2.564474008482e-06,
+            "first_fault_pc_min": -1,
+            "first_fault_pc_max": -1,
+            "pass": true
+          },
+          {
+            "name": "jepa_single_ray_isolation_1_of_96",
+            "cycles": 31292,
+            "streams": 96,
+            "replay_fifo_count": 1,
+            "replayed_rays": 1,
+            "replay_overflow_err": 0,
+            "peek_coherent": true,
+            "max_abs_err_hw": 1.397634531664e-06,
+            "max_abs_err_after_replay": 1.397634531664e-06,
+            "first_fault_pc_min": 0,
+            "first_fault_pc_max": 0,
+            "pass": true
+          },
+          {
+            "name": "rtx_spheres5_96rays_hybrid_fp64_replay",
+            "cycles": 293676,
+            "streams": 96,
+            "replay_fifo_count": 96,
+            "replayed_rays": 96,
+            "replay_overflow_err": 0,
+            "peek_coherent": true,
+            "max_abs_err_hw": 2.794469091572e-06,
+            "max_abs_err_after_replay": 0.0,
+            "first_fault_pc_min": 4988,
+            "first_fault_pc_max": 4988,
+            "pass": true
+          }
+        ]
+      }
+    },
+    "post_fix_xcup_3x2": {
+      "DSP48E2": 0,
+      "URAM288": 18,
+      "RAMB18E2": 42,
+      "RAMB36E2": 1
+    }
+  },
+  "vivado": {
+    "status": "No Vivado executable available. No new placement, routing, timing closure or SAIF power measurement claimed.",
+    "fixes": [
+      "Use REF_NAME =~ LUT* for UltraScale LUTs",
+      "Use report_utilization -slr, route_design -directive Explore and read_saif followed by report_power -file",
+      "Preserve synchronous reset timing, fail on unmatched cluster, missing requested activity file or incomplete power metrics",
+      "Fix nested Tcl quoting when emitting signoff_pass JSON"
+    ],
+    "signoff_tests": "Synthetic Tcl paths/cell collections test pass, nonzero DSP, negative setup, negative hold, negative hold endpoint and absent hold path.",
+    "documentation": [
+      "https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/report_utilization",
+      "https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/read_saif",
+      "https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/get_timing_paths"
+    ]
+  },
+  "verification": {
+    "pytest": "tests/test_aws_f2_v2_shell.py: 6 passed",
+    "evidence_dir": "hardware/eml_fpga/gpt_r4b_probes",
+    "files": [
+      "cell_results.json",
+      "wrap.json",
+      "final_pytest.log",
+      "synth1.json",
+      "synth4.json"
+    ]
+  }
+}

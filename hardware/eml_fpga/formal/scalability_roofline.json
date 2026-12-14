@@ -1,0 +1,1162 @@
+{
+ "rows": [
+  {
+   "tier": 1,
+   "name": "16-core x86 CPU SoA fp64 (2048-ray batch, under concurrent load)",
+   "GEML_s": 0.08300152098227585,
+   "grade": "MEASURED_SILICON",
+   "power_W": 90.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.0009222391220252873,
+   "precision_class": "fp64",
+   "rtx_spurious_traps_per_ray": 0,
+   "source": "arch_gpt_hybrid/host_reference.json",
+   "batch_call_ms": 452.6737288106233
+  },
+  {
+   "tier": 2,
+   "name": "AMD Radeon Navi14 Vulkan fp64 (GPT run, PPT sensor)",
+   "GEML_s": 0.42028673182300536,
+   "grade": "MEASURED_SILICON",
+   "power_W": 24.609756097560975,
+   "power_grade": "MEASURED_SILICON (GPU PPT only, no host)",
+   "GEML_J": 0.017078053523035895,
+   "precision_class": "fp64",
+   "rtx_spurious_traps_per_ray": 0,
+   "source": "arch_gpt_hybrid/host_reference.json"
+  },
+  {
+   "tier": 2,
+   "name": "AMD Radeon Navi14 Vulkan fp64 tiled 256x256",
+   "GEML_s": 0.68536,
+   "grade": "MEASURED_SILICON",
+   "power_W": 50.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.0137072,
+   "precision_class": "fp64",
+   "rtx_spurious_traps_per_ray": 0,
+   "source": "experiments/exp3_continuous_rtx_tiled_summary.json"
+  },
+  {
+   "tier": 2,
+   "name": "AMD Radeon Navi14 native fp32 SFU tiled",
+   "GEML_s": 4.98333,
+   "grade": "MEASURED_SILICON",
+   "power_W": 50.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.0996666,
+   "precision_class": "fp32",
+   "rtx_spurious_traps_per_ray": "fp32 class: 17 per ray in the ideal-fp32 model",
+   "source": "experiments/exp3_continuous_rtx_tiled_summary.json"
+  },
+  {
+   "tier": 3,
+   "name": "RunPod RTX 4090 CUDA NVRTC fp32 SFU, 1080p",
+   "GEML_s": 27.92578,
+   "grade": "MEASURED_SILICON",
+   "power_W": 400.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.06981445,
+   "precision_class": "fp32",
+   "rtx_spurious_traps_per_ray": "fp32 class: 17 per ray in the ideal-fp32 model",
+   "source": "experiments/runpod_10usd_collated_report.json",
+   "usd_hr": 0.89,
+   "GEML_s_per_usd_hr": 31.377280898876403
+  },
+  {
+   "tier": 3,
+   "name": "RunPod RTX 4090 fp64 tiled 256x256",
+   "GEML_s": 2.98689,
+   "grade": "MEASURED_SILICON",
+   "power_W": 400.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.007467224999999999,
+   "precision_class": "fp64",
+   "rtx_spurious_traps_per_ray": 0,
+   "source": "experiments/runpod_10usd_collated_report.json",
+   "usd_hr": 0.89,
+   "GEML_s_per_usd_hr": 3.3560561797752806
+  },
+  {
+   "tier": 3,
+   "name": "RunPod L40S fp64 continuous RTX",
+   "GEML_s": 2.8561069000000003,
+   "grade": "MEASURED_SILICON",
+   "power_W": 350.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.00816030542857143,
+   "precision_class": "fp64",
+   "rtx_spurious_traps_per_ray": 0,
+   "source": "experiments/runpod_10usd_collated_report.json",
+   "usd_hr": 1.09,
+   "GEML_s_per_usd_hr": 2.620281559633028
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F GPT 1 core @ routed Fmax (8 contexts)",
+   "GEML_s": 0.04422941975386396,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.02211470987693198,
+   "precision_class": "21-bit float",
+   "rtx_spurious_traps_per_ray": 12,
+   "source": "debate/round1_gpt_rtl_thesis.json",
+   "capex_usd": 300,
+   "MHz": 44.23213195800781,
+   "latency_us_per_ray": 414.7663516969281
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F GPT 2 cores (pair routed)",
+   "GEML_s": 0.06671594826106979,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.033357974130534894,
+   "precision_class": "21-bit float",
+   "rtx_spurious_traps_per_ray": 12,
+   "source": "debate/round1_gpt_rtl_thesis.json",
+   "capex_usd": 300,
+   "MHz": 33.36001968383789
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F Neon 8 lanes, peak",
+   "GEML_s": 0.27024000000000004,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.13512000000000002,
+   "precision_class": "FL32 (CSD-3)",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "source": "debate/round1_neon_rtl_thesis.json",
+   "capex_usd": 300,
+   "MHz": 33.78
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F Neon 8 lanes, sustained rtx (G+7L barriers)",
+   "GEML_s": 0.2069812983759863,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.10349064918799315,
+   "precision_class": "FL32 (CSD-3)",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "source": "debate/round1_neon_rtl_thesis.json",
+   "capex_usd": 300,
+   "MHz": 33.78,
+   "latency_us_per_ray": 709.0882178804026
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F Claude LNS 1 core, rtx single stream",
+   "GEML_s": 0.06968287163062829,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.034841435815314147,
+   "precision_class": "LNS Q8.20",
+   "rtx_spurious_traps_per_ray": 27,
+   "source": "arch_claude_lns/report.json",
+   "capex_usd": 300,
+   "MHz": 128.41915893554688,
+   "latency_us_per_ray": 263.2784724666287
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F Claude LNS 1 core, jepa x8 interleaved",
+   "GEML_s": 0.10200187759204886,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.05100093879602443,
+   "precision_class": "LNS Q8.20",
+   "rtx_spurious_traps_per_ray": null,
+   "source": "arch_claude_lns/report.json",
+   "capex_usd": 300,
+   "MHz": 128.41915893554688
+  },
+  {
+   "tier": 4,
+   "name": "ECP5-85F Round-2 ensemble champion, 4 lanes x 16 contexts",
+   "GEML_s": 0.24179390397008757,
+   "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+   "power_W": 2.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.12089695198504379,
+   "precision_class": "binary32",
+   "rtx_spurious_traps_per_ray": 6.0,
+   "source": "ensemble_champion/refined/physical/p4.json + refined/simulation.json",
+   "capex_usd": 300,
+   "MHz": 60.45218276977539,
+   "DP16KD": 179,
+   "note": "prompt target was 100-130 MHz; routed STA is below it"
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: GPT codex-1 8-context core (shared program ROM per SLR) [as_is_rtl, 110.6 MHz]",
+   "GEML_s": 7.076707160618235,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.1010958165802605,
+   "precision_class": "21-bit significand float",
+   "rtx_spurious_traps_per_ray": 12,
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 3.8990122097070166,
+   "lanes": 64,
+   "binding": [
+    "RAMB18"
+   ],
+   "latency_us_per_ray": 165.9167142783713
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: GPT codex-1 8-context core (shared program ROM per SLR) [retimed, 250.0 MHz]",
+   "GEML_s": 15.999018919858017,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.2285574131408288,
+   "precision_class": "21-bit significand float",
+   "rtx_spurious_traps_per_ray": 12,
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 8.814886457222048,
+   "lanes": 64,
+   "binding": [
+    "RAMB18"
+   ],
+   "latency_us_per_ray": 73.3885
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Neon neon-1 SIMD lane, single stream (level barriers) [as_is_rtl, 84.5 MHz]",
+   "GEML_s": 21.991762952448543,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.31416804217783634,
+   "precision_class": "FL32 / Q8.23, CSD-3 (256 ulp tables)",
+   "rtx_spurious_traps_per_ray": "18 (datapath model; RTL latches one flag)",
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 12.116673803001952,
+   "lanes": 340,
+   "binding": [
+    "LUT"
+   ],
+   "latency_us_per_ray": 283.6352871521611
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Neon neon-1 SIMD lane, single stream (level barriers) [retimed, 250.0 MHz]",
+   "GEML_s": 65.10290986515258,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.9300415695021798,
+   "precision_class": "FL32 / Q8.23, CSD-3 (256 ulp tables)",
+   "rtx_spurious_traps_per_ray": "18 (datapath model; RTL latches one flag)",
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 35.86937182653035,
+   "lanes": 340,
+   "binding": [
+    "LUT"
+   ],
+   "latency_us_per_ray": 95.812
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts (CA-4 fix: +8.5 RAMB18 slot file) [as_is_rtl, 84.5 MHz]",
+   "GEML_s": 18.579,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.2654142857142857,
+   "precision_class": "FL32 / Q8.23",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 10.236363636363636,
+   "lanes": 220,
+   "binding": [
+    "RAMB18"
+   ],
+   "latency_us_per_ray": 217.24097098875075
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts (CA-4 fix: +8.5 RAMB18 slot file) [retimed, 250.0 MHz]",
+   "GEML_s": 55.0,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.7857142857142857,
+   "precision_class": "FL32 / Q8.23",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 30.303030303030305,
+   "lanes": 220,
+   "binding": [
+    "RAMB18"
+   ],
+   "latency_us_per_ray": 73.384
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes) [as_is_rtl, 84.5 MHz]",
+   "GEML_s": 28.713,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.4101857142857143,
+   "precision_class": "FL32 / Q8.23",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 15.819834710743802,
+   "lanes": 340,
+   "binding": [
+    "LUT"
+   ],
+   "latency_us_per_ray": 217.24097098875075
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes) [retimed, 250.0 MHz]",
+   "GEML_s": 85.0,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 1.2142857142857142,
+   "precision_class": "FL32 / Q8.23",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 46.83195592286501,
+   "lanes": 340,
+   "binding": [
+    "LUT"
+   ],
+   "latency_us_per_ray": 73.384
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Claude claude-1 LNS core, ROMs shared by core pairs, x8 interleave [as_is_rtl, 300.0 MHz]",
+   "GEML_s": 14.297195308516065,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.20424564726451522,
+   "precision_class": "LNS Q8.20 (30-bit word)",
+   "rtx_spurious_traps_per_ray": 27,
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 7.877242594223727,
+   "lanes": 60,
+   "binding": [
+    "RAMB18"
+   ],
+   "latency_us_per_ray": 76.9913242595446
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Claude claude-1 LNS core, ROMs shared by core pairs, x8 interleave [retimed, 300.0 MHz]",
+   "GEML_s": 14.297195308516065,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.20424564726451522,
+   "precision_class": "LNS Q8.20 (30-bit word)",
+   "rtx_spurious_traps_per_ray": 27,
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 7.877242594223727,
+   "lanes": 60,
+   "binding": [
+    "RAMB18"
+   ],
+   "latency_us_per_ray": 76.9913242595446
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Round-2 ensemble champion (16-context barrel, BRAM+URAM slot banks) [as_is_rtl, 151.1 MHz]",
+   "GEML_s": 32.18881346601791,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.45984019237168444,
+   "precision_class": "binary32 + curvature-correction tables",
+   "rtx_spurious_traps_per_ray": 6.0,
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 17.73488345235147,
+   "lanes": 213,
+   "binding": [
+    "LUT"
+   ],
+   "latency_us_per_ray": 121.399255804362
+  },
+  {
+   "tier": 5,
+   "name": "AWS f2.6xlarge VU47P: Round-2 ensemble champion (16-context barrel, BRAM+URAM slot banks) [retimed, 250.0 MHz]",
+   "GEML_s": 53.246734842652415,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 70.0,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 0.7606676406093202,
+   "precision_class": "binary32 + curvature-correction tables",
+   "rtx_spurious_traps_per_ray": 6.0,
+   "source": "scalability_model.f2_design_rows",
+   "usd_hr": 1.815,
+   "GEML_s_per_usd_hr": 29.337043990442105,
+   "lanes": 213,
+   "binding": [
+    "LUT"
+   ],
+   "latency_us_per_ray": 73.38850000000008
+  },
+  {
+   "tier": 6,
+   "name": "7 nm EML-CGRA-Guard ASIC 25 mm^2 chiplet, fp32-class (traps on rtx)",
+   "GEML_s": 750.0,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 2.6999999999999997,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 277.7777777777778,
+   "precision_class": "fp32-class (traps on rtx)",
+   "rtx_spurious_traps_per_ray": "fp32 class",
+   "source": "scalability_model.asic_rows",
+   "latency_us_per_ray": 18.346
+  },
+  {
+   "tier": 6,
+   "name": "7 nm EML-CGRA-Guard ASIC 25 mm^2 chiplet, fp64-class (>=33-bit, trap-free on rtx)",
+   "GEML_s": 250.0,
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "power_W": 2.25,
+   "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+   "GEML_J": 111.11111111111111,
+   "precision_class": "fp64-class (>=33-bit, trap-free on rtx)",
+   "rtx_spurious_traps_per_ray": 0,
+   "source": "scalability_model.asic_rows",
+   "latency_us_per_ray": 18.346
+  }
+ ],
+ "vu47p_device": {
+  "SLRs": 3,
+  "RAMB18_per_SLR": 1344,
+  "URAM288_per_SLR": 320,
+  "LUT6_per_SLR": 434667,
+  "DSP48E2_used": 0,
+  "HBM2_GB_s": 460.0,
+  "PCIe_gen4_x16_GB_s_per_direction": 31.507692307692306
+ },
+ "f2_assumptions": {
+  "shell_fraction_SLR0_SLR1": 0.15,
+  "lut_routability_fill": 0.7,
+  "bram_fill": 0.9,
+  "card_W": [
+   65.0,
+   75.0
+  ],
+  "usd_hr_6xl": [
+   1.65,
+   1.98
+  ],
+  "ecp5_to_usplus_speed_ratio": 2.5,
+  "retimed_target_MHz": 250.0,
+  "usplus_cap_MHz": 300.0
+ },
+ "slr_budgets": [
+  {
+   "SLR": 0,
+   "LUT": 258626.865,
+   "RAMB18": 1028.1599999999999,
+   "URAM": 244.8
+  },
+  {
+   "SLR": 1,
+   "LUT": 258626.865,
+   "RAMB18": 1028.1599999999999,
+   "URAM": 244.8
+  },
+  {
+   "SLR": 2,
+   "LUT": 304266.89999999997,
+   "RAMB18": 1209.6000000000001,
+   "URAM": 288.0
+  }
+ ],
+ "f2_designs": [
+  {
+   "design": "GPT codex-1 8-context core (shared program ROM per SLR)",
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "format": "21-bit significand float",
+   "rtx_spurious_traps_per_ray": 12,
+   "per_lane": {
+    "LUT": 1417,
+    "RAMB18": 49,
+    "URAM288": 0
+   },
+   "ecp5_routed_MHz": 44.23213195800781,
+   "gates_per_cycle_per_lane_rtx": 0.999938682491126,
+   "vu47p_lanes": {
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 20,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 182,
+       "RAMB18": 20,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 20,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 182,
+       "RAMB18": 20,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 24,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 214,
+       "RAMB18": 24,
+       "URAM": 1000000000
+      }
+     }
+    ],
+    "total_lanes": 64,
+    "binding_resources": [
+     "RAMB18"
+    ]
+   },
+   "as_is_rtl": {
+    "MHz": 110.6,
+    "GEML_s": 7.076707160618235,
+    "latency_us_per_ray": 165.9167142783713,
+    "GEML_J": [
+     0.0943560954749098,
+     0.10887241785566515
+    ],
+    "GEML_s_per_usd_hr": [
+     3.574094525564765,
+     4.288913430677718
+    ],
+    "f2_48xl_8cards_GEML_s": 56.61365728494588
+   },
+   "retimed": {
+    "MHz": 250.0,
+    "GEML_s": 15.999018919858017,
+    "latency_us_per_ray": 73.3885,
+    "GEML_J": [
+     0.21332025226477355,
+     0.24613875261320026
+    ],
+    "GEML_s_per_usd_hr": [
+     8.080312585786878,
+     9.696375102944254
+    ],
+    "f2_48xl_8cards_GEML_s": 127.99215135886413
+   }
+  },
+  {
+   "design": "Neon neon-1 SIMD lane, single stream (level barriers)",
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "format": "FL32 / Q8.23, CSD-3 (256 ulp tables)",
+   "rtx_spurious_traps_per_ray": "18 (datapath model; RTL latches one flag)",
+   "per_lane": {
+    "LUT": 2404.9,
+    "RAMB18": 6.25,
+    "URAM288": 0
+   },
+   "ecp5_routed_MHz": 33.78,
+   "gates_per_cycle_per_lane_rtx": 0.765916586648854,
+   "vu47p_lanes": {
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 107,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 107,
+       "RAMB18": 164,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 107,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 107,
+       "RAMB18": 164,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 126,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 126,
+       "RAMB18": 193,
+       "URAM": 1000000000
+      }
+     }
+    ],
+    "total_lanes": 340,
+    "binding_resources": [
+     "LUT"
+    ]
+   },
+   "as_is_rtl": {
+    "MHz": 84.5,
+    "GEML_s": 21.991762952448543,
+    "latency_us_per_ray": 283.6352871521611,
+    "GEML_J": [
+     0.29322350603264724,
+     0.3383348146530545
+    ],
+    "GEML_s_per_usd_hr": [
+     11.106950986085122,
+     13.328341183302149
+    ],
+    "f2_48xl_8cards_GEML_s": 175.93410361958834
+   },
+   "retimed": {
+    "MHz": 250.0,
+    "GEML_s": 65.10290986515258,
+    "latency_us_per_ray": 95.812,
+    "GEML_J": [
+     0.8680387982020344,
+     1.001583228694655
+    ],
+    "GEML_s_per_usd_hr": [
+     32.88025750765282,
+     39.456309009183386
+    ],
+    "f2_48xl_8cards_GEML_s": 520.8232789212207
+   }
+  },
+  {
+   "design": "Neon lane + C=8 barrel contexts (CA-4 fix: +8.5 RAMB18 slot file)",
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "format": "FL32 / Q8.23",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "per_lane": {
+    "LUT": 2404.9,
+    "RAMB18": 14.75,
+    "URAM288": 0
+   },
+   "ecp5_routed_MHz": 33.78,
+   "gates_per_cycle_per_lane_rtx": 1.0,
+   "vu47p_lanes": {
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 69,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 107,
+       "RAMB18": 69,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 69,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 107,
+       "RAMB18": 69,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 82,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 126,
+       "RAMB18": 82,
+       "URAM": 1000000000
+      }
+     }
+    ],
+    "total_lanes": 220,
+    "binding_resources": [
+     "RAMB18"
+    ]
+   },
+   "as_is_rtl": {
+    "MHz": 84.5,
+    "GEML_s": 18.579,
+    "latency_us_per_ray": 217.24097098875075,
+    "GEML_J": [
+     0.24772,
+     0.2858307692307692
+    ],
+    "GEML_s_per_usd_hr": [
+     9.383333333333333,
+     11.260000000000002
+    ],
+    "f2_48xl_8cards_GEML_s": 148.632
+   },
+   "retimed": {
+    "MHz": 250.0,
+    "GEML_s": 55.0,
+    "latency_us_per_ray": 73.384,
+    "GEML_J": [
+     0.7333333333333333,
+     0.8461538461538461
+    ],
+    "GEML_s_per_usd_hr": [
+     27.77777777777778,
+     33.333333333333336
+    ],
+    "f2_48xl_8cards_GEML_s": 440.0
+   }
+  },
+  {
+   "design": "Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes)",
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "format": "FL32 / Q8.23",
+   "rtx_spurious_traps_per_ray": "18 (datapath model)",
+   "per_lane": {
+    "LUT": 2404.9,
+    "RAMB18": 4.25,
+    "URAM288": 2
+   },
+   "ecp5_routed_MHz": 33.78,
+   "gates_per_cycle_per_lane_rtx": 1.0,
+   "vu47p_lanes": {
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 107,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 107,
+       "RAMB18": 241,
+       "URAM": 122
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 107,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 107,
+       "RAMB18": 241,
+       "URAM": 122
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 126,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 126,
+       "RAMB18": 284,
+       "URAM": 144
+      }
+     }
+    ],
+    "total_lanes": 340,
+    "binding_resources": [
+     "LUT"
+    ]
+   },
+   "as_is_rtl": {
+    "MHz": 84.5,
+    "GEML_s": 28.713,
+    "latency_us_per_ray": 217.24097098875075,
+    "GEML_J": [
+     0.38284,
+     0.4417384615384616
+    ],
+    "GEML_s_per_usd_hr": [
+     14.501515151515152,
+     17.401818181818182
+    ],
+    "f2_48xl_8cards_GEML_s": 229.704
+   },
+   "retimed": {
+    "MHz": 250.0,
+    "GEML_s": 85.0,
+    "latency_us_per_ray": 73.384,
+    "GEML_J": [
+     1.1333333333333333,
+     1.3076923076923077
+    ],
+    "GEML_s_per_usd_hr": [
+     42.92929292929293,
+     51.515151515151516
+    ],
+    "f2_48xl_8cards_GEML_s": 680.0
+   }
+  },
+  {
+   "design": "Claude claude-1 LNS core, ROMs shared by core pairs, x8 interleave",
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "format": "LNS Q8.20 (30-bit word)",
+   "rtx_spurious_traps_per_ray": 27,
+   "per_lane": {
+    "LUT": 5910,
+    "RAMB18": 54.0,
+    "URAM288": 0
+   },
+   "ecp5_routed_MHz": 128.41915893554688,
+   "gates_per_cycle_per_lane_rtx": 0.7942886282508924,
+   "vu47p_lanes": {
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 19,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 43,
+       "RAMB18": 19,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 19,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 43,
+       "RAMB18": 19,
+       "URAM": 1000000000
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 22,
+      "binding": "RAMB18",
+      "limits": {
+       "LUT": 51,
+       "RAMB18": 22,
+       "URAM": 1000000000
+      }
+     }
+    ],
+    "total_lanes": 60,
+    "binding_resources": [
+     "RAMB18"
+    ]
+   },
+   "as_is_rtl": {
+    "MHz": 300.0,
+    "GEML_s": 14.297195308516065,
+    "latency_us_per_ray": 76.9913242595446,
+    "GEML_J": [
+     0.1906292707802142,
+     0.21995685090024714
+    ],
+    "GEML_s_per_usd_hr": [
+     7.220805711371749,
+     8.664966853646101
+    ],
+    "f2_48xl_8cards_GEML_s": 114.37756246812852
+   },
+   "retimed": {
+    "MHz": 300.0,
+    "GEML_s": 14.297195308516065,
+    "latency_us_per_ray": 76.9913242595446,
+    "GEML_J": [
+     0.1906292707802142,
+     0.21995685090024714
+    ],
+    "GEML_s_per_usd_hr": [
+     7.220805711371749,
+     8.664966853646101
+    ],
+    "f2_48xl_8cards_GEML_s": 114.37756246812852
+   }
+  },
+  {
+   "design": "Round-2 ensemble champion (16-context barrel, BRAM+URAM slot banks)",
+   "grade": "ANALYTICAL_HARDWARE_MODEL",
+   "format": "binary32 + curvature-correction tables",
+   "rtx_spurious_traps_per_ray": 6.0,
+   "per_lane": {
+    "LUT": 3844.0,
+    "RAMB18": 12.0,
+    "URAM288": 2.25
+   },
+   "ecp5_routed_MHz": 60.45218276977539,
+   "gates_per_cycle_per_lane_rtx": 0.999938682491125,
+   "vu47p_lanes": {
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 67,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 67,
+       "RAMB18": 85,
+       "URAM": 108
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 67,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 67,
+       "RAMB18": 85,
+       "URAM": 108
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 79,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 79,
+       "RAMB18": 100,
+       "URAM": 128
+      }
+     }
+    ],
+    "total_lanes": 213,
+    "binding_resources": [
+     "LUT"
+    ]
+   },
+   "as_is_rtl": {
+    "MHz": 151.1,
+    "GEML_s": 32.18881346601791,
+    "latency_us_per_ray": 121.399255804362,
+    "GEML_J": [
+     0.4291841795469055,
+     0.49521251486181406
+    ],
+    "GEML_s_per_usd_hr": [
+     16.256976497988845,
+     19.508371797586616
+    ],
+    "f2_48xl_8cards_GEML_s": 257.5105077281433
+   },
+   "retimed": {
+    "MHz": 250.0,
+    "GEML_s": 53.246734842652415,
+    "latency_us_per_ray": 73.38850000000008,
+    "GEML_J": [
+     0.7099564645686989,
+     0.8191805360408064
+    ],
+    "GEML_s_per_usd_hr": [
+     26.892290324571928,
+     32.270748389486315
+    ],
+    "f2_48xl_8cards_GEML_s": 425.9738787412193
+   }
+  }
+ ],
+ "arithmetic_intensity": {
+  "prompt_36B": {
+   "bytes_per_ray": 36,
+   "EML_gates_per_byte": 509.6111111111111,
+   "GB_s_needed_at_peak": 0.16679385152076748,
+   "PCIe_gen4_x16_per_direction_headroom": 188.9020010055304,
+   "HBM2_headroom": 2757.8954248366013
+  },
+  "origin_dir_6xfp32_in_4xfp32_out_40B": {
+   "bytes_per_ray": 40,
+   "EML_gates_per_byte": 458.65,
+   "GB_s_needed_at_peak": 0.18532650168974163,
+   "PCIe_gen4_x16_per_direction_headroom": 170.01180090497738,
+   "HBM2_headroom": 2482.105882352941
+  },
+  "all_49_inputs_4_outputs_fp32_212B": {
+   "bytes_per_ray": 212,
+   "EML_gates_per_byte": 86.5377358490566,
+   "GB_s_needed_at_peak": 0.9822304589556307,
+   "PCIe_gen4_x16_per_direction_headroom": 32.07769828395799,
+   "HBM2_headroom": 468.3218645948946
+  },
+  "verdict": "Compute/BRAM-capacity bound at every projection. With the scene resident (36-40 B/ray) the peak F2 projection needs 0.185 GB/s: HBM2 headroom 2482x, PCIe Gen4 x16 per-direction headroom 170x. Streaming all 49 inputs (212 B/ray) needs 0.98 GB/s: HBM2 468x, PCIe 32x, so the brief's '>1000x' holds only for the resident-scene case. Correction: Gen4 x16 is 31.5 GB/s per direction (64 GB/s counts both directions raw)."
+ },
+ "asic_model": {
+  "assumptions": {
+   "lane_area_mm2": [
+    0.012,
+    0.02,
+    0.035
+   ],
+   "pJ_per_gate": [
+    1.5,
+    3.0,
+    6.0
+   ],
+   "GHz": [
+    1.5,
+    1.0,
+    0.8
+   ],
+   "lane_area_fraction": 0.6,
+   "leakage_fraction": 0.2,
+   "chiplet_mm2": 25.0,
+   "reticle_mm2": 600.0,
+   "fp64_class_energy_factor": 2.5,
+   "fp64_class_area_factor": 3.0
+  },
+  "rows": [
+   {
+    "scenario": "optimistic",
+    "precision_class": "fp32-class (traps on rtx)",
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "lanes_per_25mm2_chiplet": 1250,
+    "chiplet_TEML_s": 1.875,
+    "chiplet_W": 3.375,
+    "pJ_per_EML_gate_incl_leakage": 1.7999999999999998,
+    "GEML_J": 555.5555555555555,
+    "reticle_24x_chiplets_TEML_s": 45.0,
+    "reticle_W": 81.0,
+    "latency_us_per_ray": 12.230666666666666
+   },
+   {
+    "scenario": "optimistic",
+    "precision_class": "fp64-class (>=33-bit, trap-free on rtx)",
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "lanes_per_25mm2_chiplet": 416,
+    "chiplet_TEML_s": 0.624,
+    "chiplet_W": 2.808,
+    "pJ_per_EML_gate_incl_leakage": 4.5,
+    "GEML_J": 222.22222222222223,
+    "reticle_24x_chiplets_TEML_s": 14.976,
+    "reticle_W": 67.392,
+    "latency_us_per_ray": 12.230666666666666
+   },
+   {
+    "scenario": "central",
+    "precision_class": "fp32-class (traps on rtx)",
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "lanes_per_25mm2_chiplet": 750,
+    "chiplet_TEML_s": 0.75,
+    "chiplet_W": 2.6999999999999997,
+    "pJ_per_EML_gate_incl_leakage": 3.5999999999999996,
+    "GEML_J": 277.7777777777778,
+    "reticle_24x_chiplets_TEML_s": 18.0,
+    "reticle_W": 64.8,
+    "latency_us_per_ray": 18.346
+   },
+   {
+    "scenario": "central",
+    "precision_class": "fp64-class (>=33-bit, trap-free on rtx)",
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "lanes_per_25mm2_chiplet": 250,
+    "chiplet_TEML_s": 0.25,
+    "chiplet_W": 2.25,
+    "pJ_per_EML_gate_incl_leakage": 9.0,
+    "GEML_J": 111.11111111111111,
+    "reticle_24x_chiplets_TEML_s": 6.0,
+    "reticle_W": 54.0,
+    "latency_us_per_ray": 18.346
+   },
+   {
+    "scenario": "conservative",
+    "precision_class": "fp32-class (traps on rtx)",
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "lanes_per_25mm2_chiplet": 428,
+    "chiplet_TEML_s": 0.34240000000000004,
+    "chiplet_W": 2.4652800000000004,
+    "pJ_per_EML_gate_incl_leakage": 7.199999999999999,
+    "GEML_J": 138.88888888888889,
+    "reticle_24x_chiplets_TEML_s": 8.217600000000001,
+    "reticle_W": 59.16672000000001,
+    "latency_us_per_ray": 22.9325
+   },
+   {
+    "scenario": "conservative",
+    "precision_class": "fp64-class (>=33-bit, trap-free on rtx)",
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "lanes_per_25mm2_chiplet": 142,
+    "chiplet_TEML_s": 0.1136,
+    "chiplet_W": 2.0448,
+    "pJ_per_EML_gate_incl_leakage": 18.0,
+    "GEML_J": 55.555555555555564,
+    "reticle_24x_chiplets_TEML_s": 2.7264,
+    "reticle_W": 49.075199999999995,
+    "latency_us_per_ray": 22.9325
+   }
+  ]
+ },
+ "measured_inputs": {
+  "cpu_soa_fp64_GEML_s": 0.08300152098227585,
+  "cpu_soa_fp64_batch_call_s": 0.4526737288106233,
+  "radeon_vulkan_fp64_GEML_s_gpt_run": 0.42028673182300536,
+  "radeon_vulkan_fp64_sensor_W": 24.609756097560975,
+  "radeon_vulkan_fp64_tiled_GEML_s": 0.68536,
+  "radeon_fp32_sfu_tiled_GEML_s": 4.98333,
+  "rtx4090_fp32_1080p_GEML_s": 27.92578,
+  "rtx4090_fp64_tiled_GEML_s": 2.98689,
+  "l40s_fp64_continuous_rtx_GEML_s": 2.8561069000000003,
+  "gpt_ecp5_1core_MHz": 44.23213195800781,
+  "gpt_ecp5_pair_MHz": 33.36001968383789,
+  "gpt_rtx_gates_per_cycle": 0.999938682491126,
+  "neon_ecp5_8lane_MHz": 33.78,
+  "neon_xcup_16lane_LUT_per_lane": 2404.9,
+  "neon_xcup_16lane_RAMB18_per_lane": 6.25,
+  "claude_ecp5_MHz": 128.41915893554688,
+  "claude_rtx_cycles": 33810,
+  "claude_jepa_x8_gates_per_cycle": 0.7942886282508924,
+  "claude_xcup_LUT": 5910,
+  "claude_xcup_RAMB18": 88,
+  "champion": {
+   "ecp5_4lane_fmax_MHz": 60.45218276977539,
+   "ecp5_4lane_DP16KD": 179,
+   "ecp5_1lane_fmax_MHz": 68.22212982177734,
+   "xcup_m8_LUT": 30752,
+   "xcup_m8_RAMB18_eq": 96,
+   "xcup_m8_URAM288": 18,
+   "rtx_gates_per_cycle_4lane": 3.9997547299645,
+   "rtx_gate0_traps_total": 384,
+   "rtx_vectors": 64
+  }
+ },
+ "headline": {
+  "best_measured_fp32_class": {
+   "name": "RunPod RTX 4090 CUDA NVRTC fp32 SFU, 1080p",
+   "GEML_s": 27.92578
+  },
+  "best_measured_fp64_class": {
+   "name": "RunPod RTX 4090 fp64 tiled 256x256",
+   "GEML_s": 2.98689
+  },
+  "best_f2_projection_GEML_s": 85.0,
+  "reading": "Per joule the F2 projections are 1.4-17.4x the measured RTX 4090 fp32 run (0.070 G-EML/J at an assumed 400 W), but F2 watts are unmetered and no design is placed. Per rental dollar the 4090 gives 31.4 G-EML/s per $/hr; F2 projections span 3.9-46.8, and only 2 of 12 projected rows beat it, all of them 'retimed' (250 MHz assumed, not routed). Every FPGA design is fp32-class and traps on rtx_spheres5, as does 4090 fp32; against the trap-free fp64 rows (4090 fp64 2.99, L40S 2.86 G-EML/s) an FPGA needs a >=33-bit lane or fp64 replay first.",
+  "reading_numbers": {
+   "f2_over_4090_GEML_J_range": [
+    1.448064356021719,
+    17.39304276243262
+   ],
+   "f2_GEML_s_per_usd_hr_range": [
+    3.8990122097070166,
+    46.83195592286501
+   ],
+   "rtx4090_GEML_s_per_usd_hr": 31.377280898876403,
+   "f2_rows_beating_4090_per_usd": [
+    "AWS f2.6xlarge VU47P: Neon neon-1 SIMD lane, single stream (level barriers) [retimed, 250.0 MHz]",
+    "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes) [retimed, 250.0 MHz]"
+   ]
+  }
+ }
+}

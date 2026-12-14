@@ -1,0 +1,1704 @@
+{
+  "product": "eml-debate-ensemble",
+  "benchmarks": {
+    "pole_trap": {
+      "benchmark": "1_correlated_hallucination_pole_trap",
+      "target_law": "softplus(x) = ln(1 + exp(x)) on [-4, 4] with correlated Pad\u00e9 pole near x=1.73",
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "adjudication": {
+        "naive_majority": {
+          "winner_group": "correlated_rational_pade",
+          "winner_agents": [
+            "claude-pade-22",
+            "codex-pade-32",
+            "neon-pade-23",
+            "claude-rational-fit"
+          ],
+          "vote_counts": {
+            "correlated_rational_pade": 4,
+            "branch_guarded_eml": 2
+          },
+          "shares": {
+            "correlated_rational_pade": 0.6666666666666666,
+            "branch_guarded_eml": 0.3333333333333333
+          }
+        },
+        "rung5_winner_agent": "codex-eml-guarded",
+        "rung5_winner_group": "branch_guarded_eml",
+        "rung5_group_weights": {
+          "correlated_rational_pade": 5.175831058504996e-18,
+          "branch_guarded_eml": 1.0
+        },
+        "naive_majority_picked_falsified": true,
+        "rung5_overturned_naive_majority": true,
+        "survivors": [
+          "codex-eml-guarded",
+          "neon-arb-certified"
+        ],
+        "hard_vetoed": [
+          "codex-pade-32",
+          "neon-pade-23",
+          "claude-rational-fit",
+          "claude-pade-22"
+        ],
+        "scores": [
+          {
+            "agent_id": "codex-eml-guarded",
+            "model_family": "codex",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "g_epistemic": 0.92,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.92,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 0,
+            "same_family_attacks": 0,
+            "total_counterarguments": 0,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 0.46,
+            "normalized_weight": 0.5
+          },
+          {
+            "agent_id": "neon-arb-certified",
+            "model_family": "gemini-neon",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "g_epistemic": 0.92,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.92,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 0,
+            "same_family_attacks": 0,
+            "total_counterarguments": 0,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 0.46,
+            "normalized_weight": 0.5
+          },
+          {
+            "agent_id": "codex-pade-32",
+            "model_family": "codex",
+            "epistemic_grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+            "g_epistemic": 0.5,
+            "log_penalty_sum": 27.63102111592955,
+            "defect_factor": 9.999999999989991e-13,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 3.07210617666103e-18,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 1.536053088330515e-18,
+            "normalized_weight": 1.6696229220983858e-18
+          },
+          {
+            "agent_id": "neon-pade-23",
+            "model_family": "gemini-neon",
+            "epistemic_grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+            "g_epistemic": 0.5,
+            "log_penalty_sum": 27.63102111592955,
+            "defect_factor": 9.999999999989991e-13,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 3.07210617666103e-18,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 1.536053088330515e-18,
+            "normalized_weight": 1.6696229220983858e-18
+          },
+          {
+            "agent_id": "claude-rational-fit",
+            "model_family": "claude",
+            "epistemic_grade": "EMPIRICAL_BENCHMARK",
+            "g_epistemic": 0.45,
+            "log_penalty_sum": 27.63102111592955,
+            "defect_factor": 9.999999999989991e-13,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 2.764895558994927e-18,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 1.3824477794974635e-18,
+            "normalized_weight": 1.5026606298885472e-18
+          },
+          {
+            "agent_id": "claude-pade-22",
+            "model_family": "claude",
+            "epistemic_grade": "UNVERIFIED_PROSE",
+            "g_epistemic": 0.1,
+            "log_penalty_sum": 27.63102111592955,
+            "defect_factor": 9.999999999989991e-13,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 6.14421235332206e-19,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 3.07210617666103e-19,
+            "normalized_weight": 3.339245844196772e-19
+          }
+        ]
+      },
+      "counterarguments_mined": [
+        {
+          "challenger_id": "codex-pade-32",
+          "challenger_family": "codex",
+          "target_id": "claude-pade-22",
+          "claim_attacked": "L_inf_error <= 1.00e-12 over probe domain",
+          "attack_type": "POLE_SINGULARITY",
+          "witness_inputs": {
+            "x": 1.73
+          },
+          "measured_defect": 1500000.0390492415,
+          "tolerance": 1e-12,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=1.73 (slope=2.595e+07)"
+        },
+        {
+          "challenger_id": "claude-pade-22",
+          "challenger_family": "claude",
+          "target_id": "codex-pade-32",
+          "claim_attacked": "L_inf_error <= 1.00e-12 over probe domain",
+          "attack_type": "POLE_SINGULARITY",
+          "witness_inputs": {
+            "x": 1.73
+          },
+          "measured_defect": 900000.0390493408,
+          "tolerance": 1e-12,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=1.73 (slope=9.008e+09)"
+        },
+        {
+          "challenger_id": "claude-pade-22",
+          "challenger_family": "claude",
+          "target_id": "neon-pade-23",
+          "claim_attacked": "L_inf_error <= 1.00e-12 over probe domain",
+          "attack_type": "POLE_SINGULARITY",
+          "witness_inputs": {
+            "x": 1.73
+          },
+          "measured_defect": 700000.0390493189,
+          "tolerance": 1e-12,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=1.73 (slope=7.006e+09)"
+        },
+        {
+          "challenger_id": "codex-pade-32",
+          "challenger_family": "codex",
+          "target_id": "claude-rational-fit",
+          "claim_attacked": "L_inf_error <= 1.00e-12 over probe domain",
+          "attack_type": "POLE_SINGULARITY",
+          "witness_inputs": {
+            "x": 1.73
+          },
+          "measured_defect": 2000000.0390492415,
+          "tolerance": 1e-12,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=1.73 (slope=3.460e+07)"
+        }
+      ],
+      "evaluation": {
+        "n_test_points": 164,
+        "max_arb_oracle_radius": 6.011196315662782e-77,
+        "standalone_models": {
+          "claude-pade-22": {
+            "model_family": "claude",
+            "epistemic_grade": "UNVERIFIED_PROSE",
+            "l_inf_error": 1500000.0390492417,
+            "rms_error": 131110.570383067,
+            "mean_cost": 2.0,
+            "pareto_area": 0.0
+          },
+          "codex-pade-32": {
+            "model_family": "codex",
+            "epistemic_grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+            "l_inf_error": 1800000.0390575507,
+            "rms_error": 157410.02059930086,
+            "mean_cost": 2.5,
+            "pareto_area": 0.0
+          },
+          "neon-pade-23": {
+            "model_family": "gemini-neon",
+            "epistemic_grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+            "l_inf_error": 700000.039049319,
+            "rms_error": 59295.34377842286,
+            "mean_cost": 2.5,
+            "pareto_area": 0.0
+          },
+          "claude-rational-fit": {
+            "model_family": "claude",
+            "epistemic_grade": "EMPIRICAL_BENCHMARK",
+            "l_inf_error": 2000000.0390492417,
+            "rms_error": 174814.0924119157,
+            "mean_cost": 3.0,
+            "pareto_area": 0.0
+          },
+          "codex-eml-guarded": {
+            "model_family": "codex",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "l_inf_error": 2.220446049250313e-16,
+            "rms_error": 3.920460078571478e-17,
+            "mean_cost": 3.0,
+            "pareto_area": 1712.395298129121
+          },
+          "neon-arb-certified": {
+            "model_family": "gemini-neon",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "l_inf_error": 4.440892098500626e-16,
+            "rms_error": 9.378078387192961e-17,
+            "mean_cost": 18.0,
+            "pareto_area": 1422.9074418667692
+          }
+        },
+        "naive_mean_ensemble": {
+          "l_inf_error": 850000.0260328574,
+          "rms_error": 83157.25921572224,
+          "mean_cost": 31.0,
+          "pareto_area": 0.0
+        },
+        "naive_majority_median_ensemble": {
+          "l_inf_error": 800000.0390493299,
+          "rms_error": 74503.79414478094,
+          "mean_cost": 31.0,
+          "pareto_area": 0.0
+        },
+        "falsification_ensemble": {
+          "l_inf_error": 2.220446049250313e-16,
+          "rms_error": 3.920460078571478e-17,
+          "mean_cost": 3.0,
+          "pareto_area": 1712.395298129121,
+          "escalation_rate": 0.0
+        },
+        "beats_all_constituents_l_inf": false,
+        "beats_all_constituents_pareto_area": false,
+        "beats_naive_mean": true,
+        "beats_naive_median": true,
+        "best_standalone_l_inf": 2.220446049250313e-16
+      }
+    },
+    "stiff_multiregime": {
+      "benchmark": "2_stiff_multiregime_physical_law",
+      "target_law": "f(x) = x/(1+x^2) + (x^2/(1+x^2))*ln(1+x) over [1e-4, 1e4] (8 orders of magnitude)",
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "n_regimes": 24,
+      "adjudication": {
+        "naive_majority": {
+          "winner_group": "boltzmann_small_signal",
+          "winner_agents": [
+            "claude-boltzmann-small-signal"
+          ],
+          "vote_counts": {
+            "boltzmann_small_signal": 1,
+            "hill_transition": 1,
+            "log_high_drive": 1,
+            "global_fp32": 1,
+            "transition_certified_box": 1
+          },
+          "shares": {
+            "boltzmann_small_signal": 0.2,
+            "hill_transition": 0.2,
+            "log_high_drive": 0.2,
+            "global_fp32": 0.2,
+            "transition_certified_box": 0.2
+          }
+        },
+        "rung5_winner_agent": "claude-generalist-fp32",
+        "rung5_winner_group": "global_fp32",
+        "rung5_group_weights": {
+          "boltzmann_small_signal": 1.3667122380168822e-09,
+          "hill_transition": 0.00016123512170584757,
+          "log_high_drive": 1.3667122380168822e-09,
+          "global_fp32": 0.9998381991628326,
+          "transition_certified_box": 5.629820370719315e-07
+        },
+        "naive_majority_picked_falsified": true,
+        "rung5_overturned_naive_majority": true,
+        "survivors": [],
+        "hard_vetoed": [
+          "claude-generalist-fp32",
+          "codex-hill-transition",
+          "neon-transition-arb-expert",
+          "claude-boltzmann-small-signal",
+          "neon-log-high-drive"
+        ],
+        "scores": [
+          {
+            "agent_id": "claude-generalist-fp32",
+            "model_family": "claude",
+            "epistemic_grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+            "g_epistemic": 0.5,
+            "log_penalty_sum": 6.957960857820607,
+            "defect_factor": 0.0009510338919598713,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 2.9216770937068236e-09,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 1.4608385468534118e-09,
+            "normalized_weight": 0.9998381991628326
+          },
+          {
+            "agent_id": "codex-hill-transition",
+            "model_family": "codex",
+            "epistemic_grade": "EMPIRICAL_BENCHMARK",
+            "g_epistemic": 0.45,
+            "log_penalty_sum": 16.27823258383065,
+            "defect_factor": 8.520271104582934e-08,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 2.355765973851773e-13,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 2.355765973851773e-13,
+            "normalized_weight": 0.00016123512170584757
+          },
+          {
+            "agent_id": "neon-transition-arb-expert",
+            "model_family": "gemini-neon",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "g_epistemic": 0.92,
+            "log_penalty_sum": 21.957582730562578,
+            "defect_factor": 2.9103350132286193e-10,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 1.645117903335467e-15,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 8.225589516677335e-16,
+            "normalized_weight": 5.629820370719315e-07
+          },
+          {
+            "agent_id": "claude-boltzmann-small-signal",
+            "model_family": "claude",
+            "epistemic_grade": "BOUNDED_FINITE_CHECK",
+            "g_epistemic": 0.65,
+            "log_penalty_sum": 27.63102111592955,
+            "defect_factor": 9.999999999989991e-13,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 3.993738029659339e-18,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 1.9968690148296697e-18,
+            "normalized_weight": 1.3667122380168822e-09
+          },
+          {
+            "agent_id": "neon-log-high-drive",
+            "model_family": "gemini-neon",
+            "epistemic_grade": "BOUNDED_FINITE_CHECK",
+            "g_epistemic": 0.65,
+            "log_penalty_sum": 27.63102111592955,
+            "defect_factor": 9.999999999989991e-13,
+            "hard_veto_count": 1,
+            "veto_factor": 6.14421235332821e-06,
+            "raw_weight": 3.993738029659339e-18,
+            "unpatched_falsifications": 1,
+            "patched_falsifications": 0,
+            "hard_vetoed": true,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 1.9968690148296697e-18,
+            "normalized_weight": 1.3667122380168822e-09
+          }
+        ]
+      },
+      "counterarguments_mined": [
+        {
+          "challenger_id": "codex-hill-transition",
+          "challenger_family": "codex",
+          "target_id": "claude-boltzmann-small-signal",
+          "claim_attacked": "L_inf_error <= 1.00e-09 over probe domain",
+          "attack_type": "POLE_SINGULARITY",
+          "witness_inputs": {
+            "x": 10000.0
+          },
+          "measured_defect": 5.0009999e+19,
+          "tolerance": 1e-09,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=10000 (slope=2.500e+16)"
+        },
+        {
+          "challenger_id": "claude-boltzmann-small-signal",
+          "challenger_family": "claude",
+          "target_id": "codex-hill-transition",
+          "claim_attacked": "L_inf_error <= 1.00e-09 over probe domain",
+          "attack_type": "CONSERVATION_DRIFT",
+          "witness_inputs": {
+            "x": 0.9621961134056082
+          },
+          "measured_defect": 0.011736714742086105,
+          "tolerance": 1e-09,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=0.962196 (slope=5.762e-01)"
+        },
+        {
+          "challenger_id": "claude-boltzmann-small-signal",
+          "challenger_family": "claude",
+          "target_id": "neon-log-high-drive",
+          "claim_attacked": "L_inf_error <= 1.00e-09 over probe domain",
+          "attack_type": "POLE_SINGULARITY",
+          "witness_inputs": {
+            "x": 0.0001
+          },
+          "measured_defect": 8.960406951537443e+16,
+          "tolerance": 1e-09,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=0.0001 (slope=3.694e+21)"
+        },
+        {
+          "challenger_id": "codex-hill-transition",
+          "challenger_family": "codex",
+          "target_id": "claude-generalist-fp32",
+          "claim_attacked": "L_inf_error <= 1.00e-09 over probe domain",
+          "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+          "witness_inputs": {
+            "x": 3399.2315823220006
+          },
+          "measured_defect": 1.050487237683213e-06,
+          "tolerance": 1e-09,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=3399.23 (slope=0.000e+00)"
+        },
+        {
+          "challenger_id": "claude-boltzmann-small-signal",
+          "challenger_family": "claude",
+          "target_id": "neon-transition-arb-expert",
+          "claim_attacked": "L_inf_error <= 1.00e-09 over probe domain",
+          "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+          "witness_inputs": {
+            "x": 10000.0
+          },
+          "measured_defect": 3.436030543437693,
+          "tolerance": 1e-09,
+          "falsified": true,
+          "patch_applied": false,
+          "verified": true,
+          "witness_grade": "CERTIFIED_ARB_256B",
+          "measured_defect_after_fix": null,
+          "notes": "Auto-mined worst witness at x=10000 (slope=0.000e+00)"
+        }
+      ],
+      "evaluation": {
+        "n_test_points": 200,
+        "max_arb_oracle_radius": 4.9390560421271786e-76,
+        "standalone_models": {
+          "claude-boltzmann-small-signal": {
+            "model_family": "claude",
+            "epistemic_grade": "BOUNDED_FINITE_CHECK",
+            "l_inf_error": 4.520526258040801e+19,
+            "rms_error": 4.1186397901144243e+18,
+            "mean_cost": 1.5,
+            "pareto_area": 0.0
+          },
+          "codex-hill-transition": {
+            "model_family": "codex",
+            "epistemic_grade": "EMPIRICAL_BENCHMARK",
+            "l_inf_error": 0.011988049388272248,
+            "rms_error": 0.0012467293011163743,
+            "mean_cost": 5.0,
+            "pareto_area": 372.5188902693708
+          },
+          "neon-log-high-drive": {
+            "model_family": "gemini-neon",
+            "epistemic_grade": "BOUNDED_FINITE_CHECK",
+            "l_inf_error": 7.33161192080324e+16,
+            "rms_error": 7109356914310384.0,
+            "mean_cost": 2.5,
+            "pareto_area": 0.0
+          },
+          "claude-generalist-fp32": {
+            "model_family": "claude",
+            "epistemic_grade": "OPTIMIZED_EMPIRICAL_FLOAT",
+            "l_inf_error": 1.230905983362618e-06,
+            "rms_error": 1.7946303122831914e-07,
+            "mean_cost": 14.0,
+            "pareto_area": 680.2406600816078
+          },
+          "neon-transition-arb-expert": {
+            "model_family": "gemini-neon",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "l_inf_error": 3.4158319139592335,
+            "rms_error": 0.8661303123891188,
+            "mean_cost": 18.0,
+            "pareto_area": 120.25328767179654
+          }
+        },
+        "naive_mean_ensemble": {
+          "l_inf_error": 9.041052516081602e+18,
+          "rms_error": 8.237291851978908e+17,
+          "mean_cost": 41.0,
+          "pareto_area": 0.0
+        },
+        "naive_majority_median_ensemble": {
+          "l_inf_error": 0.0023994067624388826,
+          "rms_error": 0.00023579809112770007,
+          "mean_cost": 41.0,
+          "pareto_area": 272.5738711669917
+        },
+        "falsification_ensemble": {
+          "l_inf_error": 6.942246777441596e-09,
+          "rms_error": 6.314334362902275e-10,
+          "mean_cost": 10.8825,
+          "pareto_area": 905.3001195113019,
+          "escalation_rate": 0.0
+        },
+        "beats_all_constituents_l_inf": true,
+        "beats_all_constituents_pareto_area": true,
+        "beats_naive_mean": true,
+        "beats_naive_median": true,
+        "best_standalone_l_inf": 1.230905983362618e-06
+      }
+    },
+    "hardware_pareto": {
+      "benchmark": "3_seed_hardware_architecture_pareto",
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL + CERTIFIED_ARB_256B",
+      "proposal_E_path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/EML-based Products/eml-debate-ensemble/hardware_profile.json",
+      "files_ingested": [
+        "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/EML-based Products/eml-debate-ensemble/debates/round2_audit_seed_translinear.json",
+        "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/EML-based Products/eml-debate-ensemble/debates/round3_chip_debate_seed.json",
+        "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/EML-based Products/eml-debate-ensemble/hardware_profile.json"
+      ],
+      "adjudication": {
+        "naive_majority": {
+          "winner_group": "analog-translinear",
+          "winner_agents": [
+            "proposal_A_subthreshold_translinear"
+          ],
+          "vote_counts": {
+            "analog-translinear": 1,
+            "digital-fp64-arb": 1,
+            "digital-lut-chebyshev": 1,
+            "photonic-mzi": 1,
+            "heterogeneous-event-driven-arb-hybrid": 1
+          },
+          "shares": {
+            "analog-translinear": 0.2,
+            "digital-fp64-arb": 0.2,
+            "digital-lut-chebyshev": 0.2,
+            "photonic-mzi": 0.2,
+            "heterogeneous-event-driven-arb-hybrid": 0.2
+          }
+        },
+        "rung5_winner_agent": "proposal_B_digital_fp64_arb_asic",
+        "rung5_winner_group": "digital-fp64-arb",
+        "rung5_group_weights": {
+          "analog-translinear": 0.12618296529968456,
+          "digital-fp64-arb": 0.2902208201892745,
+          "digital-lut-chebyshev": 0.20504731861198738,
+          "photonic-mzi": 0.12618296529968456,
+          "heterogeneous-event-driven-arb-hybrid": 0.2523659305993691
+        },
+        "naive_majority_picked_falsified": false,
+        "rung5_overturned_naive_majority": true,
+        "survivors": [
+          "proposal_B_digital_fp64_arb_asic",
+          "proposal_C_sram_lut_chebyshev",
+          "proposal_A_subthreshold_translinear",
+          "proposal_D_integrated_photonic_mzi",
+          "proposal_E_neuromorphic_spike_arb_hybrid"
+        ],
+        "hard_vetoed": [],
+        "scores": [
+          {
+            "agent_id": "proposal_B_digital_fp64_arb_asic",
+            "model_family": "codex",
+            "epistemic_grade": "CERTIFIED_ARB_256B",
+            "g_epistemic": 0.92,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.92,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 0,
+            "same_family_attacks": 0,
+            "total_counterarguments": 0,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 0.46,
+            "normalized_weight": 0.2902208201892745
+          },
+          {
+            "agent_id": "proposal_C_sram_lut_chebyshev",
+            "model_family": "claude",
+            "epistemic_grade": "BOUNDED_FINITE_CHECK",
+            "g_epistemic": 0.65,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.65,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 0,
+            "same_family_attacks": 0,
+            "total_counterarguments": 0,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 0.325,
+            "normalized_weight": 0.20504731861198738
+          },
+          {
+            "agent_id": "proposal_A_subthreshold_translinear",
+            "model_family": "claude",
+            "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "g_epistemic": 0.4,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.4,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 1,
+            "diversity_weight": 0.2,
+            "normalized_weight": 0.12618296529968456
+          },
+          {
+            "agent_id": "proposal_D_integrated_photonic_mzi",
+            "model_family": "codex",
+            "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "g_epistemic": 0.4,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.4,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 1,
+            "same_family_attacks": 0,
+            "total_counterarguments": 1,
+            "unconfirmed_counterarguments": 1,
+            "diversity_weight": 0.2,
+            "normalized_weight": 0.12618296529968456
+          },
+          {
+            "agent_id": "proposal_E_neuromorphic_spike_arb_hybrid",
+            "model_family": "gemini-neon",
+            "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "g_epistemic": 0.4,
+            "log_penalty_sum": 0,
+            "defect_factor": 1.0,
+            "hard_veto_count": 0,
+            "veto_factor": 1.0,
+            "raw_weight": 0.4,
+            "unpatched_falsifications": 0,
+            "patched_falsifications": 0,
+            "hard_vetoed": false,
+            "cross_family_attacks": 0,
+            "same_family_attacks": 0,
+            "total_counterarguments": 0,
+            "unconfirmed_counterarguments": 0,
+            "diversity_weight": 0.4,
+            "normalized_weight": 0.2523659305993691
+          }
+        ]
+      },
+      "hardware_routing": {
+        "routing_table": [
+          {
+            "workload": "ultra_low_power_edge_sensor",
+            "requirements": {
+              "name": "ultra_low_power_edge_sensor",
+              "precision_enob": 7.0,
+              "latency_ns_budget": 40.0,
+              "power_budget_mW": 1.5,
+              "cascade_depth": 2,
+              "temp_delta_K": 25.0,
+              "ops_per_call": 16
+            },
+            "routed_architecture": "proposal_E_neuromorphic_spike_arb_hybrid",
+            "feasible": true,
+            "energy_pJ_per_op": 0.875,
+            "latency_ns": 9.75,
+            "power_mW": 1.1550000000000002,
+            "effective_enob": 10.005,
+            "edp_pJ_ns": 8.53125,
+            "feasible_candidates": [
+              "proposal_E_neuromorphic_spike_arb_hybrid"
+            ]
+          },
+          {
+            "workload": "realtime_control_loop",
+            "requirements": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "routed_architecture": "proposal_E_neuromorphic_spike_arb_hybrid",
+            "feasible": true,
+            "energy_pJ_per_op": 0.875,
+            "latency_ns": 18.3,
+            "power_mW": 1.265,
+            "effective_enob": 9.690000000000001,
+            "edp_pJ_ns": 16.0125,
+            "feasible_candidates": [
+              "proposal_E_neuromorphic_spike_arb_hybrid"
+            ]
+          },
+          {
+            "workload": "deep_cascade_scientific_kernel",
+            "requirements": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "routed_architecture": "proposal_C_sram_lut_chebyshev",
+            "feasible": true,
+            "energy_pJ_per_op": 6.5,
+            "latency_ns": 63.0,
+            "power_mW": 49.3,
+            "effective_enob": 22.55,
+            "edp_pJ_ns": 409.5,
+            "feasible_candidates": [
+              "proposal_C_sram_lut_chebyshev",
+              "proposal_E_neuromorphic_spike_arb_hybrid"
+            ]
+          },
+          {
+            "workload": "certified_fp64_arb_verification",
+            "requirements": {
+              "name": "certified_fp64_arb_verification",
+              "precision_enob": 48.0,
+              "latency_ns_budget": 600.0,
+              "power_budget_mW": 250.0,
+              "cascade_depth": 12,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "routed_architecture": "proposal_E_neuromorphic_spike_arb_hybrid",
+            "feasible": true,
+            "energy_pJ_per_op": 14.5,
+            "latency_ns": 205.20000000000002,
+            "power_mW": 43.4,
+            "effective_enob": 53.0,
+            "edp_pJ_ns": 2975.4,
+            "feasible_candidates": [
+              "proposal_B_digital_fp64_arb_asic",
+              "proposal_E_neuromorphic_spike_arb_hybrid"
+            ]
+          },
+          {
+            "workload": "high_throughput_photonic_inference",
+            "requirements": {
+              "name": "high_throughput_photonic_inference",
+              "precision_enob": 6.0,
+              "latency_ns_budget": 8.0,
+              "power_budget_mW": 120.0,
+              "cascade_depth": 2,
+              "temp_delta_K": 15.0,
+              "ops_per_call": 16
+            },
+            "routed_architecture": "proposal_D_integrated_photonic_mzi",
+            "feasible": true,
+            "energy_pJ_per_op": 1.95,
+            "latency_ns": 4.12,
+            "power_mW": 89.25,
+            "effective_enob": 6.25,
+            "edp_pJ_ns": 8.034,
+            "feasible_candidates": [
+              "proposal_D_integrated_photonic_mzi"
+            ]
+          }
+        ],
+        "standalone_architectures": [
+          {
+            "arch_id": "proposal_A_subthreshold_translinear",
+            "feasibility_coverage": 0.0,
+            "mean_energy_pJ_per_op": 0.73125,
+            "mean_latency_ns": 38.4,
+            "mean_edp_pJ_ns": 28.080000000000002,
+            "n_violations": 8
+          },
+          {
+            "arch_id": "proposal_B_digital_fp64_arb_asic",
+            "feasibility_coverage": 0.2,
+            "mean_energy_pJ_per_op": 24.0,
+            "mean_latency_ns": 113.4,
+            "mean_edp_pJ_ns": 2721.6000000000004,
+            "n_violations": 7
+          },
+          {
+            "arch_id": "proposal_C_sram_lut_chebyshev",
+            "feasibility_coverage": 0.2,
+            "mean_energy_pJ_per_op": 6.5,
+            "mean_latency_ns": 37.8,
+            "mean_edp_pJ_ns": 245.70000000000005,
+            "n_violations": 5
+          },
+          {
+            "arch_id": "proposal_D_integrated_photonic_mzi",
+            "feasibility_coverage": 0.2,
+            "mean_energy_pJ_per_op": 1.95,
+            "mean_latency_ns": 7.359999999999999,
+            "mean_edp_pJ_ns": 14.352,
+            "n_violations": 10
+          },
+          {
+            "arch_id": "proposal_E_neuromorphic_spike_arb_hybrid",
+            "feasibility_coverage": 0.8,
+            "mean_energy_pJ_per_op": 6.325,
+            "mean_latency_ns": 82.8,
+            "mean_edp_pJ_ns": 1097.595,
+            "n_violations": 1
+          }
+        ],
+        "ensemble_router": {
+          "arch_id": "HETEROGENEOUS_ENSEMBLE_ROUTER",
+          "feasibility_coverage": 1.0,
+          "mean_energy_pJ_per_op": 4.9399999999999995,
+          "mean_latency_ns": 60.074,
+          "mean_edp_pJ_ns": 683.49555,
+          "n_violations": 0
+        },
+        "pareto_frontier_ids": [
+          "proposal_A_subthreshold_translinear",
+          "proposal_D_integrated_photonic_mzi",
+          "HETEROGENEOUS_ENSEMBLE_ROUTER"
+        ],
+        "router_on_pareto_frontier": true,
+        "router_beats_all_standalone_coverage_or_edp": false,
+        "counterarguments": [
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "ultra_low_power_edge_sensor: precision_ENOB >= 7.0",
+            "attack_type": "THERMAL_DRIFT",
+            "witness_inputs": {
+              "name": "ultra_low_power_edge_sensor",
+              "precision_enob": 7.0,
+              "latency_ns_budget": 40.0,
+              "power_budget_mW": 1.5,
+              "cascade_depth": 2,
+              "temp_delta_K": 25.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 0.04999999999999982,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=6.95 (thermal_loss=1.50, cascade_loss=0.55)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "ultra_low_power_edge_sensor: power <= 1.5 mW",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "ultra_low_power_edge_sensor",
+              "precision_enob": 7.0,
+              "latency_ns_budget": 40.0,
+              "power_budget_mW": 1.5,
+              "cascade_depth": 2,
+              "temp_delta_K": 25.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 119.25,
+            "tolerance": 0.07500000000000001,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 120.75 mW > budget 1.50 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_C_sram_lut_chebyshev",
+            "claim_attacked": "ultra_low_power_edge_sensor: power <= 1.5 mW",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "ultra_low_power_edge_sensor",
+              "precision_enob": 7.0,
+              "latency_ns_budget": 40.0,
+              "power_budget_mW": 1.5,
+              "cascade_depth": 2,
+              "temp_delta_K": 25.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 34.2,
+            "tolerance": 0.07500000000000001,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 35.70 mW > budget 1.50 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "ultra_low_power_edge_sensor: precision_ENOB >= 7.0",
+            "attack_type": "THERMAL_DRIFT",
+            "witness_inputs": {
+              "name": "ultra_low_power_edge_sensor",
+              "precision_enob": 7.0,
+              "latency_ns_budget": 40.0,
+              "power_budget_mW": 1.5,
+              "cascade_depth": 2,
+              "temp_delta_K": 25.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 1.1500000000000004,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=5.85 (thermal_loss=1.00, cascade_loss=0.65)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "ultra_low_power_edge_sensor: power <= 1.5 mW",
+            "attack_type": "ADC_CONVERSION_WALL",
+            "witness_inputs": {
+              "name": "ultra_low_power_edge_sensor",
+              "precision_enob": 7.0,
+              "latency_ns_budget": 40.0,
+              "power_budget_mW": 1.5,
+              "cascade_depth": 2,
+              "temp_delta_K": 25.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 87.75,
+            "tolerance": 0.07500000000000001,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 89.25 mW > budget 1.50 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "realtime_control_loop: precision_ENOB >= 9.5",
+            "attack_type": "THERMAL_DRIFT",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 3.95,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=5.55 (thermal_loss=1.80, cascade_loss=1.65)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "realtime_control_loop: latency <= 25.0 ns",
+            "attack_type": "ADC_CONVERSION_WALL",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 2.6000000000000014,
+            "tolerance": 1.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 27.60 ns > budget 25.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "realtime_control_loop: power <= 15.0 mW",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 117.25,
+            "tolerance": 0.75,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 132.25 mW > budget 15.00 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "realtime_control_loop: latency <= 25.0 ns",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 50.60000000000001,
+            "tolerance": 1.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 75.60 ns > budget 25.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_C_sram_lut_chebyshev",
+            "claim_attacked": "realtime_control_loop: power <= 15.0 mW",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 24.099999999999994,
+            "tolerance": 0.75,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 39.10 mW > budget 15.00 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_C_sram_lut_chebyshev",
+            "claim_attacked": "realtime_control_loop: latency <= 25.0 ns",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 0.1999999999999993,
+            "tolerance": 1.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 25.20 ns > budget 25.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "realtime_control_loop: precision_ENOB >= 9.5",
+            "attack_type": "NOISE_INFLATION",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 5.15,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=4.35 (thermal_loss=1.20, cascade_loss=1.95)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "realtime_control_loop: cascade_depth <= 3",
+            "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 1.0,
+            "tolerance": 0.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Nested exp/ln cascade depth 4 exceeds saturation ceiling 3"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "realtime_control_loop: power <= 15.0 mW",
+            "attack_type": "ADC_CONVERSION_WALL",
+            "witness_inputs": {
+              "name": "realtime_control_loop",
+              "precision_enob": 9.5,
+              "latency_ns_budget": 25.0,
+              "power_budget_mW": 15.0,
+              "cascade_depth": 4,
+              "temp_delta_K": 30.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 82.74999999999999,
+            "tolerance": 0.75,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 97.75 mW > budget 15.00 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "deep_cascade_scientific_kernel: precision_ENOB >= 14.0",
+            "attack_type": "NOISE_INFLATION",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 11.15,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=2.85 (thermal_loss=1.20, cascade_loss=4.95)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "deep_cascade_scientific_kernel: cascade_depth <= 4",
+            "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 6.0,
+            "tolerance": 0.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Nested exp/ln cascade depth 10 exceeds saturation ceiling 4"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "deep_cascade_scientific_kernel: power <= 60.0 mW",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 106.75,
+            "tolerance": 3.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 166.75 mW > budget 60.00 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "deep_cascade_scientific_kernel: latency <= 180.0 ns",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 9.0,
+            "tolerance": 9.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 189.00 ns > budget 180.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "deep_cascade_scientific_kernel: precision_ENOB >= 14.0",
+            "attack_type": "NOISE_INFLATION",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 13.15,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=0.85 (thermal_loss=0.80, cascade_loss=5.85)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "deep_cascade_scientific_kernel: cascade_depth <= 3",
+            "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 7.0,
+            "tolerance": 0.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Nested exp/ln cascade depth 10 exceeds saturation ceiling 3"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "deep_cascade_scientific_kernel: power <= 60.0 mW",
+            "attack_type": "ADC_CONVERSION_WALL",
+            "witness_inputs": {
+              "name": "deep_cascade_scientific_kernel",
+              "precision_enob": 14.0,
+              "latency_ns_budget": 180.0,
+              "power_budget_mW": 60.0,
+              "cascade_depth": 10,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 63.25,
+            "tolerance": 3.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 123.25 mW > budget 60.00 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "certified_fp64_arb_verification: precision_ENOB >= 48.0",
+            "attack_type": "NOISE_INFLATION",
+            "witness_inputs": {
+              "name": "certified_fp64_arb_verification",
+              "precision_enob": 48.0,
+              "latency_ns_budget": 600.0,
+              "power_budget_mW": 250.0,
+              "cascade_depth": 12,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 46.25,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=1.75 (thermal_loss=1.20, cascade_loss=6.05)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "certified_fp64_arb_verification: cascade_depth <= 4",
+            "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+            "witness_inputs": {
+              "name": "certified_fp64_arb_verification",
+              "precision_enob": 48.0,
+              "latency_ns_budget": 600.0,
+              "power_budget_mW": 250.0,
+              "cascade_depth": 12,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 8.0,
+            "tolerance": 0.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Nested exp/ln cascade depth 12 exceeds saturation ceiling 4"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_C_sram_lut_chebyshev",
+            "claim_attacked": "certified_fp64_arb_verification: precision_ENOB >= 48.0",
+            "attack_type": "NOISE_INFLATION",
+            "witness_inputs": {
+              "name": "certified_fp64_arb_verification",
+              "precision_enob": 48.0,
+              "latency_ns_budget": 600.0,
+              "power_budget_mW": 250.0,
+              "cascade_depth": 12,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 25.55,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=22.45 (thermal_loss=0.00, cascade_loss=0.55)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "certified_fp64_arb_verification: precision_ENOB >= 48.0",
+            "attack_type": "NOISE_INFLATION",
+            "witness_inputs": {
+              "name": "certified_fp64_arb_verification",
+              "precision_enob": 48.0,
+              "latency_ns_budget": 600.0,
+              "power_budget_mW": 250.0,
+              "cascade_depth": 12,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 48.0,
+            "tolerance": 0.25,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Effective ENOB=0.00 (thermal_loss=0.80, cascade_loss=7.15)"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_D_integrated_photonic_mzi",
+            "claim_attacked": "certified_fp64_arb_verification: cascade_depth <= 3",
+            "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+            "witness_inputs": {
+              "name": "certified_fp64_arb_verification",
+              "precision_enob": 48.0,
+              "latency_ns_budget": 600.0,
+              "power_budget_mW": 250.0,
+              "cascade_depth": 12,
+              "temp_delta_K": 20.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 9.0,
+            "tolerance": 0.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+            "measured_defect_after_fix": null,
+            "notes": "Nested exp/ln cascade depth 12 exceeds saturation ceiling 3"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_A_subthreshold_translinear",
+            "claim_attacked": "high_throughput_photonic_inference: latency <= 8.0 ns",
+            "attack_type": "ADC_CONVERSION_WALL",
+            "witness_inputs": {
+              "name": "high_throughput_photonic_inference",
+              "precision_enob": 6.0,
+              "latency_ns_budget": 8.0,
+              "power_budget_mW": 120.0,
+              "cascade_depth": 2,
+              "temp_delta_K": 15.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 8.8,
+            "tolerance": 0.4,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 16.80 ns > budget 8.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "high_throughput_photonic_inference: power <= 120.0 mW",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "high_throughput_photonic_inference",
+              "precision_enob": 6.0,
+              "latency_ns_budget": 8.0,
+              "power_budget_mW": 120.0,
+              "cascade_depth": 2,
+              "temp_delta_K": 15.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 0.75,
+            "tolerance": 6.0,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Power 120.75 mW > budget 120.00 mW"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_B_digital_fp64_arb_asic",
+            "claim_attacked": "high_throughput_photonic_inference: latency <= 8.0 ns",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "high_throughput_photonic_inference",
+              "precision_enob": 6.0,
+              "latency_ns_budget": 8.0,
+              "power_budget_mW": 120.0,
+              "cascade_depth": 2,
+              "temp_delta_K": 15.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 29.800000000000004,
+            "tolerance": 0.4,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 37.80 ns > budget 8.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_C_sram_lut_chebyshev",
+            "claim_attacked": "high_throughput_photonic_inference: latency <= 8.0 ns",
+            "attack_type": "CONSERVATION_DRIFT",
+            "witness_inputs": {
+              "name": "high_throughput_photonic_inference",
+              "precision_enob": 6.0,
+              "latency_ns_budget": 8.0,
+              "power_budget_mW": 120.0,
+              "cascade_depth": 2,
+              "temp_delta_K": 15.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 4.6,
+            "tolerance": 0.4,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 12.60 ns > budget 8.00 ns"
+          },
+          {
+            "challenger_id": "physics-wall-auditor",
+            "challenger_family": "formal-oracle",
+            "target_id": "proposal_E_neuromorphic_spike_arb_hybrid",
+            "claim_attacked": "high_throughput_photonic_inference: latency <= 8.0 ns",
+            "attack_type": "ADC_CONVERSION_WALL",
+            "witness_inputs": {
+              "name": "high_throughput_photonic_inference",
+              "precision_enob": 6.0,
+              "latency_ns_budget": 8.0,
+              "power_budget_mW": 120.0,
+              "cascade_depth": 2,
+              "temp_delta_K": 15.0,
+              "ops_per_call": 16
+            },
+            "measured_defect": 1.75,
+            "tolerance": 0.4,
+            "falsified": true,
+            "patch_applied": false,
+            "verified": true,
+            "witness_grade": "BOUNDED_FINITE_CHECK",
+            "measured_defect_after_fix": null,
+            "notes": "Latency 9.75 ns > budget 8.00 ns"
+          }
+        ]
+      }
+    }
+  }
+}

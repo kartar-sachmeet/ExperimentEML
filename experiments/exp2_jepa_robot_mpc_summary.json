@@ -1,0 +1,465 @@
+{
+  "experiment": "exp2_jepa_robot_mpc",
+  "title": "Continuous EML-JEPA Robot World-Model & Live Radeon Vulkan fp64 GPU MPC",
+  "gpu_backend": {
+    "active_backend": "vulkan",
+    "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+    "cuda_available": false,
+    "vulkan_available": true,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "",
+    "cuda_error": "missing libcuda.so.1"
+  },
+  "jepa_circuit_metadata": {
+    "latent_dim": 4,
+    "jepa_eval_dag_gates": 1947,
+    "jepa_eval_wavefront_depth": 363,
+    "jepa_rollout_dag_gates": 799,
+    "jepa_rollout_wavefront_depth": 141,
+    "zero_multiplications": true
+  },
+  "environment": {
+    "start_xy": [
+      -1.0,
+      -1.0
+    ],
+    "goal_xy": [
+      0.8,
+      0.8
+    ],
+    "goal_tolerance": 0.12,
+    "obstacles": [
+      {
+        "center": [
+          0.0,
+          0.0
+        ],
+        "radius": 0.2,
+        "repulse_shell": 0.28
+      },
+      {
+        "center": [
+          -0.3,
+          0.35
+        ],
+        "radius": 0.18,
+        "repulse_shell": 0.26
+      }
+    ],
+    "control_ticks": 40,
+    "dt_phys": 0.15,
+    "mpc_candidate_batch": 512,
+    "mpc_rollout_horizon": 12,
+    "randomized_trials": 20
+  },
+  "pure_eml_autodiff_calibration": {
+    "n_calibration_transitions": 320,
+    "epochs": 80,
+    "learning_rate": 0.32,
+    "initial_bregman_loss": 2.096648,
+    "final_bregman_loss": 0.361328,
+    "bregman_loss_reduction_pct": 82.77,
+    "initial_total_energy": 2.203565,
+    "final_total_energy": 0.474351,
+    "final_mean_latent_std": 1.037966,
+    "min_latent_std_across_all_epochs": 0.805925,
+    "anti_collapse_verified_gt_0_15": true,
+    "calibrated_ctx_rate": [
+      0.898202,
+      0.743876,
+      0.832249,
+      0.712925
+    ],
+    "calibrated_laplace_s": -0.158026,
+    "jepa_eval_vulkan_cpu_max_diff": 7.327471962526033e-15,
+    "training_curve": [
+      {
+        "epoch": 0,
+        "total_energy": 2.203565,
+        "bregman_loss": 2.096648,
+        "mean_latent_channel_std": 1.068978,
+        "min_latent_channel_std": 0.830893,
+        "batch_temporal_std": 0.603771
+      },
+      {
+        "epoch": 10,
+        "total_energy": 0.495007,
+        "bregman_loss": 0.385663,
+        "mean_latent_channel_std": 1.056331,
+        "min_latent_channel_std": 0.820893,
+        "batch_temporal_std": 0.46552
+      },
+      {
+        "epoch": 25,
+        "total_energy": 0.474584,
+        "bregman_loss": 0.362211,
+        "mean_latent_channel_std": 1.041147,
+        "min_latent_channel_std": 0.80854,
+        "batch_temporal_std": 0.448201
+      },
+      {
+        "epoch": 50,
+        "total_energy": 0.474351,
+        "bregman_loss": 0.361355,
+        "mean_latent_channel_std": 1.038094,
+        "min_latent_channel_std": 0.806033,
+        "batch_temporal_std": 0.446181
+      },
+      {
+        "epoch": 79,
+        "total_energy": 0.474351,
+        "bregman_loss": 0.361328,
+        "mean_latent_channel_std": 1.037966,
+        "min_latent_channel_std": 0.805925,
+        "batch_temporal_std": 0.446121
+      }
+    ]
+  },
+  "multistep_world_model_fidelity": {
+    "n_train_rollouts": 2200,
+    "n_heldout_val_rollouts": 400,
+    "rollout_horizon_steps": 12,
+    "rollout_vulkan_cpu_max_diff": 1.9539925233402755e-14,
+    "heldout_position_r2_by_step": [
+      0.99379,
+      0.98181,
+      0.97172,
+      0.96706,
+      0.96747,
+      0.97079,
+      0.97501,
+      0.97908,
+      0.98259,
+      0.9855,
+      0.98787,
+      0.98979
+    ],
+    "heldout_mean_12step_r2": 0.97937,
+    "heldout_position_rmse_by_step": [
+      0.08208,
+      0.14583,
+      0.19528,
+      0.23388,
+      0.26398,
+      0.28732,
+      0.30559,
+      0.32002,
+      0.33164,
+      0.34084,
+      0.34802,
+      0.35367
+    ]
+  },
+  "mpc_benchmark": {
+    "controllers": {
+      "jepa_vulkan_gpu_mpc": {
+        "trials": 20,
+        "success_rate": 1.0,
+        "collision_free_rate": 1.0,
+        "mean_goal_error": 0.0421,
+        "std_goal_error": 0.00871,
+        "max_goal_error": 0.06138,
+        "mean_min_obstacle_clearance": 0.04395,
+        "worst_min_obstacle_clearance": 0.02836,
+        "mean_vulkan_gpu_rollout_ms_per_tick": 38.824,
+        "median_vulkan_gpu_rollout_ms_per_tick": 38.649,
+        "mean_total_mpc_ms_per_tick": 51.554,
+        "imagined_steps_per_tick": 6144,
+        "sample_trial0_trajectory_xy": [
+          [
+            -0.9598,
+            -0.9884
+          ],
+          [
+            -0.4154,
+            -0.5982
+          ],
+          [
+            0.3252,
+            -0.0794
+          ],
+          [
+            0.7309,
+            0.3814
+          ],
+          [
+            0.8858,
+            0.6711
+          ],
+          [
+            0.9061,
+            0.7713
+          ],
+          [
+            0.8868,
+            0.8119
+          ],
+          [
+            0.8761,
+            0.8253
+          ],
+          [
+            0.868,
+            0.8257
+          ],
+          [
+            0.8595,
+            0.8255
+          ],
+          [
+            0.8501,
+            0.8236
+          ],
+          [
+            0.8501,
+            0.8236
+          ]
+        ]
+      },
+      "open_loop_baseline": {
+        "trials": 20,
+        "success_rate": 0.0,
+        "collision_free_rate": 0.0,
+        "mean_goal_error": 1.58723,
+        "std_goal_error": 0.05706,
+        "max_goal_error": 1.67046,
+        "mean_min_obstacle_clearance": -0.14993,
+        "worst_min_obstacle_clearance": -0.1801
+      },
+      "random_policy_baseline": {
+        "trials": 20,
+        "success_rate": 0.0,
+        "collision_free_rate": 0.9,
+        "mean_goal_error": 2.42324,
+        "std_goal_error": 1.07977,
+        "max_goal_error": 5.25831,
+        "mean_min_obstacle_clearance": 0.57506,
+        "worst_min_obstacle_clearance": -0.14238
+      }
+    },
+    "per_trial_jepa_mpc": [
+      {
+        "trial": 0,
+        "goal_error": 0.05538776556090769,
+        "min_obstacle_clearance": 0.04798934403383148,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8501,
+          0.8236
+        ]
+      },
+      {
+        "trial": 1,
+        "goal_error": 0.033306151122417506,
+        "min_obstacle_clearance": 0.04742735860745642,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8102,
+          0.8317
+        ]
+      },
+      {
+        "trial": 2,
+        "goal_error": 0.031676449014724724,
+        "min_obstacle_clearance": 0.03798216221163184,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8163,
+          0.8271
+        ]
+      },
+      {
+        "trial": 3,
+        "goal_error": 0.03064662015146457,
+        "min_obstacle_clearance": 0.03693481115848518,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.813,
+          0.8278
+        ]
+      },
+      {
+        "trial": 4,
+        "goal_error": 0.06137792227908764,
+        "min_obstacle_clearance": 0.049345231914075804,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8597,
+          0.8141
+        ]
+      },
+      {
+        "trial": 5,
+        "goal_error": 0.03420606558512619,
+        "min_obstacle_clearance": 0.048159601813925784,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8174,
+          0.8294
+        ]
+      },
+      {
+        "trial": 6,
+        "goal_error": 0.03878805041417333,
+        "min_obstacle_clearance": 0.040464081914310085,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8276,
+          0.8273
+        ]
+      },
+      {
+        "trial": 7,
+        "goal_error": 0.0347953432203904,
+        "min_obstacle_clearance": 0.04374083071384044,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8149,
+          0.8315
+        ]
+      },
+      {
+        "trial": 8,
+        "goal_error": 0.05105519808744324,
+        "min_obstacle_clearance": 0.0469808355106561,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8446,
+          0.8248
+        ]
+      },
+      {
+        "trial": 9,
+        "goal_error": 0.048130375080591224,
+        "min_obstacle_clearance": 0.04733195292700007,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8391,
+          0.8281
+        ]
+      },
+      {
+        "trial": 10,
+        "goal_error": 0.043245526888975656,
+        "min_obstacle_clearance": 0.046943544523429304,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.836,
+          0.8239
+        ]
+      },
+      {
+        "trial": 11,
+        "goal_error": 0.04328334777147625,
+        "min_obstacle_clearance": 0.03222392712938554,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8324,
+          0.8287
+        ]
+      },
+      {
+        "trial": 12,
+        "goal_error": 0.03789286144877161,
+        "min_obstacle_clearance": 0.04124627878028064,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8258,
+          0.8278
+        ]
+      },
+      {
+        "trial": 13,
+        "goal_error": 0.03268739346069987,
+        "min_obstacle_clearance": 0.02835791585621472,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8161,
+          0.8285
+        ]
+      },
+      {
+        "trial": 14,
+        "goal_error": 0.04244262777594792,
+        "min_obstacle_clearance": 0.0390011760133116,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8333,
+          0.8264
+        ]
+      },
+      {
+        "trial": 15,
+        "goal_error": 0.05071092554604781,
+        "min_obstacle_clearance": 0.052363850413607194,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.844,
+          0.8253
+        ]
+      },
+      {
+        "trial": 16,
+        "goal_error": 0.05107779490555468,
+        "min_obstacle_clearance": 0.04707534213684228,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8446,
+          0.8248
+        ]
+      },
+      {
+        "trial": 17,
+        "goal_error": 0.03421560268091563,
+        "min_obstacle_clearance": 0.041466497371937416,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8111,
+          0.8324
+        ]
+      },
+      {
+        "trial": 18,
+        "goal_error": 0.04984650163650943,
+        "min_obstacle_clearance": 0.05092337146706111,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8416,
+          0.8274
+        ]
+      },
+      {
+        "trial": 19,
+        "goal_error": 0.03719573321753684,
+        "min_obstacle_clearance": 0.05295420944875667,
+        "collision_free": true,
+        "success": true,
+        "final_xy": [
+          0.8264,
+          0.8262
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 44.5
+}

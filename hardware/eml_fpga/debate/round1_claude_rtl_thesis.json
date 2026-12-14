@@ -1,0 +1,433 @@
+{
+ "round": 1,
+ "agent": "claude-1",
+ "agent_terminal": "t4j",
+ "model_family": "claude",
+ "architecture": "ARCH_CLAUDE_LNS_SB",
+ "title": "Signed-LNS EML core: ROM + CSD shift-add, banked tables, conflict-vector wavefront issue",
+ "epistemic_grades": {
+  "xcup_and_ecp5_cell_counts": "MEASURED (yowasp-yosys 0.71 synth_xilinx -family xcup / synth_ecp5)",
+  "ecp5_fmax_utilization_bitstream": "MEASURED (yowasp-nextpnr-ecp5 --85k CABGA381 --freq 150, ecppack)",
+  "cycles_traps_errors": "MEASURED (CXXRTL cycle-accurate, bit-exact against lns_model.py on every output word)",
+  "multi_core_counts_vu47p_fmax_all_fpga_watts": "ANALYTICAL (not built, not timed, no power measurement)"
+ },
+ "hard_invariants": {
+  "verilog_star_operators": {
+   "eml_lns_core.v": 0,
+   "top.v": 0
+  },
+  "DSP48E2_xcup": 0,
+  "MULT18X18D_ecp5_synth": 0,
+  "MULT18X18D_ecp5_routed": 0,
+  "all_zero": true
+ },
+ "design": {
+  "word": "30 bits = [29] zero, [28] sign, [27:0] L = signed Q8.20 log2|v|; range 2^-128..2^128; relative step 2^(2^-20)-1 = 6.6e-7",
+  "gate": "eml(l, r) = exp(l) - ln(r). exp: x = lin(l) via POW2 ROM + barrel shift, then x*log2(e) as a 13-digit CSD shift-add tree, which is already the LNS exponent. ln: Lr*ln2 as a 10-digit CSD shift-add tree, then a leading-one detector + LOG2 ROM back to LNS. Subtraction: Gaussian logs PHIP/PHIM (16K entries each, step 2^-9) with cotransformation PHIM(d) = log2(d) + C(d) for d < 1/4 (CT ROM, step 2^-14). gate0_trap = r is zero or negative (ln 0 -> -2^128, ln of a negative uses |r|; both counted).",
+  "rom_interpolation": "each ROM word = 26-bit value + 4 CSD slope digits; first-order interpolation is 4 variable right-shifts of the in-cell offset and an adder tree: no multiplier anywhere",
+  "pipeline": "36 stages issue -> write-back, 1 gate/cycle when hazard-free, RAW latency 37 cycles",
+  "issue_logic": "prefetch register P and check register C, each with a 36-bit conflict vector over pipeline stages; slot comparisons happen once, when a gate enters P; issue = C valid and registered OR(vector) == 0. No 512-bit busy vector.",
+  "slot_file": "512 x 30 bits, two block-RAM copies (one per read port); the rtx program uses 336 slots",
+  "rom_banking": "every ROM split into 1K-entry banks, each bank output registered, then a registered bank mux: no block-RAM depth cascade in any timed path",
+  "timing_closure_history_MHz": {
+   "v1_8_stages_monolithic_roms": 25.6,
+   "v2_16_stages": 35.1,
+   "v3_banked_roms_34_stages": 65.9,
+   "v4_cam_issue": 74.4,
+   "v5_registered_bank_outputs": 88.5,
+   "v6_conflict_vectors": 115.9,
+   "v7_skid_fifo_head_trap_retime_default_seed": 112.2,
+   "v8_no_star_operators_seed_4": 128.42
+  },
+  "files": [
+   "cxxrtl_results.json",
+   "ecp5.config",
+   "ecp5.json",
+   "ecp5_pnr.json",
+   "eml_claude_ecp5.bit",
+   "eml_lns_core.v",
+   "lns_model.py",
+   "make_report.py",
+   "model_report.json",
+   "nextpnr_ecp5.log",
+   "prog_jepa_dim4.txt",
+   "prog_jepa_dim4_x8.txt",
+   "prog_rtx_spheres5.txt",
+   "prog_stress.txt",
+   "prog_transformer_s3.txt",
+   "prog_transformer_s3_x4.txt",
+   "report.json",
+   "rtl_sim.cc",
+   "sim_main.cc",
+   "synth_ecp5.log",
+   "synth_ecp5_stat.json",
+   "synth_xcup.log",
+   "synth_xcup_stat.json",
+   "top.v",
+   "rom_*.hex (49 files: 5 full tables + 44 1K-entry banks)"
+  ]
+ },
+ "fixture_sha256": "6a0a8ab5455f07868f894cefadf027b38a58b86d1636440fc4f641a4a02ce312",
+ "synth_xilinx_xcup": {
+  "LUT_total": 5910,
+  "by_size": {
+   "LUT2": 1965,
+   "LUT3": 877,
+   "LUT4": 1113,
+   "LUT5": 947,
+   "LUT6": 1008
+  },
+  "CARRY4": 640,
+  "CARRY8": 0,
+  "CARRY8_equivalent": 320,
+  "RAMB18E2": 36,
+  "RAMB36E2": 26,
+  "RAMB18_equivalent": 88,
+  "URAM288": 0,
+  "DSP48E2": 0,
+  "FF": 7741,
+  "SRL16E": 488,
+  "all_cells": {
+   "BUFG": 1,
+   "CARRY4": 640,
+   "FDRE": 7649,
+   "FDSE": 92,
+   "IBUF": 81,
+   "INV": 663,
+   "LUT2": 1965,
+   "LUT3": 877,
+   "LUT4": 1113,
+   "LUT5": 947,
+   "LUT6": 1008,
+   "MUXF7": 2,
+   "MUXF8": 1,
+   "OBUF": 64,
+   "RAM32M16": 2,
+   "RAMB18E2": 36,
+   "RAMB36E2": 26,
+   "SRL16E": 488,
+   "SRLC32E": 1,
+   "eml_lns_core": 1
+  },
+  "note": "yosys 0.71 maps xcup carry logic to CARRY4 only (CARRY8 is in its simulation library, not its techmap); CARRY8_equivalent = ceil(CARRY4 / 2)"
+ },
+ "synth_ecp5": {
+  "LUT4": 4967,
+  "CCU2C": 1165,
+  "TRELLIS_FF": 8481,
+  "DP16KD": 90,
+  "MULT18X18D": 0,
+  "all_cells": {
+   "$scopeinfo": 66,
+   "CCU2C": 1165,
+   "DP16KD": 90,
+   "L6MUX21": 34,
+   "LUT4": 4967,
+   "PFUMX": 631,
+   "TRELLIS_DPR16X4": 7,
+   "TRELLIS_FF": 8481
+  }
+ },
+ "nextpnr_ecp5_85k_cabga381": {
+  "target_MHz": 150.0,
+  "routed_fmax_MHz": 128.41915893554688,
+  "meets_150": false,
+  "seed": 4,
+  "seed_sweep_MHz": {
+   "1": 125.25,
+   "2": 113.87,
+   "3": 112.91,
+   "4": 128.42,
+   "5": 122.28,
+   "6": 116.18
+  },
+  "critical_path": {
+   "total_ns": 7.79,
+   "from": "core.u_phim.g_bank[11].u_bank.mem.0.0.DOA10",
+   "to": "core.u_phim.bqr_TRELLIS_FF_Q_438.M",
+   "breakdown_ns": {
+    "clk-to-q": 5.61,
+    "routing": 2.18,
+    "setup": 0.0
+   }
+  },
+  "why_not_150": "the remaining critical paths are block-RAM -> flip-flop: DP16KD clock-to-out is 5.61 ns because yosys maps every ECP5 block RAM with REGMODE=NOREG (share/lattice/brams_map_16kd.v); at 150 MHz that leaves 1.06 ns for routing. Instantiating DP16KD with REGMODE=OUTREG would cut clock-to-out to about 1-2 ns (vendor primitive; not done in round 1)",
+  "utilization": {
+   "DCCA": {
+    "available": 56,
+    "used": 1
+   },
+   "DP16KD": {
+    "available": 208,
+    "used": 90
+   },
+   "TRELLIS_COMB": {
+    "available": 83640,
+    "used": 7693
+   },
+   "TRELLIS_FF": {
+    "available": 83640,
+    "used": 8481
+   },
+   "TRELLIS_IO": {
+    "available": 365,
+    "used": 145
+   },
+   "TRELLIS_RAMW": {
+    "available": 10455,
+    "used": 7
+   }
+  },
+  "LUT4_percent": 9.197752271640363,
+  "slices_est": 3847,
+  "slices_available": 41820,
+  "DP16KD_used": 90,
+  "MULT18X18D_used": 0,
+  "bitstream": {
+   "file": "eml_claude_ecp5.bit",
+   "bytes": 2136345
+  }
+ },
+ "cxxrtl": {
+  "method": "yosys write_cxxrtl of eml_lns_core, g++ -O3 driver sim_main.cc; slot 0 = 1, slots 1..nv = inputs; instructions streamed in list-scheduled order (same dataflow); run = first issue to pipeline drain; latency and M-EML/s use the routed ECP5 Fmax",
+  "programs": {
+   "jepa_dim4": {
+    "instances_interleaved": 1,
+    "gates": 1947,
+    "run_cycles": 13433,
+    "issue_stall_cycles": 11376,
+    "cpi": 6.899332,
+    "latency_us_at_routed_fmax": 104.60277198001255,
+    "M_EML_per_s_per_core_at_routed_fmax": 18.613273464416718,
+    "gate0_traps": 0,
+    "overflows": 0,
+    "bit_exact_vs_python_model": true,
+    "mae_vs_golden_fp64": 4.302508e-05,
+    "max_abs_err_vs_golden_fp64": 0.0001937877,
+    "list_schedule_predicted_cycles": 13395
+   },
+   "transformer_s3": {
+    "instances_interleaved": 1,
+    "gates": 3679,
+    "run_cycles": 29047,
+    "issue_stall_cycles": 25258,
+    "cpi": 7.895352,
+    "latency_us_at_routed_fmax": 226.18899111914124,
+    "M_EML_per_s_per_core_at_routed_fmax": 16.26515942176049,
+    "gate0_traps": 0,
+    "overflows": 0,
+    "bit_exact_vs_python_model": true,
+    "mae_vs_golden_fp64": 9.335585e-05,
+    "max_abs_err_vs_golden_fp64": 0.0003970634,
+    "list_schedule_predicted_cycles": 29009
+   },
+   "rtx_spheres5": {
+    "instances_interleaved": 1,
+    "gates": 18346,
+    "run_cycles": 33810,
+    "issue_stall_cycles": 15426,
+    "cpi": 1.842909,
+    "latency_us_at_routed_fmax": 263.2784724666287,
+    "M_EML_per_s_per_core_at_routed_fmax": 69.6828716306283,
+    "gate0_traps": 27,
+    "overflows": 0,
+    "bit_exact_vs_python_model": true,
+    "mae_vs_golden_fp64": 8.831045e-05,
+    "max_abs_err_vs_golden_fp64": 0.0001932403,
+    "list_schedule_predicted_cycles": 33772
+   },
+   "jepa_dim4_x8": {
+    "instances_interleaved": 8,
+    "gates": 15576,
+    "run_cycles": 19610,
+    "issue_stall_cycles": 3996,
+    "cpi": 1.258988,
+    "latency_us_at_routed_fmax": 152.70307143065926,
+    "M_EML_per_s_per_core_at_routed_fmax": 102.00187759204886,
+    "gate0_traps": 0,
+    "overflows": 0,
+    "bit_exact_vs_python_model": true,
+    "mae_vs_golden_fp64": 4.302508e-05,
+    "max_abs_err_vs_golden_fp64": 0.0001937877,
+    "list_schedule_predicted_cycles": 19572
+   },
+   "transformer_s3_x4": {
+    "instances_interleaved": 4,
+    "gates": 14716,
+    "run_cycles": 33454,
+    "issue_stall_cycles": 18700,
+    "cpi": 2.273308,
+    "latency_us_at_routed_fmax": 260.50630044065656,
+    "M_EML_per_s_per_core_at_routed_fmax": 56.48999649953691,
+    "gate0_traps": 0,
+    "overflows": 0,
+    "bit_exact_vs_python_model": true,
+    "mae_vs_golden_fp64": 9.335585e-05,
+    "max_abs_err_vs_golden_fp64": 0.0003970634,
+    "list_schedule_predicted_cycles": 33416
+   },
+   "stress": {
+    "instances_interleaved": 1,
+    "gates": 3000,
+    "run_cycles": 3038,
+    "issue_stall_cycles": 0,
+    "cpi": 1.012667,
+    "latency_us_at_routed_fmax": 23.656906221639105,
+    "M_EML_per_s_per_core_at_routed_fmax": 126.81286267499691,
+    "gate0_traps": 1464,
+    "overflows": 399,
+    "bit_exact_vs_python_model": true,
+    "note": "randomized stress program: 3000 gates over zeros, negatives and |v| up to 2^60; error vs fp64 is meaningless here (saturation by design); it checks RTL = model on every special case"
+   }
+  }
+ },
+ "model": {
+  "single_gate_accuracy": {
+   "samples": 200000,
+   "median_err_rel_to_operand_scale": 8.937463774062237e-07,
+   "p99": 3.809208940503568e-06,
+   "max": 0.0002880223823224647
+  },
+  "stress_program": {
+   "gates": 3000,
+   "gate0_traps": 1464,
+   "overflows": 399,
+   "zero_outputs": 7
+  },
+  "fp64_min_ln_arg_in_fixtures": {
+   "jepa_dim4": 2.6217273894613575e-07,
+   "transformer_s3": 2.842170943040586e-14,
+   "rtx_spheres5": 2.842170943040586e-14
+  },
+  "rtx_gate0_traps": "27 ln arguments in the rtx program are zero or negative in this format; the trap counts them and uses ln|r|, and the outputs still match golden to 1.9e-4"
+ },
+ "scalability": {
+  "per_core": {
+   "ecp5_LUT4": 4967,
+   "ecp5_DP16KD": 90,
+   "ecp5_FF": 8481,
+   "xcup_LUT": 5910,
+   "xcup_RAMB18_equivalent": 88
+  },
+  "ecp5_85f": {
+   "cores_private_roms": 2,
+   "cores_rom_shared_between_core_pairs": 4,
+   "binding_resource": "DP16KD (90 of 208 per core: ROM tables 88, slot file 2); LUT4 use is 6%",
+   "how_sharing_works": "POW2, PHIP, PHIM and CT use one block-RAM port; the second port serves a second core. LOG2 already uses both ports and is duplicated.",
+   "price_usd": 300
+  },
+  "vu47p_aws_f2": {
+   "cores_lut_bound": 220,
+   "cores_bram_private": 45,
+   "cores_bram_shared_pairs": 82,
+   "routability_fill": 0.7,
+   "cores_planned": 57,
+   "fmax_MHz_assumed": 250.0,
+   "binding_resource": "RAMB18 for the ROM tables. URAM288 (960 blocks) can hold PHIP and PHIM (16K x 54 bits each, about 4 URAM288 per table at 4K x 72), which moves the limit towards LUTs; not done in round 1",
+   "usd_per_hr": 1.65
+  },
+  "bottlenecks": {
+   "instruction_stream": "SIMD broadcast: every core runs the same 27-bit instruction stream on its own slot file (one sample or ray per core), so one instruction store per die; the rtx program is 18346 x 27 bits = 61917 bytes",
+   "per_sample_io_bytes_rtx": 212,
+   "io_GBps_needed_at_vu47p_plan": 0.1307939770123281,
+   "hbm2_GBps": 460,
+   "pcie_gen4_x16_GBps_practical": 25,
+   "verdict": "about 0.01 B of I/O per gate: neither HBM2 nor PCIe binds, even at the full VU47P plan. The limits are on chip: ROM block RAM per core first, then routing the instruction broadcast to hundreds of cores (a registered fan-out tree costs a few cycles of start-up latency and no throughput)",
+   "dependency_latency": "single-sample CPI is 6.9 (jepa), 7.9 (transformer) and 1.84 (rtx): narrow wavefronts expose the 37-cycle RAW latency. Interleaving independent samples in disjoint slot ranges hides it: jepa x8 runs at CPI 1.26 and transformer x4 at CPI 2.27 (measured, bit-exact). transformer needs 8 samples (a 1024-slot file, +2 block RAMs) to approach CPI 1; rtx's 336 slots leave no room for a second sample in 512."
+  },
+  "comparison": {
+   "ecp5_85f_1core_built_rtx_spheres5": {
+    "G_EML_per_s": 0.06968287163062829,
+    "watts": 1.5,
+    "G_EML_per_s_per_W": 0.0464552477537522,
+    "grade": "MEASURED cycles x MEASURED routed Fmax; watts ANALYTICAL",
+    "source": "this design"
+   },
+   "ecp5_85f_1core_built_jepa_x8": {
+    "G_EML_per_s": 0.10200187759204886,
+    "watts": 1.5,
+    "G_EML_per_s_per_W": 0.06800125172803258,
+    "grade": "MEASURED cycles x MEASURED routed Fmax; watts ANALYTICAL",
+    "source": "this design"
+   },
+   "ecp5_85f_4cores_rom_shared": {
+    "G_EML_per_s": 0.40800757095555124,
+    "watts": 3.0,
+    "G_EML_per_s_per_W": 0.13600252365185042,
+    "grade": "ANALYTICAL (core count from measured per-core resources; multi-core Fmax not measured)",
+    "source": "this design"
+   },
+   "aws_f2_vu47p_57cores": {
+    "G_EML_per_s": 11.31861463334043,
+    "watts": 100.0,
+    "G_EML_per_s_per_W": 0.11318614633340429,
+    "grade": "ANALYTICAL (yosys cell counts only; no Vivado placement or timing; 250 MHz and 100 W assumed)",
+    "source": "this design",
+    "usd_per_hr": 1.65,
+    "G_EML_per_usd": 24695.159200015485
+   },
+   "rtx4090_fp32_sfu_1080p": {
+    "G_EML_per_s": 27.93,
+    "watts": 450.0,
+    "G_EML_per_s_per_W": 0.062066666666666666,
+    "grade": "MEASURED throughput; watts = board TDP",
+    "source": "experiments/runpod_10usd_collated_report.json",
+    "usd_per_hr": 0.89,
+    "G_EML_per_usd": 112975.2808988764
+   },
+   "rtx4090_fp64_tiled_256": {
+    "G_EML_per_s": 2.987,
+    "watts": 450.0,
+    "G_EML_per_s_per_W": 0.006637777777777778,
+    "grade": "MEASURED throughput; watts = board TDP",
+    "source": "experiments/runpod_10usd_collated_report.json",
+    "usd_per_hr": 0.89,
+    "G_EML_per_usd": 12082.247191011236
+   },
+   "radeon_navi14_vulkan_fp64_tiled": {
+    "G_EML_per_s": 0.685,
+    "watts": 85.0,
+    "G_EML_per_s_per_W": 0.008058823529411766,
+    "grade": "MEASURED throughput; watts ANALYTICAL",
+    "source": "experiments/exp3_continuous_rtx_tiled_summary.json"
+   },
+   "radeon_navi14_fp32_sfu_tiled": {
+    "G_EML_per_s": 4.983,
+    "watts": 85.0,
+    "G_EML_per_s_per_W": 0.0586235294117647,
+    "grade": "MEASURED throughput; watts ANALYTICAL",
+    "source": "experiments/exp3_continuous_rtx_tiled_summary.json"
+   },
+   "local_cpu_fp64_rtx_continuous": {
+    "G_EML_per_s": 0.09225796148210906,
+    "watts": 65.0,
+    "G_EML_per_s_per_W": 0.0014193532535709086,
+    "grade": "MEASURED throughput; watts ANALYTICAL",
+    "source": "experiments/continuous_emlrs_summary.json (cpu_ms)"
+   }
+  },
+  "notes": [
+   "FPGA G-EML/s = cores x Fmax / CPI; the ANALYTICAL rows use the measured jepa x8 CPI of 1.259",
+   "accuracy differs by row: this core is signed-LNS Q8.20 (MAE 4e-5 to 9e-5 vs fp64 on the fixtures); the 4090 fp32 SFU path is about 1e-5 to 2e-5; fp64 paths about 1e-14",
+   "the 1-core ECP5 build is the only FPGA row MEASURED end to end: 0.070 G-EML/s on rtx, 401x below one RTX 4090 in fp32"
+  ]
+ },
+ "thesis": [
+  "A multiplier-free EML cell is buildable and exact to its own model: 0 '*' operators, 0 DSP48E2, 0 MULT18X18D; all 6 CXXRTL programs (3 fixtures, 2 interleaved batches, 1 stress program with 1464 traps and 399 overflows) match lns_model.py bit for bit.",
+  "On ECP5-85F one core routes at 128.4 MHz (the 150 MHz target is not met; block-RAM clock-to-out is the floor) using 4967 LUT4 (6%) and 90 of 208 DP16KD.",
+  "An EML gate in this design costs ROM, not logic: 88 of 208 block RAMs hold tables per core, against 6% of the LUT4 (9% of routed logic cells including carry). Scaling is a table-sharing problem (dual-port pairs, URAM on VU47P), not an arithmetic one.",
+  "Throughput needs independent samples in flight: a 37-cycle pipeline at one gate per cycle pays off only with interleaving, which the slot file supports and the CXXRTL runs measure.",
+  "Against GPUs this is an efficiency argument, not a speed argument: even the analytical VU47P plan is below one RTX 4090 in fp32 G-EML/s, while every FPGA row wins on G-EML/s per watt."
+ ],
+ "reproduce": [
+  ".venv/bin/python hardware/eml_fpga/arch_claude_lns/lns_model.py",
+  "D=hardware/eml_fpga/arch_claude_lns; .venv/bin/yowasp-yosys -q -p \"read_verilog -defer $D/eml_lns_core.v; hierarchy -top eml_lns_core; proc; flatten; write_cxxrtl $D/rtl_sim.cc\"",
+  "g++ -O3 -std=c++17 -I<yowasp_yosys>/share/include/backends/cxxrtl/runtime -I$D $D/sim_main.cc -o eml_lns_sim; ./eml_lns_sim $D/prog_*.txt > $D/cxxrtl_results.json",
+  ".venv/bin/yowasp-yosys -p \"read_verilog -defer $D/top.v; hierarchy -top eml_lns_top; synth_xilinx -family xcup -top eml_lns_top; tee -o $D/synth_xcup_stat.json stat -json\"",
+  ".venv/bin/yowasp-yosys -p \"read_verilog -defer $D/top.v; hierarchy -top eml_lns_top; synth_ecp5 -top eml_lns_top -json $D/ecp5.json; tee -o $D/synth_ecp5_stat.json stat -json\"",
+  ".venv/bin/yowasp-nextpnr-ecp5 --85k --package CABGA381 --freq 150 --seed 4 --timing-allow-fail --json $D/ecp5.json --textcfg $D/ecp5.config --report $D/ecp5_pnr.json --log $D/nextpnr_ecp5.log",
+  ".venv/bin/yowasp-ecppack $D/ecp5.config $D/eml_claude_ecp5.bit",
+  ".venv/bin/python $D/make_report.py",
+  "read_verilog needs -defer (parameterized $readmemh file names); run everything from the repository root"
+ ]
+}

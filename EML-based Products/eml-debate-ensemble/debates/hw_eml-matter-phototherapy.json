@@ -1,0 +1,44 @@
+{
+  "detected": {
+    "active_backend": "vulkan",
+    "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+    "cuda_available": false,
+    "vulkan_available": true,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "",
+    "cuda_error": "missing libcuda.so.1"
+  },
+  "drm_memory": [
+    {
+      "pci": "0000:03:00.0",
+      "vendor": "0x1002",
+      "vram_bytes": 4278190080
+    }
+  ],
+  "host_arch": "x86_64",
+  "python": "3.13.15",
+  "numpy": "2.5.3",
+  "python_flint": "0.9.0",
+  "measured_end_to_end_seconds": 1.9523303390014917,
+  "kinetic_workload": {
+    "material_trajectories": 3072,
+    "particles_per_sweep": 1024,
+    "material_steps": 48,
+    "material_state": "two complex128 registers per point",
+    "pdt_steps": 16,
+    "pdt_state": "oxygen and accumulated reacted-dose registers"
+  },
+  "requirements": {
+    "reference_run": "Vulkan compute, shaderFloat64, shaderInt64, native eml-core-rs and a host CPU with FLINT for Arb enclosures.",
+    "scale_out": "For spatial transport PDEs, budget memory for spatial fields, stencil halos, mesh topology and checkpoint buffers; measure bandwidth and convergence.",
+    "closed_loop": "A future dosimetry bench requires calibrated light and oxygen sensors, timestamped acquisition, monitored optical power, independent shutoff and bounded latency. No sensor or device controller was tested."
+  },
+  "architecture_proposal": {
+    "name": "Proposal F \u2014 reconfigurable CGRA / streaming wavefront array",
+    "status": "Unbuilt architecture hypothesis",
+    "datapath": "Stream DAG levels through fp64 arithmetic tiles; implement EXP2/LOG2, base conversion, range reduction and explicit exceptional-value reporting.",
+    "state": "Keep ping-pong state registers and per-trajectory parameters on chip. Fuse each time step and spill only requested checkpoints.",
+    "verification": "Compare latency, error, energy and sustained points/s against Radeon. Keep directed-rounding interval certification on the host."
+  }
+}

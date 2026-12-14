@@ -1,0 +1,137 @@
+{
+  "round": 2,
+  "auditor_agent": "codex-2",
+  "auditor_model_family": "codex",
+  "target_product": "eml-translinear-analog",
+  "target_author_family": "claude",
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "claim_attacked": "Gain staging can implement a depth-four exponential tower.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_tower_leakage'",
+      "measured_defect_before": {
+        "realizable": true,
+        "min_reference_A": 1.577548247001563e-308
+      },
+      "measured_defect_after_fix": {
+        "realizable": false,
+        "min_reference_A": 1e-12,
+        "emit_and_simulate": "reject"
+      },
+      "verdict": "FALSIFIED_AND_FIXED",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    },
+    {
+      "id": "CA-2",
+      "claim_attacked": "Op-amp saturation stays within its supplies.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_supply_rail'",
+      "measured_defect_before": {
+        "supply_magnitude_V": 0.6,
+        "returned_output_V": 1.5
+      },
+      "measured_defect_after_fix": {
+        "supply_magnitude_V": 0.6,
+        "levelized_converged": false,
+        "global_converged": false,
+        "operating_point_valid": false,
+        "additional_converged_witness": {
+          "supply_magnitude_V": 1.2,
+          "levelized_output_V": 1.2000000000000002,
+          "global_output_V": 1.2
+        }
+      },
+      "verdict": "FALSIFIED_AND_FIXED",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    },
+    {
+      "id": "CA-3",
+      "claim_attacked": "A disconnected two-resistor island fails DC validation.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_dc_island_and_port_counts'",
+      "measured_defect_before": {
+        "accepted": true
+      },
+      "measured_defect_after_fix": {
+        "accepted": false,
+        "floating_nodes": [
+          "a",
+          "b"
+        ],
+        "verified_emitted_decks": 3,
+        "malformed_subcircuits_rejected": 2
+      },
+      "verdict": "FALSIFIED_AND_FIXED",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    },
+    {
+      "id": "CA-4",
+      "claim_attacked": "Dense Newton convergence guarantees the voltage constraints are satisfied.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_inconsistent_voltage_sources'",
+      "measured_defect_before": {
+        "converged": true,
+        "worst_source_residual_V": 0.5
+      },
+      "measured_defect_after_fix": {
+        "converged": false
+      },
+      "verdict": "FALSIFIED_AND_FIXED",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    },
+    {
+      "id": "CA-5",
+      "claim_attacked": "Forward PN voltage limiting bounds the trial junction step to two thermal voltages.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_forward_junction_step'",
+      "measured_defect_before": {
+        "step_V": 0.11636525171077007
+      },
+      "measured_defect_after_fix": {
+        "step_V": 0.0517298516
+      },
+      "verdict": "FALSIFIED_AND_FIXED",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    },
+    {
+      "id": "CA-6",
+      "claim_attacked": "Finite beta and finite Early voltage perturb solved device currents and the output.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_nonideal_device_loading'",
+      "measured_defect_before": {
+        "nominal": 0.9533645625109027,
+        "BF5": 0.953053020827116,
+        "VA3": 0.9407316601800266
+      },
+      "measured_defect_after_fix": {
+        "nominal": 0.9533645625109027,
+        "BF5": 0.953053020827116,
+        "VA3": 0.9407316601800266
+      },
+      "verdict": "SURVIVED_STRESS_TEST",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    },
+    {
+      "id": "CA-7",
+      "claim_attacked": "Four digitally driven inputs and one digital output incur four DAC conversions and one ADC conversion.",
+      "executable_witness": "pytest 'test_translinear_analog.py::TestCrossModelAdversarialAudit::test_converter_boundary'",
+      "measured_defect_before": {
+        "sensor_native_J": 2.08e-12,
+        "digital_io_J": 4.64e-12
+      },
+      "measured_defect_after_fix": {
+        "sensor_native_J": 2.08e-12,
+        "digital_io_J": 4.64e-12,
+        "input_dac_total_J": 2.56e-12,
+        "output_adc_total_J": 1.28e-12
+      },
+      "verdict": "SURVIVED_STRESS_TEST",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK"
+    }
+  ],
+  "verification": {
+    "pytest": "23 passed",
+    "benchmark": "benchmark_translinear.py --fast",
+    "seconds": 64.73,
+    "analog_beats_digital_in_tested_corners": false
+  },
+  "limitations": [
+    "SPICE topology and nonlinear device solutions were checked with the in-project parser and solver. No independent ngspice or silicon measurements.",
+    "Compliance and leakage are operating-range checks. Out-of-range results cannot certify ENOB."
+  ]
+}

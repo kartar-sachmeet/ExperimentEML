@@ -1,0 +1,8 @@
+# running in eml_gate0_gate0_pipeline_prove/src/
+read_verilog -formal eml_gate0_formal.v
+prep -top eml_gate0_guard
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

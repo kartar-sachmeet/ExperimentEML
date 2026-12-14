@@ -1,0 +1,309 @@
+{
+  "track": "B1 fused Signed4 LSE",
+  "reviewer": "codex-2",
+  "reviewed_agent": "neon-1",
+  "verdict": "Accept repaired term lane within tested fixed-point contract. Reject original end-to-end throughput and training-time claims.",
+  "measured_defect_before": [
+    "equal 128 256 5.54517745972",
+    "equal 512 0 -15.2492380142",
+    "equal 1024 0 -15.2492380142",
+    "equal 1031 14 2.63905739784",
+    "equal 4096 0 -15.2492380142",
+    "extreme -500 24 512",
+    "extreme -100 -200 0",
+    "extreme 100 200 512",
+    "extreme 500 -24 1",
+    "zero_flag_forward 0",
+    "grad 0 0",
+    "grad 1e-07 1.19209289551e-07",
+    "grad -0.75 -0.750000059605",
+    "grad 127 126.999977112",
+    "grad 128 -128",
+    "grad -128 -128",
+    "grad 200 -55.9999847412",
+    "back_to_back 4"
+  ],
+  "measured_defect_after_fix": [
+    "equal 128 256 5.54517745972",
+    "equal 512 1024 6.93147182465",
+    "equal 1024 2048 7.62461900711",
+    "equal 1031 2062 7.63143181801",
+    "equal 4096 8192 9.01091337204",
+    "extreme -500 -1000 0",
+    "extreme -100 -200 0",
+    "extreme 100 200 0",
+    "extreme 500 1000 1",
+    "zero_flag_forward 4194304",
+    "grad 0 0",
+    "grad 1e-07 1.19209289551e-07",
+    "grad -0.75 -0.750000059605",
+    "grad 127 126.999977112",
+    "grad 128 127.99999994",
+    "grad -128 -128",
+    "grad 200 127.99999994",
+    "back_to_back 2",
+    "small_terms 0.00092077255249",
+    "cancel -500 0.0009765625",
+    "cancel 500 0.0009765625",
+    "invalid_log 1 0",
+    "stalls 3205 2048"
+  ],
+  "counterarguments": [
+    {
+      "claim": "Accumulator and logarithm scale to the 100M rung",
+      "before": "Two normalized terms per input made UQ10.22 wrap at width 512. Widths 1031 and 4096 gave 14 and 0.",
+      "after": "Widened the accumulator and leading-bit normalization. Exact tested sums 2062 and 8192. Finalizer flags a zero argument and suppresses ln_valid."
+    },
+    {
+      "claim": "Fixed-point endpoints preserve sign",
+      "before": "500+500 became -24. A positive gradient of 200 became -55.99998.",
+      "after": "Widened u and reference differences, clamped exponential range before narrowing and saturated signed Q8.24 gradients. Stress rows cover both signs, tiny and exact zero gradients, and cancellation."
+    },
+    {
+      "claim": "Every forward term survives control overlap",
+      "before": "Backward zero flag suppressed a forward term. A new-row clear racing an old-row drain gave 4 for a two-term row.",
+      "after": "Zero gating is mode-specific. Clear travels with the contributing term. Back-to-back result is 2. Global stall freezes data, ROM reads, clear, valid and both finalization pipelines."
+    },
+    {
+      "claim": "Rounding each term to Q22 suffices",
+      "before": "8191 tails of exp(-16) each rounded away.",
+      "after": "Ten internal fractional guard bits recover 0.00092077255249 in the final log; the test checks log1p(8191*exp(-16)) within 0.000002."
+    },
+    {
+      "claim": "One clock per term covers a training pass",
+      "before": "One clock is the unstalled issue interval per pass. Four signed matrices each need max, sum and reverse replay.",
+      "after": "For grouped input width d, two branches cost 8d+20 forward and 4d+12 reverse in the audited driver. The reverse lane emits one reusable adjoint per weight term. Input and parameter gradient accumulation, bias reduction and log(abs(g)) are external."
+    },
+    {
+      "claim": "46.6-fold reduction is measured hardware acceleration",
+      "before": "The numerator is an atomic gate-count proxy and the sole forward issue denominator skipped the max sweep.",
+      "after": "Full fixture takes 212992 elapsed clocks. The forward proxy ratio including both passes and overhead is 21.630145. Combined proxy ratio is 42.461538."
+    }
+  ],
+  "measured_fixture": {
+    "top": "eml_fused_signed4_lane",
+    "layer_shape": {
+      "B": 16,
+      "D_in": 32,
+      "D_out": 32
+    },
+    "total_weight_terms": 65536,
+    "fwd_term_cycles": 131072,
+    "bwd_term_cycles": 65536,
+    "total_fused_term_cycles": 196608,
+    "atomic_eml_fwd_gates_equiv": 3056599.04,
+    "atomic_eml_total_gates_equiv": 9043968,
+    "fwd_issue_reduction_vs_atomic_proxy_x": 23.32,
+    "elapsed_clocks_excluding_reset": 212992,
+    "total_cycle_reduction_vs_atomic_x": 42.46153846,
+    "rel_l2_err_vs_pytorch_fp64": {
+      "y": 7.3528658891e-07,
+      "dx": 3.0382644545e-06,
+      "dA": 1.3168700627e-06,
+      "dB": 1.5386684108e-06,
+      "dC": 1.4894978237e-06,
+      "dD": 1.5090743671e-06,
+      "dbias": 1.7741947925e-16,
+      "max_rel_err": 3.0382644545e-06
+    },
+    "max_abs_err_y": 5.557464382e-07,
+    "all_pass": true
+  },
+  "mapping": {
+    "xcup_luts": 2203,
+    "xcup_cells": {
+      "BUFG": 1,
+      "CARRY4": 172,
+      "FDRE": 559,
+      "FDSE": 1,
+      "IBUF": 211,
+      "INV": 76,
+      "LUT2": 427,
+      "LUT3": 368,
+      "LUT4": 367,
+      "LUT5": 679,
+      "LUT6": 362,
+      "MUXF7": 24,
+      "OBUF": 142,
+      "RAMB18E2": 3,
+      "RAMB36E2": 1,
+      "SRL16E": 38
+    },
+    "DSP48E2": 0,
+    "ecp5_MULT18X18D": 0,
+    "ecp5_fmax_MHz": 47.218814849853516,
+    "conditions": "Yosys synth_xilinx -family xcup and synth_ecp5; nextpnr 85K CABGA381 speed 6, unconstrained IO. Vivado 2025.2 and VU47P routed timing unverified."
+  },
+  "training": {
+    "original_claims": {
+      "EML-LM-100M": {
+        "chinchilla_tokens_B": 2.0,
+        "atomic_318lane_f2_48xl_days": 502.3,
+        "fused_409lane_f2_48xl_days": 8.48,
+        "fused_7nm_asic_16384lane_1_5GHz_hours": 0.114
+      },
+      "EML-LM-350M": {
+        "chinchilla_tokens_B": 7.0,
+        "atomic_318lane_f2_48xl_days": 6153.2,
+        "fused_409lane_f2_48xl_days": 103.9,
+        "fused_7nm_asic_16384lane_1_5GHz_hours": 1.39
+      },
+      "EML-LM-1B": {
+        "chinchilla_tokens_B": 20.0,
+        "atomic_318lane_f2_48xl_days": 50230.0,
+        "fused_409lane_f2_48xl_days": 848.1,
+        "fused_7nm_asic_16384lane_1_5GHz_hours": 11.35
+      }
+    },
+    "schedule": {
+      "100M": {
+        "tokens": 2000001280,
+        "sequence_length": 512,
+        "tail_tokens": 256,
+        "aggregate_lane_clocks": 673803658814320640,
+        "components": {
+          "projection": 604324482767421440,
+          "tropical_content": 55453279947988992,
+          "log_value_pool": 14025896098910208,
+          "ordinary_softmax_value_MACs_alternative": 13666327873505280
+        },
+        "projection_only_original_F2": {
+          "ideal_array_clocks": 184695746567061,
+          "seconds": 738782.986268244,
+          "hours": 205.21749618562333,
+          "days": 8.550729007734306
+        },
+        "projection_only_ASIC": {
+          "ideal_array_clocks": 36885039231410,
+          "seconds": 24590.026154273335,
+          "hours": 6.8305628206314815,
+          "days": 0.2846067841929784
+        },
+        "F2_original_lane_budget": {
+          "ideal_array_clocks": 205930213574059,
+          "seconds": 823720.854296236,
+          "hours": 228.8113484156211,
+          "days": 9.533806183984213
+        },
+        "F2_revised_LUT_budget": {
+          "lanes_per_chip": 364,
+          "ideal_array_clocks": 231388619098325,
+          "seconds": 925554.4763933,
+          "hours": 257.09846566480553,
+          "days": 10.712436069366898
+        },
+        "ASIC_proposal": {
+          "ideal_array_clocks": 41125711597554,
+          "seconds": 27417.141065036,
+          "hours": 7.615872518065555,
+          "days": 0.3173280215860648
+        },
+        "projection_gradient_contributions": 398866175274188800
+      },
+      "350M": {
+        "tokens": 7001482880,
+        "sequence_length": 512,
+        "tail_tokens": 128,
+        "aggregate_lane_clocks": 8148520798776371200,
+        "components": {
+          "projection": 7394591162421084160,
+          "tropical_content": 601346938127450112,
+          "log_value_pool": 152582698227836928,
+          "ordinary_softmax_value_MACs_alternative": 148957498435239936
+        },
+        "projection_only_original_F2": {
+          "ideal_array_clocks": 2259960624211823,
+          "seconds": 9039842.496847292,
+          "hours": 2511.067360235359,
+          "days": 104.62780667647328
+        },
+        "projection_only_ASIC": {
+          "ideal_array_clocks": 451330027003240,
+          "seconds": 300886.68466882664,
+          "hours": 83.57963463022963,
+          "days": 3.482484776259568
+        },
+        "F2_original_lane_budget": {
+          "ideal_array_clocks": 2490379217229943,
+          "seconds": 9961516.868919771,
+          "hours": 2767.088019144381,
+          "days": 115.29533413101588
+        },
+        "F2_revised_LUT_budget": {
+          "lanes_per_chip": 364,
+          "ideal_array_clocks": 2798255768810568,
+          "seconds": 11193023.075242272,
+          "hours": 3109.1730764561867,
+          "days": 129.54887818567445
+        },
+        "ASIC_proposal": {
+          "ideal_array_clocks": 497346240159691,
+          "seconds": 331564.1601064607,
+          "hours": 92.10115558512797,
+          "days": 3.8375481493803316
+        },
+        "projection_gradient_contributions": 4894658936942100480
+      },
+      "1B": {
+        "tokens": 19997798400,
+        "sequence_length": 512,
+        "tail_tokens": 0,
+        "aggregate_lane_clocks": 64211231009518387200,
+        "components": {
+          "projection": 60232421685067776000,
+          "tropical_content": 3172535208876441600,
+          "log_value_pool": 806274115574169600,
+          "ordinary_softmax_value_MACs_alternative": 787881260482560000
+        },
+        "projection_only_original_F2": {
+          "ideal_array_clocks": 18408441835289663,
+          "seconds": 73633767.34115866,
+          "hours": 20453.824261432957,
+          "days": 852.2426775597066
+        },
+        "projection_only_ASIC": {
+          "ideal_array_clocks": 3676295268864000,
+          "seconds": 2450863.512576,
+          "hours": 680.79542016,
+          "days": 28.36647584
+        },
+        "F2_original_lane_budget": {
+          "ideal_array_clocks": 19624459354987283,
+          "seconds": 78497837.41994913,
+          "hours": 21804.954838874757,
+          "days": 908.5397849531149
+        },
+        "F2_revised_LUT_budget": {
+          "lanes_per_chip": 364,
+          "ideal_array_clocks": 22050560099422524,
+          "seconds": 88202240.3976901,
+          "hours": 24500.62233269169,
+          "days": 1020.8592638621539
+        },
+        "ASIC_proposal": {
+          "ideal_array_clocks": 3919142517670800,
+          "seconds": 2612761.6784472,
+          "hours": 725.767132902,
+          "days": 30.24029720425
+        },
+        "projection_gradient_contributions": 39956177139793920000
+      }
+    },
+    "assumptions": [
+      "20 tokens per total parameter, causal length 512 including exact partial last sequence; exact integer work counts for the specified schedule.",
+      "Projection count includes A/B/C/D, all input groups, Q/K/V/O, FFN up/down and vocabulary projection. Per token: 3*N_projection_weights+32*(layers*(5*width+hidden)+256).",
+      "With P=T*(T+1)/2 causal positions, tropical content uses layers*heads*P*(12*head_dim+32) lane clocks; normalized log-value mixing uses layers*(width+heads)*(3*P+16*T). Ordinary softmax/value forward and two gradient products are supplied separately in MAC units.",
+      "Wall time assumes perfect packing and no stalls. F2 assumes eight cards at 250 MHz, reporting both the proposed 409 lanes per card and a revised LUT-only budget. ASIC assumes 16384 lanes at 1.5 GHz. Neither clock nor complete system has been verified in hardware.",
+      "No integrated gradient memory, optimizer, loss, bias, interconnect, HBM or synchronization timing measurements. True end-to-end elapsed times remain unknown."
+    ]
+  },
+  "integration": "New global stall input (tie low for an always-ready consumer). Advance only on enabled edges. Signed 34-bit Q12.22 reference/max/LSE; 36-bit UQ14.22 sum/finalizer interface. Specify a valid stable max for normalized forward accumulation; maximum tested group width 4096.",
+  "verification": {
+    "regressions": "12 passed",
+    "files": [
+      "tests/test_fused_lse_unit.py",
+      "tests/test_fused_lse_cross_review.py"
+    ],
+    "rebuild": "hardware/eml_training/fused_lse_unit/rebuild_review.sh {sim|xcup|route}"
+  }
+}

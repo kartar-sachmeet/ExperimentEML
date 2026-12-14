@@ -1,0 +1,228 @@
+{
+  "round": 3,
+  "agent_id": "codex-2",
+  "model_family": "codex",
+  "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+  "usecase_hardware_requirements": {
+    "translinear_edge": {
+      "sensor": "Two positive photodiode-current channels, transimpedance amplifiers and simultaneous SAR inputs",
+      "minimum_effective_bits": 10,
+      "sample_rate_MSPS": 1,
+      "compute": "Fixed-point MCU/DSP with range-reduced polynomial and domain guard",
+      "memory_bandwidth_budget_GB_s": 0.1,
+      "latency_budget_us": 10,
+      "power_budget_W": 0.15,
+      "scope": "Illustrative board budget, sample strobe to guarded result for one two-input gate. Buffered input is 0.004 GB/s at 16 stored bits.",
+      "why_weaker_fails": "Untrimmed one-cell log-chain simulated 4.37 ENOB. Cascading cannot restore missing sensor information."
+    },
+    "syzygy_sensor_mri_ndt_gw": {
+      "MRI": {
+        "sensor": "64 mT receiver coil, 2.725 MHz Larmor, 0.5 dB noise-figure target",
+        "minimum_effective_bits": 12.19,
+        "sample_rate_MSPS": 20,
+        "compute": "RF ADC and FPGA decimator feeding CPU fp64",
+        "memory_bandwidth_budget_GB_s": 2,
+        "latency_budget_us": 40000,
+        "power_budget_W": 35,
+        "scope": "Reconstructed 128x128x32 echo set to map. Single-core measured kernel implies 33291 us, excluding acquisition. AD9268-80 at 80 MSPS with decimation to 20 MSPS is a candidate; check board SINAD.",
+        "why_weaker_fails": "75.13 dB converter budget and 0.01737 dB per-channel log-conformance requirement. Weak late echoes require a noise-aware rejection test."
+      },
+      "NDT": {
+        "sensor": "5 MHz pulse-echo transducer, separated 10 MHz harmonic path and 40 dB fundamental notch",
+        "minimum_effective_bits": 9.73,
+        "sample_rate_MSPS": 100,
+        "compute": "ADC plus FPGA matched filtering and time-of-flight counter",
+        "memory_bandwidth_budget_GB_s": 1,
+        "latency_budget_us": 100,
+        "power_budget_W": 12,
+        "scope": "Start of a 4096-sample trace through result; acquisition occupies 40.96 us. Design target excludes transmit recovery.",
+        "why_weaker_fails": "Without the notch the required 100.31 dB corresponds to 16.37 effective bits; 10 ns sampling supports the 16.89 ns timing budget only with adequate SNR."
+      },
+      "GW": {
+        "sensor": "Calibrated digital strain stream and upstream ringdown fit",
+        "minimum_effective_bits": null,
+        "sample_rate_MSPS": 0.016384,
+        "compute": "CPU for fitting, isolated deterministic DSP for parameter guard",
+        "memory_bandwidth_budget_GB_s": 0.1,
+        "latency_budget_us": 10,
+        "power_budget_W": 10,
+        "scope": "Bound target starts when fitted frequency and damping arrive. ADC and the observation window belong to the observatory.",
+        "why_weaker_fails": "Kernel measured 0.132 us/event. Missing ringdown fit uncertainty or a near-pole denominator can invalidate even fast estimates."
+      }
+    },
+    "safety_foundry_medical_fusion_flight": {
+      "sensor": "Timestamped plant inputs. Example test fixture is an isolated bipolar voltage/current input for each channel.",
+      "minimum_effective_bits": 14,
+      "sample_rate_MSPS": 1,
+      "compute": "200 MHz dual lockstep FPGA data paths, ECC scratchpad, TMR control and independent watchdog",
+      "memory_bandwidth_budget_GB_s": 3.2,
+      "latency_budget_us": 9.9,
+      "power_budget_W": 15,
+      "scope": "Example 16 channels, 16-bit words, 0.032 GB/s ingress. Strict VDE target <10 us sample-to-valid and <100 ns jitter. Allocate 1980 cycles total including I/O and at most 19 cycles jitter. ADC target is for the fixture; flight/medical interfaces need their own acquisition and hazard budgets.",
+      "why_weaker_fails": "An unconstrained GPU queue or host average provides no tail bound. Preserve binary64 operation order and inhibit output outside certified boxes."
+    },
+    "matter_phototherapy_pde_dosimetry": {
+      "sensor": "Bench-only photodiode plus calibrated oxygen probe, synchronized light monitor",
+      "minimum_effective_bits": 14,
+      "sample_rate_MSPS": 0.001,
+      "compute": "Research prototype: Radeon Vulkan fp64 plus CPU FLINT/Arb. Larger spatial solver: FP64 GPU with HBM. Independent FPGA for bench interlock.",
+      "memory_bandwidth_budget_GB_s": 400,
+      "latency_budget_us": 1000,
+      "power_budget_W": 300,
+      "scope": "1 ms watchdog response target after digital sample availability; GPU optimizer is asynchronous, with no hard completion bound. Probe response is separate. 300 W covers a scale-out accelerator only. Radeon profile measured 1.952 s end-to-end for kinetic sweeps, not a spatial PDE.",
+      "why_weaker_fails": "For two fp64 fields on 256^3 voxels, ideal read+write traffic is 0.537 GB/step. At 400 GB/s the memory floor is 1342 us before halo traffic. An optimizer cannot be placed inside that 1 ms loop."
+    },
+    "fhe_zk_encrypted_medical": {
+      "sensor": "Encrypted digital tensors and public evaluation keys",
+      "minimum_effective_bits": null,
+      "sample_rate_MSPS": null,
+      "compute": "GPU/HBM or FPGA NTT with exact 64-bit modular multiply and multi-limb field MACs; CPU for protocol and key handling",
+      "memory_bandwidth_budget_GB_s": 1000,
+      "latency_budget_us": null,
+      "power_budget_W": 300,
+      "scope": "Offline batch has no deterministic service deadline. Example reservation: 20000 us for key streaming alone at a guaranteed 500 GB/s with resident keys. MI210-class card has 64 GB HBM, 1600 GB/s peak; sustained bandwidth and queue isolation require measurement.",
+      "why_weaker_fails": "For N=65536 the profile's 88 switches stream 8800 MiB assuming cold 100 MiB keys each time. At 1000 decimal GB/s that alone needs 9227 us. Toy encrypted runs establish operation counts, not production security or throughput."
+    }
+  },
+  "architecture_scores": {
+    "ARCH_A_PURE_TRANSLINEAR_ANALOG": {
+      "energy_pJ_per_eml_gate": 121.91,
+      "adc_dac_boundary_pJ": 2.56,
+      "max_stable_cascade_depth": 0,
+      "achievable_ENOB": 4.37,
+      "latency_ns_per_wavefront": 211.789,
+      "dynamic_range_dB": 26.3,
+      "formal_certifiability_0_to_1": 0.1,
+      "area_budget_mm2": 0.35,
+      "basis": "Depth-1 log chain, 8-bit settling target, untrimmed. Core energy, elapsed settling and achieved bits from audited simulation/model."
+    },
+    "ARCH_B_DIGITAL_LUT_CORDIC_ASIC": {
+      "energy_pJ_per_eml_gate": 24,
+      "adc_dac_boundary_pJ": 0,
+      "max_stable_cascade_depth": 64,
+      "achievable_ENOB": 24,
+      "latency_ns_per_wavefront": 42,
+      "dynamic_range_dB": 144.5,
+      "formal_certifiability_0_to_1": 0.9,
+      "area_budget_mm2": 6.4,
+      "basis": "Digital baseline target. Fixed schedule, directed bounds, on-chip operands; 24 significant bits are conditional on propagated error."
+    },
+    "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD": {
+      "energy_pJ_per_eml_gate": 32,
+      "adc_dac_boundary_pJ": 2.56,
+      "max_stable_cascade_depth": 32,
+      "achievable_ENOB": 20,
+      "latency_ns_per_wavefront": 60,
+      "dynamic_range_dB": 120.4,
+      "formal_certifiability_0_to_1": 0.75,
+      "area_budget_mm2": 7,
+      "basis": "Budget 8 pJ predictor plus 24 pJ independent digital evaluation, excluding boundary. Accuracy requires digital access to original operands; an 8-bit ADC alone caps sensor information."
+    },
+    "ARCH_D_PHOTONIC_EO_HYBRID": {
+      "energy_pJ_per_eml_gate": 15,
+      "adc_dac_boundary_pJ": 2.56,
+      "max_stable_cascade_depth": 1,
+      "achievable_ENOB": 8,
+      "latency_ns_per_wavefront": 20,
+      "dynamic_range_dB": 48.2,
+      "formal_certifiability_0_to_1": 0.2,
+      "area_budget_mm2": 8,
+      "basis": "Illustrative 0.75 mW active lane for 20 ns including allocated optical bias and TIA; conversion energy extra. No fabricated EML cell."
+    },
+    "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC": {
+      "energy_pJ_per_eml_gate": 0.85,
+      "adc_dac_boundary_pJ": 0.4,
+      "max_stable_cascade_depth": 6,
+      "achievable_ENOB": 8,
+      "latency_ns_per_wavefront": 9.5,
+      "dynamic_range_dB": 48.2,
+      "formal_certifiability_0_to_1": 0.15,
+      "area_budget_mm2": 1.85,
+      "basis": "Core energy, latency, area and depth are proposal estimates; 8 bits demands about 11 ps RMS timing noise or less. Boundary assumes native event inputs and one TDC readout."
+    },
+    "ARCH_F_RECONFIGURABLE_EML_CGRA": {
+      "energy_pJ_per_eml_gate": 36,
+      "adc_dac_boundary_pJ": 0,
+      "max_stable_cascade_depth": 64,
+      "achievable_ENOB": 24,
+      "latency_ns_per_wavefront": 48,
+      "dynamic_range_dB": 144.5,
+      "formal_certifiability_0_to_1": 0.8,
+      "area_budget_mm2": 10,
+      "basis": "Illustrative 24 pJ arithmetic plus 12 pJ for routing and local SRAM; 24 pipeline cycles at 500 MHz. Larger budget includes modular lanes and scratchpad."
+    }
+  },
+  "counterarguments": [
+    {
+      "target": "ARCH_A_PURE_TRANSLINEAR_ANALOG",
+      "claim": "A calibrated translinear mesh can implement arbitrarily nested exp.",
+      "counterexample": "Round-2 depth-4 tower required 1.58e-308 A versus a 1e-12 A leakage floor. The compiler now rejects it. Best tested 4\u20138 bit sensor energy ratio was 47.4 times digital, even before excluding inaccurate corners."
+    },
+    {
+      "target": "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD",
+      "claim": "A digital verifier can recover precision lost at the analog input.",
+      "counterexample": "An 8-bit full-scale sample has an unresolved half-bin of 1/512 FS; a 20-bit half-bin is 4096 times smaller. Preserve an independent high-resolution measurement or return a wide interval."
+    },
+    {
+      "target": "ARCH_D_PHOTONIC_EO_HYBRID",
+      "claim": "Photonic gates give a universal small-DAG energy advantage.",
+      "counterexample": "Two 8-bit DACs and one ADC cost 2.56 pJ/gate at 5 fJ/conversion-step with half-cost DACs. Even at zero optical loss a 1 mW continuously biased lane at 1 million useful gates/s spends 1000 pJ/gate before conversion. Demonstrate multiplexing and utilization at the actual workload."
+    },
+    {
+      "target": "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC",
+      "claim": "9.5 ns timing also gives 10.5 effective bits under ordinary jitter.",
+      "counterexample": "Uniform quantization-equivalent jitter requires sigma_t <= T/(sqrt(12)*2^bits). At 10.5 bits and 9.5 ns the limit is 1.89 ps RMS; 10 ps yields only 8.10 bits. Collision, thermal drift and reference jitter share this budget."
+    },
+    {
+      "target": "ARCH_F_RECONFIGURABLE_EML_CGRA",
+      "claim": "Eight SRAM-fed tiles retire eight binary gates per cycle on every DAG.",
+      "counterexample": "At 500 MHz two 64-bit operands and one result per tile require 96 GB/s. Four single-port 64-bit banks provide 16 GB/s; sustained issue is at most one sixth of target without forwarding or banking."
+    },
+    {
+      "target": "ARCH_B_DIGITAL_LUT_CORDIC_ASIC",
+      "claim": "Binary64 plus an interval unit implies every input can meet a finite fixed-latency precision target.",
+      "counterexample": "For b in [0,1e-12], ln(b) has no finite lower bound. Return INVALID within deadline; never wait for arbitrary precision to turn an unbounded interval into a finite certificate."
+    }
+  ],
+  "recommended_chip_architecture": {
+    "primary": "ARCH_B_DIGITAL_LUT_CORDIC_ASIC",
+    "throughput_extension": "ARCH_F_RECONFIGURABLE_EML_CGRA",
+    "components": [
+      "Timestamped ingress and ECC SRAM",
+      "DagArenaN topological scheduler with explicit fanout and static bank reservation",
+      "Parallel range-reduced exp and log pipelines, subtract, outward-rounded enclosure",
+      "Commit guard, duplicated safety lane and independent watchdog",
+      "Optional banked wavefront tiles plus exact modular NTT accelerator for batch work"
+    ],
+    "precision_hierarchy": "24-bit normal path, binary64 certified-box path with fixed operation order, CPU 256-bit Arb for asynchronous refinement. A missed bound returns INVALID at the deadline.",
+    "decision": "Choose B for deterministic guarded evaluation. Deploy F only for independent wavefronts that amortize routing, on-chip reuse and crypto workloads. Predicate the release on both a valid domain and a sufficiently narrow interval.",
+    "acceptance_tests": [
+      "Compare enclosures against Arb at range-reduction joins, cancellation and the positive log boundary.",
+      "Verify worst-case I/O timing below 10 us and jitter below 100 ns on placed FPGA including injected ECC faults.",
+      "Replay bank-conflict-heavy and narrow DAGs and measure board joules per accepted output including HBM and converters. Retain B alone when F provides no measured gain."
+    ]
+  },
+  "score_conventions": {
+    "comparison": "Illustrative nominal one-gate operating points, not matched silicon measurements. All area values are planning allocations. Per-use-case memory bandwidth, deadlines and power are proposed allocations unless a measurement is identified. No end-to-end WCET has been verified.",
+    "energy": "Core energy excludes listed boundary cost. A/C/D use digital endpoints with two DACs and one ADC at 8 bits. B/F have digital endpoints. E uses native event inputs; add encoder energy for digital operands.",
+    "depth": "Depth at >=8 effective bits on bounded, well-conditioned inputs. A is zero under tested untrimmed conditions. Others are proposed qualification caps, not universal depth guarantees.",
+    "dynamic_range_dB": "Noise-limited amplitude resolution proxy 20 log10(2)*ENOB, distinct from exponent range or available input current span.",
+    "formal_score": "Judgment of tractability of a bit-accurate refinement proof, from 0 (analog behavior lacks a validated envelope) to 1 (machine-checked implementation correspondence). No candidate reached 1."
+  },
+  "sources": [
+    "EML-based Products/eml-debate-ensemble/hardware_profile.json",
+    "EML-based Products/eml-fhe-zk-accelerator/hardware_profile.json",
+    "EML-based Products/eml-matter-phototherapy/hardware_profile.json",
+    "EML-based Products/eml-safety-foundry/hardware_profile.json",
+    "EML-based Products/eml-syzygy-sensor/hardware_profile.json",
+    "EML-based Products/eml-translinear-analog/hardware_profile.json",
+    "round2_audit_debate.json",
+    "round2_audit_fhe.json",
+    "round2_audit_matter.json",
+    "round2_audit_safety.json",
+    "round2_audit_syzygy.json",
+    "round2_audit_translinear.json",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9268.pdf",
+    "https://instinct.docs.amd.com/projects/system-acceptance/en/latest/gpus/mi210.html"
+  ]
+}

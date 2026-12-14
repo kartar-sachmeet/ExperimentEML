@@ -1,0 +1,83 @@
+{
+  "round": 2,
+  "auditor_agent": "eml-claude-1",
+  "auditor_model_family": "claude",
+  "target_product": "eml-fhe-zk-accelerator",
+  "target_author_family": "gemini-neon",
+  "files_edited": [
+    "EML-based Products/eml-fhe-zk-accelerator/fhe_zk_accelerator.py",
+    "EML-based Products/eml-fhe-zk-accelerator/benchmark_fhe_zk.py",
+    "EML-based Products/eml-fhe-zk-accelerator/test_fhe_zk_accelerator.py",
+    "EML-based Products/eml-fhe-zk-accelerator/README.md",
+    "EML-based Products/eml-fhe-zk-accelerator/eml_fhe_kernels.h (regenerated)",
+    "EML-based Products/eml-fhe-zk-accelerator/fhe_zk_report.json (regenerated)",
+    "EML-based Products/eml-fhe-zk-accelerator/hardware_profile.json (regenerated)"
+  ],
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "claim_attacked": "MedicalPatientBatch docstring / TRUST table: inputs in [-0.5,0.5] keep logits 'cleanly inside the certified [-4,4] Chebyshev domain'.",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_ca1_in_box_inputs_escape_certified_domain_and_are_refused; benchmark_fhe_zk.run_round2_domain_audit (256-bit Arb box enclosure + coordinate-ascent corner search, then a real N=256 CKKS run).",
+      "measured_defect_before": "Arb bound |logit| <= 15.585 over the generator box; an in-box corner gives logit -9.777, where P_7 = 103.198 (exact sigmoid 5.67e-5) and CKKS decrypts 103.129. Nothing flagged it.",
+      "measured_defect_after_fix": "logit_interval_bound / certify_batch_logit_domain added; encrypt_medical_batch(..., activation=...) refuses the adversarial batch (ValueError) and admits the benchmark batch (max |logit| 0.358). Certified shrink factor s = 0.6355 gives an Arb bound of 3.99999999 <= 4. Docstring corrected. The server cannot clamp under CKKS, so the guard sits with the data owner.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-2",
+      "claim_attacked": "Ring-LWE CKKS engine rescaling and scale alignment are exact (README: 'genuine ... rescaling'; add() aligns mismatched scales).",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_ca2_ckks_add_refuses_non_integer_scale_ratio; run_round2_scale_audit.",
+      "measured_defect_before": "CKKSContext.add rounded a non-integer scale ratio to an integer k without checking: ct*0.3 + ct decrypted with max abs error 0.1000 (it computed 1.0*ct), and ct*0.7 + ct with 0.3000. The pipeline's own adds only hit ratios 2, 63.999996 and 262143.95, so the headline errors were unaffected.",
+      "measured_defect_after_fix": "add() now raises ValueError when |round(r) - r| > 1e-6 r. Pipeline ratios still pass (relative misalignment <= 1.8e-7). linear_combo_plain computes 0.3*ct + ct with error 3.6e-6. Headline CKKS errors are unchanged: N=256 1.564e-6, N=512 1.734e-6.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-3",
+      "claim_attacked": "BN254 R1CS proof check is sound: 'Exact A w o B w = C w (mod p) and exact F_p output match; tamper test included'. Can a malicious prover forge?",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_ca3_r1cs_foreign_witness_cannot_prove_claimed_output and ::test_ca3b_every_aux_wire_is_constrained_exactly_once; benchmark_fhe_zk.r1cs_output_forgery_attack.",
+      "measured_defect_before": "The A/B/C matrices do not depend on the input, and the classifier output was an unconstrained linear combination that no verifier input referenced. An honest witness for patient 2 passed verify() on patient 1's circuit while the prover claimed patient 1's output: forgery ACCEPTED. A truncated witness raised IndexError instead of returning False. The rank-1 structure itself holds: every aux wire appears in exactly one C row with coefficient 1, there are no forward references, wire 0 is checked == 1, and perturbing any aux wire breaks its row (88/88).",
+      "measured_defect_after_fix": "R1CSBuilder.expose_public binds the output with (lc) * 1 = w_pub, and verify(witness, public_values) checks the statement and the witness length. The foreign witness is REJECTED and a +1 claimed output is REJECTED. Constraints go 156/88 to 157/89 (num_mul_constraints still 156/88), saving 43.59% to 43.31%. Remaining scope: this is a witness check, not a SNARK; inputs and model weights are private, with no model commitment.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-4",
+      "claim_attacked": "C99 header compiles cleanly and matches Python 'exactly' (float64), on negative and edge inputs too.",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_ca4_c99_bit_exact_strict_and_checked_entry_points; run_round2_c99_differential (ctypes, 1216 cases: random, negative, +-0, subnormals, 1e154, 1e300, +-inf, NaN; two builds).",
+      "measured_defect_before": "gcc -O2 -std=c99 -Wall -Wextra -Werror -Wpedantic: clean, 0/1216 bit mismatches. Narrowings: (i) -O3 -march=native -ffp-contract=fast gives 369/1216 mismatches (max rel 2.6e-15), and -ffast-math gave 1106/4016 in a pre-fix probe; (ii) there was no domain flag, so eml_cheb7_sigmoid_ps(-10) = 123.6 and P_7(NaN) = NaN silently; (iii) the -Wpedantic claim was not tested.",
+      "measured_defect_after_fix": "-Wpedantic added to the benchmark and tests. #error under __FAST_MATH__ (opt-out macro EML_FHE_ALLOW_FAST_MATH) is verified to reject. New eml_cheb7_sigmoid_checked / eml_medical_risk_infer_checked clamp to the certified domain with status 1 (clamped) or 2 (NaN): P_7 at -10 becomes 0.01895 with status 1. The header documents that bit-exactness requires no FP contraction. Strict build: still 0 mismatches.",
+      "verdict": "SCOPE_NARROWED"
+    },
+    {
+      "id": "CA-5",
+      "claim_attacked": "EML gives a -37.5% multiplicative depth (8 -> 5) and -28.85% log2 Q (312 -> 222 bits) saving.",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_ca5_depth_saving_is_baseline_artifact; new mode 'naive_pow2' (CKKS + R1CS) with P_7 by power-of-two monomials u2, u3=u2*u, u4=u2*u2, u5=u4*u, u7=u4*u3.",
+      "measured_defect_before": "The naive baseline evaluates u^7 by a sequential Horner chain (depth 6). The bilinear kernels are depth 1 in both schedules, so the whole depth / log2 Q saving comes from the baseline's activation schedule, not from EML.",
+      "measured_defect_after_fix": "Measured against the competent baseline at N=256: depth 5 -> 5 (0%), log2 Q 222 -> 222 (0%), ct_mul 155 -> 88 (-43.23%), wall clock 1319 -> 809 ms (1.63x; N=512 1.64x), R1CS 156 -> 89 (-42.95%), with exact F_p output equality. Both comparisons are now reported side by side.",
+      "verdict": "SCOPE_NARROWED"
+    },
+    {
+      "id": "CA-6",
+      "claim_attacked": "hardware_profile.json: EML cuts RNS limbs 24 -> 15 (-38% ciphertext / evk SRAM and bandwidth), bootstrap SRAM 495 -> 297 MB, BN254 MSM/NTT 'nearly 2x'; toy security note 'N >= 8192'.",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_ca6_hardware_profile_provenance_and_withdrawn_claims; build_hardware_profile rewrite computing every number from fhe_zk_report.json.",
+      "measured_defect_before": "Limbs were scaled linearly by the application depth saving, ignoring bootstrapping depth, which does not shrink. The bootstrap keyset was divided by an unexplained factor 8. Security was sized on log2 Q, omitting the special prime P (P > 2^12 Q_L). The 'nearly 2x' MSM claim ignored 53 fixed input wires. No per-number provenance (TRUST_BOUNDARY: evidence first).",
+      "measured_defect_after_fix": "Limbs = 1 + app depth + 14 (assumed bootstrap depth): 23 -> 20 vs Horner (-13.04%) and 20 -> 20 vs competent (0%). Raw keyset 3828 -> 3300 MB vs Horner. Relin-key bytes streamed per inference 15500 -> 8800 MB vs competent: the real EML lever is the key-switch count. log2(PQ) is 636 / 456 bits, so all schedules need N >= 32768 (HE Standard) and the security note is corrected. ZK: NTT domain 256 -> 128 only from power-of-two rounding; MSM witness wires 211 -> 143 (-32.23%). Every section is graded MEASURED / DERIVED / UNCITED_ESTIMATE.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    }
+  ],
+  "hardware_critique": {
+    "ntt_memory_bandwidth": "The ~0.25 OP/byte key-switching intensity and the 3.35 TB/s HBM3E figure are not derived anywhere in the repo, so they are now marked UNCITED_ESTIMATE. EML does not change per-switch intensity. It changes the NUMBER of key-switches (155 -> 88 vs a competent baseline), which scales relin-key traffic per inference at a fixed keyset size.",
+    "sram_bootstrapping_wall": "The wall is set by the bootstrap keyset (raw ~3.3-3.8 GB for relin + 32 rotation keys at N=2^16, dnum=4). Bootstrapping depth dominates the limb count, so EML's application-depth saving moves the keyset by 0% vs a competent baseline. The Round-1 numbers (495 -> 297 MB) came from proportional scaling plus an unexplained /8.",
+    "eoe_optical_costs": "The Round-1 rejection of photonic modular arithmetic stands (8-12 ENOB cannot hold exact residues). The pJ/op and pJ/bit figures are uncited and labelled as such. The Round-1 sub-proposal to run EML U/V/W integer maps optically on CRT residues was dropped for the same ENOB reason. Optical key broadcast attacks evaluation-key bandwidth independently of EML, so it is not evidence for the EML thesis.",
+    "trust_boundary_compliance": "Before: grade-free projections stated as consequences of measured ratios. After: each section carries MEASURED / DERIVED (with the named assumption) / UNCITED_ESTIMATE, and the withdrawn Round-1 claims are recorded in production_bootstrapped_params.round1_claim_withdrawn."
+  },
+  "survived": [
+    "The rank-1 structure of the R1CS: wire 0 = 1 is enforced, each aux wire is defined once, with no forward references and no unconstrained aux wires.",
+    "The CKKS pipeline accuracy within the certified domain: max |dec - Arb P_7| 1.56e-6 (N=256) and 1.73e-6 (N=512); chained depth-8 runs reach level 0 without overflow.",
+    "The C99 header is bit-identical to the Python float64 reference under strict -O2 -std=c99 -Wpedantic on 1216 edge cases.",
+    "ct_mul / R1CS savings from the EML bilinear kernels: 150 -> 83 mults, so 43.23% (CKKS) and 42.95% (R1CS) end to end vs a competent baseline."
+  ],
+  "regression": {
+    "pytest": "21 passed (14 original incl. 2 updated R1CS counts + 7 TestCrossModelAdversarialAudit)",
+    "benchmark": "benchmark_fhe_zk.py re-run clean (~20 s); fhe_zk_report.json, hardware_profile.json and eml_fhe_kernels.h regenerated",
+    "gcc": "gcc -O2 -std=c99 -Wall -Wextra -Werror -Wpedantic clean"
+  }
+}

@@ -22,10 +22,36 @@ generated_hw/verify_kernels
 experiments/exp13_runpod_outputs/
 sweep.log
 experiments/exp8_laws_n7_xy_output.log
-registry.db
 eml-core-rs/target/
 
 # Nested worktrees and the LeftToSolve checkout (~13.5 GB; not part of this repo)
 .worktrees/
 experiments/lefttosolve/
 .cursor/
+
+# Regenerable FPGA/RTL synthesis netlists, CXXRTL binaries, and build logs
+hardware/**/ecp5*.json
+!hardware/**/synth/ecp5_stat.json
+!hardware/**/synth/ecp5_route.json
+hardware/**/ecp5*.config
+hardware/**/eml_lns_ecp5*.json
+hardware/**/fused_lse_ecp5.json
+hardware/**/ensemble_champion/refined/physical/*.json
+hardware/**/ensemble_champion/refined/physical/*.config
+hardware/**/pair.json
+hardware/**/model.cc
+hardware/**/train_bench
+hardware/**/prim_bench
+hardware/**/prim_model.cc
+hardware/**/*.log
+hardware/**/*.vvp
+hardware/**/*.so
+hardware/**/*.o
+hardware/**/*.done
+hardware/**/*.built
+hardware/**/bench_in.txt
+hardware/**/bench_out.txt
+hardware/**/stress_in.txt
+hardware/**/stress_out.txt
+experiments/eml_lm_scaling/results_campaign2_rest/
+experiments/eml_lm_scaling/results_campaign2_small/

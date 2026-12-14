@@ -1,0 +1,803 @@
+{
+  "round": "B2-R2-B",
+  "auditor_agent": "codex-2",
+  "auditor_model_family": "codex",
+  "target_author_family": "claude",
+  "target": "b2_claude_hbm_streamer",
+  "counterarguments": [
+    {
+      "id": "B2-1",
+      "claim_attacked": "Host can run consecutive commands without resetting the channel.",
+      "executable_witness": "test_command_boundaries[restart]",
+      "measured_defect_before": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            1,
+            1,
+            11,
+            0
+          ],
+          [
+            1,
+            0,
+            4096,
+            0
+          ]
+        ]
+      },
+      "measured_defect_after_fix": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            1,
+            1,
+            11,
+            0
+          ],
+          [
+            1,
+            1,
+            11,
+            0
+          ]
+        ]
+      },
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "B2-2",
+      "claim_attacked": "Four-byte-below-page source can safely pass the full-width descriptor interface.",
+      "executable_witness": "test_command_boundaries[invalid]",
+      "measured_defect_before": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "measured_defect_after_fix": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            0,
+            0,
+            5,
+            2
+          ]
+        ]
+      },
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "B2-3",
+      "claim_attacked": "An invalid destination cannot cause either DMA direction to start.",
+      "executable_witness": "test_command_boundaries[invalid_write]",
+      "measured_defect_before": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            1,
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "measured_defect_after_fix": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            0,
+            0,
+            5,
+            2
+          ]
+        ]
+      },
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "B2-4",
+      "claim_attacked": "Unsolicited R/B responses cannot corrupt the drain count or block the next completion.",
+      "executable_witness": "test_command_boundaries[stray]",
+      "measured_defect_before": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            1,
+            1,
+            4096,
+            2
+          ]
+        ]
+      },
+      "measured_defect_after_fix": {
+        "columns": [
+          "AR_requests",
+          "observed_beats",
+          "cycles (4096 = timeout; invalid baseline stops at first AR)",
+          "error_flags"
+        ],
+        "runs": [
+          [
+            1,
+            1,
+            11,
+            10
+          ]
+        ]
+      },
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "B2-5",
+      "claim_attacked": "Page splits, per-ID placement and ping-pong lifetime remain correct with prolonged independent stalls.",
+      "executable_witness": "test_long_stalls_ooo_page_splits",
+      "measured_defect_before": {
+        "pass": 1,
+        "ar_len_zero": 10,
+        "aw_len_zero": 9,
+        "aw_only": 30,
+        "w_only": 2319,
+        "schedule_errors": 0,
+        "ooo": 32,
+        "interleaved": 1770,
+        "max_out": 8,
+        "write_stalls": 18630,
+        "responses": 30,
+        "aw": 30,
+        "cycles": 32949,
+        "bad_words": 0
+      },
+      "measured_defect_after_fix": {
+        "pass": 1,
+        "ar_len_zero": 10,
+        "aw_len_zero": 9,
+        "aw_only": 30,
+        "w_only": 2319,
+        "schedule_errors": 0,
+        "ooo": 32,
+        "interleaved": 1770,
+        "max_out": 8,
+        "write_stalls": 18630,
+        "responses": 30,
+        "aw": 30,
+        "cycles": 32949,
+        "bad_words": 0
+      },
+      "verdict": "SURVIVED_STRESS_TEST"
+    },
+    {
+      "id": "B2-6",
+      "claim_attacked": "An inferred registered output guarantees a register inside every primitive.",
+      "executable_witness": "run_b2.sh native and test_native_registered_xcup_mapping",
+      "measured_defect_before": {
+        "inferred_xcup_URAM288_per_channel": 8,
+        "native_OREG_enabled_in_generic_xcup_mapping": 0
+      },
+      "measured_defect_after_fix": {
+        "explicit_xcup_URAM288": 8,
+        "cells_with_OREG_B_TRUE": 8,
+        "DSP48E2": 0,
+        "generic_inference_available": true,
+        "Vivado_2025_2": "unavailable; verify_vivado_uram.tcl checks inferred placement; -tclargs native checks explicit binding"
+      },
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "B2-7",
+      "claim_attacked": "Dividing single-card training time by eight accounts for distributed updates and transfers.",
+      "executable_witness": "test_per_update_cost (12 batch/model pairs, both deployments)",
+      "measured_defect_before": {
+        "100M": {
+          "network_seconds_per_global_update": 0,
+          "B384_8FPGA_years": 3.305431824958625,
+          "B384_amortized_bytes": 1698124720.4375
+        },
+        "350M": {
+          "network_seconds_per_global_update": 0,
+          "B384_8FPGA_years": 40.071392880822934,
+          "B384_amortized_bytes": 5913368710.59375
+        },
+        "1B": {
+          "network_seconds_per_global_update": 0,
+          "B384_8FPGA_years": 315.9003449381848,
+          "B384_amortized_bytes": 16587311485.0
+        }
+      },
+      "measured_defect_after_fix": {
+        "100M": {
+          "network_seconds_per_global_update": 0.05836137066666667,
+          "B384_8FPGA_years": 3.306140696048428,
+          "B384_amortized_bytes": 1702662064.4375
+        },
+        "350M": {
+          "network_seconds_per_global_update": 0.20423791733333332,
+          "B384_8FPGA_years": 40.07913259193715,
+          "B384_amortized_bytes": 5921843846.59375
+        },
+        "1B": {
+          "network_seconds_per_global_update": 0.58329712,
+          "B384_8FPGA_years": 315.9416281984256,
+          "B384_amortized_bytes": 16601319805.0
+        }
+      },
+      "verdict": "FALSIFIED_AND_FIXED"
+    }
+  ],
+  "baseline_sha256_verified": {
+    "eml_b2_channel.v": "ee35304689aafcdbc00c018a108f2b4865b41925fc2e9ffa1382214b009cc898",
+    "eml_hbm2_pingpong_streamer.v": "5791f8b10e000b234bae83835bd3dadb81368a237e18870075363ae06598df2a"
+  },
+  "reproduced": {
+    "pytest_passed": 30,
+    "cxxrtl_original_suite_runs": 39,
+    "stress": {
+      "pass": 1,
+      "ar_len_zero": 10,
+      "aw_len_zero": 9,
+      "aw_only": 30,
+      "w_only": 2319,
+      "schedule_errors": 0,
+      "ooo": 32,
+      "interleaved": 1770,
+      "max_out": 8,
+      "write_stalls": 18630,
+      "responses": 30,
+      "aw": 30,
+      "cycles": 32949,
+      "bad_words": 0
+    },
+    "mutants": {
+      "rid_ignored": 3,
+      "no4k": 3,
+      "no_fence": 3
+    },
+    "synth": {
+      "streamer_only": {
+        "LUT": 810,
+        "FDRE": 1362,
+        "FF_all": 1362,
+        "CARRY": 144,
+        "LUTRAM": 42,
+        "RAMB18E2": 0,
+        "RAMB36E2": 0,
+        "URAM288": 8,
+        "DSP48E2": 0
+      },
+      "channel_x1": {
+        "LUT": 1781,
+        "FDRE": 2177,
+        "FF_all": 2177,
+        "CARRY": 356,
+        "LUTRAM": 42,
+        "RAMB18E2": 0,
+        "RAMB36E2": 0,
+        "URAM288": 8,
+        "DSP48E2": 0
+      },
+      "channel_x4": {
+        "LUT": 7124,
+        "FDRE": 8708,
+        "FF_all": 8708,
+        "CARRY": 1424,
+        "LUTRAM": 168,
+        "RAMB18E2": 0,
+        "RAMB36E2": 0,
+        "URAM288": 32,
+        "DSP48E2": 0
+      }
+    }
+  },
+  "boundary": "0x0FE0 and 0x1FC0 are 32-byte-aligned. Each long tile spans four 4-KiB boundaries and ends in a one-beat burst. 0x0FFC/0x1FFC are genuinely sub-beat and rejected at descriptor validation. A packed unaligned byte-stream transfer would require lane realignment and partial WSTRB support.",
+  "stress_scope": "350-650-cycle B delay, 521-cycle disjoint AW/W service periods, 6 output tiles and fenced reread. WBUF may safely recycle after its last SRAM read reaches the output pipeline. Durability waits for B at the fence. CXXRTL sampled a single channel; x4 replication was synthesized.",
+  "arithmetic": "Full-width reset-free 4096x64 arrays partitioned into 64-bit columns, registered read output, write-only port A in behavioral RTL. SystemVerilog frontend parsed both files; arithmetic operator scan excludes comments, sensitivity list and attribute delimiters.",
+  "roofline": {
+    "100M": {
+      "B_24": {
+        "f2.6xlarge": {
+          "years": 26.449069125912946,
+          "fits": true,
+          "local_update": {
+            "seconds": 218803.36799622656,
+            "pass_seconds": 218803.1839961088,
+            "optimizer_seconds": 0.18400011776,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 36583654188288.0,
+            "optimizer_bytes": 3600002304,
+            "pass_bytes": 36580054185984.0,
+            "gates": 8205119399854080.0,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 3.306140696048428,
+          "fits": true,
+          "local_update": {
+            "seconds": 27350.479360898982,
+            "pass_seconds": 27350.397999513596,
+            "optimizer_seconds": 0.02300001472,
+            "ring_seconds": 0.05836137066666667,
+            "ring_sent_bytes_per_rank": 700000448,
+            "ring_received_bytes_per_rank": 700000448,
+            "hbm_bytes_critical_rank": 4575124961152.0,
+            "optimizer_bytes": 800000512,
+            "pass_bytes": 4572924959744.0,
+            "gates": 1025639924981760.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_96": {
+        "f2.6xlarge": {
+          "years": 26.449069125912946,
+          "fits": true,
+          "local_update": {
+            "seconds": 218803.36799622656,
+            "pass_seconds": 218803.1839961088,
+            "optimizer_seconds": 0.18400011776,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 9177383986432.0,
+            "optimizer_bytes": 3600002304,
+            "pass_bytes": 9173783984128.0,
+            "gates": 8205119399854080.0,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 3.306140696048428,
+          "fits": true,
+          "local_update": {
+            "seconds": 27350.479360898986,
+            "pass_seconds": 27350.3979995136,
+            "optimizer_seconds": 0.02300001472,
+            "ring_seconds": 0.05836137066666667,
+            "ring_sent_bytes_per_rank": 700000448,
+            "ring_received_bytes_per_rank": 700000448,
+            "hbm_bytes_critical_rank": 1149341185920.0,
+            "optimizer_bytes": 800000512,
+            "pass_bytes": 1147141184512.0,
+            "gates": 1025639924981760.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_384": {
+        "f2.6xlarge": {
+          "years": 26.44906912591294,
+          "fits": true,
+          "local_update": {
+            "seconds": 218803.36799622653,
+            "pass_seconds": 218803.18399610877,
+            "optimizer_seconds": 0.18400011776,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 2325816435968.0,
+            "optimizer_bytes": 3600002304,
+            "pass_bytes": 2322216433664.0,
+            "gates": 8205119399854080.0,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 3.306140696048428,
+          "fits": true,
+          "local_update": {
+            "seconds": 27350.479360898986,
+            "pass_seconds": 27350.3979995136,
+            "optimizer_seconds": 0.02300001472,
+            "ring_seconds": 0.05836137066666667,
+            "ring_sent_bytes_per_rank": 700000448,
+            "ring_received_bytes_per_rank": 700000448,
+            "hbm_bytes_critical_rank": 292895242112.0,
+            "optimizer_bytes": 800000512,
+            "pass_bytes": 290695240704.0,
+            "gates": 1025639924981760.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_1536": {
+        "f2.6xlarge": {
+          "years": 26.449069125912946,
+          "fits": true,
+          "local_update": {
+            "seconds": 218803.36799622656,
+            "pass_seconds": 218803.1839961088,
+            "optimizer_seconds": 0.18400011776,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 662536611072.0,
+            "optimizer_bytes": 3600002304,
+            "pass_bytes": 658936608768.0,
+            "gates": 8205119399854080.0,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 3.306140696048428,
+          "fits": true,
+          "local_update": {
+            "seconds": 27350.479360898986,
+            "pass_seconds": 27350.3979995136,
+            "optimizer_seconds": 0.02300001472,
+            "ring_seconds": 0.05836137066666667,
+            "ring_sent_bytes_per_rank": 700000448,
+            "ring_received_bytes_per_rank": 700000448,
+            "hbm_bytes_critical_rank": 84967077760.0,
+            "optimizer_bytes": 800000512,
+            "pass_bytes": 82767076352.0,
+            "gates": 1025639924981760.0,
+            "local_tokens": 65536
+          }
+        }
+      }
+    },
+    "350M": {
+      "B_24": {
+        "f2.6xlarge": {
+          "years": 320.6323692767333,
+          "fits": true,
+          "local_update": {
+            "seconds": 757689.4106777575,
+            "pass_seconds": 757688.7665413325,
+            "optimizer_seconds": 0.64413642496,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 127440036103296.0,
+            "optimizer_bytes": 12602669184,
+            "pass_bytes": 127427433434112.0,
+            "gates": 2.841332874529997e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 40.07913259193715,
+          "fits": true,
+          "local_update": {
+            "seconds": 94711.38057263702,
+            "pass_seconds": 94711.09581766656,
+            "optimizer_seconds": 0.08051705312,
+            "ring_seconds": 0.20423791733333332,
+            "ring_sent_bytes_per_rank": 2450519008,
+            "ring_received_bytes_per_rank": 2450519008,
+            "hbm_bytes_critical_rank": 15937587730112.0,
+            "optimizer_bytes": 2800593152,
+            "pass_bytes": 15929886098944.0,
+            "gates": 3551666093162496.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_96": {
+        "f2.6xlarge": {
+          "years": 320.6323692767333,
+          "fits": true,
+          "local_update": {
+            "seconds": 757689.4106777575,
+            "pass_seconds": 757688.7665413325,
+            "optimizer_seconds": 0.64413642496,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 31959347954816.0,
+            "optimizer_bytes": 12602669184,
+            "pass_bytes": 31946745285632.0,
+            "gates": 2.841332874529997e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 40.07913259193715,
+          "fits": true,
+          "local_update": {
+            "seconds": 94711.38057263702,
+            "pass_seconds": 94711.09581766656,
+            "optimizer_seconds": 0.08051705312,
+            "ring_seconds": 0.20423791733333332,
+            "ring_sent_bytes_per_rank": 2450519008,
+            "ring_received_bytes_per_rank": 2450519008,
+            "hbm_bytes_critical_rank": 4002501711552.0,
+            "optimizer_bytes": 2800593152,
+            "pass_bytes": 3994800080384.0,
+            "gates": 3551666093162496.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_384": {
+        "f2.6xlarge": {
+          "years": 320.6323692767333,
+          "fits": true,
+          "local_update": {
+            "seconds": 757689.4106777575,
+            "pass_seconds": 757688.7665413325,
+            "optimizer_seconds": 0.64413642496,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 8089175917696.0,
+            "optimizer_bytes": 12602669184,
+            "pass_bytes": 8076573248512.0,
+            "gates": 2.841332874529997e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 40.07913259193715,
+          "fits": true,
+          "local_update": {
+            "seconds": 94711.38057263702,
+            "pass_seconds": 94711.09581766656,
+            "optimizer_seconds": 0.08051705312,
+            "ring_seconds": 0.20423791733333332,
+            "ring_sent_bytes_per_rank": 2450519008,
+            "ring_received_bytes_per_rank": 2450519008,
+            "hbm_bytes_critical_rank": 1018730206912.0,
+            "optimizer_bytes": 2800593152,
+            "pass_bytes": 1011028575744.0,
+            "gates": 3551666093162496.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_1536": {
+        "f2.6xlarge": {
+          "years": 320.6323692767333,
+          "fits": true,
+          "local_update": {
+            "seconds": 757689.4106777575,
+            "pass_seconds": 757688.7665413325,
+            "optimizer_seconds": 0.64413642496,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 2276100736128.0,
+            "optimizer_bytes": 12602669184,
+            "pass_bytes": 2263498066944.0,
+            "gates": 2.841332874529997e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 40.07913259193715,
+          "fits": true,
+          "local_update": {
+            "seconds": 94711.38057263702,
+            "pass_seconds": 94711.09581766656,
+            "optimizer_seconds": 0.08051705312,
+            "ring_seconds": 0.20423791733333332,
+            "ring_sent_bytes_per_rank": 2450519008,
+            "ring_received_bytes_per_rank": 2450519008,
+            "hbm_bytes_critical_rank": 292039186112.0,
+            "optimizer_bytes": 2800593152,
+            "pass_bytes": 284337554944.0,
+            "gates": 3551666093162496.0,
+            "local_tokens": 65536
+          }
+        }
+      }
+    },
+    "1B": {
+      "B_24": {
+        "f2.6xlarge": {
+          "years": 2527.5273854368106,
+          "fits": false,
+          "local_update": {
+            "seconds": 2091161.4712270845,
+            "pass_seconds": 2091159.6314296317,
+            "optimizer_seconds": 1.8397974528,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 358911143997440.0,
+            "optimizer_bytes": 35996037120,
+            "pass_bytes": 358875147960320.0,
+            "gates": 7.84184861786112e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 315.9416281984256,
+          "fits": true,
+          "local_update": {
+            "seconds": 261395.7672005056,
+            "pass_seconds": 261394.953928704,
+            "optimizer_seconds": 0.2299746816,
+            "ring_seconds": 0.58329712,
+            "ring_sent_bytes_per_rank": 6999229440,
+            "ring_received_bytes_per_rank": 6999229440,
+            "hbm_bytes_critical_rank": 44885495490560.0,
+            "optimizer_bytes": 7999119360,
+            "pass_bytes": 44863497912320.0,
+            "gates": 9802310772326400.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_96": {
+        "f2.6xlarge": {
+          "years": 2527.5273854368106,
+          "fits": false,
+          "local_update": {
+            "seconds": 2091161.4712270845,
+            "pass_seconds": 2091159.6314296317,
+            "optimizer_seconds": 1.8397974528,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 89924053135360.0,
+            "optimizer_bytes": 35996037120,
+            "pass_bytes": 89888057098240.0,
+            "gates": 7.84184861786112e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 315.9416281984256,
+          "fits": true,
+          "local_update": {
+            "seconds": 261395.7672005056,
+            "pass_seconds": 261394.953928704,
+            "optimizer_seconds": 0.2299746816,
+            "ring_seconds": 0.58329712,
+            "ring_sent_bytes_per_rank": 6999229440,
+            "ring_received_bytes_per_rank": 6999229440,
+            "hbm_bytes_critical_rank": 11262109132800.0,
+            "optimizer_bytes": 7999119360,
+            "pass_bytes": 11240111554560.0,
+            "gates": 9802310772326400.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_384": {
+        "f2.6xlarge": {
+          "years": 2527.527385436811,
+          "fits": false,
+          "local_update": {
+            "seconds": 2091161.4712270848,
+            "pass_seconds": 2091159.631429632,
+            "optimizer_seconds": 1.8397974528,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 22677280419840.0,
+            "optimizer_bytes": 35996037120,
+            "pass_bytes": 22641284382720.0,
+            "gates": 7.84184861786112e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 315.9416281984256,
+          "fits": true,
+          "local_update": {
+            "seconds": 261395.76720050556,
+            "pass_seconds": 261394.95392870397,
+            "optimizer_seconds": 0.2299746816,
+            "ring_seconds": 0.58329712,
+            "ring_sent_bytes_per_rank": 6999229440,
+            "ring_received_bytes_per_rank": 6999229440,
+            "hbm_bytes_critical_rank": 2856262543360.0,
+            "optimizer_bytes": 7999119360,
+            "pass_bytes": 2834264965120.0,
+            "gates": 9802310772326400.0,
+            "local_tokens": 65536
+          }
+        }
+      },
+      "B_1536": {
+        "f2.6xlarge": {
+          "years": 2527.527385436811,
+          "fits": false,
+          "local_update": {
+            "seconds": 2091161.4712270848,
+            "pass_seconds": 2091159.631429632,
+            "optimizer_seconds": 1.8397974528,
+            "ring_seconds": 0.0,
+            "ring_sent_bytes_per_rank": 0,
+            "ring_received_bytes_per_rank": 0,
+            "hbm_bytes_critical_rank": 6151638773760.0,
+            "optimizer_bytes": 35996037120,
+            "pass_bytes": 6115642736640.0,
+            "gates": 7.84184861786112e+16,
+            "local_tokens": 524288
+          }
+        },
+        "f2.48xlarge": {
+          "years": 315.9416281984256,
+          "fits": true,
+          "local_update": {
+            "seconds": 261395.76720050556,
+            "pass_seconds": 261394.95392870397,
+            "optimizer_seconds": 0.2299746816,
+            "ring_seconds": 0.58329712,
+            "ring_sent_bytes_per_rank": 6999229440,
+            "ring_received_bytes_per_rank": 6999229440,
+            "hbm_bytes_critical_rank": 790452480000.0,
+            "optimizer_bytes": 7999119360,
+            "pass_bytes": 768454901760.0,
+            "gates": 9802310772326400.0,
+            "local_tokens": 65536
+          }
+        }
+      }
+    }
+  },
+  "roofline_assumptions": {
+    "hbm_peak_Bps": 460000000000.0,
+    "hbm_efficiency": 0.8,
+    "hbm_capacity_bytes": 17179869184,
+    "clock_Hz": 250000000.0,
+    "seq_len": 512,
+    "tokens_per_optimizer_step": 524288,
+    "tokens_per_param": 20,
+    "backward_factor": 2.0,
+    "price_usd_per_h": {
+      "aws_aggregator_us_east_1": 1.98,
+      "prompt_figure": 1.65
+    },
+    "bytes_per_pass": "16 N_total (dense weights fwd + bwd, gradient read + write, fp32) + 8 d L B (checkpoint write + read) + 16 T d L ceil(B/T) (K and V re-read fwd + bwd)",
+    "bytes_optimizer": "36 N per optimizer step, amortised over its micro-batches",
+    "eight_fpga": "ZeRO-1 reduce-scatter plus all-gather, the same payload as a gradient ring all-reduce. No collective/optimizer overlap."
+  },
+  "roofline_interpretation": "At 150 lanes and 250 MHz all three strict pass models are compute-bound on tested B. For a hypothetical fused term unit using one 14.4 GB/s pseudo-channel at 80% efficiency, all three models switch from HBM-bound to compute-bound at B=18. Use reviewed_roofline.json for all lane cases. These are projections; startup, PCIe congestion, B1 integration, shell reservation, real HBM turnaround and timing closure were not measured.",
+  "collective": "Critical-rank bytes sent = bytes received = 2(P-1)*4*ceil(N/P). Effective link 12e9 bytes/s plus 2 us per phase, no inter-phase overlap; use reduce-scatter gradients and all-gather updated weights. Per-rank HBM DMA read/write traffic is accounted separately from compute-pass traffic.",
+  "limitations": [
+    "Vivado 2025.2 is absent locally. The Vivado sign-off script was supplied but was not executed. The xcup native binding passed a post-synthesis check for eight cells with OREG_B=TRUE.",
+    "No VU47P board transfer, PCIe throughput or physical timing measurement was made.",
+    "The dense streaming schedule and per-parameter optimizer cycle count are explicit modeling assumptions. 1B with a working copy exceeds one card's capacity."
+  ],
+  "sources": [
+    "https://docs.amd.com/r/2025.2-English/ug901-vivado-synthesis/Differences-between-UltraRAM-and-Block-RAM",
+    "https://aws.amazon.com/ec2/instance-types/f2/"
+  ]
+}

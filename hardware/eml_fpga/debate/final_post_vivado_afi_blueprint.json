@@ -1,0 +1,27 @@
+{
+  "title": "Post-Vivado 2025.2 XCVU47P 3-Agent Consensus & Physical AWS f2.6xlarge AFI Blueprint",
+  "timestamp_local": "2026-12-14T14:38:00+05:30",
+  "aws_vivado_campaign": {
+    "instance_id": "i-05cbef2d3b9552879",
+    "instance_type": "r7i.2xlarge",
+    "final_state": "terminated",
+    "remaining_active_instances": 0,
+    "accrued_spend_usd": 0.4368,
+    "f2_6xlarge_quota_L_74FC7D96_request_id": "68835efbbd1f493cace66a4314507701hUE14FCq",
+    "f2_6xlarge_quota_status": "CASE_OPENED"
+  },
+  "empirical_xcvu47p_postroute_summary": {
+    "xsim_axi4_lite_jepa_dim4": {"status": "PASS", "cycles": 4488, "gate0_trap": 0, "out0_abs_err_vs_fp64": 5.162e-05},
+    "claude_lns_1c": {"dsp48e2": 0, "fmax_mhz": 307.598, "wns_ns": 0.749, "whs_ns": 0.015, "hold_fails": 0, "luts": 4877, "eq_ramb18": 92, "vectorless_dyn_w": 0.431},
+    "champion_n4": {"dsp48e2": 0, "fmax_mhz": 257.599, "wns_ns": 0.118, "whs_ns": -0.022, "hold_fails": 9, "luts": 6999, "luts_per_lane": 1749.75, "eq_ramb18": 148, "vectorless_dyn_w": 0.757},
+    "champion_n16": {"dsp48e2": 0, "fmax_mhz": 237.982, "wns_ns": -0.202, "whs_ns": -0.022, "hold_fails": 9, "luts": 27086, "luts_per_lane": 1692.88, "eq_ramb18": 508, "vectorless_dyn_w": 2.961},
+    "axi_neon_n16": {"dsp48e2": 0, "fmax_mhz": 159.566, "wns_ns": -2.267, "whs_ns": 0.019, "hold_fails": 0, "luts": 26987, "luts_per_lane": 1686.69, "eq_ramb18": 146, "vectorless_dyn_w": 0.901}
+  },
+  "consensus_afi_rtl_checklist_before_f2_flash": [
+    "E1 (Hold Closure): Map host-loaded prog[0:18345] to 5 URAM288 per cluster (or cascade_height=1) to eliminate all 9 prog_reg_bram_12->13/CASDINB (-0.022 ns) hold violations.",
+    "E2 (3x Lane Capacity via URAM288): Recode slotbank Port A as NO_CHANGE (`if (we) mem[addr] <= wd; else qa <= mem[addr];`) with `(* ram_style = \"ultra\" *)`, moving 16 eq-RAMB18/lane into 2 URAM288/lane (lifting 3-SLR F2 capacity from 105 lanes to 226 lanes, or 318 lanes with dual-port log/exp ROM sharing = 56.5 to 79.5 G-EML/s at 250 MHz).",
+    "E3/E4 (Odd-Parity Setup Closure >= 250 MHz): Either apply latency-neutral Radix-4 Booth recoding in er0->er1 / lr0->lr1 (13 -> 7 partial sums, saving ~0.4-0.6 ns), OR add +2 pipeline registers (keeping read-to-write distance odd: 15 -> 17 edges) with NCTX = 18..24 (<= 4,032 words/bank, still 1 URAM288/bank).",
+    "E5 (3-SLR Zero-Crossing Isolation): Replicate self-contained 16-lane clusters inside SLR0, SLR1, and SLR2 with registered Laguna SLL slices only on host AXI/PCIS DMA control/data.",
+    "E6/E7 (Trap-Free 45-bit RTX Lane + Safety Replay FIFO): Offer binary32 (318 lanes, 79.5 G-EML/s) for JEPA/Transformer and 45-bit `1s+8e+36m` (native in 72-bit URAM288, 181-232 lanes = 45.3-58.0 G-EML/s trap-free, 15-19x faster than RTX 4090 fp64) for 3D RTX / GR-Syzygy, backed by a per-cluster Gate-0 Replay FIFO."
+  ]
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eml-translinear-analog"
+version = "0.1.0"
+description = "EML DAG to translinear SPICE compiler with a nonlinear MNA Newton-Raphson device solver"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "python-flint", "mpmath", "sympy"]
+
+[tool.setuptools]
+py-modules = ["translinear_compiler", "mna_engine", "benchmark_translinear"]

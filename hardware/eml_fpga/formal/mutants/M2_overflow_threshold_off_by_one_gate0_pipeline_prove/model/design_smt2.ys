@@ -1,0 +1,8 @@
+# running in M2_overflow_threshold_off_by_one_gate0_pipeline_prove/model/
+read_rtlil design_prep.il
+hierarchy -smtcheck
+delete */t:$print
+formalff -assume
+dffunmap
+stat
+write_smt2 -wires design_smt2.smt2

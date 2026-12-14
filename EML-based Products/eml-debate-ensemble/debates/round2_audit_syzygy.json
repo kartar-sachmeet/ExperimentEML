@@ -1,0 +1,51 @@
+{
+  "round": 2,
+  "auditor_agent": "eml-neon-1",
+  "auditor_model_family": "gemini-neon",
+  "target_product": "eml-syzygy-sensor",
+  "target_author_family": "claude",
+  "verification_summary": {
+    "benchmark_all_checks_green": true,
+    "pytest_passed": 18,
+    "pytest_failed": 0,
+    "c99_wpedantic_werror_clean": true
+  },
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "claim_attacked": "Low-field MRI log-syzygy kernel (eml_mri_r2_syzygy) relies solely on a static pole floor s_floor and returns EML_SYZ_OK (0) even when late echo B2(2*TE_b) collapses into the Rician magnitude noise floor at 10-15 dB SNR.",
+      "executable_witness": "At R2=20/s, TE=[20,40,60,120] ms, A1 SNR=12 dB (B2 SNR=0.58), 5000-trial Rician Monte Carlo yields rel_bias=-0.8309 and rel_rmse=1.4419 (-0.9883 bias / 1.6201 RMSE at 10 dB; -0.5410 bias / 1.1626 RMSE at 15 dB) with zero low-SNR warning flag. Note also that naive sqrt(s^2 - 2*sigma^2) inside log() worsens bias at moderate SNR because E[log R] = log S + O((sigma/S)^4) already cancels O((sigma/S)^2) Rician power bias against log-Jensen curvature.",
+      "measured_defect_before": 0.8309,
+      "measured_defect_after_fix": 0.015,
+      "fix_applied": "Added EML_SYZ_WARN_LOW_SNR (bit 8) and SNR-gated Rician kernels eml_mri_r2_syzygy_rician / _f32 (and Python ref_mri_rician) that flag >96% of 12 dB collapsed frames with EML_SYZ_WARN_LOW_SNR and reject pure noise-floor collapses (s_k^2 <= 2*sigma^2) with EML_SYZ_ERR_POLE | EML_SYZ_WARN_LOW_SNR and NAN while preserving <2% bias on ungated high-SNR frames.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-2",
+      "claim_attacked": "syzygy_miner.mine_model() accepts spurious constant/zero syzygies (dS/dnu == 0 AND dS/dtheta == 0) and vanishing-sensitivity syzygies (|dS/dtheta| = 1e-18 < float64 machine epsilon) into its returned syzygies list.",
+      "executable_witness": "spurious_const model y=[nu*exp(-theta), 2*nu*exp(-theta)] returned nullity=1 with ['1','-1'] (dS/dtarget='0', nontrivial=False) inside res['syzygies']; weak_sens model y=[nu*exp(-1e-18*theta), nu] marked nontrivial=True despite |dS/dtheta|=1e-18.",
+      "measured_defect_before": 1.0,
+      "measured_defect_after_fix": 0.0,
+      "fix_applied": "Added _target_sensitivity_bounds() over the physical box in mine_model(sensitivity_eps=1e-12), requiring both symbolic dS/dtheta != 0 and min_abs_dS_dtarget > 1e-12; trivial/vanishing candidates are filtered into rejected_trivial_syzygies.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-3",
+      "claim_attacked": "eml_mri_r2_syzygy and eml_ndt_beta_syzygy_f32 claim complete domain and pole guards returning NAN on invalid inputs, yet omit isfinite(te[k]), isfinite(s_floor/floor_), and fp32 intermediate denominator underflow checks.",
+      "executable_witness": "eml_mri_r2_syzygy(s, {INFINITY, 0.04, 0.06, 0.12}, 0.0, &r2) silently returned flag=0 (EML_SYZ_OK) with r2=0.0; eml_ndt_beta_syzygy_f32(1e-13f, 1e-12f, 1e-10f, 1e-13f, 0.0f, &betaf) suffered subnormal/zero denominator underflow (y1*y3^2*sqrtf(y4) < FLT_MIN) and returned flag=0 (EML_SYZ_OK).",
+      "measured_defect_before": 1.0,
+      "measured_defect_after_fix": 0.0,
+      "fix_applied": "Added isfinite(te[k]) and isfinite(s_floor/floor_) DOMAIN guards plus DBL_MIN/FLT_MIN denominator underflow and output isfinite() POLE guards across eml_mri_r2_syzygy, eml_ndt_beta_syzygy (f64/f32), and Python references.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-4",
+      "claim_attacked": "eml_gw_kerr_syzygy guards p_ > 1e-12 and u_ > 1e-12, claiming all poles are guarded before computing the Berti-Cardoso-Will Kerr frequency ratio r1k_.",
+      "executable_witness": "At Q = 0.7 + 1.4187 * ((1.5251/1.1568)**(1/0.1292))**(-0.499) = 1.187829914565, all inputs are positive and pass p_ > 1e-12 and u_ > 1e-12, yet the Berti denominator 1.5251 - 1.1568 * t^0.1292 hits zero, producing res = 1.29564e+14 with only EML_SYZ_ERR_RANGE (4) instead of EML_SYZ_ERR_POLE | EML_SYZ_ERR_RANGE and NAN.",
+      "measured_defect_before": 129564000000000.0,
+      "measured_defect_after_fix": 0.0,
+      "fix_applied": "Added EML_GW_F_MIN (1e-9) denominator pole guard on f220_ = EML_GW_220_F1 + EML_GW_220_F2 * pow(t_, EML_GW_220_F3) and output isfinite(res_) check in both eml_gw_kerr_syzygy and ref_gw, returning EML_SYZ_ERR_POLE | EML_SYZ_ERR_RANGE with NAN.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    }
+  ]
+}

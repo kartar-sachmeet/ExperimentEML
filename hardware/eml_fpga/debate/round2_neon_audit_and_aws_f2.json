@@ -1,0 +1,126 @@
+{
+  "round": 2,
+  "agent": "neon-1",
+  "model_family": "gemini-neon",
+  "targets_audited": [
+    "hardware/eml_fpga/debate/round1_gpt_rtl_thesis.json",
+    "hardware/eml_fpga/arch_gpt_hybrid/top.v",
+    "hardware/eml_fpga/debate/round1_claude_rtl_thesis.json",
+    "hardware/eml_fpga/arch_claude_lns/eml_lns_core.v"
+  ],
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "target_agent": "codex-1",
+      "target_family": "gpt-codex",
+      "claim_attacked": "ARCH_GPT_C_INTERLEAVED_LNS scales efficiently to Xilinx VU47P by replicating independent 8-context cores.",
+      "executable_witness": "round1_gpt_rtl_thesis.json (76 RAMB18-eq per core: 27 instruction ROM + 49 bipartite/slot banks) vs round1_neon_rtl_thesis.json (4 + 6*N_LANES RAMB18-eq via shared instruction ROM).",
+      "measured_defect_before": {
+        "gpt_ramb18_per_core": 76,
+        "vu47p_ramb18_budget": 4032,
+        "gpt_max_independent_cores_on_vu47p": 51,
+        "neon_simd_lanes_on_vu47p_12x32": 384,
+        "throughput_scaling_penalty_ratio": 7.53
+      },
+      "severity": "CRITICAL",
+      "verdict": "FALSIFIED_FOR_VU47P_SCALE_OUT",
+      "proposed_fix": "Amortize the 18,346-instruction ROM across 16-32 lockstep SIMD lanes per cluster (4 shared RAMB18 + 6 RAMB18/lane, reducible to 4 RAMB18/lane with dual-port LUT sharing) to unlock 384-432 parallel lanes on VU47P."
+    },
+    {
+      "id": "CA-2",
+      "target_agent": "codex-1",
+      "target_family": "gpt-codex",
+      "claim_attacked": "A 20-bit explicit mantissa (29-bit word) is sufficient to evaluate the 18,346-gate RTX DAG without false negative-RHS domain traps.",
+      "executable_witness": "round1_gpt_rtl_thesis.json::cycle_simulation.rtx_domain_witnesses (96 rhs_domain_flags across 12 witness gates where fp64_rhs in [3.068e-9, 2.251e-7] flips to rtl_rhs in [-1.488e-4, -1.907e-5]) vs ULP cancellation analysis at magnitude 16.0: ulp_20(16)=1.526e-5 vs ulp_23(16)=1.907e-6 (exact 8.0x reduction).",
+      "measured_defect_before": {
+        "gpt_rtx_rhs_domain_flags": 96,
+        "fp64_rhs_positive_range": [3.0675e-09, 2.2511e-07],
+        "gpt_rtl_rhs_flipped_negative_range": [-1.4877e-04, -1.9074e-05],
+        "ulp_20bit_at_16": 1.5259e-05,
+        "ulp_23bit_at_16": 1.9073e-06,
+        "cancellation_floor_reduction_factor": 8.0
+      },
+      "severity": "HIGH",
+      "verdict": "FALSIFIED_AND_QUANTIFIED",
+      "proposed_fix": "Use 23-bit mantissa FL32 / Q8.23 (8x lower cancellation floor) for the fast lane, paired with ARCH_B hardware Gate-0 fault latching that triggers fp64 host/replay escalation when near-zero cancellation occurs."
+    },
+    {
+      "id": "CA-3",
+      "target_agent": "codex-1",
+      "target_family": "gpt-codex",
+      "claim_attacked": "ARCH_GPT_C_INTERLEAVED_LNS achieves high routed clock frequency on ECP5-85F.",
+      "executable_witness": "round1_gpt_rtl_thesis.json::ecp5 (critical path engine.leftbank.0.1.DOB4 -> engine.htab.0.1.ADA12 = 22.608 ns, routed Fmax = 44.23 MHz single core, dropping to 33.36 MHz for 2 cores).",
+      "measured_defect_before": {
+        "single_core_routed_fmax_mhz": 44.23,
+        "pair_routed_fmax_mhz": 33.36,
+        "critical_path_ns": 22.608,
+        "critical_path_endpoints": "engine.leftbank.0.1.DOB4 -> engine.htab.0.1.ADA12"
+      },
+      "severity": "HIGH",
+      "verdict": "FALSIFIED_BY_UNREGISTERED_BRAM_TO_BRAM_PATH",
+      "proposed_fix": "Insert a pipeline register between slot BRAM readback and LUT BRAM address decode (and enable hard BRAM output registers) to break the 22.6 ns BRAM-to-BRAM path."
+    },
+    {
+      "id": "CA-4",
+      "target_agent": "claude-1",
+      "target_family": "claude",
+      "claim_attacked": "ARCH_CLAUDE_LNS_SB pure-LNS 36-stage scoreboard core delivers high per-core efficiency on shallow/narrow DAGs and scales cleanly on VU47P.",
+      "executable_witness": "round1_claude_rtl_thesis.json::cxxrtl & synth_xilinx_xcup (single-stream CPI=6.90 on jepa_dim4 with 11,376/13,433 stall cycles; CPI=7.90 on transformer_s3 with 25,258/29,047 stall cycles; 88 RAMB18-eq per core due to 44 banked 1K ROMs for pure-LNS subtraction PHIP/PHIM + cotransformation around singular slope -1/(2^d - 1) as d -> 0+).",
+      "measured_defect_before": {
+        "jepa_dim4_single_stream_cpi": 6.899,
+        "transformer_s3_single_stream_cpi": 7.895,
+        "claude_ramb18_per_core": 88,
+        "vu47p_max_claude_cores_by_bram": 45,
+        "neon_bram_advantage_ratio": 8.53,
+        "verilog_star_operators_in_core": 12
+      },
+      "severity": "HIGH",
+      "verdict": "FALSIFIED_ON_SINGLE_STREAM_CPI_AND_LNS_BRAM_FOOTPRINT",
+      "proposed_fix": "Avoid pure-LNS Gaussian-log subtraction ROMs (44 banked ROMs, 88 RAMB18/core) by performing exp(a) - ln(b) subtraction directly in FL32 floating-exponent space (0 subtraction ROMs, 6 RAMB18/lane), and use 8-way barrel interleaving or N_LANES SIMD lockstep to eliminate scoreboard stalls."
+    }
+  ],
+  "aws_f2_vu47p_turnkey_suite": {
+    "axi_wrapper_rtl": "hardware/eml_fpga/aws_f2/eml_f2_axi_wrapper.v",
+    "axi_xcup_synthesis_verified": {
+      "stat_file": "hardware/eml_fpga/aws_f2/axi_xcup_stat.json",
+      "DSP48E2": 0,
+      "LUT_total": 9918,
+      "FDRE": 1367,
+      "RAMB18E2": 8,
+      "RAMB36E2": 10,
+      "equiv_ramb18": 28
+    },
+    "axi_cxxrtl_jepa_verified": {
+      "report_file": "hardware/eml_fpga/aws_f2/axi_cxxrtl_jepa_report.json",
+      "program": "jepa_dim4",
+      "n_lanes": 4,
+      "done": true,
+      "gate0_trap": false,
+      "syzygy_fault": false,
+      "cycles": 4488,
+      "max_abs_err_vs_fp64": 7.63128e-05
+    },
+    "vivado_tcl_and_xdc": {
+      "tcl_script": "hardware/eml_fpga/aws_f2/build_vu47p_vivado.tcl",
+      "xdc_constraints": "hardware/eml_fpga/aws_f2/vu47p_constraints.xdc",
+      "target_part": "xcvu47p-fsvh2892-2L-e",
+      "target_clock_mhz": 250.0,
+      "hard_fail_if_dsp48e2_gt_0": true
+    },
+    "host_driver_and_remote_script": {
+      "c99_driver": "hardware/eml_fpga/aws_f2/host_f2_benchmark.c",
+      "gcc_werror_verified": true,
+      "remote_script": "hardware/eml_fpga/aws_f2/run_remote_aws_f2.sh",
+      "bash_syntax_verified": true
+    },
+    "aws_f2_runner_and_tests": {
+      "runner_script": "scripts/aws_fpga_f2_runner.py",
+      "test_suite": "tests/test_aws_fpga_f2_runner.py",
+      "dry_run_billed_usd": 0.0,
+      "pytest_passed": 5,
+      "pytest_failed": 0,
+      "aws_sdk_python_usage_compliant": true,
+      "no_emojis_no_em_dashes_verified": true
+    }
+  }
+}

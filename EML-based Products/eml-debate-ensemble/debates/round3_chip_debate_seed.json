@@ -1,0 +1,107 @@
+{
+  "round": 3,
+  "debate_topic": "Optimal EML Hardware Substrate Architecture (Seed Multi-Substrate Comparison)",
+  "architectures": [
+    {
+      "proposal_id": "proposal_A_subthreshold_translinear",
+      "name": "Proposal A: Subthreshold Analog Translinear CMOS",
+      "model_family": "claude",
+      "architecture_family": "analog-translinear",
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "metrics": {
+        "enob_min": 5.0,
+        "enob_max": 9.0,
+        "latency_ns": 12.0,
+        "energy_pJ_per_op": 0.45,
+        "power_mW": 0.8,
+        "dynamic_range_dB": 66.0,
+        "area_mm2": 0.35,
+        "cascade_depth_max": 4,
+        "thermal_drift_enob_per_K": 0.06,
+        "cascade_enob_loss_per_stage": 0.55,
+        "adc_conversion_pJ": 4.5,
+        "adc_latency_ns": 6.0
+      }
+    },
+    {
+      "proposal_id": "proposal_B_digital_fp64_arb_asic",
+      "name": "Proposal B: Pure Digital FP64 + Arb Interval ASIC",
+      "model_family": "codex",
+      "architecture_family": "digital-fp64-arb",
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "metrics": {
+        "enob_min": 24.0,
+        "enob_max": 53.0,
+        "latency_ns": 42.0,
+        "energy_pJ_per_op": 24.0,
+        "power_mW": 115.0,
+        "dynamic_range_dB": 300.0,
+        "area_mm2": 6.4,
+        "cascade_depth_max": 64,
+        "thermal_drift_enob_per_K": 0.0,
+        "cascade_enob_loss_per_stage": 0.0,
+        "adc_conversion_pJ": 0.0,
+        "adc_latency_ns": 0.0
+      }
+    },
+    {
+      "proposal_id": "proposal_C_sram_lut_chebyshev",
+      "name": "Proposal C: SRAM-LUT + Piecewise Chebyshev Digital Accelerator",
+      "model_family": "claude",
+      "architecture_family": "digital-lut-chebyshev",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK",
+      "metrics": {
+        "enob_min": 10.0,
+        "enob_max": 23.0,
+        "latency_ns": 14.0,
+        "energy_pJ_per_op": 6.5,
+        "power_mW": 34.0,
+        "dynamic_range_dB": 140.0,
+        "area_mm2": 2.9,
+        "cascade_depth_max": 16,
+        "thermal_drift_enob_per_K": 0.0,
+        "cascade_enob_loss_per_stage": 0.05,
+        "adc_conversion_pJ": 0.0,
+        "adc_latency_ns": 0.0
+      }
+    },
+    {
+      "proposal_id": "proposal_D_integrated_photonic_mzi",
+      "name": "Proposal D: Integrated Silicon Photonic MZI Core",
+      "model_family": "codex",
+      "architecture_family": "photonic-mzi",
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "metrics": {
+        "enob_min": 4.0,
+        "enob_max": 7.5,
+        "latency_ns": 1.8,
+        "energy_pJ_per_op": 1.2,
+        "power_mW": 85.0,
+        "dynamic_range_dB": 48.0,
+        "area_mm2": 8.2,
+        "cascade_depth_max": 3,
+        "thermal_drift_enob_per_K": 0.04,
+        "cascade_enob_loss_per_stage": 0.65,
+        "adc_conversion_pJ": 12.0,
+        "adc_latency_ns": 2.5
+      }
+    }
+  ],
+  "rebuttals": [
+    {
+      "challenger_id": "neon-seed-rebutter",
+      "challenger_family": "gemini-neon",
+      "target_id": "proposal_D_integrated_photonic_mzi",
+      "claim_attacked": "Photonic MZI maintains 8-bit precision and sub-2pJ/op end-to-end",
+      "attack_type": "ADC_CONVERSION_WALL",
+      "witness_inputs": {"ops_per_call": 16, "adc_pJ": 12.0, "cascade_depth": 4},
+      "measured_defect": 1.75,
+      "tolerance": 0.25,
+      "falsified": true,
+      "patch_applied": false,
+      "verified": true,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "notes": "E-O-E DAC/ADC wall and shot-noise floor cap effective ENOB below 6.5 bits at depth >= 3"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "experiment": "exp1_continuous_eml_lm",
+  "title": "First Trained Multiplication-Free Causal Continuous Wavepacket EML-LM",
+  "circuit": {
+    "name": "continuous_causal_eml_lm",
+    "n_ctx": 4,
+    "d_model": 8,
+    "vocab": 16,
+    "num_vars": 313,
+    "num_outputs": 17,
+    "trainable_parameters": 417,
+    "dag_gates": 15380,
+    "wavefront_depth": 342,
+    "max_level_width": 448,
+    "zero_multiplications_forward_and_backward": true,
+    "zero_complex_macro_i": true,
+    "godel_hex_prefix": "17acd75e670c26b9e65fa60d65bb2568e50ea4bc646a240fe3bda36b631922be"
+  },
+  "gradient_verification": {
+    "passed": true,
+    "eps": 1e-06,
+    "batch_size": 6,
+    "num_raw_probes": 32,
+    "num_param_probes": 37,
+    "max_raw_abs_err": 5.347988718540364e-10,
+    "max_param_abs_err": 5.580351458700505e-10,
+    "max_abs_err": 5.580351458700505e-10,
+    "threshold": 1e-06
+  },
+  "corpus": {
+    "vocab_chars": "eml(x,y)=-1+0;zt",
+    "equations": [
+      "eml(x,y)=e(x)-l(y)+0;",
+      "1-t=z;"
+    ],
+    "cycle_string": "eml(x,y)=e(x)-l(y)+0;1-t=z;",
+    "cycle_length": 27,
+    "train_examples": 1176,
+    "val_examples": 504,
+    "train_jitter_sigma": 0.18,
+    "val_heldout_jitter_sigma": 0.3,
+    "val_non_integer_dt_fraction": 0.9975198412698413,
+    "val_dt_min": 0.18861476645177788,
+    "val_dt_max": 4.574386965454529
+  },
+  "training": {
+    "optimizer": "Adam_cosine_with_pure_EML_eval_and_grad",
+    "steps": 520,
+    "batch_size": 48,
+    "base_lr": 0.095,
+    "min_lr": 0.004,
+    "wall_time_sec": 8.051066734013148,
+    "pure_eml_kernel_time_sec": 7.830631291726604,
+    "samples_per_sec_wall": 3100.2102981648495,
+    "samples_per_sec_kernel": 3187.4824736507903,
+    "pure_eml_fwd_bwd_mega_gates_per_sec": 98.04696088949831,
+    "learned_lam_q": 1.8681713408104665,
+    "learned_rate_q_softplus": 2.0117570582889877,
+    "learned_lam_sym_by_char": {
+      "e": 2.43852,
+      "m": -3.41558,
+      "l": 1.48717,
+      "(": 2.56089,
+      "x": 1.71546,
+      ",": 0.29542,
+      "y": 2.75621,
+      ")": 3.00579,
+      "=": 1.61122,
+      "-": 1.17396,
+      "1": -3.03325,
+      "+": 1.21576,
+      "0": -0.383,
+      ";": 2.22128,
+      "z": -2.49883,
+      "t": -1.07501
+    },
+    "history": [
+      {
+        "step": 1,
+        "lr": 0.095,
+        "batch_nll_nats": 2.82060935171323,
+        "batch_accuracy": 0.041666666666666664
+      },
+      {
+        "step": 100,
+        "lr": 0.087101,
+        "batch_nll_nats": 0.21848818289583852,
+        "batch_accuracy": 0.9375
+      },
+      {
+        "step": 200,
+        "lr": 0.065891,
+        "batch_nll_nats": 0.09800678124011793,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 300,
+        "lr": 0.038878,
+        "batch_nll_nats": 0.07579411268209633,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 400,
+        "lr": 0.015626,
+        "batch_nll_nats": 0.046337976770157496,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 500,
+        "lr": 0.004366,
+        "batch_nll_nats": 0.039206319218391315,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 520,
+        "lr": 0.004001,
+        "batch_nll_nats": 0.05883753757391869,
+        "batch_accuracy": 1.0
+      }
+    ]
+  },
+  "metrics": {
+    "initial_train": {
+      "nll_nats": 2.7495370678625854,
+      "bits_per_char": 3.966743492545733,
+      "perplexity": 15.635392083072832,
+      "accuracy": 0.1054421768707483
+    },
+    "final_train": {
+      "nll_nats": 0.04946249143021803,
+      "bits_per_char": 0.0713592910963884,
+      "perplexity": 1.0507061809895897,
+      "accuracy": 1.0
+    },
+    "initial_val_continuous_jittered": {
+      "nll_nats": 2.7180555766127976,
+      "bits_per_char": 3.921325301239875,
+      "perplexity": 15.150833949511927,
+      "accuracy": 0.12698412698412698
+    },
+    "final_val_continuous_jittered": {
+      "nll_nats": 0.07916902097957278,
+      "bits_per_char": 0.11421675395926395,
+      "perplexity": 1.082387252764056,
+      "accuracy": 0.9880952380952381
+    },
+    "val_nll_drop_nats": 2.638886555633225,
+    "val_bpc_drop": 3.8071085472806114,
+    "val_perplexity_drop_factor": 13.997609368386179,
+    "fp64_hardware_diagnostics": {
+      "min_ln_arg": 3.2962699696368515e-11,
+      "max_exp_arg": 26.853926334437013,
+      "pole_violations": 0,
+      "nonfinite_outputs": 0
+    },
+    "fp32_sfu_hardware_diagnostics": {
+      "min_ln_arg": -2.86102294921875e-06,
+      "max_exp_arg": 90.21652221679688,
+      "pole_violations": 96,
+      "nonfinite_outputs": 0,
+      "val_accuracy": 0.9880952380952381
+    }
+  },
+  "autoregressive_rollouts": [
+    {
+      "prompt": "eml(",
+      "generated_continuation": "x,y)=e(x)-l(y)+0;1-t=z;eml(",
+      "full_equation_stream": "eml(x,y)=e(x)-l(y)+0;1-t=z;eml(",
+      "expected_continuation": "x,y)=e(x)-l(y)+0;1-t=z;eml(",
+      "exact_match": true,
+      "char_match_rate": 1.0,
+      "mean_top1_prob": 0.9574369113995166,
+      "sample_irregular_dt_lags": [
+        [
+          1.936,
+          1.5342,
+          1.0647,
+          0.3912
+        ],
+        [
+          1.9621,
+          1.4926,
+          0.8191,
+          0.4279
+        ],
+        [
+          2.2043,
+          1.5307,
+          1.1395,
+          0.7117
+        ],
+        [
+          2.1202,
+          1.729,
+          1.3012,
+          0.5895
+        ]
+      ]
+    },
+    {
+      "prompt": "=e(x",
+      "generated_continuation": ")-l(y)+0;1-t=z;eml(x,y)=e(x",
+      "full_equation_stream": "=e(x)-l(y)+0;1-t=z;eml(x,y)=e(x",
+      "expected_continuation": ")-l(y)+0;1-t=z;eml(x,y)=e(x",
+      "exact_match": true,
+      "char_match_rate": 1.0,
+      "mean_top1_prob": 0.9480526438889394,
+      "sample_irregular_dt_lags": [
+        [
+          2.2221,
+          1.1737,
+          0.6905,
+          0.2308
+        ],
+        [
+          1.7264,
+          1.2432,
+          0.7836,
+          0.5528
+        ],
+        [
+          2.4516,
+          1.992,
+          1.7612,
+          1.2084
+        ],
+        [
+          2.5789,
+          2.3481,
+          1.7953,
+          0.5869
+        ]
+      ]
+    },
+    {
+      "prompt": "1-t=",
+      "generated_continuation": "z;eml(x,y)=e(x)-l(y)+0;1-t=",
+      "full_equation_stream": "1-t=z;eml(x,y)=e(x)-l(y)+0;1-t=",
+      "expected_continuation": "z;eml(x,y)=e(x)-l(y)+0;1-t=",
+      "exact_match": true,
+      "char_match_rate": 1.0,
+      "mean_top1_prob": 0.9334029821855466,
+      "sample_irregular_dt_lags": [
+        [
+          3.3446,
+          2.6735,
+          1.6601,
+          1.0729
+        ],
+        [
+          3.6808,
+          2.6673,
+          2.0801,
+          1.0072
+        ],
+        [
+          3.4707,
+          2.8835,
+          1.8106,
+          0.8033
+        ],
+        [
+          3.3464,
+          2.2736,
+          1.2663,
+          0.463
+        ]
+      ]
+    }
+  ]
+}

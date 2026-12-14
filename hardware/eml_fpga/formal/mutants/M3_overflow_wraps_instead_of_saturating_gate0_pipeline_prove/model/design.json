@@ -1,0 +1,2756 @@
+{
+  "$schema": "https://raw.githubusercontent.com/YosysHQ/yosys/main/misc/jny.schema.json",
+  "generator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "version": "0.0.1",
+  "invocation": "write_jny -no-connections ../model/design.json ",
+  "features": ["attributes", "properties"],
+  "modules": [
+      {
+        "name": "eml_exp_lns_comb",
+        "cell_sorts": [
+          {
+            "type": "eml_exp_tree",
+            "ports": [
+                {
+                  "name": "e_q20",
+                  "direction": "",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "x",
+                  "direction": "io",
+                  "range": [28, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_tree",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:34.18-34.57"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [30, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [30, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [30, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:35$ternary$199",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:35.24-37.50"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011110"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:36$ternary$198",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:36.24-37.50"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011110"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$le",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:32$le$197",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:32.25-32.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000100000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$ge",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:31$ge$196",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:31.25-31.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000100000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "src": "M3_overflow_wraps_instead_of_saturating.v:23.1-38.10"
+        }
+      },
+      {
+        "name": "eml_exp_tree",
+        "cell_sorts": [
+          {
+            "type": "$sub",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [48, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [48, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$sub$20",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-48.86"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$sub$7",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-47.56"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000101111",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$sub$9",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-47.70"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000101100",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [48, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [40, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [48, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$add$11",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-47.84"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000101000",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$add$13",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-48.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000100110",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$add$15",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-48.55"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000100100",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$add$17",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-48.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000100010",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:47$add$19",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:47.31-48.81"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011111",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "src": "M3_overflow_wraps_instead_of_saturating.v:42.1-50.10"
+        }
+      },
+      {
+        "name": "eml_gate0_guard",
+        "cell_sorts": [
+          {
+            "type": "eml_ln_lns_comb",
+            "ports": [
+                {
+                  "name": "l_q20",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "ln_q20",
+                  "direction": "",
+                  "range": [28, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_ln",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:98.22-98.55"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$check",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ARGS",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "EN",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "TRG",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_134_assume_184",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_134_assume_184",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:134.13-134.25"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": true,
+                    "TRG_WIDTH": "00000000000000000000000000000000"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_145_assert_127",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_145_assert_127",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:145.13-145.53"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_148_assert_129",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_148_assert_129",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:148.17-148.61"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111110",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_149_assert_131",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_149_assert_131",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:149.44-149.71"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111101",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_151_assert_133",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_151_assert_133",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:151.17-151.61"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111100",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_152_assert_135",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_152_assert_135",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:152.17-152.61"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111011",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_153_assert_137",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_153_assert_137",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:153.40-153.81"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111010",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_154_assert_139",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_154_assert_139",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:154.40-154.81"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111001",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_156_assert_144",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_156_assert_144",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:156.21-156.54"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111000",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_157_assert_146",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_157_assert_146",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:157.17-157.46"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_159_assert_148",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_159_assert_148",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:159.17-159.96"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110110",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_164_cover_166",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_164_cover_166",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:164.13-164.48"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110101",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_165_cover_168",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_165_cover_168",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:165.13-165.72"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110100",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_166_cover_173",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_166_cover_173",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:166.13-166.71"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110011",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_M3_overflow_wraps_instead_of_saturating_v_167_cover_178",
+                  "attributes": {
+                    "hdlname": "_witness_ check_M3_overflow_wraps_instead_of_saturating_v_167_cover_178",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:167.13-167.66"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110010",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "eml_exp_lns_comb",
+            "ports": [
+                {
+                  "name": "exp_word",
+                  "direction": "",
+                  "range": [30, 0]
+                },
+                {
+                  "name": "overflow",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "underflow",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "x_lin",
+                  "direction": "io",
+                  "range": [32, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_exp",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:97.22-97.91"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$dff",
+            "ports": [
+                {
+                  "name": "CLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "D",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Q",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procdff$314",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$315",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$316",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$317",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$318",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$319",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$320",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$321",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$322",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$323",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$324",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$325",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$326",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$327",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$328",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$329",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$330",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$331",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$332",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$333",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$334",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$335",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$336",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$337",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$338",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$339",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$340",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$341",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$342",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$343",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$344",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$345",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$346",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$347",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$348",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$349",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$350",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$351",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$352",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$353",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$354",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$355",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$356",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$357",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$358",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:141.5-169.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$359",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:133.5-133.81"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000011"
+                  }
+                },
+                {
+                  "name": "$procdff$360",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000011110"
+                  }
+                },
+                {
+                  "name": "$procdff$361",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000011100"
+                  }
+                },
+                {
+                  "name": "$procdff$362",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$363",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$364",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$365",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$366",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:112.5-128.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procdff$367",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:103.5-109.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$368",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:103.5-109.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$369",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:103.5-109.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$370",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:103.5-109.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$371",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:103.5-109.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000011110"
+                  }
+                },
+                {
+                  "name": "$procdff$372",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:103.5-109.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000011100"
+                  }
+                },
+                {
+                  "name": "$procdff$373",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:82.5-91.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$374",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:82.5-91.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$procdff$375",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:82.5-91.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000011100"
+                  }
+                },
+                {
+                  "name": "$procdff$376",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:82.5-91.8"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [3, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:133$add$66",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:133.69-133.79"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000011"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:139$or$71",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:139.24-139.47"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:157$eq$147",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:157.25-157.45"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:143$logic_not$121",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.36-143.47"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:143$logic_not$123",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.51-143.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:143$logic_not$125",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.69-143.83"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:155$logic_not$141",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:155.21-155.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:155$logic_not$142",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:155.43-155.61"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:156$eq$145",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:156.29-156.53"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:159$logic_not$150",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:159.40-159.54"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:159$logic_not$152",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:159.58-159.73"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_not$157",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.28-163.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_not$159",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.36-163.47"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_not$161",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.51-163.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_not$163",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.69-163.83"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:166$logic_not$174",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:166.37-166.48"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:167$eq$179",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:167.20-167.38"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$reduce_bool",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:167$ne$180",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:167.42-167.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$lt",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:138$lt$70",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:138.20-138.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000100000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$gt",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [28, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:137$gt$69",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:137.20-137.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000100000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$eq",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:133$eq$65",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:133.48-133.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:145$eq$128",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:145.21-145.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:148$eq$130",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:148.25-148.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:149$eq$132",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:149.52-149.70"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:151$eq$134",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:151.25-151.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:152$eq$136",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:152.25-152.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:153$eq$138",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:153.48-153.80"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000011110",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000011011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:154$eq$140",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:154.48-154.80"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000011110",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000011110",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:165$eq$171",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:165.53-165.71"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:166$eq$176",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:166.52-166.70"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$ge",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$ge$156",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:123$ternary$63",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:123.31-126.52"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:124$ternary$62",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:124.31-126.52"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:125$ternary$61",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:125.31-126.52"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:126$ternary$60",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:126.31-126.52"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:133$ternary$67",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:133.48-133.79"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000011"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:133$ternary$68",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:133.34-133.80"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000011"
+                  }
+                },
+                {
+                  "name": "$procmux$206",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.105|M3_overflow_wraps_instead_of_saturating.v:163.9-168.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$209",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:146.17-146.35|M3_overflow_wraps_instead_of_saturating.v:146.13-160.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$211",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$219",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:155.21-155.61|M3_overflow_wraps_instead_of_saturating.v:155.17-156.55"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$221",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:146.17-146.35|M3_overflow_wraps_instead_of_saturating.v:146.13-160.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$223",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$226",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:154.21-154.38|M3_overflow_wraps_instead_of_saturating.v:154.17-154.82"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$228",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:146.17-146.35|M3_overflow_wraps_instead_of_saturating.v:146.13-160.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$230",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$233",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:153.21-153.38|M3_overflow_wraps_instead_of_saturating.v:153.17-153.82"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$235",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:146.17-146.35|M3_overflow_wraps_instead_of_saturating.v:146.13-160.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$237",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$250",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:149.21-149.42|M3_overflow_wraps_instead_of_saturating.v:149.17-149.72"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$252",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:146.17-146.35|M3_overflow_wraps_instead_of_saturating.v:146.13-160.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$254",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$257",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:146.17-146.35|M3_overflow_wraps_instead_of_saturating.v:146.13-160.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$259",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$261",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83|M3_overflow_wraps_instead_of_saturating.v:143.9-161.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$264",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procmux$267",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$270",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$273",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$276",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011100"
+                  }
+                },
+                {
+                  "name": "$procmux$279",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011110"
+                  }
+                },
+                {
+                  "name": "$procmux$282",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:113.13-113.16|M3_overflow_wraps_instead_of_saturating.v:113.9-127.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$285",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:104.13-104.16|M3_overflow_wraps_instead_of_saturating.v:104.9-108.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011100"
+                  }
+                },
+                {
+                  "name": "$procmux$288",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:104.13-104.16|M3_overflow_wraps_instead_of_saturating.v:104.9-108.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011110"
+                  }
+                },
+                {
+                  "name": "$procmux$291",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:104.13-104.16|M3_overflow_wraps_instead_of_saturating.v:104.9-108.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$294",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:104.13-104.16|M3_overflow_wraps_instead_of_saturating.v:104.9-108.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$297",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:104.13-104.16|M3_overflow_wraps_instead_of_saturating.v:104.9-108.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$300",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:104.13-104.16|M3_overflow_wraps_instead_of_saturating.v:104.9-108.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$303",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:83.13-83.16|M3_overflow_wraps_instead_of_saturating.v:83.9-90.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$306",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:83.13-83.16|M3_overflow_wraps_instead_of_saturating.v:83.9-90.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000011100"
+                  }
+                },
+                {
+                  "name": "$procmux$309",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:83.13-83.16|M3_overflow_wraps_instead_of_saturating.v:83.9-90.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$procmux$312",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:83.13-83.16|M3_overflow_wraps_instead_of_saturating.v:83.9-90.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:143$logic_and$122",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.47"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:143$logic_and$124",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:143$logic_and$126",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:143.13-143.83"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:155$logic_and$143",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:155.21-155.61"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:159$logic_and$151",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:159.25-159.54"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:159$logic_and$153",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:159.25-159.73"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:159$logic_and$155",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:159.25-159.95"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_and$158",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_and$160",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.47"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_and$162",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_and$164",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.83"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:163$logic_and$165",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:163.13-163.105"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:164$logic_and$167",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:164.20-164.47"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:165$logic_and$170",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:165.20-165.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:165$logic_and$172",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:165.20-165.71"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:166$logic_and$175",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:166.20-166.48"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:166$logic_and$177",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:166.20-166.70"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:167$logic_and$181",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:167.20-167.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:120$and$56",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:120.31-120.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:121$and$57",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:121.31-121.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:122$and$58",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:122.31-122.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "keep": "00000000000000000000000000000001",
+            "top": "00000000000000000000000000000001",
+            "src": "M3_overflow_wraps_instead_of_saturating.v:63.1-171.10"
+        }
+      },
+      {
+        "name": "eml_ln_lns_comb",
+        "cell_sorts": [
+          {
+            "type": "$sub",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [48, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [46, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [48, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$sub$23",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-58.56"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000101110",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$sub$25",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-58.70"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000101100",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$sub$29",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-59.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000100111",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$sub$31",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-59.55"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000100100",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [48, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [41, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [48, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$add$27",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-58.84"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000101001",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$add$33",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-59.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000100001",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                },
+                {
+                  "name": "$M3_overflow_wraps_instead_of_saturating.v:58$add$34",
+                  "attributes": {
+                    "src": "M3_overflow_wraps_instead_of_saturating.v:58.31-59.73"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000001",
+                    "A_WIDTH": "00000000000000000000000000110000",
+                    "B_SIGNED": "00000000000000000000000000000001",
+                    "B_WIDTH": "00000000000000000000000000011100",
+                    "Y_WIDTH": "00000000000000000000000000110000"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "src": "M3_overflow_wraps_instead_of_saturating.v:52.1-61.10"
+        }
+      }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "selected_tier": "parallel-3x4090-existing",
+  "plan": {
+    "description": "Wake all 3 of your existing SECURE RTX 4090 pods in parallel (Pod 1: Causal EML-LM d_model=128 training; Pod 2: 1080p 300-frame Continuous RTX turntable; Pod 3: 1M-sample Gate-0 + JEPA Robot MPC sweep)",
+    "gpus": [
+      {
+        "role": "Pod 1 \u2014 Causal Continuous EML-LM Training",
+        "gpu_type": "NVIDIA GeForce RTX 4090",
+        "count": 1,
+        "hours": 1.0,
+        "rate_usd_hr": 0.89,
+        "reuse_existing_pod": "f3vfep79ilxllt"
+      },
+      {
+        "role": "Pod 2 \u2014 1080p Continuous EML-RTX 3D Turntable",
+        "gpu_type": "NVIDIA GeForce RTX 4090",
+        "count": 1,
+        "hours": 1.0,
+        "rate_usd_hr": 0.89,
+        "reuse_existing_pod": "bgvp95g1ydrgq3"
+      },
+      {
+        "role": "Pod 3 \u2014 EML-JEPA MPC + 1M Gate-0 & LNS Hardware Sweep",
+        "gpu_type": "NVIDIA GeForce RTX 4090",
+        "count": 1,
+        "hours": 1.0,
+        "rate_usd_hr": 0.89,
+        "reuse_existing_pod": "u84lvt44rg70qm"
+      }
+    ],
+    "total_gpus": 3,
+    "total_gpu_hours": 3.0,
+    "estimated_cost_usd": 2.67
+  },
+  "all_tiers": {
+    "fast-validation": {
+      "description": "Quick cloud CUDA NVRTC verification + 1080p Continuous RTX frame + EML-LM & JEPA benchmark",
+      "gpus": [
+        {
+          "role": "fp32-SFU & Tiled 1080p RTX + Causal EML-LM",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 0.5,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "f3vfep79ilxllt"
+        },
+        {
+          "role": "Full-rate 1:2 fp64 Gate-0 & GR-Syzygy Exact Wavefront",
+          "gpu_type": "NVIDIA A100 80GB PCIe",
+          "count": 1,
+          "hours": 0.5,
+          "rate_usd_hr": 1.39,
+          "reuse_existing_pod": null
+        }
+      ],
+      "total_gpus": 2,
+      "total_gpu_hours": 1.0,
+      "estimated_cost_usd": 1.14
+    },
+    "parallel-3x4090-existing": {
+      "description": "Wake all 3 of your existing SECURE RTX 4090 pods in parallel (Pod 1: Causal EML-LM d_model=128 training; Pod 2: 1080p 300-frame Continuous RTX turntable; Pod 3: 1M-sample Gate-0 + JEPA Robot MPC sweep)",
+      "gpus": [
+        {
+          "role": "Pod 1 \u2014 Causal Continuous EML-LM Training",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 1.0,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "f3vfep79ilxllt"
+        },
+        {
+          "role": "Pod 2 \u2014 1080p Continuous EML-RTX 3D Turntable",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 1.0,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "bgvp95g1ydrgq3"
+        },
+        {
+          "role": "Pod 3 \u2014 EML-JEPA MPC + 1M Gate-0 & LNS Hardware Sweep",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 1.0,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "u84lvt44rg70qm"
+        }
+      ],
+      "total_gpus": 3,
+      "total_gpu_hours": 3.0,
+      "estimated_cost_usd": 2.67
+    },
+    "deep-4gpu-hybrid": {
+      "description": "3x existing RTX 4090 pods + 1x H100 80GB SXM (1:2 fp64) for larger d_model=256 Continuous EML-LM pretraining + 1080p RTX video + full fp64 exactness certification",
+      "gpus": [
+        {
+          "role": "3x RTX 4090 Sharded EML-LM + RTX Turntable + JEPA MPC",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 3,
+          "hours": 1.5,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "f3vfep79ilxllt,bgvp95g1ydrgq3,u84lvt44rg70qm"
+        },
+        {
+          "role": "1x H100 80GB SXM Full-Rate fp64 Exactness & Wavefront Scaling",
+          "gpu_type": "NVIDIA H100 80GB HBM3",
+          "count": 1,
+          "hours": 1.5,
+          "rate_usd_hr": 2.69,
+          "reuse_existing_pod": null
+        }
+      ],
+      "total_gpus": 4,
+      "total_gpu_hours": 6.0,
+      "estimated_cost_usd": 8.04
+    }
+  },
+  "account_pods": [
+    {
+      "id": "f3vfep79ilxllt",
+      "name": "eml-3track-2h-4090",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "status": "EXITED",
+      "cost_usd_hr": 0.89
+    },
+    {
+      "id": "bgvp95g1ydrgq3",
+      "name": "eml-rtx4090-discovery",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "status": "EXITED",
+      "cost_usd_hr": 0.89
+    },
+    {
+      "id": "u84lvt44rg70qm",
+      "name": "eml9-sweep",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "status": "EXITED",
+      "cost_usd_hr": 0.89
+    }
+  ]
+}

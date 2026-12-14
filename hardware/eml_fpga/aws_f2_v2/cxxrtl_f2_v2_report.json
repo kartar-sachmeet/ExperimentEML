@@ -1,0 +1,78 @@
+{
+  "top": "eml_f2_champion_axi_top",
+  "n_clusters": 3,
+  "n_lanes_per_cluster": 2,
+  "n_ctx": 16,
+  "concurrent_streams": 96,
+  "bar0_version_id": "0x21",
+  "bar0_reported_clusters": 3,
+  "bar0_reported_lanes": 2,
+  "all_pass": true,
+  "single_ray_isolation_record": {
+    "epoch_id": 103,
+    "cluster_id": 2,
+    "ctx_id": 11,
+    "lane_id": 1,
+    "fault_flags": 7,
+    "first_fault_pc": 0
+  },
+  "rtx_pc4988_exact_matches": 96,
+  "tests": [
+    {
+      "name": "jepa_dim4_96streams_3slr",
+      "cycles": 46871,
+      "streams": 96,
+      "replay_fifo_count": 0,
+      "replayed_rays": 0,
+      "replay_overflow_err": 0,
+      "peek_coherent": true,
+      "max_abs_err_hw": 2.231914635775e-06,
+      "max_abs_err_after_replay": 2.231914635775e-06,
+      "first_fault_pc_min": -1,
+      "first_fault_pc_max": -1,
+      "pass": true
+    },
+    {
+      "name": "transformer_s3_96streams_3slr",
+      "cycles": 88439,
+      "streams": 96,
+      "replay_fifo_count": 0,
+      "replayed_rays": 0,
+      "replay_overflow_err": 0,
+      "peek_coherent": true,
+      "max_abs_err_hw": 2.564474008482e-06,
+      "max_abs_err_after_replay": 2.564474008482e-06,
+      "first_fault_pc_min": -1,
+      "first_fault_pc_max": -1,
+      "pass": true
+    },
+    {
+      "name": "jepa_single_ray_isolation_1_of_96",
+      "cycles": 46871,
+      "streams": 96,
+      "replay_fifo_count": 1,
+      "replayed_rays": 1,
+      "replay_overflow_err": 0,
+      "peek_coherent": true,
+      "max_abs_err_hw": 1.397634531664e-06,
+      "max_abs_err_after_replay": 1.397634531664e-06,
+      "first_fault_pc_min": 0,
+      "first_fault_pc_max": 0,
+      "pass": true
+    },
+    {
+      "name": "rtx_spheres5_96rays_hybrid_fp64_replay",
+      "cycles": 440447,
+      "streams": 96,
+      "replay_fifo_count": 96,
+      "replayed_rays": 96,
+      "replay_overflow_err": 0,
+      "peek_coherent": true,
+      "max_abs_err_hw": 2.794469091572e-06,
+      "max_abs_err_after_replay": 0.000000000000e+00,
+      "first_fault_pc_min": 4988,
+      "first_fault_pc_max": 4988,
+      "pass": true
+    }
+  ]
+}

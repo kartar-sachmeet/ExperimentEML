@@ -1,0 +1,53 @@
+{
+  "round": 2,
+  "auditor_agent": "eml-neon-2",
+  "auditor_model_family": "gemini-neon",
+  "target_product": "b1_claude_lns_backward",
+  "target_author_agent": "t4j",
+  "target_author_family": "claude",
+  "target_epistemic_grade": "CXXRTL_BIT_EXACT_SIMULATION + YOSYS_XCUP_SYNTHESIS + NEXTPNR_ECP5_ROUTED",
+  "counterarguments": [
+    {
+      "id": "CA-B1-CLAUDE-1",
+      "claim_attacked": "eml_bwd_lns_core.v reverse-mode adjoint accumulation is exact for arbitrary EML DAGs at 1 reverse gate/cycle",
+      "attack_type": "CONSERVATION_DRIFT",
+      "executable_witness": "CXXRTL kill-test eml(w0, w0) = exp(w0) - ln(w0) at w0=1.0 (sl == sr == 0, wl=1, wr=1): Port A wrote bar[0] = dl = +e while Port B simultaneously wrote bar[0] = dr = -1.0 to the exact same URAM address (a0 == b0), causing an illegal dual-port URAM write collision and silently dropping dr (hw G[0] = 130.477526 vs true 82.477528, relative error 58.20%).",
+      "measured_defect_before": 0.5820,
+      "measured_defect_after_fix": 7.571e-09,
+      "tolerance": 1e-06,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "verdict": "FALSIFIED_AND_FIXED",
+      "fix_summary": "Added a dedicated aliased-operand path (same_lrW = bW && eW && wlW && wrW && (walW == warW)) using two pipelined f36_add units (dl16 + dr16 at cycles 16->20, then + barl20 at cycles 20->24), extended write stage uniformly from W=22 to W=24 (24 < 25 so write still precedes next read of the same context, and 24 - 1 = 23 is odd so reader/writer remain on opposite parity banks), and suppressed Port-B write (wen_r && !same_lrW) to eliminate the URAM write collision. Both fl=1 (rel_err 7.57e-9) and fl=0 accumulation (rel_err 7.80e-8) now pass."
+    },
+    {
+      "id": "CA-B1-CLAUDE-2",
+      "claim_attacked": "lns_tdp_ram infers Xilinx UltraScale+ URAM288 cleanly under synth_xilinx -family xcup -uram",
+      "attack_type": "GRADE_OVERCLAIM",
+      "executable_witness": "Running yowasp-yosys synth_xilinx -family xcup -uram -top eml_lns_train_top failed at MEMORY_LIBMAP with: ERROR: no valid mapping found for memory lns_tdp_ram.mem because splitting Port A and Port B into two separate always @(posedge clk) blocks violates Xilinx URAM288 (UG573) single-clock sequential Port-A-before-Port-B write-to-read transparency (wrprio A / wrtrans all new on A, old on B).",
+      "measured_defect_before": 1.0,
+      "measured_defect_after_fix": 0.0,
+      "tolerance": 0.0,
+      "witness_grade": "BOUNDED_FINITE_CHECK",
+      "verdict": "FALSIFIED_AND_FIXED",
+      "fix_summary": "Rewrote lns_tdp_ram into a single always @(posedge clk) block matching UG573 URAM288 NO_CHANGE semantics (with SYNTH_ECP5 guarded DP16KD mapping for Lattice ECP5). Verified synth_xilinx -family xcup -uram maps all 24 URAM288 blocks cleanly with DSP48E2 == 0, and nextpnr-ecp5 --85k routes cleanly at 70.42 MHz with MULT18X18D == 0 and 80 DP16KD."
+    },
+    {
+      "id": "CA-B1-CLAUDE-3",
+      "claim_attacked": "24-context barrel schedule prevents read-after-write hazards on consecutive high-fanout reverse PCs, propagates Gate-0 y <= 0 traps cleanly, and handles g_z == 0 zero-gradient AdamW updates without NaN",
+      "attack_type": "POLE_SINGULARITY",
+      "executable_witness": "CXXRTL kill-tests: (1) consecutive reverse PCs accumulating into slot 0 gave rel_err 1.86e-8; (2) eml(w0, -1.0) asserted both fwd_gate0 (bit 0) and bwd_gate0 (bit 2) (flags=0b0101) while zeroing dr and preserving dl to 1.99e-8; (3) seed=0.0 produced exact G=M=V=0 and exact decoupled weight decay W=0.5*(1-2^-14)=0.49996948; (4) all 5 .v files have 0 '*', 0 '/', and 0 SystemVerilog reserved keywords.",
+      "measured_defect_before": 1.985e-08,
+      "measured_defect_after_fix": 1.985e-08,
+      "tolerance": 1e-06,
+      "witness_grade": "BOUNDED_FINITE_CHECK",
+      "verdict": "SURVIVED_STRESS_TEST",
+      "fix_summary": "No defect found; added permanent regression tests in tests/test_b1_claude_lns_backward.py."
+    }
+  ],
+  "verification": {
+    "cxxrtl_40_step_rerun": "PASSED (5120/5120 bit-exact words, 0 mismatches, 7.915x monotone loss drop)",
+    "xcup_synthesis": "PASSED (DSP48E2=0, URAM288=24, RAMB36E2=32, LUT_logic=23738, FF=14570)",
+    "ecp5_nextpnr": "PASSED (MULT18X18D=0, DP16KD=80, TRELLIS_COMB=23435, TRELLIS_FF=16963, Fmax=70.42 MHz)",
+    "pytest_file": "tests/test_b1_claude_lns_backward.py"
+  }
+}

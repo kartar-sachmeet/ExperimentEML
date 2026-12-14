@@ -1,0 +1,138 @@
+{
+  "round": "4B",
+  "agent_id": "neon-1",
+  "agent_terminal": "t4m",
+  "model_family": "gemini-neon",
+  "title": "Cross-Model Adversarial RTL Review, Stress-Test, and In-Place Fix of Claude TrapFree45 plus Read-Only Audit of GPT Champion v2 URAM",
+  "part1_claude_trapfree45_audit_and_fix": {
+    "target_dir": "hardware/eml_fpga/champion_v2_trapfree45/",
+    "rtl_files_audited_and_fixed": [
+      "hardware/eml_fpga/champion_v2_trapfree45/trapfree45_top.v",
+      "hardware/eml_fpga/champion_v2_trapfree45/trapfree45_cell.v"
+    ],
+    "findings_and_in_place_fixes": [
+      {
+        "id": "TF45-FIX-1",
+        "severity": "CRITICAL_VIVADO_BLOCKER",
+        "location": "trapfree45_top.v:107",
+        "finding": "Instantiated `eml45_cell cell(clk, a, b, y, g0, ov, un);` using the IEEE 1364-2001 / SystemVerilog reserved keyword `cell` as an instance name. Yosys accepted it permissively, but Vivado xvlog / read_verilog rejects `cell` with a syntax error.",
+        "fix_applied": "Renamed instance `cell` -> `u_cell` in place."
+      },
+      {
+        "id": "TF45-FIX-2",
+        "severity": "HIGH_URAM_CASCADE_RISK",
+        "location": "trapfree45_top.v:37-61",
+        "finding": "Shared program memory `prog[0:18345]` was declared as a single 18,346-deep array (> 4,096 URAM288 depth limit) inside the same always block as reset control, forcing Vivado to cascade or split a single 18K array.",
+        "fix_applied": "Replaced with 5 explicitly independent 4096x27 NO_CHANGE URAM288 banks (`progbank45`, `(* ram_style = \"ultra\", cascade_height = 1 *)`, reset-free always block) with registered `pbank0` bank selector into `op1`. Preserved exact 2-cycle read latency (`first_commit = 27`, `D = 23`, `NCTX = 24`) and guaranteed every URAM288 in the design has depth <= 4096 and width <= 72."
+      },
+      {
+        "id": "TF45-FIX-3",
+        "severity": "MEDIUM_TIMING_CRITICAL_PATH",
+        "location": "trapfree45_cell.v:56-57",
+        "finding": "`msb90` was coded as a 90-iteration sequential `for (i = 0; i < 90; i = i + 1) if (v[i]) msb90 = i;` priority chain in S17, risking a deep LUT cascade on VU47P at 250 MHz. Also noted S9/S10 `ssq15`/`h2xh` sum 15 partial products (contrary to the header comment 'at most 13'), which should be watched on routed Vivado timing.",
+        "fix_applied": "Replaced `msb90` in place with a bit-identical 7-stage balanced binary-search CLZ tree (`|u[127:64]` down to `u[1]`)."
+      }
+    ],
+    "verified_invariants_after_fix": {
+      "verilog_multiply_operators": 0,
+      "uram288_legality": {
+        "slotbank45_width_bits": 45,
+        "slotbank45_depth": 4032,
+        "slotbank45_port_a_mode": "NO_CHANGE",
+        "progbank45_count": 5,
+        "progbank45_width_bits": 27,
+        "progbank45_depth": 4096,
+        "progbank45_cascade_height": 1,
+        "read_to_writeback_distance_D": 23,
+        "nctx": 24,
+        "odd_distance_lt_nctx": true
+      },
+      "xcup_n4_synthesis": {
+        "artifact": "hardware/eml_fpga/champion_v2_trapfree45/synth_xcup_n4.json",
+        "dsp48e2": 0,
+        "uram288": 13,
+        "uram288_breakdown": "5 progbank45 + 8 slotbank45 (4 lanes x 2 banks)",
+        "ramb36e2": 8,
+        "ramb18e2": 24,
+        "equiv_ramb18_per_lane": 10.0,
+        "yosys_luts_total": 49862
+      },
+      "ecp5_n1_synthesis": {
+        "artifact": "hardware/eml_fpga/champion_v2_trapfree45/synth_ecp5_n1.json",
+        "mult18x18d": 0,
+        "lut4": 9688,
+        "trellis_ff": 6135,
+        "ccu2c": 2724,
+        "dp16kd": 84
+      },
+      "cxxrtl_bench45_regression": {
+        "artifact": "hardware/eml_fpga/champion_v2_trapfree45/cxxrtl_report.json",
+        "all_pass": true,
+        "jepa_dim4_max_abs_err_vs_fp64": 3.9236836002487507e-10,
+        "transformer_s3_max_abs_err_vs_fp64": 2.4987256708186578e-10,
+        "rtx_spheres5_max_abs_err_vs_fp64": 4.1832137753772258e-10,
+        "rtx_spheres5_gate0_trap_count": 0,
+        "bit_mismatches_vs_model45": 0,
+        "flag_mismatches_vs_model45": 0
+      },
+      "cxxrtl_adversarial_stress_test": {
+        "source": "hardware/eml_fpga/champion_v2_trapfree45/adversarial_stress45.cc",
+        "artifact": "hardware/eml_fpga/champion_v2_trapfree45/adversarial_stress45_report.json",
+        "all_pass": true,
+        "gate8390_cancellation_vectors": 48,
+        "gate8390_strictly_positive": 48,
+        "gate8390_gate0_traps": 0,
+        "gate8390_max_kappa": 7.527072605037e+09,
+        "gate8390_min_positive_hw_diff": 3.062651850362e-09,
+        "negative_and_zero_b_recall": 1.0,
+        "dynamic_range_extremes_max_rel_err": 6.983474418327e-12
+      }
+    }
+  },
+  "part2_gpt_champion_v2_afi_readonly_audit": {
+    "target_dir": "hardware/eml_fpga/champion_v2_afi/",
+    "mode": "READ_ONLY_AUDIT",
+    "verified_baselines": {
+      "verilog_multiply_operators": 0,
+      "xcup_dsp48e2_n2_n4_n16": [0, 0, 0],
+      "xcup_uram288_n2_n4_n16": [9, 13, 37],
+      "ecp5_n2_mult18x18d": 0,
+      "ecp5_n2_routed_fmax_mhz": 61.504
+    },
+    "counterarguments_and_verdicts": [
+      {
+        "id": "CA-1",
+        "topic": "Program Bank URAM288 Output Register (OREG_B) & Critical Path Risk at 250 MHz",
+        "evidence": "champion_v2_top.v:26-36 and 61-76 feed un-registered `program_q[bank_sel]` directly into `bank_addr(op0[...], ctx0)` (`times12` shift-add + ctx add) in a single cycle. GPT's own ECP5 route (`round4a_gpt_champion_v2.json`) shows the critical path is literally `instruction_store[1].bank.prog.0.0/DOB2 -> lanes[0].banks[1].bank.rb_TRELLIS_FF_Q/DI` (61.50 MHz). On VU47P at 250 MHz (4.0 ns), URAM288 without OREG_B has ~2.1-2.4 ns clock-to-out before the 5:1 mux, `times12` adder, and 16-lane fanout.",
+        "verdict": "RECOMMEND_OREG_PIPELINE_STAGE_IN_PROG_BANK (+1 cycle frontend latency, zero impact on D=17 barrel distance)."
+      },
+      {
+        "id": "CA-2",
+        "topic": "Yosys vs Vivado BRAM Count on Dual-Port Shared ROMs",
+        "evidence": "GPT's `x2/x4/x16.json` reports `4.0 RAMB18E2/lane` (`0 RAMB36E2`) because Yosys packed `convert0..3`, `exponent`, and `logbias/expbias` into LUTs. Round-3 empirical Vivado 2025.2 routes (`champion_n16`) proved Vivado maps those 7 small tables to 6 RAMB18E2/lane, plus 2 RAMB36E2 (4 eq-RAMB18) per lane pair for shared `log.hex`/`exp.hex` = 10.0 eq-RAMB18/lane (2.5x higher than Yosys's 4.0).",
+        "verdict": "CONFIRMED_DISCREPANCY (use 10.0 eq-RAMB18/lane, not 4.0, for VU47P capacity planning; still yields 318 lanes / 79.5 G-EML/s at 250 MHz)."
+      },
+      {
+        "id": "CA-3",
+        "topic": "2-Stage Interpolator Timing Closure & Even-Lane Constraint",
+        "evidence": "champion_v2_cell.v:137-162 splits the 13-bit shift-add into four 4-bit `group4` shift-adds registered in Stage 1 + 4-input 35-bit add in Stage 2 (`DISTANCE=17`, `NCTX=24`, odd `17 < 24`). This halves Round 3's 17-logic-level `er1 -> xm` critical path (~8-9 levels/stage). However, `for(g=0; g<N_LANES; g=g+2)` requires strictly even `N_LANES`, and `lane[3:0]` caps cluster width at 16.",
+        "verdict": "PASS_ON_DATAPATH_TIMING_ARCHITECTURE (odd-parity 24-ctx barrel is mathematically sound; even-N_LANES constraint is clean for paired ROMs)."
+      },
+      {
+        "id": "CA-4",
+        "topic": "BAR0 & E7 Replay FIFO Compatibility with `aws_f2_v2/`",
+        "evidence": "`ARCH_CHAMPION_V2_BINARY32_URAM` exposes `commit_valid`, `commit_ctx[4:0]` (0..23), `commit_pc[14:0]`, `completed_addr[13:0]`, and `commit_valid`-masked `lane_gate0`/`lane_ovf`/`lane_udf`, matching `aws_f2_v2` E7 64-bit replay records directly. Integration requires widening `SLOT_IO_CTX` from `[3:0]` to `[4:0]` and `hostaddr` from `[12:0]` to `[13:0]`. For `3 clusters x 4 lanes x 24 ctx = 288 <= 512`, all worst-case batch faults still fit inside the single 512x64 (1 RAMB36E2) Replay FIFO.",
+        "verdict": "COMPATIBLE_WITH_1_BIT_CTX_WIDENING"
+      }
+    ]
+  },
+  "pytest_verification": {
+    "command": ".venv/bin/pytest -v tests/test_champion_v2_cores.py tests/test_aws_f2_v2_shell.py",
+    "test_files": [
+      "tests/test_champion_v2_cores.py",
+      "tests/test_aws_f2_v2_shell.py"
+    ],
+    "passed": 11,
+    "failed": 0
+  }
+}

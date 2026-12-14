@@ -1,0 +1,462 @@
+{
+ "round": "4A",
+ "agent": "claude-opus",
+ "agent_terminal": "t4k",
+ "model_family": "claude",
+ "design": "ARCH_CHAMPION_V2_TRAPFREE45",
+ "epistemic_grades": {
+  "MEASURED_CXXRTL_BIT_EXACT": "Yosys write_cxxrtl of the RTL, g++ -O1, compared word-for-word with model45.py",
+  "MEASURED_MPMATH_SWEEP": "model45.py vs mpmath 60 digits",
+  "MEASURED_YOSYS_NETLIST": "Yosys 0.71 synth_xilinx -family xcup -uram / synth_ecp5 cell counts (unplaced, untimed)",
+  "ANALYTICAL_HARDWARE_MODEL": "whole-die lane count, 250 MHz clock, Vivado LUT calibration"
+ },
+ "files": [
+  "bench45.cc",
+  "cell_cxxrtl_report.json",
+  "cellbench45.cc",
+  "cellvec45.py",
+  "cxxrtl_report.json",
+  "model45.py",
+  "model45_report.json",
+  "nl.hex",
+  "report45.py",
+  "rom1.hex",
+  "rom2.hex",
+  "run45.sh",
+  "synth_ecp5_n1.json",
+  "synth_xcup_n1.json",
+  "synth_xcup_n4.json",
+  "t1.hex",
+  "t2.hex",
+  "trapfree45_cell.v",
+  "trapfree45_top.v"
+ ],
+ "format": {
+  "word": "45 bits: [44] sign, [43:36] excess-127 exponent (0 = zero, subnormals flush), [35:0] fraction; 37-bit significand",
+  "storage": "slotbank45: (* ram_style = \"ultra\" *) 4032 x 45 per parity bank (336 slots x 24 contexts / 2), NO_CHANGE port A, read-only port B, a0/a1 output register; 45 <= 72 bits so 1 URAM288 per bank, 2 per lane",
+  "program": "(* ram_style = \"ultra\", cascade_height = 1 *) prog[0:18345] x 27 bits, host-loaded"
+ },
+ "datapath": {
+  "operators": "no '*' operator in trapfree45_cell.v or trapfree45_top.v; every product is an explicit sum of shifted partial products (at most 13 per stage)",
+  "exp": [
+   "|a| to Q.48 fixed point (barrel shift), |a| >= 128 -> overflow / zero",
+   "n = round(|a|_Q.6 x 1477 / 2^10) with 1477 = 2^10 + 2^9 - 2^6 + 2^2 + 1 (5-term CSD of log2 e)",
+   "r = a - n ln2 from a 256 x 56 ROM (Q.48), |r| < 0.39",
+   "exp(r) = T1[i1] (1 + W): T1 = 1024 x 47 (2^-10 grid), T2 = 1024 x 47 (2^-20 grid), W = tau + sigma + sigma^2/2 + tau sigma (10x10 and 21x20 shift-add products)",
+   "T1 x W as a 37 x 37 shift-add product split 13/12/12 across one stage, summed with T1 in the next"
+  ],
+  "ln": [
+   "b = 2^E' y, y in [0.75, 1.5); step 1: C1 = round(1024/y0) (11 bits) from a 193-entry ROM with -ln C1 (Q.56), y0 = round(256 y)/256; the y0 = 1 bucket has C1 = 1024 exactly",
+   "R1 = y C1 - 1 exact (38 x 11 shift-add), |r1| < 2^-8.2",
+   "step 2: C2 = 2^20 - D2 from a 512-entry ROM with -ln C2 (Q.64), r2 = r1 - d2 - r1 d2 exact (41 x 14 signed shift-add), |r2| < 2^-16.9",
+   "ln(1 + r2) = r2 - r2^2/2 + r2^3/3 in Q.80 (27 x 27 signed square, 15-bit cube, /3 as x 0x5555 = x5 x17 x257 shift-adds)",
+   "ln b = E' ln2 (same 256 x 56 ROM, second port) + ln y, kept as two Q.80 terms"
+  ],
+  "subtract_and_round": "E, E' ln2 and ln y placed on one 90-bit grid (LSB 2^-80, or 2^(eE-87) when E >= 128 or ln b = 0), 3:2 carry-save, carry-propagate, magnitude, leading-one detect, normalise, round to nearest even, saturate on overflow, flush on underflow",
+  "flags": "per commit {gate0 (b <= 0; ln|b| used, ln 0 -> ln 2^-126), overflow, underflow}, sticky OR across a run",
+  "pipeline": "19 cell stages; read-to-writeback distance D = 23 (bank read 1, output register 1, parity mux 1, cell 19, writeback 1), odd and < NCTX = 24"
+ },
+ "accuracy_vs_mpmath60": {
+  "samples": 1023220,
+  "random": 1000000,
+  "boundary_and_directed": 23220,
+  "seconds": 23.7,
+  "exp_max_rel_err": 5.883506277759237e-14,
+  "exp_bits": 43.95031714242073,
+  "ln_max_rel_err": 1.1368683770355592e-13,
+  "ln_bits": 43.000000000229186,
+  "eml_checked": 944407,
+  "eml_no_cancellation_max_ulp36_of_result": 0.5061124182485719,
+  "eml_no_cancellation_count": 881583,
+  "eml_all_max_err_in_ulp36_of_larger_term": 1.004066477493412,
+  "eml_sign_errors": 0,
+  "eml_no_cancellation_ulp36_histogram": {
+   "<=0.5": 881092,
+   "<=0.51": 491
+  },
+  "domain_flagged": 266
+ },
+ "accuracy_reading": "exp(a) carries >= 43.9 bits and ln(b) >= 43.0 bits relative accuracy before the subtraction (7 guard bits over the 36-bit fraction, 10 over the 33-bit CA-1 threshold). Without cancellation (|result| >= half the larger term) the final word is within 0.506 ULP_36 (881,092 of 881,583 within 0.5). With cancellation the error stays below 1.004 ULP_36 of the larger term, the bound a correctly rounded exp, ln and subtract would give.",
+ "cxxrtl_top_N_LANES_2": {
+  "design": "ARCH_CHAMPION_V2_TRAPFREE45",
+  "N_LANES": 2,
+  "NCTX": 24,
+  "read_to_writeback_distance": 23,
+  "directed": {
+   "raw_alias_vectors": 48,
+   "raw_alias_max_rel_err": 6.341921671046098e-12,
+   "gate0": 48,
+   "overflow": 24,
+   "underflow": 24,
+   "sticky": 7
+  },
+  "programs": {
+   "jepa_dim4": {
+    "gates": 1947,
+    "vectors": 48,
+    "cycles": 46754,
+    "first_commit": 27,
+    "last_commit": 46754,
+    "commits_per_lane": 46728,
+    "steady_state_CPI": 1,
+    "effective_gates_per_cycle_all_lanes": 1.998887795696625,
+    "gate0_trap_count": 0,
+    "overflows": 0,
+    "underflows": 0,
+    "max_abs_err_vs_fp64": 3.9236836002487507e-10,
+    "bit_mismatches_vs_model45": 0,
+    "flag_mismatches_vs_model45": 0,
+    "permuted_rerun_mismatches": 0,
+    "sticky": 0,
+    "run_ticks": 46755,
+    "pass": true
+   },
+   "transformer_s3": {
+    "gates": 3679,
+    "vectors": 48,
+    "cycles": 88322,
+    "first_commit": 27,
+    "last_commit": 88322,
+    "commits_per_lane": 88296,
+    "steady_state_CPI": 1,
+    "effective_gates_per_cycle_all_lanes": 1.9994112452163675,
+    "gate0_trap_count": 0,
+    "overflows": 0,
+    "underflows": 0,
+    "max_abs_err_vs_fp64": 2.498725670818658e-10,
+    "bit_mismatches_vs_model45": 0,
+    "flag_mismatches_vs_model45": 0,
+    "permuted_rerun_mismatches": 0,
+    "sticky": 0,
+    "run_ticks": 88323,
+    "pass": true
+   },
+   "rtx_spheres5": {
+    "gates": 18346,
+    "vectors": 48,
+    "cycles": 440330,
+    "first_commit": 27,
+    "last_commit": 440330,
+    "commits_per_lane": 440304,
+    "steady_state_CPI": 1,
+    "effective_gates_per_cycle_all_lanes": 1.9998819067517544,
+    "gate0_trap_count": 0,
+    "overflows": 0,
+    "underflows": 0,
+    "max_abs_err_vs_fp64": 4.183213775377226e-10,
+    "bit_mismatches_vs_model45": 0,
+    "flag_mismatches_vs_model45": 0,
+    "permuted_rerun_mismatches": 0,
+    "sticky": 0,
+    "run_ticks": 440331,
+    "pass": true
+   }
+  },
+  "all_pass": true
+ },
+ "cxxrtl_cell_random_pairs": {
+  "pairs": 1023752,
+  "latency_cycles": 19,
+  "result_mismatches": 0,
+  "flag_mismatches": 0,
+  "first_mismatch_index": -1
+ },
+ "model_fixture_reference": {
+  "jepa_dim4": {
+   "vectors": 48,
+   "gates": 1947,
+   "gate0_trap_count": 0,
+   "spurious_traps": 0,
+   "genuine_nonpositive_ln_args_mp60": 0,
+   "fp64_spurious_traps": 0,
+   "overflows": 0,
+   "underflows": 0,
+   "max_abs_err_vs_fp64": 3.9236836002487507e-10,
+   "max_abs_err_vs_mp60": 3.9237044147025e-10,
+   "fp64_max_abs_err_vs_mp60": 6.0040932246799815e-15,
+   "min_true_ln_argument_mp60": 2.6217273894613533e-07
+  },
+  "transformer_s3": {
+   "vectors": 48,
+   "gates": 3679,
+   "gate0_trap_count": 0,
+   "spurious_traps": 0,
+   "genuine_nonpositive_ln_args_mp60": 0,
+   "fp64_spurious_traps": 0,
+   "overflows": 0,
+   "underflows": 0,
+   "max_abs_err_vs_fp64": 2.498725670818658e-10,
+   "max_abs_err_vs_mp60": 2.4987412294166776e-10,
+   "fp64_max_abs_err_vs_mp60": 3.4164221289907913e-15,
+   "min_true_ln_argument_mp60": 2.842170943040401e-14
+  },
+  "rtx_spheres5": {
+   "vectors": 48,
+   "gates": 18346,
+   "gate0_trap_count": 0,
+   "spurious_traps": 0,
+   "genuine_nonpositive_ln_args_mp60": 0,
+   "fp64_spurious_traps": 0,
+   "overflows": 0,
+   "underflows": 0,
+   "max_abs_err_vs_fp64": 4.183213775377226e-10,
+   "max_abs_err_vs_mp60": 4.183219379981758e-10,
+   "fp64_max_abs_err_vs_mp60": 4.729544097516708e-15,
+   "min_true_ln_argument_mp60": 2.842170943040401e-14
+  },
+  "seconds": 6.7
+ },
+ "landmark_checks": {
+  "rtx_spheres5_gate0_trap_count": 0,
+  "rtx_spheres5_max_abs_err_vs_fp64": 4.183213775377226e-10,
+  "rtx_spheres5_steady_state_CPI": 1,
+  "rtx_spheres5_vectors": 48,
+  "rtx_spurious_traps_vs_mp60_signs": 0,
+  "rtx_genuine_nonpositive_ln_args": 0,
+  "all_three_programs_bit_exact_vs_model45": true,
+  "all_pass": true
+ },
+ "netlist": {
+  "commands": {
+   "xcup": "yowasp-yosys: read_verilog -noautowire trapfree45_cell.v trapfree45_top.v; chparam -set N_LANES <n> ARCH_CHAMPION_V2_TRAPFREE45; synth_xilinx -family xcup -uram -top ARCH_CHAMPION_V2_TRAPFREE45; stat -json",
+   "ecp5": "yowasp-yosys: ...; chparam -set N_LANES 1 ...; synth_ecp5 -top ARCH_CHAMPION_V2_TRAPFREE45; stat -json"
+  },
+  "xcup_N1": {
+   "LUT": 12463,
+   "FDRE_all_FD": 3355,
+   "FDRE": 3294,
+   "CARRY": 1381,
+   "MUXF": 5,
+   "RAMB18E2": 6,
+   "RAMB36E2": 2,
+   "URAM288": 4,
+   "DSP48E2": 0,
+   "eq_RAMB18": 10,
+   "distributed_RAM": 0
+  },
+  "xcup_N4": {
+   "LUT": 49222,
+   "FDRE_all_FD": 13033,
+   "FDRE": 12789,
+   "CARRY": 5470,
+   "MUXF": 24,
+   "RAMB18E2": 24,
+   "RAMB36E2": 8,
+   "URAM288": 10,
+   "DSP48E2": 0,
+   "eq_RAMB18": 40,
+   "distributed_RAM": 0
+  },
+  "xcup_N1_cell_types": {
+   "BUFG": 1,
+   "CARRY4": 1381,
+   "FDRE": 3294,
+   "FDSE": 61,
+   "IBUF": 127,
+   "INV": 218,
+   "LUT2": 3354,
+   "LUT3": 3762,
+   "LUT4": 2123,
+   "LUT5": 2498,
+   "LUT6": 726,
+   "MUXF7": 5,
+   "OBUF": 67,
+   "RAMB18E2": 6,
+   "RAMB36E2": 2,
+   "SRL16E": 316,
+   "SRLC32E": 27,
+   "URAM288": 4,
+   "eml45_cell": 1,
+   "slotbank45": 2
+  },
+  "xcup_per_lane_marginal": {
+   "LUT": 12253.0,
+   "FDRE_all_FD": 3226.0,
+   "eq_RAMB18": 10.0,
+   "URAM288": 2.0,
+   "CARRY": 1363.0
+  },
+  "xcup_fixed_sequencer_program": {
+   "LUT": 210.0,
+   "FDRE_all_FD": 129.0,
+   "eq_RAMB18": 0.0,
+   "URAM288": 2.0,
+   "CARRY": 18.0
+  },
+  "ecp5_N1": {
+   "MULT18X18D": 0,
+   "ALU54B": 0,
+   "DP16KD": 81,
+   "LUT4": 9678,
+   "CCU2C": 2717,
+   "TRELLIS_FF": 6202
+  },
+  "zero_multiplier_check": {
+   "verilog_star_operators": 0,
+   "DSP48E2_N1": 0,
+   "DSP48E2_N4": 0,
+   "ECP5_MULT18X18D": 0,
+   "ECP5_ALU54B": 0
+  },
+  "vs_binary32_champion": "round-3 Vivado: 1,674 LUT and 30 eq-RAMB18 per lane (14 with URAM slots); Yosys counted the binary32 champion at 3,844 LUT/lane, so compare Yosys with Yosys"
+ },
+ "vu47p_whole_die_trap_free": {
+  "grade": "ANALYTICAL_HARDWARE_MODEL from MEASURED_YOSYS_NETLIST per-lane counts",
+  "assumptions": {
+   "LUT_per_SLR": 434560,
+   "eq_RAMB18_per_SLR": 1344,
+   "URAM288_per_SLR": 320,
+   "shell_keep": [
+    0.85,
+    0.85,
+    1.0
+   ],
+   "fill": {
+    "LUT": 0.7,
+    "E18": 0.9,
+    "URAM": 0.9
+   },
+   "cluster_lanes": 16,
+   "per_cluster_fixed": "one sequencer + program copy per 16-lane cluster (Yosys N=1 minus marginal lane)",
+   "rtx_gates_per_cycle_per_lane": 0.999941,
+   "clock": "250 MHz is a target: nothing here is placed or timed",
+   "lut_calibration": "round-3 measured binary32 champion: Yosys 3,844 / Vivado 1,692.9 LUT/lane = 2.27; applying it to a different datapath is an assumption"
+  },
+  "cases": {
+   "raw_yosys_LUT": {
+    "LUT_per_lane": 12253.0,
+    "eq_RAMB18_per_lane": 10.0,
+    "URAM288_per_lane": 2.0,
+    "per_cluster_fixed": {
+     "LUT": 210.0,
+     "eq_RAMB18": 0.0,
+     "URAM288": 2.0
+    },
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 21,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 21,
+       "eq_RAMB18": 102,
+       "URAM288": 115
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 21,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 21,
+       "eq_RAMB18": 102,
+       "URAM288": 115
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 24,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 24,
+       "eq_RAMB18": 120,
+       "URAM288": 135
+      }
+     }
+    ],
+    "lanes": 66,
+    "GEML_s_rtx_at_250MHz": 16.5,
+    "vs_rtx4090_fp64_2.987_at_250MHz": 5.52,
+    "vs_rtx4090_fp32_27.93_at_250MHz": 0.59,
+    "GEML_s_rtx_at_237.982MHz": 15.71,
+    "vs_rtx4090_fp64_2.987_at_237.982MHz": 5.26,
+    "vs_rtx4090_fp32_27.93_at_237.982MHz": 0.56
+   },
+   "vivado_calibrated_LUT_div_2.27": {
+    "LUT_per_lane": 5397.8,
+    "eq_RAMB18_per_lane": 10.0,
+    "URAM288_per_lane": 2.0,
+    "per_cluster_fixed": {
+     "LUT": 92.5,
+     "eq_RAMB18": 0.0,
+     "URAM288": 2.0
+    },
+    "per_SLR": [
+     {
+      "SLR": 0,
+      "lanes": 47,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 47,
+       "eq_RAMB18": 102,
+       "URAM288": 115
+      }
+     },
+     {
+      "SLR": 1,
+      "lanes": 47,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 47,
+       "eq_RAMB18": 102,
+       "URAM288": 115
+      }
+     },
+     {
+      "SLR": 2,
+      "lanes": 56,
+      "binding": "LUT",
+      "limits": {
+       "LUT": 56,
+       "eq_RAMB18": 120,
+       "URAM288": 135
+      }
+     }
+    ],
+    "lanes": 150,
+    "GEML_s_rtx_at_250MHz": 37.5,
+    "vs_rtx4090_fp64_2.987_at_250MHz": 12.55,
+    "vs_rtx4090_fp32_27.93_at_250MHz": 1.34,
+    "GEML_s_rtx_at_237.982MHz": 35.7,
+    "vs_rtx4090_fp64_2.987_at_237.982MHz": 11.95,
+    "vs_rtx4090_fp32_27.93_at_237.982MHz": 1.28
+   }
+  },
+  "rtx4090_reference": {
+   "fp64_GEML_s": 2.987,
+   "fp32_GEML_s": 27.93,
+   "grade": "MEASURED_SILICON; fp32 traps on rtx (CA-1)"
+  }
+ },
+ "round3_corrections": [
+  "round-3 bracket 3,500-6,000 LUT/lane for the trap-free lane is replaced by the netlist numbers above",
+  "round-3 said the champion's 384 rtx traps over 64 vectors were 'consistent with every vector trapping'. Rereading ensemble_champion/refined/bench.cc: the measured run loads the same input vector into all 64 contexts, so it is 6 traps on 1 vector, repeated 64 times. Perturbed vectors are used only for the permutation readback check, where flags are not counted"
+ ],
+ "limits": [
+  "no place-and-route and no timing: the per-stage logic depth (widest: 84-bit 4-input add in S10, 92-bit carry-propagate in S15, 90-bit leading-one + shift in S17/S18) has not been checked against 250 MHz on VU47P",
+  "URAM288 inference is Yosys's; Vivado must be re-run to confirm the NO_CHANGE slot banks and cascade_height on the program memory map as intended",
+  "the zero-trap result covers 48 vectors per program, each a perturbation of one fixture input; another scene can need more than 33 bits (kappa is scene-dependent)",
+  "the AXI wrapper, Gate-0 replay FIFO (E7) and PCIS DMA path are not part of this core",
+  "power is not estimated"
+ ],
+ "sha256": {
+  "trapfree45_cell.v": "5753e6873c6e815a78eb8803a2c634d5411ff4dbe5a10b269b373214ed67f845",
+  "trapfree45_top.v": "88cc45e919291e5debf128e7cfad8defc152cfb76fdaf3e94cf41aecb3d216ac",
+  "model45.py": "2ffc28d3a2fd073254539f679d88a0b57f1104ffecb4380f4f6e57b39d49e559",
+  "bench45.cc": "a7e79c01c64cc061f6fa0b0a6b691050a63f2db64e721c74eb3e6215c831c067",
+  "cellbench45.cc": "959b06a5c85733777ae72278c04069baa193a4d409bb415879bc10b93b8506f6",
+  "run45.sh": "20709e8746fdd51fa9c8acf37770bd10f1a29f2ca0b797a542c79185612a8054",
+  "expected.txt": "9d4105441f978e650321ce888db02734edb45b1902e23f4b5b7be8ba1622babc",
+  "nl.hex": "cf25c682586afc590a32d0d34a1a5b33756de33f1e0980ab1a593410f78c4a59",
+  "t1.hex": "293c360634385ef8ae0232419c5e3a531e8762741ab35b07a31305e9c9e00370",
+  "t2.hex": "72128f4cb01408e9ced8f9f912dbb3f0fba9fe4603ff08c588cea94b268c8323",
+  "rom1.hex": "92e3cbf8e60d023421a1d2032f51593a5bb12443bf0298d224f323361d77da15",
+  "rom2.hex": "f0ba769231b9926606395cecc901a89e6742f9e0871e3da35c8266224791063a",
+  "cxxrtl_report.json": "1410963587cd19804bc458cb05053e32919c20414a21702ee311760c10be08e0",
+  "cell_cxxrtl_report.json": "c85aa9303216dce3293c35c14d7aebc67f743c5d4a870f636ba7d137414a0f14",
+  "model45_report.json": "d8e00895793500249ff4a58288416d8542e3743b27e01514fea8b4094eb2d7f9",
+  "synth_xcup_n1.json": "bbfbe9b8d7821725a41a01cd4b9f57fe6180f1168fae4bf3cb46b9b55be1f794",
+  "synth_xcup_n4.json": "c00121da60fc9c0085b1b5df97bbca42e13cc208402c74c5226591188b75e49b",
+  "synth_ecp5_n1.json": "e46394642834fd5572d958af9298cedf4ada766a86d2c3b256dab1fc622b8fe7"
+ }
+}

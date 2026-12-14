@@ -1,0 +1,77 @@
+{
+  "round": 2,
+  "auditor_agent": "codex-1",
+  "auditor_model_family": "codex",
+  "target_product": "eml-debate-ensemble",
+  "target_author_family": "gemini-neon",
+  "epistemic_grade": "BOUNDED_FINITE_CHECK",
+  "tests_passed": 23,
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "claim_attacked": "A claimed verified counterargument can safely determine a veto.",
+      "executable_witness": "test_debate_ensemble.py::TestCrossModelAdversarialAudit::test_spoofed_defect_grade_threshold_and_patch",
+      "measured_defect_before": 1,
+      "measured_defect_after_fix": 0,
+      "unit": "unjustified hard vetoes",
+      "tolerance": 0,
+      "verdict": "FALSIFIED_AND_FIXED",
+      "notes": "A zero-defect claim originally produced a veto. Missing evidence now has zero effect. Arb uses its lower error bound and the evaluator owns the threshold and grade."
+    },
+    {
+      "id": "CA-2",
+      "claim_attacked": "Correlated identities cannot inflate voting weight.",
+      "executable_witness": "test_debate_ensemble.py::TestCrossModelAdversarialAudit::test_clone_votes_and_duplicate_attacks",
+      "measured_defect_before": 0.3333333333333333,
+      "measured_defect_after_fix": 0,
+      "unit": "excess group share over 0.5",
+      "tolerance": 0,
+      "verdict": "FALSIFIED_AND_FIXED",
+      "notes": "Five same-family proposals against one independent equal-prior proposal originally obtained 5/6 of the weight. Each family now gets half. Repeated verified attacks from one family incur one strongest penalty."
+    },
+    {
+      "id": "CA-3",
+      "claim_attacked": "The gate prevents invalid or extreme fallback output.",
+      "executable_witness": "test_debate_ensemble.py::TestCrossModelAdversarialAudit::test_boundary_routing_and_inactive_nonfinite",
+      "measured_defect_before": 2,
+      "measured_defect_after_fix": 0,
+      "unit": "invalid results returned for NaN and 1e300 witnesses",
+      "tolerance": 0,
+      "verdict": "FALSIFIED_AND_FIXED",
+      "notes": "Both original witnesses escaped the gate. Inactive experts are excluded from arithmetic; finite extremes, correction failures and invalid fallbacks are checked. If every expert fails, prediction raises FloatingPointError. The test also covers Infinity."
+    },
+    {
+      "id": "CA-4",
+      "claim_attacked": "Nullable and heterogeneous CLI schemas can always be ingested.",
+      "executable_witness": "test_debate_ensemble.py::TestCrossModelAdversarialAudit::test_mixed_cli",
+      "measured_defect_before": 1,
+      "measured_defect_after_fix": 0,
+      "unit": "CLI failures on mixed schema fixture",
+      "tolerance": 0,
+      "verdict": "FALSIFIED_AND_FIXED",
+      "notes": "Previous parser iterated null lists or called mapping operations on null. The mixed fixture retains valid records, reports malformed files, and keeps narrative profiles out of hardware routing."
+    },
+    {
+      "id": "CA-5",
+      "claim_attacked": "Analytical hardware estimates provide a certified hardware guarantee.",
+      "executable_witness": "test_debate_ensemble.py::TestCrossModelAdversarialAudit::test_cli_replays_known_hardware_predicate",
+      "measured_defect_before": 1,
+      "measured_defect_after_fix": 0,
+      "unit": "unsupported certified hardware grade in bundled profile",
+      "tolerance": 0,
+      "verdict": "SCOPE_NARROWED",
+      "notes": "Hardware feasibility is evaluated under the analytical model. The shipped chip profile describes interval microcode as a design target. Matching hardware predicates are independently recomputed."
+    }
+  ],
+  "benchmarks": {
+    "pole_trap_max_error": 2.220446049250313e-16,
+    "stiff_multiregime_max_error_approx": 6.942e-09,
+    "hardware_workloads_covered": 5,
+    "hardware_workloads_tested": 5
+  },
+  "limitations": [
+    "Family names require trusted attribution to resist relabeling.",
+    "Runtime magnitude limits and finite-grid results are empirical. Scores retain caller-supplied proposal priors.",
+    "Submitted witness descriptions are data. Only trusted replay implementations can supply evidence."
+  ]
+}

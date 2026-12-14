@@ -1,0 +1,1016 @@
+{
+  "experiment": "Dyadic output gain on continuous group-interleaved Signed4 PureEMLLM",
+  "scope": "Initialization diagnostics and a short single-seed matched-token training experiment. No fitted scaling exponent.",
+  "model": {
+    "source": "experiments/eml_lm_scaling/models.py",
+    "gain": "After each Signed4 projection, including its bias and the readout, repeatedly add the output to itself s times. s=floor(0.5*log2(din/4)+0.5).",
+    "attention": "Repository causal eml_mix at T=128, positional log lag bias, reference-coordinate centering, softplus FFN, unscaled residuals; no additional score shift.",
+    "seed": 7,
+    "ladder": [
+      {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4,
+        "N_total": 25056,
+        "projection_shift": 2,
+        "down_shift": 2
+      },
+      {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4,
+        "N_total": 100064,
+        "projection_shift": 2,
+        "down_shift": 3
+      },
+      {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4,
+        "N_total": 399988,
+        "projection_shift": 2,
+        "down_shift": 3
+      },
+      {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4,
+        "N_total": 1599984,
+        "projection_shift": 3,
+        "down_shift": 4
+      },
+      {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4,
+        "N_total": 6400112,
+        "projection_shift": 3,
+        "down_shift": 4
+      },
+      {
+        "width": 544,
+        "hidden": 1748,
+        "layers": 8,
+        "heads": 4,
+        "N_total": 24999072,
+        "projection_shift": 4,
+        "down_shift": 4
+      },
+      {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4,
+        "N_total": 100000064,
+        "projection_shift": 4,
+        "down_shift": 5
+      }
+    ]
+  },
+  "corpus": {
+    "path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/eml_lm_scaling/b3_corpus_ctx128.npz",
+    "sha256": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+    "frame_length_bytes": 129,
+    "sampling": "NumPy default_rng permutation without replacement, seed 73 for train and 91 for val. One 128-target train window per update; same 4 validation windows (512 targets) throughout. Gradient probe uses the first training window. No test windows used."
+  },
+  "optimizer": {
+    "lr": 0.0009765625,
+    "betas": [
+      0.875,
+      0.96875
+    ],
+    "epsilon": 5.960464477539063e-08,
+    "weight_decay_per_step": 7.62939453125e-06,
+    "implementations": [
+      "torch.optim.AdamW",
+      "experiments.eml_lm_scaling.optimizer.HardwareOptimizerEmulation"
+    ]
+  },
+  "numerical_methods": {
+    "training": "FP32 CPU; repository Signed4 and eml_mix paths with parameter-free repeated-add forward hooks.",
+    "diagnostics": "Same model, FP32 CPU. For projections only, grouped exp sums are evaluated via factored BLAS with a common detached exponent offset. This host optimization uses products. The atomic graph and training forward use the original LSE formulation. Gradient metrics cover weight tensors, excluding bias. Absolute gradients strictly below epsilon are counted.",
+    "atomic_and_cpu_crosscheck": {
+      "atomic": {
+        "max_abs_error": 8.881784197001252e-16,
+        "gates": 35087,
+        "wavefront_depth": 767,
+        "min_ln_arg": 2.6217273894613575e-07,
+        "max_exp_arg": 16.154262241479262,
+        "gate0_pole_violations": 0,
+        "multiplications": 0
+      },
+      "general_multiply_gates": 0,
+      "ctx128_fp64_max_logits_error": 7.993605777301127e-15,
+      "ctx128_fp64_max_grad_error": 4.440892098500626e-16
+    },
+    "hardware": "The added gain requires no multiplier in the atomic graph. No RTL implementation or DSP synthesis measurement in this study."
+  },
+  "source_sha256": {
+    "models.py": "d5178b0570871d5c23d78eda0c5d48f023d348a522239a520faa1e405707f552",
+    "optimizer.py": "c810b5725faf331031d337bb7452002ededcf7041d7a14cd304fb2f33d8ec245",
+    "fast_lse_kernel.py": "37c546369da02b74844c44437840cb9f2d532b9c731fd968be1b6521b75c84ec",
+    "study.py": "3152f30f5201a8310e03613c94fd7f4689483c518e06baceacb5e9dd94537a54",
+    "optional_rung.py": "1e6b8ba5695fb526afe5b27e080d799f0e576c5730f84dbb74f8d350681b6acb"
+  },
+  "matched_gradient_probe": [
+    {
+      "rung": 0,
+      "enabled": false,
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "nll": 5.617844104766846,
+      "gradients": {
+        "first.q": {
+          "rms": 6.253264584115677e-09,
+          "l2": 2.001044666917016e-07,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 8.481963520767952e-09,
+          "l2": 2.7142283266457446e-07,
+          "fraction_below_eps": 0.9990234375
+        },
+        "first.up": {
+          "rms": 1.4037210946259802e-05,
+          "l2": 0.0006352516511389658,
+          "fraction_below_eps": 0.0078125
+        },
+        "readout": {
+          "rms": 0.0011565649519929948,
+          "l2": 0.10468030981592842,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 0,
+      "enabled": true,
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "nll": 6.0336151123046875,
+      "gradients": {
+        "first.q": {
+          "rms": 1.0390753965035962e-05,
+          "l2": 0.0003325041268811508,
+          "fraction_below_eps": 0.015625
+        },
+        "first.k": {
+          "rms": 7.80269322347938e-06,
+          "l2": 0.00024968618315134017,
+          "fraction_below_eps": 0.0205078125
+        },
+        "first.up": {
+          "rms": 0.0021959926346533424,
+          "l2": 0.09937928213754182,
+          "fraction_below_eps": 0.00048828125
+        },
+        "readout": {
+          "rms": 0.0055608076094140375,
+          "l2": 0.5033068504947744,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 1,
+      "enabled": false,
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "nll": 5.499467849731445,
+      "gradients": {
+        "first.q": {
+          "rms": 8.0041792429458e-10,
+          "l2": 4.802507545767479e-08,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 9.259620237693942e-10,
+          "l2": 5.555772142616365e-08,
+          "fraction_below_eps": 1.0
+        },
+        "first.up": {
+          "rms": 2.9277764571759438e-06,
+          "l2": 0.0002904259799581064,
+          "fraction_below_eps": 0.021544715447154472
+        },
+        "readout": {
+          "rms": 0.0006179899276660576,
+          "l2": 0.07659087033518627,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 1,
+      "enabled": true,
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "nll": 5.458400249481201,
+      "gradients": {
+        "first.q": {
+          "rms": 2.3699779575049737e-06,
+          "l2": 0.00014219867745029845,
+          "fraction_below_eps": 0.03333333333333333
+        },
+        "first.k": {
+          "rms": 2.8031271285093845e-06,
+          "l2": 0.00016818762771056311,
+          "fraction_below_eps": 0.07861111111111112
+        },
+        "first.up": {
+          "rms": 0.0006353369630033679,
+          "l2": 0.06302337722253624,
+          "fraction_below_eps": 0.0003048780487804878
+        },
+        "readout": {
+          "rms": 0.0043315389964425416,
+          "l2": 0.5368313086934391,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 2,
+      "enabled": false,
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "nll": 5.549387454986572,
+      "gradients": {
+        "first.q": {
+          "rms": 2.094499636246401e-10,
+          "l2": 2.0107196507965482e-08,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 1.9578322907657766e-10,
+          "l2": 1.8795189991351464e-08,
+          "fraction_below_eps": 1.0
+        },
+        "first.up": {
+          "rms": 5.201196863953291e-07,
+          "l2": 0.00010343976293638857,
+          "fraction_below_eps": 0.12722491909385114
+        },
+        "readout": {
+          "rms": 0.0003939298400395533,
+          "l2": 0.06175533456339879,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 2,
+      "enabled": true,
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "nll": 5.5879621505737305,
+      "gradients": {
+        "first.q": {
+          "rms": 3.275492616745186e-07,
+          "l2": 3.1444729120753776e-05,
+          "fraction_below_eps": 0.2378472222222222
+        },
+        "first.k": {
+          "rms": 2.837395239418484e-07,
+          "l2": 2.723899429841745e-05,
+          "fraction_below_eps": 0.2725694444444444
+        },
+        "first.up": {
+          "rms": 8.111464596720552e-05,
+          "l2": 0.01613182497987483,
+          "fraction_below_eps": 0.0008343446601941747
+        },
+        "readout": {
+          "rms": 0.0019436281890891634,
+          "l2": 0.30469742802932254,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 3,
+      "enabled": false,
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "nll": 5.551255226135254,
+      "gradients": {
+        "first.q": {
+          "rms": 7.205759316872409e-12,
+          "l2": 1.4411518633744897e-09,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 6.507813775481842e-12,
+          "l2": 1.3015627550963758e-09,
+          "fraction_below_eps": 1.0
+        },
+        "first.up": {
+          "rms": 1.1601447496376008e-07,
+          "l2": 3.784277650858719e-05,
+          "fraction_below_eps": 0.4706766917293233
+        },
+        "readout": {
+          "rms": 0.00018395894759957359,
+          "l2": 0.04162515817843197,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 3,
+      "enabled": true,
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "nll": 10.153952598571777,
+      "gradients": {
+        "first.q": {
+          "rms": 9.54611231905048e-06,
+          "l2": 0.001909222463810104,
+          "fraction_below_eps": 0.006425
+        },
+        "first.k": {
+          "rms": 8.918339229246568e-06,
+          "l2": 0.0017836678458493203,
+          "fraction_below_eps": 0.0136
+        },
+        "first.up": {
+          "rms": 0.006372515088216304,
+          "l2": 2.078651516168977,
+          "fraction_below_eps": 2.819548872180451e-05
+        },
+        "readout": {
+          "rms": 0.022107929247398243,
+          "l2": 5.002453340424847,
+          "fraction_below_eps": 0.74328125
+        }
+      }
+    },
+    {
+      "rung": 4,
+      "enabled": false,
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "nll": 5.544123649597168,
+      "gradients": {
+        "first.q": {
+          "rms": 1.0762636835310968e-12,
+          "l2": 3.702347071347015e-10,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 1.2368211935465902e-12,
+          "l2": 4.2546649058003105e-10,
+          "fraction_below_eps": 1.0
+        },
+        "first.up": {
+          "rms": 3.538881615132985e-08,
+          "l2": 1.874952782592676e-05,
+          "fraction_below_eps": 0.9139485009119928
+        },
+        "readout": {
+          "rms": 0.00010863963658497037,
+          "l2": 0.03223944138170618,
+          "fraction_below_eps": 2.2710755813953488e-05
+        }
+      }
+    },
+    {
+      "rung": 4,
+      "enabled": true,
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "nll": 5.8776021003723145,
+      "gradients": {
+        "first.q": {
+          "rms": 7.397848638055699e-07,
+          "l2": 0.00025448599314911854,
+          "fraction_below_eps": 0.13032382368848025
+        },
+        "first.k": {
+          "rms": 7.676619511632593e-07,
+          "l2": 0.00026407571120016355,
+          "fraction_below_eps": 0.19598431584640347
+        },
+        "first.up": {
+          "rms": 0.0010166283289780704,
+          "l2": 0.5386250012232531,
+          "fraction_below_eps": 0.00014962380300957592
+        },
+        "readout": {
+          "rms": 0.004081169525231253,
+          "l2": 1.211110694158017,
+          "fraction_below_eps": 0.0035542332848837207
+        }
+      }
+    },
+    {
+      "rung": 5,
+      "enabled": false,
+      "N_total": 24999072,
+      "N_non_emb": 24859808,
+      "nll": 5.542685508728027,
+      "gradients": {
+        "first.q": {
+          "rms": 2.1580744400431887e-13,
+          "l2": 1.1739924953835163e-10,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 2.0856345474978144e-13,
+          "l2": 1.1345851938388262e-10,
+          "fraction_below_eps": 1.0
+        },
+        "first.up": {
+          "rms": 8.174850263601455e-09,
+          "l2": 7.971682086483805e-06,
+          "fraction_below_eps": 0.9999652964732804
+        },
+        "readout": {
+          "rms": 6.808376073739175e-05,
+          "l2": 0.025407560555513128,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 5,
+      "enabled": true,
+      "N_total": 24999072,
+      "N_non_emb": 24859808,
+      "nll": 21.90416145324707,
+      "gradients": {
+        "first.q": {
+          "rms": 42.67147422473652,
+          "l2": 23213.2819782572,
+          "fraction_below_eps": 0.0
+        },
+        "first.k": {
+          "rms": 41.65220251070209,
+          "l2": 22658.7981658223,
+          "fraction_below_eps": 0.0
+        },
+        "first.up": {
+          "rms": 12467.194414148018,
+          "l2": 12157349.330602787,
+          "fraction_below_eps": 0.0
+        },
+        "readout": {
+          "rms": 0.011828137717081926,
+          "l2": 4.414035330170226,
+          "fraction_below_eps": 0.9273394416360294
+        }
+      }
+    },
+    {
+      "rung": 6,
+      "enabled": false,
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "nll": 5.537467956542969,
+      "gradients": {
+        "first.q": {
+          "rms": 3.839773689203221e-14,
+          "l2": 2.8414325300104552e-11,
+          "fraction_below_eps": 1.0
+        },
+        "first.k": {
+          "rms": 3.7985193819176866e-14,
+          "l2": 2.810904342619153e-11,
+          "fraction_below_eps": 1.0
+        },
+        "first.up": {
+          "rms": 2.1282473007031903e-09,
+          "l2": 3.717896361636449e-06,
+          "fraction_below_eps": 1.0
+        },
+        "readout": {
+          "rms": 4.9837365555142435e-05,
+          "l2": 0.021691566650602994,
+          "fraction_below_eps": 0.0
+        }
+      }
+    },
+    {
+      "rung": 6,
+      "enabled": true,
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "nll": 21.709413528442383,
+      "gradients": {
+        "first.q": {
+          "rms": 1173.8662583703358,
+          "l2": 868661.0311940747,
+          "fraction_below_eps": 0.0
+        },
+        "first.k": {
+          "rms": 1236.9567948637866,
+          "l2": 915348.0281992219,
+          "fraction_below_eps": 0.0
+        },
+        "first.up": {
+          "rms": 438355.85282684583,
+          "l2": 765776434.8102028,
+          "fraction_below_eps": 0.0
+        },
+        "readout": {
+          "rms": 0.008792716365259901,
+          "l2": 3.8270039146802315,
+          "fraction_below_eps": 0.9398384712837838
+        }
+      }
+    }
+  ],
+  "training_runs": [
+    {
+      "rung": 0,
+      "optimizer": "AdamW",
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 6.049276828765869
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 5.923468589782715
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 5.808149814605713
+        },
+        {
+          "D": 2048,
+          "val_nll_nats": 5.612817287445068
+        },
+        {
+          "D": 4096,
+          "val_nll_nats": 5.284931659698486
+        }
+      ]
+    },
+    {
+      "rung": 0,
+      "optimizer": "ShiftAdamW",
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 6.049276828765869
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 5.923468589782715
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 5.808149814605713
+        },
+        {
+          "D": 2048,
+          "val_nll_nats": 5.612817764282227
+        },
+        {
+          "D": 4096,
+          "val_nll_nats": 5.284931659698486
+        }
+      ]
+    },
+    {
+      "rung": 1,
+      "optimizer": "AdamW",
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 5.572270393371582
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 5.326545238494873
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 5.090324401855469
+        },
+        {
+          "D": 2048,
+          "val_nll_nats": 4.7525634765625
+        },
+        {
+          "D": 4096,
+          "val_nll_nats": 4.458672523498535
+        }
+      ]
+    },
+    {
+      "rung": 1,
+      "optimizer": "ShiftAdamW",
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 5.572270393371582
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 5.326545238494873
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 5.090324401855469
+        },
+        {
+          "D": 2048,
+          "val_nll_nats": 4.752562999725342
+        },
+        {
+          "D": 4096,
+          "val_nll_nats": 4.458672523498535
+        }
+      ]
+    },
+    {
+      "rung": 2,
+      "optimizer": "AdamW",
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 5.60966682434082
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 5.352611541748047
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 5.140289306640625
+        },
+        {
+          "D": 2048,
+          "val_nll_nats": 4.800451755523682
+        },
+        {
+          "D": 4096,
+          "val_nll_nats": 4.496199607849121
+        }
+      ]
+    },
+    {
+      "rung": 2,
+      "optimizer": "ShiftAdamW",
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 5.60966682434082
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 5.352611541748047
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 5.140289306640625
+        },
+        {
+          "D": 2048,
+          "val_nll_nats": 4.800451755523682
+        },
+        {
+          "D": 4096,
+          "val_nll_nats": 4.496199607849121
+        }
+      ]
+    },
+    {
+      "rung": 3,
+      "optimizer": "AdamW",
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 10.0819730758667
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 9.801568984985352
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 9.451011657714844
+        }
+      ]
+    },
+    {
+      "rung": 3,
+      "optimizer": "ShiftAdamW",
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "checkpoints": [
+        {
+          "D": 0,
+          "val_nll_nats": 10.0819730758667
+        },
+        {
+          "D": 512,
+          "val_nll_nats": 9.801370620727539
+        },
+        {
+          "D": 1024,
+          "val_nll_nats": 13.593525886535645
+        }
+      ]
+    }
+  ],
+  "monotonicity": {
+    "AdamW": {
+      "across_N": [
+        {
+          "D": 0,
+          "loss_by_rung": [
+            6.049276828765869,
+            5.572270393371582,
+            5.60966682434082,
+            10.0819730758667
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": false
+        },
+        {
+          "D": 512,
+          "loss_by_rung": [
+            5.923468589782715,
+            5.326545238494873,
+            5.352611541748047,
+            9.801568984985352
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": false
+        },
+        {
+          "D": 1024,
+          "loss_by_rung": [
+            5.808149814605713,
+            5.090324401855469,
+            5.140289306640625,
+            9.451011657714844
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": false
+        },
+        {
+          "D": 2048,
+          "loss_by_rung": [
+            5.612817287445068,
+            4.7525634765625,
+            4.800451755523682
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": null
+        },
+        {
+          "D": 4096,
+          "loss_by_rung": [
+            5.284931659698486,
+            4.458672523498535,
+            4.496199607849121
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": null
+        }
+      ],
+      "across_D": [
+        {
+          "rung": 0,
+          "strictly_decreasing": true
+        },
+        {
+          "rung": 1,
+          "strictly_decreasing": true
+        },
+        {
+          "rung": 2,
+          "strictly_decreasing": true
+        },
+        {
+          "rung": 3,
+          "strictly_decreasing": true
+        }
+      ]
+    },
+    "ShiftAdamW": {
+      "across_N": [
+        {
+          "D": 0,
+          "loss_by_rung": [
+            6.049276828765869,
+            5.572270393371582,
+            5.60966682434082,
+            10.0819730758667
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": false
+        },
+        {
+          "D": 512,
+          "loss_by_rung": [
+            5.923468589782715,
+            5.326545238494873,
+            5.352611541748047,
+            9.801370620727539
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": false
+        },
+        {
+          "D": 1024,
+          "loss_by_rung": [
+            5.808149814605713,
+            5.090324401855469,
+            5.140289306640625,
+            13.593525886535645
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": false
+        },
+        {
+          "D": 2048,
+          "loss_by_rung": [
+            5.612817764282227,
+            4.752562999725342,
+            4.800451755523682
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": null
+        },
+        {
+          "D": 4096,
+          "loss_by_rung": [
+            5.284931659698486,
+            4.458672523498535,
+            4.496199607849121
+          ],
+          "strictly_decreasing_first_three": false,
+          "strictly_decreasing_all_four": null
+        }
+      ],
+      "across_D": [
+        {
+          "rung": 0,
+          "strictly_decreasing": true
+        },
+        {
+          "rung": 1,
+          "strictly_decreasing": true
+        },
+        {
+          "rung": 2,
+          "strictly_decreasing": true
+        },
+        {
+          "rung": 3,
+          "strictly_decreasing": false
+        }
+      ]
+    }
+  },
+  "largest_rung": {
+    "first_q_fraction_below_eps_before_after": [
+      1.0,
+      0.0
+    ],
+    "first_k_fraction_below_eps_before_after": [
+      1.0,
+      0.0
+    ],
+    "first_up_fraction_below_eps_before_after": [
+      1.0,
+      0.0
+    ],
+    "initial_nll_before_after": [
+      5.537467956542969,
+      21.709413528442383
+    ],
+    "interpretation": "Gain alone clears the initial epsilon threshold in the three first-block tensors but greatly amplifies gradients, raises initial NLL and leaves most readout weight gradients below epsilon. A two-bit residual right shift restores near-uniform initial loss and puts most first Q/K gradients back below epsilon."
+  },
+  "interpretation": "Cross-size comparisons use the same token budget and held-out targets. Both width and depth change along the ladder. The backward probe measures initial gradient scale, not optimization quality. A single small held-out slice and seed do not establish a population ordering or a scaling law.",
+  "residual_depth_followup": {
+    "method": "After the output-projection and FFN-down gain, apply exponent -round(log2(2*layers)/2). Same model seed, gradient frame and accelerated FP32 diagnostic. No training or micro-DAG measurements for this variant.",
+    "rows": [
+      {
+        "rung": 5,
+        "residual_right_shift": 2,
+        "nll": 5.552236080169678,
+        "gradients": {
+          "first.q": {
+            "rms": 5.535213882601558e-08,
+            "fraction_below_eps": 0.808806633866782
+          },
+          "first.k": {
+            "rms": 5.6384394630632656e-08,
+            "fraction_below_eps": 0.8606049956747405
+          },
+          "first.up": {
+            "rms": 1.1899249885061874e-05,
+            "fraction_below_eps": 0.00739079956925562
+          },
+          "readout": {
+            "rms": 0.0012339306368593745,
+            "fraction_below_eps": 7.180606617647059e-06
+          }
+        }
+      },
+      {
+        "rung": 6,
+        "residual_right_shift": 2,
+        "nll": 5.51269006729126,
+        "gradients": {
+          "first.q": {
+            "rms": 1.5581662641575966e-08,
+            "fraction_below_eps": 0.9938166544923301
+          },
+          "first.k": {
+            "rms": 1.5377028197968195e-08,
+            "fraction_below_eps": 0.9913038714390066
+          },
+          "first.up": {
+            "rms": 6.960907100861342e-06,
+            "fraction_below_eps": 0.011243348100768082
+          },
+          "readout": {
+            "rms": 0.0009342193676958819,
+            "fraction_below_eps": 0.0
+          }
+        }
+      }
+    ],
+    "exploratory_one_bit_at_100M": [
+      {
+        "rung": 6,
+        "residual_right_shift": 1,
+        "nll": 18.98680305480957,
+        "gradients": {
+          "first.q": {
+            "rms": 1.555087048861734e-05,
+            "fraction_below_eps": 0.005241051862673484
+          },
+          "first.k": {
+            "rms": 1.62981618904182e-05,
+            "fraction_below_eps": 0.012576698319941564
+          },
+          "first.up": {
+            "rms": 0.012183258966158133,
+            "fraction_below_eps": 1.1796471544289196e-05
+          },
+          "readout": {
+            "rms": 0.02357893031549833,
+            "fraction_below_eps": 0.9017736486486486
+          }
+        }
+      }
+    ]
+  },
+  "native_100M_gain_crosscheck": {
+    "rung": 6,
+    "enabled": true,
+    "N_total": 100000064,
+    "N_non_emb": 99810624,
+    "nll": 21.874908447265625,
+    "gradients": {
+      "first.q": {
+        "rms": 64.60838766263957,
+        "fraction_below_eps": 0.0
+      },
+      "first.k": {
+        "rms": 70.60836120549237,
+        "fraction_below_eps": 0.0
+      },
+      "first.up": {
+        "rms": 37119.925960505054,
+        "fraction_below_eps": 0.0
+      },
+      "readout": {
+        "rms": 0.010544067742476427,
+        "fraction_below_eps": 0.946605785472973
+      }
+    },
+    "comparison": "Native and factored FP32 agree on zero below-epsilon fractions for first Q/K/up. Native first-Q RMS is 64.61 versus 1173.87 factored. At this gain the quantitative norm is highly sensitive to evaluation order; use native values for the repository implementation."
+  },
+  "findings": [
+    "AdamW at D=4096: strictly decreasing NLL across required first three rungs = False; four-rung ordering at the last shared checkpoint (1024 tokens) = False.",
+    "ShiftAdamW at D=4096: strictly decreasing NLL across required first three rungs = False; four-rung ordering at the last shared checkpoint (1024 tokens) = False."
+  ]
+}

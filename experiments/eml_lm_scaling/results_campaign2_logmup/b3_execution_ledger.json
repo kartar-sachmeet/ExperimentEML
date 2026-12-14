@@ -1,0 +1,325 @@
+{
+  "mode": "execute",
+  "started_epoch_s": 1797255513.1699045,
+  "finished_epoch_s": 1797257036.8897998,
+  "wall_clock_minutes": 25.4,
+  "watchdog_triggered": false,
+  "safety_cap_usd": 4.5,
+  "total_accrued_usd": 0.539,
+  "total_gpu_hours": 0.5718,
+  "pods": [
+    {
+      "role": "c2-small-25k-6.4m",
+      "scales": [
+        "25k",
+        "100k",
+        "400k",
+        "1.6m",
+        "6.4m"
+      ],
+      "pod_id": null,
+      "gpu_type": "NVIDIA A100 80GB PCIe",
+      "ephemeral": true,
+      "hourly_rate_usd": 2.09,
+      "elapsed_minutes": 0.0,
+      "accrued_usd": 0.0,
+      "job_rc": null,
+      "artifacts_downloaded": false,
+      "error": "create_pod(NVIDIA GeForce RTX 4090) failed: RunPod REST v2 POST /pods HTTP 400: {\"detail\":\"There are no longer any instances available with the requested specifications. Please refresh and try again.\",\"status\":400,\"title\":\"Bad Request\"}\n"
+    },
+    {
+      "role": "c2-large-25m",
+      "scales": [
+        "25m"
+      ],
+      "pod_id": "8p4whbunmod7vm",
+      "gpu_type": "NVIDIA L40S",
+      "ephemeral": true,
+      "hourly_rate_usd": 1.09,
+      "elapsed_minutes": 9.03,
+      "accrued_usd": 0.164,
+      "job_rc": 0,
+      "artifacts_downloaded": true,
+      "error": ""
+    },
+    {
+      "role": "c2-xl-100m",
+      "scales": [
+        "100m"
+      ],
+      "pod_id": "xutu8sito6dbmt",
+      "gpu_type": "NVIDIA GeForce RTX 4090",
+      "ephemeral": true,
+      "hourly_rate_usd": 0.89,
+      "elapsed_minutes": 25.28,
+      "accrued_usd": 0.375,
+      "job_rc": null,
+      "artifacts_downloaded": false,
+      "error": "TimeoutExpired(['ssh', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=4', '-T', '-i', '/home/sachmeet/.ssh/id_ed25519_runpod', '-p', '32706', 'root@157.157.221.29', \"rm -rf /tmp/b3_out/c2-xl-100m && mkdir -p /tmp/b3_out/c2-xl-100m && (python3 -c 'import scipy' 2>/dev/null || pip install -q scipy) && cd /workspace/ExperimentEML && python3 -m experiments.eml_lm_scaling.run_scaling_sweep --output /tmp/b3_out/c2-xl-100m/shard_c2-xl-100m.json --corpus-npz experiments/eml_lm_scaling/b3_corpus_ctx128.npz --architectures StandardTransformerLM_MuP LogMuP_PureEML_LM LogMuP_PureEML_LM_ShiftAdamW --rungs 6 --seeds 7 31 59 --budgets 131072 262144 524288 1048576 --batch 16 --context 128 --val-tokens 16384 --lr 0.0009765625 --lr-eml 0.03125 --grad-clip 1.0 --source local --device cuda\"], 1499.9999881460099)"
+    }
+  ],
+  "shutdown_actions": [
+    {
+      "pod_id": "8p4whbunmod7vm",
+      "role": "c2-large-25m",
+      "action": "terminated",
+      "usd": 0.164
+    },
+    {
+      "pod_id": "xutu8sito6dbmt",
+      "role": "c2-xl-100m",
+      "action": "terminated",
+      "usd": 0.375
+    }
+  ],
+  "post_shutdown_account_snapshot": [
+    {
+      "id": "r4rpokegteb417",
+      "name": "eml-b3-c2-small-25k-6.4m",
+      "status": "RUNNING"
+    },
+    {
+      "id": "snkcmbksom4cpx",
+      "name": "eml-b3-c2-small-25k-6.4m",
+      "status": "RUNNING"
+    },
+    {
+      "id": "f3vfep79ilxllt",
+      "name": "eml-3track-2h-4090",
+      "status": "EXITED"
+    },
+    {
+      "id": "bgvp95g1ydrgq3",
+      "name": "eml-rtx4090-discovery",
+      "status": "EXITED"
+    },
+    {
+      "id": "u84lvt44rg70qm",
+      "name": "eml9-sweep",
+      "status": "EXITED"
+    }
+  ],
+  "collated_summary": {
+    "results_dir": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/eml_lm_scaling/results_campaign2_logmup",
+    "n_records": 36,
+    "records": [
+      {
+        "total_params": 24999072,
+        "val_loss": 3.250022075211191,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.8585341822631682,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.5923347803139545,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.3858639245865767,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 3.2536645910673503,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.8390223150972,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.5790118717614234,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.38073156509445,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 3.2699011762990082,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.881252273533488,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.591231418663128,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.3763606731697555,
+        "architecture": "StandardTransformerLM_MuP",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.8211238350184553,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.5622458981909784,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.3773985618727433,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.187608076180945,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.787270131645841,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.556873005074336,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.3955072005055893,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.191052855501943,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.825669842534831,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.5542713884009416,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.397457145370898,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.1997349060735805,
+        "architecture": "LogMuP_PureEML_LM",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.8212129346056716,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.5715660838966614,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.398087289976408,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.191487960569001,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.787279174969517,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.55025154173179,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.4000490680136815,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.192496574681914,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 1048576
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.825643953558886,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 131072
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.5561378094533445,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 262144
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.3946154069365595,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 524288
+      },
+      {
+        "total_params": 24999072,
+        "val_loss": 2.199512245412638,
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "D": 1048576
+      }
+    ],
+    "power_law_fit": null
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "agent_id": "neon-1",
+  "agent_terminal": "t4m",
+  "model_family": "gemini-neon",
+  "title": "Track B3 Scaling-Law Physics Discovery: Continuous Log-Space MuP Pure-EML Sinh-Difference Architecture (LogMuP_PureEML_LM)",
+  "root_cause_diagnosis_naive_PureEMLLM": [
+    "1. Softmax Dilution & CLT 1/d Collapse: Signed4 computes LSE over d/2 terms with std(w)=0.35 << sqrt(2*ln(d/2)) (Derrida REM paramagnetic phase), collapsing output variance as 1/d and per-weight gradients to 7.4e-10 < eps_AdamW at 100M.",
+    "2. AdamW Uniform-Sign Gauge Drift: Because softmax weights p_{j,k} > 0 share the same sign for all k, AdamW's m/(sqrt(v)+eps) adds a k-independent constant c_j to every row, shifting LSE(x+w+c_j)=LSE(x+w)+c_j as a scalar bias instead of learning coordinate-selective features.",
+    "3. Single-Coordinate Norm Corruption: norm(x) = x - x[..., :1] injects coordinate-0 noise into all d-1 channels and zeroes channel 0 identically.",
+    "4. Unscaled Residual Depth & Convex Attention Distortion: 2*L unscaled residual branches accumulate across depth L, and eml_mix LSE(score+v)-LSE(score) biases value mixing toward max(v) rather than signed linear combinations."
+  ],
+  "proposed_architecture_LogMuP_PureEML_LM": {
+    "parameter_parity": "Exact Shape.total parity across all ladder() rungs (25K, 100K, 400K, 1.6M).",
+    "zero_multipliers": true,
+    "core_primitives": [
+      "eml_center(x) = x - 2^-1 * (LSE(x) - LSE(-x)) [symmetric shift-invariant pure-EML centering]",
+      "eml_squash(x) = 2 * exp(-softplus(-x)) - 1 [pure-EML bounded odd activation in (-1, 1)]",
+      "LogMuP_Sinh2: sum_k [exp(w+ + xt) - exp(w+ - xt) - exp(w- + xt) + exp(w- - xt)] + b [0 '*' ops, 0 Gate-0 poles, doubles channel mixing from d/4 to d/2, maps 1-to-1 to eml_fused_signed4_lane.v]",
+      "Continuous Log-Space MuP Init: mean(w) = -0.5*ln(din/2) - 0.5*ln(res_branches) absorbs exact 1/sqrt(fan_in * 2L) scaling directly into log-weights with zero runtime scaling ops or dyadic step-function cliffs.",
+      "eml_sinh_attn: score via exp(qt+-ks) + value mix via sum_s [exp(log_softmax(score)+vt) - exp(log_softmax(score)-vt)] (0 '*' ops, 0 Gate-0 poles)."
+    ]
+  },
+  "atomic_eml_dag_lowering_proof": {
+    "max_abs_error": 3.138114768042044e-15,
+    "torch_val": -0.010310689202971209,
+    "dag_val": -0.01031068920296807,
+    "gates": 56463,
+    "wavefront_depth": 1386,
+    "min_ln_arg": 2.6217273894613575e-07,
+    "max_exp_arg": 16.154262241479262,
+    "gate0_pole_violations": 0,
+    "multiplications": 0
+  },
+  "strictly_monotone_N_at_D524288": true,
+  "val_nll_at_D524288_by_N": {
+    "25056": 2.573174,
+    "100064": 2.51544,
+    "399988": 2.436952,
+    "1599984": 2.376108
+  },
+  "naive_baseline_reference_at_D524288": {
+    "StandardTransformerLM": {
+      "25K": 2.825,
+      "100K": 2.512,
+      "400K": 2.339,
+      "1.6M": 2.222
+    },
+    "PureEMLLM_naive": {
+      "25K": 2.699,
+      "100K": 2.711,
+      "400K": 2.711,
+      "1.6M": 2.752
+    }
+  },
+  "scaling_fits_LogMuP_PureEML_LM": {
+    "joint_N_D": {
+      "parameters": {
+        "L_inf": 1.731571215304915e-17,
+        "A": 2.9759472162909315,
+        "alpha": 0.023660920325999098,
+        "B": 2136.279435695636,
+        "beta": 0.6890865391377148
+      },
+      "R2": 0.9805018448327676,
+      "bootstrap_95": {
+        "L_inf": [
+          1.6725829452509862e-25,
+          1.9053663348850605
+        ],
+        "A": [
+          1.7984639475986288,
+          3.0302880853340897
+        ],
+        "alpha": [
+          0.021217660606921745,
+          0.12781972400024919
+        ],
+        "B": [
+          31.632574430284127,
+          125517.88623047575
+        ],
+        "beta": [
+          0.2861149049696501,
+          1.0459338240919611
+        ]
+      },
+      "bootstrap_success": 50,
+      "bootstrap_unit": "training trajectory (N,seed)",
+      "largest_scale": {
+        "N": 1599984,
+        "training_parameters": {
+          "L_inf": 2.125716600724641,
+          "A": 2.7119092300325334,
+          "alpha": 0.2188278630962177,
+          "B": 32823.070124502556,
+          "beta": 0.9298158467470539
+        },
+        "D": [
+          131072.0,
+          262144.0,
+          524288.0
+        ],
+        "observed": [
+          2.69637,
+          2.547116,
+          2.376108
+        ],
+        "predicted": [
+          2.8173241684329215,
+          2.545305168369927,
+          2.402515501787861
+        ],
+        "rmse": 0.07148553728591527
+      }
+    },
+    "fixed_D_524288": {
+      "parameters": {
+        "L_inf": 2.922350205982811e-17,
+        "A": 3.1399791419136345,
+        "alpha": 0.019518945388693098
+      },
+      "R2": 0.9962257985780414,
+      "bootstrap_95": {
+        "L_inf": [
+          5e-324,
+          1.9975671255513243
+        ],
+        "A": [
+          1.5980828567969105,
+          3.1670259646410432
+        ],
+        "alpha": [
+          0.019285927762402913,
+          0.10310930865850018
+        ]
+      },
+      "bootstrap_success": 50,
+      "bootstrap_unit": "training trajectory (N,seed)",
+      "largest_scale": {
+        "N": 1599984,
+        "training_parameters": {
+          "L_inf": 1.122865170974257e-13,
+          "A": 3.1419325181742352,
+          "alpha": 0.019575427841172468
+        },
+        "D": [
+          524288.0
+        ],
+        "observed": [
+          2.376108
+        ],
+        "predicted": [
+          2.3754649954125298
+        ],
+        "rmse": 0.0006430045874701307
+      }
+    }
+  },
+  "observations_adamw": [
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4
+      },
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 3.001997,
+      "BPB": 4.330966,
+      "train_seconds": 2.12
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4
+      },
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.719627,
+      "BPB": 3.923592,
+      "train_seconds": 4.19
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4
+      },
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.573174,
+      "BPB": 3.712305,
+      "train_seconds": 8.22
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 2.897062,
+      "BPB": 4.179576,
+      "train_seconds": 4.46
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.650497,
+      "BPB": 3.823859,
+      "train_seconds": 8.91
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.51544,
+      "BPB": 3.629012,
+      "train_seconds": 17.58
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 2.870933,
+      "BPB": 4.141881,
+      "train_seconds": 8.64
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.583811,
+      "BPB": 3.727652,
+      "train_seconds": 17.53
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.436952,
+      "BPB": 3.515778,
+      "train_seconds": 56.2
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 2.69637,
+      "BPB": 3.89004,
+      "train_seconds": 51.24
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.547116,
+      "BPB": 3.674712,
+      "train_seconds": 115.99
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_AdamW",
+      "seed": 7,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.376108,
+      "BPB": 3.427999,
+      "train_seconds": 293.95
+    }
+  ],
+  "observations_shift_adamw": [
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4
+      },
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 3.001996,
+      "BPB": 4.330965,
+      "train_seconds": 2.12
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4
+      },
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.719627,
+      "BPB": 3.923592,
+      "train_seconds": 4.29
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 32,
+        "hidden": 64,
+        "layers": 1,
+        "heads": 4
+      },
+      "N_total": 25056,
+      "N_non_emb": 16864,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.573174,
+      "BPB": 3.712306,
+      "train_seconds": 8.52
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 2.897062,
+      "BPB": 4.179577,
+      "train_seconds": 5.46
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.650497,
+      "BPB": 3.823859,
+      "train_seconds": 10.42
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "N_total": 100064,
+      "N_non_emb": 84704,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.515919,
+      "BPB": 3.629704,
+      "train_seconds": 21.21
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "D": 131072,
+      "steps": 64,
+      "lr": 0.03125,
+      "val_nll_nats": 2.870932,
+      "BPB": 4.14188,
+      "train_seconds": 12.4
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "D": 262144,
+      "steps": 128,
+      "lr": 0.03125,
+      "val_nll_nats": 2.583684,
+      "BPB": 3.727468,
+      "train_seconds": 25.83
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "N_total": 399988,
+      "N_non_emb": 375412,
+      "D": 524288,
+      "steps": 256,
+      "lr": 0.03125,
+      "val_nll_nats": 2.427741,
+      "BPB": 3.50249,
+      "train_seconds": 50.33
+    }
+  ]
+}

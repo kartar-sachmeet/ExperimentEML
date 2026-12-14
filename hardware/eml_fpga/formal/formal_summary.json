@@ -1,0 +1,150 @@
+{
+ "module": "hardware/eml_fpga/formal/eml_gate0_formal.v :: eml_gate0_guard (3-stage pipeline)",
+ "tool": "yowasp-sby (SymbiYosys) + yowasp-yosys-smtbmc 0.71, solver z3 Z3 version 5.5.0 - 64 bit",
+ "theorem_1": "for ALL x[31:0], y[29:0]: in_valid at t -> at t+3 out_valid, and gate0_trap == (y zero-flag OR sign) and result_tag == TRAP when so (sound AND complete; no silent NaN / complex value can commit untagged)",
+ "theorem_2": "for ALL x: overflow_flag == (x >= 93032665 ~ 88.7229 = 128 ln 2 in Q.20) with exp_word == SAT_MAX; underflow_flag == (x <= -93032665) with exp_word == ZERO; exp_word sign bit is 0 for every input (saturates, never wraps); no flag fires without in_valid",
+ "gate0_pipeline_prove": {
+  "task": "gate0_pipeline_prove",
+  "status": "PASS",
+  "wall_seconds": 1.88,
+  "log_excerpt": [
+   "engine_0.induction: ##   0:00:00  Temporal induction successful.",
+   "summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)",
+   "summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)",
+   "summary: engine_0 (smtbmc z3) returned pass for basecase",
+   "summary: engine_0 (smtbmc z3) returned pass for induction",
+   "summary: engine_0 did not produce any traces",
+   "summary: successful proof by k-induction.",
+   "DONE (PASS, rc=0)"
+  ]
+ },
+ "reachability_cover": {
+  "task": "reachability_cover",
+  "status": "PASS",
+  "wall_seconds": 1.99,
+  "log_excerpt": [
+   "summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)",
+   "summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)",
+   "summary: engine_0 (smtbmc z3) returned pass",
+   "summary: cover trace: eml_gate0_reachability_cover/engine_0/trace0.vcd",
+   "summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_164_cover_166 at eml_gate0_formal.v:164.13-164.48 step 6",
+   "summary: cover trace: eml_gate0_reachability_cover/engine_0/trace1.vcd",
+   "summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_165_cover_168 at eml_gate0_formal.v:165.13-165.72 step 6",
+   "summary: cover trace: eml_gate0_reachability_cover/engine_0/trace2.vcd",
+   "summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_167_cover_178 at eml_gate0_formal.v:167.13-167.66 step 6",
+   "summary: cover trace: eml_gate0_reachability_cover/engine_0/trace3.vcd",
+   "summary:   reached cover statement eml_gate0_guard._witness_.check_eml_gate0_formal_v_166_cover_173 at eml_gate0_formal.v:166.13-166.71 step 6",
+   "DONE (PASS, rc=0)"
+  ]
+ },
+ "tree_exact_prove_smt": {
+  "task": "tree_exact_prove",
+  "status": "TIMEOUT_900s (z3 undecided; exactness carried by the exhaustive CXXRTL check)",
+  "note": "z3 on the 28x21-bit constant-multiplier equivalence; time-boxed at 900 s",
+  "log_excerpt": []
+ },
+ "tree_exhaustive_cxxrtl": {
+  "exp_tree_inputs_checked": 186065329,
+  "exp_tree_mismatches": 0,
+  "exp_tree_monotonicity_violations": 0,
+  "ln_tree_inputs_checked": 268435456,
+  "ln_tree_mismatches": 0,
+  "seconds": 12.34,
+  "returncode": 0,
+  "grade": "BOUNDED_FINITE_CHECK (exhaustive over the whole in-range input domain, on the CXXRTL of the RTL)"
+ },
+ "mutation_tests": {
+  "M1_trap_ignores_zero_flag": {
+   "task": "gate0_pipeline_prove",
+   "status": "FAIL",
+   "wall_seconds": 1.67,
+   "log_excerpt": [
+    "engine_0.basecase: ##   0:00:00  Assert failed in eml_gate0_guard: M1_trap_ignores_zero_flag.v:148.17-148.61 (_witness_.check_M1_trap_ignores_zero_flag_v_148_assert_128)",
+    "engine_0.basecase: ##   0:00:00  Assert failed in eml_gate0_guard: M1_trap_ignores_zero_flag.v:149.44-149.71 (_witness_.check_M1_trap_ignores_zero_flag_v_149_assert_130)",
+    "summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)",
+    "summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)",
+    "summary: engine_0 (smtbmc z3) returned FAIL for basecase",
+    "summary: counterexample trace [basecase]: M1_trap_ignores_zero_flag_gate0_pipeline_prove/engine_0/trace.vcd",
+    "summary:   failed assertion eml_gate0_guard._witness_.check_M1_trap_ignores_zero_flag_v_148_assert_128 at M1_trap_ignores_zero_flag.v:148.17-148.61 step 6",
+    "summary:   failed assertion eml_gate0_guard._witness_.check_M1_trap_ignores_zero_flag_v_149_assert_130 at M1_trap_ignores_zero_flag.v:149.44-149.71 step 6",
+    "DONE (FAIL, rc=2)"
+   ],
+   "expected": "FAIL",
+   "killed": true
+  },
+  "M2_overflow_threshold_off_by_one": {
+   "task": "gate0_pipeline_prove",
+   "status": "FAIL",
+   "wall_seconds": 1.71,
+   "log_excerpt": [
+    "engine_0.basecase: ##   0:00:00  Assert failed in eml_gate0_guard: M2_overflow_threshold_off_by_one.v:151.17-151.61 (_witness_.check_M2_overflow_threshold_off_by_one_v_151_assert_133)",
+    "engine_0.basecase: ##   0:00:00  Assert failed in eml_gate0_guard: M2_overflow_threshold_off_by_one.v:153.40-153.81 (_witness_.check_M2_overflow_threshold_off_by_one_v_153_assert_137)",
+    "summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)",
+    "summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)",
+    "summary: engine_0 (smtbmc z3) returned FAIL for basecase",
+    "summary: counterexample trace [basecase]: M2_overflow_threshold_off_by_one_gate0_pipeline_prove/engine_0/trace.vcd",
+    "summary:   failed assertion eml_gate0_guard._witness_.check_M2_overflow_threshold_off_by_one_v_151_assert_133 at M2_overflow_threshold_off_by_one.v:151.17-151.61 step 6",
+    "summary:   failed assertion eml_gate0_guard._witness_.check_M2_overflow_threshold_off_by_one_v_153_assert_137 at M2_overflow_threshold_off_by_one.v:153.40-153.81 step 6",
+    "DONE (FAIL, rc=2)"
+   ],
+   "expected": "FAIL",
+   "killed": true
+  },
+  "M3_overflow_wraps_instead_of_saturating": {
+   "task": "gate0_pipeline_prove",
+   "status": "FAIL",
+   "wall_seconds": 1.75,
+   "log_excerpt": [
+    "engine_0.basecase: ##   0:00:00  Assert failed in eml_gate0_guard: M3_overflow_wraps_instead_of_saturating.v:153.40-153.81 (_witness_.check_M3_overflow_wraps_instead_of_saturating_v_153_assert_137)",
+    "engine_0.basecase: ##   0:00:00  Assert failed in eml_gate0_guard: M3_overflow_wraps_instead_of_saturating.v:157.17-157.46 (_witness_.check_M3_overflow_wraps_instead_of_saturating_v_157_assert_146)",
+    "summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)",
+    "summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)",
+    "summary: engine_0 (smtbmc z3) returned FAIL for basecase",
+    "summary: counterexample trace [basecase]: M3_overflow_wraps_instead_of_saturating_gate0_pipeline_prove/engine_0/trace.vcd",
+    "summary:   failed assertion eml_gate0_guard._witness_.check_M3_overflow_wraps_instead_of_saturating_v_153_assert_137 at M3_overflow_wraps_instead_of_saturating.v:153.40-153.81 step 6",
+    "summary:   failed assertion eml_gate0_guard._witness_.check_M3_overflow_wraps_instead_of_saturating_v_157_assert_146 at M3_overflow_wraps_instead_of_saturating.v:157.17-157.46 step 6",
+    "DONE (FAIL, rc=2)"
+   ],
+   "expected": "FAIL",
+   "killed": true
+  }
+ },
+ "synthesis_cell_counts": {
+  "pre_techmap": {
+   "$add": 8,
+   "$and": 3,
+   "$ge": 1,
+   "$le": 1,
+   "$mux": 5,
+   "$not": 1,
+   "$or": 1,
+   "$reduce_or": 3,
+   "$scopeinfo": 3,
+   "$sdff": 19,
+   "$sub": 7
+  },
+  "ecp5": {
+   "$scopeinfo": 3,
+   "CCU2C": 78,
+   "L6MUX21": 32,
+   "LUT4": 992,
+   "PFUMX": 165,
+   "TRELLIS_FF": 186
+  },
+  "xcup": {
+   "$scopeinfo": 3,
+   "BUFG": 1,
+   "CARRY4": 28,
+   "FDRE": 186,
+   "IBUF": 65,
+   "LUT2": 112,
+   "LUT3": 207,
+   "LUT4": 152,
+   "LUT5": 182,
+   "LUT6": 97,
+   "OBUF": 64
+  },
+  "zero_multipliers": true
+ },
+ "all_pass": true
+}

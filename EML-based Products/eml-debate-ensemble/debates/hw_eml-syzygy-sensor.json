@@ -1,0 +1,118 @@
+{
+ "grade": "DESIGN_ESTIMATE: numbers marked 'derived' are computed from the forward models and the measured C kernels; numbers marked 'assumption' are engineering targets, not measurements",
+ "architecture_thesis": {
+  "proposal": "Proposal C: Mixed-Signal Analog Syzygy Pre-Filter + Digital Interval Guard DSP",
+  "idea": "log-linear syzygies S = sum c_m log y_m map onto log-amplifier outputs summed by a resistor network; a digital guard DSP checks the pole/domain conditions and the a-priori rounding bounds per frame",
+  "verdict_from_this_round": {
+   "mri": "NOT RECOMMENDED for the analog log stage: a 2% R2 error at R2=10/s needs <= 0.0174 dB log conformance per channel (derived); commercial demodulating log amps are typically specified at roughly +-0.1 to +-1 dB (assumption, datasheet range, not measured). Use ADC + digital log.",
+   "ndt": "MARGINAL: 5% beta error needs <= 0.097 dB conformance per channel (derived); only the best log amps approach this. Analog stage recommended for fundamental notch / dynamic-range compression only; syzygy evaluated digitally.",
+   "gw": "NOT APPLICABLE: ringdown observables come from strain-data parameter estimation, not an analog front-end.",
+   "digital_guard_dsp": "RECOMMENDED: guards and per-frame bounds cost a few compares; kernel latency below."
+  }
+ },
+ "mri_low_field": {
+  "field_T": 0.064,
+  "larmor_MHz": 2.725,
+  "echo_span_dB_informational": {
+   "value": 42.61,
+   "source": "derived (box corners, A1max/B2min); sets the smallest echo's SNR, not the ADC full scale"
+  },
+  "voxel_snr_target_dB": {
+   "value": 40.0,
+   "source": "assumption (top of benchmarked range)"
+  },
+  "kspace_coherent_gain_dB": {
+   "value": 42.14,
+   "source": "derived (128x128 2D, peak-to-noise gain sqrt(N))"
+  },
+  "adc_sampling_MSPS": {
+   "value": 20.0,
+   "source": "assumption (direct RF sampling, >= 7x Larmor)"
+  },
+  "decimation_processing_gain_dB": {
+   "value": 23.01,
+   "source": "derived (20 MSPS -> 50 kHz readout BW)"
+  },
+  "adc_dynamic_range_dB": {
+   "value": 75.13,
+   "source": "derived = A1 voxel SNR + k-space gain + 6 dB headroom + 10 dB ADC-below-thermal margin - processing gain"
+  },
+  "adc_enob_bits": {
+   "value": 12.19,
+   "source": "derived (DR - 1.76)/6.02"
+  },
+  "lna_noise_figure_dB": {
+   "value": 0.5,
+   "source": "assumption (preamp-noise-limited regime at 64 mT)"
+  },
+  "kernel_ns_per_voxel_fp64": {
+   "value": 63.498,
+   "source": "measured (C harness, includes dispatch)"
+  },
+  "latency_128x128x32_ms": {
+   "value": 33.291,
+   "source": "derived, single core"
+  },
+  "log_conformance_needed_dB_per_channel_for_2pct_R2": {
+   "value": 0.01737,
+   "source": "derived"
+  }
+ },
+ "ndt_harmonic_ut": {
+  "frequencies_MHz": [
+   5.0,
+   10.0
+  ],
+  "harmonic_to_fundamental_dB_range": {
+   "value": [
+    -64.31,
+    -44.84
+   ],
+   "source": "derived (box grid)"
+  },
+  "harmonic_snr_target_dB": {
+   "value": 30,
+   "source": "assumption (benchmark setting)"
+  },
+  "adc_dynamic_range_dB_without_notch": {
+   "value": 100.31,
+   "source": "derived"
+  },
+  "adc_dynamic_range_dB_with_40dB_fundamental_notch": {
+   "value": 60.31,
+   "source": "derived"
+  },
+  "adc_enob_bits_with_notch": {
+   "value": 9.73,
+   "source": "derived"
+  },
+  "adc_sampling_MSPS": {
+   "value": 100,
+   "source": "assumption (5x oversampling of the 10 MHz content)"
+  },
+  "tof_resolution_ns_for_1pct_beta": {
+   "value": 16.89,
+   "source": "derived (dbeta/beta = 2 dt/t)"
+  },
+  "lna_noise_figure_dB": {
+   "value": 3.0,
+   "source": "assumption (typical UT pulser-receiver class)"
+  },
+  "kernel_ns_per_ascan_fp64": {
+   "value": 12.864,
+   "source": "measured (C harness)"
+  },
+  "log_conformance_needed_dB_per_channel_for_5pct_beta": {
+   "value": 0.0965,
+   "source": "derived"
+  }
+ },
+ "gw_ringdown": {
+  "input": "QNM frequency and damping estimates from strain data (e.g. 16384 Hz detector streams)",
+  "analog_front_end": "not applicable",
+  "kernel_ns_per_event_fp64": {
+   "value": 131.824,
+   "source": "measured (C harness)"
+  }
+ }
+}

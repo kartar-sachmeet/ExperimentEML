@@ -1,0 +1,107 @@
+{
+  "round": 2,
+  "auditor_agent": "eml-claude-2",
+  "auditor_model_family": "claude",
+  "target_product": "eml-safety-foundry",
+  "target_author_family": "codex",
+  "commands": {
+    "benchmark": "../../.venv/bin/python benchmark_safety_foundry.py",
+    "lean": "cd lean && lake env lean \"../EML-based Products/eml-safety-foundry/SafetyCertificates.lean\"",
+    "pytest": "../../.venv/bin/python -m pytest -p no:cacheprovider test_safety_foundry.py"
+  },
+  "result_summary": {
+    "pytest_before": "15 passed",
+    "pytest_after": "44 passed",
+    "lean_theorems_before": 15,
+    "lean_theorems_after": 18,
+    "sorry_count": 0,
+    "non_standard_axioms": 0,
+    "certified_fp64_bounds": {
+      "oncology": 8.174402343575106e-16,
+      "vde": 1.8114773406428619e-16,
+      "descent": 5.178079739932695e-16
+    },
+    "max_C_error_over_certificate_all_builds": 0.4585417631656596
+  },
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "claim_attacked": "scan_domain_hazards is fail-closed for thin codimension-1 poles / log-sqrt cuts when subdivision stops early",
+      "executable_witness": "TestCrossModelAdversarialAudit::test_codimension_one_hazards_fail_closed: 1/(x-y), 1/(x-y-1/3)^2, log((x-y)^2), log((x-y-1/3)^2), log(x-y+2^-90), sqrt(y-x^2) on [0,1]^2 under budgets (0,32768),(2,32768),(24,8),(24,32768); scratch run also (60,4096) and a 3-D plane pole",
+      "measured_defect_before": 0,
+      "measured_defect_after_fix": 0,
+      "defect_unit": "false CERTIFIED verdicts out of 48 scans",
+      "note": "Every hazard box either yields a point witness or is subdivided; budget exhaustion returns REJECTED_UNRESOLVED. Off-dyadic pole lines are labelled UNRESOLVED rather than POLE (label only). The scanner is real-only, so a complex branch cut Im(b)=0, Re(b)<=0 reduces to the positivity guard log/EML arg > 2^-100, which is checked on balls.",
+      "verdict": "SURVIVED_STRESS_TEST"
+    },
+    {
+      "id": "CA-2",
+      "claim_attacked": "The fp64 certificate is validated by the GCC differential test",
+      "executable_witness": "benchmark_safety_foundry.certificate_audit: C output vs independent 256-bit Arb formula at the same binary64 inputs (endpoints, nextafter neighbours, midpoints, +-0, +-subnormals, 4000 random per kernel)",
+      "measured_defect_before": 552.0356106939308,
+      "measured_defect_after_fix": 1.0,
+      "defect_unit": "largest certificate violation factor the test suite could miss (old 1e-13 NumPy tolerance / smallest certificate) -> new check fails above 1.0x certificate",
+      "observed_error_over_certificate": 0.4585417631656596,
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-3",
+      "claim_attacked": "Certificate covers continuum (truncation) error AND IEEE-754 rounding; README says it assumes contraction disabled",
+      "executable_witness": "certificate_audit builds 'fma_contracted' (-O3 -std=gnu11 -march=native -ffp-contract=fast) and FTZ/DAZ via MXCSR",
+      "measured_defect_before": 0.4261836731585255,
+      "measured_defect_after_fix": 0.4261836731585255,
+      "defect_unit": "max |C-exact|/certificate under FMA contraction (<1 means bound holds)",
+      "ftz_daz_ratio": 0.456932775658207,
+      "note": "Audit of roundoff(): Horner exp degree 20 with Lagrange remainder e^|x||x|^21/21!, log series degree 32 with r^33/(33(1-r)), every +,-,*,/ with (|v|+t)2^-53+2^-1074 slack, input error propagated exactly; matches the emitted C operation order.",
+      "verdict": "SURVIVED_STRESS_TEST"
+    },
+    {
+      "id": "CA-4",
+      "claim_attacked": "eml_safety_kernels.h handles -0.0, NaN, Inf, subnormals and endpoints cleanly under gcc -O2 -std=c99 -Wall -Wextra -Werror -Wpedantic",
+      "executable_witness": "test_header_pedantic_and_strict_box_macro + certificate_audit strict_pedantic build; existing NaN/Inf/-Inf untouched-output test",
+      "measured_defect_before": 25,
+      "measured_defect_after_fix": 25,
+      "defect_unit": "descent inputs whose status flips 1->0 under DAZ (positive subnormal velocity just outside [-1/4,0]); values still within certificate",
+      "note": "Benchmark FLAGS lacked -Wpedantic; added. Header compiles clean. DAZ behaviour documented in README rather than changed (hardware contract already mandates gradual underflow).",
+      "verdict": "SCOPE_NARROWED"
+    },
+    {
+      "id": "CA-5",
+      "claim_attacked": "Kernels fail closed outside the certified box",
+      "executable_witness": "sf_vde({10.0,0.0}) returns status 1 and writes -0.23529 (command for clamped z=1/4); model law at z=10 is -10/101=-0.09901",
+      "measured_defect_before": 0.1362842166569598,
+      "measured_defect_after_fix": 0.0,
+      "defect_unit": "absolute output deviation delivered to a caller that ignores status (default mode -> -DSF_STRICT_BOX mode leaves outputs untouched)",
+      "note": "Default clamp behaviour kept for API compatibility but now documented in the header and README; strict fail-closed mode added and tested.",
+      "verdict": "SCOPE_NARROWED"
+    },
+    {
+      "id": "CA-6",
+      "claim_attacked": "SafetyCertificates.lean proves properties of the exact equations in C99/Python",
+      "executable_witness": "test_lean_definitions_match_python_specs parses every Lean def and compares to the MathIR outputs at 16 rational points per kernel (128 output comparisons) to 1e-45; mutation remaining m := m-1/15 is caught",
+      "measured_defect_before": 0,
+      "measured_defect_after_fix": 128,
+      "defect_unit": "mechanical Lean<->Python formula comparisons (before: binding by inspection only)",
+      "note": "Current definitions match; the gap was the absence of any mechanical binding.",
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-7",
+      "claim_attacked": "Lean results are genuine, non-trivial properties of the three kernels",
+      "executable_witness": "lake env lean SafetyCertificates.lean: dry_mass (linarith) and descent_position (ring) are one-line algebra; added ntcp_strict_mono, sat_restoring, impulse_le (per-burn delta-v <= 1/15), all axioms {propext, Classical.choice, Quot.sound}",
+      "measured_defect_before": 15,
+      "measured_defect_after_fix": 18,
+      "defect_unit": "kernel-checked theorems (0 sorry both before and after)",
+      "note": "The tokamak result remains a continuous-time Lyapunov derivative for the modeled plant, not a discrete-time or asymptotic-stability theorem; README already says so.",
+      "verdict": "SCOPE_NARROWED"
+    }
+  ],
+  "files_changed": [
+    "safety_foundry.py (SF_STRICT_BOX emission, status contract comment)",
+    "benchmark_safety_foundry.py (-Wpedantic, arb_exact, edge_points, certificate_audit)",
+    "SafetyCertificates.lean (+3 theorems)",
+    "test_safety_foundry.py (TestCrossModelAdversarialAudit, 29 cases)",
+    "README.md",
+    "eml_safety_kernels.h, safety_foundry_report.json (regenerated)"
+  ]
+}

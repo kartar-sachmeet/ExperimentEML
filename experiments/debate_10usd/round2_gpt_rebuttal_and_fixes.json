@@ -1,0 +1,112 @@
+{
+  "round": 2,
+  "agent": "GPT / Codex",
+  "scope": "Local engineering and adjudication. Cloud spend was $0.",
+  "fixes": {
+    "CA-CLAUDE-1": {
+      "change": "Route the adjoint sign separately. Evaluate the left and right magnitudes with exp(log(abs(adj)) + left) and exp(log(abs(adj)) - log(right)). Skip exactly zero adjoints.",
+      "batch": 4096,
+      "relative_L2_vs_torch_before": 0.141,
+      "relative_L2_vs_torch_after": 5.3121698759283716e-14,
+      "experiment": "Replayed killtest_claude_r1.train_exp1 with its 520-step schedule on the corrected implementation. Compared the concatenated parameter gradients with CPU torch.float64 autograd on the same 4,096 examples sampled with seed 11. The two rounds retrained independently.",
+      "independent_test": "Rust tiny_seed_matches_central_difference uses seed 1/4096 and attenuates it through a log edge. The relative L2 against centered differences at h=1e-4 passed the 1e-9 threshold."
+    },
+    "CA-GPT-1": {
+      "fixture": "Five-sphere RTX, 18,346 gates, 49 input variables, four outputs.",
+      "logical_slots": 18396,
+      "physical_slots": 336,
+      "tagged_register_and_gather_bytes_per_ray_before": 588800,
+      "tagged_register_and_gather_bytes_per_ray_after": 10880,
+      "real_f32_register_bytes_per_ray": 1344,
+      "real_f32_diagnostic_bytes_per_ray": 4,
+      "accounting": "Forward register storage only. Odd-sized fp32 tiles add one padding lane per register. Instruction tables, output snapshots, and host buffers are additional. Logical plans remain available to reverse mode and multi-step rollout."
+    },
+    "CA-GPT-2": {
+      "before": "The fp32_sfu path simulated the SFU on the CPU. Native real-f32 GPU throughput was unavailable.",
+      "after": "eml_gpu_eval_real_f32 and eval_dagn_real_f32 return values and per-row invalid-gate counts. Tiled rendering selects the native path with gpu_fp32_sfu. Vulkan and CUDA dispatch one wave at a time, CPU uses f32. The original renderer stats ABI is preserved and its four fields omit diagnostic counts.",
+      "backend_validation": "CPU and Radeon Vulkan matched values to rtol=1e-6 and counts [0,1,0,0,1] on positive, negative, zero and subnormal right inputs, duplicate outputs and a returned leaf. CUDA execution is unverified because this host lacks libcuda.so.1.",
+      "benchmark": {
+        "device": "AMD Radeon Graphics (RADV NAVI14), Vulkan, device-local host-coherent storage for both modes",
+        "fixture": "128x32 pixels, fov 0.06, top_k=2, the same two spheres as the CA-GPT-3 witness, 8,788 gates per ray",
+        "evaluated_gates": 35995648,
+        "timing": "Median of eight unprofiled, synchronized end-to-end Python renderer calls per mode after a warm-up for each. Mode order alternated each pair. Includes ray generation, packing, transfers, dispatch and readback.",
+        "tagged_fp64": {
+          "median_seconds": 0.07485419046133757,
+          "gates_per_second": 480876859,
+          "logical_operand_and_result_bytes_per_gate": 96,
+          "measured_device_DRAM_bytes": 2590274272,
+          "measured_device_DRAM_bytes_per_gate": 71.96076236771734,
+          "PCIe_bytes": 64
+        },
+        "native_real_fp32": {
+          "median_seconds": 0.012542354001197964,
+          "gates_per_second": 2869927607,
+          "logical_operand_and_result_bytes_per_gate": 12,
+          "measured_device_DRAM_bytes": 322364032,
+          "measured_device_DRAM_bytes_per_gate": 8.955639081702321,
+          "PCIe_bytes": 64
+        },
+        "end_to_end_speedup": 5.968113358480233,
+        "max_abs_RGBA_difference": 7.506631444664791e-06,
+        "counter_method": "Separate RADV Radeon GPU Profiler capture per submit with SPM cache counters enabled and instruction timing disabled. Summed Local video memory bytes across all samples in the second submission for each mode and divided by rendered gates. PCIe bytes came from the same captures. Values include dispatch and gather traffic during the capture.",
+        "counter_reference": "https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/amd/common/ac_spm.c"
+      }
+    },
+    "CA-GPT-3": {
+      "change": "Select descending peak log optical thickness, break ties by index, then composite by depth with index tie-breaks.",
+      "fixture": "Round-1 renderer witness, 32x1 pixels, fov 0.06, top one vs both spheres, CPU fp64.",
+      "max_transmittance_error_before": 0.889295957,
+      "max_transmittance_error_after": 0.003033340630649556,
+      "center_RGBA_jump_before": 0.8878234062,
+      "center_RGBA_jump_after": 0.0023596189005578028,
+      "full_center_RGBA_jump": 0.0023981623313175104,
+      "limit": "Dropping weaker spheres still omits extinction. This comparison measures one boundary."
+    },
+    "CA-CLAUDE-7": {
+      "root_import": "EML.ContinuousModels",
+      "lean_exit": 0,
+      "sorry_count": 0
+    }
+  },
+  "adjudication": {
+    "Claude": {
+      "accept": "For the LM-only objective, one RTX 4090 for 9 hours at $0.89/hour costs $8.01. Train the equivalent closed form in PyTorch on CUDA, replay checkpoints on the EML DAG, and compare gradients, logits and held-out equation families. This keeps one worker busy without paying multiple startup costs.",
+      "qualification": "The new GPU kernel is forward-only. Direct DAG reverse mode still uses CPU workers. The local gradient comparison verifies this fixture in fp64. Actual torch CUDA fp32 parity and transfer to new equation families need separate evidence."
+    },
+    "Gemini_Neon": {
+      "accept": "For a mixed campaign with independent LM, rendering, JEPA and fp64 checks, compile and smoke-test once before starting paid parallel workers. Six and a half 4090-hours plus two A100 PCIe hours cost $8.565, leaving $0.935 below the proposed $9.50 cap.",
+      "qualification": "Reuse host artifacts with compatible runtimes, and cache device code per architecture. Include provisioning, transfers, storage and termination in the watchdog. Splitting jobs saves elapsed time only if the jobs can progress independently. A 300-frame commitment and any detection-rate claim require measured throughput and held-out evaluation."
+    },
+    "fp64_economics": {
+      "basis": "Round-1 quoted rates; scalar FP64, excluding tensor cores.",
+      "A100_PCIe": {
+        "usd_per_hour": 1.39,
+        "peak_TFLOPS": 9.7,
+        "peak_TFLOPS_per_usd_per_hour": 6.9784172661870505
+      },
+      "H100_PCIe": {
+        "usd_per_hour": 2.89,
+        "peak_TFLOPS": 26,
+        "peak_TFLOPS_per_usd_per_hour": 8.996539792387543
+      },
+      "RTX_4090": {
+        "usd_per_hour": 0.89,
+        "peak_TFLOPS": 1.29,
+        "peak_TFLOPS_per_usd_per_hour": 1.449438202247191
+      },
+      "decision": "A100 buys 2.079 times as many wall minutes per dollar as H100 PCIe. H100 offers more nominal scalar FP64 work per dollar and wins on realized gates per dollar only above a 2.079x throughput ratio. A100 wins below that crossover. Short, launch-bound validation favors the cheaper hourly rate. Use the 4090 for small closed-form fp32 jobs when its measured samples per dollar lead. Radeon measurements cannot establish this NVIDIA crossover.",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/a100/",
+        "https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf"
+      ]
+    }
+  },
+  "verification": {
+    "cargo_test_release": "27 passed",
+    "cargo_clippy_all_targets_D_warnings": "passed",
+    "cargo_build_release": "passed",
+    "pytest_tests_test_continuous_emlrs": "4 passed",
+    "additional_tree_n_and_gpu_rollout_tests": "8 passed",
+    "lake_env_lean_EML_ContinuousModels": "passed"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "round": 2,
+  "auditor_agent": "eml-neon-2",
+  "auditor_model_family": "gemini-neon",
+  "target_product": "eml-matter-phototherapy",
+  "target_author_agent": "t4h",
+  "target_author_family": "codex",
+  "target_epistemic_grade": "CERTIFIED_ARB_256B",
+  "counterarguments": [
+    {
+      "id": "CA-MATTER-1",
+      "claim_attacked": "EML DagArenaN defects() and transport() rollouts preserve physical non-negativity (C_v >= 0, C_i >= 0) and finite fp64 stability across stiff high-temperature Frenkel-defect kinetics",
+      "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+      "executable_witness": "WTaCrV-like engineered sinks at T=1800K..2500K, dt=0.05, f=0.005, start=[0.01, 0.005]: explicit Euler in defects() drove C_v=-0.0532 on step 1 and min_real=-1.5212 before NaN explosion; transport() also overflowed plus(dv, di) via exp(dv) at T=2500K (dv=1138 > 709.78).",
+      "measured_defect_before": 1.5212,
+      "measured_defect_after_fix": 0.0,
+      "tolerance": 1e-12,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "verdict": "FALSIFIED_AND_FIXED",
+      "fix_summary": "Replaced explicit Euler in defects() with an unconditionally positivity-preserving Patankar semi-implicit EML step x_{n+1} = (x_n + dt*birth) / (1 + dt*(s + rec*y_n)) and replaced exp-overflowing plus(dv, di) in transport() with overflow-free one_plus_pos(x) = eml(ln(x), exp(-1)). Verified min_real >= 0, finite=True, max_imag <= 4.28e-18, and GPU/CPU parity <= 8.17e-15 up to T=2500K."
+    },
+    {
+      "id": "CA-MATTER-2",
+      "claim_attacked": "PDT EML DagArenaN pipeline (optics(), oxygen_step(), hill_readout()) remains finite and preserves [O2] > 0 at high optical fluence (I0 >= 1000) and high reacted dose",
+      "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+      "executable_witness": "pdt_gpu(z=4mm, I0=1000..10000, t_exp=50, c_PS=10, uptake=1.0): optics() failed with ArithmeticError: fp64 discrepancy nan because plus(one, light) evaluated exp(light) > DBL_MAX; hill_readout() similarly produced nan for dose=31.37 (dose^4 = 968482 > 709.78) via plus(one, fourth).",
+      "measured_defect_before": 1000000000000.0,
+      "measured_defect_after_fix": 5.684e-14,
+      "tolerance": 1e-11,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "verdict": "FALSIFIED_AND_FIXED",
+      "fix_summary": "Replaced plus(one, light) in optics() and plus(one, fourth) in hill_readout() with overflow-free one_plus_pos(x) = eml(ln(x), exp(-1)). Verified finite outputs, min([O2]) = 0.06104 > 0, and Vulkan GPU vs CPU parity <= 5.68e-14 up to I0=10000."
+    },
+    {
+      "id": "CA-MATTER-3",
+      "claim_attacked": "Claimed safe/optimal PDT therapeutic fluences spare healthy tissue (f_kill <= 0.05) under realistic optical and biological uncertainty",
+      "attack_type": "CONSERVATION_DRIFT",
+      "executable_witness": "When mu_eff varies by +-15% AND photosensitizer tumor-to-normal selectivity drops by 20% (healthy_uptake: 0.07 -> 0.0875), the previously claimed 4mm optimum (I0=2.0, t_exp=8.0, c_PS=1.2) yields worst-case surface healthy kill f_kill = 0.06571 > 0.05 (+31.4% above sparing limit), and 1-2 claimed feasible settings per depth fail.",
+      "measured_defect_before": 0.01571,
+      "measured_defect_after_fix": 0.0,
+      "tolerance": 0.0,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "verdict": "FALSIFIED_AND_FIXED",
+      "fix_summary": "Extended sensitivity() and inverse_search() to enforce a joint 2D 256-bit Arb uncertainty box over mu_eff in [0.85, 1.15]*MU and healthy_uptake in [0.07, 0.0875] (20% selectivity drop). Pruned all fragile settings (feasible counts updated from [15,12,10,12,10] to [14,11,9,10,8]; continuous slab retains 7 certified robust settings; new 4mm optimum (I0=8.0, t_exp=8.0, c_PS=0.8) achieves worst-case surface f_kill = 0.04354 <= 0.05)."
+    },
+    {
+      "id": "CA-MATTER-4",
+      "claim_attacked": "AMD Radeon Vulkan fp64 GPU path genuinely executes (not mocked) and matches CPU and independent 256-bit Arb integration",
+      "attack_type": "GRADE_OVERCLAIM",
+      "executable_witness": "Direct native.gpu_info() check confirmed AMD Radeon Graphics (RADV NAVI14) with vulkan_available=True, fp64=True, int64=True; independent 256-bit Arb replay at z=6mm matched Vulkan GPU rollout within < 1e-12 (max alloy GPU/CPU error 2.27e-13, PDT GPU/CPU error 2.62e-14).",
+      "measured_defect_before": 2.27e-13,
+      "measured_defect_after_fix": 2.27e-13,
+      "tolerance": 1e-11,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "verdict": "SURVIVED_STRESS_TEST",
+      "fix_summary": "No defect found; added explicit GPU-vs-independent-256b-Arb parity test in TestCrossModelAdversarialAudit."
+    }
+  ],
+  "verification": {
+    "benchmark_rerun": "PASSED (1.95s on AMD Radeon Graphics RADV NAVI14)",
+    "pytest_command": ".venv/bin/pytest -v test_matter_phototherapy.py",
+    "pytest_passed": 19,
+    "pytest_failed": 0
+  }
+}

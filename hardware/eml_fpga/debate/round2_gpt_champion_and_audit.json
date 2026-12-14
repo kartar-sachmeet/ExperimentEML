@@ -1,0 +1,748 @@
+{
+  "architecture": "ARCH_ENSEMBLE_BARREL_SIMD_EML",
+  "agent_id": "codex-1",
+  "contexts": 16,
+  "physical_slots_per_context": 336,
+  "instruction_capacity": 18346,
+  "slot_read_to_write_edges": 15,
+  "simd_instruction_memories": 1,
+  "implementation": "One host-loaded, shared program. Slot context parity separates two reads from the concurrent write. Binary32 normal numbers with 23 fraction bits, Q31 interpolation, round-to-nearest-even packing, sticky domain/underflow/overflow. Invalid log operands use a flagged 2^-22 fallback. Subnormals flush to zero.",
+  "cross_model_counterarguments": [
+    {
+      "id": "CA-1",
+      "target": "Neon sequencer",
+      "finding": "A counter initialized to six consumes seven non-issue edges per level including final drain.",
+      "witness": {
+        "jepa_dim4": {
+          "gates": 1947,
+          "levels": 363,
+          "cycles": 4488,
+          "issue_fraction": 0.4338235294117647,
+          "round1_GPT_contexts": 8,
+          "round1_GPT_fill_and_drain_utilization": 0.9994225216554379,
+          "round1_GPT_steady_state_CPI": 1.0
+        },
+        "transformer_s3": {
+          "gates": 3679,
+          "levels": 785,
+          "cycles": 9174,
+          "issue_fraction": 0.4010246348375845,
+          "round1_GPT_contexts": 8,
+          "round1_GPT_fill_and_drain_utilization": 0.9996943038619612,
+          "round1_GPT_steady_state_CPI": 1.0
+        },
+        "rtx_spheres5": {
+          "gates": 18346,
+          "levels": 801,
+          "cycles": 23953,
+          "issue_fraction": 0.765916586648854,
+          "round1_GPT_contexts": 8,
+          "round1_GPT_fill_and_drain_utilization": 0.9999386824911259,
+          "round1_GPT_steady_state_CPI": 1.0
+        }
+      }
+    },
+    {
+      "id": "CA-2",
+      "target": "Neon datapath and RTX clamp",
+      "critical_path_N8": {
+        "fmax_mhz": 33.78264236450195,
+        "source": {
+          "cell": "u_cluster.GEN_LANE[1].u_rf.bank_a.0.0",
+          "loc": [
+            10,
+            22
+          ],
+          "port": "DOB7"
+        },
+        "sink": {
+          "cell": "u_cluster.GEN_LANE[1].u_cell.x_q23_s1_TRELLIS_FF_Q",
+          "loc": [
+            12,
+            21
+          ],
+          "port": "DI"
+        },
+        "delay_ns": 29.60099980980158,
+        "delay_ns_by_type": {
+          "clk-to-q": 5.829999923706055,
+          "logic": 8.114000000059605,
+          "routing": 15.65699988603592,
+          "setup": 0
+        }
+      },
+      "finding": "Register-file read, FL32 conversion and 13 shifted terms of a 57-bit sum share a stage. The path endpoints include the conversion before the CSD sum. The 8-lane routed board has a 2048-entry instruction memory; the full RTX replay uses a deeper simulation configuration.",
+      "csd_implementation_width_bits": 57,
+      "csd_shifted_terms": 13,
+      "native_RTX_max_abs_error": 0.0003733991374438861,
+      "ratio_to_gpt_R1": 6.016769847047484,
+      "clamp_replay": {
+        "gates_with_native_clamp": 20,
+        "changed_gate_values": 85,
+        "roots": [
+          [
+            0.6497573143502737,
+            0.6497465372085571,
+            0.6497465372085571
+          ],
+          [
+            0.5896752978345803,
+            0.5898151397705078,
+            0.5898151397705078
+          ],
+          [
+            0.4302271248112255,
+            0.4306005239486694,
+            0.4306005239486694
+          ],
+          [
+            0.001285681788636083,
+            0.001288297236897051,
+            0.001288297236897051
+          ]
+        ],
+        "changed_output_count": 0,
+        "root_columns": [
+          "fp64",
+          "native_floor_2^-22",
+          "alternative_floor_2^-32"
+        ]
+      }
+    },
+    {
+      "id": "CA-3",
+      "target": "Claude single-context scoreboard",
+      "issued_program_replay": [
+        {
+          "program": "hardware/eml_fpga/arch_claude_lns/prog_jepa_dim4.txt",
+          "gates": 1947,
+          "issue_stall_cycles": 11376,
+          "run_cycles": 13433,
+          "cpi": 6.899332
+        },
+        {
+          "program": "hardware/eml_fpga/arch_claude_lns/prog_transformer_s3.txt",
+          "gates": 3679,
+          "issue_stall_cycles": 25258,
+          "run_cycles": 29047,
+          "cpi": 7.895352
+        }
+      ],
+      "finding": "CPI includes fill and drain. Independent contexts hide the RAW latency when enough independent work is available."
+    },
+    {
+      "id": "CA-4",
+      "target": "Claude Gaussian subtraction",
+      "per_lane_mapped_ROM": {
+        "phim": {
+          "RAMB18E2": 14,
+          "RAMB36E2": 8,
+          "equivalent_RAMB18": 30
+        },
+        "phip": {
+          "RAMB36E2": 9,
+          "RAMB18E2": 11,
+          "equivalent_RAMB18": 29
+        }
+      },
+      "cancellation": {
+        "program": "hardware/eml_fpga/ensemble_champion/cancel.txt",
+        "gates": 13,
+        "run_cycles": 51,
+        "issue_stall_cycles": 0,
+        "cpi": 3.923077,
+        "gates_retired": 13,
+        "gate0_traps": 0,
+        "overflows": 0,
+        "bit_exact_vs_model": true,
+        "mae_vs_fp64": 9.082832e-07,
+        "max_abs_err_vs_fp64": 1.721858e-06,
+        "outputs": [
+          {
+            "word": "0ee78a28",
+            "value": 5.28827837584e-06,
+            "golden": 4.2274584886e-06
+          },
+          {
+            "word": "0ee47515",
+            "value": 4.62724359491e-06,
+            "golden": 3.56642182497e-06
+          },
+          {
+            "word": "0ee47515",
+            "value": 4.62724359491e-06,
+            "golden": 2.90538516146e-06
+          },
+          {
+            "word": "0edcb0c7",
+            "value": 3.30517600801e-06,
+            "golden": 2.24434849772e-06
+          },
+          {
+            "word": "0ed78a2a",
+            "value": 2.64414268367e-06,
+            "golden": 1.5833118342e-06
+          },
+          {
+            "word": "0ec78a2b",
+            "value": 1.32207221577e-06,
+            "golden": 9.22275170678e-07
+          },
+          {
+            "word": "0ec78a2b",
+            "value": 1.32207221577e-06,
+            "golden": 2.61238507049e-07
+          },
+          {
+            "word": "20000000",
+            "value": 0,
+            "golden": -3.99798156581e-07
+          },
+          {
+            "word": "1eb78a2c",
+            "value": -6.61036544855e-07,
+            "golden": -1.06083482021e-06
+          },
+          {
+            "word": "1eb78a2c",
+            "value": -6.61036544855e-07,
+            "golden": -1.72187148362e-06
+          },
+          {
+            "word": "1ec78a2d",
+            "value": -1.32207396365e-06,
+            "golden": -2.38290814725e-06
+          },
+          {
+            "word": "1ed78a2e",
+            "value": -2.64414967518e-06,
+            "golden": -3.04394481088e-06
+          },
+          {
+            "word": "1ed78a2e",
+            "value": -2.64414967518e-06,
+            "golden": -3.70498147451e-06
+          }
+        ]
+      },
+      "finding": "Golden values use the decoded representable RHS. One negative residual rounds to exact zero. The auxiliary near-zero correction table is additional to the two reported ROMs."
+    }
+  ],
+  "xcup": [
+    {
+      "FDRE": 1277,
+      "RAMB18E2": 6,
+      "RAMB36E2": 3,
+      "URAM288": 4,
+      "DSP48E2": 0,
+      "mapping": "split block RAM and UltraRAM slot banks",
+      "n_lanes": 1,
+      "LUT": 3996,
+      "distributed_ram_cells": {},
+      "equiv_ramb18_per_lane": 12.0,
+      "equiv_18k_including_URAM_per_lane": 76.0
+    },
+    {
+      "FDRE": 4580,
+      "RAMB18E2": 24,
+      "RAMB36E2": 12,
+      "URAM288": 10,
+      "DSP48E2": 0,
+      "mapping": "split block RAM and UltraRAM slot banks",
+      "n_lanes": 4,
+      "LUT": 15500,
+      "distributed_ram_cells": {},
+      "equiv_ramb18_per_lane": 12.0,
+      "equiv_18k_including_URAM_per_lane": 52.0
+    },
+    {
+      "FDRE": 8984,
+      "RAMB18E2": 48,
+      "RAMB36E2": 24,
+      "URAM288": 18,
+      "DSP48E2": 0,
+      "mapping": "split block RAM and UltraRAM slot banks",
+      "n_lanes": 8,
+      "LUT": 30752,
+      "distributed_ram_cells": {},
+      "equiv_ramb18_per_lane": 12.0,
+      "equiv_18k_including_URAM_per_lane": 48.0
+    },
+    {
+      "FDRE": 1239,
+      "RAMB18E2": 7,
+      "RAMB36E2": 0,
+      "URAM288": 6,
+      "DSP48E2": 0,
+      "mapping": "UltraRAM slots and program",
+      "n_lanes": 1,
+      "LUT": 3642,
+      "distributed_ram_cells": {},
+      "equiv_ramb18_per_lane": 7.0,
+      "equiv_18k_including_URAM_per_lane": 103.0
+    },
+    {
+      "FDRE": 4428,
+      "RAMB18E2": 28,
+      "RAMB36E2": 0,
+      "URAM288": 18,
+      "DSP48E2": 0,
+      "mapping": "UltraRAM slots and program",
+      "n_lanes": 4,
+      "LUT": 14084,
+      "distributed_ram_cells": {},
+      "equiv_ramb18_per_lane": 7.0,
+      "equiv_18k_including_URAM_per_lane": 79.0
+    },
+    {
+      "FDRE": 8680,
+      "RAMB18E2": 56,
+      "RAMB36E2": 0,
+      "URAM288": 34,
+      "DSP48E2": 0,
+      "mapping": "UltraRAM slots and program",
+      "n_lanes": 8,
+      "LUT": 27920,
+      "distributed_ram_cells": {},
+      "equiv_ramb18_per_lane": 7.0,
+      "equiv_18k_including_URAM_per_lane": 75.0
+    },
+    {
+      "FDRE": 1408,
+      "RAMB18E2": 0,
+      "RAMB36E2": 6,
+      "URAM288": 0,
+      "DSP48E2": 0,
+      "mapping": "block RAM slots and distributed program",
+      "n_lanes": 1,
+      "LUT": 13566,
+      "distributed_ram_cells": {
+        "RAM64M8": 1148
+      },
+      "equiv_ramb18_per_lane": 12.0,
+      "equiv_18k_including_URAM_per_lane": 12.0
+    },
+    {
+      "FDRE": 5032,
+      "RAMB18E2": 0,
+      "RAMB36E2": 24,
+      "URAM288": 0,
+      "DSP48E2": 0,
+      "mapping": "block RAM slots and distributed program",
+      "n_lanes": 4,
+      "LUT": 40074,
+      "distributed_ram_cells": {
+        "RAM64M8": 1148
+      },
+      "equiv_ramb18_per_lane": 12.0,
+      "equiv_18k_including_URAM_per_lane": 12.0
+    },
+    {
+      "FDRE": 9864,
+      "RAMB18E2": 0,
+      "RAMB36E2": 48,
+      "URAM288": 0,
+      "DSP48E2": 0,
+      "mapping": "block RAM slots and distributed program",
+      "n_lanes": 8,
+      "LUT": 75250,
+      "distributed_ram_cells": {
+        "RAM64M8": 1148
+      },
+      "equiv_ramb18_per_lane": 12.0,
+      "equiv_18k_including_URAM_per_lane": 12.0
+    }
+  ],
+  "unrouted_mixed_mapping_extrapolation": {
+    "250": {
+      "LUT": 953498,
+      "FDRE": 275426,
+      "RAMB18E2": 1500,
+      "RAMB36E2": 750,
+      "URAM288": 502,
+      "within_stated_LUT_BRAM_URAM_budgets": true
+    },
+    "300": {
+      "LUT": 1144148,
+      "FDRE": 330476,
+      "RAMB18E2": 1800,
+      "RAMB36E2": 900,
+      "URAM288": 602,
+      "within_stated_LUT_BRAM_URAM_budgets": true
+    },
+    "336": {
+      "LUT": 1281416,
+      "FDRE": 370112,
+      "RAMB18E2": 2016,
+      "RAMB36E2": 1008,
+      "URAM288": 674,
+      "within_stated_LUT_BRAM_URAM_budgets": true
+    },
+    "350": {
+      "LUT": 1334798,
+      "FDRE": 385526,
+      "RAMB18E2": 2100,
+      "RAMB36E2": 1050,
+      "URAM288": 702,
+      "within_stated_LUT_BRAM_URAM_budgets": false
+    }
+  },
+  "ecp5": [
+    {
+      "n_lanes": 1,
+      "LUT4": 4320,
+      "DP16KD": 65,
+      "MULT18X18D": 0,
+      "placed_TRELLIS_COMB": 4950,
+      "placed_TRELLIS_FF": 1688,
+      "route_report": "seed3.json",
+      "fmax_mhz": 68.35737609863281,
+      "source": {
+        "cell": "core.lanes[0].math.total_TRELLIS_FF_Q_26",
+        "loc": [
+          72,
+          18
+        ],
+        "port": "Q"
+      },
+      "sink": {
+        "cell": "core.lanes[0].math.aligned_TRELLIS_FF_Q_30",
+        "loc": [
+          77,
+          19
+        ],
+        "port": "M"
+      },
+      "delay_ns": 14.629000067710876,
+      "delay_ns_by_type": {
+        "clk-to-q": 0.5249999761581421,
+        "logic": 4.07000008225441,
+        "routing": 10.034000009298325,
+        "setup": 0
+      },
+      "peak_million_gates_per_second_at_routed_fmax": 68.35737609863281
+    },
+    {
+      "n_lanes": 4,
+      "LUT4": 15835,
+      "DP16KD": 179,
+      "MULT18X18D": 0,
+      "placed_TRELLIS_COMB": 18287,
+      "placed_TRELLIS_FF": 5401,
+      "route_report": "p4.json",
+      "fmax_mhz": 60.45218276977539,
+      "source": {
+        "cell": "core.valid_TRELLIS_FF_Q_4",
+        "loc": [
+          93,
+          2
+        ],
+        "port": "Q"
+      },
+      "sink": {
+        "cell": "core.lanes[2].banks[0].bank.mem.0.1_DOB12_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1",
+        "loc": [
+          80,
+          9
+        ],
+        "port": "DI"
+      },
+      "delay_ns": 16.542000211775303,
+      "delay_ns_by_type": {
+        "clk-to-q": 0.5249999761581421,
+        "logic": 2.8520000278949738,
+        "routing": 13.165000207722187,
+        "setup": 0
+      },
+      "peak_million_gates_per_second_at_routed_fmax": 241.80873107910156
+    }
+  ],
+  "cxxrtl": {
+    "distinct_context_lane_RAW_checks": 64,
+    "directed_gate0": 64,
+    "directed_overflow": 32,
+    "directed_underflow": 32,
+    "programs": {
+      "jepa_dim4": {
+        "cycles": 31170,
+        "permuted_distinct_vectors_checked": 64,
+        "first_commit": 19,
+        "last_commit": 31170,
+        "effective_gates_per_cycle": 3.99769008662175,
+        "steady_state_CPI": 1,
+        "max_abs_err_vs_fp64": 1.39725789694012e-06,
+        "rmse": 8.78920049284363e-07,
+        "gate0_trap_count": 0,
+        "overflows": 0,
+        "underflows": 0,
+        "utilization_including_fill_and_drain": 0.9994225216554375,
+        "gate0_events_per_input": 0.0
+      },
+      "transformer_s3": {
+        "cycles": 58882,
+        "permuted_distinct_vectors_checked": 64,
+        "first_commit": 19,
+        "last_commit": 58882,
+        "effective_gates_per_cycle": 3.99877721544784,
+        "steady_state_CPI": 1,
+        "max_abs_err_vs_fp64": 1.76811567742519e-06,
+        "rmse": 9.78353076265492e-07,
+        "gate0_trap_count": 0,
+        "overflows": 0,
+        "underflows": 0,
+        "utilization_including_fill_and_drain": 0.99969430386196,
+        "gate0_events_per_input": 0.0
+      },
+      "rtx_spheres5": {
+        "cycles": 293554,
+        "permuted_distinct_vectors_checked": 64,
+        "first_commit": 19,
+        "last_commit": 293554,
+        "effective_gates_per_cycle": 3.9997547299645,
+        "steady_state_CPI": 1,
+        "max_abs_err_vs_fp64": 2.67636876638555e-06,
+        "rmse": 1.89474834501703e-06,
+        "gate0_trap_count": 384,
+        "overflows": 0,
+        "underflows": 0,
+        "utilization_including_fill_and_drain": 0.999938682491125,
+        "gate0_events_per_input": 6.0
+      }
+    }
+  },
+  "rtx_domain_witness": [
+    {
+      "pc": 4988,
+      "rhs": -3.3527612686157227e-07,
+      "fp64_rhs": 2.5312864693205483e-08
+    },
+    {
+      "pc": 4994,
+      "rhs": -8.493661880493164e-07,
+      "fp64_rhs": 4.0272389867368474e-09
+    },
+    {
+      "pc": 8369,
+      "rhs": -1.1175870895385742e-07,
+      "fp64_rhs": 8.255301509052515e-08
+    },
+    {
+      "pc": 8376,
+      "rhs": -6.407499313354492e-07,
+      "fp64_rhs": 2.9225905251450968e-08
+    },
+    {
+      "pc": 8383,
+      "rhs": -8.270144462585449e-07,
+      "fp64_rhs": 3.641127221953866e-08
+    },
+    {
+      "pc": 8835,
+      "rhs": -9.238719940185547e-07,
+      "fp64_rhs": 3.336825926680831e-09
+    }
+  ],
+  "bitstream": {
+    "path": "hardware/eml_fpga/ensemble_champion/eml_champion_ecp5.bit",
+    "lanes": 1,
+    "board_clock_mhz": 25,
+    "unpacked_and_repacked_byte_identical": true,
+    "physical_board_tested": false
+  },
+  "serial_bridge": "Verified 64-bit serial commands, slot 335 and sticky Gate-0 across 16 contexts and four lanes.",
+  "tradeoffs": [
+    "The UltraRAM mapping uses dedicated UltraRAM for slots and instructions. The second Xilinx mapping uses distributed writable program RAM and logic for the coefficients. LUT count is LUT1 through LUT6 only. Distributed RAM primitives are itemized separately. ECP5 uses block RAM for the program and coefficients.",
+    "The split mapping assigns one parity bank to UltraRAM and the other to block RAM using copies of the same slot-bank RTL. Program storage uses UltraRAM. UltraRAM is accounted separately and also converted at sixteen 18-Kib units per block.",
+    "Whole-device extrapolation uses the 4-to-8-lane incremental slope and Round 1 Neon budgets of 1,304,000 LUTs, 4,032 RAMB18 equivalents and 960 UltraRAM blocks. It excludes shell reservations, inter-SLR routing and timing closure.",
+    "RTX domain flag counts include all 64 inputs. Finite outputs after invalid log operands depend on the specified guard convention.",
+    "Routed Fmax is static timing on ECP5-85F speed grade 6. The produced single-lane ULX3S bitstream was decoded, with no physical-board run. VU47P lane capacity beyond eight has not been placed or routed."
+  ],
+  "one_lane_seed_sweep": {
+    "p1.json": 68.22212982177734,
+    "seed3.json": 68.35737609863281,
+    "seed11.json": 67.88866424560547
+  },
+  "retiming_experiments": {
+    "14": {
+      "fmax_mhz": 65.07027435302734,
+      "source": {
+        "cell": "core.lanes[0].parity1_TRELLIS_FF_Q",
+        "loc": [
+          46,
+          8
+        ],
+        "port": "Q"
+      },
+      "sink": {
+        "cell": "core.lanes[0].math.fixeda_TRELLIS_FF_Q_29",
+        "loc": [
+          42,
+          16
+        ],
+        "port": "DI"
+      },
+      "delay_ns": 15.368000023066998,
+      "delay_ns_by_type": {
+        "clk-to-q": 0.5249999761581421,
+        "logic": 5.575000002980232,
+        "routing": 9.268000043928623,
+        "setup": 0
+      }
+    },
+    "16": {
+      "fmax_mhz": 68.92273712158203,
+      "source": {
+        "cell": "core.lanes[0].math.absln_TRELLIS_FF_Q_32",
+        "loc": [
+          54,
+          13
+        ],
+        "port": "Q"
+      },
+      "sink": {
+        "cell": "core.lanes[0].math.lm0_TRELLIS_FF_Q_19",
+        "loc": [
+          62,
+          11
+        ],
+        "port": "M"
+      },
+      "delay_ns": 14.508999936282635,
+      "delay_ns_by_type": {
+        "clk-to-q": 0.5249999761581421,
+        "logic": 3.768000051379204,
+        "routing": 10.215999908745289,
+        "setup": 0
+      }
+    }
+  },
+  "targets": {
+    "memory_le12_all_n4_n8": true,
+    "ecp5_80MHz_all_routes": false,
+    "RTX_zero_gate0": false
+  },
+  "sha256": {
+    "hardware/eml_fpga/arch_claude_lns/eml_lns_core.v": "de38b8c2694d60335e99504b22eb8d6d8104c5716ca442ddfd16e0555526dda4",
+    "hardware/eml_fpga/arch_claude_lns/lns_model.py": "e7385c1c999fa856a81aa6e2c55de05a9afae49e421cb9b473418da980224cde",
+    "hardware/eml_fpga/arch_claude_lns/prog_jepa_dim4.txt": "78375959dd6110faf3b45f804217c3a235907ac79e41a597d40358f55a7d151e",
+    "hardware/eml_fpga/arch_claude_lns/prog_transformer_s3.txt": "6e3f9df7e283dca1957d711eb5a070e7a0d6f51f302948237e02162ecfb5eb8f",
+    "hardware/eml_fpga/arch_claude_lns/rtl_sim.cc": "c29fcbf373e780285a8f059272a1d1356ee1db1606b12c4e3cf3c2b2b5bf5193",
+    "hardware/eml_fpga/arch_claude_lns/sim_main.cc": "bab28c5153d8e7207c02b07ec1242ae8ea0eaaad564fbe0d57685bf75852449c",
+    "hardware/eml_fpga/arch_claude_lns/synth_xcup.log": "a190b1ab2b7ea96a230733b00914cc3cc604c594db8e552be2dfbbf675b485cc",
+    "hardware/eml_fpga/arch_claude_lns/synth_xcup_stat.json": "f7ee6e9c2ea5491915bcff5678230f885f1730f5bf5131578c5215d15b842c7a",
+    "hardware/eml_fpga/arch_gpt_hybrid/cycles.json": "842ec0de44f27d9f3c668fe136e158bbd22b1805fd5fcfc02fcba9efaed60f4a",
+    "hardware/eml_fpga/arch_gpt_hybrid/ulx3s.lpf": "4239e6d9cc5353f28fe62269d1b17dedc931fd688c2246b0d61aab9b2cf75c6a",
+    "hardware/eml_fpga/arch_gpt_hybrid/vectors.txt": "490396094bcbc6f1893e4a7fe3f0f83797481fd2b9e6bdf15dd77a19b5037429",
+    "hardware/eml_fpga/arch_neon_array/cxxrtl_sim_report.json": "dbb5e39424276b80e9b267acf2476b8434eda37d6ed6ce1e685a44c58430cfae",
+    "hardware/eml_fpga/arch_neon_array/ecp5_pnr_n8.json": "aeffb5d19fa1d45e223a41819f5f5e50379b4be369a9067b74148c1ccdb911e2",
+    "hardware/eml_fpga/arch_neon_array/eml_neon_simd_cluster.v": "eeaa7829de3b0c5a41b97ca90bf5084fa607f8e873a74b1bec63ef4de5fc7ace",
+    "hardware/eml_fpga/arch_neon_array/exp2_lut.hex": "9fa16a623adea7c862d28305d30ac44d226a60c4dcc7287bc77e4980db20b36e",
+    "hardware/eml_fpga/arch_neon_array/jepa_dim4.prog.txt": "43b6a45fcf1a4310158a4fc82a31f710ba8f6496c0b780351d35b462a29ac2aa",
+    "hardware/eml_fpga/arch_neon_array/log2_lut.hex": "e00553150c35f6b0c57f040399fe384c9d6dcf33a541990bf757e03ab2d97758",
+    "hardware/eml_fpga/arch_neon_array/rtx_spheres5.prog.txt": "1d3615c6338184f8f104f0cb5d951e549e357c60f23ced51051828318f05e754",
+    "hardware/eml_fpga/arch_neon_array/sim_driver": "d7581b32f0c187e4bcc4977b8bae22b26c65f594e239573bc671a1ef86e844df",
+    "hardware/eml_fpga/arch_neon_array/transformer_s3.prog.txt": "89774f9f019829aa25a7cf4a1d4d513f9185313a1922f94ba1d5b9a453656f08",
+    "hardware/eml_fpga/debate/round1_claude_rtl_thesis.json": "dbfa1339294707cc0dd10130ae83353a3851e3f27a7aac93ea2c6780908820b2",
+    "hardware/eml_fpga/debate/round1_gpt_rtl_thesis.json": "52fc21f6dc857579a910c02435a3ecb0c1b1e9ba0961a8d2f02b71edb5dc21e7",
+    "hardware/eml_fpga/debate/round1_neon_rtl_thesis.json": "31b87b345bf65dccec767824938f9e01cb9d8c4de8ccf65d3582194cda970a24",
+    "hardware/eml_fpga/ensemble_champion/README.md": "0164a9b282f678a5e6f770639aead81f6f601a57ad0fd1985fba185f68f7849a",
+    "hardware/eml_fpga/ensemble_champion/bench.cc": "3ac01df5852ff0603ca45ab217c44504be6f8c9438ab3b00663feb90f3b029cf",
+    "hardware/eml_fpga/ensemble_champion/board_test.cc": "8add985a016ca9f91bf8f18f1824e2f46d6cd38505f4f62c12ccada0476818ca",
+    "hardware/eml_fpga/ensemble_champion/build.sh": "fc4b97999b323b5b2c7d5c855f1f77246a4188ebbb0efc76a49e6ff366124d77",
+    "hardware/eml_fpga/ensemble_champion/cancel.py": "6c8a1dc8d7e59f4ace987542c90a7bd4ed147a285ad572e9b7334e4aa1b42ed1",
+    "hardware/eml_fpga/ensemble_champion/cancel.txt": "c6d22b13d89cb33ab4c6280fda02e6f664a6bf4aa778d3f1168b707351297aed",
+    "hardware/eml_fpga/ensemble_champion/cell.v": "2fe5b116cf904735b3bcf6d5b723642711ed1511118f47f9dbb99be516b45c43",
+    "hardware/eml_fpga/ensemble_champion/check_board.sh": "b1728af09232f3c7afba243018a19ad8796e541a01123379fd5d32ffc4f0efed",
+    "hardware/eml_fpga/ensemble_champion/clamp": "99c7920dca8a717480279ab0ff5f87d6babf825ac4415835185eb3ac104092f5",
+    "hardware/eml_fpga/ensemble_champion/clamp.cc": "644d9178de89eaff2b7ac811f16a95524845f6564cc5c41cfc85d6290997903c",
+    "hardware/eml_fpga/ensemble_champion/clamp.json": "e972a983bab670d2d0ec9eac9d075291c118d39f3d4c92464a9f11e86fc65531",
+    "hardware/eml_fpga/ensemble_champion/claude_replay.json": "ce35f3a40f665f1a400611e446494ef8666149285da357dff143e29c39d4db16",
+    "hardware/eml_fpga/ensemble_champion/claude_sim": "a6f19f19da8c2d52d3dfc98fd7553fde8f03408a25788e8995c9d93bdd790bf8",
+    "hardware/eml_fpga/ensemble_champion/convert0.hex": "377ce08ce38f3fc1bcdb4d2a8397f07584df65afcd8ea67771f72e50b5160ba4",
+    "hardware/eml_fpga/ensemble_champion/convert1.hex": "eb7f5ecb4706dfd4a031be9e15ee265b20bf29f2161365e6f57cca73e5142bc9",
+    "hardware/eml_fpga/ensemble_champion/convert2.hex": "f73d91f963144ae60a9832ffb73f7fded092b756a6736dc6b7ab54d21d04b5fd",
+    "hardware/eml_fpga/ensemble_champion/convert3.hex": "86a4245300390008a82c0fe6c432ebf28f5b9782463c024b6341c3b47a44e971",
+    "hardware/eml_fpga/ensemble_champion/decoded.config": "3e266c4e3ed299aa545e033bf768887ad96b34882b46bfe97795197379d30037",
+    "hardware/eml_fpga/ensemble_champion/eml_champion_ecp5.bit": "0e8f8cc11b77723bdfb24e67480896c465318acb9f3506a2b4545a4f3cfa8398",
+    "hardware/eml_fpga/ensemble_champion/exp.hex": "3398a6b034ac2804bc6efd679fedd0945f6ef29bd67adf3b4803311ad38dfb42",
+    "hardware/eml_fpga/ensemble_champion/exponent.hex": "ced44f175caba012929ca03a0caa8076011582161f6dbf1a9301b2d7c7a3dc41",
+    "hardware/eml_fpga/ensemble_champion/log.hex": "ce617385f8118ab8b157b883a932ff55058ce359d3c5aa5cd5247eb296705e9e",
+    "hardware/eml_fpga/ensemble_champion/neon_cell.cc": "97d070fc5820416086cde8f028c3e51d66f492c17756dc7d46ccb0a8bd7c9593",
+    "hardware/eml_fpga/ensemble_champion/neon_cell.log": "aa3385c3dc3428e6bbeee53a938c190e188012a6292f9dafa66e8ea0bd7c5de1",
+    "hardware/eml_fpga/ensemble_champion/pack.sh": "dedf345e8a1a9714188ab9e2c9137425148eb3510c47449f15dcd44e833deccd",
+    "hardware/eml_fpga/ensemble_champion/packing.log": "2f12c1f685a6d32b32b3a529ca71459d9940c25dc0da36812d02c2d3cea2a900",
+    "hardware/eml_fpga/ensemble_champion/precision.json": "5082af5af73a8a239bae5915d37c53680eed6474cf14bbe17abc278dc0963132",
+    "hardware/eml_fpga/ensemble_champion/precision.py": "3af5715f62bf8808540039baedb485fc4df63faac83dbb53a34824c80ff41b04",
+    "hardware/eml_fpga/ensemble_champion/refined/bench": "d23db36423f4736902cda08103d53cfd25328c2ef95603cd19b1839897e994c2",
+    "hardware/eml_fpga/ensemble_champion/refined/bench.cc": "3ac01df5852ff0603ca45ab217c44504be6f8c9438ab3b00663feb90f3b029cf",
+    "hardware/eml_fpga/ensemble_champion/refined/board_check.txt": "37b01787245325561bafbe979628b32c499f5bc92a0693b2807be3f7dfeb93f3",
+    "hardware/eml_fpga/ensemble_champion/refined/board_model.cc": "72f89784bc21cc361b7a7d0c47901e143098f0780598960bc8fe18670af692d3",
+    "hardware/eml_fpga/ensemble_champion/refined/board_model.log": "cbeb33082fdfb7b9bbde74cb180212d8ec7693c75f4a15dc4ec9b66a189ae715",
+    "hardware/eml_fpga/ensemble_champion/refined/board_test": "a63d1d3575af805efc08bb003c82ee439b87eb66f0fd68466c369a453a187aa4",
+    "hardware/eml_fpga/ensemble_champion/refined/build.sh": "fc4b97999b323b5b2c7d5c855f1f77246a4188ebbb0efc76a49e6ff366124d77",
+    "hardware/eml_fpga/ensemble_champion/refined/cell.v": "2fe5b116cf904735b3bcf6d5b723642711ed1511118f47f9dbb99be516b45c43",
+    "hardware/eml_fpga/ensemble_champion/refined/correction.py": "088ad7e104e025d133ec607d13ade1fb244ab46247808d2c94d945d8d6def449",
+    "hardware/eml_fpga/ensemble_champion/refined/decoded.config": "f15a428404df385b10644202911d219280be139605bd155c214b566fef02cbf8",
+    "hardware/eml_fpga/ensemble_champion/refined/eml_champion_ecp5.bit": "f9d92065216d285a8923835e97d28be16412f6bdc4e50d977c407872faa24edb",
+    "hardware/eml_fpga/ensemble_champion/refined/expbias.hex": "2470ef2e02df51b57f23c46b86d804714ea96636e683c67425a6bc047735c657",
+    "hardware/eml_fpga/ensemble_champion/refined/logbias.hex": "6886135173e048acaaa4f4bf428d700dc03eb5facbb3ab308096abe162731c12",
+    "hardware/eml_fpga/ensemble_champion/refined/model.cc": "4b87b9c108e944fee5dc71d1375b1a7c6372f4135f25ae342ed0c93e30d81963",
+    "hardware/eml_fpga/ensemble_champion/refined/model.log": "fb990ec788296b9e3fb2d1eabcb6648fea97e4b33a684f33126845210c4722f1",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/e1.config": "bcea936f70b84697a52efacb99c0c934ef6bc799db9297362df7c6b6e0c3bbd8",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/e1.json": "6ccbecb212f1c2972ad654653677f78dac356051f41a76f825ab817bb8ca41b4",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/e1.log": "d55f07c4a1c587cf1a8fdf1ffc9a5f25eb5cd2286bb6b959545dbf7894e332ca",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/e4.config": "b39b90dc75ba6a3f31b59530ba6e89d7a03e4c507318f53297cd8a462d11b218",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/e4.json": "55d3497ccaa64eb168eff9e598b4b965e1b9a20035d804ab03df5972e799a9a7",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/e4.log": "695c31f30e28107e21995285c7c964dbd7f818bda05f11edd5c959ad668d6192",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/es1.json": "64d31d267686f6e112a0d4fc755a99261b7b2781e57cd22420836629f3af0bfa",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/es4.json": "f18172403ee5938fcc141b3eba3d2a0d564053ac412607b3518f0d702a6e8adc",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/m1.json": "3e244e378e268c877f4cbabe536aee3d7f5db2ca00c54d48268113887bf234f2",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/m1.log": "01356a1a80e6199d6b5893be04b049a8fc1598e6f28f444f566dab35e03fdb5d",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/m4.json": "fd341ba79456b8686e8f2f58ec8bab857636bfa37dacab5cdc096ec2cd02af0d",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/m4.log": "b16442e2889b2197142bd75dade0c8ecf46d31721d1fd982b30280991190a3a5",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/m8.json": "c87cf610c1a3312f2317177094945c82906e7ad303bedefbb4650637c12e7bc4",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/m8.log": "2241e538d3b93c5d0d8dad655f76a744c54036949cc1779de4a7576cd0805618",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/p1.json": "215d3f38cf94deee487c4c94d7169c27bedfc0d7ba6cc862b37d646f810e7d23",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/p1.log": "87be70a9c8b1e786e7f56599255898497b1008d8a411326f660ae3ab6709ba8d",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/p4.json": "28be509776a8a92625048aa744c59569e00e82a0aa7d13c8b16437310bd3400f",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/p4.log": "41b25959073cd8ab49c6de9cc8a1812d3a98fabe17a3ccbe603dd0cf65f7479f",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/seed11.config": "e318b7977f9eb9ab423554caf9eff3e17e2681c8acf11a97607f8150040130f8",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/seed11.json": "377fbf87ab2ffbd7831baede2e467e4b7f86b416151eed945e114c5f349e1082",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/seed11.log": "23b78bc5ee5e3525d32210dda40cdead1ae78f0eaf8a0226f2d035759764dbbf",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/seed3.config": "d1afd69c7dee53769c595efc6558ff995ca1e6bb404bdba88ccdb8d104f03dec",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/seed3.json": "bd4088f89c50909eae7c7173a22c341663e09c4cc2a1cc4fb14c1b546751d41e",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/seed3.log": "67f2807223c617309773fc5504d7107a952d0a45b787874cc8089108b2ae27b5",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/u1.json": "5552003a448ad3dfdfd2e295de180053b209fc14d0864502aa7ececb98b8b13a",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/u1.log": "81641762af0e185cff3dfb93c536d938756579d400f220af69601dbb8b4049b9",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/u4.json": "20c87f6db73a74b725356694f5344ee6e2a410e538351d65c262ecc4f3339095",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/u4.log": "e97a95e1e6e8d38d239b912c7dbff87f2449df3ac1db2378d2b366f3a32a1d33",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/u8.json": "fbb193c303237b4c7922e42bba343cce05e44a724a207e487d268ac39db8ba22",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/u8.log": "634940d48d4215711ac0a522a470731f781d58986d274bc03df0e42541ef4a3c",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/x1.json": "ed5cab05a1c6ce324f3b8bdb6373d3e0473497bb0a6235aed7aeba84f2cd0b5d",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/x1.log": "bb1b4596ff61ce3e133a89a6438bc5a430f996549d523b647bf0dbdce40bba08",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/x4.json": "a6d72dc46a2ae48468f33167e21a3aebf8e547f10ab60a40d3a429af74ba9a9e",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/x4.log": "71800a2fea84c06bb2833b1fc60faf8935ef48c43690d1c8f1c994c20a1b8a61",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/x8.json": "b80fd322fc5cbf57f52d8d7df8cf5a2c40d5bdcd01f814d6895d86c7a842f4a6",
+    "hardware/eml_fpga/ensemble_champion/refined/physical/x8.log": "54d7f631eac64af981f3aa2591933b2dde9af42b18c4581e3848ac2e8f48f5ef",
+    "hardware/eml_fpga/ensemble_champion/refined/simulation.json": "b7c0286e88e33c970ec5778ee843c06c2615eae20793ee17eada95f1eb1dacac",
+    "hardware/eml_fpga/ensemble_champion/refined/top.v": "49c0bf89a28204d070a597a68435da98b11d57dc04f98b5d3d7851ea95f1cf8d",
+    "hardware/eml_fpga/ensemble_champion/repacked.bit": "0e8f8cc11b77723bdfb24e67480896c465318acb9f3506a2b4545a4f3cfa8398",
+    "hardware/eml_fpga/ensemble_champion/replay_jepa_dim4.json": "b9e150fe8a31465bb4a93a4648cf504e2d2e47728a99d657c3a9d4798308a819",
+    "hardware/eml_fpga/ensemble_champion/replay_rtx_spheres5.json": "e6a9c08ae04b8418ff2a82f834e7d7f7978a19cc34341cd61a4e10bbadd9b349",
+    "hardware/eml_fpga/ensemble_champion/replay_transformer_s3.json": "1dd36847c4ebf1f62b75d857c17477ae8b5e59e10e07be515237f3817b4986fb",
+    "hardware/eml_fpga/ensemble_champion/report.py": "c613166c03bca30f5349e48b51f7f04498183991f559b61381c98222b7a8da2f",
+    "hardware/eml_fpga/ensemble_champion/retiming/14/cell.v": "3a078f28cc8a338ec94e0708c5132c17afb1bba505e68d7e1e461164b26ddf98",
+    "hardware/eml_fpga/ensemble_champion/retiming/14/p1.json": "ce8c792fba39299cab58f25168c015d78cc73cc779e4d945f09c96a44aaf3fea",
+    "hardware/eml_fpga/ensemble_champion/retiming/14/simulation.json": "428e2388cb86b5723a4aabdfc769d7ca0b7daf0fa4d7e88bab052e802ac12698",
+    "hardware/eml_fpga/ensemble_champion/retiming/14/top.v": "545f416aaf353287d725ad375fe846eebfb01dc42f6fd06174e60a54d182b0ae",
+    "hardware/eml_fpga/ensemble_champion/retiming/16/cell.v": "a3548b75452af8e485ea4cbc1bc3adc0d8de48d637f12743d847a18557e5a6aa",
+    "hardware/eml_fpga/ensemble_champion/retiming/16/p1.json": "5490a2b621dbdeba77d5395185f14246c3c9e6544107d0970aac45ca16ecc1a7",
+    "hardware/eml_fpga/ensemble_champion/retiming/16/simulation.json": "cebcb25eaa509415c8a869745c006d8b32d7e047785afd24cc828c4022a57b83",
+    "hardware/eml_fpga/ensemble_champion/retiming/16/top.v": "49c0bf89a28204d070a597a68435da98b11d57dc04f98b5d3d7851ea95f1cf8d",
+    "hardware/eml_fpga/ensemble_champion/simulation.json": "b7c0286e88e33c970ec5778ee843c06c2615eae20793ee17eada95f1eb1dacac",
+    "hardware/eml_fpga/ensemble_champion/tables.py": "b406fd2e8b9e8758ad40575628f613809d48185832e8b0bd78b5407e4dfaaad2",
+    "hardware/eml_fpga/ensemble_champion/top.v": "49c0bf89a28204d070a597a68435da98b11d57dc04f98b5d3d7851ea95f1cf8d",
+    "hardware/eml_fpga/ensemble_champion/verify.sh": "81cc4e9074fdb9105693fc45d53a5fcfb82cd44cc79b1a73fa0371c0b4ec3644",
+    "hardware/eml_fpga/fixtures/wavefront_programs.json": "6a0a8ab5455f07868f894cefadf027b38a58b86d1636440fc4f641a4a02ce312"
+  }
+}

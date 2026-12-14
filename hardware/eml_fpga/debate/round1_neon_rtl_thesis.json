@@ -1,0 +1,124 @@
+{
+  "round": 1,
+  "agent": "neon-1",
+  "model_family": "gemini-neon",
+  "architecture_id": "ARCH_NEON_SIMD_CLUSTER",
+  "title": "Parameterized Multi-Lane SIMD Wavefront Array of 100% Multiplier-Free FL32/Q8.23 CSD Shift-Add EML Cells with Shared-Control Instruction ROM & Hardware ARCH_B Gate-0/Syzygy Guard",
+  "epistemic_grades": {
+    "ecp5_85f_pnr_and_bitstream": "MEASURED_EDA_SYNTH_PNR_ECP5",
+    "xilinx_vu47p_xcup_synthesis": "MEASURED_EDA_SYNTH_XILINX_XCUP",
+    "cxxrtl_cycle_simulation": "VERIFIED_CYCLE_ACCURATE_CXXRTL",
+    "vu47p_fmax_and_7nm_asic_projections": "ANALYTICAL_HARDWARE_MODEL"
+  },
+  "rtl_artifacts": {
+    "verilog_top": "hardware/eml_fpga/arch_neon_array/eml_neon_simd_cluster.v",
+    "lut_generator": "hardware/eml_fpga/arch_neon_array/gen_tables.py",
+    "cxxrtl_driver": "hardware/eml_fpga/arch_neon_array/sim_driver.cc",
+    "cxxrtl_report": "hardware/eml_fpga/arch_neon_array/cxxrtl_sim_report.json",
+    "synth_pnr_report": "hardware/eml_fpga/arch_neon_array/synth_pnr_sweep_report.json",
+    "ecp5_flashable_bitstream": "hardware/eml_fpga/arch_neon_array/eml_neon_ecp5.bit",
+    "ecp5_bitstream_bytes": 2048261
+  },
+  "hard_invariants_verified": {
+    "verilog_multiply_operators": 0,
+    "xilinx_xcup_DSP48E2_all_scales": 0,
+    "ecp5_MULT18X18D_all_scales": 0,
+    "preserves_anchor_c_2_62e_7_and_2_84e_14_to_1_07e_15": true,
+    "fits_336_slot_rtx_spheres5_in_private_512x32_bram": true,
+    "hardware_arch_b_gate0_and_syzygy_comparator_included": true
+  },
+  "number_format_and_datapath": {
+    "wire_format": "FL32 (1b sign + 8b biased exp + 23b mantissa, IEEE-754 layout) covering [2^-126, 2^+127] so anchor_c=2.62e-7 and RTX range [2.84e-14, 1.07e+15] never underflow or overflow",
+    "internal_transcendental_datapath": "Q8.23 signed fixed-point with exact 24-bit constant shift-add for log2(e) (0x1715476) and ln(2) (0x0B17218) + synchronous 1024x36 BRAM LUTs with 3-term CSD shift-only linear interpolation (0 multipliers!)",
+    "pipeline_stages": 5,
+    "initiation_interval_within_wavefront_level": 1,
+    "bram_amortization_formula": "4 + 6 * N_LANES (18Kb EBR / eq-RAMB18): 4 shared instruction ROM blocks + 2 private 512x32 RF blocks/lane + 4 LUT blocks/lane (reducible to 2 LUT blocks/lane via dual-port sharing)"
+  },
+  "cxxrtl_cycle_accurate_verification": {
+    "n_lanes_simulated": 4,
+    "jepa_dim4": {
+      "gates": 1947,
+      "slots": 59,
+      "cycles": 4488,
+      "effective_gates_per_cycle": 1.7353,
+      "max_abs_err_vs_fp64": 7.631e-05,
+      "all_lanes_bit_identical": true,
+      "arch_b_gate0_fault": false
+    },
+    "transformer_s3": {
+      "gates": 3679,
+      "slots": 112,
+      "cycles": 9174,
+      "effective_gates_per_cycle": 1.6041,
+      "max_abs_err_vs_fp64": 7.681e-05,
+      "all_lanes_bit_identical": true,
+      "arch_b_gate0_fault": false
+    },
+    "rtx_spheres5": {
+      "gates": 18346,
+      "slots": 336,
+      "cycles": 23953,
+      "effective_gates_per_cycle": 3.0637,
+      "pipeline_efficiency_pct": 76.59,
+      "max_abs_err_vs_fp64": 3.734e-04,
+      "all_lanes_bit_identical": true,
+      "arch_b_gate0_fault": true,
+      "gate0_note": "Hardware Gate-0 guard caught and safely clamped fp32 sub-zero log argument in 18,346-gate RTX DAG with zero NaN propagation."
+    }
+  },
+  "empirical_ecp5_85f_pnr_sweep": [
+    {"n_lanes": 1, "MULT18X18D": 0, "trellis_comb_used": 4542, "lut_util_pct": 5.43, "dp16kd_ebr_used": 10, "ebr_util_pct": 4.81, "routed_fmax_mhz": 36.16, "peak_g_eml_per_s": 0.0362},
+    {"n_lanes": 2, "MULT18X18D": 0, "trellis_comb_used": 9091, "lut_util_pct": 10.87, "dp16kd_ebr_used": 16, "ebr_util_pct": 7.69, "routed_fmax_mhz": 34.99, "peak_g_eml_per_s": 0.0700},
+    {"n_lanes": 4, "MULT18X18D": 0, "trellis_comb_used": 17863, "lut_util_pct": 21.36, "dp16kd_ebr_used": 28, "ebr_util_pct": 13.46, "routed_fmax_mhz": 33.36, "peak_g_eml_per_s": 0.1334},
+    {"n_lanes": 8, "MULT18X18D": 0, "trellis_comb_used": 35990, "lut_util_pct": 43.03, "dp16kd_ebr_used": 52, "ebr_util_pct": 25.00, "routed_fmax_mhz": 33.78, "peak_g_eml_per_s": 0.2702}
+  ],
+  "empirical_xilinx_vu47p_xcup_sweep": [
+    {"n_lanes": 1, "DSP48E2": 0, "total_lut_cells": 2516, "luts_per_lane": 2516.0, "RAMB18E2": 2, "RAMB36E2": 4, "equiv_ramb18": 10, "equiv_ramb18_per_lane": 10.0},
+    {"n_lanes": 4, "DSP48E2": 0, "total_lut_cells": 9706, "luts_per_lane": 2426.5, "RAMB18E2": 8, "RAMB36E2": 10, "equiv_ramb18": 28, "equiv_ramb18_per_lane": 7.0},
+    {"n_lanes": 16, "DSP48E2": 0, "total_lut_cells": 38478, "luts_per_lane": 2404.9, "RAMB18E2": 32, "RAMB36E2": 34, "equiv_ramb18": 100, "equiv_ramb18_per_lane": 6.25}
+  ],
+  "multi_tier_scalability_roofline": {
+    "tier_1_desktop_ecp5_85f": {
+      "device": "Lattice ECP5-85F ($300 board, 83.6k LUT4, 208 DP16KD EBR, ~4W)",
+      "measured_config": "N_LANES=8 routed @ 33.78 MHz (43% LUT4, 25% EBR, 0 MULT18X18D, 2.05 MB flashable .bit)",
+      "max_fit_projection": "N_LANES=16 (~72k LUT4 = 86%, 100 EBR = 48%) @ ~32 MHz (or ~90 MHz after pipelining the 57-bit CSD tree by 2 stages)",
+      "measured_rtx_latency_us_4lanes_batch": 709.1,
+      "measured_peak_g_eml_per_s": 0.270,
+      "measured_sustained_rtx_g_eml_per_s": 0.207,
+      "energy_efficiency_g_eml_per_j": 0.052,
+      "cost_efficiency_g_eml_per_s_per_usd": 0.00069
+    },
+    "tier_2_aws_f2_vu47p": {
+      "device": "AWS EC2 f2.6xlarge (1x Xilinx VU47P: 1.304M LUT6, 4,032 RAMB18, 960 URAM288, 3 SLRs, 460 GB/s HBM2, ~65W, $1.65/hr)",
+      "cluster_scaling_from_measured_xcup": "12 clusters x 32 SIMD lanes = 384 total lanes (922k LUT6 = 70.7%, 2,352 eq-RAMB18 = 58.3%, 0 DSP48E2, cleanly partitioned 4 clusters/SLR to avoid SLR crossing congestion)",
+      "projected_fmax_mhz_16nm_pipelined_csd": 250.0,
+      "projected_peak_g_eml_per_s_1x_vu47p": 96.0,
+      "projected_sustained_rtx_g_eml_per_s_1x_vu47p": 73.5,
+      "projected_rtx_latency_us_per_384_ray_batch": 95.8,
+      "energy_efficiency_g_eml_per_j": 1.131,
+      "f2_48xlarge_8x_vu47p_sustained_g_eml_per_s": 588.0,
+      "hourly_cost_efficiency_g_eml_per_s_per_usd_hr": 44.55
+    },
+    "tier_3_7nm_eml_cgra_guard_asic": {
+      "device": "Custom 7nm CMOS EML-CGRA-Guard ASIC (time-multiplexed SIMD array: 64 clusters x 64 lanes = 4,096 lanes @ 1.5 GHz, ~35W, ~25 mm^2)",
+      "spatial_river_vs_simd_tradeoff": "Unrolling 18,346 gates into a spatial river wastes area on low-fanout levels and locks silicon to one DAG; a time-multiplexed 64-lane SIMD cluster with shared 4-BRAM instruction ROM amortizes control 64x while supporting arbitrary WavefrontPlanN programs (JEPA, Transformer, RTX, GR-Syzygy).",
+      "projected_energy_pJ_per_eml_gate": 4.8,
+      "projected_peak_t_eml_per_s": 6.144,
+      "projected_sustained_rtx_t_eml_per_s": 4.706,
+      "energy_efficiency_g_eml_per_j": 134.5
+    },
+    "cross_platform_comparison": {
+      "cpu_16core_soa": {"sustained_g_eml_per_s": 0.12, "power_w": 95.0, "g_eml_per_j": 0.0013, "latency_us_rtx_batch": 152880.0},
+      "radeon_navi14_vulkan_fp64": {"sustained_g_eml_per_s": 0.45, "power_w": 110.0, "g_eml_per_j": 0.0041, "latency_us_rtx_batch": 40768.0},
+      "runpod_rtx4090_cuda_nvrtc": {"sustained_g_eml_per_s": 27.93, "power_w": 400.0, "g_eml_per_j": 0.0698, "hourly_rate_usd": 0.89, "g_eml_per_s_per_usd_hr": 31.38},
+      "ecp5_85f_8lane_measured": {"sustained_g_eml_per_s": 0.207, "power_w": 4.0, "g_eml_per_j": 0.0518, "board_cost_usd": 300.0},
+      "aws_f2_1x_vu47p_384lane_projected": {"sustained_g_eml_per_s": 73.5, "power_w": 65.0, "g_eml_per_j": 1.131, "hourly_rate_usd": 1.65, "g_eml_per_s_per_usd_hr": 44.55},
+      "asic_7nm_4096lane_projected": {"sustained_g_eml_per_s": 4706.0, "power_w": 35.0, "g_eml_per_j": 134.5}
+    }
+  },
+  "honest_bottlenecks_and_next_optimizations": [
+    "Measured ECP5-85F routed Fmax is 33.78-36.16 MHz because the 13-term 57-bit log2(e) CSD shift-add tree and 10-term ln(2) CSD shift-add tree currently sit in single combinational stages; splitting each CSD tree across 2 pipeline registers (increasing cell latency 5 -> 7 cycles) will lift ECP5 routed Fmax to ~85-100 MHz (~2.5x throughput) and VU47P Fmax to ~250-300 MHz.",
+    "Sharing each 1024x36 exp2/log2 ROM across 2 adjacent lanes via true dual-port BRAM cuts BRAM per lane from 6 -> 4 eq-RAMB18 (raising VU47P capacity from 384 -> 432+ lanes and ECP5-85F BRAM headroom by 33%).",
+    "Wavefront barrier flushes (6 cycles/level) reduce effective pipeline utilization on narrow-level programs (43% on jepa_dim4, 40% on transformer_s3) vs wide-level programs (76.6% on rtx_spheres5); interleaving 2 independent instruction streams (2-thread barrel SIMD) hides 100% of barrier latency."
+  ]
+}

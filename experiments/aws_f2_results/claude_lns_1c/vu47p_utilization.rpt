@@ -1,0 +1,49 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Dec 14 08:53:41 2026
+| Host         : ip-172-31-7-159.ec2.internal running 64-bit Rocky Linux release 8.10 (Green Obsidian)
+| Command      : report_utilization -hierarchical -file hardware/eml_fpga/aws_f2/vivado_out/claude_lns_1c/vu47p_utilization.rpt
+| Design       : eml_lns_top
+| Device       : xcvu47p-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+-----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|     Instance    |            Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------+-----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| eml_lns_top     |                       (top) |       4877 |       4611 |      16 |  250 | 4897 |     34 |     24 |    0 |          0 |
+|   (eml_lns_top) |                       (top) |         22 |          6 |      16 |    0 |  156 |      0 |      0 |    0 |          0 |
+|   core          |                eml_lns_core |       4856 |       4606 |       0 |  250 | 4741 |     34 |     24 |    0 |          0 |
+|     (core)      |                eml_lns_core |       1823 |       1727 |       0 |   96 | 2497 |      0 |      0 |    0 |          0 |
+|     rfb         |                eml_lns_rf_0 |        134 |        134 |       0 |    0 |    0 |      0 |      1 |    0 |          0 |
+|     u_ct        | eml_lns_lut__parameterized2 |        317 |        305 |       0 |   12 |  336 |      4 |      1 |    0 |          0 |
+|       u_interp  |            eml_lns_interp_5 |        273 |        261 |       0 |   12 |  310 |      0 |      0 |    0 |          0 |
+|     u_dexp      | eml_lns_dly__parameterized0 |         89 |         80 |       0 |    9 |    9 |      0 |      0 |    0 |          0 |
+|     u_log2      |                eml_lns_lut2 |        846 |        800 |       0 |   46 |  724 |      4 |      2 |    0 |          0 |
+|       (u_log2)  |                eml_lns_lut2 |        178 |        158 |       0 |   20 |   64 |      0 |      0 |    0 |          0 |
+|       u_ia      |            eml_lns_interp_3 |        331 |        318 |       0 |   13 |  330 |      0 |      0 |    0 |          0 |
+|       u_ib      |            eml_lns_interp_4 |        331 |        318 |       0 |   13 |  330 |      0 |      0 |    0 |          0 |
+|     u_phim      | eml_lns_lut__parameterized1 |        501 |        482 |       0 |   19 |  395 |     11 |      9 |    0 |          0 |
+|       (u_phim)  | eml_lns_lut__parameterized1 |        167 |        163 |       0 |    4 |   32 |      0 |      0 |    0 |          0 |
+|       u_interp  |            eml_lns_interp_2 |        314 |        299 |       0 |   15 |  363 |      0 |      0 |    0 |          0 |
+|     u_phip      | eml_lns_lut__parameterized0 |        665 |        636 |       0 |   29 |  394 |     11 |      9 |    0 |          0 |
+|       (u_phip)  | eml_lns_lut__parameterized0 |        174 |        159 |       0 |   15 |   42 |      0 |      0 |    0 |          0 |
+|       u_interp  |            eml_lns_interp_1 |        471 |        457 |       0 |   14 |  352 |      0 |      0 |    0 |          0 |
+|     u_pow2      |                 eml_lns_lut |        458 |        436 |       0 |   22 |  373 |      4 |      1 |    0 |          0 |
+|       (u_pow2)  |                 eml_lns_lut |         50 |         42 |       0 |    8 |   34 |      0 |      0 |    0 |          0 |
+|       u_interp  |              eml_lns_interp |        402 |        388 |       0 |   14 |  339 |      0 |      0 |    0 |          0 |
++-----------------+-----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

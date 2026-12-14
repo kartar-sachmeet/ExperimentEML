@@ -1,0 +1,52 @@
+{
+  "proposal_id": "proposal_E_neuromorphic_spike_arb_hybrid",
+  "name": "Proposal E: Event-Driven Log-Time Neuromorphic Spike + Digital Arb-Microcode Hybrid",
+  "author_agent": "neon-debate-builder",
+  "model_family": "gemini-neon",
+  "domain": "hardware-architecture",
+  "architecture_family": "heterogeneous-event-driven-arb-hybrid",
+  "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+  "description": "Two-tier heterogeneous EML chip combining an ultra-low-power event-driven log-time neuromorphic spike core (time-to-first-spike exponential/logarithmic encoding, zero idle static power) for ENOB <= 10 and shallow cascades (depth <= 6), gated by an on-chip spike-collision / condition-number monitor that escalates high-precision (ENOB > 10) or deep-cascade (> 6) calls to a Digital Arb-Microcode interval coprocessor.",
+  "metrics": {
+    "enob_min": 6.0,
+    "enob_max": 10.5,
+    "latency_ns": 9.5,
+    "energy_pJ_per_op": 0.85,
+    "power_mW": 1.1,
+    "dynamic_range_dB": 96.0,
+    "area_mm2": 1.85,
+    "cascade_depth_max": 6,
+    "thermal_drift_enob_per_K": 0.015,
+    "cascade_enob_loss_per_stage": 0.12,
+    "adc_conversion_pJ": 0.4,
+    "adc_latency_ns": 1.2,
+    "verification_guarantee": "Design target: 256-bit interval enclosure on the digital path. Timing and energy are analytical estimates."
+  },
+  "hybrid_escalation": {
+    "trigger_enob": 10.0,
+    "trigger_cascade_depth": 6,
+    "escalated_enob_max": 53.0,
+    "escalated_latency_ns": 38.0,
+    "escalated_energy_pJ_per_op": 14.5,
+    "escalated_power_mW": 28.0,
+    "escalated_cascade_depth_max": 64,
+    "verification_guarantee": "Proposed 256-bit interval microcode; hardware validation pending"
+  },
+  "operating_domain": {
+    "enob_range": [6.0, 53.0],
+    "latency_ns_range": [9.5, 260.0],
+    "power_mW_range": [1.1, 45.0],
+    "cascade_depth_range": [1, 64],
+    "temperature_K_range": [250.0, 350.0]
+  },
+  "assumptions": [
+    "28nm FDSOI or 22nm FDX CMOS process with subthreshold log-time spike encoders",
+    "Event-driven asynchronous handshaking eliminates static clock-tree power during sparse EML bursts",
+    "On-chip TDC (time-to-digital converter) consumes 0.4 pJ per boundary conversion when interfacing spike-to-digital"
+  ],
+  "known_limitations": [
+    "Spike-timing jitter degrades effective ENOB by ~0.015 bits/K above 330K unless escalated to digital Arb-microcode",
+    "Escalation to Digital Arb-Microcode incurs a ~4x latency jump (9.5 ns -> 38 ns base) and ~17x energy jump",
+    "Requires ~256 KB on-chip SRAM for Chebyshev/Arb microcode tables, increasing die area to 1.85 mm^2"
+  ]
+}

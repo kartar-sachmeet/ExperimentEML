@@ -1,0 +1,549 @@
+{
+ "title": "Proposal A: BiCMOS/SiGe Log-Domain Translinear Analog Front-End",
+ "round": 2,
+ "audit": "codex-2: rail, leakage, nonlinear convergence, DC connectivity and converter-boundary checks",
+ "author_family": "claude",
+ "product": "eml-translinear-analog",
+ "epistemic_grades": {
+  "device_simulation": "ANALYTICAL_DEVICE_MNA_SIMULATION",
+  "ideal_reference": "CERTIFIED_ARB_256B",
+  "energy_noise_adc_digital": "ANALYTICAL_HARDWARE_MODEL",
+  "not_claimed": [
+   "physical tape-out",
+   "foundry PDK model cards",
+   "silicon measurement",
+   "transient/AC SPICE analysis",
+   "ngspice/Spectre cross-check (not installed)"
+  ]
+ },
+ "cell": {
+  "name": "EML_TL_CELL",
+  "function": "I_out = I_ref*exp(a) - (U_T/R_L)*ln(b/b_ref) at a KCL junction, TIA readout",
+  "devices": {
+   "SiGe HBT": 4,
+   "op-amps": 5,
+   "resistors": 5,
+   "current refs": 3
+  },
+  "process_assumption": "SiGe BiCMOS 0.13-0.25 um class, +-1.65 V rails",
+  "unit_current_A": 1e-05,
+  "unit_voltage_V": 0.25,
+  "temperature_compensation": "PTAT unit current: V_U/U_T constant; residual 50 ppm/K",
+  "gate0_guard": "I_guard = 1e-6 I_U added to log input; DOMAIN_GUARD_TRIPPED if b <= 0",
+  "static_gain_staging": "per-wire s_w, per-cell exp/log current scales from range analysis"
+ },
+ "measured_regime": {
+  "log_chain_enob_vs_depth_untrimmed": [
+   {
+    "depth": 1,
+    "enob": 4.37446
+   },
+   {
+    "depth": 2,
+    "enob": 4.79036
+   },
+   {
+    "depth": 3,
+    "enob": 4.51827
+   }
+  ],
+  "log_chain_enob_vs_depth_auto_zeroed": [
+   {
+    "depth": 1,
+    "enob": 5.23569
+   },
+   {
+    "depth": 2,
+    "enob": 5.57941
+   },
+   {
+    "depth": 3,
+    "enob": 4.91311
+   }
+  ],
+  "exp_chain_enob_vs_depth_untrimmed": [
+   {
+    "depth": 1,
+    "enob": 3.06773
+   },
+   {
+    "depth": 2,
+    "enob": 2.06183
+   },
+   {
+    "depth": 3,
+    "enob": 1.49889
+   }
+  ],
+  "exp_chain_enob_vs_depth_auto_zeroed": [
+   {
+    "depth": 1,
+    "enob": 3.9653
+   },
+   {
+    "depth": 2,
+    "enob": 2.88598
+   },
+   {
+    "depth": 3,
+    "enob": 1.56482
+   }
+  ],
+  "log_chain_enob_vs_depth_precision": [
+   {
+    "depth": 1,
+    "enob": 6.81124
+   },
+   {
+    "depth": 2,
+    "enob": 7.24145
+   },
+   {
+    "depth": 3,
+    "enob": 6.5641
+   }
+  ],
+  "exp_chain_enob_vs_depth_precision": [
+   {
+    "depth": 1,
+    "enob": 5.30862
+   },
+   {
+    "depth": 2,
+    "enob": 4.11843
+   },
+   {
+    "depth": 3,
+    "enob": 3.12017
+   }
+  ],
+  "max_depth_at_8b_precision": {
+   "log_chain": 0,
+   "exp_chain": 0
+  },
+  "max_depth_at_8b_untrimmed": {
+   "log_chain": 0,
+   "exp_chain": 0
+  },
+  "max_depth_at_8b_auto_zeroed": {
+   "log_chain": 0,
+   "exp_chain": 0
+  },
+  "max_depth_at_10b_auto_zeroed": {
+   "log_chain": 0,
+   "exp_chain": 0
+  },
+  "exp_tower": [
+   {
+    "depth": 1,
+    "max_value": 2.68392,
+    "enob": 5.14098,
+    "note": null
+   },
+   {
+    "depth": 2,
+    "max_value": 12.242,
+    "enob": 4.03795,
+    "note": null
+   },
+   {
+    "depth": 3,
+    "max_value": 739243.0,
+    "enob": null,
+    "note": null
+   },
+   {
+    "depth": 4,
+    "max_value": null,
+    "enob": null,
+    "note": "ideal value overflows float64 / >1e12: not representable in any analog range"
+   }
+  ],
+  "workloads": {
+   "sm_partition_lse": {
+    "domain_scan": {
+     "box": [
+      [
+       -3,
+       3
+      ],
+      [
+       -3,
+       3
+      ]
+     ],
+     "samples": 4000,
+     "realizable_fraction": 0.66275,
+     "gates_always_tripped": 0,
+     "gates_sometimes_tripped": 4,
+     "gates_never_tripped": 10
+    },
+    "cells": 14,
+    "unshared_cells": 14,
+    "depth": 12,
+    "realizable_fraction": 1.0,
+    "static_guard_trips_full_domain": 0,
+    "current_dynamic_range_dB": 49.61137718825804,
+    "enob_untrimmed": null,
+    "enob_auto_zeroed": 3.4479,
+    "enob_precision": 4.78543,
+    "analog_win_bits_sensor_7nm_precision": null,
+    "analog_win_bits_sensor_28nm": null,
+    "analog_win_bits_sensor_7nm": null,
+    "analog_win_bits_sensor_7nm_auto_zeroed": null
+   },
+   "bio_hill_switch": {
+    "domain_scan": {
+     "box": [
+      [
+       0.05,
+       20
+      ],
+      [
+       0.05,
+       20
+      ],
+      [
+       0.5,
+       6
+      ]
+     ],
+     "samples": 4000,
+     "realizable_fraction": 0.31925,
+     "gates_always_tripped": 0,
+     "gates_sometimes_tripped": 30,
+     "gates_never_tripped": 97
+    },
+    "cells": 127,
+    "unshared_cells": 513,
+    "depth": 67,
+    "realizable_fraction": 0.75,
+    "static_guard_trips_full_domain": 4,
+    "current_dynamic_range_dB": 87.98786731226336,
+    "enob_untrimmed": null,
+    "enob_auto_zeroed": null,
+    "enob_precision": null,
+    "analog_win_bits_sensor_7nm_precision": null,
+    "analog_win_bits_sensor_28nm": null,
+    "analog_win_bits_sensor_7nm": null,
+    "analog_win_bits_sensor_7nm_auto_zeroed": null
+   },
+   "bio_fitzhugh_nagumo": {
+    "domain_scan": {
+     "box": [
+      [
+       -2,
+       2
+      ],
+      [
+       -1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0.01,
+       0.2
+      ],
+      [
+       0.1,
+       1
+      ],
+      [
+       0.1,
+       1
+      ],
+      [
+       0.01,
+       0.2
+      ]
+     ],
+     "samples": 4000,
+     "realizable_fraction": 0.0,
+     "gates_always_tripped": 8,
+     "gates_sometimes_tripped": 97,
+     "gates_never_tripped": 837
+    },
+    "cells": 942,
+    "unshared_cells": 140340316,
+    "depth": 297,
+    "realizable_fraction": 0.0,
+    "static_guard_trips_full_domain": 80,
+    "current_dynamic_range_dB": null,
+    "enob_untrimmed": null,
+    "enob_auto_zeroed": null,
+    "enob_precision": null,
+    "analog_win_bits_sensor_7nm_precision": null,
+    "analog_win_bits_sensor_28nm": null,
+    "analog_win_bits_sensor_7nm": null,
+    "analog_win_bits_sensor_7nm_auto_zeroed": null
+   },
+   "sensor_ratio_frontend": {
+    "domain_scan": {
+     "box": [
+      [
+       0.05,
+       20
+      ],
+      [
+       0.05,
+       20
+      ]
+     ],
+     "samples": 4000,
+     "realizable_fraction": 0.49925,
+     "gates_always_tripped": 0,
+     "gates_sometimes_tripped": 18,
+     "gates_never_tripped": 68
+    },
+    "cells": 86,
+    "unshared_cells": 299,
+    "depth": 39,
+    "realizable_fraction": 0.5,
+    "static_guard_trips_full_domain": 4,
+    "current_dynamic_range_dB": 67.9258088435368,
+    "enob_untrimmed": null,
+    "enob_auto_zeroed": null,
+    "enob_precision": 0.17022,
+    "analog_win_bits_sensor_7nm_precision": null,
+    "analog_win_bits_sensor_28nm": null,
+    "analog_win_bits_sensor_7nm": null,
+    "analog_win_bits_sensor_7nm_auto_zeroed": null
+   }
+  },
+  "pelgrom_slope": -0.532926
+ },
+ "thesis": "Digital wins at every tested crossover corner. The smallest sensor-native analog/7 nm digital energy ratio across tested cascades at 4\u20138 bits is 47.4. Reported energy includes converter costs at the signal boundary.",
+ "routing_table": [
+  {
+   "regime": "sensor-native, shallow (depth <= 2), <= 6 b, real positive domain",
+   "substrate": "analog only if ~100-1000x lower energy/cell (op-amp-free current mode); this cell loses",
+   "evidence": "log_chain depths winning >= 8 b vs 7 nm (auto-zeroed): []; >= 6 b (precision): []"
+  },
+  {
+   "regime": "ENOB >= 10 or depth beyond the measured 8-bit limit",
+   "substrate": "digital CMOS (28/7 nm)",
+   "evidence": "cascade ENOB curves; ADC energy is not the bottleneck at these depths"
+  },
+  {
+   "regime": "any gate with b <= 0 or complex intermediate (Gate-0 trip)",
+   "substrate": "digital (complex/principal-branch arithmetic)",
+   "evidence": "static guard trips in full-domain compile of LSE / Hill / FHN"
+  },
+  {
+   "regime": "nested exp(exp(.)) depth >= 3",
+   "substrate": "none in analog: dynamic range > 1e5",
+   "evidence": "exp_tower rows"
+  }
+ ],
+ "kill_test_verdicts": {
+  "analog_beats_digital_somewhere": false,
+  "fhn_gate0_structurally_unrealizable": true,
+  "literal_eml_workloads_win_untrimmed": {
+   "sm_partition_lse": null,
+   "bio_hill_switch": null,
+   "bio_fitzhugh_nagumo": null,
+   "sensor_ratio_frontend": null
+  },
+  "ptat_compensation_effective": true
+ },
+ "core_physical_results": [
+  "Gate-0 domain scan: the literal EML lowering of the FitzHugh-Nagumo step has 8 gates whose log argument is <= 0 or complex on every one of 4000 samples (realizable fraction 0.0); the sampled points fail the positive-current domain condition. The guard trips; nothing is silently clamped.",
+  "sm_partition_lse: realizable fraction 0.66275 on box [[-3, 3], [-3, 3]], 0 always-tripped / 4 sometimes-tripped gates",
+  "bio_hill_switch: realizable fraction 0.31925 on box [[0.05, 20], [0.05, 20], [0.5, 6]], 0 always-tripped / 30 sometimes-tripped gates",
+  "sensor_ratio_frontend: realizable fraction 0.49925 on box [[0.05, 20], [0.05, 20]], 0 always-tripped / 18 sometimes-tripped gates",
+  "Best log-chain ENOB: untrimmed 4.8 b, auto-zeroed 5.6 b, precision/trimmed 7.2 b (0.5 % IS + 0.2 mV offsets ~ U_T-referred)."
+ ],
+ "energy_gap_analog_over_7nm_sensor_native": [
+  {
+   "kind": "log_chain",
+   "depth": 1,
+   "bits": 4,
+   "analog_over_digital7nm": 391.0,
+   "analog_feasible": true
+  },
+  {
+   "kind": "log_chain",
+   "depth": 1,
+   "bits": 6,
+   "analog_over_digital7nm": 143.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "log_chain",
+   "depth": 1,
+   "bits": 8,
+   "analog_over_digital7nm": 47.4,
+   "analog_feasible": false
+  },
+  {
+   "kind": "log_chain",
+   "depth": 2,
+   "bits": 4,
+   "analog_over_digital7nm": 1040.0,
+   "analog_feasible": true
+  },
+  {
+   "kind": "log_chain",
+   "depth": 2,
+   "bits": 6,
+   "analog_over_digital7nm": 384.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "log_chain",
+   "depth": 2,
+   "bits": 8,
+   "analog_over_digital7nm": 127.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "log_chain",
+   "depth": 3,
+   "bits": 4,
+   "analog_over_digital7nm": 1700.0,
+   "analog_feasible": true
+  },
+  {
+   "kind": "log_chain",
+   "depth": 3,
+   "bits": 6,
+   "analog_over_digital7nm": 633.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "log_chain",
+   "depth": 3,
+   "bits": 8,
+   "analog_over_digital7nm": 211.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 1,
+   "bits": 4,
+   "analog_over_digital7nm": 397.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 1,
+   "bits": 6,
+   "analog_over_digital7nm": 145.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 1,
+   "bits": 8,
+   "analog_over_digital7nm": 48.1,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 2,
+   "bits": 4,
+   "analog_over_digital7nm": 1040.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 2,
+   "bits": 6,
+   "analog_over_digital7nm": 384.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 2,
+   "bits": 8,
+   "analog_over_digital7nm": 127.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 3,
+   "bits": 4,
+   "analog_over_digital7nm": 1730.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 3,
+   "bits": 6,
+   "analog_over_digital7nm": 645.0,
+   "analog_feasible": false
+  },
+  {
+   "kind": "exp_chain",
+   "depth": 3,
+   "bits": 8,
+   "analog_over_digital7nm": 214.0,
+   "analog_feasible": false
+  }
+ ],
+ "energy_only_crossover_vs_7nm": {
+  "note": "bits at which the analog chain would be cheaper than 2+ input ADCs + 7 nm digital if precision were free; the ADC thermal (Schreier) wall makes this happen near 16 b, far above measured ENOB",
+  "rows": {
+   "log_chain_d1": {
+    "min_bits_analog_cheaper": 15,
+    "measured_enob_untrimmed": 4.37446,
+    "measured_enob_precision": 6.81124
+   },
+   "log_chain_d2": {
+    "min_bits_analog_cheaper": 15,
+    "measured_enob_untrimmed": 4.79036,
+    "measured_enob_precision": 7.24145
+   },
+   "log_chain_d3": {
+    "min_bits_analog_cheaper": 15,
+    "measured_enob_untrimmed": 4.51827,
+    "measured_enob_precision": 6.5641
+   },
+   "exp_chain_d1": {
+    "min_bits_analog_cheaper": 15,
+    "measured_enob_untrimmed": 3.06773,
+    "measured_enob_precision": 5.30862
+   },
+   "exp_chain_d2": {
+    "min_bits_analog_cheaper": 15,
+    "measured_enob_untrimmed": 2.06183,
+    "measured_enob_precision": 4.11843
+   },
+   "exp_chain_d3": {
+    "min_bits_analog_cheaper": 15,
+    "measured_enob_untrimmed": 1.49889,
+    "measured_enob_precision": 3.12017
+   }
+  }
+ },
+ "round2_audit_hooks": [
+  {
+   "id": "CA-target-1",
+   "claim": "levelized per-cell MNA == global netlist MNA",
+   "executable_witness": "test_global_netlist_mna_equals_levelized_solver"
+  },
+  {
+   "id": "CA-target-2",
+   "claim": "PTAT compensation >10x lower error at 250/358/360 K",
+   "executable_witness": "test_ptat_compensation_beats_uncompensated_vt"
+  },
+  {
+   "id": "CA-target-3",
+   "claim": "mismatch error scales 1/sqrt(area)",
+   "executable_witness": "test_pelgrom_mismatch_scaling"
+  },
+  {
+   "id": "CA-target-4",
+   "claim": "ENOB/energy crossover numbers",
+   "executable_witness": "benchmark_translinear.py",
+   "known_weak_points": [
+    "digital energy per EML gate is an assumed constant table",
+    "noise uses per-cell bandwidth and linear adjoint propagation",
+    "no transient settling simulation; latency is analytic"
+   ]
+  }
+ ]
+}

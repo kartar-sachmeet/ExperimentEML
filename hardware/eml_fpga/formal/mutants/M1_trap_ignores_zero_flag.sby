@@ -1,0 +1,28 @@
+# SymbiYosys: Gate-0 soundness (T1), overflow/underflow saturation without sign wrap (T2),
+# reachability of every outcome, and (time-boxed) exactness of the CSD trees against '*'.
+# Run: .venv/bin/python hardware/eml_fpga/formal/run_formal.py   (sets YOSYS/SMTBMC to the YoWASP tools, z3 from .venv)
+[tasks]
+gate0_pipeline_prove
+tree_exact_prove
+reachability_cover
+
+[options]
+gate0_pipeline_prove: mode prove
+gate0_pipeline_prove: depth 10
+tree_exact_prove: mode prove
+tree_exact_prove: depth 1
+tree_exact_prove: timeout 900
+reachability_cover: mode cover
+reachability_cover: depth 10
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal M1_trap_ignores_zero_flag.v
+gate0_pipeline_prove: prep -top eml_gate0_guard
+reachability_cover: prep -top eml_gate0_guard
+tree_exact_prove: prep -top eml_tree_exact_check
+
+[files]
+M1_trap_ignores_zero_flag.v

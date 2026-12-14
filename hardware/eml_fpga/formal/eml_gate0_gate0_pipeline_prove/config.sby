@@ -1,0 +1,16 @@
+# SymbiYosys: Gate-0 soundness (T1), overflow/underflow saturation without sign wrap (T2),
+# reachability of every outcome, and (time-boxed) exactness of the CSD trees against '*'.
+# Run: .venv/bin/python hardware/eml_fpga/formal/run_formal.py   (sets YOSYS/SMTBMC to the YoWASP tools, z3 from .venv)
+[options]
+mode prove
+depth 10
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal eml_gate0_formal.v
+prep -top eml_gate0_guard
+
+[files]
+eml_gate0_formal.v

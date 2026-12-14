@@ -1,0 +1,84 @@
+{
+  "track": "B1",
+  "proposal_id": "b1_claude_lns_backward",
+  "author_agent": "claude (t4j), completed & synthesized by eml-neon-2 (t4n)",
+  "author_family": "claude",
+  "top_module": "eml_lns_train_top",
+  "architecture_summary": "Pure Signed-LNS / F36 (1-bit sign, 8-bit exp, 27-bit mantissa) + Q8.24 LOG tape 24-context barrel-scheduled EML forward + reverse-adjoint + shift-only LNS AdamW trainer. Zero '*' and '/' operators; log2 and 2^x use 2048-entry minimax-interpolated ROMs with shift-add CSD constant multipliers.",
+  "epistemic_grade": "CXXRTL_BIT_EXACT_SIMULATION + YOSYS_XCUP_SYNTHESIS + NEXTPNR_ECP5_ROUTED",
+  "cxxrtl_40_step_verification": {
+    "workload": "tropical signed-LSE EML-LM head (d_model=2, vocab=4, 1040 EML gates, 20 trainable weights, 2 lanes x 24 contexts = 48 samples)",
+    "steps": 40,
+    "words_compared": 5120,
+    "word_mismatches_total": 0,
+    "loss_first": 1.547523,
+    "loss_last": 0.195507,
+    "loss_ratio_first_over_last": 7.915439,
+    "monotone_decreasing": true,
+    "max_grad_normwise_rel_err_vs_fp64": 2.0088e-06,
+    "final_weight_max_abs_diff_vs_torch_adamw": 1.1996e-07,
+    "cycles_per_step": 51318,
+    "cycles_fwd": 25057,
+    "cycles_bwd": 25057,
+    "cycles_reduce": 553,
+    "cycles_adam": 97,
+    "cycles_broadcast": 553,
+    "effective_cpi_fwd_bwd": 1.0039
+  },
+  "synthesis_xcup": {
+    "tool": "yowasp-yosys 0.71 (synth_xilinx -family xcup -uram -top eml_lns_train_top)",
+    "parameters": {
+      "LOG2NL": 1,
+      "NTB": 8,
+      "lanes": 2,
+      "contexts_per_lane": 24
+    },
+    "DSP48E2": 0,
+    "URAM288": 24,
+    "RAMB36E2": 32,
+    "RAMB18E2": 0,
+    "LUT_logic": 23738,
+    "SRL16E": 1584,
+    "SRLC32E": 77,
+    "LUT_total_with_srl": 25399,
+    "FDRE": 13830,
+    "FDSE": 740,
+    "FF_total": 14570,
+    "CARRY4": 2172,
+    "RAM32M16": 6,
+    "RAM64M8": 24
+  },
+  "synthesis_ecp5": {
+    "tool": "yowasp-yosys 0.71 (synth_ecp5) + yowasp-nextpnr-ecp5 0.11.1 (--85k --package CABGA381 --speed 6)",
+    "parameters": {
+      "LOG2NL": 0,
+      "NTB": 1,
+      "lanes": 1,
+      "wrapper": "eml_lns_ecp5_wrap (4-pin serial I/O OOC harness)"
+    },
+    "MULT18X18D": 0,
+    "DP16KD": 80,
+    "TRELLIS_COMB": 23435,
+    "TRELLIS_FF": 16963,
+    "TRELLIS_RAMW": 18,
+    "routed_fmax_mhz": 70.42
+  },
+  "vu47p_projection_250mhz": {
+    "grade": "ANALYTICAL_HARDWARE_MODEL (derived from xcup synthesis cell counts)",
+    "vu47p_limits": {
+      "LUT": 1303680,
+      "URAM288": 960,
+      "RAMB36E2": 2016
+    },
+    "per_lane_uram288": 12,
+    "per_lane_lut_est": 11869,
+    "max_lanes_vu47p_uram_bound": 80,
+    "vu47p_lut_utilization_pct_at_80_lanes": 72.83,
+    "clock_mhz": 250.0,
+    "peak_fwd_gates_per_sec": 20000000000,
+    "peak_fwd_bwd_gate_pairs_per_sec": 10000000000,
+    "assumed_fpga_power_W": 55.0,
+    "estimated_fpga_pJ_per_eml_gate_eval": 2750.0,
+    "estimated_fpga_pJ_per_fwd_bwd_pair": 5500.0
+  }
+}

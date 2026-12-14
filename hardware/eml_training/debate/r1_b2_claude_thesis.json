@@ -1,0 +1,2046 @@
+{
+ "round": "B2-R1",
+ "agent": "claude-opus",
+ "agent_terminal": "t4k",
+ "track": "B2 HBM2 weight / checkpoint / optimizer-state streamer",
+ "thesis": [
+  "HBM2 is not the bottleneck for EML-LM training on VU47P at any batch in {24, 96, 384, 1536}, or even at B = 1: the arithmetic intensity of a weight pass is at least 44x the machine balance in every case modelled. A single 14.4 GB/s pseudo-channel per die is more than enough; 32 are not needed.",
+  "The streamer delivers the memory side: measured >= 99.98% compute overlap once compute needs <= 1/2 beat per cycle per direction (<= 1/4 when reads and writes share one beat per cycle), against latency 35-120 cycles and 30% random stalls on every channel. EML-LM needs 1679 to 107460 cycles per weight beat on a 16-lane cluster (B = 24 to 1536, strict EML gates), 840x to 53730x past that knee; even the hypothetical fused-term unit needs 36 or more.",
+  "The binding constraint is compute: the strict EML decomposition costs about 46.6 EML gates per weight term (measured on the repo's EmlDag), so compute-optimal training of the 100M rung takes 26.44 years on one VU47P (150 trap-free lanes, 250 MHz, untimed) and 3.31 years on eight. Track B's scaling-law goal (B3) is blocked by gates per term, not by bytes per second.",
+  "1B parameters do not fit in one F2 FPGA's 16 GiB HBM with fp32 {w, m, v, g} plus a working copy (20 GB); they fit without the copy (16.0 GB) or with optimizer state sharded across 8 FPGAs."
+ ],
+ "prompt_premise_checks": {
+  "hbm_capacity": "prompt: 8 GB. AWS F2 instance table: 16 GiB HBM per FPGA (the VU37P is the 8 GB part). Used 16 GiB. EXTERNAL, aws.amazon.com/ec2/instance-types/f2/",
+  "price": "prompt: $1.65/h for f2.6xlarge. Price aggregators (Vantage, Holori) list $1.98/h on-demand us-east-1; not confirmed on the AWS price list. Both reported.",
+  "burst_length": "prompt: ARLEN up to 255-beat bursts. At 32 B beats a 4 KiB-legal burst is at most 128 beats, and the AMD HBM controller ports are AXI3 (4-bit AxLEN, 16 beats, PG276). The streamer caps bursts at cfg_max_len + 1 (tested at 8, 16 and 128) and always splits at 4 KiB.",
+  "arithmetic_intensity": "prompt: >= 96 EML ops per byte at 384 tokens. Measured cost per weight term is ~46 gates forward and ~138 forward + backward, so a 4-byte weight shared by 384 tokens feeds ~13,000 gates per byte; the prompt's conclusion (huge headroom) holds with a far larger margin.",
+  "weight_bandwidth_per_cluster": "prompt: 41.7 MB/s per 16-lane cluster. With 138 gates per weight term per token, a 4 G-EML/s cluster at B = 384 consumes 4e9 / (384 x 138) x 4 B = 0.30 MB/s of weights."
+ },
+ "design": {
+  "rtl": [
+   "eml_hbm2_pingpong_streamer.v",
+   "eml_b2_channel.v"
+  ],
+  "language": "Verilog-2005, no '*' operator (index arithmetic by shifts, port widths by an add-only constant function)",
+  "star_operators_in_rtl": 0,
+  "axi": "AXI4 master, 256-bit data, 34-bit address (16 GiB), INCR bursts of 32 B beats, WSTRB all ones",
+  "read_engine": "per-tile bursts of min(remaining, cfg_max_len + 1, beats to the next 4 KiB line); 8 outstanding ARs with distinct ARIDs; destination half/offset reserved per ID at issue so RREADY = 1 and out-of-order or interleaved R beats land without a reorder buffer",
+  "write_engine": "AW generated as soon as a tile is complete in WBUF; W beats streamed from URAM through an 8-entry FIFO and never wait for AWREADY or WREADY (AXI A3.3.1); AWID 0 so B returns in order; at most 32 writes outstanding",
+  "buffers": "RBUF and WBUF, each 4 x b2_uram_sdp (4096 x 64, ram_style ultra, write-only port A, read-only port B, output register, no reset); half = tile[0], so a tile is at most 2048 beats (64 KiB)",
+  "fence": "a descriptor flag that holds a tile's reads until every earlier tile's writes are acknowledged; used before checkpoint restore",
+  "descriptor_modes": "READ (weights or checkpoint restore), SPILL (activation checkpoint), STEP (optimizer state {w, m, v, g} -> {w', m', v', 0} in place)",
+  "stand_in_consumer": "eml_tile_consumer_standin: cfg_cpb cycles per beat models compute intensity; its SPILL and STEP arithmetic is shift/add and is mirrored in b2_model.py and the bench. STEP is momentum + |g| EMA + decoupled weight decay by shifts; it does not divide by sqrt(v) (that is the B1 LNS unit's job)"
+ },
+ "verification": {
+  "grade": "MEASURED_CXXRTL",
+  "bench": "bench_hbm2_cxxrtl.cc against an adversarial HBM2 AXI slave; golden = the descriptor program executed sequentially on a copy of memory",
+  "all_pass": true,
+  "training_step_program": "28 tiles: 8 forward SPILL (weights -> checkpoints; tile sizes 1 to 2048 beats, base 0x1007E0 not 4 KiB aligned), 8 backward READ of the checkpoints in reverse order (fenced), 8 optimizer STEP tiles in place, 4 fenced re-reads of the updated state",
+  "training_step_runs": 15,
+  "training_step_configs": [
+   "ideal_lat80_len16",
+   "jitter35_120_stall30_len16",
+   "jitter_stall30_shared_len128",
+   "jitter_stall50_len128_waits",
+   "stall70_len8_slowB"
+  ],
+  "totals": {
+   "r_beats": 659175,
+   "w_beats": 364635,
+   "ar": 35430,
+   "aw": 19593,
+   "viol_4k": 0,
+   "viol_protocol": 0,
+   "viol_raw_hazard": 0,
+   "viol_wlast": 0,
+   "viol_id_reuse": 0,
+   "obs_mismatch": 0,
+   "mem_mismatch_words": 0,
+   "err_flags": 0,
+   "out_of_order_bursts": 23107,
+   "interleaved_beats": 480344,
+   "w_before_aw": 24
+  },
+  "obs_beats_checked": 659175,
+  "max_outstanding_reads": 8,
+  "tiles_per_run": 28,
+  "overlap_sweep": {
+   "program": "16 tiles x 2048 beats per mode, no fences; efficiency = busy / (busy + tile-switch + stall) after tile 0",
+   "hbm": "latency uniform 35-120 cycles; ARREADY/AWREADY/WREADY low 30% of cycles; RVALID gaps 30%; B delay 10-80 cycles; 16-beat bursts (AXI3 HBM port)",
+   "shared_rw": "R and W beats together limited to one per cycle",
+   "compute_efficiency": {
+    "nominal_jitter35_120_stall30": {
+     "read_weights": {
+      "cpb_1": 0.70517,
+      "cpb_2": 0.99976,
+      "cpb_4": 0.99988,
+      "cpb_8": 0.99994
+     },
+     "spill_checkpoint": {
+      "cpb_1": 0.70401,
+      "cpb_2": 0.99976,
+      "cpb_4": 0.99988,
+      "cpb_8": 0.99994
+     },
+     "optimizer_step": {
+      "cpb_1": 0.70401,
+      "cpb_2": 0.99976,
+      "cpb_4": 0.99988,
+      "cpb_8": 0.99994
+     }
+    },
+    "shared_rw_jitter_stall30": {
+     "read_weights": {
+      "cpb_1": 0.70517,
+      "cpb_2": 0.99976,
+      "cpb_4": 0.99988,
+      "cpb_8": 0.99994
+     },
+     "spill_checkpoint": {
+      "cpb_1": 0.47713,
+      "cpb_2": 0.91803,
+      "cpb_4": 0.99988,
+      "cpb_8": 0.99994
+     },
+     "optimizer_step": {
+      "cpb_1": 0.47713,
+      "cpb_2": 0.91803,
+      "cpb_4": 0.99988,
+      "cpb_8": 0.99994
+     }
+    }
+   },
+   "reading": "cpb = 1 asks for one beat per cycle per direction, above the 0.7 beat/cycle the stalled slave supplies, so the measured 0.705 equals the supply ratio (the roofline, not a stall bug). From cpb = 2 (nominal) or cpb = 4 (shared R/W) efficiency is >= 0.9998."
+  },
+  "mutants": {
+   "no4k": {
+    "caught": true,
+    "runs": 3,
+    "viol_4k": 1530,
+    "obs_mismatch": 0,
+    "mem_mismatch_words": 0,
+    "viol_raw_hazard": 0
+   },
+   "rid_ignored": {
+    "caught": true,
+    "runs": 3,
+    "viol_4k": 0,
+    "obs_mismatch": 121932,
+    "mem_mismatch_words": 445190,
+    "viol_raw_hazard": 0
+   },
+   "no_fence": {
+    "caught": true,
+    "runs": 3,
+    "viol_4k": 0,
+    "obs_mismatch": 3072,
+    "mem_mismatch_words": 0,
+    "viol_raw_hazard": 1
+   }
+  },
+  "mutant_reading": "each deliberate RTL bug is caught: no 4 KiB split -> boundary violations; RID ignored -> corrupted beats; fence removed -> stale checkpoint reads"
+ },
+ "netlist": {
+  "grade": "MEASURED_YOSYS_NETLIST (unplaced, untimed)",
+  "commands": "yowasp-yosys synth_xilinx -family xcup -uram; stat -json (run_b2.sh synth)",
+  "streamer_only": {
+   "LUT": 610,
+   "FDRE": 1266,
+   "FF_all": 1266,
+   "CARRY": 104,
+   "LUTRAM": 41,
+   "RAMB18E2": 0,
+   "RAMB36E2": 0,
+   "URAM288": 8,
+   "DSP48E2": 0
+  },
+  "channel_x1": {
+   "LUT": 1568,
+   "FDRE": 2074,
+   "FF_all": 2074,
+   "CARRY": 316,
+   "LUTRAM": 41,
+   "RAMB18E2": 0,
+   "RAMB36E2": 0,
+   "URAM288": 8,
+   "DSP48E2": 0
+  },
+  "channel_x4": {
+   "LUT": 6272,
+   "FDRE": 8296,
+   "FF_all": 8296,
+   "CARRY": 1264,
+   "LUTRAM": 164,
+   "RAMB18E2": 0,
+   "RAMB36E2": 0,
+   "URAM288": 32,
+   "DSP48E2": 0
+  },
+  "per_channel_URAM288": 8,
+  "DSP48E2_total": 0,
+  "reading": "8 URAM288 per channel (RBUF and WBUF, 4 columns each), 0 DSP48E2, 0 block RAM; descriptor table, burst queue and W FIFO in LUTRAM. x4 is exactly 4 x the single channel. CARRY4 is what Yosys emits for xcup."
+ },
+ "measured_gate_costs": {
+  "projection_gates_per_weight_term": 46.640625,
+  "attention_content_gates_per_pair_dim": 192.0625,
+  "attention_mix_gates_per_pair_dim": 56.359375,
+  "measured_with": "EmlDag (experiments/run_exp1_continuous_eml_lm_v2.py), din/4 = 64, hash-consed"
+ },
+ "roofline": {
+  "assumptions": {
+   "hbm_peak_Bps": 460000000000.0,
+   "hbm_efficiency": 0.8,
+   "hbm_capacity_bytes": 17179869184,
+   "clock_Hz": 250000000.0,
+   "seq_len": 512,
+   "tokens_per_optimizer_step": 524288,
+   "tokens_per_param": 20,
+   "backward_factor": 2.0,
+   "price_usd_per_h": {
+    "aws_aggregator_us_east_1": 1.98,
+    "prompt_figure": 1.65
+   },
+   "bytes_per_pass": "16 N_proj (weights fwd + bwd, gradient read + write, fp32) + 8 d L B (checkpoint write + read) + 16 T d L ceil(B/T) (K and V re-read fwd + bwd)",
+   "bytes_optimizer": "36 N per optimizer step, amortised over its micro-batches",
+   "eight_fpga": "ideal data parallel; gradient all-reduce over the F2 host/PCIe path is NOT modelled"
+  },
+  "models": {
+   "100M": {
+    "shape": {
+     "width": 740,
+     "hidden": 4124,
+     "layers": 12,
+     "heads": 4,
+     "N_total": 100000064,
+     "N_projection_weights": 99716480,
+     "source": "models.ladder()[-1] (the repo's 100M rung)"
+    },
+    "capacity": {
+     "B_24": {
+      "fp32_w_m_v_g_bytes": 1600001024,
+      "working_copy_bytes": 400000256,
+      "checkpoint_bytes": 852480,
+      "total_bytes": 2000853760,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_96": {
+      "fp32_w_m_v_g_bytes": 1600001024,
+      "working_copy_bytes": 400000256,
+      "checkpoint_bytes": 3409920,
+      "total_bytes": 2003411200,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_384": {
+      "fp32_w_m_v_g_bytes": 1600001024,
+      "working_copy_bytes": 400000256,
+      "checkpoint_bytes": 13639680,
+      "total_bytes": 2013640960,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_1536": {
+      "fp32_w_m_v_g_bytes": 1600001024,
+      "working_copy_bytes": 400000256,
+      "checkpoint_bytes": 54558720,
+      "total_bytes": 2054560000,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     }
+    },
+    "lanes": {
+     "binary32_champion_318_lanes": {
+      "grade": "ANALYTICAL (round 3 case C); binary32 traps on rtx (CA-1)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 375521142960.0,
+        "hbm_bytes": 1670078395.0273438,
+        "arithmetic_intensity_gates_per_byte": 224.85240458059556,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 4.723536389433963,
+        "t_hbm_s": 0.0045382565082264775,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0009607751764923552,
+        "hbm_pseudo_channels_needed": 0.030691429249061344,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 393628284.374771,
+         "days": 4555.882921004294,
+         "years": 12.473327641353304,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 49203535.546846375,
+         "days": 569.4853651255368,
+         "years": 1.559165955169163,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 1502084571840.0,
+        "hbm_bytes": 1675687660.109375,
+        "arithmetic_intensity_gates_per_byte": 896.3988979556945,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 18.89414555773585,
+        "t_hbm_s": 0.0045534990763841715,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0002410005291040974,
+        "hbm_pseudo_channels_needed": 0.007698628013047555,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 393628284.374771,
+         "days": 4555.882921004294,
+         "years": 12.473327641353304,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 49203535.546846375,
+         "days": 569.4853651255368,
+         "years": 1.559165955169163,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 6008338287360.0,
+        "hbm_bytes": 1698124720.4375,
+        "arithmetic_intensity_gates_per_byte": 3538.219669643599,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 75.5765822309434,
+        "t_hbm_s": 0.004614469349014946,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 6.105686725703295e-05,
+        "hbm_pseudo_channels_needed": 0.0019504277040441078,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 393628284.374771,
+         "days": 4555.882921004294,
+         "years": 12.473327641353304,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 49203535.546846375,
+         "days": 569.4853651255368,
+         "years": 1.559165955169163,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 24033353149440.0,
+        "hbm_bytes": 1933362881.75,
+        "arithmetic_intensity_gates_per_byte": 12430.854743464406,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 302.3063289237736,
+        "t_hbm_s": 0.005253703483016304,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 1.7378741297675654e-05,
+        "hbm_pseudo_channels_needed": 0.0005551542358979722,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 393628284.374771,
+         "days": 4555.882921004294,
+         "years": 12.473327641353304,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 49203535.546846375,
+         "days": 569.4853651255368,
+         "years": 1.559165955169163,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 216495.55640612403,
+          "prompt_figure": 180412.96367177003
+         }
+        }
+       }
+      }
+     },
+     "trapfree45_150_lanes_vivado_calibrated": {
+      "grade": "ANALYTICAL (round 4A, Yosys LUT / 2.27)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 375521142960.0,
+        "hbm_bytes": 1670078395.0273438,
+        "arithmetic_intensity_gates_per_byte": 224.85240458059556,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 10.0138971456,
+        "t_hbm_s": 0.0045382565082264775,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0004531958379680921,
+        "hbm_pseudo_channels_needed": 0.014477089268425164,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 834491962.8745145,
+         "days": 9658.471792529102,
+         "years": 26.443454599669,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 104311495.35931431,
+         "days": 1207.3089740661378,
+         "years": 3.305431824958625,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 1502084571840.0,
+        "hbm_bytes": 1675687660.109375,
+        "arithmetic_intensity_gates_per_byte": 896.3988979556945,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 40.0555885824,
+        "t_hbm_s": 0.0045534990763841715,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00011367949486042332,
+        "hbm_pseudo_channels_needed": 0.0036314283080413,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 834491962.8745145,
+         "days": 9658.471792529102,
+         "years": 26.443454599669,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 104311495.35931431,
+         "days": 1207.3089740661378,
+         "years": 3.305431824958625,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 6008338287360.0,
+        "hbm_bytes": 1698124720.4375,
+        "arithmetic_intensity_gates_per_byte": 3538.219669643599,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 160.2223543296,
+        "t_hbm_s": 0.004614469349014946,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 2.8800409083506106e-05,
+        "hbm_pseudo_channels_needed": 0.0009200130679453339,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 834491962.8745145,
+         "days": 9658.471792529102,
+         "years": 26.443454599669,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 104311495.35931431,
+         "days": 1207.3089740661378,
+         "years": 3.305431824958625,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 24033353149440.0,
+        "hbm_bytes": 1933362881.75,
+        "arithmetic_intensity_gates_per_byte": 12430.854743464406,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 640.8894173184,
+        "t_hbm_s": 0.005253703483016304,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 8.197519480035687e-06,
+        "hbm_pseudo_channels_needed": 0.0002618652056122511,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 834491962.8745145,
+         "days": 9658.471792529102,
+         "years": 26.443454599669,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 104311495.35931431,
+         "days": 1207.3089740661378,
+         "years": 3.305431824958625,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 458970.579580983,
+          "prompt_figure": 382475.48298415245
+         }
+        }
+       }
+      }
+     },
+     "trapfree45_66_lanes_raw_yosys": {
+      "grade": "ANALYTICAL (round 4A, raw Yosys LUT)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 375521142960.0,
+        "hbm_bytes": 1670078395.0273438,
+        "arithmetic_intensity_gates_per_byte": 224.85240458059556,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 22.758857149090908,
+        "t_hbm_s": 0.0045382565082264775,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00019940616870596053,
+        "hbm_pseudo_channels_needed": 0.006369919278107073,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 1896572642.8966236,
+         "days": 21951.072255747957,
+         "years": 60.098760453793176,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 237071580.36207795,
+         "days": 2743.8840319684946,
+         "years": 7.512345056724147,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 1502084571840.0,
+        "hbm_bytes": 1675687660.109375,
+        "arithmetic_intensity_gates_per_byte": 896.3988979556945,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 91.03542859636363,
+        "t_hbm_s": 0.0045534990763841715,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 5.001897773858626e-05,
+        "hbm_pseudo_channels_needed": 0.001597828455538172,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 1896572642.8966236,
+         "days": 21951.072255747957,
+         "years": 60.098760453793176,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 237071580.36207795,
+         "days": 2743.8840319684946,
+         "years": 7.512345056724147,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 6008338287360.0,
+        "hbm_bytes": 1698124720.4375,
+        "arithmetic_intensity_gates_per_byte": 3538.219669643599,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 364.1417143854545,
+        "t_hbm_s": 0.004614469349014946,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 1.2672179996742688e-05,
+        "hbm_pseudo_channels_needed": 0.00040480574989594693,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 1896572642.8966236,
+         "days": 21951.072255747957,
+         "years": 60.098760453793176,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 237071580.36207795,
+         "days": 2743.8840319684946,
+         "years": 7.512345056724147,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 24033353149440.0,
+        "hbm_bytes": 1933362881.75,
+        "arithmetic_intensity_gates_per_byte": 12430.854743464406,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 1456.566857541818,
+        "t_hbm_s": 0.005253703483016304,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 3.606908571215702e-06,
+        "hbm_pseudo_channels_needed": 0.00011522069046939048,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 1896572642.8966236,
+         "days": 21951.072255747957,
+         "years": 60.098760453793176,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 237071580.36207795,
+         "days": 2743.8840319684946,
+         "years": 7.512345056724147,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 1043114.953593143,
+          "prompt_figure": 869262.4613276192
+         }
+        }
+       }
+      }
+     },
+     "HYPOTHETICAL_fused_lse_term_unit_150_lanes": {
+      "grade": "HYPOTHETICAL: one weight term (add + exp + LSE accumulate) per lane per cycle instead of ~46 EML gates; no RTL exists",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 7506938880.0,
+        "hbm_bytes": 1670078395.0273438,
+        "arithmetic_intensity_gates_per_byte": 4.494961974450961,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 0.2001850368,
+        "t_hbm_s": 0.0045382565082264775,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.02267030833458616,
+        "hbm_pseudo_channels_needed": 0.7241904051326135,
+        "weight_beat_cycles_per_16_lane_cluster": 36.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 16682097.076535296,
+         "days": 193.07982727471406,
+         "years": 0.528623757083406,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 2085262.134566912,
+         "days": 24.134978409339258,
+         "years": 0.06607796963542575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 30027755520.0,
+        "hbm_bytes": 1675687660.109375,
+        "arithmetic_intensity_gates_per_byte": 17.919661423084083,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 0.8007401472,
+        "t_hbm_s": 0.0045534990763841715,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00568661268241225,
+        "hbm_pseudo_channels_needed": 0.1816556829103913,
+        "weight_beat_cycles_per_16_lane_cluster": 144.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 16682097.076535296,
+         "days": 193.07982727471406,
+         "years": 0.528623757083406,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 2085262.134566912,
+         "days": 24.134978409339258,
+         "years": 0.06607796963542575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 120111022080.0,
+        "hbm_bytes": 1698124720.4375,
+        "arithmetic_intensity_gates_per_byte": 70.73156678919023,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 3.2029605888,
+        "t_hbm_s": 0.004614469349014946,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.001440688769368771,
+        "hbm_pseudo_channels_needed": 0.04602200235483574,
+        "weight_beat_cycles_per_16_lane_cluster": 576.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 16682097.076535296,
+         "days": 193.07982727471406,
+         "years": 0.528623757083406,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 2085262.134566912,
+         "days": 24.134978409339258,
+         "years": 0.06607796963542575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 480444088320.0,
+        "hbm_bytes": 1933362881.75,
+        "arithmetic_intensity_gates_per_byte": 248.50176490671112,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 12.8118423552,
+        "t_hbm_s": 0.005253703483016304,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0004100661979253874,
+        "hbm_pseudo_channels_needed": 0.013099336878172095,
+        "weight_beat_cycles_per_16_lane_cluster": 2304.0,
+        "training_1_fpga": {
+         "tokens": 2000001280,
+         "seconds": 16682097.076535296,
+         "days": 193.07982727471406,
+         "years": 0.528623757083406,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 2000001280,
+         "seconds": 2085262.134566912,
+         "days": 24.134978409339258,
+         "years": 0.06607796963542575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 9175.153392094413,
+          "prompt_figure": 7645.961160078677
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "350M": {
+    "shape": {
+     "width": 1152,
+     "hidden": 4012,
+     "layers": 24,
+     "heads": 4,
+     "N_total": 350074144,
+     "N_projection_weights": 349544448,
+     "source": "ASSUMPTION: L = 24, d = 1152, h solved as in models.ladder"
+    },
+    "capacity": {
+     "B_24": {
+      "fp32_w_m_v_g_bytes": 5601186304,
+      "working_copy_bytes": 1400296576,
+      "checkpoint_bytes": 2654208,
+      "total_bytes": 7004137088,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_96": {
+      "fp32_w_m_v_g_bytes": 5601186304,
+      "working_copy_bytes": 1400296576,
+      "checkpoint_bytes": 10616832,
+      "total_bytes": 7012099712,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_384": {
+      "fp32_w_m_v_g_bytes": 5601186304,
+      "working_copy_bytes": 1400296576,
+      "checkpoint_bytes": 42467328,
+      "total_bytes": 7043950208,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_1536": {
+      "fp32_w_m_v_g_bytes": 5601186304,
+      "working_copy_bytes": 1400296576,
+      "checkpoint_bytes": 169869312,
+      "total_bytes": 7171352192,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": true,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     }
+    },
+    "lanes": {
+     "binary32_champion_318_lanes": {
+      "grade": "ANALYTICAL (round 3 case C); binary32 traps on rtx (CA-1)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 1300411708416.0,
+        "hbm_bytes": 5825088904.412109,
+        "arithmetic_intensity_gates_per_byte": 223.2432379583128,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 16.35737998007547,
+        "t_hbm_s": 0.01582904593590247,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0009677005703348242,
+        "hbm_pseudo_channels_needed": 0.030912657107918,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 4771913162.173048,
+         "days": 55230.476414039906,
+         "years": 151.2128033238601,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 596489145.271631,
+         "days": 6903.809551754988,
+         "years": 18.901600415482513,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 5201646833664.0,
+        "hbm_bytes": 5842744865.6484375,
+        "arithmetic_intensity_gates_per_byte": 890.2745119415226,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 65.42951992030189,
+        "t_hbm_s": 0.01587702409143597,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0002426584225403975,
+        "hbm_pseudo_channels_needed": 0.007751588497818254,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 4771913162.173048,
+         "days": 55230.476414039906,
+         "years": 151.2128033238601,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 596489145.271631,
+         "days": 6903.809551754988,
+         "years": 18.901600415482513,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 20806587334656.0,
+        "hbm_bytes": 5913368710.59375,
+        "arithmetic_intensity_gates_per_byte": 3518.5675632539496,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 261.71807968120754,
+        "t_hbm_s": 0.016068936713569973,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 6.139788559179081e-05,
+        "hbm_pseudo_channels_needed": 0.0019613213452933176,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 4771913162.173048,
+         "days": 55230.476414039906,
+         "years": 151.2128033238601,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 596489145.271631,
+         "days": 6903.809551754988,
+         "years": 18.901600415482513,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 83226349338624.0,
+        "hbm_bytes": 6648848922.375,
+        "arithmetic_intensity_gates_per_byte": 12517.407194882562,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 1046.8723187248302,
+        "t_hbm_s": 0.01806752424558424,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 1.7258574825621384e-05,
+        "hbm_pseudo_channels_needed": 0.0005513155847073498,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 4771913162.173048,
+         "days": 55230.476414039906,
+         "years": 151.2128033238601,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 596489145.271631,
+         "days": 6903.809551754988,
+         "years": 18.901600415482513,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 2624552.2391951764,
+          "prompt_figure": 2187126.8659959803
+         }
+        }
+       }
+      }
+     },
+     "trapfree45_150_lanes_vivado_calibrated": {
+      "grade": "ANALYTICAL (round 4A, Yosys LUT / 2.27)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 1300411708416.0,
+        "hbm_bytes": 5825088904.412109,
+        "arithmetic_intensity_gates_per_byte": 223.2432379583128,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 34.67764555776,
+        "t_hbm_s": 0.01582904593590247,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00045646253317680385,
+        "hbm_pseudo_channels_needed": 0.01458144203203679,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 10116455903.806862,
+         "days": 117088.60999776461,
+         "years": 320.5711430465835,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 1264556987.9758577,
+         "days": 14636.076249720576,
+         "years": 40.071392880822934,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 5201646833664.0,
+        "hbm_bytes": 5842744865.6484375,
+        "arithmetic_intensity_gates_per_byte": 890.2745119415226,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 138.71058223104,
+        "t_hbm_s": 0.01587702409143597,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00011446152006622522,
+        "hbm_pseudo_channels_needed": 0.0036564096687821948,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 10116455903.806862,
+         "days": 117088.60999776461,
+         "years": 320.5711430465835,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 1264556987.9758577,
+         "days": 14636.076249720576,
+         "years": 40.071392880822934,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 20806587334656.0,
+        "hbm_bytes": 5913368710.59375,
+        "arithmetic_intensity_gates_per_byte": 3518.5675632539496,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 554.84232892416,
+        "t_hbm_s": 0.016068936713569973,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 2.896126678858057e-05,
+        "hbm_pseudo_channels_needed": 0.000925151577968546,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 10116455903.806862,
+         "days": 117088.60999776461,
+         "years": 320.5711430465835,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 1264556987.9758577,
+         "days": 14636.076249720576,
+         "years": 40.071392880822934,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 83226349338624.0,
+        "hbm_bytes": 6648848922.375,
+        "arithmetic_intensity_gates_per_byte": 12517.407194882562,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 2219.36931569664,
+        "t_hbm_s": 0.01806752424558424,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 8.140837181896878e-06,
+        "hbm_pseudo_channels_needed": 0.0002600545210883725,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 10116455903.806862,
+         "days": 117088.60999776461,
+         "years": 320.5711430465835,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 1264556987.9758577,
+         "days": 14636.076249720576,
+         "years": 40.071392880822934,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 5564050.747093773,
+          "prompt_figure": 4636708.955911478
+         }
+        }
+       }
+      }
+     },
+     "trapfree45_66_lanes_raw_yosys": {
+      "grade": "ANALYTICAL (round 4A, raw Yosys LUT)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 1300411708416.0,
+        "hbm_bytes": 5825088904.412109,
+        "arithmetic_intensity_gates_per_byte": 223.2432379583128,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 78.81283081309091,
+        "t_hbm_s": 0.01582904593590247,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0002008435145977937,
+        "hbm_pseudo_channels_needed": 0.006415834494096188,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 22991945235.924686,
+         "days": 266110.4772676468,
+         "years": 728.570779651326,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 2873993154.490586,
+         "days": 33263.80965845585,
+         "years": 91.07134745641575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 5201646833664.0,
+        "hbm_bytes": 5842744865.6484375,
+        "arithmetic_intensity_gates_per_byte": 890.2745119415226,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 315.25132325236365,
+        "t_hbm_s": 0.01587702409143597,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 5.0363068829139097e-05,
+        "hbm_pseudo_channels_needed": 0.0016088202542641659,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 22991945235.924686,
+         "days": 266110.4772676468,
+         "years": 728.570779651326,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 2873993154.490586,
+         "days": 33263.80965845585,
+         "years": 91.07134745641575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 20806587334656.0,
+        "hbm_bytes": 5913368710.59375,
+        "arithmetic_intensity_gates_per_byte": 3518.5675632539496,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 1261.0052930094546,
+        "t_hbm_s": 0.016068936713569973,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 1.274295738697545e-05,
+        "hbm_pseudo_channels_needed": 0.0004070666943061603,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 22991945235.924686,
+         "days": 266110.4772676468,
+         "years": 728.570779651326,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 2873993154.490586,
+         "days": 33263.80965845585,
+         "years": 91.07134745641575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 83226349338624.0,
+        "hbm_bytes": 6648848922.375,
+        "arithmetic_intensity_gates_per_byte": 12517.407194882562,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 5044.021172037818,
+        "t_hbm_s": 0.01806752424558424,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 3.5819683600346265e-06,
+        "hbm_pseudo_channels_needed": 0.00011442398927888391,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 22991945235.924686,
+         "days": 266110.4772676468,
+         "years": 728.570779651326,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 2873993154.490586,
+         "days": 33263.80965845585,
+         "years": 91.07134745641575,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 12645569.879758578,
+          "prompt_figure": 10537974.899798814
+         }
+        }
+       }
+      }
+     },
+     "HYPOTHETICAL_fused_lse_term_unit_150_lanes": {
+      "grade": "HYPOTHETICAL: one weight term (add + exp + LSE accumulate) per lane per cycle instead of ~46 EML gates; no RTL exists",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 26186416128.0,
+        "hbm_bytes": 5825088904.412109,
+        "arithmetic_intensity_gates_per_byte": 4.4954534699316895,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 0.69830443008,
+        "t_hbm_s": 0.01582904593590247,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.022667829751687303,
+        "hbm_pseudo_channels_needed": 0.7241112281789,
+        "weight_beat_cycles_per_16_lane_cluster": 36.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 203715271.3430532,
+         "days": 2357.815640544597,
+         "years": 6.455347407377404,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 25464408.91788165,
+         "days": 294.72695506807463,
+         "years": 0.8069184259221756,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 104745664512.0,
+        "hbm_bytes": 5842744865.6484375,
+        "arithmetic_intensity_gates_per_byte": 17.927475342597415,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 2.79321772032,
+        "t_hbm_s": 0.01587702409143597,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.005684134099513391,
+        "hbm_pseudo_channels_needed": 0.1815765059566778,
+        "weight_beat_cycles_per_16_lane_cluster": 144.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 203715271.3430532,
+         "days": 2357.815640544597,
+         "years": 6.455347407377404,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 25464408.91788165,
+         "days": 294.72695506807463,
+         "years": 0.8069184259221756,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 418982658048.0,
+        "hbm_bytes": 5913368710.59375,
+        "arithmetic_intensity_gates_per_byte": 70.85346416796168,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 11.17287088128,
+        "t_hbm_s": 0.016068936713569973,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0014382101864699134,
+        "hbm_pseudo_channels_needed": 0.04594282540112223,
+        "weight_beat_cycles_per_16_lane_cluster": 576.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 203715271.3430532,
+         "days": 2357.815640544597,
+         "years": 6.455347407377404,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 25464408.91788165,
+         "days": 294.72695506807463,
+         "years": 0.8069184259221756,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 1675930632192.0,
+        "hbm_bytes": 6648848922.375,
+        "arithmetic_intensity_gates_per_byte": 252.06327467482143,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 44.69148352512,
+        "t_hbm_s": 0.01806752424558424,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0004042721973064269,
+        "hbm_pseudo_channels_needed": 0.012914250747288638,
+        "weight_beat_cycles_per_16_lane_cluster": 2304.0,
+        "training_1_fpga": {
+         "tokens": 7001482880,
+         "seconds": 203715271.3430532,
+         "days": 2357.815640544597,
+         "years": 6.455347407377404,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 7001482880,
+         "seconds": 25464408.91788165,
+         "days": 294.72695506807463,
+         "years": 0.8069184259221756,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 112043.39923867925,
+          "prompt_figure": 93369.49936556604
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "1B": {
+    "shape": {
+     "width": 1600,
+     "hidden": 6552,
+     "layers": 32,
+     "heads": 4,
+     "N_total": 999889920,
+     "N_projection_weights": 999014400,
+     "source": "ASSUMPTION: L = 32, d = 1600, h solved as in models.ladder"
+    },
+    "capacity": {
+     "B_24": {
+      "fp32_w_m_v_g_bytes": 15998238720,
+      "working_copy_bytes": 3999559680,
+      "checkpoint_bytes": 4915200,
+      "total_bytes": 20002713600,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": false,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_96": {
+      "fp32_w_m_v_g_bytes": 15998238720,
+      "working_copy_bytes": 3999559680,
+      "checkpoint_bytes": 19660800,
+      "total_bytes": 20017459200,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": false,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_384": {
+      "fp32_w_m_v_g_bytes": 15998238720,
+      "working_copy_bytes": 3999559680,
+      "checkpoint_bytes": 78643200,
+      "total_bytes": 20076441600,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": false,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     },
+     "B_1536": {
+      "fp32_w_m_v_g_bytes": 15998238720,
+      "working_copy_bytes": 3999559680,
+      "checkpoint_bytes": 314572800,
+      "total_bytes": 20312371200,
+      "hbm_bytes": 17179869184,
+      "fits_1_fpga": false,
+      "fits_1_fpga_without_working_copy": true,
+      "fits_8_fpga_zero1_shard": true
+     }
+    },
+    "lanes": {
+     "binary32_champion_318_lanes": {
+      "grade": "ANALYTICAL (round 3 case C); binary32 traps on rtx (CA-1)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 3589255526400.0,
+        "hbm_bytes": 16415138967.8125,
+        "arithmetic_intensity_gates_per_byte": 218.65520197166558,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 45.14786825660377,
+        "t_hbm_s": 0.044606355890794834,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.0009880058043331928,
+        "hbm_pseudo_channels_needed": 0.03156129652731032,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 37619081982.72174,
+         "days": 435406.0414666868,
+         "years": 1192.076773351641,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 4702385247.840218,
+         "days": 54425.75518333585,
+         "years": 149.0095966689551,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 14357022105600.0,
+        "hbm_bytes": 16449573471.25,
+        "arithmetic_intensity_gates_per_byte": 872.7899316473288,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 180.5914730264151,
+        "t_hbm_s": 0.04469992791100544,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00024751959304560955,
+        "hbm_pseudo_channels_needed": 0.007906875888956971,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 37619081982.72174,
+         "days": 435406.0414666868,
+         "years": 1192.076773351641,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 4702385247.840218,
+         "days": 54425.75518333585,
+         "years": 149.0095966689551,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 57428088422400.0,
+        "hbm_bytes": 16587311485.0,
+        "arithmetic_intensity_gates_per_byte": 3462.169772017156,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 722.3658921056604,
+        "t_hbm_s": 0.04507421599184783,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 6.23980402237137e-05,
+        "hbm_pseudo_channels_needed": 0.001993270729368632,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 37619081982.72174,
+         "days": 435406.0414666868,
+         "years": 1192.076773351641,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 4702385247.840218,
+         "days": 54425.75518333585,
+         "years": 149.0095966689551,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 229712353689600.0,
+        "hbm_bytes": 17977124340.0,
+        "arithmetic_intensity_gates_per_byte": 12778.036650638196,
+        "machine_balance_gates_per_byte": 0.21603260869565216,
+        "t_compute_s": 2889.4635684226414,
+        "t_hbm_s": 0.048850881358695655,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 1.690655729061964e-05,
+        "hbm_pseudo_channels_needed": 0.0005400705801170163,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 37619081982.72174,
+         "days": 435406.0414666868,
+         "years": 1192.076773351641,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 4702385247.840218,
+         "days": 54425.75518333585,
+         "years": 149.0095966689551,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 20690495.090496957,
+          "prompt_figure": 17242079.242080797
+         }
+        }
+       }
+      }
+     },
+     "trapfree45_150_lanes_vivado_calibrated": {
+      "grade": "ANALYTICAL (round 4A, Yosys LUT / 2.27)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 3589255526400.0,
+        "hbm_bytes": 16415138967.8125,
+        "arithmetic_intensity_gates_per_byte": 218.65520197166558,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 95.713480704,
+        "t_hbm_s": 0.044606355890794834,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.000466040473742072,
+        "hbm_pseudo_channels_needed": 0.014887404022316192,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 79752453803.37009,
+         "days": 923060.807909376,
+         "years": 2527.2027595054783,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 9969056725.42126,
+         "days": 115382.600988672,
+         "years": 315.9003449381848,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 14357022105600.0,
+        "hbm_bytes": 16449573471.25,
+        "arithmetic_intensity_gates_per_byte": 872.7899316473288,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 382.853922816,
+        "t_hbm_s": 0.04469992791100544,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00011675452502151394,
+        "hbm_pseudo_channels_needed": 0.0037296584381872502,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 79752453803.37009,
+         "days": 923060.807909376,
+         "years": 2527.2027595054783,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 9969056725.42126,
+         "days": 115382.600988672,
+         "years": 315.9003449381848,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 57428088422400.0,
+        "hbm_bytes": 16587311485.0,
+        "arithmetic_intensity_gates_per_byte": 3462.169772017156,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 1531.415691264,
+        "t_hbm_s": 0.04507421599184783,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 2.9433037841374386e-05,
+        "hbm_pseudo_channels_needed": 0.000940222042155015,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 79752453803.37009,
+         "days": 923060.807909376,
+         "years": 2527.2027595054783,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 9969056725.42126,
+         "days": 115382.600988672,
+         "years": 315.9003449381848,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 229712353689600.0,
+        "hbm_bytes": 17977124340.0,
+        "arithmetic_intensity_gates_per_byte": 12778.036650638196,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 6125.662765056,
+        "t_hbm_s": 0.048850881358695655,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 7.974791174820586e-06,
+        "hbm_pseudo_channels_needed": 0.00025475027364010204,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 79752453803.37009,
+         "days": 923060.807909376,
+         "years": 2527.2027595054783,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 9969056725.42126,
+         "days": 115382.600988672,
+         "years": 315.9003449381848,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 43863849.591853544,
+          "prompt_figure": 36553207.993211284
+         }
+        }
+       }
+      }
+     },
+     "trapfree45_66_lanes_raw_yosys": {
+      "grade": "ANALYTICAL (round 4A, raw Yosys LUT)",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 3589255526400.0,
+        "hbm_bytes": 16415138967.8125,
+        "arithmetic_intensity_gates_per_byte": 218.65520197166558,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 217.53063796363637,
+        "t_hbm_s": 0.044606355890794834,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00020505780844651172,
+        "hbm_pseudo_channels_needed": 0.006550457769819124,
+        "weight_beat_cycles_per_16_lane_cluster": 1679.0625,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 181255576825.8411,
+         "days": 2097865.472521309,
+         "years": 5743.642635239723,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 22656947103.230137,
+         "days": 262233.1840651636,
+         "years": 717.9553294049654,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 14357022105600.0,
+        "hbm_bytes": 16449573471.25,
+        "arithmetic_intensity_gates_per_byte": 872.7899316473288,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 870.1225518545455,
+        "t_hbm_s": 0.04469992791100544,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 5.137199100946613e-05,
+        "hbm_pseudo_channels_needed": 0.0016410497128023901,
+        "weight_beat_cycles_per_16_lane_cluster": 6716.25,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 181255576825.8411,
+         "days": 2097865.472521309,
+         "years": 5743.642635239723,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 22656947103.230137,
+         "days": 262233.1840651636,
+         "years": 717.9553294049654,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 57428088422400.0,
+        "hbm_bytes": 16587311485.0,
+        "arithmetic_intensity_gates_per_byte": 3462.169772017156,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 3480.490207418182,
+        "t_hbm_s": 0.04507421599184783,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 1.295053665020473e-05,
+        "hbm_pseudo_channels_needed": 0.00041369769854820667,
+        "weight_beat_cycles_per_16_lane_cluster": 26865.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 181255576825.8411,
+         "days": 2097865.472521309,
+         "years": 5743.642635239723,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 22656947103.230137,
+         "days": 262233.1840651636,
+         "years": 717.9553294049654,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 229712353689600.0,
+        "hbm_bytes": 17977124340.0,
+        "arithmetic_intensity_gates_per_byte": 12778.036650638196,
+        "machine_balance_gates_per_byte": 0.04483695652173913,
+        "t_compute_s": 13921.960829672727,
+        "t_hbm_s": 0.048850881358695655,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 3.5089081169210575e-06,
+        "hbm_pseudo_channels_needed": 0.00011209012040164489,
+        "weight_beat_cycles_per_16_lane_cluster": 107460.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 181255576825.8411,
+         "days": 2097865.472521309,
+         "years": 5743.642635239723,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 22656947103.230137,
+         "days": 262233.1840651636,
+         "years": 717.9553294049654,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 99690567.2542126,
+          "prompt_figure": 83075472.71184383
+         }
+        }
+       }
+      }
+     },
+     "HYPOTHETICAL_fused_lse_term_unit_150_lanes": {
+      "grade": "HYPOTHETICAL: one weight term (add + exp + LSE accumulate) per lane per cycle instead of ~46 EML gates; no RTL exists",
+      "per_batch": {
+       "B_24": {
+        "B": 24,
+        "gates": 73816473600.0,
+        "hbm_bytes": 16415138967.8125,
+        "arithmetic_intensity_gates_per_byte": 4.496853407378547,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 1.968439296,
+        "t_hbm_s": 0.044606355890794834,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.022660772918645714,
+        "hbm_pseudo_channels_needed": 0.7238858015678493,
+        "weight_beat_cycles_per_16_lane_cluster": 36.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 1640185508.5019135,
+         "days": 18983.628570623998,
+         "years": 51.97434242470636,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 205023188.5627392,
+         "days": 2372.9535713279997,
+         "years": 6.496792803088295,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        }
+       },
+       "B_96": {
+        "B": 96,
+        "gates": 295265894400.0,
+        "hbm_bytes": 16449573471.25,
+        "arithmetic_intensity_gates_per_byte": 17.94975990812501,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 7.873757184,
+        "t_hbm_s": 0.04469992791100544,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.005677077266471803,
+        "hbm_pseudo_channels_needed": 0.18135107934562703,
+        "weight_beat_cycles_per_16_lane_cluster": 144.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 1640185508.5019135,
+         "days": 18983.628570623998,
+         "years": 51.97434242470636,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 205023188.5627392,
+         "days": 2372.9535713279997,
+         "years": 6.496792803088295,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        }
+       },
+       "B_384": {
+        "B": 384,
+        "gates": 1181063577600.0,
+        "hbm_bytes": 16587311485.0,
+        "arithmetic_intensity_gates_per_byte": 71.20283348317432,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 31.495028736,
+        "t_hbm_s": 0.04507421599184783,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.001431153353428324,
+        "hbm_pseudo_channels_needed": 0.04571739879007146,
+        "weight_beat_cycles_per_16_lane_cluster": 576.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 1640185508.5019135,
+         "days": 18983.628570623998,
+         "years": 51.97434242470636,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 205023188.5627392,
+         "days": 2372.9535713279997,
+         "years": 6.496792803088295,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        }
+       },
+       "B_1536": {
+        "B": 1536,
+        "gates": 4724254310400.0,
+        "hbm_bytes": 17977124340.0,
+        "arithmetic_intensity_gates_per_byte": 262.79254796543285,
+        "machine_balance_gates_per_byte": 0.10190217391304347,
+        "t_compute_s": 125.980114944,
+        "t_hbm_s": 0.048850881358695655,
+        "bound": "compute",
+        "hbm_utilisation_when_compute_bound": 0.00038776660412169484,
+        "hbm_pseudo_channels_needed": 0.012386988742776363,
+        "weight_beat_cycles_per_16_lane_cluster": 2304.0,
+        "training_1_fpga": {
+         "tokens": 19997798400,
+         "seconds": 1640185508.5019135,
+         "days": 18983.628570623998,
+         "years": 51.97434242470636,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        },
+        "training_8_fpga_ideal_data_parallel": {
+         "tokens": 19997798400,
+         "seconds": 205023188.5627392,
+         "days": 2372.9535713279997,
+         "years": 6.496792803088295,
+         "cost_usd": {
+          "aws_aggregator_us_east_1": 902102.0296760524,
+          "prompt_figure": 751751.6913967103
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "bound_set": [
+   "compute"
+  ],
+  "min_AI_over_balance": 44.11056017594543,
+  "rtx4090_fp64_running_the_same_eml_gates_100M_years": 332.0
+ },
+ "limits": [
+  "nothing is placed or timed; 250 MHz is a target",
+  "the HBM2 slave is a behavioural model; no AMD HBM IP, AXI SmartConnect or AXI4-to-AXI3 converter is in the loop, and the real controller's read/write turnaround and refresh are approximated only by random stalls",
+  "the AXI ports are AXI4 with 8-bit AxLEN; on the AMD HBM controller they need an AXI4-to-AXI3 path (or cfg_max_len = 15 plus 4-bit length wiring)",
+  "the consumer is a stand-in: real EML lanes, LNS AdamW and the forward/backward schedulers are not attached",
+  "backward = 2 x forward EML gates is an assumption; B1 may measure it",
+  "the GPU comparison counts EML gates; a GPU running the PyTorch EML-LM uses fused logsumexp kernels and does not pay ~46 gates per term",
+  "8-FPGA times assume perfect data parallelism; FPGA-to-FPGA gradient exchange is not modelled",
+  "no novelty claim: ping-pong DMA tiling and 4 KiB burst splitting are standard practice"
+ ],
+ "sha256": {
+  "eml_hbm2_pingpong_streamer.v": "5791f8b10e000b234bae83835bd3dadb81368a237e18870075363ae06598df2a",
+  "eml_b2_channel.v": "ee35304689aafcdbc00c018a108f2b4865b41925fc2e9ffa1382214b009cc898",
+  "bench_hbm2_cxxrtl.cc": "76b8be00beaea81d6b5e589b01b0efd5fece6ec4d577c2eb3d5988d917404ef4",
+  "b2_model.py": "37057bdf66866aeb8044fcd43d9bf4b21ba07e268f41ad6fe9f38f922912d63d",
+  "b2_roofline.py": "7f52e64a8685b2948e44a2f83a522b12f830eab360b0be1b500457a284d7d5cd",
+  "run_b2.sh": "462b1ad73be774239903b41e7c00ed389146e2b68cbe74b4255dada508010971",
+  "cxxrtl_b2_report.json": "32b7eecfb75079de3b927c1206a8cdc8ccc2ef9ab287e031a5f652e738c8cb36",
+  "synth_xcup_streamer.json": "e8bbb4dadcc581bfc67b43c51493277985917952a6191b84a40871a4c9da97e9",
+  "synth_xcup_array_n1.json": "a07e4455c0f3f2eea726bfba251f67232d0152eca81b027e1e91b7fc40d8e57d",
+  "synth_xcup_array_n4.json": "05cb73af5ef14315ea7b3fe2b72549f33a7f97a6b94b9f9bc4bbc2661f39faa2"
+ }
+}

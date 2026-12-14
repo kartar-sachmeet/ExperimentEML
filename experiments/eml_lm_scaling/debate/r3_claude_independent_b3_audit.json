@@ -1,0 +1,1621 @@
+{
+ "audit": "Round-3 independent third-family cross-audit of Track B3: Gemini Neon LogMuP_PureEML_LM thesis, Codex r2 LogMuP audit, Neon-2 r2 Campaign-I/control audit, and the Campaign-II GPU shards",
+ "auditor": "claude (terminal t4j)",
+ "model_family": "claude",
+ "scope_and_method": [
+  "Cold read of models.py, run_scaling_sweep.py, generate_b3_calibration.py, the three debate JSONs and all five Campaign-II shards (the c2-small-25k-400k shard appeared during the audit and is included: 252 observations).",
+  "Every number below is recomputed by audit_b3.py, repro_controls.py and repro_control_longD.py in this directory (no repository file edited). Raw output: audit_raw.json, repro_controls.json, repro_control_longD.json.",
+  "No model checkpoints exist in the shards (they hold validation NLL records only), so (c) audits recorded val NLL, not weights."
+ ],
+ "grades_legend": {
+  "VERIFIED": "independently recomputed here and matches",
+  "FALSIFIED": "counterexample found",
+  "CONDITIONAL": "holds only under a stated precondition that the claim does not state",
+  "NOT_ESTABLISHED": "measured numbers are right but do not support the stated inference",
+  "OVERCLAIM": "label or provenance stronger than the evidence"
+ },
+ "a_zero_leakage_corpus": {
+  "grade": "VERIFIED",
+  "npz_sha256": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+  "npz_sha256_equals_codex_provenance": true,
+  "split_frames_hash_to_manifest": {
+   "train": true,
+   "val": true,
+   "test": true
+  },
+  "windows": {
+   "train": 58222,
+   "val": 3885,
+   "test": 5274
+  },
+  "corpus_manifest_identical_across_all_campaign_I_and_II_shards": true,
+  "shards_checked": 9,
+  "exact_64_byte_substring_overlap": {
+   "train_vs_val": 0,
+   "train_vs_test": 0,
+   "val_vs_test": 0
+  },
+  "exact_63_byte_overlap_designed_guarantee": {
+   "train_vs_val": 0,
+   "train_vs_test": 0,
+   "val_vs_test": 0
+  },
+  "shorter_overlaps_for_scale": {
+   "L48_train_vs_val": 138,
+   "L48_train_vs_test": 90,
+   "L48_val_vs_test": 6,
+   "L32_train_vs_val": 3295,
+   "L32_train_vs_test": 2353,
+   "L32_val_vs_test": 271
+  },
+  "duplicate_frames_within_split": {
+   "train": 0,
+   "val": 0,
+   "test": 0
+  },
+  "consumed_windows": {
+   "train_unique": 8192,
+   "train_requested": 8192,
+   "train_available": 58222,
+   "val_unique": 128,
+   "single_epoch_no_repeat": true
+  },
+  "method": "64-bit polynomial hash of every L-byte window inside every 129-byte frame, set intersection between splits, then exact byte comparison of every hash candidate (zero candidates at L = 63 and 64).",
+  "note": "The decontamination is by design exact for >= 63 bytes (stride-32 anchors); 32 to 48 byte shared substrings remain (boilerplate such as licence lines and code idioms), which is expected and outside the claim.",
+  "reference_val_nll_nats": {
+   "uniform": 5.545177444479562,
+   "unigram_add1": 3.6341257296593508,
+   "bigram_add1": 2.82480620477721,
+   "note": "Count-based baselines fitted on the full train split and scored on the 128 val windows the sweeps use."
+  }
+ },
+ "b_parameter_parity_and_lowering": {
+  "parameter_parity": {
+   "grade": "VERIFIED",
+   "rungs": [
+    {
+     "rung": 0,
+     "N_total": 25056,
+     "N_non_emb": 16864,
+     "shape": {
+      "width": 32,
+      "hidden": 64,
+      "layers": 1,
+      "heads": 4
+     },
+     "head_width": 8,
+     "exact_parity_3_archs": true
+    },
+    {
+     "rung": 1,
+     "N_total": 100064,
+     "N_non_emb": 84704,
+     "shape": {
+      "width": 60,
+      "hidden": 164,
+      "layers": 2,
+      "heads": 4
+     },
+     "head_width": 15,
+     "exact_parity_3_archs": true
+    },
+    {
+     "rung": 2,
+     "N_total": 399988,
+     "N_non_emb": 375412,
+     "shape": {
+      "width": 96,
+      "hidden": 412,
+      "layers": 3,
+      "heads": 4
+     },
+     "head_width": 24,
+     "exact_parity_3_archs": true
+    },
+    {
+     "rung": 3,
+     "N_total": 1599984,
+     "N_non_emb": 1548784,
+     "shape": {
+      "width": 200,
+      "hidden": 532,
+      "layers": 4,
+      "heads": 4
+     },
+     "head_width": 50,
+     "exact_parity_3_archs": true
+    },
+    {
+     "rung": 4,
+     "N_total": 6400112,
+     "N_non_emb": 6312048,
+     "shape": {
+      "width": 344,
+      "hidden": 816,
+      "layers": 6,
+      "heads": 4
+     },
+     "head_width": 86,
+     "exact_parity_3_archs": true
+    },
+    {
+     "rung": 5,
+     "N_total": 24999072,
+     "N_non_emb": 24859808,
+     "shape": {
+      "width": 544,
+      "hidden": 1748,
+      "layers": 8,
+      "heads": 4
+     },
+     "head_width": 136,
+     "exact_parity_3_archs": true
+    },
+    {
+     "rung": 6,
+     "N_total": 100000064,
+     "N_non_emb": 99810624,
+     "shape": {
+      "width": 740,
+      "hidden": 4124,
+      "layers": 12,
+      "heads": 4
+     },
+     "head_width": 185,
+     "exact_parity_3_archs": true
+    }
+   ],
+   "campaign2_observations_checked": 252,
+   "campaign2_mismatches": [],
+   "note": "N_non_emb excludes only the 256 x d input embedding; the 256-way readout (256 d + 256) counts as non-embedding. Counts are from meta-device instantiation of the classes in models.py (sha256 91a72b1cb35f45eb6986bf46564dc6e73b7dd5a663cfa1bb6849a7406adfb1fd), identical to the file recorded in every Campaign-II shard."
+  },
+  "zero_multiplier_lowering": {
+   "grade": "VERIFIED at initialization for the micro slice; CONDITIONAL as a general zero-pole claim",
+   "seeds": [
+    {
+     "seed": 0,
+     "abs_err_dag_fp64_vs_torch_fp64": 2.2499363483419188e-15,
+     "abs_err_dag_mpmath50_vs_torch_fp64": 1.0408340855860843e-17,
+     "eml_gates": 56463,
+     "reachable_gates": 51832,
+     "depth": 1386,
+     "node_kinds": {
+      "1": 1,
+      "e": 56463,
+      "v": 821
+     },
+     "gate0_poles_fp64": 0,
+     "poles_mpmath50": 0,
+     "min_ln_arg": 1.6358931456201104e-13,
+     "max_exp_arg": 32.0
+    },
+    {
+     "seed": 7,
+     "abs_err_dag_fp64_vs_torch_fp64": 8.326672684688674e-15,
+     "abs_err_dag_mpmath50_vs_torch_fp64": 6.938893903907228e-17,
+     "eml_gates": 56463,
+     "reachable_gates": 51832,
+     "depth": 1386,
+     "node_kinds": {
+      "1": 1,
+      "e": 56463,
+      "v": 821
+     },
+     "gate0_poles_fp64": 0,
+     "poles_mpmath50": 0,
+     "min_ln_arg": 1.5393300245605532e-13,
+     "max_exp_arg": 32.0
+    },
+    {
+     "seed": 31,
+     "abs_err_dag_fp64_vs_torch_fp64": 3.3029134982598407e-15,
+     "abs_err_dag_mpmath50_vs_torch_fp64": 1.3877787807814457e-17,
+     "eml_gates": 56463,
+     "reachable_gates": 51832,
+     "depth": 1386,
+     "node_kinds": {
+      "1": 1,
+      "e": 56463,
+      "v": 821
+     },
+     "gate0_poles_fp64": 0,
+     "poles_mpmath50": 0,
+     "min_ln_arg": 7.257094490065136e-14,
+     "max_exp_arg": 32.0
+    },
+    {
+     "seed": 59,
+     "abs_err_dag_fp64_vs_torch_fp64": 1.8596235662471372e-15,
+     "abs_err_dag_mpmath50_vs_torch_fp64": 4.163336342344337e-17,
+     "eml_gates": 56463,
+     "reachable_gates": 51832,
+     "depth": 1386,
+     "node_kinds": {
+      "1": 1,
+      "e": 56463,
+      "v": 821
+     },
+     "gate0_poles_fp64": 0,
+     "poles_mpmath50": 0,
+     "min_ln_arg": 1.0053861830983979e-13,
+     "max_exp_arg": 32.0
+    }
+   ],
+   "all_four_seeds_pass": true,
+   "multiplication_count_provenance": "EmlDag.evaluate returns 'multiplications': 0 as a literal constant (run_exp1_continuous_eml_lm_v2.py), not a count. Independent check here: node-kind census of the built DAG contains only {'1','v','e'} (constant one, leaf, eml gate), so the evaluated graph has no multiply node by construction; the 50-digit mpmath re-evaluation of the root cone applies only exp, log and subtraction.",
+   "off_graph_steps": [
+    "weights are clamped to [-10, 3.3] in Python before becoming leaves (layer.weights.clamp(...).tolist())",
+    "the constant 32.0 used by half_k and every weight, bias and embedding value enter as leaves",
+    "torch reference uses einsum/matmul/softmax; equality is checked at one logit (token 29 -> class 13) of a 2-token d=8 micro-model at initialization only"
+   ],
+   "precondition_witnesses": {
+    "center_halving_x_all_minus20": {
+     "embedding_rows_17_29": "all -20: LSE(x) - LSE(-x) = -40 + 0 < -32 -> half_k ln(u + 32) with u + 32 = -8",
+     "gate0_poles": 50715,
+     "min_ln_arg": -8.000000000000025,
+     "max_exp_arg": 42.71828182954715,
+     "torch_reference_finite": true,
+     "compile_function_raised": true
+    },
+    "anchored_add_x_pm40": {
+     "embedding_rows_17_29": "+40/-40 alternating: anchored add P(u) - u = ln(1 + e^(e - 40)) rounds to <= 0",
+     "gate0_poles": 51011,
+     "min_ln_arg": -7.105427357601002e-15,
+     "max_exp_arg": Infinity,
+     "torch_reference_finite": true,
+     "compile_function_raised": true
+    },
+    "center_ok_x_all_minus10": {
+     "embedding_rows_17_29": "all -10 (control): inside both ranges, passes",
+     "gate0_poles": 0,
+     "min_ln_arg": 2.0458025134957434e-13,
+     "max_exp_arg": 32.0,
+     "torch_reference_finite": true,
+     "compile_function_raised": false
+    }
+   },
+   "half_k_replica_witnesses": [
+    {
+     "input": -44.19,
+     "halvings": 2,
+     "expected": -11.0475,
+     "dag_value": NaN,
+     "gate0_pole_violations": 93
+    },
+    {
+     "input": -31.0,
+     "halvings": 1,
+     "expected": -15.5,
+     "dag_value": -15.500000000000021,
+     "gate0_pole_violations": 0
+    },
+    {
+     "input": -33.0,
+     "halvings": 1,
+     "expected": -16.5,
+     "dag_value": NaN,
+     "gate0_pole_violations": 38
+    },
+    {
+     "input": 22.0,
+     "halvings": 1,
+     "expected": 11.0,
+     "dag_value": 11.000000000000018,
+     "gate0_pole_violations": 0
+    }
+   ],
+   "head_width_scaling": [
+    {
+     "rung": 0,
+     "head_width": 8,
+     "s_h_halvings": 2,
+     "max_abs_raw_score_bound": 44.195131057338095,
+     "half_k_precondition_violable": true
+    },
+    {
+     "rung": 1,
+     "head_width": 15,
+     "s_h_halvings": 2,
+     "max_abs_raw_score_bound": 82.86587073250892,
+     "half_k_precondition_violable": true
+    },
+    {
+     "rung": 2,
+     "head_width": 24,
+     "s_h_halvings": 2,
+     "max_abs_raw_score_bound": 132.58539317201428,
+     "half_k_precondition_violable": true
+    },
+    {
+     "rung": 3,
+     "head_width": 50,
+     "s_h_halvings": 3,
+     "max_abs_raw_score_bound": 276.2195691083631,
+     "half_k_precondition_violable": true
+    },
+    {
+     "rung": 4,
+     "head_width": 86,
+     "s_h_halvings": 3,
+     "max_abs_raw_score_bound": 475.0976588663845,
+     "half_k_precondition_violable": true
+    },
+    {
+     "rung": 5,
+     "head_width": 136,
+     "s_h_halvings": 4,
+     "max_abs_raw_score_bound": 751.3172279747477,
+     "half_k_precondition_violable": true
+    },
+    {
+     "rung": 6,
+     "head_width": 185,
+     "s_h_halvings": 4,
+     "max_abs_raw_score_bound": 1022.0124057009434,
+     "half_k_precondition_violable": true
+    }
+   ],
+   "finding": "Lowering is exact (<1e-12) with zero poles for all four seeds at initialization. The zero-pole property is conditional, not structural: (i) half_k requires u + 32 > 0, so center() poles when LSE(x) - LSE(-x) < -32 and the attention-score halving poles when the raw score < -32; the micro slice has head width 4 (|score| < 22.1) and cannot reach it, but every ladder rung has head width >= 8 (bound 44 to 1022); (ii) the anchored add P(u) - u = ln(1 + e^(e-u)) underflows for first operands u >~ 37 in binary64. Both are demonstrated by witnesses with modified embeddings.",
+   "recommendation": "State the lowering claim as 'exact and pole-free at initialization for the d = 8, head-width-4 slice'. For a general claim, replace half_k's fixed +32 anchor with a dyadic shift or the signed-domain halving Codex verified, bound |LSE(x) - LSE(-x)| and the raw score, and use a unit-margin anchored add (P(u) + 1, as found in Track B1) so the DAG has no cancellation for large first operands."
+  }
+ },
+ "c_high_scale_advantage_and_shift_adamw": {
+  "data": {
+   "shards": [
+    "experiments/eml_lm_scaling/results_campaign2_logmup/c2-large-25m/shard_c2-large-25m.json",
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-mid-1.6m-6.4m/shard_c2-mid-1.6m-6.4m.json",
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-xl-100m-s7-s31/shard_c2-xl-100m-s7-s31.json",
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-xl-100m-s59/shard_c2-xl-100m-s59.json",
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-small-25k-400k/shard_c2-small-25k-400k.json"
+   ],
+   "observations": 252,
+   "duplicate_keys": 0,
+   "N": [
+    25056,
+    100064,
+    399988,
+    1599984,
+    6400112,
+    24999072,
+    100000064
+   ],
+   "D": [
+    131072,
+    262144,
+    524288,
+    1048576
+   ],
+   "seeds": [
+    7,
+    31,
+    59
+   ],
+   "devices_by_shard": {
+    "experiments/eml_lm_scaling/results_campaign2_logmup/c2-large-25m/shard_c2-large-25m.json": [
+     "NVIDIA L40S"
+    ],
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-mid-1.6m-6.4m/shard_c2-mid-1.6m-6.4m.json": [
+     "NVIDIA L40S"
+    ],
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-xl-100m-s7-s31/shard_c2-xl-100m-s7-s31.json": [
+     "NVIDIA GeForce RTX 4090"
+    ],
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-xl-100m-s59/shard_c2-xl-100m-s59.json": [
+     "NVIDIA RTX A6000"
+    ],
+    "experiments/eml_lm_scaling/results_campaign2_rest/c2-small-25k-400k/shard_c2-small-25k-400k.json": [
+     "NVIDIA L40S"
+    ]
+   }
+  },
+  "as_recorded": {
+   "grade": "VERIFIED (arithmetic of the recorded val NLL)",
+   "LogMuP_vs_StdMuP_N_ge_1_6M": {
+    "LogMuP_beats_StdMuP_all_seeds_cells": 16,
+    "Shift_beats_StdMuP_all_seeds_cells": 16,
+    "cells": 16,
+    "seed_pairs": 48,
+    "LogMuP_wins_seed_pairs": 48,
+    "Shift_wins_seed_pairs": 48,
+    "min_gap": -0.6279120937895231,
+    "max_gap": -0.05318705736596874
+   },
+   "all_84_seed_pairs_all_rungs_LogMuP_better": true,
+   "per_cell_seed_values": [
+    {
+     "N": 1599984,
+     "D": 131072,
+     "StdMuP": [
+      3.364672399612534,
+      3.3284570784643734,
+      3.3094839333963697
+     ],
+     "LogMuP": [
+      2.9186548241908845,
+      2.911157352225429,
+      2.915720440309148
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.9187507287646812,
+      2.9110991288258554,
+      2.9157318495587914
+     ]
+    },
+    {
+     "N": 1599984,
+     "D": 262144,
+     "StdMuP": [
+      2.944265420159397,
+      2.9394784581619016,
+      2.8949487676387218
+     ],
+     "LogMuP": [
+      2.591958748126145,
+      2.6232613779739835,
+      2.6306872534254113
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.584414912262436,
+      2.6169997500175333,
+      2.6323522911031927
+     ]
+    },
+    {
+     "N": 1599984,
+     "D": 524288,
+     "StdMuP": [
+      2.6563164571592717,
+      2.643989085919395,
+      2.593515694486031
+     ],
+     "LogMuP": [
+      2.40338465653676,
+      2.445577524440073,
+      2.419643403584591
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.3982715160882786,
+      2.4237556291153712,
+      2.4164796808884192
+     ]
+    },
+    {
+     "N": 1599984,
+     "D": 1048576,
+     "StdMuP": [
+      2.4432769163142085,
+      2.4215745706474037,
+      2.419293211135316
+     ],
+     "LogMuP": [
+      2.2323804335777737,
+      2.261808111874548,
+      2.224271867607659
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.2468957291933505,
+      2.25326854996365,
+      2.2227133678860778
+     ]
+    },
+    {
+     "N": 6400112,
+     "D": 131072,
+     "StdMuP": [
+      3.332699031024527,
+      3.382332846983158,
+      3.275393450418275
+     ],
+     "LogMuP": [
+      2.7973346495269857,
+      2.754420753193635,
+      2.81940605157509
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.795623257606237,
+      2.7532829623192034,
+      2.820660188889509
+     ]
+    },
+    {
+     "N": 6400112,
+     "D": 262144,
+     "StdMuP": [
+      2.947572761627952,
+      2.913511300667342,
+      2.880106443467536
+     ],
+     "LogMuP": [
+      2.546930917433355,
+      2.5380717490308253,
+      2.584976620578075
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.559838255819753,
+      2.5383510654889063,
+      2.579374490360279
+     ]
+    },
+    {
+     "N": 6400112,
+     "D": 524288,
+     "StdMuP": [
+      2.6459834438340675,
+      2.620292082916809,
+      2.6194180028031795
+     ],
+     "LogMuP": [
+      2.4111230562971824,
+      2.3980130655756535,
+      2.4695334147551433
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.4156365285265173,
+      2.3853637360247664,
+      2.4175814526704658
+     ]
+    },
+    {
+     "N": 6400112,
+     "D": 1048576,
+     "StdMuP": [
+      2.4351039704693083,
+      2.420114961095191,
+      2.4280260292215066
+     ],
+     "LogMuP": [
+      2.225680712757586,
+      2.2205998893218215,
+      2.2149282845865175
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.230171495584139,
+      2.2326166676572843,
+      2.2276173940815562
+     ]
+    },
+    {
+     "N": 24999072,
+     "D": 131072,
+     "StdMuP": [
+      3.250022075211191,
+      3.2536645910673503,
+      3.2699011762990082
+     ],
+     "LogMuP": [
+      2.8211238350184553,
+      2.787270131645841,
+      2.825669842534831
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.8212129346056716,
+      2.787279174969517,
+      2.825643953558886
+     ]
+    },
+    {
+     "N": 24999072,
+     "D": 262144,
+     "StdMuP": [
+      2.8585341822631682,
+      2.8390223150972,
+      2.881252273533488
+     ],
+     "LogMuP": [
+      2.5622458981909784,
+      2.556873005074336,
+      2.5542713884009416
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.5715660838966614,
+      2.55025154173179,
+      2.5561378094533445
+     ]
+    },
+    {
+     "N": 24999072,
+     "D": 524288,
+     "StdMuP": [
+      2.5923347803139545,
+      2.5790118717614234,
+      2.591231418663128
+     ],
+     "LogMuP": [
+      2.3773985618727433,
+      2.3955072005055893,
+      2.397457145370898
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.398087289976408,
+      2.4000490680136815,
+      2.3946154069365595
+     ]
+    },
+    {
+     "N": 24999072,
+     "D": 1048576,
+     "StdMuP": [
+      2.3858639245865767,
+      2.38073156509445,
+      2.3763606731697555
+     ],
+     "LogMuP": [
+      2.187608076180945,
+      2.191052855501943,
+      2.1997349060735805
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.191487960569001,
+      2.192496574681914,
+      2.199512245412638
+     ]
+    },
+    {
+     "N": 100000064,
+     "D": 131072,
+     "StdMuP": [
+      3.166805357335594,
+      3.164722794103726,
+      3.14675083660079
+     ],
+     "LogMuP": [
+      2.8478574373788086,
+      2.815079045995313,
+      2.7778575587643757
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.839610712108807,
+      2.8195363371298647,
+      2.7779001585659584
+     ]
+    },
+    {
+     "N": 100000064,
+     "D": 262144,
+     "StdMuP": [
+      2.7709539302359856,
+      2.7785991658588394,
+      2.776959698344344
+     ],
+     "LogMuP": [
+      2.598836677195498,
+      2.5683728787546745,
+      2.54678294054197
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.5922796142286813,
+      2.5832115997727687,
+      2.538923693422691
+     ]
+    },
+    {
+     "N": 100000064,
+     "D": 524288,
+     "StdMuP": [
+      2.5343670938126084,
+      2.545347160548132,
+      2.5207009561821354
+     ],
+     "LogMuP": [
+      2.4811800364466396,
+      2.4254400871982544,
+      2.386550500987932
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.4050969665580793,
+      2.4009323922711436,
+      2.420069112874752
+     ]
+    },
+    {
+     "N": 100000064,
+     "D": 1048576,
+     "StdMuP": [
+      2.320689546365479,
+      2.345967276198222,
+      2.3385891663025773
+     ],
+     "LogMuP": [
+      2.2106226423915913,
+      2.201343242608299,
+      2.184361137064677
+     ],
+     "LogMuP_ShiftAdamW": [
+      2.2185353965093064,
+      2.18697209587198,
+      2.1917534030173
+     ]
+    }
+   ]
+  },
+  "architecture_advantage_inference": {
+   "grade": "NOT_ESTABLISHED",
+   "reason": "The Campaign-II dense control is under-tuned, not the best Transformer in the repository. StandardTransformerLM_MuP sets the hidden learning rate to 2^-9 * 32/d (8.4e-5 at d = 740), 16x to 92x below the LogMuP rate, with no sweep. The Campaign-I StandardTransformerLM (same corpus manifest, batch 16, stream seed 73, the same 16384 validation tokens and seeds; lr 2^-10, clip 1.0) beats LogMuP_PureEML_LM in 14 of 15 shared (N, D) cells between 100K and 25M parameters.",
+   "code_identity_of_C1_control": {
+    "grade": "VERIFIED",
+    "evidence": "Campaign-I shards record models.py sha256 d5178b..., which is no longer on disk (directory is untracked). Rerunning both recipes with the current code on CPU reproduces the Campaign-I StandardTransformerLM and the Campaign-II StandardTransformerLM_MuP shard values to <= 3.4e-6 nats, so the dense model code is functionally unchanged and the cross-campaign comparison is like for like except for the optimizer/init recipe.",
+    "reproductions": [
+     {
+      "arch": "StandardTransformerLM",
+      "N": 100064,
+      "cpu_val_nll": 2.964995910309451,
+      "shard_val_nll": 2.9649959305670452,
+      "shard_device": "NVIDIA L40S",
+      "abs_diff": 2.025759426871332e-08,
+      "cpu_seconds": 2.0
+     },
+     {
+      "arch": "StandardTransformerLM_MuP",
+      "N": 100064,
+      "cpu_val_nll": 3.3656564505325974,
+      "shard_val_nll": 3.365656578785365,
+      "shard_device": "NVIDIA L40S",
+      "abs_diff": 1.2825276751726733e-07,
+      "cpu_seconds": 1.8
+     },
+     {
+      "arch": "StandardTransformerLM",
+      "N": 1599984,
+      "cpu_val_nll": 2.5518775270394176,
+      "shard_val_nll": 2.551878022502165,
+      "shard_device": "NVIDIA L40S",
+      "abs_diff": 4.95462747274189e-07,
+      "cpu_seconds": 12.2
+     },
+     {
+      "arch": "StandardTransformerLM_MuP",
+      "N": 1599984,
+      "cpu_val_nll": 3.364669040415662,
+      "shard_val_nll": 3.364672399612534,
+      "shard_device": "NVIDIA L40S",
+      "abs_diff": 3.3591968717772147e-06,
+      "cpu_seconds": 11.4
+     }
+    ]
+   },
+   "cross_campaign_seed_means": [
+    {
+     "N": 25056,
+     "D": 131072,
+     "C1_StandardTransformerLM": 3.5417384797044495,
+     "C1_PureEMLLM": 3.2083896704281067,
+     "C2_StandardTransformerLM_MuP": 3.5170594531803707,
+     "C2_LogMuP_PureEML_LM": 3.0022248808073613,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 3.002217744914678,
+     "C2_MuP_control_minus_C1_unscaled_control": -0.02467902652407883,
+     "C2_LogMuP_minus_C1_unscaled_Std": -0.5395135988970883
+    },
+    {
+     "N": 25056,
+     "D": 262144,
+     "C1_StandardTransformerLM": 3.123769878298516,
+     "C1_PureEMLLM": 2.923196147207032,
+     "C2_StandardTransformerLM_MuP": 3.0672548125158854,
+     "C2_LogMuP_PureEML_LM": 2.753281940490267,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.7532786190561302,
+     "C2_MuP_control_minus_C1_unscaled_control": -0.05651506578263055,
+     "C2_LogMuP_minus_C1_unscaled_Std": -0.37048793780824907
+    },
+    {
+     "N": 25056,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.8252605947043974,
+     "C1_PureEMLLM": 2.698602282617911,
+     "C2_StandardTransformerLM_MuP": 2.798900699365644,
+     "C2_LogMuP_PureEML_LM": 2.5898805141167567,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.5898730974288573,
+     "C2_MuP_control_minus_C1_unscaled_control": -0.026359895338753603,
+     "C2_LogMuP_minus_C1_unscaled_Std": -0.2353800805876407
+    },
+    {
+     "N": 100064,
+     "D": 131072,
+     "C1_StandardTransformerLM": 2.9522937405270864,
+     "C1_PureEMLLM": 3.2309146722995834,
+     "C2_StandardTransformerLM_MuP": 3.379634073687963,
+     "C2_LogMuP_PureEML_LM": 2.964810066462634,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.96481689233438,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.4273403331608767,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.012516325935547634
+    },
+    {
+     "N": 100064,
+     "D": 262144,
+     "C1_StandardTransformerLM": 2.7086311520464172,
+     "C1_PureEMLLM": 2.9743080455791957,
+     "C2_StandardTransformerLM_MuP": 2.9413335828145275,
+     "C2_LogMuP_PureEML_LM": 2.7149229371768624,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.714912782152329,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.23270243076811026,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.006291785130445149
+    },
+    {
+     "N": 100064,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.512458190619527,
+     "C1_PureEMLLM": 2.7113701890906654,
+     "C2_StandardTransformerLM_MuP": 2.6743577374218077,
+     "C2_LogMuP_PureEML_LM": 2.5454528380656516,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.545667819666186,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.1618995468022808,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.03299464744612468
+    },
+    {
+     "N": 399988,
+     "D": 131072,
+     "C1_StandardTransformerLM": 2.708814226667472,
+     "C1_PureEMLLM": 3.2420702255135914,
+     "C2_StandardTransformerLM_MuP": 3.3236846111825993,
+     "C2_LogMuP_PureEML_LM": 2.9517188939156758,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.9516277671984823,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.6148703845151271,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.2429046672482036
+    },
+    {
+     "N": 399988,
+     "D": 262144,
+     "C1_StandardTransformerLM": 2.493699680934787,
+     "C1_PureEMLLM": 3.0431437231834315,
+     "C2_StandardTransformerLM_MuP": 2.8794448426422634,
+     "C2_LogMuP_PureEML_LM": 2.6841076067123244,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.683383553130495,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.3857451617074763,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.1904079257775373
+    },
+    {
+     "N": 399988,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.3394018400198933,
+     "C1_PureEMLLM": 2.7112251777640206,
+     "C2_StandardTransformerLM_MuP": 2.5965217320499967,
+     "C2_LogMuP_PureEML_LM": 2.5120981625113794,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.5019102544947374,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.25711989203010344,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.17269632249148614
+    },
+    {
+     "N": 1599984,
+     "D": 131072,
+     "C1_StandardTransformerLM": 2.5563434682133472,
+     "C1_PureEMLLM": 3.219672144189769,
+     "C2_StandardTransformerLM_MuP": 3.3342044704910925,
+     "C2_LogMuP_PureEML_LM": 2.915177538908487,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.915193902383109,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.7778610022777452,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.35883407069513984
+    },
+    {
+     "N": 1599984,
+     "D": 262144,
+     "C1_StandardTransformerLM": 2.3784478907881854,
+     "C1_PureEMLLM": 3.017912942354909,
+     "C2_StandardTransformerLM_MuP": 2.926230881986674,
+     "C2_LogMuP_PureEML_LM": 2.6153024598418466,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.6112556511277205,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.5477829911984884,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.2368545690536612
+    },
+    {
+     "N": 1599984,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.22206268917613,
+     "C1_PureEMLLM": 2.752691489956969,
+     "C2_StandardTransformerLM_MuP": 2.6312737458548994,
+     "C2_LogMuP_PureEML_LM": 2.4228685281871414,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.4128356086973564,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.4092110566787692,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.20080583901101123
+    },
+    {
+     "N": 6400112,
+     "D": 131072,
+     "C1_StandardTransformerLM": 2.589713265890982,
+     "C1_PureEMLLM": 3.319781938505347,
+     "C2_StandardTransformerLM_MuP": 3.330141776141987,
+     "C2_LogMuP_PureEML_LM": 2.790387151431904,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.789855469604983,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.7404285102510051,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.20067388554092203
+    },
+    {
+     "N": 6400112,
+     "D": 262144,
+     "C1_StandardTransformerLM": 2.401753539356068,
+     "C1_PureEMLLM": 3.1191812662498783,
+     "C2_StandardTransformerLM_MuP": 2.9137301685876102,
+     "C2_LogMuP_PureEML_LM": 2.5566597623474188,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.5591879372229793,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.5119766292315422,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.1549062229913507
+    },
+    {
+     "N": 6400112,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.249951379191167,
+     "C1_PureEMLLM": 2.812614963733725,
+     "C2_StandardTransformerLM_MuP": 2.6285645098513517,
+     "C2_LogMuP_PureEML_LM": 2.426223178875993,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.4061939057405834,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.37861313066018454,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.17627179968482576
+    },
+    {
+     "N": 24999072,
+     "D": 131072,
+     "C1_StandardTransformerLM": 3.006918106309129,
+     "C1_PureEMLLM": 3.2872730155011642,
+     "C2_StandardTransformerLM_MuP": 3.2578626141925167,
+     "C2_LogMuP_PureEML_LM": 2.8113546030663756,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.811378687711358,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.25094450788338785,
+     "C2_LogMuP_minus_C1_unscaled_Std": -0.19556350324275318
+    },
+    {
+     "N": 24999072,
+     "D": 262144,
+     "C1_StandardTransformerLM": 2.550955589613023,
+     "C1_PureEMLLM": 3.084870803805913,
+     "C2_StandardTransformerLM_MuP": 2.8596029236312854,
+     "C2_LogMuP_PureEML_LM": 2.557796763888752,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.5593184783605984,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.3086473340182625,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.006841174275729056
+    },
+    {
+     "N": 24999072,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.3562218519126907,
+     "C1_PureEMLLM": 2.885799478968591,
+     "C2_StandardTransformerLM_MuP": 2.587526023579502,
+     "C2_LogMuP_PureEML_LM": 2.3901209692497436,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.3975839216422163,
+     "C2_MuP_control_minus_C1_unscaled_control": 0.23130417166681116,
+     "C2_LogMuP_minus_C1_unscaled_Std": 0.033899117337052864
+    },
+    {
+     "N": 100000064,
+     "D": 131072,
+     "C1_StandardTransformerLM": 5.752705999630976,
+     "C1_PureEMLLM": 3.3719050594732995,
+     "C2_StandardTransformerLM_MuP": 3.159426329346703,
+     "C2_LogMuP_PureEML_LM": 2.813598014046166,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.81234906926821,
+     "C2_MuP_control_minus_C1_unscaled_control": -2.593279670284273,
+     "C2_LogMuP_minus_C1_unscaled_Std": -2.93910798558481
+    },
+    {
+     "N": 100000064,
+     "D": 262144,
+     "C1_StandardTransformerLM": 3.5593357141429087,
+     "C1_PureEMLLM": 3.214117019813294,
+     "C2_StandardTransformerLM_MuP": 2.775504264813056,
+     "C2_LogMuP_PureEML_LM": 2.5713308321640476,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.571471635808047,
+     "C2_MuP_control_minus_C1_unscaled_control": -0.7838314493298526,
+     "C2_LogMuP_minus_C1_unscaled_Std": -0.9880048819788612
+    },
+    {
+     "N": 100000064,
+     "D": 524288,
+     "C1_StandardTransformerLM": 2.6850537865972157,
+     "C1_PureEMLLM": 3.0658182153559594,
+     "C2_StandardTransformerLM_MuP": 2.533471736847625,
+     "C2_LogMuP_PureEML_LM": 2.4310568748776085,
+     "C2_LogMuP_PureEML_LM_ShiftAdamW": 2.4086994905679915,
+     "C2_MuP_control_minus_C1_unscaled_control": -0.15158204974959055,
+     "C2_LogMuP_minus_C1_unscaled_Std": -0.25399691171960725
+    }
+   ],
+   "campaign_I_recipe_extended_to_D_1048576_seed7_cpu": [
+    {
+     "N": 1599984,
+     "D": 131072,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.5518775270394176,
+     "C2_StdMuP": 3.364672399612534,
+     "C2_LogMuP": 2.9186548241908845,
+     "C2_LogMuP_ShiftAdamW": 2.9187507287646812,
+     "LogMuP_minus_C1_recipe_dense": 0.3667772971514669
+    },
+    {
+     "N": 1599984,
+     "D": 262144,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.372103626134789,
+     "C2_StdMuP": 2.944265420159397,
+     "C2_LogMuP": 2.591958748126145,
+     "C2_LogMuP_ShiftAdamW": 2.584414912262436,
+     "LogMuP_minus_C1_recipe_dense": 0.21985512199135604
+    },
+    {
+     "N": 1599984,
+     "D": 524288,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.2280270322751963,
+     "C2_StdMuP": 2.6563164571592717,
+     "C2_LogMuP": 2.40338465653676,
+     "C2_LogMuP_ShiftAdamW": 2.3982715160882786,
+     "LogMuP_minus_C1_recipe_dense": 0.17535762426156376
+    },
+    {
+     "N": 1599984,
+     "D": 1048576,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.052578371866015,
+     "C2_StdMuP": 2.4432769163142085,
+     "C2_LogMuP": 2.2323804335777737,
+     "C2_LogMuP_ShiftAdamW": 2.2468957291933505,
+     "LogMuP_minus_C1_recipe_dense": 0.17980206171175883
+    },
+    {
+     "N": 6400112,
+     "D": 131072,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.5917503030778084,
+     "C2_StdMuP": 3.332699031024527,
+     "C2_LogMuP": 2.7973346495269857,
+     "C2_LogMuP_ShiftAdamW": 2.795623257606237,
+     "LogMuP_minus_C1_recipe_dense": 0.20558434644917734
+    },
+    {
+     "N": 6400112,
+     "D": 262144,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.3920463761426842,
+     "C2_StdMuP": 2.947572761627952,
+     "C2_LogMuP": 2.546930917433355,
+     "C2_LogMuP_ShiftAdamW": 2.559838255819753,
+     "LogMuP_minus_C1_recipe_dense": 0.15488454129067097
+    },
+    {
+     "N": 6400112,
+     "D": 524288,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.235159620999653,
+     "C2_StdMuP": 2.6459834438340675,
+     "C2_LogMuP": 2.4111230562971824,
+     "C2_LogMuP_ShiftAdamW": 2.4156365285265173,
+     "LogMuP_minus_C1_recipe_dense": 0.17596343529752945
+    },
+    {
+     "N": 6400112,
+     "D": 1048576,
+     "seed": 7,
+     "C1_recipe_dense_cpu": 2.0133067182562554,
+     "C2_StdMuP": 2.4351039704693083,
+     "C2_LogMuP": 2.225680712757586,
+     "C2_LogMuP_ShiftAdamW": 2.230171495584139,
+     "LogMuP_minus_C1_recipe_dense": 0.21237399450133054
+    }
+   ],
+   "where_LogMuP_does_lead": "25K (all D) and 100M (all D <= 524288, where the Campaign-I dense recipe diverges: 5.75 nats at D = 131072) and 25M at D = 131072. At 100M no stable, tuned dense control exists: one recipe diverges, the other is LR-starved, so the 100M gap is bracketed but not measured.",
+   "required_to_establish": "Per-rung LR sweep (at least 3 points, 2^-11 .. 2^-7) for the dense control with the same budget, reporting the best dense curve; the EML recipe received a hand-set warmup and width-dependent dyadic LR."
+  },
+  "scaling_monotonicity": {
+   "grade": "FALSIFIED for 'strictly monotone in N' at every D for every architecture",
+   "seed_mean_curves": {
+    "StandardTransformerLM_MuP_D131072": {
+     "seed_mean_by_N": [
+      3.5170594531803707,
+      3.379634073687963,
+      3.3236846111825993,
+      3.3342044704910925,
+      3.330141776141987,
+      3.2578626141925167,
+      3.159426329346703
+     ],
+     "strictly_decreasing": false
+    },
+    "StandardTransformerLM_MuP_D262144": {
+     "seed_mean_by_N": [
+      3.0672548125158854,
+      2.9413335828145275,
+      2.8794448426422634,
+      2.926230881986674,
+      2.9137301685876102,
+      2.8596029236312854,
+      2.775504264813056
+     ],
+     "strictly_decreasing": false
+    },
+    "StandardTransformerLM_MuP_D524288": {
+     "seed_mean_by_N": [
+      2.798900699365644,
+      2.6743577374218077,
+      2.5965217320499967,
+      2.6312737458548994,
+      2.6285645098513517,
+      2.587526023579502,
+      2.533471736847625
+     ],
+     "strictly_decreasing": false
+    },
+    "StandardTransformerLM_MuP_D1048576": {
+     "seed_mean_by_N": [
+      2.5999051959080774,
+      2.488285034653175,
+      2.4245536807289874,
+      2.428048232698976,
+      2.4277483202620016,
+      2.3809853876169274,
+      2.3350819962887592
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_D131072": {
+     "seed_mean_by_N": [
+      3.0022248808073613,
+      2.964810066462634,
+      2.9517188939156758,
+      2.915177538908487,
+      2.790387151431904,
+      2.8113546030663756,
+      2.813598014046166
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_D262144": {
+     "seed_mean_by_N": [
+      2.753281940490267,
+      2.7149229371768624,
+      2.6841076067123244,
+      2.6153024598418466,
+      2.5566597623474188,
+      2.557796763888752,
+      2.5713308321640476
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_D524288": {
+     "seed_mean_by_N": [
+      2.5898805141167567,
+      2.5454528380656516,
+      2.5120981625113794,
+      2.4228685281871414,
+      2.426223178875993,
+      2.3901209692497436,
+      2.4310568748776085
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_D1048576": {
+     "seed_mean_by_N": [
+      2.4872779505020413,
+      2.3872897215398563,
+      2.340048700626919,
+      2.239486804353327,
+      2.220402962221975,
+      2.1927986125854897,
+      2.1987756740215225
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW_D131072": {
+     "seed_mean_by_N": [
+      3.002217744914678,
+      2.96481689233438,
+      2.9516277671984823,
+      2.915193902383109,
+      2.789855469604983,
+      2.811378687711358,
+      2.81234906926821
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW_D262144": {
+     "seed_mean_by_N": [
+      2.7532786190561302,
+      2.714912782152329,
+      2.683383553130495,
+      2.6112556511277205,
+      2.5591879372229793,
+      2.5593184783605984,
+      2.571471635808047
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW_D524288": {
+     "seed_mean_by_N": [
+      2.5898730974288573,
+      2.545667819666186,
+      2.5019102544947374,
+      2.4128356086973564,
+      2.4061939057405834,
+      2.3975839216422163,
+      2.4086994905679915
+     ],
+     "strictly_decreasing": false
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW_D1048576": {
+     "seed_mean_by_N": [
+      2.4872988032147663,
+      2.3865884630903405,
+      2.3323477091360973,
+      2.240959215681026,
+      2.230135185774327,
+      2.194498926887851,
+      2.199086965132862
+     ],
+     "strictly_decreasing": false
+    }
+   },
+   "note": "LogMuP at D = 1048576: 25M 2.1928 -> 100M 2.1988 (100M worse); at D = 524288: 1.6M 2.4229 < 6.4M 2.4262 and 25M 2.3901 < 100M 2.4311. With D <= 1M tokens the 25M and 100M rungs are data-starved (tokens per parameter <= 0.04), so this is a budget effect, not evidence against the architecture."
+  },
+  "shift_adamw_vs_ieee_adamw": {
+   "grade": "VERIFIED (statistical parity, not bit parity)",
+   "by_N": {
+    "25056": {
+     "n_pairs": 12,
+     "max_abs": 0.00012695579957089365,
+     "mean_abs": 2.0414625427012112e-05,
+     "median_abs": 6.898498382534868e-06,
+     "mean_signed": 7.446745014701625e-07,
+     "shift_better_pairs": 11
+    },
+    "100064": {
+     "n_pairs": 12,
+     "max_abs": 0.007501516272495845,
+     "mean_abs": 0.0018892158614392345,
+     "median_abs": 0.00014401538820729698,
+     "mean_signed": -0.0001224015004421449,
+     "shift_better_pairs": 5
+    },
+    "399988": {
+     "n_pairs": 12,
+     "max_abs": 0.0220555168074128,
+     "mean_abs": 0.006902706604900592,
+     "median_abs": 0.00271888779222218,
+     "mean_signed": -0.004676019951621924,
+     "shift_better_pairs": 8
+    },
+    "1599984": {
+     "n_pairs": 12,
+     "max_abs": 0.02182189532470158,
+     "mean_abs": 0.00586234620319707,
+     "median_abs": 0.0041384315723265175,
+     "mean_signed": -0.003147738350397389,
+     "shift_better_pairs": 8
+    },
+    "6400112": {
+     "n_pairs": 12,
+     "max_abs": 0.05195196208467756,
+     "mean_abs": 0.010100294974485688,
+     "median_abs": 0.005057801223565361,
+     "mean_signed": -0.0020751391336044276,
+     "shift_better_pairs": 5
+    },
+    "24999072": {
+     "n_pairs": 12,
+     "max_abs": 0.020688728103664733,
+     "mean_abs": 0.004295891688544533,
+     "median_abs": 0.0023540797433707628,
+     "mean_signed": 0.002677266452915809,
+     "shift_better_pairs": 4
+    },
+    "100000064": {
+     "n_pairs": 12,
+     "max_abs": 0.0760830698885604,
+     "mean_abs": 0.017148932568289494,
+     "median_abs": 0.008079739693858334,
+     "mean_signed": -0.0057885585830583786,
+     "shift_better_pairs": 6
+    }
+   },
+   "summary": "Max |delta| grows from 1.3e-4 nats (25K) to 7.6e-2 nats (100M); signed means stay within +-0.006 and ShiftAdamW is better in 47 of 84 pairs. The 100M max delta (0.076) is below the seed-to-seed spread of the same cell (0.095), so the difference is consistent with trajectory divergence from per-step rounding rather than a systematic bias. ShiftAdamW costs 3.0x to 5.5x more GPU time because it is emulated."
+  },
+  "gpu_seconds": {
+   "StandardTransformerLM_MuP_N25056": {
+    "mean_train_seconds_at_maxD": 6.4459502136645215,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "StandardTransformerLM_MuP_N100064": {
+    "mean_train_seconds_at_maxD": 12.825582026193539,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "StandardTransformerLM_MuP_N399988": {
+    "mean_train_seconds_at_maxD": 15.090749675563226,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "StandardTransformerLM_MuP_N1599984": {
+    "mean_train_seconds_at_maxD": 8.925060455532124,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "StandardTransformerLM_MuP_N6400112": {
+    "mean_train_seconds_at_maxD": 12.880626508810868,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "StandardTransformerLM_MuP_N24999072": {
+    "mean_train_seconds_at_maxD": 13.133870602119714,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "StandardTransformerLM_MuP_N100000064": {
+    "mean_train_seconds_at_maxD": 36.28240982705029,
+    "devices": [
+     "NVIDIA GeForce RTX 4090",
+     "NVIDIA RTX A6000"
+    ]
+   },
+   "LogMuP_PureEML_LM_N25056": {
+    "mean_train_seconds_at_maxD": 14.994564704596996,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_N100064": {
+    "mean_train_seconds_at_maxD": 24.163214233859133,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_N399988": {
+    "mean_train_seconds_at_maxD": 35.098372466706984,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_N1599984": {
+    "mean_train_seconds_at_maxD": 13.584345298974464,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_N6400112": {
+    "mean_train_seconds_at_maxD": 19.66313937554757,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_N24999072": {
+    "mean_train_seconds_at_maxD": 26.797308775324684,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_N100000064": {
+    "mean_train_seconds_at_maxD": 61.43041498528328,
+    "devices": [
+     "NVIDIA GeForce RTX 4090",
+     "NVIDIA RTX A6000"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N25056": {
+    "mean_train_seconds_at_maxD": 44.63484625052661,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N100064": {
+    "mean_train_seconds_at_maxD": 81.59431147823732,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N399988": {
+    "mean_train_seconds_at_maxD": 118.72024299794187,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N1599984": {
+    "mean_train_seconds_at_maxD": 74.89646191103384,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N6400112": {
+    "mean_train_seconds_at_maxD": 101.55334126017988,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N24999072": {
+    "mean_train_seconds_at_maxD": 125.40602632478112,
+    "devices": [
+     "NVIDIA L40S"
+    ]
+   },
+   "LogMuP_PureEML_LM_ShiftAdamW_N100000064": {
+    "mean_train_seconds_at_maxD": 251.13291313456526,
+    "devices": [
+     "NVIDIA GeForce RTX 4090",
+     "NVIDIA RTX A6000"
+    ]
+   }
+  },
+  "learning_rate_recipes": [
+   {
+    "width": 32,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 0.001953125,
+    "LogMuP_lr_after_warmup": 0.03125,
+    "LogMuP_over_StdMuP_hidden_lr": 16.0,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   },
+   {
+    "width": 60,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 0.0010416666666666667,
+    "LogMuP_lr_after_warmup": 0.03125,
+    "LogMuP_over_StdMuP_hidden_lr": 30.0,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   },
+   {
+    "width": 96,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 0.0006510416666666666,
+    "LogMuP_lr_after_warmup": 0.03125,
+    "LogMuP_over_StdMuP_hidden_lr": 48.0,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   },
+   {
+    "width": 200,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 0.0003125,
+    "LogMuP_lr_after_warmup": 0.015625,
+    "LogMuP_over_StdMuP_hidden_lr": 50.0,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   },
+   {
+    "width": 344,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 0.0001816860465116279,
+    "LogMuP_lr_after_warmup": 0.015625,
+    "LogMuP_over_StdMuP_hidden_lr": 86.0,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   },
+   {
+    "width": 544,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 0.00011488970588235294,
+    "LogMuP_lr_after_warmup": 0.0078125,
+    "LogMuP_over_StdMuP_hidden_lr": 68.0,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   },
+   {
+    "width": 740,
+    "StdMuP_lr_embedding": 0.001953125,
+    "StdMuP_lr_hidden": 8.445945945945946e-05,
+    "LogMuP_lr_after_warmup": 0.0078125,
+    "LogMuP_over_StdMuP_hidden_lr": 92.5,
+    "C1_StandardTransformerLM_lr": 0.0009765625
+   }
+  ]
+ },
+ "d_hardware_counter_honesty": {
+  "codex_terms_per_token_reproduced": true,
+  "lane_clock_equation": {
+   "grade": "VERIFIED (term arithmetic), CONDITIONAL on two unbuilt assumptions",
+   "per_rung": [
+    {
+     "rung": 0,
+     "N": 25056,
+     "calibration_clocks_per_token": 94024.0,
+     "codex_core_fwd_x2": 90304,
+     "aux_clocks_in_calibration": 3720.0,
+     "aux_lower_bound_fwd_plus_bwd": 3268.0,
+     "ratio_total": 1.0048305048518789
+    },
+    {
+     "rung": 1,
+     "N": 100064,
+     "calibration_clocks_per_token": 439440.0,
+     "codex_core_fwd_x2": 426960,
+     "aux_clocks_in_calibration": 12480.0,
+     "aux_lower_bound_fwd_plus_bwd": 11632.0,
+     "ratio_total": 1.0019334597986282
+    },
+    {
+     "rung": 2,
+     "N": 399988,
+     "calibration_clocks_per_token": 1745736.0,
+     "codex_core_fwd_x2": 1712832,
+     "aux_clocks_in_calibration": 32904.0,
+     "aux_lower_bound_fwd_plus_bwd": 30996.0,
+     "ratio_total": 1.0010941446060047
+    },
+    {
+     "rung": 3,
+     "N": 1599984,
+     "calibration_clocks_per_token": 6859264.0,
+     "codex_core_fwd_x2": 6788800,
+     "aux_clocks_in_calibration": 70464.0,
+     "aux_lower_bound_fwd_plus_bwd": 70144.0,
+     "ratio_total": 1.0000466544121078
+    },
+    {
+     "rung": 4,
+     "N": 6400112,
+     "calibration_clocks_per_token": 26951984.0,
+     "codex_core_fwd_x2": 26783840,
+     "aux_clocks_in_calibration": 168144.0,
+     "aux_lower_bound_fwd_plus_bwd": 171080.0,
+     "ratio_total": 0.9998910773988571
+    },
+    {
+     "rung": 5,
+     "N": 24999072,
+     "calibration_clocks_per_token": 103055168.0,
+     "codex_core_fwd_x2": 102663680,
+     "aux_clocks_in_calibration": 391488.0,
+     "aux_lower_bound_fwd_plus_bwd": 393120.0,
+     "ratio_total": 0.9999841640726279
+    },
+    {
+     "rung": 6,
+     "N": 100000064,
+     "calibration_clocks_per_token": 406780400.0,
+     "codex_core_fwd_x2": 405739040,
+     "aux_clocks_in_calibration": 1041360.0,
+     "aux_lower_bound_fwd_plus_bwd": 1005752.0,
+     "ratio_total": 1.0000875438375618
+    }
+   ],
+   "assumptions": [
+    "backward costs exactly one lane clock per forward core term (Codex: a cached-input reverse schedule 'could' do this; no RTL, no gradient scatter-accumulate cost)",
+    "one lane clock per auxiliary transcendental (squash = 3, softplus = 2, centering and softmax exps = 1)"
+   ]
+  },
+  "flags": [
+   {
+    "grade": "OVERCLAIM",
+    "item": "atomic_eml_gates = 12 * n_proj_weights * 2 * tokens",
+    "evidence": "One LogMuP_Sinh2 edge lowered with the repository EmlDag costs 123 atomic eml gates forward (fresh leaves, shared neg(x) excluded), vs 24 implied (12 per weight, 2 weights per edge). Projection-only undercount 5.125x; attention, centering, squash and softmax gates are not counted at all. The AWS_F2_VU47P_Atomic_B1_B2_318L cycle counts inherit this."
+   },
+   {
+    "grade": "OVERCLAIM",
+    "item": "docstring 'Exact Codex t4d-audited lane-clock and HBM2-byte equations from r2_codex_audit_logmup.json'",
+    "evidence": "Codex supplied forward terms per token and states 'No unique whole-step cycles, HBM bytes or joules follow from forward term counts'. The HBM byte equation is copied from the Signed4/B2 model (identical code in exact_fused_lse_lane_clocks_and_ops), and the backward = forward assumption is Codex's 'could', not an audited result."
+   },
+   {
+    "grade": "OVERCLAIM",
+    "item": "AWS_F2_VU47P_Fused_LSE_364L used for LogMuP",
+    "evidence": "Lane count (364), 250 MHz, 740 pJ/op and 2203 LUT/lane are from the Signed4 fused-LSE lane audit. Codex's standalone Mode-2 sinh lane synthesis has no timing, power or integrated-trainer result; its own CXXRTL witness saturates at z = 5 (exp 148 decoded as 128). Resource fit is plausible (1968 LUT, 1 RAMB36 + 3 RAMB18 per lane x 364 fits a VU47P) but the 250 MHz and pJ/op figures are borrowed."
+   },
+   {
+    "grade": "OVERCLAIM",
+    "item": "RunPod_CUDA_Measured 'measurement' joules",
+    "evidence": "joules = train_seconds * 0.65 * TDP: seconds are measured, energy is a TDP assumption. The record should be kind='counter-based model' for joules, or carry nvidia-smi energy readings."
+   },
+   {
+    "grade": "OVERCLAIM risk",
+    "item": "linear_cost_laws: LogMuP 4*N*D fused exp terms vs dense 6*N*D FLOPs",
+    "evidence": "Different units (one lane clock = one exp term at a modeled 740 pJ vs one FLOP). Compute-optimal budgets or exponent comparisons across these units are not commensurate; 4*N*D also omits attention (27% of core terms at 25K, 1.7% at 100M) and the auxiliary transcendentals."
+   },
+   {
+    "grade": "NOTE",
+    "item": "AdamW = 6 * N_total lane clocks per step and HBM traffic added serially at 128 B/clock",
+    "evidence": "Neither is grounded in a LogMuP-specific measurement; the serial HBM term is conservative, the AdamW term is unmeasured."
+   }
+  ],
+  "worked_example_100M": {
+   "run": "LogMuP_PureEML_LM, N=100000064, D=1048576, batch 16, context 128",
+   "total_lane_clocks": 426847364907008,
+   "hbm_bytes": 2885874221056,
+   "F2_fused_364L_cycles": 1195203488251,
+   "F2_fused_seconds_at_250MHz": 4780.813953004,
+   "F2_atomic_318L_cycles_as_calibrated": 7914855910516,
+   "F2_atomic_seconds_as_calibrated": 31659.423642064,
+   "F2_atomic_seconds_with_measured_123_gates_per_edge": 161866.599308928,
+   "measured_GPU_seconds_seed_mean": 61.43041498528328,
+   "note": "Projection-only correction; attention, centering, squash and softmax gates remain uncounted in the atomic model."
+  }
+ },
+ "verdict": [
+  "(a) VERIFIED: zero exact shared substrings of 64 (and 63) bytes between train, val and test; frames hash to the manifest; one identical corpus manifest in all 9 Campaign-I/II shard files; npz sha256 matches Codex provenance; one epoch, no window reuse.",
+  "(b) VERIFIED: exact Shape.total parity for StandardTransformerLM_MuP, LogMuP_PureEML_LM and LogMuP_PureEML_LM_ShiftAdamW on all 7 rungs and all 252 Campaign-II records. Lowering: seeds 0, 7, 31, 59 give |DAG - torch| <= 8.3e-15 (fp64) and <= 7e-17 (50-digit), only eml gates, zero poles. CONDITIONAL: the zero-pole property needs u + 32 > 0 in half_k and first operands of the anchored add below ~37; both fail on demonstrated witnesses, and the score precondition is reachable at every real head width (8 to 185) though not in the head-width-4 micro slice. The 'multiplications: 0' field is a hard-coded literal; the node census confirms it structurally.",
+  "(c) As recorded, LogMuP and LogMuP+ShiftAdamW beat StandardTransformerLM_MuP in every one of 84 seed pairs (48 of 48 at 1.6M to 100M; gaps 0.05 to 0.63 nats). NOT_ESTABLISHED as an architecture advantage: the MuP control is LR-starved, and the identical-code Campaign-I dense recipe beats LogMuP in 14 of 15 shared (N, D) cells from 100K to 25M (seed means), and at D = 1048576 (seed 7, CPU rerun) by 0.18 nats at 1.6M (2.053 vs 2.232) and 0.21 nats at 6.4M (2.013 vs 2.226). ShiftAdamW vs IEEE AdamW: statistical parity, |delta| <= 0.076 nats, inside the seed spread.",
+  "(d) Term counts are honest (calibration = 2 x Codex core + aux within 0.5%), conditional on an unbuilt backward schedule. Overclaims: atomic gates undercounted >= 5.1x, 'exact Codex-audited' provenance, borrowed Signed4 platform constants, TDP-derived joules labelled as measurement, and cross-unit cost laws."
+ ]
+}

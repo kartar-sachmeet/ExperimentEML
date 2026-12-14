@@ -1,0 +1,51 @@
+{
+  "audit": "Track B3-R2-CrossAudit (eml-neon-2 auditing & integrating t4h + t4n B3 Scaling Engine)",
+  "auditor_agent": "eml-neon-2",
+  "auditor_model_family": "gemini-neon",
+  "target_modules": [
+    "experiments/eml_lm_scaling/models.py",
+    "experiments/eml_lm_scaling/optimizer.py",
+    "experiments/eml_lm_scaling/corpus.py",
+    "experiments/eml_lm_scaling/fast_lse_kernel.py",
+    "scripts/runpod_b3_scaling_campaign.py"
+  ],
+  "bugs_caught_and_fixed": [
+    {
+      "id": "B3-FIX-1",
+      "severity": "CRITICAL",
+      "component": "scripts/runpod_b3_scaling_campaign.py",
+      "issue": "CLI entrypoint mismatch: ScalingPodSpec.remote_command() invoked nonexistent module experiments.eml_lm_scaling.train_b3_scaling instead of experiments.eml_lm_scaling.run_scaling_sweep, and shards were not aligned to ladder() rungs 0..6.",
+      "fix": "Wired ScalingPodSpec.remote_command() directly to python3 -m experiments.eml_lm_scaling.run_scaling_sweep with exact CLI flags (--output, --rungs, --budgets, --batch, --context, --val-tokens, --source, --device) sharding rungs (0,1,2,3), (4,), (5,), (6,) across 4 GPUs; updated collate_b3_results() to ingest run_scaling_sweep observations schemas; verified end-to-end local CPU execution."
+    },
+    {
+      "id": "B3-FIX-2",
+      "severity": "CRITICAL",
+      "component": "scripts/runpod_b3_scaling_campaign.py + experiments/eml_lm_scaling/corpus.py",
+      "issue": "RunPod tar upload was missing B1 ROM hex files (hardware/eml_training/b1_gpt_barrel_backward/{log,exp,bias1,bias2}.hex) needed by optimizer.py, and corpus.local_documents() called git ls-files which crashes on remote RunPod containers uploaded via tar without .git metadata.",
+      "fix": "Added all 4 B1 .hex ROM files plus README.md and TRUST_BOUNDARY.md to UPLOAD_WHITELIST, and added a deterministic sorted filesystem fallback in corpus.local_documents() when .git is absent."
+    },
+    {
+      "id": "B3-FIX-3",
+      "severity": "HIGH",
+      "component": "experiments/eml_lm_scaling/optimizer.py",
+      "issue": "HardwareOptimizerEmulation (ShiftAdamW) expanded B1 1024-entry ROMs into 32 MB of int32 LUTs (thrashing L2/L3 cache) and ran ~45 eager int64 PyTorch elementwise passes, taking 261.13 ms/step on 1,000,000 parameters on CPU.",
+      "fix": "Replaced 32 MB expanded LUTs with 4 KB L1-resident (base, slope) compact ROM tables on CPU and CUDA, and added an auto-compiled cached C99 OpenMP fused single-pass kernel on CPU (11.78 ms/step on 1,000,000 parameters, 22.2x speedup) with vectorized PyTorch fallback on CUDA. Verified 100% bit-for-bit equality against B1 oracle.py (384 words) and CXXRTL pin-replay bench (18 words)."
+    },
+    {
+      "id": "B3-FIX-4",
+      "severity": "HIGH",
+      "component": "experiments/eml_lm_scaling/models.py + fast_lse_kernel.py",
+      "issue": "Signed4 only dispatched to Flash-LSE on CUDA with no use_flash_lse toggle, eml_mix still materialized 5D (B, H, T_q, T_k, dh) broadcast tensors, and _signed4_fwd_triton_kernel contained 5 dead global memory tile loads before the inner BLOCK_I loop.",
+      "fix": "Wired Signed4(use_flash_lse=True) to dispatch to flash_signed4 on CUDA and whenever din*dout >= 4096, wired eml_mix to flash_tropical_content_score on CUDA or context >= 64, and removed the 5 dead tile loads from _signed4_fwd_triton_kernel."
+    }
+  ],
+  "benchmarks": {
+    "shift_adamw_1m_params_before_ms": 261.13,
+    "shift_adamw_1m_params_after_ms": 11.78,
+    "shift_adamw_speedup_x": 22.17,
+    "shift_adamw_b1_bit_exact_words_verified": true,
+    "flash_signed4_512x512x512_peak_memory_reduction_x": 682.67
+  },
+  "ready_for_runpod_launch": true,
+  "live_pods_launched": false
+}

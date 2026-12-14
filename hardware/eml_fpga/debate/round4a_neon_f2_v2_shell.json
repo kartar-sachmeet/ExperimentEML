@@ -1,0 +1,127 @@
+{
+  "round": "4A",
+  "agent_id": "neon-1",
+  "agent_terminal": "t4m",
+  "model_family": "gemini-neon",
+  "title": "3-SLR AWS F2 v2 Barrel-SIMD Champion AXI4-Lite Shell, Laguna SLL Slices (E5), Lossless Gate-0 Replay FIFO (E7), and Sign-Off Vivado 2025.2 Flow",
+  "owned_deliverables": [
+    "hardware/eml_fpga/aws_f2_v2/champion_cluster_slr.v",
+    "hardware/eml_fpga/aws_f2_v2/eml_f2_champion_axi_top.v",
+    "hardware/eml_fpga/aws_f2_v2/test_f2_v2_axi_cxxrtl.cc",
+    "hardware/eml_fpga/aws_f2_v2/build_vu47p_v2_vivado.tcl",
+    "hardware/eml_fpga/aws_f2_v2/f2_v2_xcup_stat.json",
+    "hardware/eml_fpga/aws_f2_v2/cxxrtl_f2_v2_report.json",
+    "tests/test_aws_f2_v2_shell.py",
+    "hardware/eml_fpga/debate/round4a_neon_f2_v2_shell.json"
+  ],
+  "round3_gaps_closed": {
+    "E1_program_rom_hold": "Host-loaded local per-SLR prog[0:18345] mapped with (* ram_style = \"ultra\", cascade_height = 1 *) in champion_cluster_slr.v, eliminating the 9 RAMB36 cascade hold violations (-0.022 ns WHS). Verified in yowasp-yosys xcup synthesis: 2 URAM288 per cluster (6 URAM288 across 3 SLRs).",
+    "E2_slotbank_uram_no_change": "Recoded slotbank Port A as NO_CHANGE (if (we) mem[addr] <= wd; else qa <= mem[addr];) with (* ram_style = \"ultra\" *) and registered hostout from a0/a1 for URAM OREG absorption. Verified in yowasp-yosys xcup synthesis: 2 URAM288 per lane (12 URAM288 across 6 lanes).",
+    "E5_cross_slr_isolation": "Replicated self-contained 16-context Barrel-SIMD Champion clusters (local pc/phase/prog/drain sequencer per SLR) with 2-stage registered Laguna SLL pipeline slices (fwd_s1/fwd_s2 and rev_s1/rev_s2, shreg_extract=no) on both forward and reverse cross-SLR buses. Zero combinational cross-SLR nets.",
+    "E7_lossless_gate0_replay_fifo": "Implemented 512x64 synchronous BRAM Replay FIFO (replay_fifo_bram_512x64 -> 1 RAMB36E2) in SLR1 with per-(cluster, ctx, lane) sticky fault mask ({underflow, overflow, gate0}) and first_fault_pc[14:0] capture, deterministic per-SLR drain arbitration, coherent latched REPLAY_PEEK_LO (0x3C) / REPLAY_PEEK_HI (0x40) stable until explicit REPLAY_POP (0x44), FIFO_FULL admission backpressure (replay_admission_stall), and sticky replay_overflow_err.",
+    "round3_axi_scope_gap": "Verified the actual 16-context Barrel-SIMD Champion datapath end-to-end behind AXI4-Lite BAR0 (0x00..0x54, capability ID 0x21) across 3 simulated SLRs on all 3 shared fixtures (jepa_dim4, transformer_s3, rtx_spheres5) plus single-ray fault isolation."
+  },
+  "bar0_register_map": {
+    "0x00": "CTRL ([0]=start, [1]=soft_rst, [2]=replay_fifo_clear, [3]=broadcast_prog)",
+    "0x04": "STATUS ([0]=busy, [1]=done_sticky, [2]=gate0_trap_sticky, [3]=ovf_unf_sticky, [4]=replay_nonempty, [5]=replay_full, [6]=replay_overflow_err, [7]=replay_admission_stall, [15:8]=N_LANES, [23:16]=N_CLUSTERS, [31:24]=0x21)",
+    "0x08": "CYCLE_COUNT_LO",
+    "0x0C": "CYCLE_COUNT_HI",
+    "0x10": "PROG_LEN [14:0]",
+    "0x14": "INSTR_LOAD_ADDR [14:0] (auto-inc on 0x1C)",
+    "0x18": "INSTR_LOAD_HI",
+    "0x1C": "INSTR_LOAD_LO [26:0] {dst[8:0], left[8:0], right[8:0]}",
+    "0x20": "SLOT_IO_LANE [7:0]",
+    "0x24": "SLOT_IO_ADDR [8:0] (auto-inc on 0x28)",
+    "0x28": "SLOT_IO_WDATA [31:0]",
+    "0x2C": "SLOT_IO_RDATA [31:0] (automatic 8-cycle SLL round-trip wait)",
+    "0x30": "SLOT_IO_CTX [3:0]",
+    "0x34": "SLOT_IO_CLUSTER [7:0]",
+    "0x38": "REPLAY_FIFO_COUNT ([9:0]=count, [30]=overflow_err, [31]=full)",
+    "0x3C": "REPLAY_PEEK_LO ({lane_id[7:0], fault_flags[2:0], 6'd0, first_fault_pc[14:0]})",
+    "0x40": "REPLAY_PEEK_HI ({epoch_id[15:0], cluster_id[7:0], ctx_id[7:0]})",
+    "0x44": "REPLAY_POP (write trigger to pop head & prefetch next)",
+    "0x48": "EPOCH_ID ([15:0]=RW epoch_id, [31:16]=RO batch_count)",
+    "0x4C": "REPLAY_FIFO_STATUS ([9:0]=count, [10]=empty, [11]=full, [12]=ovf_err, [13]=admission_stall, [14]=peek_valid, [31:16]=total_pushed)",
+    "0x50": "CLUSTER_BUSY_MASK",
+    "0x54": "CLUSTER_FAULT_MASK ([N_CLUSTERS-1:0]=faults, [31:16]=512 capacity)"
+  },
+  "measured_xcup_synthesis": {
+    "tool": "yowasp-yosys 0.71 (synth_xilinx -family xcup + abc -lut 6 + xilinx lut/ff/bram/uram techmap)",
+    "config": "N_CLUSTERS=3, N_LANES=2 (6 lanes x 16 contexts = 96 concurrent streams)",
+    "dsp48e2_count": 0,
+    "uram288_count": 18,
+    "uram288_breakdown": "12 URAM288 (6 lanes x 2 slotbanks) + 6 URAM288 (3 SLR clusters x 2 prog stores)",
+    "ramb36e2_count": 1,
+    "ramb36e2_breakdown": "1 RAMB36E2 (512x64 Replay FIFO BRAM)",
+    "ramb18e2_count": 42,
+    "total_cells": 36532,
+    "artifact": "hardware/eml_fpga/aws_f2_v2/f2_v2_xcup_stat.json"
+  },
+  "measured_cxxrtl_3slr_verification": {
+    "config": "eml_f2_champion_axi_top (N_CLUSTERS=3, N_LANES=2, N_CTX=16 -> 96 concurrent streams across 3 SLRs)",
+    "all_pass": true,
+    "jepa_dim4_96streams_3slr": {
+      "cycles": 31292,
+      "replay_fifo_count": 0,
+      "max_abs_err_hw": 2.231915e-06,
+      "pass": true
+    },
+    "transformer_s3_96streams_3slr": {
+      "cycles": 59004,
+      "replay_fifo_count": 0,
+      "max_abs_err_hw": 2.564474e-06,
+      "pass": true
+    },
+    "jepa_single_ray_isolation_1_of_96": {
+      "cycles": 31292,
+      "injected_bad_ray": {
+        "epoch_id": 103,
+        "cluster_id": 2,
+        "ctx_id": 11,
+        "lane_id": 1,
+        "fault_flags": 7,
+        "first_fault_pc": 0
+      },
+      "replay_fifo_count": 1,
+      "peek_coherent": true,
+      "untouched_95_rays_max_abs_err": 1.397635e-06,
+      "pass": true
+    },
+    "rtx_spheres5_96rays_hybrid_fp64_replay": {
+      "cycles": 293676,
+      "replay_fifo_count": 96,
+      "replayed_rays": 96,
+      "rtx_pc4988_exact_matches": 96,
+      "replay_overflow_err": 0,
+      "peek_coherent": true,
+      "max_abs_err_hw_before_replay": 2.794469e-06,
+      "max_abs_err_after_fp64_replay": 0.0,
+      "pass": true
+    },
+    "artifact": "hardware/eml_fpga/aws_f2_v2/cxxrtl_f2_v2_report.json"
+  },
+  "vivado_2025_2_signoff_flow": {
+    "script": "hardware/eml_fpga/aws_f2_v2/build_vu47p_v2_vivado.tcl",
+    "part": "xcvu47p-fsvh2892-2L-e",
+    "default_config": "N_CLUSTERS=3, N_LANES=4 (12 lanes x 16 contexts = 192 streams)",
+    "pblocks": ["pblock_slr0", "pblock_slr1", "pblock_slr2"],
+    "directives": [
+      "opt_design -directive Explore",
+      "place_design -directive ExtraTimingOpt",
+      "phys_opt_design -directive AggressiveExplore",
+      "route_design -directive AggressiveExplore",
+      "phys_opt_design -hold_fix"
+    ],
+    "hard_signoff_gates_exit_1": [
+      "DSP48E2 > 0",
+      "WNS < 0.0 ns (250.0 MHz target)",
+      "WHS < 0.0 ns || hold_failing_endpoints > 0"
+    ],
+    "saif_power_hook": "Optional SAIF_PATH arg triggers read_saif + report_power -saif"
+  },
+  "pytest_verification": {
+    "command": ".venv/bin/pytest -v tests/test_aws_f2_v2_shell.py",
+    "passed": 4,
+    "failed": 0
+  }
+}

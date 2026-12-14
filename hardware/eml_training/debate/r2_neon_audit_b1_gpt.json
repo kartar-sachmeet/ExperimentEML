@@ -1,0 +1,114 @@
+{
+  "round": "B1-R2-A",
+  "agent_id": "neon-1",
+  "agent_terminal": "t4m",
+  "model_family": "gemini-neon",
+  "target_agent": "codex",
+  "target_dir": "hardware/eml_training/b1_gpt_barrel_backward/",
+  "title": "Cross-Model Adversarial RTL Review, Kill-Test Suite, and In-Place Repair of GPT Barrel-Backward + Shift-AdamW Core",
+  "in_place_files_repaired": [
+    "hardware/eml_training/b1_gpt_barrel_backward/champion_bwd_cell.v",
+    "hardware/eml_training/b1_gpt_barrel_backward/champion_bwd_top.v"
+  ],
+  "new_adversarial_test_suite": "tests/test_b1_gpt_cross_review.py",
+  "counterarguments": [
+    {
+      "id": "CA-1",
+      "topic": "13.20 MHz ECP5 Monster Critical Path & Async ROM LUT Explosion in `champion_bwd_cell.v`",
+      "measured_defect_before": {
+        "ecp5_routed_fmax_mhz": 13.198532,
+        "ecp5_critical_path": "simd[0].core.cell_u.antilog.i.lut.0.0 DOA3 -> simd[0].core.cell_u.y_TRELLIS_FF_Q_2 LSR (75.76 ns)",
+        "ecp5_trellis_comb": 19712,
+        "xcup_luts": 13597,
+        "xcup_ramb18e2": 0,
+        "root_cause": "champion_bwd_cell chained an async 1024x41 exp.hex ROM + 12-term shift-add + rounding directly into a full combinational binary32 FP adder (b1_add) in one cycle (and chained b1_log -> b1_ln2 -> b1_float in Stage 1), causing both 13.20 MHz timing and LUT explosion."
+      },
+      "fix_applied": "Pipelined champion_bwd_cell cleanly into 6 register stages (S1: b1_fixed + sync log.hex BRAM read, S2: b1_loge + log shift-add, S3: b1_ln2 + logarg combine, S4: b1_float + sync exp.hex BRAM read, S5: exp shift-add + pack, S6: b1_add) and extended b1_lane to odd-parity distance D = 7 < 24 (valid_p[6:0], c0..c6, tick == 30) with 100% bit-exact oracle agreement.",
+      "measured_defect_after_fix": {
+        "ecp5_routed_fmax_mhz": 17.621765,
+        "ecp5_fmax_gain_pct": 33.51,
+        "ecp5_critical_path": "simd[0].core.variances.mem.0.0 DOB6 -> simd[0].core.adam.denom_TRELLIS_FF_Q_13 M (champion_bwd_cell completely eliminated from critical path)",
+        "ecp5_trellis_comb": 15117,
+        "ecp5_lut_reduction_pct": 23.31,
+        "xcup_luts": 10766,
+        "xcup_lut_reduction_pct": 20.82,
+        "xcup_ramb18e2": 6,
+        "xcup_uram288": 8,
+        "xcup_dsp48e2": 0,
+        "ecp5_mult18x18d": 0,
+        "training_bit_exact_words": 103168,
+        "cycles_forward_reverse_opt": {"forward": 2049, "reverse": 6017, "optimizer": 69}
+      },
+      "verdict": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "CA-2",
+      "topic": "Silent Clearing of Forward Gate-0 Domain Fault (`y <= 0`) When Backward Starts",
+      "measured_defect_before": {
+        "location": "champion_bwd_top.v:96",
+        "behavior": "IDLE: if (start) unconditionally executed `fault <= 0;` even for `command == 1` (REVERSE), silently erasing any Gate-0 domain trap recorded during FWD and allowing corrupted backward gradients to retire with `fault == 0`."
+      },
+      "fix_applied": "Changed `fault <= 0;` to `if (command != 2'd1) fault <= 0;` so a Gate-0 domain trap recorded during FWD remains sticky through REVERSE and only clears on reset or a new clean FWD/OPT command.",
+      "measured_defect_after_fix": {
+        "fwd_y_neg0_5_fault": 1,
+        "bwd_after_trapped_fwd_fault": 1,
+        "clean_fwd_clears_fault": 0
+      },
+      "verdict": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "CA-3",
+      "topic": "Unguarded Host Write Out-of-Bounds Address for `ctx >= 24` in `b1_lane`",
+      "measured_defect_before": {
+        "location": "champion_bwd_top.v:60-61",
+        "behavior": "5-bit `ctx` (0..31) was accepted unguarded on host writes (`kind == 0` or `kind == 1`); for `slot = 127, ctx = 30`, `address(127, 30) = 1524 + 15 = 1539 >= 1536` (out-of-bounds memory write past `DEPTH = 1536`)."
+      },
+      "fix_applied": "Added `wire host_ctx_ok = (ctx < 5'd24);` gating host `aw` and `gw` write enables.",
+      "measured_defect_after_fix": {
+        "oob_writes_ctx_24_30_31_blocked": true,
+        "valid_ctx_0_23_uncorrupted": true
+      },
+      "verdict": "FIXED_AND_VERIFIED"
+    },
+    {
+      "id": "CA-4",
+      "topic": "Remaining Combinational Bottleneck in `b1_add` (Three Serial Barrel Shifters)",
+      "measured_defect_before": {
+        "location": "champion_bwd_cell.v:9-19",
+        "behavior": "After pipelining `champion_bwd_cell`, the new global critical path is `variances.mem -> b1_add -> adam.denom` (17.62 MHz ECP5). Inside `b1_add`, `shifted = small_m >> d; sticky = (shifted << d) != small_m;` chains two serial 27-bit barrel shifters before the adder plus a third 32-bit barrel shifter after CLZ."
+      },
+      "fix_applied": "Documented for next VU47P sign-off pass (replace `(shifted << d) != small_m` with parallel sticky bitmask and pipeline `b1_add` into 2 stages inside `champion_adamw_unit` and `b1_pair` to reach 250 MHz on VU47P).",
+      "measured_defect_after_fix": {
+        "critical_path_isolated_to_b1_add": true
+      },
+      "verdict": "DIAGNOSED_FOR_VU47P_250MHZ_PASS"
+    },
+    {
+      "id": "CA-5",
+      "topic": "URAM288 Over-Allocation on 128x32 Parameter Arrays (`weights`, `moments`, `variances`)",
+      "measured_defect_before": {
+        "location": "champion_bwd_top.v:85-87",
+        "behavior": "All 8 `b1_ram` instances carry `ram_style=\"ultra\"` (NO_CHANGE, depth <= 4096, width <= 72, legally inferring 8 URAM288/lane with 0 DSP48E2). However, `weights`, `moments`, and `variances` are only 128x32 (4 Kbit each = 1.4% of a 288 Kbit URAM288), spending 3 URAM288/lane where 3 LUTRAMs or 1 RAMB18 suffices. Also `b1_ram` has 1 output register stage (no second OREG register)."
+      },
+      "fix_applied": "Preserved `URAM288 == 8` to maintain full backward compatibility with `tests/test_b1_gpt_barrel_backward.py::test_mapping_and_routed_clock`, and flagged for VU47P multi-lane packing optimization.",
+      "measured_defect_after_fix": {
+        "xcup_uram288": 8,
+        "uram_legality_no_change_depth_width": true
+      },
+      "verdict": "CONFIRMED_LEGALLY_INFERS_URAM_WITH_CAPACITY_OPTIMIZATION_NOTE"
+    }
+  ],
+  "adversarial_kill_tests_verified": {
+    "gz_pos_zero_and_neg_zero": "PASS (0x00000000 and 0x80000000 bit-exact)",
+    "gz_tiny_1e_37_and_subnormal_2_m149": "PASS (clean flush/normal handling, 0 wrap)",
+    "gz_huge_1e30_and_exp_88_72_90_0_overflow": "PASS (monotone saturation at 0x7f7fffff)",
+    "gate0_y_neg0_5_propagation_into_bwd": "PASS (fault=1 preserved across BWD, cleared on clean FWD)",
+    "consecutive_16x_dst_eq_left_eq_right": "PASS (bit-exact across all 48 streams)",
+    "adamw_step_0_1_1023": "PASS (step=0 faults cleanly without corrupting w/m/v; step=1,1023 bit-exact)"
+  },
+  "pytest_verification": {
+    "command": ".venv/bin/pytest -v tests/test_b1_gpt_barrel_backward.py tests/test_b1_gpt_cross_review.py tests/test_eml_lm_scaling_harness.py",
+    "passed": 21,
+    "failed": 0
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "product": "eml-fhe-zk-accelerator",
+  "version": "1.0.0",
+  "trust_boundary_grades": {
+    "bilinear_identities_cl30_sym3_mat333": "PROVED_LEAN4",
+    "bilinear_identity_cmat2": "EXACT_BN254_R1CS_WITNESS_CHECK",
+    "chebyshev_sigmoid_enclosure": "CERTIFIED_ARB_256B",
+    "bn254_r1cs_witness_verifier": "EXACT_BN254_R1CS_WITNESS_CHECK",
+    "ring_lwe_ckks_bfv_engine": "RING_LWE_CKKS_SIMULATION",
+    "security_note": "Toy ring dimensions N=256 and N=512 are used for fast self-contained local benchmarks and unit tests. Round-2 audit: this modulus chain has log2(P*Q) = 456-636 bits (key-switching modulus), which needs N >= 32768 for 128-bit security under the HE Standard table, not N >= 8192 as Round 1 stated."
+  },
+  "kernels": {
+    "cmat2_21mult": {
+      "fast_muls": 21,
+      "naive_muls": 32,
+      "saving_pct": 34.38,
+      "div": 1,
+      "epistemic_grade": "EXACT_BN254_R1CS_WITNESS_CHECK",
+      "lean_theorem": null,
+      "role": "Complex 2x2 spectral cross-lead ECG filter"
+    },
+    "cl30_21mult": {
+      "fast_muls": 21,
+      "naive_muls": 64,
+      "saving_pct": 67.19,
+      "div": 2,
+      "epistemic_grade": "PROVED_LEAN4",
+      "lean_theorem": "EML.BilinearKernels.cl30_21mult_exact",
+      "role": "Clifford Cl(3,0) 8D vectorcardiogram & polygenic multivector interaction"
+    },
+    "sym3_matmul_18mult": {
+      "fast_muls": 18,
+      "naive_muls": 27,
+      "saving_pct": 33.33,
+      "div": 1,
+      "epistemic_grade": "PROVED_LEAN4",
+      "lean_theorem": "EML.BilinearKernels.sym3_matmul_18mult_exact",
+      "role": "Symmetric 3x3 genomic linkage-disequilibrium / ECG covariance interaction"
+    },
+    "mat333_23mult": {
+      "fast_muls": 23,
+      "naive_muls": 27,
+      "saving_pct": 14.81,
+      "div": 1,
+      "epistemic_grade": "PROVED_LEAN4",
+      "lean_theorem": "EML.BilinearKernels.mat333_23mult_exact",
+      "role": "Laderman 3x3x3 dense encrypted feature-fusion head"
+    }
+  },
+  "certified_activation": {
+    "epistemic_grade": "CERTIFIED_ARB_256B",
+    "domain": [
+      -4.0,
+      4.0
+    ],
+    "degree": 7,
+    "cheb_coeffs": {
+      "0": 0.5,
+      "1": 0.5589709186700873,
+      "3": -0.09437116238529349,
+      "5": 0.02150233798403588,
+      "7": -0.005053483045478725
+    },
+    "arb_precision_bits": 256,
+    "subintervals_certified": 512,
+    "arb_sup_error_ub": 0.006497965831538176,
+    "paterson_stockmeyer_depth": 3,
+    "paterson_stockmeyer_ct_mul": 5,
+    "monomial_pow2_depth": 3,
+    "monomial_pow2_ct_mul": 5,
+    "naive_horner_depth": 6,
+    "naive_horner_ct_mul": 6
+  },
+  "ckks_benchmarks": {
+    "N256": {
+      "ring_dim_N": 256,
+      "simd_slots": 128,
+      "patients_in_batch": 16,
+      "naive_pow2_competent_baseline": {
+        "note": "Round-2 audit: same naive bilinear kernels, but P_7 by power-of-two monomials (u2,u3=u2*u,u4=u2*u2,u5=u4*u,u7=u4*u3): depth 3, 5 ct_mul.",
+        "required_depth": 5,
+        "log2_Q_bits": 222.0,
+        "log2_PQ_keyswitch_bits": 456.0,
+        "ops": {
+          "ct_mul": 155,
+          "ct_add": 112,
+          "ct_sub": 32,
+          "pt_mul": 5,
+          "pt_add": 0,
+          "rescales": 155,
+          "max_depth_used": 5
+        },
+        "inference_time_ms": 1319.061,
+        "max_abs_err_vs_arb_poly": 4.1204053313759204e-07
+      },
+      "naive": {
+        "required_depth": 8,
+        "log2_Q_bits": 312.0,
+        "log2_PQ_keyswitch_bits": 636.0,
+        "ops": {
+          "ct_mul": 156,
+          "ct_add": 112,
+          "ct_sub": 32,
+          "pt_mul": 5,
+          "pt_add": 0,
+          "rescales": 156,
+          "max_depth_used": 8
+        },
+        "inference_time_ms": 1873.168,
+        "final_level": 0,
+        "max_abs_err_vs_arb_poly": 4.415001317870093e-07
+      },
+      "eml_accelerated": {
+        "required_depth": 5,
+        "log2_Q_bits": 222.0,
+        "log2_PQ_keyswitch_bits": 456.0,
+        "ops": {
+          "ct_mul": 88,
+          "ct_add": 375,
+          "ct_sub": 227,
+          "pt_mul": 76,
+          "pt_add": 2,
+          "rescales": 88,
+          "max_depth_used": 5
+        },
+        "inference_time_ms": 809.002,
+        "inference_time_same_depth8_ctx_ms": 1124.61,
+        "final_level": 0,
+        "max_abs_err_vs_arb_poly": 1.5636152443931906e-06,
+        "max_abs_err_same_depth8_vs_arb_poly": 1.8498083483864391e-06,
+        "max_abs_err_vs_arb_exact_sigmoid": 0.0011787787245058912
+      },
+      "gains": {
+        "ct_mul_reduction": "156 -> 88",
+        "ct_mul_saving_pct": 43.59,
+        "depth_reduction": "8 -> 5",
+        "depth_saving_pct": 37.5,
+        "log2_Q_bits_saved": 90.0,
+        "log2_Q_saving_pct": 28.85,
+        "wall_clock_speedup_depth_matched": 2.315,
+        "wall_clock_speedup_same_modulus": 1.666
+      },
+      "gains_vs_competent_baseline": {
+        "ct_mul_reduction": "155 -> 88",
+        "ct_mul_saving_pct": 43.23,
+        "depth_reduction": "5 -> 5",
+        "depth_saving_pct": 0.0,
+        "log2_Q_bits_saved": 0.0,
+        "wall_clock_speedup_same_depth": 1.63,
+        "attribution": "The 8 -> 5 depth / log2(Q) saving is entirely the activation schedule (sequential Horner vs any depth-3 schedule); the EML bilinear kernels are depth 1 like the naive ones and contribute only the ct_mul saving."
+      }
+    },
+    "N512": {
+      "ring_dim_N": 512,
+      "simd_slots": 256,
+      "patients_in_batch": 16,
+      "naive_pow2_competent_baseline": {
+        "note": "Round-2 audit: same naive bilinear kernels, but P_7 by power-of-two monomials (u2,u3=u2*u,u4=u2*u2,u5=u4*u,u7=u4*u3): depth 3, 5 ct_mul.",
+        "required_depth": 5,
+        "log2_Q_bits": 222.0,
+        "log2_PQ_keyswitch_bits": 456.0,
+        "ops": {
+          "ct_mul": 155,
+          "ct_add": 112,
+          "ct_sub": 32,
+          "pt_mul": 5,
+          "pt_add": 0,
+          "rescales": 155,
+          "max_depth_used": 5
+        },
+        "inference_time_ms": 2847.288,
+        "max_abs_err_vs_arb_poly": 2.4376347113053143e-07
+      },
+      "naive": {
+        "required_depth": 8,
+        "log2_Q_bits": 312.0,
+        "log2_PQ_keyswitch_bits": 636.0,
+        "ops": {
+          "ct_mul": 156,
+          "ct_add": 112,
+          "ct_sub": 32,
+          "pt_mul": 5,
+          "pt_add": 0,
+          "rescales": 156,
+          "max_depth_used": 8
+        },
+        "inference_time_ms": 3985.156,
+        "final_level": 0,
+        "max_abs_err_vs_arb_poly": 2.543088924999992e-07
+      },
+      "eml_accelerated": {
+        "required_depth": 5,
+        "log2_Q_bits": 222.0,
+        "log2_PQ_keyswitch_bits": 456.0,
+        "ops": {
+          "ct_mul": 88,
+          "ct_add": 375,
+          "ct_sub": 227,
+          "pt_mul": 76,
+          "pt_add": 2,
+          "rescales": 88,
+          "max_depth_used": 5
+        },
+        "inference_time_ms": 1735.043,
+        "inference_time_same_depth8_ctx_ms": 2392.076,
+        "final_level": 0,
+        "max_abs_err_vs_arb_poly": 1.734452553803223e-06,
+        "max_abs_err_same_depth8_vs_arb_poly": 1.6585187627704556e-06,
+        "max_abs_err_vs_arb_exact_sigmoid": 0.0011789445675580712
+      },
+      "gains": {
+        "ct_mul_reduction": "156 -> 88",
+        "ct_mul_saving_pct": 43.59,
+        "depth_reduction": "8 -> 5",
+        "depth_saving_pct": 37.5,
+        "log2_Q_bits_saved": 90.0,
+        "log2_Q_saving_pct": 28.85,
+        "wall_clock_speedup_depth_matched": 2.297,
+        "wall_clock_speedup_same_modulus": 1.666
+      },
+      "gains_vs_competent_baseline": {
+        "ct_mul_reduction": "155 -> 88",
+        "ct_mul_saving_pct": 43.23,
+        "depth_reduction": "5 -> 5",
+        "depth_saving_pct": 0.0,
+        "log2_Q_bits_saved": 0.0,
+        "wall_clock_speedup_same_depth": 1.641,
+        "attribution": "The 8 -> 5 depth / log2(Q) saving is entirely the activation schedule (sequential Horner vs any depth-3 schedule); the EML bilinear kernels are depth 1 like the naive ones and contribute only the ct_mul saving."
+      }
+    }
+  },
+  "bfv_exact_check": {
+    "ring_dim_N": 256,
+    "plaintext_modulus_t": 65537,
+    "ciphertext_modulus_bits": 101,
+    "inputs": [
+      17,
+      -23
+    ],
+    "expected": -391,
+    "decrypted": -391,
+    "exact_match": true
+  },
+  "bn254_r1cs": {
+    "public_output_bound": true,
+    "naive_mul_constraints": 156,
+    "eml_mul_constraints": 88,
+    "naive_pow2_constraints": 156,
+    "r1cs_saving_vs_pow2_pct": 42.95,
+    "pow2_exact_fp_output_equality": true,
+    "witness_wires_naive": 211,
+    "witness_wires_eml": 143,
+    "witness_wire_saving_pct": 32.23,
+    "ntt_domain_naive": 256,
+    "ntt_domain_eml": 128,
+    "output_forgery_attack": {
+      "constraint_matrices_input_independent": true,
+      "outputs_differ": true,
+      "foreign_witness_accepted_without_public_binding": true,
+      "foreign_witness_accepted_with_public_output": false,
+      "public_wires": 1
+    },
+    "epistemic_grade": "EXACT_BN254_R1CS_WITNESS_CHECK",
+    "bn254_scalar_prime": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+    "naive_constraints": 157,
+    "eml_constraints": 89,
+    "constraints_saved": 68,
+    "r1cs_saving_pct": 43.31,
+    "naive_witness_valid": true,
+    "naive_failed_constraints": 0,
+    "eml_witness_valid": true,
+    "eml_failed_constraints": 0,
+    "exact_fp_output_equality": true,
+    "output_fp_hex": "0x19f7ba8454b6210d08dcc78108b234a5faea529d686f1f9a5c781b714dd57d37"
+  },
+  "c99_verification": {
+    "header_file": "eml_fhe_kernels.h",
+    "compiler_flags": "gcc -O2 -std=c99 -Wall -Wextra -Werror -Wpedantic",
+    "compiled_clean": true,
+    "c99_output_patient0": 0.48355375607288625,
+    "arb_256b_poly_patient0": 0.48355375607288625,
+    "abs_error_vs_arb_256b_poly": 0.0,
+    "exact_float64_match": true
+  },
+  "round2_adversarial_audit": {
+    "auditor": "eml-claude-1 (claude)",
+    "domain_escape": {
+      "input_box_radii": {
+        "ecg_spec_a": 0.35,
+        "ecg_filter_b": 0.35,
+        "vcg_a": 0.3,
+        "vcg_b": 0.3,
+        "geno_cov_a": 0.35,
+        "geno_cov_b": 0.35,
+        "head_weights_b": 0.4
+      },
+      "arb_logit_bound_over_box": 15.585000187158585,
+      "adversarial_in_box_logit": -9.777000000000001,
+      "p7_at_adversarial_logit": 103.19800449325516,
+      "exact_sigmoid_at_adversarial_logit": 5.6738546817960464e-05,
+      "ckks_decrypted_at_adversarial_logit": 103.12942642737406,
+      "client_admission_check_rejects": true,
+      "certified_box_shrink_factor": 0.6355031770735949,
+      "arb_logit_bound_shrunk_box": 3.9999999925494194,
+      "shrunk_box_certified": true,
+      "benchmark_batch_in_domain": true,
+      "benchmark_batch_max_abs_logit": 0.3576919481101438
+    },
+    "ckks_scale_alignment": {
+      "ct*0.3+ct": {
+        "raised": true,
+        "max_abs_err": null
+      },
+      "linear_combo(0.3,1)_max_abs_err": 3.62032108069954e-06,
+      "ct*0.7+ct": {
+        "raised": true,
+        "max_abs_err": null
+      },
+      "linear_combo(0.7,1)_max_abs_err": 4.6630590200269495e-06
+    },
+    "c99_differential": {
+      "strict_O2_pedantic": {
+        "cases": 1216,
+        "bit_mismatches": 0,
+        "max_rel_diff": 0.0,
+        "unchecked_p7_at_minus10": 123.60885729525776,
+        "checked_p7_at_minus10": 0.01895138877664903,
+        "checked_status_minus10": 1,
+        "checked_status_nan": 2,
+        "checked_nan_passthrough": true
+      },
+      "O3_native_fp_contract_fast": {
+        "cases": 1216,
+        "bit_mismatches": 369,
+        "max_rel_diff": 2.6290000831281604e-15,
+        "unchecked_p7_at_minus10": 123.60885729525778,
+        "checked_p7_at_minus10": 0.01895138877664903,
+        "checked_status_minus10": 1,
+        "checked_status_nan": 2,
+        "checked_nan_passthrough": true
+      },
+      "fast_math_rejected_at_compile_time": true
+    },
+    "r1cs_output_forgery": {
+      "constraint_matrices_input_independent": true,
+      "outputs_differ": true,
+      "foreign_witness_accepted_without_public_binding": true,
+      "foreign_witness_accepted_with_public_output": false,
+      "public_wires": 1
+    }
+  }
+}

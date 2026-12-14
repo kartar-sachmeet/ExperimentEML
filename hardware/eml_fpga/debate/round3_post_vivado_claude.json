@@ -1,0 +1,827 @@
+{
+ "round": 3,
+ "agent": "claude-opus",
+ "agent_terminal": "t4k",
+ "model_family": "claude",
+ "title": "Post-Vivado 2025.2 xcvu47p-fsvh2892-2L-e adjudication and AFI spec",
+ "epistemic_grades": {
+  "MEASURED_VENDOR_VIVADO_POSTROUTE": "timing, utilization and hierarchy numbers read from the 12 .rpt files",
+  "VIVADO_VECTORLESS_POWER_ESTIMATE": "report_power, Medium confidence, not metered",
+  "ANALYTICAL_HARDWARE_MODEL": "whole-die tiling, URAM remapping, 250 MHz after RTL edits, trap-free core"
+ },
+ "preread": {
+  "files": [
+   "experiments/aws_f2_collated_report.json",
+   "experiments/aws_f2_results/xsim_axi_jepa_verification.json",
+   "experiments/aws_f2_results/axi_neon_n16/vu47p_timing_summary.rpt",
+   "experiments/aws_f2_results/axi_neon_n16/vu47p_utilization.rpt",
+   "experiments/aws_f2_results/axi_neon_n16/vu47p_power.rpt",
+   "experiments/aws_f2_results/champion_n4/vu47p_timing_summary.rpt",
+   "experiments/aws_f2_results/champion_n4/vu47p_utilization.rpt",
+   "experiments/aws_f2_results/champion_n4/vu47p_power.rpt",
+   "experiments/aws_f2_results/champion_n16/vu47p_timing_summary.rpt",
+   "experiments/aws_f2_results/champion_n16/vu47p_utilization.rpt",
+   "experiments/aws_f2_results/champion_n16/vu47p_power.rpt",
+   "experiments/aws_f2_results/claude_lns_1c/vu47p_timing_summary.rpt",
+   "experiments/aws_f2_results/claude_lns_1c/vu47p_utilization.rpt",
+   "experiments/aws_f2_results/claude_lns_1c/vu47p_power.rpt",
+   "hardware/eml_fpga/debate/round2_claude_audit_and_scalability.json",
+   "hardware/eml_fpga/debate/round2_gpt_champion_and_audit.json",
+   "hardware/eml_fpga/aws_f2/build_vu47p_vivado.tcl",
+   "hardware/eml_fpga/ensemble_champion/top.v",
+   "hardware/eml_fpga/ensemble_champion/cell.v",
+   "hardware/eml_fpga/aws_f2/eml_f2_axi_wrapper.v",
+   "hardware/eml_fpga/debate/round3_post_vivado_neon.json"
+  ],
+  "build_conditions_read_from_tcl": {
+   "synth": "synth_design -mode out_of_context -directive PerformanceOptimized -max_dsp 0",
+   "clock": "create_clock 4.000 ns + set_clock_uncertainty 0.150 (report total 0.185 ns)",
+   "placement": "every cell in pblock SLR0:SLR0 -- no build has used SLR1/SLR2 or crossed an SLL",
+   "flow": "opt_design, place_design, phys_opt_design, route_design with default directives; one run per design, no seed/directive sweep",
+   "no_aws_shell": "OOC top-level only; no cl_ports, no PCIe/HBM, no shell floorplan"
+  }
+ },
+ "part1_hypotheses_vs_vivado": {
+  "dsp48e2_zero": {
+   "axi_neon_n16": 0,
+   "champion_n4": 0,
+   "champion_n16": 0,
+   "claude_lns_1c": 0
+  },
+  "dsp48e2_verdict": "CONFIRMED 0 DSP48E2 in all 4 routed netlists (the tcl also aborts on any DSP). Note: the champion's interpolate() is a 13x22-bit shift-add multiplier built from LUT+CARRY8; 'no DSP' is not 'no multiplication'.",
+  "timing_signoff": {
+   "axi_neon_n16": {
+    "WNS": -2.267,
+    "TNS": -3356.822,
+    "setup_fail": 4601,
+    "endpoints": 11573,
+    "WHS": 0.019,
+    "THS": 0.0,
+    "hold_fail": 0,
+    "fmax_from_WNS": 159.566,
+    "critical_path": "u_core/GEN_LANE[14].u_cell/log2_word_s1_reg/CLKARDCLK -> u_core/GEN_LANE[14].u_cell/ln_b_q23_s2_reg[31]/D",
+    "data_path": "6.051ns  (logic 3.064ns (50.637%)  route 2.987ns (49.363%))",
+    "logic_levels": "22  (CARRY8=8 LUT2=1 LUT3=4 LUT4=2 LUT5=3 LUT6=4)",
+    "uncertainty": "0.185ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU"
+   },
+   "champion_n4": {
+    "WNS": 0.118,
+    "TNS": 0.0,
+    "setup_fail": 0,
+    "endpoints": 6801,
+    "WHS": -0.022,
+    "THS": -0.166,
+    "hold_fail": 9,
+    "fmax_from_WNS": 257.599,
+    "critical_path": "lanes[3].math/er1_reg[12]__0/C -> lanes[3].math/xm_reg[31]/D",
+    "data_path": "3.713ns  (logic 1.531ns (41.230%)  route 2.182ns (58.770%))",
+    "logic_levels": "16  (CARRY8=7 LUT2=1 LUT3=1 LUT5=3 LUT6=4)",
+    "uncertainty": "0.185ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU"
+   },
+   "champion_n16": {
+    "WNS": -0.202,
+    "TNS": -8.714,
+    "setup_fail": 160,
+    "endpoints": 25982,
+    "WHS": -0.022,
+    "THS": -0.166,
+    "hold_fail": 9,
+    "fmax_from_WNS": 237.982,
+    "critical_path": "lanes[11].math/er1_reg[12]__0/C -> lanes[11].math/xm_reg[31]/D",
+    "data_path": "4.033ns  (logic 1.666ns (41.309%)  route 2.367ns (58.691%))",
+    "logic_levels": "17  (CARRY8=7 LUT2=2 LUT3=1 LUT5=3 LUT6=4)",
+    "uncertainty": "0.185ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU"
+   },
+   "claude_lns_1c": {
+    "WNS": 0.749,
+    "TNS": 0.0,
+    "setup_fail": 0,
+    "endpoints": 7704,
+    "WHS": 0.015,
+    "THS": 0.0,
+    "hold_fail": 0,
+    "fmax_from_WNS": 307.598,
+    "critical_path": "core/d23_reg[17]/C -> core/u_phip/g_bank[0].u_bank/dout_reg_0/ADDRARDADDR[11]",
+    "data_path": "2.781ns  (logic 0.076ns (2.733%)  route 2.705ns (97.267%))",
+    "logic_levels": "0",
+    "uncertainty": "0.185ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE + UU"
+   }
+  },
+  "timing_correction_hold": {
+   "finding": "champion_n4 and champion_n16 both FAIL hold after route: WHS -0.022 ns, THS -0.166 ns, 9 endpoints, all prog_reg_bram_12 -> prog_reg_bram_13/CASDIN* (the shared 18346x27 program ROM's dedicated BRAM cascade, fast corner).",
+   "endpoints_n16": [
+    [
+     "prog_reg_bram_13/CASDINB[1]",
+     -0.022
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[2]",
+     -0.021
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[4]",
+     -0.021
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[6]",
+     -0.02
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[3]",
+     -0.018
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[0]",
+     -0.017
+    ],
+    [
+     "prog_reg_bram_13/CASDINPB[0]",
+     -0.017
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[5]",
+     -0.016
+    ],
+    [
+     "prog_reg_bram_13/CASDINB[7]",
+     -0.014
+    ]
+   ],
+   "consequence": "champion_n4 meets SETUP at 250 MHz (WNS +0.118 ns) but is NOT timing-clean; 'meets AWS F2 250 MHz Recipe A0' is false as a sign-off statement until the cascade hold is fixed. claude_lns_1c (WHS +0.015) and axi_neon_n16 (WHS +0.019) have no hold failures."
+  },
+  "critical_path_anatomy": {
+   "champion": "er1 -> xm is the exp-side interpolate(): 13 conditional adds of word[21:0]<<i in one cycle. 4.033ns  (logic 1.666ns (41.309%)  route 2.367ns (58.691%)); 17  (CARRY8=7 LUT2=2 LUT3=1 LUT5=3 LUT6=4); er1 bit fanout 45. All 160 failing setup endpoints of n16 sit on xm/logmant (both interpolate() instances); n4 has the same path with +0.118 ns.",
+   "neon": "BRAM CLKARDCLK start (no output register) -> 10-term CSD ln2 tree -> ln_b_q23_s2: 6.051ns  (logic 3.064ns (50.637%)  route 2.987ns (49.363%)); 22  (CARRY8=8 LUT2=1 LUT3=4 LUT4=2 LUT5=3 LUT6=4); 4601 failing endpoints, TNS -3356.8 ns.",
+   "claude_lns": "d23_reg -> BRAM ADDRARDADDR: 2.781ns  (logic 0.076ns (2.733%)  route 2.705ns (97.267%)), 0 logic levels -- pure routing to the BRAM address pin, +0.749 ns slack."
+  },
+  "lut_packing": {
+   "champion_marginal_LUT_per_lane_fit_n4_n16": 1673.9,
+   "champion_fixed_LUT": 303.3,
+   "champion_n16_average": 1692.88,
+   "neon_n16_average": 1686.69,
+   "yosys_xcup_champion_m8": 3844.0,
+   "ratio_yosys_over_vivado": {
+    "marginal": 2.296,
+    "average": 2.271
+   },
+   "per_lane_hierarchy_n16": "eml_math 1603-1628 LUT, 4 RAMB36 + 6 RAMB18, 835-839 FF each (utilization.rpt -hierarchical)",
+   "verdict": "CONFIRMED 2.27x (average) / 2.30x (marginal). Cause not isolated: Yosys counts every LUT cell, Vivado counts physical LUT sites (LUT6_2 dual-output packing) and runs its own optimisation; nobody has run Yosys and Vivado on the same netlist with the same counting rule. Use the Vivado figure from now on."
+  },
+  "power": {
+   "per_build": {
+    "axi_neon_n16": {
+     "total_W": 4.193,
+     "dynamic_W": 0.901,
+     "static_W": 3.292,
+     "junction_C": 26.8,
+     "confidence": "Medium",
+     "internal_nodes": "User specified less than 25% of internal nodes",
+     "ambient_C": 25.0,
+     "design_state": "routed"
+    },
+    "champion_n4": {
+     "total_W": 4.046,
+     "dynamic_W": 0.757,
+     "static_W": 3.289,
+     "junction_C": 26.7,
+     "confidence": "Medium",
+     "internal_nodes": "User specified less than 25% of internal nodes",
+     "ambient_C": 25.0,
+     "design_state": "routed"
+    },
+    "champion_n16": {
+     "total_W": 6.299,
+     "dynamic_W": 2.961,
+     "static_W": 3.338,
+     "junction_C": 27.7,
+     "confidence": "Medium",
+     "internal_nodes": "User specified less than 25% of internal nodes",
+     "ambient_C": 25.0,
+     "design_state": "routed"
+    },
+    "claude_lns_1c": {
+     "total_W": 3.712,
+     "dynamic_W": 0.431,
+     "static_W": 3.282,
+     "junction_C": 26.6,
+     "confidence": "Medium",
+     "internal_nodes": "User specified less than 25% of internal nodes",
+     "ambient_C": 25.0,
+     "design_state": "routed"
+    }
+   },
+   "champion_dynamic_fit": {
+    "W_per_lane": 0.1837,
+    "fixed_W": 0.022
+   },
+   "what_the_number_is": "report_power on a routed OOC netlist: clock and I/O activity user-set, internal-node activity vectorless (Vivado: 'User specified less than 25% of internal nodes', Confidence Medium). No SAIF from xsim/CXXRTL was applied.",
+   "what_it_is_not": [
+    "not metered: no board, no wall-plug, no AWS FPGA power telemetry",
+    "static 3.29-3.34 W is at Tj 26.6-27.7 C (25 C ambient, theta-JA 0.4 C/W); leakage on a loaded card at Tj 60-85 C is several times higher and is not in any report",
+    "no shell, PCIe, HBM2 or DDR power",
+    "the barrel issues every cycle (CPI 1.00 measured in CXXRTL), so real internal toggle can exceed the vectorless default; the sign of the error is unknown until a SAIF is annotated"
+   ],
+   "claude_lns_note": "my core's 0.431 W dynamic for 0.54-0.79 EML/cycle is 2.3-3.4x the champion's energy per EML at equal clock -- it is not the scaling design"
+  },
+  "xsim_axi_verification": {
+   "status": "PASS as a functional AXI4-Lite handshake test of the NEON wrapper (done=1, gate0=0, 4488 cycles = CXXRTL cycles)",
+   "xsim_out_decoded": [
+    0.910369515,
+    0.043318748,
+    0.417088985,
+    -0.183062792,
+    0.418372393,
+    -0.121132135
+   ],
+   "cxxrtl_out_printed_6_sig_digits": [
+    0.91037,
+    0.0433187,
+    0.417089,
+    -0.183063,
+    0.418372,
+    -0.121132
+   ],
+   "xsim_vs_cxxrtl": "agree to every printed digit (max diff 4.8e-7 = print rounding); bit-equality is NOT shown because axi_cxxrtl_jepa_report.json stores 6-digit decimals, not hex -- Neon's 'matches_cxxrtl_bit_for_bit: true' is not supported by the files",
+   "xsim_vs_fp64_golden_out0": {
+    "ulp_fp32": 866,
+    "abs_err": 5.16176e-05,
+    "note": "866 binary32 ULP below golden, inside CXXRTL's own 7.63e-5 max_abs_err; consistent with the 256-ULP CSD-3 table error found in round-2 CA-3"
+   },
+   "scope_gap": "the verified wrapper instantiates eml_neon_simd_cluster. ARCH_ENSEMBLE_BARREL_SIMD_EML has never been simulated behind AXI, and no AXI design has been simulated on rtx_spheres5."
+  },
+  "memory_mapping": {
+   "as_routed_champion_eqRAMB18": {
+    "per_lane": 30.0,
+    "fixed": 28.0,
+    "check_n4": 148.0,
+    "check_n16": 508.0
+   },
+   "breakdown": "per lane: 2 slotbanks x 4 RAMB36 (2688x32, 1 R/W + 1 R port) = 16 eq; eml_math 4 RAMB36 (logtab/exptab 1024x53) + 6 RAMB18 = 14 eq. Fixed: program ROM 14 RAMB36 = 28 eq. URAM288 used: 0 of 960.",
+   "why_not_uram": "no (* ram_style = \"ultra\" *), and slotbank port A is coded read-first (qa <= mem[addr] in the write cycle). URAM288 ports are NO_CHANGE; the RTL must be recoded before the attribute can be honoured."
+  },
+  "whole_die_vu47p": {
+   "assumptions": {
+    "LUT_per_SLR": 434560,
+    "eqRAMB18_per_SLR": 1344,
+    "URAM288_per_SLR": 320,
+    "shell": "15% of SLR0 and SLR1 kept out (round-2 assumption; AWS shell floorplan not read)",
+    "fill": {
+     "LUT": 0.7,
+     "E18": 0.9,
+     "URAM": 0.9
+    },
+    "rtx_gates_per_cycle_per_lane": 0.999939,
+    "power": "Vivado vectorless: 3.338 W static + 0.022 W + 0.1837 W/lane x (MHz/250); core only",
+    "f2_6xlarge_usd_hr": 1.815,
+    "correction": "round-2 used 434,667 LUT/SLR; the Vivado report gives 1,303,680 / 3 = 434,560"
+   },
+   "cases": {
+    "A_as_routed_RAMB36_only": {
+     "grade": "MEASURED per-lane resources (Vivado n4/n16 fit), ANALYTICAL die tiling",
+     "per_lane": {
+      "LUT": 1673.9,
+      "eq_RAMB18": 30.0,
+      "URAM288": 0
+     },
+     "note": "slotbank 2 banks x 4 RAMB36 = 16 eq-RAMB18 + math ROMs 4 RAMB36 + 6 RAMB18 = 14 -> 30/lane; shared program ROM 14 RAMB36 = 28 eq-RAMB18 replicated per SLR",
+     "per_SLR": [
+      {
+       "SLR": 0,
+       "budget_keep": 0.85,
+       "lanes": 33,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 33,
+        "URAM288": null
+       }
+      },
+      {
+       "SLR": 1,
+       "budget_keep": 0.85,
+       "lanes": 33,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 33,
+        "URAM288": null
+       }
+      },
+      {
+       "SLR": 2,
+       "budget_keep": 1.0,
+       "lanes": 39,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 181,
+        "eqRAMB18": 39,
+        "URAM288": null
+       }
+      }
+     ],
+     "lanes": 105,
+     "MHz": 237.982,
+     "GEML_s_rtx": 24.99,
+     "core_power_W_vectorless_ooc": 21.72,
+     "GEML_per_J_core_only": 1.15,
+     "GEML_s_per_usd_hr_f2_6xl": 13.77
+    },
+    "B_slotbank_ultra": {
+     "grade": "ANALYTICAL (URAM mapping not yet routed)",
+     "per_lane": {
+      "LUT": 1673.9,
+      "eq_RAMB18": 14,
+      "URAM288": 2
+     },
+     "note": "(* ram_style=\"ultra\" *) on slotbank: 1 URAM288 per bank (4096x72 holds 2688x32), 2/lane; math ROMs stay 14 eq-RAMB18",
+     "per_SLR": [
+      {
+       "SLR": 0,
+       "budget_keep": 0.85,
+       "lanes": 71,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 71,
+        "URAM288": 122
+       }
+      },
+      {
+       "SLR": 1,
+       "budget_keep": 0.85,
+       "lanes": 71,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 71,
+        "URAM288": 122
+       }
+      },
+      {
+       "SLR": 2,
+       "budget_keep": 1.0,
+       "lanes": 84,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 181,
+        "eqRAMB18": 84,
+        "URAM288": 144
+       }
+      }
+     ],
+     "lanes": 226,
+     "MHz": 250.0,
+     "GEML_s_rtx": 56.5,
+     "core_power_W_vectorless_ooc": 44.87,
+     "GEML_per_J_core_only": 1.259,
+     "GEML_s_per_usd_hr_f2_6xl": 31.13,
+     "at_as_routed_237_98_MHz": {
+      "lanes": 226,
+      "MHz": 237.982,
+      "GEML_s_rtx": 53.78,
+      "core_power_W_vectorless_ooc": 42.87,
+      "GEML_per_J_core_only": 1.254,
+      "GEML_s_per_usd_hr_f2_6xl": 29.63
+     }
+    },
+    "C_slotbank_ultra_plus_2lane_logexp_rom_sharing": {
+     "grade": "ANALYTICAL",
+     "per_lane": {
+      "LUT": 1673.9,
+      "eq_RAMB18": 10,
+      "URAM288": 2
+     },
+     "note": "logtab/exptab (4 RAMB36) dual-ported between lane pairs -> 2 RAMB36 = 4 eq/lane + 6 RAMB18 = 10/lane",
+     "per_SLR": [
+      {
+       "SLR": 0,
+       "budget_keep": 0.85,
+       "lanes": 100,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 100,
+        "URAM288": 122
+       }
+      },
+      {
+       "SLR": 1,
+       "budget_keep": 0.85,
+       "lanes": 100,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 100,
+        "URAM288": 122
+       }
+      },
+      {
+       "SLR": 2,
+       "budget_keep": 1.0,
+       "lanes": 118,
+       "binding": "eqRAMB18",
+       "limits": {
+        "LUT": 181,
+        "eqRAMB18": 118,
+        "URAM288": 144
+       }
+      }
+     ],
+     "lanes": 318,
+     "MHz": 250.0,
+     "GEML_s_rtx": 79.5,
+     "core_power_W_vectorless_ooc": 61.77,
+     "GEML_per_J_core_only": 1.287,
+     "GEML_s_per_usd_hr_f2_6xl": 43.8,
+     "at_as_routed_237_98_MHz": {
+      "lanes": 318,
+      "MHz": 237.982,
+      "GEML_s_rtx": 75.67,
+      "core_power_W_vectorless_ooc": 58.96,
+      "GEML_per_J_core_only": 1.284,
+      "GEML_s_per_usd_hr_f2_6xl": 41.69
+     }
+    },
+    "D_C_plus_all_roms_shared_and_program_in_uram_per_cluster": {
+     "grade": "ANALYTICAL (upper bound)",
+     "per_lane": {
+      "LUT": 1673.9,
+      "eq_RAMB18": 7,
+      "URAM288": 2
+     },
+     "note": "every math ROM dual-ported between 2 lanes (14/2 = 7 eq/lane); per-16-lane-cluster sequencer with its own program ROM in 5 URAM288 (18346x27, host-loaded)",
+     "per_SLR": [
+      {
+       "SLR": 0,
+       "budget_keep": 0.85,
+       "lanes": 104,
+       "binding": "URAM288",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 146,
+        "URAM288": 105
+       }
+      },
+      {
+       "SLR": 1,
+       "budget_keep": 0.85,
+       "lanes": 104,
+       "binding": "URAM288",
+       "limits": {
+        "LUT": 154,
+        "eqRAMB18": 146,
+        "URAM288": 105
+       }
+      },
+      {
+       "SLR": 2,
+       "budget_keep": 1.0,
+       "lanes": 124,
+       "binding": "URAM288",
+       "limits": {
+        "LUT": 181,
+        "eqRAMB18": 172,
+        "URAM288": 124
+       }
+      }
+     ],
+     "lanes": 332,
+     "MHz": 250.0,
+     "GEML_s_rtx": 82.99,
+     "core_power_W_vectorless_ooc": 64.34,
+     "GEML_per_J_core_only": 1.29,
+     "GEML_s_per_usd_hr_f2_6xl": 45.73,
+     "at_as_routed_237_98_MHz": {
+      "lanes": 332,
+      "MHz": 237.982,
+      "GEML_s_rtx": 79.01,
+      "core_power_W_vectorless_ooc": 61.41,
+      "GEML_per_J_core_only": 1.287,
+      "GEML_s_per_usd_hr_f2_6xl": 43.53
+     }
+    }
+   },
+   "trap_free_wide_core_sensitivity": {
+    "LUT3500_bram": {
+     "assumed_LUT_per_lane": 3500,
+     "eq_RAMB18": 14,
+     "URAM288": 2,
+     "rom_placement": "ROMs in BRAM, lane-pair shared (14 eq)",
+     "binding": [
+      "LUT",
+      "LUT",
+      "LUT"
+     ],
+     "lanes": 232,
+     "MHz": 250.0,
+     "GEML_s_rtx": 58.0,
+     "core_power_W_vectorless_ooc": 45.97,
+     "GEML_per_J_core_only": 1.262,
+     "GEML_s_per_usd_hr_f2_6xl": 31.95
+    },
+    "LUT3500_uram": {
+     "assumed_LUT_per_lane": 3500,
+     "eq_RAMB18": 6,
+     "URAM288": 3,
+     "rom_placement": "big ROMs in host-loaded URAM shared by 2 lanes",
+     "binding": [
+      "LUT",
+      "LUT",
+      "LUT"
+     ],
+     "lanes": 232,
+     "MHz": 250.0,
+     "GEML_s_rtx": 58.0,
+     "core_power_W_vectorless_ooc": 45.97,
+     "GEML_per_J_core_only": 1.262,
+     "GEML_s_per_usd_hr_f2_6xl": 31.95
+    },
+    "LUT4500_bram": {
+     "assumed_LUT_per_lane": 4500,
+     "eq_RAMB18": 14,
+     "URAM288": 2,
+     "rom_placement": "ROMs in BRAM, lane-pair shared (14 eq)",
+     "binding": [
+      "LUT",
+      "LUT",
+      "LUT"
+     ],
+     "lanes": 181,
+     "MHz": 250.0,
+     "GEML_s_rtx": 45.25,
+     "core_power_W_vectorless_ooc": 36.6,
+     "GEML_per_J_core_only": 1.236,
+     "GEML_s_per_usd_hr_f2_6xl": 24.93
+    },
+    "LUT4500_uram": {
+     "assumed_LUT_per_lane": 4500,
+     "eq_RAMB18": 6,
+     "URAM288": 3,
+     "rom_placement": "big ROMs in host-loaded URAM shared by 2 lanes",
+     "binding": [
+      "LUT",
+      "LUT",
+      "LUT"
+     ],
+     "lanes": 181,
+     "MHz": 250.0,
+     "GEML_s_rtx": 45.25,
+     "core_power_W_vectorless_ooc": 36.6,
+     "GEML_per_J_core_only": 1.236,
+     "GEML_s_per_usd_hr_f2_6xl": 24.93
+    },
+    "LUT6000_bram": {
+     "assumed_LUT_per_lane": 6000,
+     "eq_RAMB18": 14,
+     "URAM288": 2,
+     "rom_placement": "ROMs in BRAM, lane-pair shared (14 eq)",
+     "binding": [
+      "LUT",
+      "LUT",
+      "LUT"
+     ],
+     "lanes": 136,
+     "MHz": 250.0,
+     "GEML_s_rtx": 34.0,
+     "core_power_W_vectorless_ooc": 28.34,
+     "GEML_per_J_core_only": 1.2,
+     "GEML_s_per_usd_hr_f2_6xl": 18.73
+    },
+    "LUT6000_uram": {
+     "assumed_LUT_per_lane": 6000,
+     "eq_RAMB18": 6,
+     "URAM288": 3,
+     "rom_placement": "big ROMs in host-loaded URAM shared by 2 lanes",
+     "binding": [
+      "LUT",
+      "LUT",
+      "LUT"
+     ],
+     "lanes": 136,
+     "MHz": 250.0,
+     "GEML_s_rtx": 34.0,
+     "core_power_W_vectorless_ooc": 28.34,
+     "GEML_per_J_core_only": 1.2,
+     "GEML_s_per_usd_hr_f2_6xl": 18.73
+    }
+   },
+   "rtx4090_reference": {
+    "GEML_s_fp32": 27.93,
+    "GEML_per_J_at_assumed_400W": 0.0698,
+    "GEML_s_per_usd_hr": 31.38,
+    "grade": "MEASURED_SILICON throughput, ANALYTICAL power"
+   },
+   "verdict": "As routed (RAMB36 only, 237.98 MHz): 105 lanes, 24.99 G-EML/s, BRAM-bound with LUT at 13% of the die. With ram_style=ultra: 226 lanes, 56.5 G-EML/s at 250 MHz; plus log/exp ROM sharing: 318 lanes, 79.5; full sharing + URAM program: 332 lanes, 82.99 (URAM-bound). Core-only vectorless G-EML/J 1.15-1.29; these exceed the 4090's 27.93 G-EML/s only in cases B-D, all binary32 with 6 Gate-0 traps per rtx vector, and none of the B-D numbers has been routed."
+  },
+  "round2_scorecard": [
+   {
+    "item": "champion VU47P Fmax as-is (round-2: ECP5 60.45 MHz x 2.5)",
+    "round2": 151.1,
+    "vivado": [
+     257.599,
+     237.982
+    ],
+    "verdict": "UNDER-PREDICTED by 1.57-1.70x: the ECP5 path was 60% routing (9.27 of 15.37 ns); the US+ fabric ratio for this design is 3.94-4.26x, not 2.5x"
+   },
+   {
+    "item": "Neon VU47P Fmax as-is (round-2: 33.78 x 2.5)",
+    "round2": 84.45,
+    "vivado": 159.566,
+    "verdict": "UNDER-PREDICTED by 1.89x; the 'retimed 250 MHz' scenario is still unmet (WNS -2.267 ns)"
+   },
+   {
+    "item": "Claude LNS VU47P Fmax (round-2: 128.42 x 2.5, capped 300)",
+    "round2": 300.0,
+    "vivado": 307.598,
+    "verdict": "HELD within 2.5% (ratio 2.40x best seed / 2.58x seed median)"
+   },
+   {
+    "item": "champion LUT/lane (round-2 used Yosys synth_xilinx m8 = 3844)",
+    "round2": 3844.0,
+    "vivado": {
+     "per_lane_marginal_fit": 1673.9,
+     "n16_average": 1692.88
+    },
+    "verdict": "OVER-PREDICTED 2.30x (marginal) / 2.27x (average); round-2 called the champion LUT-bound at 213 lanes; it is BRAM-bound"
+   },
+   {
+    "item": "champion memory mapping (round-2 used GPT's split BRAM+URAM xcup mapping: 12 eq-RAMB18 + 2.25 URAM/lane)",
+    "round2": {
+     "eq_RAMB18": 12,
+     "URAM": 2.25
+    },
+    "vivado": {
+     "eq_RAMB18": 30.0,
+     "URAM": 0
+    },
+    "verdict": "the routed RTL (ensemble_champion/top.v) carries no ram_style attribute, so Vivado put all slot banks in RAMB36: 2.5x the BRAM round-2 assumed"
+   },
+   {
+    "item": "champion whole-F2 lanes / G-EML/s (round-2 retimed 250 MHz row)",
+    "round2": {
+     "lanes": 213,
+     "GEML_s": 53.25
+    },
+    "vivado_based": {
+     "as_routed": {
+      "lanes": 105,
+      "GEML_s": 24.99
+     },
+     "with_ultra": {
+      "lanes": 226,
+      "GEML_s": 56.5
+     }
+    },
+    "verdict": "round-2 was right on the total only by cancellation of two errors (2.3x too many LUTs, 2.5x too few BRAMs); as routed the die holds about half the lanes"
+   }
+  ]
+ },
+ "part2_afi_spec": {
+  "goal": "one create_fpga_image build: WNS >= 0 AND WHS >= 0 at 250.0 MHz with lanes in SLR0, SLR1 and SLR2, trap-free on rtx_spheres5",
+  "decision_trap_handling": {
+   "choice": "34+-bit trap-free core is REQUIRED; the Gate-0 replay FIFO is kept as a safety net, not as the strategy",
+   "evidence": [
+    "champion RTL on rtx_spheres5: 384 Gate-0 traps over 64 vectors = exactly 6 per vector, and GPT's witness list has exactly 6 trapping PCs (4988, 4994, 8369, 8376, 8383, 8835): consistent with every vector trapping at the same structural cancellations (per-vector histogram not stored, so 'every vector' is inferred, not measured)",
+    "round-2 CA-1 (ideal formats vs mp60): spurious traps reach 0 only at >= 33 explicit bits with RNE, 34 with truncation; 32-bit still gives 2",
+    "if ~100% of rays trap, a replay FIFO sends ~100% of rays to the host fp64 path (0.083 G-EML/s CPU): the FPGA would accelerate nothing on rtx"
+   ],
+   "caveat": "the 33/34-bit threshold is for this one fixture (kappa = 7.28e9); another scene can need more. Hence the FIFO stays."
+  },
+  "edits_ARCH_ENSEMBLE_BARREL_SIMD_EML": [
+   {
+    "id": "E1_program_rom_hold",
+    "fixes": "9 hold violations (WHS -0.022 ns)",
+    "edit": "move prog[] to URAM: (* ram_style = \"ultra\" *) reg [26:0] prog[0:18345]; it is host-loaded through iw/ia/ins, so URAM's lack of bitstream init does not matter. Fallback: (* cascade_height = 1 *) and let the op0 -> op delay register absorb the output mux.",
+    "latency_change": 0
+   },
+   {
+    "id": "E2_slotbank_uram",
+    "fixes": "BRAM wall: 30 -> 14 eq-RAMB18/lane",
+    "edit": "(* ram_style = \"ultra\" *) reg [W-1:0] mem[0:DEPTH-1]; recode port A as NO_CHANGE: if (we) mem[addr] <= wd; else qa <= mem[addr]; (qa in a write cycle is never consumed: the parity scheme reads the sibling bank). Move hostout to the a0/a1 registers so a0/a1 can be absorbed as the URAM OREG; host read latency +1 cycle, datapath latency unchanged.",
+    "latency_change": 0
+   },
+   {
+    "id": "E3_interpolate_split",
+    "fixes": "-0.202 ns at n16 and the extra routing pressure of a 3-SLR fill",
+    "edit": "radix-4 Booth recode er0 -> er1 and lr0 -> lr1 (these are pure delay registers today), cutting interpolate() from 13 to 7 partial products; replicate er1/lr1 (fanout 45). Both use registers that already exist.",
+    "latency_change": 0,
+    "risk": "ANALYTICAL: expected to remove one ternary-add level (~0.4-0.6 ns of the 4.033 ns path); must be proven by a routed build"
+   },
+   {
+    "id": "E4_wider_barrel_if_E3_is_not_enough",
+    "fixes": "any residual WNS < 0 at 3-SLR fill",
+    "edit": "NCTX 16 -> 24, writeback distance 15 -> 17 or more (must stay odd and below NCTX): add one register inside each interpolate() and one at the URAM output. Bank depth 336/2 x 24 = 4032 <= 4096 keeps 1 URAM288 per bank. Bank address = slot*12 + ctx[4:1], computed in the existing op0 -> op stage.",
+    "latency_change": "+2 stages; requires 24 independent rays per lane",
+    "why_not_one_register": "the parity scheme needs an ODD read-to-writeback distance below NCTX. Today it is 15 with NCTX 16; one extra stage makes 16, which (a) writes the bank the same cycle reads it and (b) equals NCTX, so the next instruction of the same context reads a stale slot. Neon's 'trivially closed by 1 pipeline cut inside er1_reg -> xm_reg' breaks correctness without this."
+   },
+   {
+    "id": "E5_cluster_replication",
+    "fixes": "cross-SLR timing and op-bus fanout",
+    "edit": "a cluster is 16 lanes plus its own pc/phase/dst/valid sequencer and its own URAM program copy (5 URAM288). Clusters share nothing but start/done and host I/O, so no datapath net crosses an SLR; host control crosses SLRs through registered Laguna (SLL) flops.",
+    "latency_change": 0
+   },
+   {
+    "id": "E6_trap_free_wide_datapath",
+    "fixes": "6 Gate-0 traps per rtx vector",
+    "edit": "slot word binary32 -> 1+8+36 (45 bits; URAM is 72 bits wide, so zero extra URAM). eml_math: Q8.40 fixed-point ln/exp with 2nd-order interpolation and >= 36 fraction bits faithfully rounded (gives >= 2 guard bits over the 34-bit truncation threshold); convert/exponent tables widened to match.",
+    "acceptance": [
+     "exhaustive or 2^24-sample sweep of exp/ln vs mpmath: <= 1 ULP at 36 bits",
+     "bit-accurate C model of the new cell on all 3 fixtures: 0 traps on rtx_spheres5, max_abs_err <= 1e-9",
+     "CXXRTL of the RTL bit-identical to that C model"
+    ],
+    "cost": "ANALYTICAL: LUT/lane unknown until synthesised; at 3,500-6,000 LUT/lane the die holds the lane counts in trap_free_wide_core_sensitivity (LUT-bound)",
+    "latency_change": "absorbed by E4 headroom (distance up to 23 with NCTX 24)"
+   },
+   {
+    "id": "E7_gate0_replay_fifo",
+    "fixes": "residual or scene-dependent traps",
+    "edit": "per cluster: on commit with gate0, push {cluster, lane, ctx, ray_id, pc} (64 bits) into a 512-deep FIFO (1 RAMB36); poison that context's sticky bit so later gates for that ray are ignored; host pops through AXI-Lite and replays the ray in fp64. FIFO-full stalls the sequencer.",
+    "latency_change": 0
+   }
+  ],
+  "edits_eml_f2_axi_wrapper": [
+   "instantiate ARCH_ENSEMBLE_BARREL_SIMD_EML clusters instead of eml_neon_simd_cluster (only the Neon core has ever been verified behind this wrapper)",
+   "control/status stays on OCL AXI4-Lite (BAR0): CTRL, STATUS with per-cluster done and trap-FIFO depth, CYCLE_COUNT, PROG_LOAD, TRAP_FIFO_POP",
+   "move ray data off AXI-Lite: rtx needs 212 B/ray (49 in + 4 out words); C-case compute is ~4.33 M rays/s = 919 MB/s, beyond any single-beat MMIO path; use the PCIS AXI4 (DMA) port into a per-cluster input FIFO, or keep the scene in HBM and stream 36-40 B/ray",
+   "STATUS must expose the trap FIFO count; a single sticky gate0 bit (current wrapper) cannot tell the host which ray to replay"
+  ],
+  "build_flow_edits_build_vu47p_vivado_tcl": [
+   "remove the SLR0-only pblock; one pblock per cluster group per SLR (shell region excluded per the HDK floorplan)",
+   "run inside the AWS F2 HDK cl flow with the shell checkpoint, not -mode out_of_context",
+   "add a hold check (WHS >= 0) next to the WNS check; the current tcl exits 0 on hold failures",
+   "place/route directives: place_design -directive ExtraTimingOpt; phys_opt_design -directive AggressiveExplore; route_design -directive AggressiveExplore; sweep >= 3 seeds before the AFI",
+   "write_saif from an xsim run of rtx_spheres5 and re-run report_power with it, so the power number is vector-based"
+  ],
+  "acceptance_gates_before_create_fpga_image": [
+   "G1: ensemble_champion CXXRTL regression bit-identical after E1-E3 (64 vectors x 3 fixtures)",
+   "G2: routed 16-lane cluster OOC: WNS >= +0.15 ns, WHS >= 0 at 250 MHz (margin for 3-SLR fill)",
+   "G3: full CL with shell: WNS >= 0, WHS >= 0, lanes placed in all 3 SLRs",
+   "G4: xsim of the full CL on rtx_spheres5: 0 Gate-0 traps (after E6) or every trap present in the FIFO (without E6)",
+   "G5: SAIF-annotated report_power recorded before quoting any G-EML/J"
+  ],
+  "expected_result_ANALYTICAL": {
+   "binary32_E1_E5_only": {
+    "lanes": 318,
+    "GEML_s": 79.5,
+    "note": "traps on rtx; correct only for jepa/transformer-type programs"
+   },
+   "trap_free_E1_E7": {
+    "LUT3500_bram": {
+     "lanes": 232,
+     "GEML_s": 58.0
+    },
+    "LUT3500_uram": {
+     "lanes": 232,
+     "GEML_s": 58.0
+    },
+    "LUT4500_bram": {
+     "lanes": 181,
+     "GEML_s": 45.25
+    },
+    "LUT4500_uram": {
+     "lanes": 181,
+     "GEML_s": 45.25
+    },
+    "LUT6000_bram": {
+     "lanes": 136,
+     "GEML_s": 34.0
+    },
+    "LUT6000_uram": {
+     "lanes": 136,
+     "GEML_s": 34.0
+    }
+   },
+   "vs_rtx4090_fp32": "trap-free lanes give 34-58 G-EML/s across the 3,500-6,000 LUT/lane sensitivity range, 1.2-2.1x the 4090's measured 27.93 fp32 (which itself traps on rtx); vs the 4090's measured fp64 2.99 G-EML/s it is 11-19x. Unrouted, unsynthesised."
+  }
+ },
+ "position": {
+  "concessions": [
+   "my round-2 2.5x ECP5->US+ Fmax rule under-predicted the champion by 1.57-1.70x and Neon by 1.89x; it held only for my own core",
+   "my round-2 champion row used Yosys LUTs (2.3x too high) and GPT's URAM mapping (2.5x too little BRAM); the routed die capacity is about half that row",
+   "my LNS core is the only build with clean setup and hold at 250 MHz (+0.749 / +0.015 ns), but at 92 eq-RAMB18 for 0.54-0.79 EML/cycle it is 3.9-5.6x worse per BRAM than the champion and traps 27 times per rtx ray; it should not be in the AFI"
+  ],
+  "challenges": [
+   "champion_n4 is not timing-clean: 9 hold failures on the program ROM cascade",
+   "a single extra register in the champion datapath breaks the odd-distance parity scheme; the fix is latency-neutral recoding (E3) or NCTX 24 (E4)",
+   "the xsim result verifies the Neon wrapper only, and is not shown bit-identical to CXXRTL",
+   "vectorless OOC power at Tj 27 C must not be quoted as card watts or used for G-EML/J against a metered GPU",
+   "a replay FIFO alone cannot make rtx work when ~100% of vectors trap"
+  ],
+  "headline": "The routed netlists confirm that the EML datapath is multiplier-free and fits a VU47P with LUTs to spare. They do not yet show a 250 MHz design that is timing-clean on 3 SLRs, and the binary32 design does not run rtx correctly. Next: E1-E3 plus an OOC 16-lane cluster build (G2). That is cheap on r7i and settles timing before any f2.6xlarge hours are spent."
+ },
+ "sha256_inputs": {
+  "experiments/aws_f2_collated_report.json": "611230ce0ba491ba25157d93ad8a33024937eee142c841ec874b41c6b502186c",
+  "experiments/aws_f2_results/axi_neon_n16/vu47p_timing_summary.rpt": "a62778e4a0a8727bfa14a76ca76d6cac931716b5d3204839b3606d8042c4c776",
+  "experiments/aws_f2_results/axi_neon_n16/vu47p_utilization.rpt": "a3ec1cd807cca71f005977f33689be8a26653acfc19a082196d78cf5d2ca5366",
+  "experiments/aws_f2_results/axi_neon_n16/vu47p_power.rpt": "7848dffaa94c84181a2cf901103a939deea10df80347a6b53fc0d7855f24dbf5",
+  "experiments/aws_f2_results/champion_n4/vu47p_timing_summary.rpt": "d3615d07b7cbabf8386d7d076909e9ffd08c568d365d889d64ced74947768c25",
+  "experiments/aws_f2_results/champion_n4/vu47p_utilization.rpt": "3e14d841738f4dc196508558f1ddbaed13f8ab570c0e95d4a63c86d7250f1aa8",
+  "experiments/aws_f2_results/champion_n4/vu47p_power.rpt": "4d1b2c5f77b29e6486eb003f1fe5b0e252ef94c98ccc9f5823519623a0919920",
+  "experiments/aws_f2_results/champion_n16/vu47p_timing_summary.rpt": "f84c59f8d62ab7c889226d882587c39589020a24e622d9fa92787971add80c8a",
+  "experiments/aws_f2_results/champion_n16/vu47p_utilization.rpt": "5f59dc951c5d19a7da950c840c274dc64f702763f94c2f3cf2ed70d4cb984722",
+  "experiments/aws_f2_results/champion_n16/vu47p_power.rpt": "ec5e65fe8366b8e0c5287bb0c3cc8196ed46d7030cc793e6a226c80732058355",
+  "experiments/aws_f2_results/claude_lns_1c/vu47p_timing_summary.rpt": "f565f0e076f4dd64d231baeae1d196cbe09924443cc4a53e0ed260d876224adc",
+  "experiments/aws_f2_results/claude_lns_1c/vu47p_utilization.rpt": "bb99fb922d884216e8e9e8eceb575d48416afe7b75440e8508a227bfeb9de4b2",
+  "experiments/aws_f2_results/claude_lns_1c/vu47p_power.rpt": "8a5764551d8d0db70838cd89f1e269e0c34d7cb4345f38861e7fc8ecaf146c4d"
+ }
+}

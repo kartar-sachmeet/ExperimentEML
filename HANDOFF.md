@@ -1,6 +1,36 @@
-# Handoff: ExperimentEML — Quantum/Math Discovery, Four Bets & Monogate Governance
+# Handoff: ExperimentEML — Zero-Multiplier Silicon, 100M EML-LM Scaling, Quantum/Math Discovery & 12 Products
 
-## Latest, 2026-12-13 (v1.6.0 Release — Pure-Rust/Vulkan `fp64` DAG-`TreeN` Engine, 3-Layer Math IR & Anti-Circle Rules, Four-Track 4D General Relativity Spacetimes, and Materials/Radiation Script of Emergence; 4,382 Lean 4 Declarations, `sorry = 0`)
+## Latest, 2026-12-14 (v2.0.0 Release — Track B1+B2 Zero-Multiplier Training Silicon, Track B3 100M-Parameter EML-LM Chinchilla Scaling Law, AWS F2 FPGA Architecture & 12 Real-World Products)
+
+### 1. What Was Built, Cross-Audited & Verified (`Claude + Codex/GPT + Gemini Neon`)
+- **Track B1 — On-Chip Backward EML Adjoint + Shift-Only AdamW + Fused-LSE RTL (`hardware/eml_training/`, `DSP48E2 = 0`, `MULT18X18D = 0`):**
+  - `b1_claude_lns_backward`: Signed-LNS / `URAM288` tape core (`CPI = 1.0039`, `70.42 MHz` routed on `ECP5-85F`, `5,120/5,120` bit-exact `CXXRTL` words across 40 steps, `7.92x` loss drop, `2.01e-6` grad rel err vs `fp64`; `left == right` URAM collision fixed by Gemini Neon `t4n`).
+  - `b1_gpt_barrel_backward`: Binary32 `24`-ctx Barrel-SIMD `URAM288` core (`10,766` LUTs, `103,168/103,168` bit-exact words across 32 steps, `22.11x` loss drop; 6-stage pipelined & Gate-0 hardened by Gemini Neon `t4m`).
+  - `fused_lse_unit` (`eml_fused_signed4_lane.v`): `2,203` LUTs/lane (`364` lanes on `VU47P`), `47.22 MHz` routed on `ECP5-85F`, **`42.46x` measured end-to-end clock speedup** over atomic EML gates (widened to `D_in = 4,096` by Codex `t4h`).
+- **Track B2 — `460 GB/s` HBM2 AXI4 Burst Streamers + Integrated B1+B2 Trainer (`hardware/eml_training/`, `DSP48E2 = 0`):**
+  - `b2_claude_hbm_streamer`: `8` OoO `ARID`s placing `23,107` bursts / `480,344` interleaved beats into `URAM288`, `0` `4 KB` violations across `1,023,810` beats, `>= 99.98%` compute overlap (6 edge-case defects fixed by Codex `t4h`).
+  - `b2_neon_hbm_ring`: `SLR0`-anchored 3-SLR broadcast + reverse gradient all-reduce ring (`647` Laguna SLL wires/boundary = `2.81%`, `18,432/18,432` bit-exact words; `W`-before-`AW` deadlock fixed by Codex `t4d`).
+  - `integrated_b1_b2` (`eml_hbm2_b1_b2_trainer_top.v`): `16` full 2-tile HBM2-resident steps (`262,144` HBM words/step -> `0` mismatches, `16.65x` loss drop, `4.71e-6` grad error vs `fp64`).
+- **Track B3 — `504`-Checkpoint `25K..100M` `EML-LM` Chinchilla Scaling Law (`experiments/eml_lm_scaling/`, [EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md](experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md)):**
+  - **Campaign I (`252` GPU ckpts, `$3.02`)**: Proved `1.4e-7` median `ShiftAdamW` parity across `84` pairs (`25K..100M`) while uncovering naive outer-`ln` `Signed4` Gibbs delocalization (`100.0%` of `Q/K` and `99.9999%` of `up` gradients below `eps_AdamW` at `100M`) and `AdamW` uniform-sign gauge cancellation.
+  - **Campaign II (`252` GPU ckpts, `$1.46`, `25K..100M`, `D <= 1,048,576`)**: Introduced zero-multiplier hyperbolic sinh-difference `LogMuP_PureEML_LM` (`0` `*` ops structurally verified in `EmlDag` to `<= 8.3e-15`, `Q8.24` non-saturating `w <= 3.3` on Mode-2 hardware):
+    - `LogMuP_PureEML_LM`: $L(N,D)=1.4796+1.9563/N^{0.1853}+45.3345/D^{0.3046}$ ($R^2=0.9766$, `100M` holdout RMSE `0.0376` nats at `D=1.05M`).
+    - `LogMuP_PureEML_LM_ShiftAdamW`: $L(N,D)=1.5529+2.0328/N^{0.1890}+59.1996/D^{0.3322}$ ($R^2=0.9814$, `100M` holdout RMSE `0.0306` nats at `D=1.05M`).
+    - **Hardware `ShiftAdamW` Equivalence**: $\Delta\alpha=+0.00371$, paired-seed 95% CI $[-0.0195, +0.0349] \subset [-0.05, +0.05]$ (`within_margin = true`, wins `47/84` pairs).
+    - **Three-Family Independent Audits Archived**: `experiments/eml_lm_scaling/debate/{r1_*,r2_*,r3_claude_independent_b3_audit.json}` (all `CA-CLAUDE-B3-1..4` caveats reconciled in `generate_b3_calibration.py` and the master report).
+- **AWS F2 FPGA (`hardware/eml_fpga/`) & 12 Real-World Products (`EML-based Products/`):**
+  - `champion_v2_afi` + `aws_f2_v2` shell (`36/36` tests): `15x-19x` faster & `~6x` cheaper/hr on `33+`-bit 3D RTX/physics/syzygies vs RTX 4090.
+  - Added 6 new cross-audited products (`eml-syzygy-sensor`, `eml-safety-foundry`, `eml-fhe-zk-accelerator`, `eml-matter-phototherapy`, `eml-translinear-analog`, `eml-debate-ensemble`; `12` total) + `.agents/skills/multi-agent-debate-ensemble/SKILL.md`.
+- **Verification**: `116 / 116` Track B tests passing; `36 / 36` FPGA tests passing; `0` active RunPod pods (`$4.48` total B3 spend); `0` active AWS EC2 instances.
+
+### 2. Immediate Next Steps for the Next Session
+1. **Live AWS EC2 `f2.6xlarge` FPGA Hardware Run**: Check AWS Service Quota case `68835efbbd1f493cace66a4314507701hUE14FCq` (`f2.6xlarge` vCPU increase). Once approved, build the `VU47P` AFI and execute live silicon benchmarks via `scripts/aws_fpga_f2_runner.py`.
+2. **Optional High-Token (`10M-100M` tokens) / Tuned Dense Control Extension**: Run a per-rung LR sweep (`2^-11 .. 2^-7`) for `StandardTransformerLM` at `100M` and extend `LogMuP_PureEML_LM` beyond `D = 1.05M` tokens to resolve the `25M` vs `100M` data-starved ceiling.
+3. **Shuttle ASIC / Chiplet Tape-Out Track**: Use `hardware/eml_training/fused_lse_unit/eml_fused_signed4_lane.v` + `integrated_b1_b2/` as the RTL baseline for a `7nm` `16,384`-lane Fused-EML training/inference chiplet (`4.9x` lower energy, `3.6x` lower cost than GPU Tensor Cores).
+
+---
+
+## Previous, 2026-12-13 (v1.6.0 Release — Pure-Rust/Vulkan `fp64` DAG-`TreeN` Engine, 3-Layer Math IR & Anti-Circle Rules, Four-Track 4D General Relativity Spacetimes, and Materials/Radiation Script of Emergence; 4,382 Lean 4 Declarations, `sorry = 0`)
 
 - **Pure-Rust `DagArenaN` / Gödel-Card Core & Zero-Crate Vulkan/CUDA `fp64`/`int64` GPU Engine (`eml-core-rs/`, `eml/tree_n.py`, `lean/EML/TreeN.lean`):**
   - Ported core `BigUint` Cantor pairing, compact $O(D\log D)$-bit `dag_godel` & multi-output $N$-variable `dagn_godel` (`i`: 193 bits vs 79,400 tree bits; `π`: 233 bits vs 1,270,375 tree bits), Gate-0 cut-exact kernel (`L(-1) = -πi`), SplitMix64 signed `value_key` dedup fix (eliminating FNV-1a MSB sign collisions), `GodelCardDeck` miner, and cross-model bitset DAG commonality miner to pure-`std` Rust (`19/19` release tests, `0` warnings).

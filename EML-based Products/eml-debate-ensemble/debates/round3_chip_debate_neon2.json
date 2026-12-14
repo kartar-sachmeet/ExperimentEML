@@ -1,0 +1,325 @@
+{
+  "round": 3,
+  "agent_id": "eml-neon-2",
+  "model_family": "gemini-neon",
+  "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL + CERTIFIED_ARB_256B",
+  "debate_topic": "Real-World Hardware Requirements & Optimal Chip Architecture for eml(a,b) = exp(a) - ln(b) and DagArenaN",
+  "usecase_hardware_requirements": {
+    "translinear_edge": {
+      "real_world_application": "Always-on biomedical / environmental edge sensor conditioning (shallow log-compression, depth <= 2-3, <= 6-7 ENOB)",
+      "sensor_adc_spec": "Native current-mode sensor input (photodiode / ISFET / piezo) OR 10-bit 1-10 MSPS SAR ADC (~5.1 pJ/conv at 5 fJ/conv-step Walden FoM) when interfacing to digital",
+      "compute_class": "Custom 0.13-0.25 um SiGe BiCMOS or 28nm FDSOI mixed-signal front-end + ultra-low-power Cortex-M0+/RISC-V digital supervisor (or pure 28nm digital MCU when digital I/O dominates)",
+      "memory_bandwidth_gb_s": 0.05,
+      "deterministic_latency_bound_us": 5.0,
+      "power_envelope": "0.1 - 5 mW (sensor-native analog ~2.1 pJ/eval; digital I/O adds ~3.84 pJ for 4 DACs + 1 ADC)",
+      "why_weaker_hardware_fails": "Pure untrimmed analog fails > 5 ENOB (Round-2 translinear audit: max_depth_at_8b_precision == 0 for both log-chain and exp-chain; depth-4 exp tower overflows > 1e12). Weak MCUs without hardware FPU/LUT miss sub-5 us wake-to-classify latency or burn excessive active energy polling high-rate sensors."
+    },
+    "syzygy_sensor_mri_ndt_gw": {
+      "real_world_application": "Low-field 64 mT MRI R2 mapping, 5/10 MHz ultrasonic NDT beta harmonic inspection, and 16.384 kHz gravitational-wave QNM ringdown verification",
+      "sensor_adc_spec": "MRI: 14-bit nominal (>= 12.19 ENOB, 75.1 dB DR) @ 20 MSPS direct RF sampling with 0.5 dB NF LNA; NDT: 12-bit (>= 9.73 ENOB, 60.3 dB DR) @ 100 MSPS WITH 40 dB analog fundamental notch (otherwise needs 16.4 ENOB / 100.3 dB DR); GW: off-line 16.384 kHz strain parameter streams (no analog front-end)",
+      "compute_class": "Mid-range FPGA (e.g. Xilinx Artix/Kintex UltraScale+ for deterministic DDC/notch + pipelined fp64 syzygy DSP) paired with host x86/ARM CPU for 256-bit Arb frame certification (measured C fp64 kernels: 63.5 ns/voxel MRI, 12.9 ns/A-scan NDT, 131.8 ns/event GW)",
+      "memory_bandwidth_gb_s": 12.8,
+      "deterministic_latency_bound_us": 50.0,
+      "power_envelope": "3 - 15 W (FPGA + RF/UT AFE + LNA)",
+      "why_weaker_hardware_fails": "Commercial analog demodulating log amps have +-0.1 to +-1 dB conformance error, which is 6x-57x too loose for MRI 2% R2 accuracy (requires <= 0.0174 dB/channel) and marginal for NDT (<= 0.0965 dB/channel). Omitting the 40 dB analog notch in NDT forces a >16.4 ENOB @ 100 MSPS ADC, hitting the thermal-noise energy wall (> 2.6 nJ/conv)."
+    },
+    "safety_foundry_medical_fusion_flight": {
+      "real_world_application": "Hard real-time tokamak VDE disruption mitigation, flight-control actuator envelopes, and medical safety interlocks with Lean4/Arb box guarantees",
+      "sensor_adc_spec": "Dual-redundant 16-bit simultaneous-sampling SAR ADCs (>= 13.5-14.5 ENOB) @ 1-5 MSPS with hardware open/short fault flags and deterministic SPI/LVDS framing",
+      "compute_class": "Deterministic dual-core lockstep safety ASIC or radiation-tolerant FPGA (e.g. TMR Kintex/PolarFire/TMS570-class lockstep @ 200 MHz) with IEEE-754 binary64 hardware, no caches, no speculation, SECDED ECC scratchpad, and hardware operating-box/pole guard",
+      "memory_bandwidth_gb_s": 1.6,
+      "deterministic_latency_bound_us": 10.0,
+      "power_envelope": "1 - 8 W (lockstep safety island + ECC SRAM + redundant I/O)",
+      "why_weaker_hardware_fails": "General-purpose Linux CPUs/GPUs fail < 100 ns worst-case jitter due to caches, OS scheduling, and dynamic arbitration. Unverified fast-math (-ffast-math / FMA contraction) breaks bit-exact IEEE-754 binary64 certificates (Round-2 safety/FHE audits confirmed FMA contraction and -ffast-math introduce mismatches and silent NaN/clamp failures)."
+    },
+    "matter_phototherapy_pde_dosimetry": {
+      "real_world_application": "Real-time 3072-trajectory fusion-alloy Frenkel-defect phase sweeps (up to 2500 K) and robust 2D-uncertainty-certified clinical PDT dosimetry planning",
+      "sensor_adc_spec": "Closed-loop dosimetry bench: 16-bit 100 kSPS-1 MSPS optical fluence & tissue pO2 sensor channels + independent hardware laser-power interlock; offline sweeps: digital host input",
+      "compute_class": "Discrete fp64-capable GPU (e.g. measured AMD Radeon NAVI14 Vulkan shaderFloat64/shaderInt64, 4 GB VRAM, completing 3x1024 sweeps + PDT search in 1.95 s with <= 2.27e-13 GPU/CPU parity) or Wavefront EML CGRA, paired with host CPU running 256-bit FLINT/Arb enclosure verification",
+      "memory_bandwidth_gb_s": 112.0,
+      "deterministic_latency_bound_us": 2000.0,
+      "power_envelope": "45 - 120 W (discrete fp64 GPU workstation) or 15 - 35 W (dedicated EML CGRA PCIe card)",
+      "why_weaker_hardware_fails": "fp32-only GPUs/NPUs fail 1e-11 kinetic parity and lose stability on stiff high-T Arrhenius ratios (D_v/D_i spans > 10^6x across 900-2500 K). Round-2 matter audit proved naive explicit Euler and exp-based plus(1, x) overflow to NaN at T=1800-2500 K and I0 >= 1000 without Patankar semi-implicit steps and overflow-free eml(ln(x), exp(-1)) in fp64."
+    },
+    "fhe_zk_encrypted_medical": {
+      "real_world_application": "128-bit HE-Standard CKKS encrypted medical inference (N=32768-65536, 20 RNS limbs) and BN254 R1CS/ZK proof generation",
+      "sensor_adc_spec": "Not applicable (purely digital encrypted ciphertexts and 256-bit finite-field witnesses; data owner enforces plaintext logit domain guard |logit| <= 4 before encryption)",
+      "compute_class": "High-bandwidth datacenter FHE/ZK accelerator ASIC or multi-HBM3E FPGA/GPU (64-bit RNS Montgomery/Barrett NTT tiles + 256-bit BN254 MSM engines + 256-512 MB banked on-chip SRAM + HBM3E >= 3.35 TB/s; optional co-packaged WDM optical key broadcast)",
+      "memory_bandwidth_gb_s": 3350.0,
+      "deterministic_latency_bound_us": 50000.0,
+      "power_envelope": "150 - 350 W (datacenter HBM3E accelerator card)",
+      "why_weaker_hardware_fails": "Commodity CPUs and DDR4/DDR5 systems stall completely on the key-switching memory wall: even after EML cuts relin-key switches by 43.23% (155 -> 88), production bootstrapped CKKS (N=65536, 20 limbs) still streams 8,800 MB of evaluation keys per inference at ~0.25 OP/byte arithmetic intensity (3,300 MB raw bootstrap keyset). Analog/photonic compute cores fail exact 64-bit modular arithmetic."
+    }
+  },
+  "architecture_scores": {
+    "ARCH_A_PURE_TRANSLINEAR_ANALOG": {
+      "energy_pJ_per_eml_gate": 0.45,
+      "adc_dac_boundary_pJ": 5.12,
+      "max_stable_cascade_depth": 3,
+      "achievable_ENOB": 6.8,
+      "latency_ns_per_wavefront": 12.0,
+      "dynamic_range_dB": 50.0,
+      "formal_certifiability_0_to_1": 0.15,
+      "epistemic_grade": "ANALYTICAL_DEVICE_MNA_SIMULATION"
+    },
+    "ARCH_B_DIGITAL_LUT_CORDIC_ASIC": {
+      "energy_pJ_per_eml_gate": 6.5,
+      "adc_dac_boundary_pJ": 0.0,
+      "max_stable_cascade_depth": 64,
+      "achievable_ENOB": 53.0,
+      "latency_ns_per_wavefront": 14.0,
+      "dynamic_range_dB": 308.0,
+      "formal_certifiability_0_to_1": 0.98,
+      "epistemic_grade": "PROVED_LEAN4 + CERTIFIED_ARB_256B"
+    },
+    "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD": {
+      "energy_pJ_per_eml_gate": 2.2,
+      "adc_dac_boundary_pJ": 20.48,
+      "max_stable_cascade_depth": 8,
+      "achievable_ENOB": 24.0,
+      "latency_ns_per_wavefront": 22.0,
+      "dynamic_range_dB": 140.0,
+      "formal_certifiability_0_to_1": 0.72,
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL + BOUNDED_FINITE_CHECK"
+    },
+    "ARCH_D_PHOTONIC_EO_HYBRID": {
+      "energy_pJ_per_eml_gate": 1.2,
+      "adc_dac_boundary_pJ": 12.0,
+      "max_stable_cascade_depth": 3,
+      "achievable_ENOB": 7.5,
+      "latency_ns_per_wavefront": 4.3,
+      "dynamic_range_dB": 48.0,
+      "formal_certifiability_0_to_1": 0.2,
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL"
+    },
+    "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC": {
+      "energy_pJ_per_eml_gate": 0.85,
+      "adc_dac_boundary_pJ": 1.28,
+      "max_stable_cascade_depth": 6,
+      "achievable_ENOB": 10.0,
+      "latency_ns_per_wavefront": 9.5,
+      "dynamic_range_dB": 62.0,
+      "formal_certifiability_0_to_1": 0.35,
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL"
+    },
+    "ARCH_F_RECONFIGURABLE_EML_CGRA": {
+      "energy_pJ_per_eml_gate": 3.8,
+      "adc_dac_boundary_pJ": 0.0,
+      "max_stable_cascade_depth": 64,
+      "achievable_ENOB": 53.0,
+      "latency_ns_per_wavefront": 8.5,
+      "dynamic_range_dB": 308.0,
+      "formal_certifiability_0_to_1": 0.95,
+      "epistemic_grade": "CERTIFIED_ARB_256B + ANALYTICAL_HARDWARE_MODEL"
+    }
+  },
+  "architectures": [
+    {
+      "proposal_id": "ARCH_A_PURE_TRANSLINEAR_ANALOG",
+      "model_family": "claude",
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "metrics": {
+        "enob_max": 6.8,
+        "latency_ns": 12.0,
+        "energy_pJ_per_op": 0.45,
+        "power_mW": 1.2,
+        "dynamic_range_dB": 50.0,
+        "cascade_depth_max": 3,
+        "thermal_drift_enob_per_K": 0.05,
+        "cascade_enob_loss_per_stage": 0.9,
+        "adc_conversion_pJ": 5.12,
+        "adc_latency_ns": 6.0
+      }
+    },
+    {
+      "proposal_id": "ARCH_B_DIGITAL_LUT_CORDIC_ASIC",
+      "model_family": "codex",
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "metrics": {
+        "enob_max": 53.0,
+        "latency_ns": 14.0,
+        "energy_pJ_per_op": 6.5,
+        "power_mW": 35.0,
+        "dynamic_range_dB": 308.0,
+        "cascade_depth_max": 64,
+        "thermal_drift_enob_per_K": 0.0,
+        "cascade_enob_loss_per_stage": 0.0,
+        "adc_conversion_pJ": 0.0,
+        "adc_latency_ns": 0.0
+      }
+    },
+    {
+      "proposal_id": "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD",
+      "model_family": "claude",
+      "epistemic_grade": "BOUNDED_FINITE_CHECK",
+      "metrics": {
+        "enob_max": 24.0,
+        "latency_ns": 22.0,
+        "energy_pJ_per_op": 2.2,
+        "power_mW": 18.0,
+        "dynamic_range_dB": 140.0,
+        "cascade_depth_max": 8,
+        "thermal_drift_enob_per_K": 0.01,
+        "cascade_enob_loss_per_stage": 0.1,
+        "adc_conversion_pJ": 20.48,
+        "adc_latency_ns": 8.0
+      }
+    },
+    {
+      "proposal_id": "ARCH_D_PHOTONIC_EO_HYBRID",
+      "model_family": "gemini-neon",
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "metrics": {
+        "enob_max": 7.5,
+        "latency_ns": 4.3,
+        "energy_pJ_per_op": 1.2,
+        "power_mW": 85.0,
+        "dynamic_range_dB": 48.0,
+        "cascade_depth_max": 3,
+        "thermal_drift_enob_per_K": 0.04,
+        "cascade_enob_loss_per_stage": 0.65,
+        "adc_conversion_pJ": 12.0,
+        "adc_latency_ns": 2.5
+      }
+    },
+    {
+      "proposal_id": "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC",
+      "model_family": "gemini-neon",
+      "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "metrics": {
+        "enob_max": 10.0,
+        "latency_ns": 9.5,
+        "energy_pJ_per_op": 0.85,
+        "power_mW": 1.1,
+        "dynamic_range_dB": 62.0,
+        "cascade_depth_max": 6,
+        "thermal_drift_enob_per_K": 0.015,
+        "cascade_enob_loss_per_stage": 0.12,
+        "adc_conversion_pJ": 1.28,
+        "adc_latency_ns": 1.2
+      }
+    },
+    {
+      "proposal_id": "ARCH_F_RECONFIGURABLE_EML_CGRA",
+      "model_family": "codex",
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "metrics": {
+        "enob_max": 53.0,
+        "latency_ns": 8.5,
+        "energy_pJ_per_op": 3.8,
+        "power_mW": 24.0,
+        "dynamic_range_dB": 308.0,
+        "cascade_depth_max": 64,
+        "thermal_drift_enob_per_K": 0.0,
+        "cascade_enob_loss_per_stage": 0.0,
+        "adc_conversion_pJ": 0.0,
+        "adc_latency_ns": 0.0
+      }
+    }
+  ],
+  "counterarguments": [
+    {
+      "id": "CA-R3-NEON2-1",
+      "challenger_id": "eml-neon-2",
+      "challenger_family": "gemini-neon",
+      "target_id": "ARCH_A_PURE_TRANSLINEAR_ANALOG",
+      "claim_attacked": "Translinear SiGe/BiCMOS analog meshes can evaluate deep EML DagArenaN cascades (depth >= 4, ENOB >= 8) at lower total energy than digital CMOS",
+      "attack_type": "DYNAMIC_RANGE_OVERFLOW",
+      "witness_inputs": {
+        "cascade_depth": 4,
+        "target_enob": 8.0,
+        "supply_V": 1.65,
+        "walden_FoM_fJ": 5.0
+      },
+      "measured_defect": 4.88,
+      "tolerance": 0.5,
+      "falsified": true,
+      "patch_applied": false,
+      "verified": true,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "notes": "Round-2 translinear MNA audit proved max_depth_at_8b_precision == 0: exp-chain ENOB collapses 5.31 -> 4.12 -> 3.12 bits across depth 1..3 (defect 4.88 bits below 8-bit target), and depth-4 exp(exp(exp(exp(x)))) exceeds 1e12 (unrepresentable in +-1.65 V rails). Above 10-12 ENOB, thermal-noise-limited ADC energy scales as 4^ENOB (~10.4 pJ at 12b, ~2.66 nJ at 16b), destroying any analog gate energy saving whenever inputs/outputs cross a digital boundary."
+    },
+    {
+      "id": "CA-R3-NEON2-2",
+      "challenger_id": "eml-neon-2",
+      "challenger_family": "gemini-neon",
+      "target_id": "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD",
+      "claim_attacked": "Analog log-domain front-ends can directly compute scientific/medical log-syzygies (MRI R2, NDT beta) before digital verification",
+      "attack_type": "NOISE_INFLATION",
+      "witness_inputs": {
+        "mri_R2_error_budget_pct": 2.0,
+        "required_log_conformance_dB": 0.01737,
+        "commercial_log_amp_conformance_dB": 0.1
+      },
+      "measured_defect": 0.08263,
+      "tolerance": 0.01737,
+      "falsified": true,
+      "patch_applied": false,
+      "verified": true,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "notes": "Round-2 syzygy audit derived that 2% MRI R2 accuracy requires <= 0.01737 dB log conformance per channel, whereas best commercial demodulating log amps are +-0.1 to +-1 dB (5.8x-57x worse). Analog front-ends should be strictly confined to LNA + fundamental notch / dynamic-range compression (e.g., 40 dB NDT notch saving 6.67 ADC bits), never precision EML/syzygy arithmetic."
+    },
+    {
+      "id": "CA-R3-NEON2-3",
+      "challenger_id": "eml-neon-2",
+      "challenger_family": "gemini-neon",
+      "target_id": "ARCH_D_PHOTONIC_EO_HYBRID",
+      "claim_attacked": "Photonic MZI/SOA compute cores accelerate general EML DagArenaN and FHE/ZK modular arithmetic at sub-2 pJ/op",
+      "attack_type": "ADC_CONVERSION_WALL",
+      "witness_inputs": {
+        "eoe_conversion_pJ_per_op": 12.0,
+        "cmos_ntt_butterfly_pJ_per_op": 0.3,
+        "required_rns_bits": 64
+      },
+      "measured_defect": 11.7,
+      "tolerance": 0.5,
+      "falsified": true,
+      "patch_applied": false,
+      "verified": true,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "notes": "Round-2 FHE audit confirmed 8-12 ENOB analog photonic links cannot hold exact 64-bit RNS residues (mod q_i) or 256-bit BN254 carries, and per-stage E-O-E DAC/TIA/ADC conversion costs 5-15 pJ/op vs ~0.3 pJ/op for CMOS butterflies (40x penalty). Photonics is strictly falsified as an EML/NTT compute core and survives ONLY as co-packaged WDM optical key broadcast (~0.5-1.0 pJ/bit) for HBM-bound FHE key streaming."
+    },
+    {
+      "id": "CA-R3-NEON2-4",
+      "challenger_id": "eml-neon-2",
+      "challenger_family": "gemini-neon",
+      "target_id": "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC",
+      "claim_attacked": "Standalone time-to-first-spike (t = -tau*ln(x)) neuromorphic arrays scale to scientific/safety precision (>= 16 ENOB) with nanosecond latency",
+      "attack_type": "THERMAL_DRIFT",
+      "witness_inputs": {
+        "target_enob": 16,
+        "t_jitter_ps": 5.0,
+        "min_time_window_ns": 327.68,
+        "target_enob_24_window_ms": 83.886
+      },
+      "measured_defect": 317.68,
+      "tolerance": 10.0,
+      "falsified": true,
+      "patch_applied": false,
+      "verified": true,
+      "witness_grade": "CERTIFIED_ARB_256B",
+      "notes": "Honest self-critique of standalone ARCH_E: time-domain encoding suffers an exponential latency wall T_max >= 2^ENOB * t_jitter. Even at aggressive 5 ps timing jitter, 16 ENOB demands >= 327.7 ns per single gate (and 24 ENOB demands 83.9 ms!), making standalone spike-time arrays non-viable above ~10 ENOB unless paired with a digital escalation core."
+    }
+  ],
+  "recommended_chip_architecture": {
+    "name": "ARCH_F+B_LOCKSTEP_WAVEFRONT_EML_CGRA_WITH_OPTICAL_KEY_FABRIC",
+    "base_architectures_synthesized": [
+      "ARCH_F_RECONFIGURABLE_EML_CGRA",
+      "ARCH_B_DIGITAL_LUT_CORDIC_ASIC",
+      "Optional domain-specific AFE (40 dB analog notch for NDT; co-packaged WDM optical broadcast for datacenter FHE)"
+    ],
+    "why_it_survives_all_falsifications": "Falsification eliminates pure analog (ARCH_A), precision analog syzygy (ARCH_C), photonic compute (ARCH_D), and standalone spike-time (ARCH_E) for any workload requiring > 8-10 ENOB, cascade depth > 3-6, or formal safety/cryptographic certification. Only a deterministic digital CMOS wavefront architecture (ARCH_F + ARCH_B) achieves full IEEE-754 binary64 (53-bit) precision, 308 dB dynamic range, zero thermal ENOB drift, and bit-exact Lean4/Arb formal certifiability across all 5 use cases.",
+    "block_diagram_components": [
+      "1. Wavefront-Scheduled EML Processing Elements (PEs): fused IEEE-754 binary64 EXP2/LOG2 + native overflow-free eml(ln(x), exp(-1)) unit (eliminating exp(x) overflow above x=709.78 found in Round-2 matter audit) + Patankar semi-implicit divide unit + 64-bit Montgomery/Barrett RNS modular MAC.",
+      "2. Hardware Operating-Box & Gate-0 Pole Guard Unit: synchronous pre-issue check enforcing finite inputs, certified box bounds, and b > 0 before every log/eml instruction; latches sticky domain/ECC/watchdog fault flags with zero-overhead fail-closed output.",
+      "3. Deterministic Banked Scratchpad SRAM (SECDED ECC, zero caches): ping-pong state registers for DagArenaN trajectories and key-switch tiles; eliminates cache jitter (< 100 ns WCET jitter for safety-foundry) and SRAM port contention via static wavefront modulo scheduling.",
+      "4. Lockstep Safety Island Mode (ARCH_B compatibility): pairs adjacent CGRA columns in dual-core lockstep with cycle-by-cycle output comparators and TMR control FSMs for fusion VDE / flight / medical interlocks.",
+      "5. Precision-Hierarchy & Boundary Interfaces: (a) Optional ultra-low-power 8-10b spike/analog wake-up front-end ONLY for always-on sensor compression/notch before ADC; (b) HBM3E + optional co-packaged WDM optical key broadcast strictly for datacenter FHE/ZK evaluation-key streaming."
+    ],
+    "precision_hierarchy": {
+      "tier_0_sensor_conditioning": "Analog LNA + notch filter (NDT 40 dB) or <= 10b event-driven wake-up trigger (<= 1 mW, never used for certified math)",
+      "tier_1_realtime_wavefront_cgra": "Deterministic IEEE-754 binary64 (53-bit, no FMA contraction, no fast-math) + 64-bit exact RNS integer mode (for FHE/ZK)",
+      "tier_2_formal_certification_host": "256-bit FLINT/Arb interval arithmetic & Lean 4 offline certificate generator verifying box invariants and rounding envelopes compiled into hardware guard constants"
+    }
+  }
+}

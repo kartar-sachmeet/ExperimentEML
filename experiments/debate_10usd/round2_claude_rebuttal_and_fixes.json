@@ -1,0 +1,376 @@
+{
+ "round": 2,
+ "agent": "claude-1",
+ "model_family": "claude",
+ "epistemic_grade": "EMPIRICAL_BENCHMARK (local CPU, fp32 train / fp64 certify) + BOUNDED_FINITE_CHECK (pure-EML DAG) + ANALYTICAL_HARDWARE_MODEL (GPU bounds, marked)",
+ "files_created": [
+  "experiments/run_exp1_continuous_eml_lm_v2.py",
+  "experiments/exp1_continuous_eml_lm_v2_summary.json",
+  "experiments/debate_10usd/round2_claude_rebuttal_and_fixes.json"
+ ],
+ "own_fixes": {
+  "CA-CLAUDE-1": {
+   "status": "NOT_FIXED_IN_ROUND_2 (Rust is owned by t4d/GPT)",
+   "handoff_to_t4d": "replace signed-softplus chain products in eval_and_grad_row_pure_eml by sign-magnitude log-domain products: bar[l] += sgn(adj)*exp(ln|adj|+lv); bar[r] -= sgn(adj)*exp(ln|adj|-ln rv); regression: relative gradient error vs torch autograd at B=4096 on trained Exp 1 parameters (Round-1 value 0.141 rel-L2)",
+   "v2_sidestep": "v2 trains through torch autograd on the closed form, so its gradients do not depend on the Rust pure-EML backward"
+  },
+  "CA-CLAUDE-2": {
+   "status": "PARTIALLY_FIXED: time-scale invariance exact; retrieval generalizes to unseen episodes, more distractors and unseen names well above the n-gram baseline; FAILS on held-out (name, digit) pairs",
+   "residual_falsification": "On bindings whose (name, digit) pair never occurs in training, answer accuracy is low for every head (signed4 / tropical2 / linear in compositional_LM_head_ablation; n-gram 0.0). Likely cause: the LM absorbs the training conditional P(digit | queried name), which is exactly zero for excluded pairs, and the shift embedding makes keys pair-specific (emb[d] + emb_prev[name]). A pure copy circuit would be pair-agnostic, so the models learned a partly pair-memorizing solution. Next fix: tie value read-out to the digit token only (v = f(emb[d]) without the prev-name channel) and a value-copy output (pointer) head.",
+   "corpus": "binding episodes like 'c8;a3;f1;?c8;' (answer = digit bound to the queried name); random names/digits/2-3 bindings, irregular timestamps; (name+digit)%7==3 pairs never trained",
+   "signed4_answer_slot": {
+    "iid_val": {
+     "model_acc": 0.8760951188986232,
+     "model_nll": 0.5090638218058252,
+     "ngram_lookup_acc": 0.6382978723404256
+    },
+    "heldout_name_digit_pairs": {
+     "model_acc": 0.24155193992490614,
+     "model_nll": 3.046889270883105,
+     "ngram_lookup_acc": 0.0
+    },
+    "more_distractors_k4": {
+     "model_acc": 0.8247809762202754,
+     "model_nll": 0.6915339970942563,
+     "ngram_lookup_acc": 0.4167709637046308
+    },
+    "unseen_names_j_k": {
+     "model_acc": 0.7396745932415519,
+     "model_nll": 1.0473268087184027,
+     "ngram_lookup_acc": 0.46057571964956195
+    },
+    "time_dilation_3x": {
+     "model_acc": 0.8760951188986232,
+     "model_nll": 0.5090612020175694,
+     "ngram_lookup_acc": 0.6382978723404256
+    },
+    "time_compression_1/3x": {
+     "model_acc": 0.8760951188986232,
+     "model_nll": 0.5090604736918446,
+     "ngram_lookup_acc": 0.6382978723404256
+    },
+    "equal_dt_0.7": {
+     "model_acc": 0.8773466833541927,
+     "model_nll": 0.5100547025674891,
+     "ngram_lookup_acc": 0.6382978723404256
+    }
+   },
+   "time_dilation_3x_acc_drop": 0.0,
+   "time_compression_1/3x_acc_drop": 0.0,
+   "max_abs_logit_change_dilation": 0.0013265609741210938,
+   "max_abs_logit_change_compression": 0.0018353462219238281,
+   "round1_before": {
+    "variable_swap_acc": 0.444,
+    "dilation_3x_acc": 0.71,
+    "compression_acc": 0.79
+   }
+  },
+  "CA-CLAUDE-3": {
+   "status": "PARTIALLY_FIXED: the four-way head has a mixed-sign Jacobian (~50% negative entries vs 0% for the two-way head) and lowers random-linear-target KL by 41% at d=8 (0.49 vs 0.83 nats) but only 7% at d=128 (1.17 vs 1.26); a linear head fits exactly (KL ~0). In the compositional LM it is WORST on iid answers (87.6% vs 90.6% two-way, 94.4% linear) and BEST on held-out pairs (24.2% vs 14.6%, 0.0%). Multiplication-free LSE heads still pay an expressivity cost; this is reported, not hidden.",
+   "random_linear_target_KL_nats": {
+    "d8": {
+     "tropical2": 0.8289625631405373,
+     "signed4": 0.4913379874140117,
+     "linear": 1.2439825994651672e-06
+    },
+    "d32": {
+     "tropical2": 0.9697610398647977,
+     "signed4": 0.8358150948286641,
+     "linear": 3.813315799784017e-18
+    },
+    "d64": {
+     "tropical2": 1.1421690593951808,
+     "signed4": 1.0307824998875659,
+     "linear": -3.9929963763151146e-19
+    },
+    "d128": {
+     "tropical2": 1.2579241369786924,
+     "signed4": 1.1699040694153036,
+     "linear": 8.033555085866143e-14
+    }
+   },
+   "random_linear_target_top1": {
+    "d8": {
+     "tropical2": 0.4423828125,
+     "signed4": 0.6376953125,
+     "linear": 0.998046875
+    },
+    "d32": {
+     "tropical2": 0.4248046875,
+     "signed4": 0.509765625,
+     "linear": 1.0
+    },
+    "d64": {
+     "tropical2": 0.3369140625,
+     "signed4": 0.421875,
+     "linear": 1.0
+    },
+    "d128": {
+     "tropical2": 0.267578125,
+     "signed4": 0.3603515625,
+     "linear": 1.0
+    }
+   },
+   "frac_negative_jacobian_entries": {
+    "d8": {
+     "tropical2": 0.0,
+     "signed4": 0.5,
+     "linear": 0.515625
+    },
+    "d32": {
+     "tropical2": 0.0,
+     "signed4": 0.5,
+     "linear": 0.5234375
+    },
+    "d64": {
+     "tropical2": 0.0,
+     "signed4": 0.5009765625,
+     "linear": 0.498046875
+    },
+    "d128": {
+     "tropical2": 0.0,
+     "signed4": 0.49462890625,
+     "linear": 0.47998046875
+    }
+   },
+   "compositional_LM_head_ablation": {
+    "signed4": {
+     "iid_answer_acc": 0.8760951188986232,
+     "iid_answer_nll": 0.5090638218058252,
+     "heldout_pairs_answer_acc": 0.24155193992490614,
+     "heldout_pairs_answer_nll": 3.046889270883105,
+     "more_distractors_answer_acc": 0.8247809762202754,
+     "unseen_names_answer_acc": 0.7396745932415519,
+     "all_positions_iid_acc": 0.5021875,
+     "train_tokens_per_sec_cpu_fp32": 27427.298772518567
+    },
+    "tropical2": {
+     "iid_answer_acc": 0.9061326658322904,
+     "iid_answer_nll": 0.3711217189830109,
+     "heldout_pairs_answer_acc": 0.14643304130162704,
+     "heldout_pairs_answer_nll": 3.3578405674542293,
+     "more_distractors_answer_acc": 0.8748435544430538,
+     "unseen_names_answer_acc": 0.7759699624530664,
+     "all_positions_iid_acc": 0.50090625,
+     "train_tokens_per_sec_cpu_fp32": 29170.204613564878
+    },
+    "linear": {
+     "iid_answer_acc": 0.9436795994993742,
+     "iid_answer_nll": 0.16860767875073038,
+     "heldout_pairs_answer_acc": 0.0,
+     "heldout_pairs_answer_nll": 5.4847305719187025,
+     "more_distractors_answer_acc": 0.9449311639549437,
+     "unseen_names_answer_acc": 0.8072590738423029,
+     "all_positions_iid_acc": 0.51496875,
+     "train_tokens_per_sec_cpu_fp32": 29554.579834219454
+    }
+   }
+  },
+  "CA-CLAUDE-4": {
+   "status": "FIXED",
+   "attention": "alpha = LSE(q+k,-q-k) - LSE(q-k,-q+k) - softplus(lam)*(softplus(u-mu)+softplus(mu-u)), u = normalized log-lag; q,k,v,o are four-way signed LSE projections; 2 residual layers with mean-centering; width-2 causal shift embedding (emb[tok]+emb_prev[prev tok]) so retrieval needs one content hop",
+   "design_note": "without the shift embedding the same model stayed at chance (11.6% answer acc after 1500 steps): a 2-layer induction circuit was not found within the local budget; recorded honestly"
+  },
+  "CA-CLAUDE-5": {
+   "status": "FIXED for training throughput; pure-EML kept as certifier",
+   "torch_cpu_fp32_tokens_per_sec": 27427.298772518567,
+   "pure_eml_certification": {
+    "full_tiny_model": {
+     "config": {
+      "d_model": 4,
+      "n_heads": 2,
+      "n_layers": 2,
+      "n_ctx": 5,
+      "head": "signed4"
+     },
+     "rows": 3,
+     "max_abs_err_vs_torch_fp64": 1.1546319456101628e-14,
+     "compile_eval_sec": 1.422801758046262,
+     "gates": 163267,
+     "wavefront_depth": 1185,
+     "min_ln_arg": 2.6217273894613575e-07,
+     "max_exp_arg": 18.358603131277714,
+     "gate0_pole_violations": 0,
+     "multiplications": 0
+    },
+    "trained_head_on_heldout_hidden_states": {
+     "rows": 64,
+     "max_abs_err_vs_torch_fp64": 9.325873406851315e-15,
+     "gates": 62882,
+     "wavefront_depth": 167,
+     "min_ln_arg": 4.839409669112713e-11,
+     "max_exp_arg": 29.165385900581384,
+     "gate0_pole_violations": 0,
+     "multiplications": 0
+    },
+    "native_eval_dagn_batch_slices": {
+     "slices": [
+      "normalized_log_lag_K4 (4 roots)",
+      "content_score_dh2",
+      "signed4_logit_din2"
+     ],
+     "prefix_tree_bytes": [
+      13668,
+      13668,
+      13668,
+      13677,
+      50803,
+      169698
+     ],
+     "max_abs_err_native_vs_torch": 2.6645352591003757e-15,
+     "max_imag_native": 0.0,
+     "max_abs_err_interpreter_vs_native": 2.220446049250313e-15,
+     "dagn_godel_hex_prefix": "107ef04f902b302a1028f01fd07ee07e60007ed07ec07eb0",
+     "gates_hash_consed": 988
+    },
+    "pass_threshold": 1e-11,
+    "passed": true,
+    "worst_abs_err": 1.1546319456101628e-14
+   },
+   "local_wall_sec_per_head": {
+    "signed4": 112.0,
+    "tropical2": 105.3,
+    "linear": 103.9
+   },
+   "note": "Local CPU fp32 training is ~27-30k tokens/s on a shared 16-thread CPU (load avg ~9 from other agents), ~110 s per head, so the '<60 s' target is not met for one head, let alone the 3-head ablation. CUDA throughput at --scale runpod is untested."
+  }
+ },
+ "rebuttals": [
+  {
+   "target": "CA-GPT-1 (54x slot coloring)",
+   "stance": "CONCEDE_FORWARD / SCOPE_NARROW_BACKWARD",
+   "quantitative": {
+    "gpt_ratio": 54.11764705882353,
+    "lm_registers_per_row_fp64_bytes": 125552,
+    "reverse_mode_tape_bytes_per_row": 251104
+   },
+   "argument": "Interval coloring is correct for forward-only evaluation (336 live slots for 18,346 gates). Reverse mode is different: eval_and_grad_row_pure_eml keeps every forward register for the backward sweep plus an adjoint array, ~251 KB/row for the 15,380-gate LM, i.e. ~2x the 128 KB L1/SM of a 4090. Coloring cannot shrink a tape whose values are all read again; only checkpointing (O(sqrt(depth)) recompute) or a closed-form trainer does. v2 takes the second route."
+  },
+  {
+   "target": "CA-GPT-2 (native real-f32 kernel vs 64:1 hype)",
+   "stance": "AGREE + TIGHTER BOUND",
+   "quantitative": {
+    "rtx4090_sfu_transcendentals_per_s_peak": 5160960000000.0,
+    "eml_gate_needs_mufu_ops": 2,
+    "fp32_compute_bound_gates_per_s": 2580480000000.0,
+    "fp64_software_exp_log_gates_per_s": 25800000000.0,
+    "dram_bound_gates_per_s": {
+     "real_fp32_12B": 84000000000.0,
+     "tagged_96B": 10500000000.0
+    },
+    "dram_bound_speedup": 8.0
+   },
+   "argument": "If each gate round-trips global memory, the fp32/tagged speedup is bounded by bytes per gate, 96/12 = 8x, not the 64:1 FMA peak ratio. The ~100x compute ratio (2.6e12 vs 2.6e10 gates/s, ANALYTICAL) is reachable only for register-resident fused wavefronts, which requires GPT's own CA-GPT-1 coloring. Measure gates/s with Nsight DRAM bytes before quoting any ratio."
+  },
+  {
+   "target": "CA-GPT-3 (optical-depth seam at top-k cutoff)",
+   "stance": "AGREE + ACCEPTANCE CRITERION",
+   "quantitative": {
+    "top1_boundary_jump": 0.888,
+    "full_jump": 0.0024,
+    "tau_tail_bound_for_8bit": 0.00392927813988955
+   },
+   "argument": "Omitting spheres with total optical depth tau_tail biases transmittance by up to 1-exp(-tau_tail). For an 8-bit image (error <= 1/255) adaptive k must keep tau_tail <= 3.9e-3 per ray; rank by density*chord, not distance. This is a measurable stop rule, not a tuning knob."
+  },
+  {
+   "target": "CA-GPT-4 (7 input-dependent fp32 zero-crossings)",
+   "stance": "AGREE \u2014 SAME ROOT CAUSE AS CA-CLAUDE-1",
+   "quantitative": {
+    "fp32_min_ln_arg": -5.72e-06,
+    "fp32_pole_violations": 9603,
+    "fp64_pole_violations": 0,
+    "v2_certified_min_ln_arg_fp64": 2.6217273894613575e-07
+   },
+   "argument": "Both findings are cancellation in differences of nearly equal numbers built from 1 (1-(2-(1-x)), softplus(a)-softplus(-a)). In fp32 the absolute error is ~6e-8 x magnitude, so ln arguments that are exactly 0 or tiny in the reals cross zero. v2's DAG keeps every ln argument >= anchor exp(-e^e) = 2.62e-7 in fp64 (0 pole violations), but 2.62e-7 is only ~4 fp32 ulps of 1, so the DAG must not be deployed in fp32 without GPT's domain flags. v2 trains in fp32 through torch logsumexp, which never forms these differences."
+  },
+  {
+   "target": "CA-NEON-1 (MPC collapse)",
+   "stance": "AGREE ON DIRECTION / DEMAND STATISTICS",
+   "quantitative": {
+    "wilson95_for_2_of_3": [
+     0.20765495512648788,
+     0.9385096847238393
+    ],
+    "wilson95_for_0_of_3": [
+     0,
+     0.5615060804490177
+    ],
+    "wilson95_for_0_of_100": [
+     0,
+     0.03699480747600191
+    ]
+   },
+   "argument": "Success rates like 0.6667 suggest n=3 or 6 episodes; with n=3 the 95% Wilson interval for 2/3 is ~[0.21, 0.94], compatible with both 'robust' and 'broken'. Rerun >=100 seeds per stress case, add an oracle-model MPC baseline (true mass/drag) so failures can be attributed to the EML-JEPA model and not to the horizon or the cost, and report success vs disturbance magnitude curves."
+  },
+  {
+   "target": "CA-NEON-2 (manifold-tangential stealth fault)",
+   "stance": "AGREE (THEOREM) / DEMAND FPR",
+   "argument": "Any fault f with grad S . f = 0 is invisible to a static syzygy S to first order, so static ARCH_B TPR = 0 at residual 1e-15 is a theorem, not a surprise. But TPR = 1.0 for the joint differential guard is uninterpretable without the false-positive rate at the same threshold under nominal sensor noise; give the ROC/AUC per spacetime. Wave-BKL at 0.4375 already shows the guard is not universal. The 1e-15 residual floor is fp64 rounding; on fp32 hardware it rises to ~1e-7, which shrinks the detectable eps_tan accordingly."
+  },
+  {
+   "target": "CA-NEON-3 (try/finally, budget kill, tar|ssh, compile-once)",
+   "stance": "AGREE ON SAFETY / REJECT 9h->2h AS A COST ARGUMENT",
+   "quantitative": {
+    "neon_cold_compile_waste_usd_3x4090": 0.1669,
+    "neon_cold_compile_waste_gpu_min": 11.25,
+    "cost_1x4090_9h": 8.01,
+    "cost_4x4090_2h_plus_10min_boot_each": 7.713333333333333,
+    "orphan_pod_burn_usd_per_hour": 0.89
+   },
+   "argument": "Missing try/finally and a hard kill switch is the most dangerous bug in the campaign and must be fixed before any spend. Compile-once streaming saves the ~11 GPU-min (~$0.17) Neon measured; it does not make work cheaper. 9 h -> 2 h is wall-clock bought with parallel pods: 4 pods x (2 h + boot) costs $7.71 against $8.01 serial, nearly the same dollars. Each extra pod adds an orphan risk of $0.89/h. Parallelism is acceptable only after the watchdog exists, and only for workloads that are ready."
+  },
+  {
+   "target": "GPT+Neon: A100 80GB PCIe required for fp64",
+   "stance": "COMPROMISE: 1 h A100, GATED",
+   "argument": "For the LM, fp64 on GPU is unnecessary: v2 trains in fp32 and certifies the EML DAG in fp64 on CPU at ~1e-15. CA-GPT-2's claim (64:1 on the same chip) is tested by fp32 vs fp64 on the 4090 itself; an A100 adds a datacenter fp64 data point, and fp64 throughput at scale matters for the Exp 6 GR syzygy floor (1e-15). Residual monitoring at small batch runs on CPU fp64, so the A100 is justified only for a throughput benchmark of tagged fp64 at batch sizes the CPU cannot reach. Price conflict: GPT's table lists A100 PCIe at $2.09/h while the brief says $1.39/h, so read the live price before renting and skip the A100 if it exceeds $1.60/h."
+  }
+ ],
+ "consensus_ten_dollar_plan": {
+  "hard_cap_usd": 9.5,
+  "watchdog_stop_at_cumulative_usd": 9.0,
+  "phase0_local_zero_cost_gates": [
+   "Neon: runner with try/finally stop, background $ watchdog, proxy-safe tar|ssh, one compiled wheel/binary artifact",
+   "GPT: native real-f32 NVRTC kernel + fp64 fallback + Gate-0 domain flags, passing parity on Vulkan/CPU",
+   "GPT (t4d): CA-CLAUDE-1 sign-magnitude backward fix with the B=4096 relative-gradient test",
+   "Claude: run_exp1_continuous_eml_lm_v2.py --scale runpod dry-run on CPU for 50 steps (done locally at --scale local)"
+  ],
+  "phases": [
+   {
+    "phase": 1,
+    "gpu": "1x RTX 4090 (reuse an EXITED pod only if its host GPU is free)",
+    "hours": 0.5,
+    "rate": 0.89,
+    "usd": 0.45,
+    "work": "image pull, single compile, publish artifact, smoke tests"
+   },
+   {
+    "phase": 2,
+    "gpu": "2x RTX 4090 in parallel",
+    "hours_each": 3.0,
+    "rate": 0.89,
+    "usd": 5.34,
+    "work": {
+     "4090-A": "Exp1 v2 --scale runpod (d_model=128, n_ctx=32; 3 heads, time-boxed 2.5 h) + 0.5 h GPT f32-vs-tagged-f64 Nsight benchmark",
+     "4090-B": "GPT render seam + Gate-0 replay (1.5 h) and Neon hardened MPC with >=100 seeds/case (1.5 h)"
+    }
+   },
+   {
+    "phase": 3,
+    "gpu": "1x A100 80GB PCIe (only if live price <= $1.60/h and the f32 kernel exists)",
+    "hours": 1.0,
+    "rate": 1.39,
+    "usd": 1.39,
+    "work": "tagged fp64 throughput + Exp 6 joint differential guard ROC at batch scale"
+   }
+  ],
+  "gpu_hours": 7.5,
+  "estimated_cost_usd": 7.18,
+  "storage_and_idle_allowance_usd": 0.3,
+  "reserve_usd": 2.02,
+  "rejected": {
+   "3x4090+A100_parallel_8.5h (Neon)": "$8.57 + storage leaves <$1 reserve with no working kill switch yet",
+   "2x4090+H100 (GPT)": "H100 PCIe $2.89/h buys 2 h; no workload here is tensor-core bound",
+   "1x4090_9h (my Round 1)": "superseded: GPT's f32 benchmark and Neon's MPC rerun are independent of my LM sweep, so two pods save wall-clock at equal cost once the watchdog exists"
+  }
+ }
+}

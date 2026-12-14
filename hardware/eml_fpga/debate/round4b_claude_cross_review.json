@@ -1,0 +1,658 @@
+{
+ "stage": "4B",
+ "agent": "claude-1",
+ "model_family": "claude",
+ "terminal": "t4j",
+ "title": "Cross-model adversarial review: GPT champion_v2_afi (audited, stress-tested, fixed in place) and Neon aws_f2_v2 (read-only witness report)",
+ "method": "Every claim checked against RTL text, yowasp-yosys 0.71 xcup and ECP5 netlists, nextpnr-ecp5 and CXXRTL. Vivado 2025.2 is not available locally: every Vivado statement below is labelled ANALYTICAL. Logic depth is a yosys/ABC9 netlist proxy (LUT levels and CARRY4 cells between registers), calibrated against the one Vivado route we have (v1 champion n16: interpolate path 4.033 ns, 17 levels, WNS -0.202 ns).",
+ "verdict": {
+  "champion_v2_afi": "E1, E2, E3, E4 and the zero-multiplier invariant hold. The stress test found two functional bugs (non-monotone exp-overflow saturation, cross-context slot corruption from an out-of-range destination) and two timing gaps (program URAM without OREG; the combinational busy OR-tree reaching every slotbank URAM address pin). All four are fixed in place, re-verified bit-exact in CXXRTL, and re-synthesized for xcup (n=2,4,16) and ECP5.",
+  "aws_f2_v2": "Four witnessed defects (CA-1..CA-4): the 250 MHz sign-off gate is expected to fail on the unported v1 interpolator; SLOT_IO_RDATA returns wrong data with OKAY while busy; the SLR-crossing slices and AXI logic are not constrained to any SLR; exp-overflow saturation is non-monotone. Trap loss: none found. No edits made in aws_f2_v2/."
+ },
+ "files_changed": {
+  "hardware/eml_fpga/champion_v2_afi/champion_v2_top.v": "ecec98cb1ec43ecfaa54cee07f3540b5de80b9e15b75d6b4c532c80c01956141",
+  "hardware/eml_fpga/champion_v2_afi/champion_v2_cell.v": "1a7a456206c8952923a3e350df3d8560159734fd59eee5e74affb448fb251906",
+  "hardware/eml_fpga/champion_v2_afi/vectors.py": "a10bc5f28c4ba606e9c15190e667d99c8ea72a5885fe28ea0950dd788bbc7e87",
+  "regenerated_by_build_sh_and_bench": [
+   "champion_v2_afi/model.cc",
+   "champion_v2_afi/bench",
+   "champion_v2_afi/cxxrtl.json",
+   "champion_v2_afi/x2.json",
+   "champion_v2_afi/x4.json",
+   "champion_v2_afi/x16.json",
+   "champion_v2_afi/x2.log",
+   "champion_v2_afi/x4.log",
+   "champion_v2_afi/x16.log",
+   "champion_v2_afi/ecp5_n2.json",
+   "champion_v2_afi/ecp5_n2.log",
+   "champion_v2_afi/ecp5_stat_n2.json",
+   "champion_v2_afi/ecp5_route_n2.json",
+   "champion_v2_afi/ecp5_route_n2.log"
+  ],
+  "vectors_txt_unchanged_sha256": "bebe8151ad31269194d53e77e7c26ec77a04d7592b7b099b92c1cf7e0e9e67a9",
+  "new": "champion_v2_afi/claude_r4b/ (stress.py, stress_bench.cc, depth.py, verify_r4b.sh, before/ snapshots of GPT's originals, stress_before.json, stress_after.json, depth reports, f2_witness/)",
+  "not_touched": "debate/round4a_gpt_champion_v2.json (GPT's; its hashes_sha256 for the files above are now stale; report.py rewrites it and was not run), report.py, signoff.tcl, build.sh, bench.cc, aws_f2_v2/* (sha256 at audit time in claude_r4b/f2_witness/aws_f2_v2_sha256_at_audit.txt)"
+ },
+ "champion_v2_afi_audit": {
+  "E1_program_rom": {
+   "status": "PASS after fix F3",
+   "inference": "Five separate reg [26:0] prog[0:4095] arrays, synchronous read, no reset, no initial block, no asynchronous read, (* ram_style=\"ultra\", cascade_height=1 *). Each is exactly one URAM288 deep, so no cascade and no CAS_DIN hold path can exist; yosys maps 5 program URAM288 at n=2,4,16. ANALYTICAL for Vivado: nothing in the coding blocks URAM288 inference.",
+   "gap_found": "Only one read register (q<=prog[ra]): Vivado would map it to the URAM array latch with OREG_B=FALSE, leaving the unregistered URAM clock-to-out in front of the 5:1 bank mux and the 12-bit bank_addr adder (s<<3)+(s<<2)+ctx[4:1] that feed left/right/dest_addr. The same path was the ECP5 critical path (instruction_store[1].bank.prog DOB2 -> slot-address flop, 61.50 MHz).",
+   "fix": "F3"
+  },
+  "E2_slotbank_and_rom_sharing": {
+   "status": "PASS after fix F4",
+   "slotbank": "Port A is NO_CHANGE: port_a_addr = we ? wa : ra; if(we) mem<=wd; else qa<=mem. Port B is read-only. No reset on mem, qa, qb, qa_r or qb_r. hostout = qa[parity_r] = qa_r, which sits after the second (OREG) register, so there is no combinational tap before the OREG. Depth 4032 x 32 fits one URAM288 per parity bank.",
+   "rom_pair": "One 1024x53 ROM with two independent synchronous read ports per lane pair for log and one for exp; lane g uses port A and lane g+1 port B; read-only, so no port contention. Yosys: 3 RAMB18E2 per ROM, RAMB18E2 = 4N at n=2,4,16, no duplication.",
+   "gap_found": "busy (an OR of running, en0, en and 17 valid bits) selected the port-A write address and write data of every slotbank and fed host_we -> we -> port-A address mux. Worst register-to-URAM path: 8 LUT levels from valid[] flops into lanes[*].banks[*].bank.mem URAM288 (yosys depth); fanout about 2N x 45 pins.",
+   "fix": "F4"
+  },
+  "E3_interpolator_split": {
+   "status": "PASS",
+   "evidence": "champion_v2_interp registers g0, g1, g2 (three 4-term shift-add groups), high (bit-12 term + signed bias + rounding) and anchor; the next cycle adds them. Depth interp->xm / logmant: v1 10 LUT + 5 CARRY4 (Vivado 4.033 ns) -> v2 4 LUT + 11 CARRY4.",
+   "depth_proxy": {
+    "v1": {
+     "xm": [
+      4.65,
+      10,
+      5
+     ],
+     "logmant": [
+      4.5,
+      9,
+      10
+     ]
+    },
+    "before": {
+     "xm": [
+      2.55,
+      4,
+      11
+     ],
+     "logmant": [
+      2.55,
+      4,
+      11
+     ]
+    },
+    "after": {
+     "xm": [
+      2.55,
+      4,
+      11
+     ],
+     "logmant": [
+      2.55,
+      4,
+      11
+     ]
+    },
+    "f2": {
+     "xm": [
+      4.45,
+      9,
+      9
+     ],
+     "logmant": [
+      4.45,
+      9,
+      9
+     ]
+    }
+   },
+   "accumulator_wrap_check": "The 35-bit accumulator is zero-extended into the anchor sum, so a negative accumulator would add 2^22 instead of subtracting. Exhaustive check over all 1024 indices x 8191 remainders with the 9-bit refined bias tables: minimum accumulator 1,392,687 (exp) and 1,085,696 (log). Never negative, so the zero-extension is safe for the shipped tables."
+  },
+  "E4_odd_parity_and_critical_path": {
+   "status": "PASS",
+   "distance": "NCTX=24, D=17: odd and below NCTX. Operand read at edge e0 (valid[0]<=en), writeback at e0+17 (valid[16] high), next read of the same context at e0+24: 7 edges of margin. Context c writes bank c%2 while context c+17 (opposite parity) reads the sibling bank.",
+   "bank_depth": "index = 12*slot + ctx[4:1] <= 12*335 + 11 = 4031 < 4096: one URAM288 per parity bank, no depth cascade.",
+   "cxxrtl_raw": {
+    "program_length": 18346,
+    "dependent_steps": 180,
+    "tokens": 96,
+    "starts": 2,
+    "word_mismatches": 0,
+    "sentinel_reads": 0,
+    "flag_token_events_rtl": 915,
+    "flag_token_events_ref": 915,
+    "flag_event_set_equal": true,
+    "value_range": [
+     -16.47269630432129,
+     25888988.0
+    ],
+    "cycles": [
+     440325,
+     440325
+    ],
+    "first_commit": [
+     22,
+     22
+    ],
+    "last_commit": [
+     440325,
+     440325
+    ]
+   },
+   "critical_path_depth_proxy_n2": {
+    "before": {
+     "FF->slotbank URAM": {
+      "est_ns": 3.2,
+      "lut": 8,
+      "carry4": 0,
+      "muxf": 0,
+      "start": "Q:valid[11]",
+      "end": "lanes[1].banks[1].bank.mem.0.0"
+     },
+     "FF->program URAM": {
+      "est_ns": 2.4,
+      "lut": 6,
+      "carry4": 0,
+      "muxf": 0,
+      "start": "Q:valid[11]",
+      "end": "instruction_store[4].bank.prog.0.0"
+     },
+     "port->URAM": null,
+     "program URAM->decode FF": null,
+     "slotbank URAM->FF": null,
+     "interp->xm/logmant": {
+      "est_ns": 2.55,
+      "lut": 4,
+      "carry4": 11,
+      "muxf": 0,
+      "start": "Q:lanes[1].math.log_i.g1[5]",
+      "end": "Q:lanes[1].math.logmant[31]"
+     },
+     "total->aligned": {
+      "est_ns": 5.05,
+      "lut": 12,
+      "carry4": 1,
+      "muxf": 0,
+      "start": "Q:lanes[0].math.total[30]",
+      "end": "Q:lanes[0].math.aligned[31]"
+     },
+     "le1/lm1->minor": {
+      "est_ns": 3.85,
+      "lut": 9,
+      "carry4": 1,
+      "muxf": 0,
+      "start": "Q:lanes[1].math.le1[1]",
+      "end": "Q:lanes[1].math.minor[14]"
+     }
+    },
+    "after": {
+     "FF->slotbank URAM": null,
+     "FF->program URAM": null,
+     "port->URAM": {
+      "est_ns": 2.0,
+      "lut": 5,
+      "carry4": 0,
+      "muxf": 0,
+      "start": "$iopadmap$$paramod\\ARCH_CHAMPION_V2_BINARY32_URAM\\N_LANES=s3",
+      "end": "lanes[1].banks[1].bank.mem.0.0"
+     },
+     "program URAM->decode FF": {
+      "est_ns": 1.95,
+      "lut": 4,
+      "carry4": 3,
+      "muxf": 0,
+      "start": "Q:instruction_store[3].bank.q[19]",
+      "end": "Q:tags[16][11]"
+     },
+     "slotbank URAM->FF": null,
+     "interp->xm/logmant": {
+      "est_ns": 2.95,
+      "lut": 5,
+      "carry4": 11,
+      "muxf": 0,
+      "start": "Q:lanes[1].math.exp_i.g1[5]",
+      "end": "Q:lanes[1].math.xm[31]"
+     },
+     "total->aligned": {
+      "est_ns": 5.2,
+      "lut": 13,
+      "carry4": 0,
+      "muxf": 0,
+      "start": "Q:lanes[1].math.total[30]",
+      "end": "Q:lanes[1].math.aligned[31]"
+     },
+     "le1/lm1->minor": {
+      "est_ns": 3.85,
+      "lut": 9,
+      "carry4": 1,
+      "muxf": 0,
+      "start": "Q:lanes[1].math.le1[1]",
+      "end": "Q:lanes[1].math.minor[14]"
+     }
+    }
+   },
+   "residual_deepest_path": "total -> leading-one count -> 33-bit normalize shift -> aligned: 12-13 LUT levels in yosys, unchanged from v1 (where Vivado did not list it among the worst endpoints). After the fixes it is the ECP5 critical path (lanes[1].math.total -> aligned). If Vivado fails here, the legal retime is D=19 (still odd and < 24); a single extra stage (D=18) would break the parity invariant."
+  },
+  "zero_multipliers": {
+   "verilog_star_operators_after_stripping_attributes_and_comments": 0,
+   "DSP48E2": {
+    "2": 0,
+    "4": 0,
+    "16": 0
+   },
+   "ECP5_MULT18X18D": 0
+  }
+ },
+ "champion_v2_afi_stress_test": {
+  "harness": "claude_r4b/stress_bench.cc (generic CXXRTL driver, N_LANES=4, 96 tokens) + claude_r4b/stress.py. Reference: GPT's own integer-domain cell() from vectors.py on flush-to-zero inputs; expected flags gate0 = FTZ(b)<=0, ovf = ze>127 or result overflow, udf = ze<-126. Every commit tuple, completed_addr, bubble-free retirement and nonzero lane mask is checked.",
+  "suites": {
+   "edge": "989 pairs: a in {+-0, +-subnormals, 2^-126, 2^-25..2^-22, +-1, 0.5, 87..88.73, 89, 95, 100, 127.9, 128, 129, 1e10, 1e30, -86..-128, -1e30}; b in {+-0, +-subnormals, -1, -1e-30, -3e38, 2^-126, 1, 1+-ulp, e, 2, 0.5, 1e-38, 1e-30, 3.4e38, 1e30, 7}",
+   "random": "10752 pairs, a uniform in [-80, 80], b = +-exp(uniform[-80, 80]) with every 17th negative",
+   "ovsweep": "5376 values of a from 88.0 to 140.0 with b = 1",
+   "rawchain": "described under E4",
+   "slot_alias": "one gate with dst = 342, all 96 tokens"
+  },
+  "before": {
+   "edge": {
+    "pairs": 989,
+    "word_mismatches_vs_vectors_py": 207,
+    "gate0_mismatches": 0,
+    "ovf_mismatches": 0,
+    "udf_mismatches": 0,
+    "gate0_events": 516,
+    "ovf_events": 207,
+    "udf_events": 207,
+    "in_range_pairs": 231,
+    "max_abs_err_vs_fp64": 1.2234274420601516e+30,
+    "max_err_scaled_by_max_1_exp_a_plus_abs_ln_b": 1.7875430382474632e-07,
+    "max_abs_err_vs_fp64_where_result_abs_le_100": 3.651064162113471e-06
+   },
+   "random": {
+    "pairs": 10752,
+    "word_mismatches_vs_vectors_py": 0,
+    "gate0_mismatches": 0,
+    "ovf_mismatches": 0,
+    "udf_mismatches": 0,
+    "gate0_events": 633,
+    "ovf_events": 0,
+    "udf_events": 0,
+    "in_range_pairs": 10119,
+    "max_abs_err_vs_fp64": 3.977901464735962e+27,
+    "max_err_scaled_by_max_1_exp_a_plus_abs_ln_b": 1.3822117431081313e-07,
+    "max_abs_err_vs_fp64_where_result_abs_le_100": 1.2258053132541136e-05
+   },
+   "ovsweep": {
+    "pairs": 5376,
+    "word_mismatches_vs_vectors_py": 5301,
+    "gate0_mismatches": 0,
+    "ovf_mismatches": 0,
+    "udf_mismatches": 0,
+    "gate0_events": 0,
+    "ovf_events": 5301,
+    "udf_events": 0,
+    "in_range_pairs": 0,
+    "max_abs_err_vs_fp64": null,
+    "max_err_scaled_by_max_1_exp_a_plus_abs_ln_b": null,
+    "max_abs_err_vs_fp64_where_result_abs_le_100": null,
+    "monotone_decreases": 58,
+    "ovf_flagged": 5301,
+    "ovf_flagged_outputs_min": 1.7018732594231754e+38,
+    "ovf_flagged_outputs_not_FLT_MAX": 5301
+   },
+   "rawchain": {
+    "program_length": 18346,
+    "dependent_steps": 180,
+    "tokens": 96,
+    "starts": 2,
+    "word_mismatches": 0,
+    "sentinel_reads": 0,
+    "flag_token_events_rtl": 915,
+    "flag_token_events_ref": 915,
+    "flag_event_set_equal": true,
+    "value_range": [
+     -16.47269630432129,
+     25888988.0
+    ],
+    "cycles": [
+     440324,
+     440324
+    ],
+    "first_commit": [
+     21,
+     21
+    ],
+    "last_commit": [
+     440324,
+     440324
+    ]
+   },
+   "slot_alias": {
+    "program": "single gate dst=342 (out of range, accepted by iw)",
+    "preload_slot0": 5.0,
+    "clobbered_slot0_tokens": 32
+   },
+   "registered_busy_equivalence_cycles_checked": 0
+  },
+  "after": {
+   "edge": {
+    "pairs": 989,
+    "word_mismatches_vs_vectors_py": 0,
+    "gate0_mismatches": 0,
+    "ovf_mismatches": 0,
+    "udf_mismatches": 0,
+    "gate0_events": 516,
+    "ovf_events": 207,
+    "udf_events": 207,
+    "in_range_pairs": 231,
+    "max_abs_err_vs_fp64": 1.2234274420601516e+30,
+    "max_err_scaled_by_max_1_exp_a_plus_abs_ln_b": 1.7875430382474632e-07,
+    "max_abs_err_vs_fp64_where_result_abs_le_100": 3.651064162113471e-06
+   },
+   "random": {
+    "pairs": 10752,
+    "word_mismatches_vs_vectors_py": 0,
+    "gate0_mismatches": 0,
+    "ovf_mismatches": 0,
+    "udf_mismatches": 0,
+    "gate0_events": 633,
+    "ovf_events": 0,
+    "udf_events": 0,
+    "in_range_pairs": 10119,
+    "max_abs_err_vs_fp64": 3.977901464735962e+27,
+    "max_err_scaled_by_max_1_exp_a_plus_abs_ln_b": 1.3822117431081313e-07,
+    "max_abs_err_vs_fp64_where_result_abs_le_100": 1.2258053132541136e-05
+   },
+   "ovsweep": {
+    "pairs": 5376,
+    "word_mismatches_vs_vectors_py": 0,
+    "gate0_mismatches": 0,
+    "ovf_mismatches": 0,
+    "udf_mismatches": 0,
+    "gate0_events": 0,
+    "ovf_events": 5301,
+    "udf_events": 0,
+    "in_range_pairs": 0,
+    "max_abs_err_vs_fp64": null,
+    "max_err_scaled_by_max_1_exp_a_plus_abs_ln_b": null,
+    "max_abs_err_vs_fp64_where_result_abs_le_100": null,
+    "monotone_decreases": 0,
+    "ovf_flagged": 5301,
+    "ovf_flagged_outputs_min": 3.4028234663852886e+38,
+    "ovf_flagged_outputs_not_FLT_MAX": 0
+   },
+   "rawchain": {
+    "program_length": 18346,
+    "dependent_steps": 180,
+    "tokens": 96,
+    "starts": 2,
+    "word_mismatches": 0,
+    "sentinel_reads": 0,
+    "flag_token_events_rtl": 915,
+    "flag_token_events_ref": 915,
+    "flag_event_set_equal": true,
+    "value_range": [
+     -16.47269630432129,
+     25888988.0
+    ],
+    "cycles": [
+     440325,
+     440325
+    ],
+    "first_commit": [
+     22,
+     22
+    ],
+    "last_commit": [
+     440325,
+     440325
+    ]
+   },
+   "slot_alias": {
+    "program": "single gate dst=342 (out of range, accepted by iw)",
+    "preload_slot0": 5.0,
+    "clobbered_slot0_tokens": 0
+   },
+   "registered_busy_equivalence_cycles_checked": 1044130
+  },
+  "before_vs_original_oracle": "With GPT's unmodified vectors.py the original RTL also showed 0 word mismatches on ovsweep: the oracle clipped ze to 127 and so encoded the same non-monotone saturation. The monotonicity check, not the oracle, exposed it.",
+  "characterizations": [
+   "Subnormal b flushes to zero and raises gate0 (interface: subnormals flush); ln is then evaluated at 2^-22, matching the oracle.",
+   "a in [2^-24, 2^-23) is flushed to 0 by the ae<104 test while trunc(a*2^24) = 1; no output word differs because z>>3 is 0 in both cases (checked in the edge suite).",
+   "ln is evaluated in absolute Q.31 fixed point: near b = 1 its error is absolute (~7e-9), e.g. eml(-86, 1+2^-23) = -1.262e-7 vs exact -1.192e-7. Max error scaled by max(1, e^a + |ln b|): 1.79e-7 (edge), 1.38e-7 (random).",
+   "Inf/NaN inputs are outside the interface contract and are not trapped: b = +inf reads as 2^128, NaN payloads as large finite values (RTL reading, not simulated)."
+  ]
+ },
+ "champion_v2_afi_fixes": [
+  {
+   "id": "F1",
+   "kind": "functional bug",
+   "what": "exp(a) >= 2^128 kept the fraction of the true exp(a) with xe clamped to 254, so overflowing outputs fell anywhere in [1.70e38, 3.40e38] and were non-monotone in a (e.g. eml(88.7159,1) = 3.379e38 but eml(88.7256,1) = 1.706e38).",
+   "edit": "champion_v2_cell.v: result = ... (bias>254 || expov) ? {negative,8'hfe,23'h7fffff} : ...; negative is 0 in this case because le1 <= 134 < xe = 254. vectors.py oracle saturates the same way (xm all ones, clip to +-FLT_MAX); vectors.txt is byte-identical because no fixture overflows.",
+   "before": {
+    "ovf_flagged_outputs_not_FLT_MAX": 5301,
+    "monotone_decreases": 58,
+    "min_ovf_output": 1.7018732594231754e+38
+   },
+   "after": {
+    "ovf_flagged_outputs_not_FLT_MAX": 0,
+    "monotone_decreases": 0,
+    "min_ovf_output": 3.4028234663852886e+38
+   },
+   "timing": "No added depth on interp->xm (a first version that saturated xm added one LUT level there and was replaced)."
+  },
+  {
+   "id": "F2",
+   "kind": "functional bug",
+   "what": "Instruction slot fields are 9 bits and iw accepts any value, but only slots 0..335 exist. dst >= 342 wraps the 12-bit index 12*slot + ctx/2 into another context: dst=342 in context c overwrote slot 0 of context 16+c.",
+   "edit": "champion_v2_top.v: 17-bit dest_ok shift register (dest_slot < 336) beside valid; writeback we is gated by dest_ok[16]. The commit tuple still reports the instruction. Reads of out-of-range slots remain don't-care.",
+   "before": {
+    "clobbered_tokens": 32
+   },
+   "after": {
+    "clobbered_tokens": 0
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "timing (E1)",
+   "what": "Program URAM read had no output register.",
+   "edit": "champion_v2_program_bank: q0<=prog[ra]; q<=q0 (array latch + OREG). One fetch stage added (pcf, phasef, bank_self, enf); busy includes enf.",
+   "effect": "Start latency +1 cycle (first commit 21 -> 22); CPI 1 and D = 17 unchanged. The program-URAM -> bank mux -> bank_addr -> slot-address path now starts at a flop (4 LUT + 3 CARRY4). ECP5 critical path moved off this path."
+  },
+  {
+   "id": "F4",
+   "kind": "timing (E2)",
+   "what": "busy OR-tree drove every slotbank's write address, write data and we.",
+   "edit": "Port-A write address and data are selected by commit_valid (a flop; identical whenever we=1, since commit_valid implies busy and host_we requires !busy). busy is now a flop busy_r loaded with the next-state OR (running_next | running | enf | en0 | en | valid[15:0]).",
+   "equivalence": "stress_bench -DCHECK_BUSY asserts busy_r == running|enf|en0|en|(valid!=0) every cycle: 1044130 cycles, 0 violations.",
+   "effect": "Worst path into any URAM288 pin: before 8 LUT levels from valid[] flops; after 5 LUT levels from the hostaddr input ports (unconstrained in OOC), all register-sourced paths shorter."
+  }
+ ],
+ "champion_v2_afi_before_after": {
+  "gpt_bench_cxxrtl": {
+   "runs": 24,
+   "all_bit_exact_vs_oracle": true,
+   "steady_state_CPI_all_1": true,
+   "first_commit": {
+    "before": [
+     21
+    ],
+    "after": [
+     22
+    ]
+   },
+   "cycles_rtx": {
+    "before": 440324,
+    "after": 440325
+   },
+   "max_abs_err_vs_fp64_unchanged": true,
+   "note": "GPT bench.cc unchanged; it throws on any oracle word, commit tuple, gate0/ovf/udf mask, sticky or bubble mismatch, so exit 0 means all 24 runs passed."
+  },
+  "xcup_yosys": {
+   "2": {
+    "before": {
+     "FDRE": 2858,
+     "RAMB18E2": 8,
+     "RAMB36E2": 0,
+     "URAM288": 9,
+     "DSP48E2": 0,
+     "CARRY4": 366,
+     "LUT": 6682
+    },
+    "after": {
+     "FDRE": 3011,
+     "RAMB18E2": 8,
+     "RAMB36E2": 0,
+     "URAM288": 9,
+     "DSP48E2": 0,
+     "CARRY4": 366,
+     "LUT": 6586
+    }
+   },
+   "4": {
+    "before": {
+     "FDRE": 5622,
+     "RAMB18E2": 16,
+     "RAMB36E2": 0,
+     "URAM288": 13,
+     "DSP48E2": 0,
+     "CARRY4": 712,
+     "LUT": 13095
+    },
+    "after": {
+     "FDRE": 5775,
+     "RAMB18E2": 16,
+     "RAMB36E2": 0,
+     "URAM288": 13,
+     "DSP48E2": 0,
+     "CARRY4": 712,
+     "LUT": 13078
+    }
+   },
+   "16": {
+    "before": {
+     "FDRE": 22206,
+     "RAMB18E2": 64,
+     "RAMB36E2": 0,
+     "URAM288": 37,
+     "DSP48E2": 0,
+     "CARRY4": 2788,
+     "LUT": 51906
+    },
+    "after": {
+     "FDRE": 22359,
+     "RAMB18E2": 64,
+     "RAMB36E2": 0,
+     "URAM288": 37,
+     "DSP48E2": 0,
+     "CARRY4": 2788,
+     "LUT": 51828
+    }
+   }
+  },
+  "ecp5_n2": {
+   "before": {
+    "LUT4": 5701,
+    "FF": 4294,
+    "DP16KD": 116,
+    "MULT18X18D": 0,
+    "fmax_MHz": 61.5,
+    "critical_from": "instruction_store[1].bank.prog.0.0",
+    "critical_to": "lanes[0].banks[1].bank.rb_TRELLIS_FF_Q"
+   },
+   "after": {
+    "LUT4": 5587,
+    "FF": 4468,
+    "DP16KD": 116,
+    "MULT18X18D": 0,
+    "fmax_MHz": 71.79,
+    "critical_from": "lanes[1].math.total_TRELLIS_FF_Q_24",
+    "critical_to": "lanes[1].math.aligned_TRELLIS_FF_Q_27"
+   },
+   "note": "Same build.sh flow (100 MHz request, timing-allow-fail, unconstrained pins); both fail 100 MHz. The old critical path (program ROM DOB -> slot-address flop, targeted by F3) is gone; the new limit is the total -> aligned normalizer."
+  }
+ },
+ "champion_v2_afi_residual_risks": [
+  "VU47P 250 MHz is still unverified: run signoff.tcl 2/4/16 and read uram_properties.rpt for OREG_A/OREG_B = TRUE on all 5+2N URAM288.",
+  "signoff.tcl creates core_clk after synth_design, so Vivado synthesis is not timing-driven; read an XDC before synth_design.",
+  "The per-lane convert0..3 (256x36), exponent (256x39) and logbias/expbias (512x9) tables carry no rom_style; yosys uses 1 RAMB18 plus LUTs per lane, Vivado may choose BRAM, so the 4.0 eq-RAMB18/lane figure needs the Vivado utilization report.",
+  "hostaddr -> bank_addr adder -> port-A address is a combinational input-to-URAM path; the shell must drive hostaddr from a register.",
+  "Host reads with context 24..31 alias the next slot (12*slot + 12 = 12*(slot+1)); writes are already guarded."
+ ],
+ "aws_f2_v2_witness_report": {
+  "scope": "Read-only. eml_f2_champion_axi_top.v, champion_cluster_slr.v, build_vu47p_v2_vivado.tcl. Witness harness claude_r4b/f2_witness/f2_witness.cc compiles against Neon's unmodified f2_v2_cxxrtl.cc (N_CLUSTERS=3, N_LANES=2, 16 contexts) and drives it only through AXI4-Lite.",
+  "CA-1": {
+   "severity": "high",
+   "category": "Vivado sign-off gate / timing",
+   "finding": "champion_v2_eml_math keeps the v1 single-cycle 13-partial-product interpolate() for both logmant and xm. GPT's E3 split is not ported.",
+   "witness": "yosys xcup depth (flattened cluster, N_LANES=2): interp -> xm 9 LUT + 9 CARRY4 and lr1 -> logmant 9 LUT + 9 CARRY4, against v1 10 LUT + 5 CARRY4 (routed in Vivado at 4.033 ns, WNS -0.202 ns, n16, experiments/aws_f2_results/champion_n16) and champion v2 4 LUT + 11 CARRY4. build_vu47p_v2_vivado.tcl exits 1 on WNS < 0, so the 250 MHz gate is expected to fail (ANALYTICAL until run).",
+   "fix_note": "Porting champion_v2_interp adds one stage to each interpolator: with 16 contexts and D=15 that makes D=16 (even, equal to NCTX), which breaks the parity invariant. The F2 cluster needs GPT's NCTX=24 / D=17 datapath as a whole."
+  },
+  "CA-2": {
+   "severity": "medium",
+   "category": "AXI4-Lite host semantics",
+   "finding": "SLOT_IO_RDATA (0x2C) is not refused while busy (slot writes are SLVERR, reads are not). With en=1 the cluster's port-A address is the running program's left operand, so the read returns another slot's data with RRESP=OKAY.",
+   "witness": {
+    "start_bresp": 0,
+    "status_before_read": "0x21030201",
+    "status_after_read": "0x21030201",
+    "selected": "cluster0 ctx0 lane0 slot5",
+    "idle_read": 123,
+    "idle_rresp": 0,
+    "busy_read": 0,
+    "busy_read_hex": "00000000",
+    "busy_rresp": 0,
+    "after_read": 123,
+    "after_rresp": 0
+   },
+   "fix_note": "Return SLVERR (or hold the read until !top_busy) for 0x2C when top_busy."
+  },
+  "CA-3": {
+   "severity": "medium",
+   "category": "SLR crossing / Vivado Tcl",
+   "finding": "The Tcl adds only cells matching '.*slr_cluster\\[c\\]\\.u_cluster.*' and u_replay_bram to pblocks. The fwd_s1_*/fwd_s2_*/rev_s1_*/rev_s2_* slice registers are declared in the slr_cluster[c] generate scope, outside u_cluster, and the AXI FSM, batch FSM and FIFO pointers and peek logic are at top level: none is constrained to any SLR, and no USER_SLL_REG/Laguna property is set. The 'zero combinational cross-SLR nets' and 'AXI slave in SLR1' claims are therefore not enforced: Vivado may place both forward stages in SLR1 and route fwd_s2_haddr -> leftaddr mux -> slotbank URAM address across the SLR boundary.",
+   "witness": "build_vu47p_v2_vivado.tcl lines 77-92 (pblock assignment) against eml_f2_champion_axi_top.v lines 396-437 and 478-501 (slice registers outside u_cluster).",
+   "also": [
+    "create_clock is applied after synth_design (line 52 vs 41), so synthesis is not timing-driven.",
+    "Line 107 runs route_design -directive Explore; round4a_neon_f2_v2_shell.json states AggressiveExplore."
+   ],
+   "fix_note": "Put fwd_s1_* and rev_s2_* plus the AXI/FIFO logic in pblock_slr1, fwd_s2_* and rev_s1_* in pblock_slr{c%3}, set USER_SLL_REG true on the crossing pairs, and read the clock constraint before synth_design."
+  },
+  "CA-4": {
+   "severity": "medium",
+   "category": "datapath (inherited from v1)",
+   "finding": "Same non-monotone exp-overflow saturation as champion F1: for ze1 > 127, xe is clamped to 254 but xm keeps the fraction of the true exp(a). The flag is raised, but the stored value feeds later gates.",
+   "witness": {
+    "b": 1.0,
+    "points": [
+     {
+      "a": 88,
+      "out": 1.6516363e+38,
+      "hex": "7ef882b7"
+     },
+     {
+      "a": 88.7159,
+      "out": 3.379307e+38,
+      "hex": "7f7e3b16"
+     },
+     {
+      "a": 88.72558,
+      "out": 1.7060786e+38,
+      "hex": "7f0059e1"
+     },
+     {
+      "a": 100,
+      "out": 2.0508707e+38,
+      "hex": "7f1a4a55"
+     }
+    ],
+    "status": "0x2103021e"
+   },
+   "fix_note": "One-line override as in F1: result = (bias>254 || expov) ? +-FLT_MAX : ..."
+  },
+  "checked_and_not_found": {
+   "multi_lane_simultaneous_trap_loss": "No loss. Each lane has its own 16-context tracker updated in parallel on commit; drain is serialized per cluster (one granted cluster at a time, zero push contention); a cluster is granted only when fifo_free >= 16*N_LANES, its maximum record count; drain_done and the last rep_valid cross the same 2-stage reverse pipeline and arrive together while still in ST_DRAIN_WAIT. Neon's rtx test (96 rays faulting at PC 4988 -> 96 records) agrees.",
+   "axi4_lite_handshakes": "No VALID/READY violation found: AWREADY/WREADY drop after their handshakes and return only after B completes; BVALID and RVALID hold until READY; ARREADY stays low while a read is pending; writes are held (not dropped) while a 0x2C read is pending, and that read completes without depending on B, so there is no deadlock.",
+   "slot_aliasing": "Not present in F2: slot index is {slot, ctx[3:1]} <= 4095, so out-of-range slots land in unused URAM rows instead of another context."
+  },
+  "resource_claim_note": {
+   "category": "accounting (ANALYTICAL)",
+   "finding": "Neon reports 2 URAM288 per cluster for prog[0:18345] x 27. Yosys reaches 2 by packing several 27-bit words into each 72-bit row and reading through both ports (prog.0.0 and prog.0.1: DOUT_A and DOUT_B 72 bits each). Vivado URAM288 inference uses one 4096 x 72 block per 4096 words with no sub-row packing, so expect ceil(18346/4096) = 5 URAM288 per cluster (with cascade_height=1, a fabric 5:1 mux). For the 3 x 2 configuration: 12 + 15 = 27 URAM288, not 18."
+  }
+ },
+ "reproduce": "bash hardware/eml_fpga/champion_v2_afi/claude_r4b/verify_r4b.sh (from the repository root)"
+}

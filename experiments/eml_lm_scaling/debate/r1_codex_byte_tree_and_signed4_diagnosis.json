@@ -1,0 +1,1204 @@
+{
+  "source_sha256": "8f9615aff3c2a55ca7df9e43e70a2b03217ba8370e142945e00b158e58befa36",
+  "experiment": "Additive conditional byte-tree logit model with B1 ShiftAdamW",
+  "scope": "Architectural replacement for Signed4. Finite-budget CPU experiment on this corpus. These exponents do not measure the original dense Signed4 family or a universal neural scaling law.",
+  "protocol": {
+    "data": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/eml_lm_scaling/b3_corpus_ctx128.npz",
+    "data_sha256": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+    "context": 128,
+    "training_stream": 73,
+    "replicate_training_stream": 173,
+    "validation_stream": 73,
+    "validation_tokens": 32768,
+    "train_batch_tokens": 512,
+    "model_seed": 7,
+    "initialization": "zero log odds offsets",
+    "lr_shift": 7,
+    "control_lr_shift": 5,
+    "beta1": 0.875,
+    "beta2": 0.96875,
+    "epsilon": 5.960464477539063e-08,
+    "shrinkage": 7.62939453125e-06,
+    "cpu_threads": 4,
+    "torch_version": "2.15.0+cpu",
+    "evaluation": "Identical 256 held-out windows at each checkpoint. Distinct training window order per stream. Training uses the same permutation rule as Corpus.batches. No test split or GPU campaign files used."
+  },
+  "baseline_supplied_by_request": {
+    "D": 524288,
+    "standard_nll": [
+      2.825,
+      2.512,
+      2.339,
+      2.222
+    ],
+    "pure_eml_by_named_rung": {
+      "25K": 2.699,
+      "100K": 2.711,
+      "400K": 2.711,
+      "1.6M": 2.752,
+      "25M": 2.886,
+      "100M": 3.066
+    },
+    "caveat": "User-supplied context. Compare new rungs within their matched validation protocol."
+  },
+  "architecture": {
+    "history_bytes": 4,
+    "output_bits": 8,
+    "terms_per_conditional": 5,
+    "formula": "s = root[prefix] + sum_k table_k[context_k,prefix]. log P(byte|history) = sum_bits -softplus(s if bit=0 else -s). Sibling probabilities sum to one. No vocabulary softmax is needed.",
+    "training": "Each visited logit has exact accumulated gradient (sigmoid(s)-bit)/512. Duplicate visits are accumulated before the repository's B1 binary32 optimizer updates every word; the finite-precision CPU kernel uses the B1 ROMs.",
+    "hardware_boundary": "Byte history and generated prefix select embedding addresses. Immutable integer routing uses XOR, shifts, addition and fixed-modulus reduction (shift/subtract implementation). It precedes continuous arithmetic. An atomic DAG is materialized for selected parameter leaves, as with the original token embeddings. FPGA placement, lookup bandwidth and full training throughput for this addressing scheme are unmeasured.",
+    "rationale": "A direct unit derivative from each logit to a selected offset avoids a dense 1/d probability factor. Width purchases more independently addressable context/prefix contrasts. No learned gates or padding tensors.",
+    "limitation": "This is a four-byte conditional model. Additional parameters eventually exhaust contextual distinctions and data support. It has a different inductive bias and memory-access pattern from a 128-position attention block."
+  },
+  "parameter_parity": [
+    {
+      "rung": 0,
+      "original": 25056,
+      "new": 25056,
+      "banks": [
+        6200,
+        6200,
+        6200,
+        6201
+      ]
+    },
+    {
+      "rung": 1,
+      "original": 100064,
+      "new": 100064,
+      "banks": [
+        24952,
+        24952,
+        24952,
+        24953
+      ]
+    },
+    {
+      "rung": 2,
+      "original": 399988,
+      "new": 399988,
+      "banks": [
+        65280,
+        111484,
+        111484,
+        111485
+      ]
+    },
+    {
+      "rung": 3,
+      "original": 1599984,
+      "new": 1599984,
+      "banks": [
+        65280,
+        511483,
+        511483,
+        511483
+      ]
+    },
+    {
+      "rung": 4,
+      "original": 6400112,
+      "new": 6400112,
+      "banks": [
+        65280,
+        2111525,
+        2111526,
+        2111526
+      ]
+    },
+    {
+      "rung": 5,
+      "original": 24999072,
+      "new": 24999072,
+      "banks": [
+        65280,
+        8311179,
+        8311179,
+        8311179
+      ]
+    },
+    {
+      "rung": 6,
+      "original": 100000064,
+      "new": 100000064,
+      "banks": [
+        65280,
+        16711680,
+        41611424,
+        41611425
+      ]
+    }
+  ],
+  "reachability": "For order k, previous-byte permutations and packed xor-shift permute all 256^k histories. For a fixed tree node, XOR with its salt is invertible. Given the resulting history, the rotated node permutation is invertible. The resulting integer spans [0,255*256^k). Bank lengths never exceed that range. Modulo therefore reaches every allocated word; a finite stream touches a reported subset.",
+  "val_nll_nats": [
+    {
+      "N": 25056,
+      "D": 32768,
+      "val_nll_nats": 3.7599897607542667,
+      "used_parameters": 22500,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 1.7793982998171032e-07
+      }
+    },
+    {
+      "N": 25056,
+      "D": 131072,
+      "val_nll_nats": 2.7422592425619152,
+      "used_parameters": 23358,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 7.434677371520593e-07
+      }
+    },
+    {
+      "N": 25056,
+      "D": 524288,
+      "val_nll_nats": 2.4490456627928876,
+      "used_parameters": 23872,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 19.531976879901137,
+        "max_nll_error_vs_binary32_fused_scores": 8.358174650169303e-07
+      }
+    },
+    {
+      "N": 100064,
+      "D": 32768,
+      "val_nll_nats": 3.675785644387238,
+      "used_parameters": 73000,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 1.7745979441485815e-07
+      }
+    },
+    {
+      "N": 100064,
+      "D": 131072,
+      "val_nll_nats": 2.557404407914733,
+      "used_parameters": 80035,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 4.458071032331645e-07
+      }
+    },
+    {
+      "N": 100064,
+      "D": 524288,
+      "val_nll_nats": 2.2052922314552603,
+      "used_parameters": 83082,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 19.33099370137363,
+        "max_nll_error_vs_binary32_fused_scores": 8.406566305296792e-07
+      }
+    },
+    {
+      "N": 399988,
+      "D": 32768,
+      "val_nll_nats": 3.6349049667514826,
+      "used_parameters": 181406,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 1.564407465792783e-07
+      }
+    },
+    {
+      "N": 399988,
+      "D": 131072,
+      "val_nll_nats": 2.4588351998856615,
+      "used_parameters": 263200,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 4.96642832636951e-07
+      }
+    },
+    {
+      "N": 399988,
+      "D": 524288,
+      "val_nll_nats": 2.0453149645021433,
+      "used_parameters": 302479,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 18.99154238941533,
+        "max_nll_error_vs_binary32_fused_scores": 1.081446502126937e-06
+      }
+    },
+    {
+      "N": 1599984,
+      "D": 32768,
+      "val_nll_nats": 3.6196418531575763,
+      "used_parameters": 253059,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 1.8720030858787595e-07
+      }
+    },
+    {
+      "N": 1599984,
+      "D": 131072,
+      "val_nll_nats": 2.4241959754253535,
+      "used_parameters": 534183,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 16.154262241479262,
+        "max_nll_error_vs_binary32_fused_scores": 5.018309003901322e-07
+      }
+    },
+    {
+      "N": 1599984,
+      "D": 524288,
+      "val_nll_nats": 1.9755312523513657,
+      "used_parameters": 862115,
+      "atomic_validation": {
+        "scored_validation_bytes": 32768,
+        "atomic_gate_evaluations": 35651584,
+        "gate0_pole_violations": 0,
+        "min_ln_argument": 2.6217273894613575e-07,
+        "max_exp_argument": 18.452360017158384,
+        "max_nll_error_vs_binary32_fused_scores": 7.691295813572196e-07
+      }
+    }
+  ],
+  "joint_fit": {
+    "form": "L_inf + A (N/Nmin)^(-alpha) + B (D/Dmin)^(-beta)",
+    "L_inf": 1.8025101810321005,
+    "A": 0.3656825264777086,
+    "B": 1.6931595334157634,
+    "alpha": 0.47011023691133247,
+    "beta": 0.7901000169488338,
+    "rmse": 0.05243229119922926,
+    "effective_alpha_final_D": 0.05195402772515965,
+    "effective_beta_largest_N": 0.21840157170795124
+  },
+  "replicate_val_nll_nats": [
+    {
+      "N": 25056,
+      "D": 32768,
+      "val_nll_nats": 3.7451808980354224,
+      "used_parameters": 22290
+    },
+    {
+      "N": 25056,
+      "D": 131072,
+      "val_nll_nats": 2.7508476727426343,
+      "used_parameters": 23301
+    },
+    {
+      "N": 25056,
+      "D": 524288,
+      "val_nll_nats": 2.462909693431231,
+      "used_parameters": 23884
+    },
+    {
+      "N": 100064,
+      "D": 32768,
+      "val_nll_nats": 3.6598089260015736,
+      "used_parameters": 72225
+    },
+    {
+      "N": 100064,
+      "D": 131072,
+      "val_nll_nats": 2.562453283181114,
+      "used_parameters": 79834
+    },
+    {
+      "N": 100064,
+      "D": 524288,
+      "val_nll_nats": 2.21430204794299,
+      "used_parameters": 83054
+    },
+    {
+      "N": 399988,
+      "D": 32768,
+      "val_nll_nats": 3.6207791646124416,
+      "used_parameters": 176041
+    },
+    {
+      "N": 399988,
+      "D": 131072,
+      "val_nll_nats": 2.4617584918699924,
+      "used_parameters": 262136
+    },
+    {
+      "N": 399988,
+      "D": 524288,
+      "val_nll_nats": 2.052881653720501,
+      "used_parameters": 301841
+    },
+    {
+      "N": 1599984,
+      "D": 32768,
+      "val_nll_nats": 3.6065464069279267,
+      "used_parameters": 242610
+    },
+    {
+      "N": 1599984,
+      "D": 131072,
+      "val_nll_nats": 2.428284956125142,
+      "used_parameters": 528613
+    },
+    {
+      "N": 1599984,
+      "D": 524288,
+      "val_nll_nats": 1.9849006167829788,
+      "used_parameters": 857593
+    }
+  ],
+  "replicate_fit": {
+    "form": "L_inf + A (N/Nmin)^(-alpha) + B (D/Dmin)^(-beta)",
+    "L_inf": 1.8160224466809896,
+    "A": 0.36553859922259674,
+    "B": 1.6676568186220864,
+    "alpha": 0.48328211650943115,
+    "beta": 0.7866286746626969,
+    "rmse": 0.05353874258405741,
+    "effective_alpha_final_D": 0.052179469126885626,
+    "effective_beta_largest_N": 0.21538780342533442
+  },
+  "paired_window_improvements": [
+    {
+      "D": 32768,
+      "from_N": 25056,
+      "to_N": 100064,
+      "improvement": 0.0842041163670289,
+      "paired_window_ci95": [
+        0.08031154718458085,
+        0.08802779269365003
+      ]
+    },
+    {
+      "D": 32768,
+      "from_N": 100064,
+      "to_N": 399988,
+      "improvement": 0.040880677635755175,
+      "paired_window_ci95": [
+        0.03858852765934253,
+        0.043272072231490495
+      ]
+    },
+    {
+      "D": 32768,
+      "from_N": 399988,
+      "to_N": 1599984,
+      "improvement": 0.01526311359390594,
+      "paired_window_ci95": [
+        0.014062253310675881,
+        0.01643788577227439
+      ]
+    },
+    {
+      "D": 131072,
+      "from_N": 25056,
+      "to_N": 100064,
+      "improvement": 0.18485483464718183,
+      "paired_window_ci95": [
+        0.17788992357965014,
+        0.19193813952371494
+      ]
+    },
+    {
+      "D": 131072,
+      "from_N": 100064,
+      "to_N": 399988,
+      "improvement": 0.09856920802907165,
+      "paired_window_ci95": [
+        0.09356025924424158,
+        0.10330190782195187
+      ]
+    },
+    {
+      "D": 131072,
+      "from_N": 399988,
+      "to_N": 1599984,
+      "improvement": 0.03463922446030784,
+      "paired_window_ci95": [
+        0.03204650318337416,
+        0.03734337703505343
+      ]
+    },
+    {
+      "D": 524288,
+      "from_N": 25056,
+      "to_N": 100064,
+      "improvement": 0.24375343133762697,
+      "paired_window_ci95": [
+        0.23162464172235384,
+        0.25611773765134777
+      ]
+    },
+    {
+      "D": 524288,
+      "from_N": 100064,
+      "to_N": 399988,
+      "improvement": 0.15997726695311687,
+      "paired_window_ci95": [
+        0.14962747468728257,
+        0.1703895536533692
+      ]
+    },
+    {
+      "D": 524288,
+      "from_N": 399988,
+      "to_N": 1599984,
+      "improvement": 0.06978371215077789,
+      "paired_window_ci95": [
+        0.06355486823466479,
+        0.07592882253796947
+      ]
+    }
+  ],
+  "uncertainty": "Percentile bootstrap resamples validation windows in pairs. It conditions on the fitted model. Shared documents can correlate windows. The second stream tests training-order sensitivity; neither check estimates out-of-corpus uncertainty.",
+  "fit_interpretation": "Unweighted nonlinear least squares on 12 observations, with a nonnegative fitted floor. Effective log-log slopes are also given without subtracting a floor. N and D interact; three D levels cannot identify an asymptotic exponent precisely.",
+  "learning_rate_comparison": "The 2^-5 arm directly matches the supplied EML learning rate. It learns faster at small D; 2^-7 gives lower final loss at the two widest measured rungs. No global optimum for learning rate was estimated.",
+  "baseline_lr_control": [
+    {
+      "N": 25056,
+      "D": 32768,
+      "val_nll_nats": 2.8218850794148134,
+      "used_parameters": 22500
+    },
+    {
+      "N": 25056,
+      "D": 131072,
+      "val_nll_nats": 2.5346354823034285,
+      "used_parameters": 23358
+    },
+    {
+      "N": 25056,
+      "D": 524288,
+      "val_nll_nats": 2.4915331080786522,
+      "used_parameters": 23872
+    },
+    {
+      "N": 100064,
+      "D": 32768,
+      "val_nll_nats": 2.646040998710956,
+      "used_parameters": 73000
+    },
+    {
+      "N": 100064,
+      "D": 131072,
+      "val_nll_nats": 2.3023633829039203,
+      "used_parameters": 80035
+    },
+    {
+      "N": 100064,
+      "D": 524288,
+      "val_nll_nats": 2.2873005727736664,
+      "used_parameters": 83082
+    },
+    {
+      "N": 399988,
+      "D": 32768,
+      "val_nll_nats": 2.5491938488653885,
+      "used_parameters": 181406
+    },
+    {
+      "N": 399988,
+      "D": 131072,
+      "val_nll_nats": 2.1477925452976097,
+      "used_parameters": 263200
+    },
+    {
+      "N": 399988,
+      "D": 524288,
+      "val_nll_nats": 2.154337254766289,
+      "used_parameters": 302479
+    },
+    {
+      "N": 1599984,
+      "D": 32768,
+      "val_nll_nats": 2.512491835699241,
+      "used_parameters": 253059
+    },
+    {
+      "N": 1599984,
+      "D": 131072,
+      "val_nll_nats": 2.071540485706427,
+      "used_parameters": 534183
+    },
+    {
+      "N": 1599984,
+      "D": 524288,
+      "val_nll_nats": 2.0237706283691606,
+      "used_parameters": 862115
+    }
+  ],
+  "zero_multiplier_proof": {
+    "operations": "Parameter gather, addition, negation, softplus and addition of log probabilities. Softplus(s)=ln(1+exp(s)). EmlDag lowers each of those operations to exp(left)-ln(right). Model arithmetic contains zero general weight-activation and activation-activation products. The optimizer's host integer ROM interpolation has a software product; B1 implements it by shifts/adds.",
+    "domain": "For finite reals, exp is positive and softplus takes ln(1+exp(s)). In EmlDag.add(u,v), the helper p=ln(exp(u)+exp(e)) is positive and strictly greater than u, so both p and p-u passed to ln_pos are positive. Negation and subtraction use exp on their log-input edges. Floating-point validation is recorded separately.",
+    "full_vocab_final": [
+      {
+        "gates": 26511,
+        "wavefront_depth": 185,
+        "min_ln_arg": 6.637786053737897e-09,
+        "max_exp_arg": 20.83048735469864,
+        "gate0_pole_violations": 0,
+        "multiplications": 0,
+        "unique_parameter_leaves": 1254,
+        "logits": 256,
+        "max_absolute_logit_error": 7.105427357601002e-15,
+        "probability_mass": 1.0000000000000044
+      },
+      {
+        "gates": 26525,
+        "wavefront_depth": 185,
+        "min_ln_arg": 1.4909665555224613e-09,
+        "max_exp_arg": 22.323841232319168,
+        "gate0_pole_violations": 0,
+        "multiplications": 0,
+        "unique_parameter_leaves": 1268,
+        "logits": 256,
+        "max_absolute_logit_error": 7.105427357601002e-15,
+        "probability_mass": 1.000000000000003
+      },
+      {
+        "gates": 26528,
+        "wavefront_depth": 185,
+        "min_ln_arg": 4.8987757702261636e-08,
+        "max_exp_arg": 18.831695412862686,
+        "gate0_pole_violations": 0,
+        "multiplications": 0,
+        "unique_parameter_leaves": 1271,
+        "logits": 256,
+        "max_absolute_logit_error": 8.881784197001252e-15,
+        "probability_mass": 1.0000000000000033
+      },
+      {
+        "gates": 26532,
+        "wavefront_depth": 185,
+        "min_ln_arg": 4.667409252675967e-08,
+        "max_exp_arg": 18.880076590090926,
+        "gate0_pole_violations": 0,
+        "multiplications": 0,
+        "unique_parameter_leaves": 1275,
+        "logits": 256,
+        "max_absolute_logit_error": 8.881784197001252e-15,
+        "probability_mass": 1.000000000000005
+      }
+    ],
+    "validation_checkpoints": 12,
+    "evaluated_byte_targets": 393216,
+    "gate0_pole_violations": 0
+  },
+  "baseline_probes": {
+    "real_model_probe": {
+      "protocol": "Untrained actual PureEMLLM, eager Signed4, first 8 inputs of first seed-73 training window, mean cross entropy. Short-context probe; distinct from the live training run.",
+      "rungs": [
+        {
+          "rung": 0,
+          "N": 25056,
+          "width": 32,
+          "gradients": {
+            "first.q": {
+              "mean": 1.0427959828973599e-08,
+              "rms": 1.6613165954026954e-08,
+              "fraction_below_eps": 0.990234375
+            },
+            "first.k": {
+              "mean": 1.0661604932238333e-08,
+              "rms": 1.9302955678313083e-08,
+              "fraction_below_eps": 0.9755859375
+            },
+            "first.v": {
+              "mean": 6.364847649820149e-05,
+              "rms": 9.507121285423636e-05,
+              "fraction_below_eps": 0.0
+            },
+            "first.o": {
+              "mean": 0.00048177805729210377,
+              "rms": 0.0008646628120914102,
+              "fraction_below_eps": 0.005859375
+            },
+            "first.up": {
+              "mean": 2.0710685930680484e-05,
+              "rms": 2.9743905543000437e-05,
+              "fraction_below_eps": 0.00390625
+            },
+            "first.down": {
+              "mean": 0.00024189763644244522,
+              "rms": 0.0005048055900260806,
+              "fraction_below_eps": 0.0
+            },
+            "last.q": {
+              "mean": 1.0427959828973599e-08,
+              "rms": 1.6613165954026954e-08,
+              "fraction_below_eps": 0.990234375
+            },
+            "last.k": {
+              "mean": 1.0661604932238333e-08,
+              "rms": 1.9302955678313083e-08,
+              "fraction_below_eps": 0.9755859375
+            },
+            "last.v": {
+              "mean": 6.364847649820149e-05,
+              "rms": 9.507121285423636e-05,
+              "fraction_below_eps": 0.0
+            },
+            "last.o": {
+              "mean": 0.00048177805729210377,
+              "rms": 0.0008646628120914102,
+              "fraction_below_eps": 0.005859375
+            },
+            "last.up": {
+              "mean": 2.0710685930680484e-05,
+              "rms": 2.9743905543000437e-05,
+              "fraction_below_eps": 0.00390625
+            },
+            "last.down": {
+              "mean": 0.00024189763644244522,
+              "rms": 0.0005048055900260806,
+              "fraction_below_eps": 0.0
+            },
+            "readout": {
+              "mean": 0.0004809753445442766,
+              "rms": 0.002773144282400608,
+              "fraction_below_eps": 0.0
+            }
+          }
+        },
+        {
+          "rung": 2,
+          "N": 399988,
+          "width": 96,
+          "gradients": {
+            "first.q": {
+              "mean": 4.3092937551669763e-10,
+              "rms": 5.976167338772598e-10,
+              "fraction_below_eps": 1.0
+            },
+            "first.k": {
+              "mean": 4.464751623967089e-10,
+              "rms": 7.040291682969269e-10,
+              "fraction_below_eps": 1.0
+            },
+            "first.v": {
+              "mean": 5.43671058039763e-06,
+              "rms": 7.72322528064251e-06,
+              "fraction_below_eps": 0.008572048507630825
+            },
+            "first.o": {
+              "mean": 5.909526953473687e-05,
+              "rms": 9.233837045030668e-05,
+              "fraction_below_eps": 0.0
+            },
+            "first.up": {
+              "mean": 6.764823865523795e-07,
+              "rms": 9.436370191906462e-07,
+              "fraction_below_eps": 0.06480076909065247
+            },
+            "first.down": {
+              "mean": 1.3771807061857544e-05,
+              "rms": 2.51011206273688e-05,
+              "fraction_below_eps": 0.009759304113686085
+            },
+            "last.q": {
+              "mean": 3.4389993630590254e-10,
+              "rms": 6.182622747097355e-10,
+              "fraction_below_eps": 1.0
+            },
+            "last.k": {
+              "mean": 3.6992628404952654e-10,
+              "rms": 7.454376005355812e-10,
+              "fraction_below_eps": 1.0
+            },
+            "last.v": {
+              "mean": 5.151989171281457e-06,
+              "rms": 6.9992320277378894e-06,
+              "fraction_below_eps": 0.0014105902519077063
+            },
+            "last.o": {
+              "mean": 5.892113040317781e-05,
+              "rms": 9.228313865605742e-05,
+              "fraction_below_eps": 0.0
+            },
+            "last.up": {
+              "mean": 6.707506372549688e-07,
+              "rms": 9.83448217084515e-07,
+              "fraction_below_eps": 0.07425667345523834
+            },
+            "last.down": {
+              "mean": 1.3731830222241115e-05,
+              "rms": 2.5001121684908867e-05,
+              "fraction_below_eps": 0.008444579318165779
+            },
+            "readout": {
+              "mean": 0.00016021750343497843,
+              "rms": 0.0009147353703156114,
+              "fraction_below_eps": 0.0
+            }
+          }
+        },
+        {
+          "rung": 3,
+          "N": 1599984,
+          "width": 200,
+          "gradients": {
+            "first.q": {
+              "mean": 6.1096288618556205e-12,
+              "rms": 8.458958360157975e-12,
+              "fraction_below_eps": 1.0
+            },
+            "first.k": {
+              "mean": 5.471731141099001e-12,
+              "rms": 9.388847338476225e-12,
+              "fraction_below_eps": 1.0
+            },
+            "first.v": {
+              "mean": 9.970721066565602e-07,
+              "rms": 1.419753061782103e-06,
+              "fraction_below_eps": 0.040449999272823334
+            },
+            "first.o": {
+              "mean": 1.3828122973791324e-05,
+              "rms": 2.6865604013437405e-05,
+              "fraction_below_eps": 0.009600000455975533
+            },
+            "first.up": {
+              "mean": 2.0553194701733446e-07,
+              "rms": 2.902434061979875e-07,
+              "fraction_below_eps": 0.2356014996767044
+            },
+            "first.down": {
+              "mean": 5.199691713642096e-06,
+              "rms": 1.1718371752067469e-05,
+              "fraction_below_eps": 0.03256579115986824
+            },
+            "last.q": {
+              "mean": 1.4400848569184888e-11,
+              "rms": 2.0156987190489417e-11,
+              "fraction_below_eps": 1.0
+            },
+            "last.k": {
+              "mean": 1.2318622684415192e-11,
+              "rms": 2.0125097768830535e-11,
+              "fraction_below_eps": 1.0
+            },
+            "last.v": {
+              "mean": 9.799161944101797e-07,
+              "rms": 1.4043054079593276e-06,
+              "fraction_below_eps": 0.044449999928474426
+            },
+            "last.o": {
+              "mean": 1.383206563332351e-05,
+              "rms": 2.6735157007351518e-05,
+              "fraction_below_eps": 0.009850000031292439
+            },
+            "last.up": {
+              "mean": 2.0403587086548214e-07,
+              "rms": 2.8959908604520024e-07,
+              "fraction_below_eps": 0.24369360506534576
+            },
+            "last.down": {
+              "mean": 5.19948844157625e-06,
+              "rms": 1.1725310287147295e-05,
+              "fraction_below_eps": 0.03459586575627327
+            },
+            "readout": {
+              "mean": 7.686331809964031e-05,
+              "rms": 0.0004465858801268041,
+              "fraction_below_eps": 0.0
+            }
+          }
+        },
+        {
+          "rung": 6,
+          "N": 100000064,
+          "width": 740,
+          "gradients": {
+            "first.q": {
+              "mean": 1.1574985761542145e-13,
+              "rms": 1.622236280853992e-13,
+              "fraction_below_eps": 1.0
+            },
+            "first.k": {
+              "mean": 9.720531129152332e-14,
+              "rms": 1.6558573902227675e-13,
+              "fraction_below_eps": 1.0
+            },
+            "first.v": {
+              "mean": 3.418910310415413e-08,
+              "rms": 4.60858018414001e-08,
+              "fraction_below_eps": 0.8341325521469116
+            },
+            "first.o": {
+              "mean": 1.0019158480645274e-06,
+              "rms": 1.795283083083632e-06,
+              "fraction_below_eps": 0.06429145485162735
+            },
+            "first.up": {
+              "mean": 3.6743137421524352e-09,
+              "rms": 4.995110103322986e-09,
+              "fraction_below_eps": 0.9999993443489075
+            },
+            "first.down": {
+              "mean": 1.7978202038193558e-07,
+              "rms": 3.757339186449826e-07,
+              "fraction_below_eps": 0.44866928458213806
+            },
+            "last.q": {
+              "mean": 9.106025666578282e-14,
+              "rms": 1.4273612402703612e-13,
+              "fraction_below_eps": 1.0
+            },
+            "last.k": {
+              "mean": 7.720253337442293e-14,
+              "rms": 1.4336803771074214e-13,
+              "fraction_below_eps": 1.0
+            },
+            "last.v": {
+              "mean": 3.435216910929739e-08,
+              "rms": 4.7033925199002624e-08,
+              "fraction_below_eps": 0.8371676206588745
+            },
+            "last.o": {
+              "mean": 1.0019867886512657e-06,
+              "rms": 1.7966449377126992e-06,
+              "fraction_below_eps": 0.06552045047283173
+            },
+            "last.up": {
+              "mean": 3.7738749902871405e-09,
+              "rms": 5.2401620820319295e-09,
+              "fraction_below_eps": 0.9999977350234985
+            },
+            "last.down": {
+              "mean": 1.798008213427238e-07,
+              "rms": 3.757270690130099e-07,
+              "fraction_below_eps": 0.4486355483531952
+            },
+            "readout": {
+              "mean": 2.078011675621383e-05,
+              "rms": 0.00011941693082917482,
+              "fraction_below_eps": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "controlled_projections": [
+      {
+        "width": 32,
+        "std": 0.35,
+        "norm": "reference",
+        "across_token_output_variance": 0.0015595698629992055,
+        "effective_Gibbs_support_fraction": 0.8286320795289079,
+        "normalization_offset_rms": 0.2174722787572168
+      },
+      {
+        "width": 32,
+        "std": 0.35,
+        "norm": "logmean",
+        "across_token_output_variance": 0.0007023407160873343,
+        "effective_Gibbs_support_fraction": 0.8594238949292157,
+        "normalization_offset_rms": 0.04092487896050087
+      },
+      {
+        "width": 32,
+        "std": 0.35,
+        "norm": "balanced",
+        "across_token_output_variance": 0.0007004996850102463,
+        "effective_Gibbs_support_fraction": 0.8593385415093006,
+        "normalization_offset_rms": 0.034094266932638596
+      },
+      {
+        "width": 32,
+        "std": 2.0,
+        "norm": "reference",
+        "across_token_output_variance": 0.04434494686428284,
+        "effective_Gibbs_support_fraction": 0.22302631450411925,
+        "normalization_offset_rms": 0.2174722787572168
+      },
+      {
+        "width": 32,
+        "std": 2.0,
+        "norm": "logmean",
+        "across_token_output_variance": 0.021727920338014843,
+        "effective_Gibbs_support_fraction": 0.22392236585364095,
+        "normalization_offset_rms": 0.04092487896050087
+      },
+      {
+        "width": 32,
+        "std": 2.0,
+        "norm": "balanced",
+        "across_token_output_variance": 0.02170853576703121,
+        "effective_Gibbs_support_fraction": 0.2240368780613827,
+        "normalization_offset_rms": 0.034094266932638596
+      },
+      {
+        "width": 96,
+        "std": 0.35,
+        "norm": "reference",
+        "across_token_output_variance": 0.0004079208686458815,
+        "effective_Gibbs_support_fraction": 0.8280901400269984,
+        "normalization_offset_rms": 0.20542246778057596
+      },
+      {
+        "width": 96,
+        "std": 0.35,
+        "norm": "logmean",
+        "across_token_output_variance": 0.0002055508297644944,
+        "effective_Gibbs_support_fraction": 0.855727816648496,
+        "normalization_offset_rms": 0.02788952625854624
+      },
+      {
+        "width": 96,
+        "std": 0.35,
+        "norm": "balanced",
+        "across_token_output_variance": 0.0002048430261085376,
+        "effective_Gibbs_support_fraction": 0.856209303350521,
+        "normalization_offset_rms": 0.020527465005564842
+      },
+      {
+        "width": 96,
+        "std": 2.0,
+        "norm": "reference",
+        "across_token_output_variance": 0.024687784165287163,
+        "effective_Gibbs_support_fraction": 0.14908667489486643,
+        "normalization_offset_rms": 0.20542246778057596
+      },
+      {
+        "width": 96,
+        "std": 2.0,
+        "norm": "logmean",
+        "across_token_output_variance": 0.012991697755610248,
+        "effective_Gibbs_support_fraction": 0.14988098671275388,
+        "normalization_offset_rms": 0.02788952625854624
+      },
+      {
+        "width": 96,
+        "std": 2.0,
+        "norm": "balanced",
+        "across_token_output_variance": 0.012978479166178173,
+        "effective_Gibbs_support_fraction": 0.15003745737362428,
+        "normalization_offset_rms": 0.020527465005564842
+      },
+      {
+        "width": 200,
+        "std": 0.35,
+        "norm": "reference",
+        "across_token_output_variance": 0.00022770687797184794,
+        "effective_Gibbs_support_fraction": 0.8217095884249068,
+        "normalization_offset_rms": 0.20354322247564072
+      },
+      {
+        "width": 200,
+        "std": 0.35,
+        "norm": "logmean",
+        "across_token_output_variance": 0.00010485910016844296,
+        "effective_Gibbs_support_fraction": 0.849767877274634,
+        "normalization_offset_rms": 0.024741386368366473
+      },
+      {
+        "width": 200,
+        "std": 0.35,
+        "norm": "balanced",
+        "across_token_output_variance": 0.00010482976170249196,
+        "effective_Gibbs_support_fraction": 0.8503867272698507,
+        "normalization_offset_rms": 0.014925111945167276
+      },
+      {
+        "width": 200,
+        "std": 2.0,
+        "norm": "reference",
+        "across_token_output_variance": 0.019084235624523695,
+        "effective_Gibbs_support_fraction": 0.1186307441514424,
+        "normalization_offset_rms": 0.20354322247564072
+      },
+      {
+        "width": 200,
+        "std": 2.0,
+        "norm": "logmean",
+        "across_token_output_variance": 0.009598021130414669,
+        "effective_Gibbs_support_fraction": 0.12017787942214751,
+        "normalization_offset_rms": 0.024741386368366473
+      },
+      {
+        "width": 200,
+        "std": 2.0,
+        "norm": "balanced",
+        "across_token_output_variance": 0.009585078015915308,
+        "effective_Gibbs_support_fraction": 0.12025958855284834,
+        "normalization_offset_rms": 0.014925111945167276
+      },
+      {
+        "width": 740,
+        "std": 0.35,
+        "norm": "reference",
+        "across_token_output_variance": 4.464806967340996e-05,
+        "effective_Gibbs_support_fraction": 0.8222804791590669,
+        "normalization_offset_rms": 0.19755056844129573
+      },
+      {
+        "width": 740,
+        "std": 0.35,
+        "norm": "logmean",
+        "across_token_output_variance": 2.8020264077828896e-05,
+        "effective_Gibbs_support_fraction": 0.8496453059982111,
+        "normalization_offset_rms": 0.02107770863226344
+      },
+      {
+        "width": 740,
+        "std": 0.35,
+        "norm": "balanced",
+        "across_token_output_variance": 2.8025192689697277e-05,
+        "effective_Gibbs_support_fraction": 0.849930733245449,
+        "normalization_offset_rms": 0.006391673165356607
+      },
+      {
+        "width": 740,
+        "std": 2.0,
+        "norm": "reference",
+        "across_token_output_variance": 0.008181479060383266,
+        "effective_Gibbs_support_fraction": 0.06731070952259333,
+        "normalization_offset_rms": 0.19755056844129573
+      },
+      {
+        "width": 740,
+        "std": 2.0,
+        "norm": "logmean",
+        "across_token_output_variance": 0.004156043508046513,
+        "effective_Gibbs_support_fraction": 0.06824656976562682,
+        "normalization_offset_rms": 0.02107770863226344
+      },
+      {
+        "width": 740,
+        "std": 2.0,
+        "norm": "balanced",
+        "across_token_output_variance": 0.004153285994705783,
+        "effective_Gibbs_support_fraction": 0.06810755498252208,
+        "normalization_offset_rms": 0.006391673165356607
+      }
+    ],
+    "readout_jacobian": {
+      "width": 96,
+      "rows": 256,
+      "rank": 96,
+      "stable_rank": 39.43820383732905,
+      "nonzero_fraction": 0.25
+    },
+    "first_step_cancellation": [
+      {
+        "input_std": 0.0,
+        "batch": 1,
+        "gradient_rms": 0.0057729917213587955,
+        "update_rms": 0.9999873100230092,
+        "contrast_update_rms": 4.890260429019946e-06,
+        "mean_update": 0.9999873100110517
+      },
+      {
+        "input_std": 0.0,
+        "batch": 64,
+        "gradient_rms": 0.0,
+        "update_rms": 0.0,
+        "contrast_update_rms": 0.0,
+        "mean_update": 0.0
+      },
+      {
+        "input_std": 0.2,
+        "batch": 1,
+        "gradient_rms": 0.005808071654911606,
+        "update_rms": 0.9999872833033078,
+        "contrast_update_rms": 4.8334764312019065e-06,
+        "mean_update": 0.9999872832916263
+      },
+      {
+        "input_std": 0.2,
+        "batch": 64,
+        "gradient_rms": 0.0001439166161354451,
+        "update_rms": 0.9977638347338563,
+        "contrast_update_rms": 0.9977526266660515,
+        "mean_update": -0.004729258272189315
+      },
+      {
+        "input_std": 1.0,
+        "batch": 1,
+        "gradient_rms": 0.008140668441116479,
+        "update_rms": 0.9999679145564688,
+        "contrast_update_rms": 3.6577905562502554e-05,
+        "mean_update": 0.9999679138874759
+      },
+      {
+        "input_std": 1.0,
+        "batch": 64,
+        "gradient_rms": 0.0009113910395172454,
+        "update_rms": 0.9995908290599768,
+        "contrast_update_rms": 0.9992272211183153,
+        "mean_update": 0.026958970992620408
+      }
+    ]
+  },
+  "matched_dyadic_gain_probe": [
+    {
+      "input_gain": 1,
+      "across_token_variance": 2.961811540210505e-05,
+      "gibbs_support_fraction": 0.8522039118357255
+    },
+    {
+      "input_gain": 2,
+      "across_token_variance": 0.00012497275414868642,
+      "gibbs_support_fraction": 0.7568877950713321
+    },
+    {
+      "input_gain": 4,
+      "across_token_variance": 0.0006208152265189713,
+      "gibbs_support_fraction": 0.4813694634027624
+    },
+    {
+      "input_gain": 8,
+      "across_token_variance": 0.005425152797289487,
+      "gibbs_support_fraction": 0.12995334940015146
+    }
+  ],
+  "diagnosis": [
+    "With bounded independent-ish branch terms, an LSE pair is a log of two O(d) sums. The difference cancels the leading log d; across-input variance can shrink as 1/d. This approximation requires finite moments and weak coordinate dependence. The controlled Gaussian probe measures both variance and inverse participation support, isolating projection width from depth.",
+    "For symmetric content attention, S(z)=log(sum_i 2 cosh(z_i)). Score S(q+k)-S(q-k) is zero if either argument vanishes, and its small-signal leading term is 2 mean_i(q_i k_i). Delocalized q and k suppress content contrast twice; the positional bias can dominate while data scaling remains visible.",
+    "At fixed weights and samples, doubling input gain is legal and changes Gibbs support and across-token variance (matched_dyadic_gain_probe). Gain can restore contrast locally, but this experiment does not establish a trained dense Signed4 exponent. The successful table model instead assigns independent, multi-order context contrasts.",
+    "Each interior reverse path multiplies several small Jacobians, especially the q/k content score near the symmetric origin. Residual paths permit embedding/readout learning while interior updates shrink. In the real initialized 100M eight-token probe the first q gradient mean is below epsilon, while readout is well above it. Mean absolute gradient alone does not determine the denominator after training; the relevant ratio is sqrt(vhat)/epsilon.",
+    "For one sample and one branch, g_k=delta*p_k and with negligible epsilon Adam's first normalized update is sign(delta). A common shift is an exact LSE bias. The signed positive and negative branches have opposite signs; across both, these shifts can reinforce a bias. Multiple mixed-sign samples, changing Gibbs weights, moment history, and finite epsilon break exact cancellation. The controlled update probe measures the contrast component directly. Hardware and IEEE Adam producing similar loss cannot isolate a causal mechanism.",
+    "Reference subtraction has Jacobian I-1 e0^T, null direction 1 and spectral norm sqrt(d). It broadcasts one coordinate's noise into every other feature. Logmean and balanced tropical centers share the constant null direction and distribute the derivative. The same-weight probes compare all three; distributed centering alone leaves the width trend. Larger init spread localizes the Gibbs measure and increases feature contrast but can concentrate gradients on fewer entries. These are local tests, not trained ablations.",
+    "Each output row sees one quarter of the inputs in one projection. Interleaving changes the grouping at the next projection. The exact sampled readout Jacobian is full column rank at width 96; four groups do not impose rank four. A small Jacobian and poor conditioning can coexist with full algebraic rank. A 256-logit output has at most 255 identifiable softmax contrast directions regardless of width. Increasing depth and hidden width along ladder() confounds attributing the baseline slope to width alone.",
+    "Fixed data and simultaneous depth/width changes, learning rate, weight initialization, optimizer epsilon, and a byte readout all affect a measured exponent. These tests establish specific mechanisms and an alternative with positive measured scaling; they cannot isolate all causal contributions to the live sweep."
+  ]
+}

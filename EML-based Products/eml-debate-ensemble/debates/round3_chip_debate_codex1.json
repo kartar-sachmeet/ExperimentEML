@@ -1,0 +1,345 @@
+{
+  "round": 3,
+  "agent_id": "codex-1",
+  "model_family": "codex",
+  "epistemic_grade": "ANALYTICAL_HARDWARE_MODEL",
+  "inputs": [
+    {
+      "file": "EML-based Products/eml-debate-ensemble/hardware_profile.json",
+      "sha256": "b49aa3310b29a5bbd909648a5ef142a74c5cb90513eaab280fedfb990f04802b"
+    },
+    {
+      "file": "EML-based Products/eml-fhe-zk-accelerator/hardware_profile.json",
+      "sha256": "6cb1e52df75c6f34fcacc84c84ec453f4a25f70dea7778aeab498c314e08f3cf"
+    },
+    {
+      "file": "EML-based Products/eml-matter-phototherapy/hardware_profile.json",
+      "sha256": "27bbcc7d50e7f64912a4b12d2fe225188583d3f06cc5940881a8b99bdfcd6256"
+    },
+    {
+      "file": "EML-based Products/eml-safety-foundry/hardware_profile.json",
+      "sha256": "eb0174586fd235b2289c89132c69811bddc0a1214c22f4e3df376ffdd9d1a5f5"
+    },
+    {
+      "file": "EML-based Products/eml-syzygy-sensor/hardware_profile.json",
+      "sha256": "c88778487ef97a26ac861a40690fb78ba5397adb0107d5a92dc706453fd4732f"
+    },
+    {
+      "file": "EML-based Products/eml-translinear-analog/hardware_profile.json",
+      "sha256": "e1d3398d01a0eea6b4d20966621f9bbb65c1b30949345e82fd2da6bc7289c36d"
+    },
+    {
+      "file": "/home/sachmeet/.gemini/antigravity-cli/brain/1834512f-9718-483f-b46e-47de5badea59/scratch/round2_audit_debate.json",
+      "sha256": "534763c9879bacc879373be847eccf86b545e40ee132d8403354559bfdfcbd90"
+    },
+    {
+      "file": "/home/sachmeet/.gemini/antigravity-cli/brain/1834512f-9718-483f-b46e-47de5badea59/scratch/round2_audit_fhe.json",
+      "sha256": "c8cce59efc524b4ff19cefca1723a47b3df305bafebefeb52ce52e16c4ac598f"
+    },
+    {
+      "file": "/home/sachmeet/.gemini/antigravity-cli/brain/1834512f-9718-483f-b46e-47de5badea59/scratch/round2_audit_matter.json",
+      "sha256": "437d42395bec64ba6aaffb41f7f7e54f5a107301b85c8ed762debb4ae06e3ef9"
+    },
+    {
+      "file": "/home/sachmeet/.gemini/antigravity-cli/brain/1834512f-9718-483f-b46e-47de5badea59/scratch/round2_audit_safety.json",
+      "sha256": "be01d5fd8e39e7ae98785352bda52bdd7f0b12ecc16a60fc831a6b8bd8092e71"
+    },
+    {
+      "file": "/home/sachmeet/.gemini/antigravity-cli/brain/1834512f-9718-483f-b46e-47de5badea59/scratch/round2_audit_syzygy.json",
+      "sha256": "070821d2d19d06beeab4b8628ce01e2d422a51f554d69182326b6e036b6585c9"
+    },
+    {
+      "file": "/home/sachmeet/.gemini/antigravity-cli/brain/1834512f-9718-483f-b46e-47de5badea59/scratch/round2_audit_translinear.json",
+      "sha256": "70e552abadd711a43b96f47edc49d0de65541c62ebfaa4cb9ee371f31f38bbe4"
+    }
+  ],
+  "usecase_hardware_requirements": {
+    "translinear_edge": {
+      "sensor_and_front_end": "Photodiode, low-bias TIA, anti-alias filter; 2-channel SAR. Calibrate offset, dark current and gain.",
+      "required_ADC_ENOB": 8,
+      "sampling_MSPS": 1,
+      "compute": "MCU/DSP with fixed-point LUT or small FPGA; positive-current analog cell as a bench comparator.",
+      "memory_bandwidth_GB_s": 0.032,
+      "latency_budget_us": 5,
+      "power_envelope_W": 0.1,
+      "limiting_case": "Two channels at 16-bit storage consume 0.004 GB/s. Eight-bit acquisition does not recover device precision: simulated precision-trimmed exp chain falls from 5.31 to 3.12 bits over three stages."
+    },
+    "syzygy_sensor_mri_ndt_gw": {
+      "MRI": {
+        "sensor_and_front_end": "64 mT receive coil, tuned 2.725 MHz LNA (0.5 dB NF goal), ADC and digital downconversion; AD9653-class digitizer, qualify in-band SINAD.",
+        "required_ADC_ENOB": 12.19,
+        "sampling_MSPS": 20,
+        "compute": "FPGA decimator to 50 kHz then SIMD CPU for voxel log-ratios.",
+        "memory_bandwidth_GB_s": 1.6,
+        "latency_budget_us": 40000,
+        "power_envelope_W": 20,
+        "limiting_case": "One 128\u00d7128\u00d732 volume at the measured 63.498 ns/voxel takes 33.29 ms after acquisition; Rician noise can dominate even with adequate ADC bits. Deadline is for post-acquisition processing."
+      },
+      "NDT": {
+        "sensor_and_front_end": "5 MHz pulse-echo transducer, low-noise receiver, split fundamental and harmonic channels; 40 dB fundamental notch in harmonic path.",
+        "required_ADC_ENOB": 9.73,
+        "sampling_MSPS": 100,
+        "compute": "AD9653-class digitization, FPGA time stamp and synchronous harmonic extraction.",
+        "memory_bandwidth_GB_s": 1.6,
+        "latency_budget_us": 50,
+        "power_envelope_W": 15,
+        "limiting_case": "Without notch the 100.31 dB budget implies 16.37 effective bits. A 10 ns sample interval is below the 16.89 ns timing budget; verify detector and clock jitter as well."
+      },
+      "GW": {
+        "sensor_and_front_end": "Upstream calibrated strain stream and fitted frequency/damping estimates. Digital event input has no local ADC.",
+        "required_ADC_ENOB": null,
+        "sampling_MSPS": 0.016384,
+        "compute": "Host CPU with fp64 guarded ratios; input rate refers to upstream strain, not fitted events.",
+        "memory_bandwidth_GB_s": 0.01,
+        "latency_budget_us": 100,
+        "power_envelope_W": 10,
+        "limiting_case": "Budget starts at receipt of fitted parameters. Upstream parameter estimation dominates end-to-end latency; no event-to-alert guarantee follows from a 132 ns ratio kernel."
+      }
+    },
+    "safety_foundry_medical_fusion_flight": {
+      "sensor_and_front_end": "Selected control-bench allocation: isolated coil current/position sensors, synchronous SAR ADC, coil command DAC. Medical QA uses calibrated chamber/electrometer; flight uses timestamped navigation and propulsion telemetry. Digital planner inputs bypass ADC.",
+      "required_ADC_ENOB": 14,
+      "sampling_MSPS": 2,
+      "compute": "Lockstep FPGA at 200 MHz, ECC scratchpad, independent watchdog and output inhibit. Separate medical QA calibration and mission-qualified interfaces.",
+      "memory_bandwidth_GB_s": 3.2,
+      "latency_budget_us": 9.5,
+      "power_envelope_W": 5,
+      "limiting_case": "1900 cycles at 200 MHz from input to valid command; allocate 100 cycles capture, 1450 compute, 350 output/guard. Jitter budget 19 cycles=95 ns. Linux batch timing cannot establish WCET. ADC requirements apply to the control-bench example; fp64 arithmetic alone cannot establish sensor accuracy."
+    },
+    "matter_phototherapy_pde_dosimetry": {
+      "sensor_and_front_end": "Calibrated optical monitor photodiode/TIA and oxygen optode with temperature compensation; independent power monitor/shutoff. Digitizer oversampling allocation, not optode response rate.",
+      "required_ADC_ENOB": 14,
+      "sampling_MSPS": 0.01,
+      "compute": "FP64 GPU with ping-pong fields plus CPU interval verifier; separate FPGA interlock.",
+      "memory_bandwidth_GB_s": 200,
+      "latency_budget_us": 10000,
+      "power_envelope_W": 300,
+      "limiting_case": "Illustrative 128\u00b3-voxel step at 64 bytes/voxel moves 134.2 MB: at 200 GB/s the traffic floor is 671 us per step. A 10 ms field-update deadline allows at most 14 such steps even before arithmetic. The repository benchmark is kinetics; transport mesh convergence and optical response time need measurement."
+    },
+    "fhe_zk_encrypted_medical": {
+      "sensor_and_front_end": "Already digitized ciphertexts or field elements over PCIe/network; local ADC inapplicable.",
+      "required_ADC_ENOB": null,
+      "sampling_MSPS": 0,
+      "compute": "H100 SXM-class HBM GPU running exact modular kernels plus host CPU verifier; custom CGRA needs 64-bit RNS and multi-limb field multiply.",
+      "memory_bandwidth_GB_s": 2000,
+      "latency_budget_us": 20000,
+      "power_envelope_W": 700,
+      "limiting_case": "Round-2 profile: 88 key switches vs 155 for a competent baseline. At N=65536, 8800 MiB streamed takes at least 4614 us at sustained 2000 GB/s even before NTT traffic. Reserve memory bandwidth and pin the key set for the 20 ms target. Deadline concerns modeled inference; ZK proof latency needs a separate circuit-size benchmark."
+    }
+  },
+  "architecture_scores": {
+    "ARCH_A_PURE_TRANSLINEAR_ANALOG": {
+      "energy_pJ_per_eml_gate": 80,
+      "adc_dac_boundary_pJ": 3.84,
+      "max_stable_cascade_depth": 0,
+      "achievable_ENOB": 5.31,
+      "latency_ns_per_wavefront": 80,
+      "dynamic_range_dB": 33.73,
+      "formal_certifiability_0_to_1": 0.15,
+      "core_area_mm2_budget": 0.35,
+      "active_mW_per_serial_lane": 1.0,
+      "basis": "Precision-trimmed direct exp chain misses 8 bits at depth 1. Energy budget assumes 1 mW for 80 ns; boundary uses audited four DAC plus one ADC convention."
+    },
+    "ARCH_B_DIGITAL_LUT_CORDIC_ASIC": {
+      "energy_pJ_per_eml_gate": 32,
+      "adc_dac_boundary_pJ": 0,
+      "max_stable_cascade_depth": 64,
+      "achievable_ENOB": 48,
+      "latency_ns_per_wavefront": 40,
+      "dynamic_range_dB": 290.72,
+      "formal_certifiability_0_to_1": 0.9,
+      "core_area_mm2_budget": 1.8,
+      "active_mW_per_serial_lane": 0.8,
+      "basis": "Guarded binary64 target: 8 pipeline cycles at 200 MHz; 48 useful bits assumes well-conditioned results. 64 stages is an admission budget."
+    },
+    "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD": {
+      "energy_pJ_per_eml_gate": 12,
+      "adc_dac_boundary_pJ": 12.8,
+      "max_stable_cascade_depth": 2,
+      "achievable_ENOB": 9,
+      "latency_ns_per_wavefront": 25,
+      "dynamic_range_dB": 55.94,
+      "formal_certifiability_0_to_1": 0.45,
+      "core_area_mm2_budget": 2.3,
+      "active_mW_per_serial_lane": 0.48,
+      "basis": "Shallow analog proposer; raw digital samples retained. Includes average compute at 10% replay: 8 pJ+0.1\u00d740 pJ. Conversion separate; verifier can produce a 48-bit arithmetic result only from adequate inputs."
+    },
+    "ARCH_D_PHOTONIC_EO_HYBRID": {
+      "energy_pJ_per_eml_gate": 6,
+      "adc_dac_boundary_pJ": 15,
+      "max_stable_cascade_depth": 2,
+      "achievable_ENOB": 8,
+      "latency_ns_per_wavefront": 12,
+      "dynamic_range_dB": 49.92,
+      "formal_certifiability_0_to_1": 0.2,
+      "core_area_mm2_budget": 4,
+      "active_mW_per_serial_lane": 0.5,
+      "basis": "Small-tile optical core assumes 0.5 mW per active gate for 12 ns; 15 pJ E/O/E interface; laser idle and link fanout excluded."
+    },
+    "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC": {
+      "energy_pJ_per_eml_gate": 0.85,
+      "adc_dac_boundary_pJ": 0.4,
+      "max_stable_cascade_depth": 4,
+      "achievable_ENOB": 9,
+      "latency_ns_per_wavefront": 9.5,
+      "dynamic_range_dB": 55.94,
+      "formal_certifiability_0_to_1": 0.25,
+      "core_area_mm2_budget": 1.85,
+      "active_mW_per_serial_lane": 0.0895,
+      "basis": "Event-only path using local Proposal E estimates. At 10 ps rms jitter a 9.5 ns window supports only 9 full bits at one jitter interval per code."
+    },
+    "ARCH_F_RECONFIGURABLE_EML_CGRA": {
+      "energy_pJ_per_eml_gate": 18,
+      "adc_dac_boundary_pJ": 0,
+      "max_stable_cascade_depth": 64,
+      "achievable_ENOB": 48,
+      "latency_ns_per_wavefront": 30,
+      "dynamic_range_dB": 290.72,
+      "formal_certifiability_0_to_1": 0.75,
+      "core_area_mm2_budget": 4,
+      "active_mW_per_serial_lane": 0.6,
+      "basis": "Guarded binary64 CGRA target: 12 ns arithmetic plus 18 ns scheduled local transport. 0.6 mW per active gate for 30 ns. Scratchpad hits assumed."
+    }
+  },
+  "counterarguments": [
+    {
+      "id": "C1-1",
+      "challenger_id": "codex-1",
+      "challenger_family": "codex",
+      "target_id": "ARCH_A_PURE_TRANSLINEAR_ANALOG",
+      "claim_attacked": "Positive-domain gain staging supports four nested exponentials.",
+      "witness_inputs": {
+        "needed_current_A": 1.57755e-308,
+        "floor_A": 1e-12,
+        "calculation": "log10(floor/needed)"
+      },
+      "modeled_value": 295.8,
+      "acceptance_limit": 0,
+      "unit": "decades below leakage floor",
+      "measured_defect": 295.8,
+      "tolerance": 0,
+      "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "verified": false,
+      "consequence": "Reject this topology on that input. Audited solver invalidates the operating point."
+    },
+    {
+      "id": "C1-2",
+      "challenger_id": "codex-1",
+      "challenger_family": "codex",
+      "target_id": "ARCH_C_MIXED_SIGNAL_ANALOG_PREDICTOR_DIGITAL_GUARD",
+      "claim_attacked": "An analog hint always reduces the energy of digital verification.",
+      "witness_inputs": {
+        "analog_plus_boundary_pJ": 20.8,
+        "digital_replay_pJ": 40,
+        "full_digital_pJ": 32,
+        "replay_fraction": 0.4,
+        "calculation": "20.8+40p"
+      },
+      "modeled_value": 36.8,
+      "acceptance_limit": 32,
+      "unit": "pJ/gate",
+      "measured_defect": 4.799999999999997,
+      "tolerance": 0,
+      "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "verified": false,
+      "consequence": "Break-even p<0.28 on these assumptions. For MRI, 0.1 dB log error is 5.76 times the modeled 0.01737 dB/channel allowance. Retain raw inputs."
+    },
+    {
+      "id": "C1-3",
+      "challenger_id": "codex-1",
+      "challenger_family": "codex",
+      "target_id": "ARCH_E_SPIKE_TIME_LOG_NEUROMORPHIC",
+      "claim_attacked": "Ten-bit time encoding fits in a 9.5 ns window at 10 ps rms jitter.",
+      "witness_inputs": {
+        "jitter_ps": 10,
+        "bits": 10,
+        "calculation": "2^10*10 ps, one-sigma spacing"
+      },
+      "modeled_value": 10.24,
+      "acceptance_limit": 9.5,
+      "unit": "ns",
+      "measured_defect": 0.7400000000000002,
+      "tolerance": 0,
+      "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "verified": false,
+      "consequence": "At six-sigma separation the minimum window is 61.44 ns before arbitration or TDC faults."
+    },
+    {
+      "id": "C1-4",
+      "challenger_id": "codex-1",
+      "challenger_family": "codex",
+      "target_id": "ARCH_D_PHOTONIC_EO_HYBRID",
+      "claim_attacked": "An 8-bit photonic stage directly computes exact 60-bit RNS coefficients.",
+      "witness_inputs": {
+        "required_distinct_codes": "2^60",
+        "available_codes": "2^8"
+      },
+      "modeled_value": 8,
+      "acceptance_limit": 60,
+      "unit": "bits per symbol",
+      "measured_defect": 52,
+      "tolerance": 0,
+      "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "verified": false,
+      "consequence": "At least eight 8-bit symbols per 60-bit residue before redundancy; use exact digital modular MACs. Optical broadcast requires separate energy/bit and fanout evidence."
+    },
+    {
+      "id": "C1-5",
+      "challenger_id": "codex-1",
+      "challenger_family": "codex",
+      "target_id": "ARCH_F_RECONFIGURABLE_EML_CGRA",
+      "claim_attacked": "A 16-lane CGRA sustains a full gate issue per lane per clock under arbitrary bank mappings.",
+      "witness_inputs": {
+        "lanes": 16,
+        "reads_per_gate": 2,
+        "banks": 8,
+        "read_ports_per_bank": 1,
+        "calculation": "32/8 average; single hot bank 32/1"
+      },
+      "modeled_value": 4,
+      "acceptance_limit": 1,
+      "unit": "minimum read cycles per wave",
+      "measured_defect": 3,
+      "tolerance": 0,
+      "witness_grade": "ANALYTICAL_HARDWARE_MODEL",
+      "verified": false,
+      "consequence": "Broadcast repeated operands, statically color banks and replay a worst-case trace; otherwise the nominal 30 ns latency does not apply."
+    }
+  ],
+  "recommended_chip_architecture": {
+    "primary": "ARCH_B_DIGITAL_LUT_CORDIC_ASIC",
+    "throughput_extension": "ARCH_F_RECONFIGURABLE_EML_CGRA",
+    "design": "Use B for deadline-critical calls. Attach F over a bounded mailbox for batches. Keep bulk queues off the control scratchpad.",
+    "components": [
+      "sensor/host input \u2192 finite, scale, positive-log and overflow checks",
+      "static DAG scheduler \u2192 ECC banked SRAM \u2192 duplicated range-reduced exp/log pipelines \u2192 rounding/enclosure check \u2192 output inhibit or commit",
+      "optional DMA \u2192 F tiles with FP64 and exact RNS/field MACs \u2192 HBM; offline host Arb replay"
+    ],
+    "precision_hierarchy": [
+      "8\u201312 ENOB screening only for calibrated shallow sensor paths",
+      "binary64 with explicit rounding and interval guard for admitted control boxes",
+      "host 256-bit interval replay for offline uncertainty; block ambiguous real-time outputs",
+      "exact 64-bit limbs for FHE/ZK"
+    ],
+    "rejection_tests": [
+      "Reject B timing claim if any valid control trace including I/O exceeds 1900 cycles or exceeds 19 cycles jitter at 200 MHz.",
+      "Reject F energy estimate if SRAM conflicts or HBM misses exceed lane budget; compare joules per verified output on identical traces.",
+      "No automatic analog escalation into the control loop; qualify each finite operating box and independently test upset response."
+    ]
+  },
+  "assumptions": {
+    "hardware_requirements": "Engineering allocations for the stated bench or workload. Power covers local compute/electronics, excluding scanner magnets, plasma coils, optical sources and vehicle actuators. Deterministic latency entries are acceptance budgets; no target board has a demonstrated WCET here.",
+    "score_conventions": "Single active scalar lane, local state, one dependent wave; add converter energy per crossing and amortize only for genuinely shared boundaries. Area figures are core budgeting assumptions excluding package/HBM. Formal score is an ordinal engineering judgment, not a proof or probability. Depth uses 8 useful bits on bounded well-conditioned inputs; digital depths are design caps and C/D/E are hypotheses. No universal stable depth exists near cancellation or log poles.",
+    "dynamic_range": "Full-scale sine to equivalent noise floor, 6.02N+1.76 dB, distinct from floating exponent span. Digital ENOB denotes useful equivalent numerical bits, not ADC SINAD."
+  },
+  "source_notes": [
+    {
+      "source": "https://www.analog.com/en/products/ad9653.html",
+      "basis": "16-bit nominal, up to 125 MSPS, 164 mW/channel at 125 MSPS. Qualify ENOB via SINAD at the intended clock and signal frequency."
+    },
+    {
+      "source": "https://www.nvidia.com/en-us/data-center/h100/",
+      "basis": "H100 SXM peak 3350 GB/s and configurable TDP up to 700 W. Sustained 2000 GB/s is a workload assumption."
+    }
+  ]
+}

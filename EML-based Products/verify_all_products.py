@@ -60,7 +60,40 @@ def main() -> None:
     qasm_files = list((PROD_DIR / "eml-quantum-circuits" / "openqasm3").glob("*.qasm"))
     assert len(qasm_files) >= 5, f"Expected >=5 QASM files, got {len(qasm_files)}"
 
-    print("\nALL 5 EML-BASED PRODUCTS VERIFIED SUCCESSFULLY.")
+    # 6. eml-quant (Arb Black-Scholes C99 + Heston + Purged-DSR)
+    if (PROD_DIR / "eml-quant" / "test_eml_quant.py").exists():
+        _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-quant" / "test_eml_quant.py")], "Product 6: eml-quant pytest suite")
+
+    # 7. eml-syzygy-sensor (SVD/Log-EML Nuisance-Free MRI, NDT, GW C99 + Arb)
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-syzygy-sensor" / "test_syzygy_sensor.py")], "Product 7: eml-syzygy-sensor (Arb/C99)")
+
+    # 8. eml-safety-foundry (Rung-5 Arb Hazard Scanner + Lean 4 + C99)
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-safety-foundry" / "test_safety_foundry.py")], "Product 8: eml-safety-foundry (Lean4/Arb/C99)")
+
+    # 9. eml-fhe-zk-accelerator (Ring-LWE CKKS + Exact BN254 R1CS + C99)
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-fhe-zk-accelerator" / "test_fhe_zk_accelerator.py")], "Product 9: eml-fhe-zk-accelerator (CKKS/BN254/C99)")
+
+    # 10. eml-matter-phototherapy (Radeon Vulkan fp64 Alloy Self-Healing + Inverse PDT Arb)
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-matter-phototherapy" / "test_matter_phototherapy.py")], "Product 10: eml-matter-phototherapy (Vulkan fp64/Arb)")
+
+    # 11. eml-translinear-analog (SPICE Compiler + Batched Nonlinear MNA Kill-Test)
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-translinear-analog" / "test_translinear_analog.py")], "Product 11: eml-translinear-analog (SPICE/MNA)")
+
+    # 12. eml-debate-ensemble (Rung-5 Multi-Agent Counterargument & Ensemble Adjudicator)
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-debate-ensemble" / "test_debate_ensemble.py")], "Product 12: eml-debate-ensemble (Rung-5 Ensemble)")
+    _run(
+        [
+            py,
+            str(PROD_DIR / "eml-debate-ensemble" / "debate_engine.py"),
+            "--debates-dir",
+            str(PROD_DIR / "eml-debate-ensemble" / "debates"),
+            "--out",
+            str(PROD_DIR / "eml-debate-ensemble" / "ensemble_verdict.json"),
+        ],
+        "Product 12: Live 6-Agent Debate & Chip Architecture Adjudication",
+    )
+
+    print("\nALL 12 EML-BASED PRODUCTS VERIFIED SUCCESSFULLY.")
 
 
 if __name__ == "__main__":

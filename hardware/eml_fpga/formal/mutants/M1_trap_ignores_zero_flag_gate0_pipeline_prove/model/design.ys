@@ -1,0 +1,8 @@
+# running in M1_trap_ignores_zero_flag_gate0_pipeline_prove/src/
+read_verilog -formal M1_trap_ignores_zero_flag.v
+prep -top eml_gate0_guard
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

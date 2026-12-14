@@ -1,0 +1,57 @@
+{
+  "campaign": "EML_MULTIPLIER_FREE_FPGA_RTL_DEBATE_AND_AWS_F2_READINESS",
+  "timestamp_local": "2026-12-14T11:52:00+05:30",
+  "panel": [
+    {"terminal": "t4d", "agent": "codex-1", "family": "gpt-codex", "r1_arch": "ARCH_GPT_C_INTERLEAVED_LNS", "r2_arch": "ARCH_ENSEMBLE_BARREL_SIMD_EML"},
+    {"terminal": "t4m", "agent": "neon-1", "family": "gemini-neon", "r1_arch": "ARCH_NEON_SIMD_CLUSTER", "r2_deliverable": "aws_f2_vu47p_turnkey_suite"},
+    {"terminal": "t4j/t4k", "agent": "claude-1/claude-2", "family": "claude-opus", "r1_arch": "ARCH_CLAUDE_LNS_SB", "r2_deliverable": "formal_smt_k_induction_and_7tier_scalability"}
+  ],
+  "hard_invariants": {
+    "verilog_star_operators_active_rtl": 0,
+    "xilinx_vu47p_DSP48E2": 0,
+    "lattice_ecp5_MULT18X18D": 0,
+    "flashable_ecp5_bitstreams_packed_and_verified": 4,
+    "formal_smt_gate0_k_induction_pass": true,
+    "formal_seeded_mutants_killed": "3/3",
+    "exhaustive_csd_tree_cxxrtl_vectors_verified": 454500785,
+    "pytest_verification_suite_passed": "25/25"
+  },
+  "ensemble_champion_measured": {
+    "architecture": "ARCH_ENSEMBLE_BARREL_SIMD_EML",
+    "rtl_paths": [
+      "hardware/eml_fpga/ensemble_champion/top.v",
+      "hardware/eml_fpga/ensemble_champion/cell.v"
+    ],
+    "bitstream_path": "hardware/eml_fpga/ensemble_champion/eml_champion_ecp5.bit",
+    "barrel_contexts": 16,
+    "ecp5_1lane_routed_fmax_mhz": 68.357,
+    "ecp5_4lane_routed_fmax_mhz": 60.452,
+    "ecp5_4lane_sustained_g_eml_per_s": 0.2418,
+    "vu47p_ramb18_per_lane": 12.0,
+    "vu47p_uram288_per_lane": 2.25,
+    "vu47p_bare_die_lane_capacity": 336,
+    "cxxrtl_64_stream_verification": {
+      "jepa_dim4": {"effective_gates_per_cycle": 3.9977, "steady_state_cpi": 1.0, "max_abs_err_vs_fp64": 1.397e-06, "gate0_traps": 0},
+      "transformer_s3": {"effective_gates_per_cycle": 3.9988, "steady_state_cpi": 1.0, "max_abs_err_vs_fp64": 1.768e-06, "gate0_traps": 0},
+      "rtx_spheres5": {"effective_gates_per_cycle": 3.9998, "steady_state_cpi": 1.0, "max_abs_err_vs_fp64": 2.676e-06, "gate0_events_per_ray": 6.0}
+    }
+  },
+  "key_discoveries": {
+    "rtx_trap_free_mantissa_threshold_bits": 33,
+    "rtx_worst_producer_condition_number_kappa": 7276502592.83,
+    "gpu_fp64_cliff_advantage": "RTX 4090 drops 9.35x from 27.93 G-EML/s (fp32, ~17 traps/ray) to 2.987 G-EML/s (fp64, 0 traps/ray), whereas a custom 34-bit-mantissa VU47P FPGA lane avoids the 64-bit cliff and projects ~38 G-EML/s trap-free (12.7x faster and ~72x higher G-EML/J than RTX 4090 fp64).",
+    "arithmetic_intensity_eml_gates_per_byte": 458.65,
+    "vu47p_hbm2_bandwidth_headroom_x": 2482.1
+  },
+  "aws_account_readiness": {
+    "account_id": "777772035765",
+    "current_running_instances": 0,
+    "accrued_spend_usd": 0.0,
+    "vivado_vu47p_build_8vcpu_quota_L_1216C47A": 8.0,
+    "f2_hardware_quota_L_74FC7D96": 0.0,
+    "fpga_developer_ami_us_east_1": "ami-00a9175da40155cbe",
+    "marketplace_opt_in_required": true,
+    "marketplace_accept_url": "https://aws.amazon.com/marketplace/pp?sku=dhd5uoidkh9mqmlv5jargxaqt",
+    "runner_script": "scripts/aws_fpga_f2_runner.py"
+  }
+}

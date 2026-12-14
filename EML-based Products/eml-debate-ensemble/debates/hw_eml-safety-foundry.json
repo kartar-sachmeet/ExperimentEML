@@ -1,0 +1,30 @@
+{
+  "status": "Round-1 architecture proposal",
+  "thesis": "Proposal B: Deterministic Lockstep Fixed/Float Pipelined Dataflow ASIC/FPGA Core with Hardware Interval Guard",
+  "deadline_targets": {
+    "vde_input_to_valid_output_ns_exclusive": 10000,
+    "worst_case_latency_jitter_ns_exclusive": 100,
+    "reference_clock_hz": 200000000,
+    "maximum_jitter_cycles_including_IO": 19
+  },
+  "arithmetic_contract": {
+    "format": "IEEE-754 binary64",
+    "rounding": "nearest, ties to even",
+    "subnormals": "gradual underflow",
+    "contract_multiply_add": false,
+    "reassociation": false,
+    "transcendentals": "Fixed iteration count and operation order matching the generated header"
+  },
+  "architecture": [
+    "Sample inputs synchronously. Validate finite values and operating-box membership before issuing the static instruction schedule.",
+    "Duplicate pipelines in lockstep with output comparison, independent watchdog and inhibited actuation on disagreement.",
+    "SECDED ECC for program and state memory with scrubbing. Triplicate guard and control state machines and independently compare voters.",
+    "Represent compiled box limits and guard margins as checked constants. Latch domain, ECC, watchdog and comparator faults.",
+    "Use scratchpad memory and reserved I/O slots. Eliminate caches, speculative execution, variable arbitration and data-dependent iteration counts."
+  ],
+  "evidence": {
+    "host_measurement": "safety_foundry_report.json records CLOCK_MONOTONIC batch means. Linux scheduling and timer overhead are included.",
+    "wcet_jitter_status": "Unverified design target pending static timing closure, latency analysis and instrumented worst-case I/O testing on a named implementation.",
+    "upset_tolerance_status": "Proposed fault coverage pending radiation characterization, fault injection, voter/common-mode analysis and system-level safe-state validation."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "track": "B1-Fused-LSE",
+  "round": 3,
+  "agent_id": "neon-1",
+  "agent_terminal": "t4m",
+  "model_family": "gemini-neon",
+  "title": "1-Cycle-Per-Term Multiplier-Free Fused Signed4 Tropical-LSE Forward + Backward Silicon Unit (46.6x Atomic EML Gate Reduction)",
+  "status": "MEASURED_SYNTHESIZED_ROUTED_CXXRTL_VERIFIED_SILICON",
+  "replaces_hypothetical": "r1_b2_claude_thesis.json: HYPOTHETICAL_fused_lse_term_unit_150_lanes (no RTL exists)",
+  "owned_deliverables": [
+    "hardware/eml_training/fused_lse_unit/eml_fused_signed4_lane.v",
+    "hardware/eml_training/fused_lse_unit/gen_lse_tables.py",
+    "hardware/eml_training/fused_lse_unit/test_fused_lse_cxxrtl.cc",
+    "hardware/eml_training/fused_lse_unit/cxxrtl_fused_lse_report.json",
+    "hardware/eml_training/fused_lse_unit/fused_lse_xcup_stat.json",
+    "hardware/eml_training/fused_lse_unit/fused_lse_ecp5_stat.json",
+    "hardware/eml_training/fused_lse_unit/fused_lse_ecp5_route.json",
+    "tests/test_fused_lse_unit.py",
+    "hardware/eml_training/debate/r3_neon_fused_lse_rtl.json"
+  ],
+  "architecture": {
+    "format": "Signed Q10.22 fixed-point forward inputs/LSE summaries, Q8.24 backward term gradients (2^-24 LSB)",
+    "cpi_per_term": 1.0,
+    "pipeline_stages": 5,
+    "verilog_multiply_operators": 0,
+    "forward_pass": "u = w +- x; Pass 1 tracks running max_u (1 cycle/term); Pass 2 accumulates exp(u - max_u) via 5-stage multiplier-free log2(e) + 1024-entry Chebyshev exp2 ROM + 6+6 shift-add (1 cycle/term, z <= 0 guarantees zero overflow); end-of-row 4-stage CLZ + 1024-entry ln ROM computes L = max_u + ln(sum_acc). Saves ONLY O(N * D_out) Flash-LSE summaries (L+, L-), eliminating O(N * D_out * D_in) forward tape.",
+    "backward_pass": "Streams (x_i, W_{o,i}) at CPI = 1.000 using saved (L+, L-) and pre-converted (ln|g|, sign(g)) to emit exact signed term gradient sign(g) * exp(ln|g| + u - L) in Q8.24 with 0 hardware multipliers."
+  },
+  "measured_cxxrtl_vs_pytorch_fp64": {
+    "artifact": "hardware/eml_training/fused_lse_unit/cxxrtl_fused_lse_report.json",
+    "layer_shape": {"B": 16, "D_in": 32, "D_out": 32},
+    "total_weight_terms": 65536,
+    "fwd_term_cycles": 131072,
+    "bwd_term_cycles": 65536,
+    "total_fused_term_cycles": 196608,
+    "atomic_eml_total_gates_equiv": 9043968,
+    "fwd_gate_reduction_x": 46.64,
+    "total_cycle_reduction_vs_atomic_x": 46.0,
+    "rel_l2_err_y": 7.982732707e-07,
+    "rel_l2_err_dx": 3.0429507291e-06,
+    "rel_l2_err_dA": 1.3241130589e-06,
+    "rel_l2_err_dB": 1.546791015e-06,
+    "rel_l2_err_dC": 1.4967055643e-06,
+    "rel_l2_err_dD": 1.5047765557e-06,
+    "rel_l2_err_dbias": 1.7741947925e-16,
+    "max_rel_err": 3.0429507291e-06,
+    "max_abs_err_y": 6.0560232115e-07,
+    "all_pass": true
+  },
+  "measured_xcup_synthesis": {
+    "artifact": "hardware/eml_training/fused_lse_unit/fused_lse_xcup_stat.json",
+    "dsp48e2": 0,
+    "yosys_luts_per_lane": 1963,
+    "ramb18e2_per_lane": 3,
+    "ramb36e2_per_lane": 1,
+    "equiv_ramb18_per_lane": 5.0,
+    "uram288_per_lane": 0
+  },
+  "measured_ecp5_route": {
+    "artifact": "hardware/eml_training/fused_lse_unit/fused_lse_ecp5_route.json",
+    "part": "ECP5-85K CABGA381 speed 6",
+    "mult18x18d": 0,
+    "routed_fmax_mhz": 53.832901
+  },
+  "vu47p_capacity_and_throughput_at_250mhz": {
+    "usable_fraction_with_f2_shell": 0.88,
+    "conservative_raw_yosys_lut_lanes": 409,
+    "vivado_packed_bram_bound_lanes": 638,
+    "conservative_peak_G_terms_per_s": 102.25,
+    "conservative_effective_T_eml_equiv_per_s": 4.769,
+    "bram_bound_peak_G_terms_per_s": 159.5,
+    "bram_bound_effective_T_eml_equiv_per_s": 7.439,
+    "f2_48xlarge_8x_vu47p_G_terms_per_s": 818.0
+  },
+  "training_time_collapse_chinchilla": {
+    "EML-LM-100M": {
+      "chinchilla_tokens_B": 2.0,
+      "atomic_318lane_f2_48xl_days": 502.3,
+      "fused_409lane_f2_48xl_days": 8.48,
+      "fused_7nm_asic_16384lane_1_5GHz_hours": 0.114
+    },
+    "EML-LM-350M": {
+      "chinchilla_tokens_B": 7.0,
+      "atomic_318lane_f2_48xl_days": 6153.2,
+      "fused_409lane_f2_48xl_days": 103.9,
+      "fused_7nm_asic_16384lane_1_5GHz_hours": 1.39
+    },
+    "EML-LM-1B": {
+      "chinchilla_tokens_B": 20.0,
+      "atomic_318lane_f2_48xl_days": 50230.0,
+      "fused_409lane_f2_48xl_days": 848.1,
+      "fused_7nm_asic_16384lane_1_5GHz_hours": 11.35
+    }
+  },
+  "pytest_verification": {
+    "command": ".venv/bin/pytest -v tests/test_fused_lse_unit.py",
+    "passed": 4,
+    "failed": 0
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "round": 3,
+  "agent": "neon-1",
+  "agent_terminal": "t4m",
+  "model_family": "gemini-neon",
+  "epistemic_grade": "MEASURED_VENDOR_VIVADO_2025_2_POSTROUTE_STA_POWER_AND_XSIM + ANALYTICAL_WHOLE_DIE_PROJECTION",
+  "preread_artifacts": [
+    "experiments/aws_f2_collated_report.json",
+    "experiments/aws_f2_results/xsim_axi_jepa_verification.json",
+    "experiments/aws_f2_results/axi_neon_n16/vu47p_postroute_metrics.json",
+    "experiments/aws_f2_results/champion_n4/vu47p_postroute_metrics.json",
+    "experiments/aws_f2_results/champion_n16/vu47p_postroute_metrics.json",
+    "experiments/aws_f2_results/claude_lns_1c/vu47p_postroute_metrics.json",
+    "hardware/eml_fpga/debate/round2_claude_audit_and_scalability.json",
+    "hardware/eml_fpga/debate/round2_gpt_champion_and_audit.json"
+  ],
+  "vivado_2025_2_empirical_audit": {
+    "aws_campaign_summary": {
+      "instance": "r7i.2xlarge (i-05cbef2d3b9552879, us-east-1)",
+      "ami": "ami-00a9175da40155cbe (FPGA Developer AMI 1.19.5, Vivado 2025.2)",
+      "elapsed_minutes": 52.0,
+      "accrued_spend_usd": 0.4368,
+      "all_resources_terminated": true,
+      "f2_quota_status": "L-74FC7D96=24 vCPUs CASE_OPENED (request 68835efbbd1f493cace66a4314507701hUE14FCq)"
+    },
+    "xsim_axi4_lite_verification": {
+      "top": "eml_f2_axi_wrapper",
+      "program": "jepa_dim4",
+      "n_lanes": 4,
+      "cycles": 4488,
+      "done": 1,
+      "gate0_trap": 0,
+      "status_hex": "0x00000402",
+      "out0_hex": "0x3f690dfa",
+      "golden0_hex": "0x3f69115c",
+      "matches_cxxrtl_bit_for_bit": true
+    },
+    "hard_invariant_dsp48e2_zero_all_4_builds": true,
+    "hypotheses_vs_vivado_reality": [
+      {
+        "topic": "LUT Packing Density (Yosys xcup vs Vendor Vivado 2025.2)",
+        "round1_2_estimate": "Yosys synth_xilinx reported 2,405 LUTs/lane for Neon N=16 and 3,844 LUTs/lane for Champion.",
+        "vivado_2025_2_measured": {
+          "axi_neon_n16_luts_per_lane": 1686.69,
+          "champion_n16_luts_per_lane": 1692.88,
+          "claude_lns_1c_luts_per_core": 4877.0,
+          "vivado_density_gain_vs_yosys_champion": 2.27,
+          "vivado_density_gain_vs_yosys_neon": 1.43
+        },
+        "verdict": "YOSYS_OVERESTIMATED_LUTS_BY_1_43X_TO_2_27X: Vivado 2025.2 LUT6+CARRY8 packing makes LUTs non-limiting on VU47P; BRAM/URAM is the true whole-die wall."
+      },
+      {
+        "topic": "Post-Route Routed Fmax on xcvu47p-fsvh2892-2L-e (250 MHz target)",
+        "vivado_2025_2_measured": {
+          "claude_lns_1c": {"fmax_mhz": 307.598, "wns_ns": 0.749, "logic_levels": 0, "meets_250mhz": true},
+          "champion_n4": {"fmax_mhz": 257.599, "wns_ns": 0.118, "logic_levels": 16, "meets_250mhz": true},
+          "champion_n16": {
+            "fmax_mhz": 237.982,
+            "wns_ns": -0.202,
+            "logic_levels": 17,
+            "critical_path": "lanes[11].math/er1_reg[12]__0/C -> lanes[11].math/xm_reg[31]/D (1.666 ns logic + 2.367 ns route)",
+            "meets_250mhz": false
+          },
+          "axi_neon_n16": {
+            "fmax_mhz": 159.566,
+            "wns_ns": -2.267,
+            "logic_levels": 22,
+            "critical_path": "u_core/GEN_LANE[14].u_cell/log2_word_s1_reg/CLKARDCLK -> ln_b_q23_s2_reg[31]/D (3.064 ns logic + 2.987 ns route)",
+            "meets_250mhz": false
+          }
+        },
+        "verdict": "HONEST_SELF_CORRECTION: Neon's Round-1 unpipelined 10-term ln(2) CSD tree + BRAM clk-to-q misses 250 MHz by 2.267 ns (159.57 MHz), confirming GPT's Round-2 CA-2 diagnosis. Champion N=4 ALREADY meets 250 MHz (+0.118 ns), and Champion N=16 misses by only 0.202 ns (trivially closed by 1 pipeline cut inside er1_reg -> xm_reg)."
+      },
+      {
+        "topic": "Vectorless Post-Route Power Caveat (Do NOT Overclaim as Wall-Plug Watts)",
+        "vivado_2025_2_measured_ooc_vectorless": {
+          "device_static_w": 3.29,
+          "champion_n16_dynamic_w": 2.961,
+          "champion_n16_dynamic_w_per_lane": 0.1851,
+          "axi_neon_n16_dynamic_w": 0.901,
+          "axi_neon_n16_dynamic_w_per_lane": 0.0563,
+          "claude_lns_1c_dynamic_w": 0.431,
+          "vivado_confidence_level": "Medium (vectorless default 12.5% toggle rate, no SAIF/VCD, OOC without AWS F2 Shell/PCIe/HBM2)"
+        },
+        "realistic_full_card_power_budget_note": "Full-die f2.6xlarge power must add ~20-25 W for AWS F2 Shell + PCIe Gen4 + HBM2 + thermal static rise at Tj=65-80C, and apply a 1.5x-2.0x active-toggle derating over vectorless 12.5% default when 16-context barrel lanes issue every cycle (CPI=1.00). Thus 288 lanes at 250 MHz projects to ~53 W vectorless dynamic -> ~80-105 W realistic full-card power (still ~4x lower than RTX 4090 at 400 W)."
+      },
+      {
+        "topic": "BRAM vs URAM288 Memory Mapping Bottleneck",
+        "observation": "champion_n16 used 508 eq-RAMB18 (96 RAMB18 + 206 RAMB36) and 0 URAM288 because slotbank lacked (* ram_style = \"ultra\" *). By contrast, axi_neon_n16 used only 146 eq-RAMB18 for 16 lanes (3.48x denser BRAM).",
+        "whole_die_vu47p_scaling_after_15pct_f2_shell_reservation": {
+          "usable_cl_budget": {"lut6": 1100000, "eq_ramb18": 3400, "uram288": 816, "slrs": 3},
+          "case_1_champion_as_routed_ramb36_only": {
+            "eq_ramb18_per_16lane_cluster": 508,
+            "uram288_per_16lane_cluster": 0,
+            "max_clusters": 6,
+            "total_lanes": 96,
+            "lut_util_pct": 14.8,
+            "bram_util_pct": 89.6,
+            "fmax_mhz": 237.98,
+            "sustained_g_eml_per_s": 22.85,
+            "bottleneck": "Severely BRAM-bound (85% of LUTs stranded idle!)"
+          },
+          "case_2_champion_with_uram_slotbank": {
+            "ram_attribute": "(* ram_style = \"ultra\" *) on slotbank -> 2 URAM288/lane + 14 eq-RAMB18/lane (252 eq-RAMB18 + 32 URAM288 per 16-lane cluster)",
+            "max_clusters": 13,
+            "total_lanes": 208,
+            "lut_util_pct": 32.0,
+            "bram_util_pct": 96.4,
+            "uram_util_pct": 51.0,
+            "fmax_mhz_after_1reg_cut": 250.0,
+            "sustained_g_eml_per_s": 52.0,
+            "vectorless_ooc_power_w": 41.8,
+            "realistic_card_power_w_est": 78.0,
+            "realistic_g_eml_per_j": 0.667
+          },
+          "case_3_champion_with_uram_slotbank_plus_dualport_rom_sharing": {
+            "optimization": "URAM288 slotbank + 2-lane dual-port sharing of exp2/log2 ROMs -> 2 URAM288/lane + 10 eq-RAMB18/lane (188 eq-RAMB18 + 32 URAM288 per 16-lane cluster)",
+            "max_clusters": 18,
+            "clusters_per_slr": 6,
+            "total_lanes": 288,
+            "lut_util_pct": 44.3,
+            "bram_util_pct": 99.5,
+            "uram_util_pct": 70.6,
+            "fmax_mhz_after_1reg_cut": 250.0,
+            "sustained_g_eml_per_s_1x_vu47p": 72.0,
+            "sustained_g_eml_per_s_8x_f2_48xlarge": 576.0,
+            "vectorless_ooc_power_w": 56.6,
+            "realistic_card_power_w_est": 98.0,
+            "realistic_g_eml_per_j": 0.735,
+            "speedup_vs_rtx4090_27_93_g_eml_s": 2.58,
+            "energy_efficiency_gain_vs_rtx4090_0_070_g_eml_j": 10.5
+          }
+        }
+      }
+    ]
+  },
+  "final_afi_design_spec_for_f2_6xlarge": {
+    "target_architecture": "ARCH_ENSEMBLE_BARREL_SIMD_EML wrapped in eml_f2_axi_wrapper (OCL BAR0 AXI4-Lite)",
+    "target_clock_mhz": 250.0,
+    "target_slr_layout": "18 clusters x 16 lanes = 288 lanes (6 clusters per SLR0/SLR1/SLR2, zero cross-SLR datapath wires, AXI-Lite OCL fanout pipelined 2 stages at SLR boundaries)",
+    "minimal_rtl_edits_before_create_fpga_image": [
+      {
+        "edit_id": "EDIT-1",
+        "file": "hardware/eml_fpga/ensemble_champion/top.v",
+        "change": "Insert 1 pipeline register stage splitting the 17-level combinational path `er1_reg[12]__0/C -> xm_reg[31]/D` (increasing barrel contexts 16 -> 17 or retiming inside existing 16-stage slot latency) to turn WNS from -0.202 ns into >= +0.50 ns at 250.0 MHz across all 3 SLRs."
+      },
+      {
+        "edit_id": "EDIT-2",
+        "file": "hardware/eml_fpga/ensemble_champion/top.v",
+        "change": "Add `(* ram_style = \"ultra\" *)` on per-lane `slotbank` (mapping 5376x32 context slots into 2 URAM288/lane with `OREG_A/B = TRUE`) and share each exp2/log2 ROM dual-port across adjacent lane pairs, cutting cluster BRAM from 508 -> 188 eq-RAMB18 (3x lane count: 96 -> 288 lanes on VU47P)."
+      },
+      {
+        "edit_id": "EDIT-3",
+        "file": "hardware/eml_fpga/aws_f2/eml_f2_axi_wrapper.v",
+        "change": "Add a 64-entry Hardware Gate-0 Host-Replay FIFO (BAR0 registers 0x30 REPLAY_FIFO_STATUS, 0x34 REPLAY_FIFO_POP_CTX_LANE) capturing `(cluster_id, lane_id, context_id)` whenever `gate0_trap` fires on near-zero RTX cancellation (Claude's Round-2 CA-1 proved 33-34 bits are needed for zero-trap RTX; flagging the ~12-18 trapped rays/frame for host fp64 replay preserves 288-lane binary32 throughput with exact fp64 certification on every trapped ray, avoiding a 2.5x wider 34-bit datapath)."
+      },
+      {
+        "edit_id": "EDIT-4",
+        "file": "hardware/eml_fpga/aws_f2/vu47p_constraints.xdc",
+        "change": "Partition pblocks cleanly across SLR0 (6 clusters minus AWS Shell), SLR1 (6 clusters), and SLR2 (6 clusters), with `set_property REG_OUTPUT true` on BRAM/URAM and 2-stage register slices on OCL AXI-Lite broadcast."
+      }
+    ],
+    "precision_decision_replay_fifo_vs_34bit": "Select binary32 (23-bit mantissa) + Hardware Gate-0 Host-Replay FIFO for the primary 288-lane F2 AFI (72 G-EML/s @ 250 MHz, exact fp64 replay for trapped rays), rather than inflating all 288 lanes to 34-bit mantissa (~1.8x LUT + ~2x LUT ROM growth) which would halve whole-die throughput for <0.1% of rays."
+  }
+}

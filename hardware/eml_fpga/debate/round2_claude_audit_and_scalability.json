@@ -1,0 +1,620 @@
+{
+ "round": 2,
+ "auditor_agent": "claude-1",
+ "agent_terminal": "t4j",
+ "auditor_model_family": "claude",
+ "targets": [
+  "hardware/eml_fpga/arch_gpt_hybrid/top.v (codex-1, gpt)",
+  "hardware/eml_fpga/arch_neon_array/eml_neon_simd_cluster.v (neon-1, gemini-neon)"
+ ],
+ "files": {
+  "witnesses": "hardware/eml_fpga/formal/r2_witnesses.py -> formal/r2_witnesses.json",
+  "formal": "hardware/eml_fpga/formal/eml_gate0_formal.v, eml_gate0.sby, run_formal.py -> formal/formal_summary.json",
+  "exhaustive": "hardware/eml_fpga/formal/tree_ports.v, tree_exhaustive.cc",
+  "roofline": "hardware/eml_fpga/scalability_model.py -> formal/scalability_roofline.json",
+  "tests": "tests/test_eml_fpga_scalability.py"
+ },
+ "counterarguments": [
+  {
+   "id": "CA-1",
+   "target_family": "gpt (and every <=24-bit design, including claude-1's own)",
+   "claim_attacked": "A 20-bit-mantissa EML datapath evaluates rtx_spheres5 without spurious Gate-0 traps; the prompt's hypothesis that 27-32 bits suffices",
+   "executable_witness": "formal/r2_witnesses.py::ca1_sign_flip (ideal correctly rounded p-bit float and f-bit LNS sweeps against a 60-digit mpmath reference)",
+   "mechanism": "909 of 18346 ln arguments are < 1e-6 and the producing subtractions cancel two O(1-50) operands; the worst producer has condition number 7.28e+09, i.e. 33 bits before any upstream error. GPT's witness gate 4532 (fp64 +3.70e-9) has kappa 5.99e+09: an ulp of the operands is larger than the true result, so truncation drives it negative.",
+   "measured_defect_before": {
+    "gpt_rtl_traps_per_ray": 12,
+    "ideal_20bit_rne": 19,
+    "ideal_20bit_trunc": 24,
+    "ideal_23bit_neon": 18,
+    "ideal_lns_20frac_claude": 21,
+    "claude1_rtl_traps_per_ray": 27,
+    "ideal_27bit": 15,
+    "ideal_32bit": 2
+   },
+   "measured_defect_after_fix": {
+    "min_explicit_bits_zero_traps_rne": 33,
+    "min_explicit_bits_zero_traps_trunc": 34,
+    "min_lns_frac_bits_zero_traps": 33
+   },
+   "verdict": "FALSIFIED_AND_QUANTIFIED (GPT) / SCOPE_NARROWED (all rivals and claude-1 itself)",
+   "self_audit": "claude-1's own 30-bit LNS traps 27 times per ray, more than GPT's 12; the 20-bit mantissa is not GPT's private defect. The 27-32-bit hypothesis in the brief is also falsified: an ideal 32-bit float still flips 2 ln arguments. Fix = >=33/34-bit lane or Gate-0-triggered fp64 replay."
+  },
+  {
+   "id": "CA-2",
+   "target_family": "gpt",
+   "claim_attacked": "GPT's 8-context core is the efficient ECP5 design",
+   "executable_witness": "formal/r2_witnesses.py::ca2_fmax_bram (nextpnr STA + CXXRTL cycles)",
+   "measured_defect_before": {
+    "gpt_1core_MHz": 44.23213195800781,
+    "gpt_critical_path_ns": 22.607999111355504,
+    "gpt_M_EML_s_per_EBR": 0.5744080487514801
+   },
+   "comparison": {
+    "claude_routed_MHz_best_seed": 128.41915893554688,
+    "claude_seed_median_MHz": 119.23,
+    "fmax_ratio_claude_over_gpt": 2.903300231095865,
+    "claude_rtx_M_EML_s_per_EBR": 0.7742541292292034,
+    "neon_8lane_rtx_M_EML_s_per_EBR": 3.980409584153583
+   },
+   "verdict": "FALSIFIED_ON_FMAX (unregistered BRAM->BRAM path, 2.9x below the retimed LNS core) and on throughput per EBR (0.57 vs claude 0.77 single-stream rtx / 1.13 interleaved); SCOPE_NARROWED for claude-1 itself: Neon's shared-ROM SIMD gets 3.98 M-EML/s per EBR, 5x claude's, so the LNS core's 88 ROM EBR per core is the next wall",
+   "self_correction": "round1_claude_rtl_thesis.json still quotes 124.49 MHz (v7, seed 4) and 12 '*' operators; report.json (v8) is the current build: 128.42 MHz best seed, median 119.2, 0 '*' operators. The best seed is selected, so the honest single-seed expectation is ~119 MHz."
+  },
+  {
+   "id": "CA-3",
+   "target_family": "gemini-neon",
+   "claim_attacked": "Neon's 3-term CSD shift-only linear interpolation is accurate to fp32 and explains its 3.734e-4 RTX error",
+   "executable_witness": "formal/r2_witnesses.py::ca3_neon_csd (bit-exact model of the RTL interpolation over all 2^23 mantissas)",
+   "measured_defect_before": {
+    "log2_max_ulp23": 256.59292955114506,
+    "log2_worst_entry_rem": [
+     75,
+     8191
+    ],
+    "log2_worst_slope_error": 0.0311983974979384,
+    "exp2_max_ulp23": 253.9263699837029,
+    "chord_sag_only_ulp23": 1.8833232830220368
+   },
+   "measured_defect_after_fix": {
+    "csd3_free_shifts_0_15": 256.59292955114506,
+    "csd4_free_shifts_0_15": 64.07797379419208,
+    "csd5_free_shifts_0_15": 19.11073642759584,
+    "csd6_free_shifts_0_15": 7.264873931999318,
+    "csd7_free_shifts_0_15": 5.897553591057658
+   },
+   "rtx_attribution": {
+    "neon_measured_cxxrtl_max_abs_err": 0.0003734,
+    "model_with_rtl_csd3_tables": {
+     "max_abs_err": 0.0003974794139331994,
+     "nonpositive_ln_args": 18
+    },
+    "model_with_exact_tables_same_fixed_point": {
+     "max_abs_err": 0.49291693220347677,
+     "nonpositive_ln_args": 20
+    },
+    "ideal_fp32": {
+     "max_abs_err": 1.275659614163871e-06
+    },
+    "per_gate_local_error_on_fp64_operands": {
+     "rtl": {
+      "exp_rel_err_max": 1.4982451663280024e-05,
+      "exp_rel_err_median": 1.1807741793704453e-07,
+      "ln_abs_err_max": 2.051943655345667e-05,
+      "ln_abs_err_median": 1.1422503343183621e-07
+     },
+     "exact": {
+      "exp_rel_err_max": 6.723633956172842e-07,
+      "exp_rel_err_median": 4.616676708264742e-08,
+      "ln_abs_err_max": 1.9022828752213172e-06,
+      "ln_abs_err_median": 2.1111298598164296e-08
+     }
+    },
+    "interpretation": "Swapping only the tables moves the per-gate exp/ln error by the CSD term, but the propagated RTX output error is set by WHICH ln arguments flip sign (18-20 spurious traps in every <=24-bit variant): the exact-table run flips a different set late in the DAG and ends 0.49 off. The 3.734e-4 RTX number is a trap-repair lottery outcome, not an accuracy figure; the CSD defect is real but secondary to the precision floor of CA-1.",
+    "note": "datapath model, not bit-exact to the Neon RTL subtract/normalise; it isolates the table term by swapping only the tables"
+   },
+   "verdict": "FALSIFIED_AND_QUANTIFIED (256 ulp, from slope quantisation, not chord sag); RTX-error attribution SCOPE_NARROWED: the model with the RTL tables reproduces 3.97e-4 vs the measured 3.734e-4, but exact tables give a different trap set and a worse output, so the RTX number measures trap repair, not table accuracy",
+   "fix": "7-digit CSD slope (5 extra bits/digit, still 0 multipliers) or a bipartite/curvature-correction table as in the Round-2 champion; 4 digits only reach 64 ulp, 5 digits 19 ulp"
+  },
+  {
+   "id": "CA-4",
+   "target_family": "gemini-neon",
+   "claim_attacked": "Neon's level-barrier wavefront sequencer keeps II=1 pipelines busy",
+   "executable_witness": "formal/r2_witnesses.py::ca4_barrier (cycles = G + 7L matches all three CXXRTL runs; exact barrel scoreboard simulation)",
+   "measured_defect_before": {
+    "transformer_s3_bubble_cycles": 5495,
+    "transformer_s3_bubble_fraction": 0.5989753651624156,
+    "prompt_claimed_6L": 4710,
+    "prompt_claimed_fraction": 0.513407455853499,
+    "rtx_bubble_fraction": 0.234083413351146
+   },
+   "measured_defect_after_fix": {
+    "jepa_dim4": {
+     "1": 1274,
+     "2": 866,
+     "4": 452,
+     "6": 226,
+     "7": 113,
+     "8": 0
+    },
+    "transformer_s3": {
+     "1": 3891,
+     "2": 2720,
+     "4": 1032,
+     "6": 516,
+     "7": 258,
+     "8": 0
+    },
+    "rtx_spheres5": {
+     "1": 1242,
+     "2": 470,
+     "4": 100,
+     "6": 50,
+     "7": 25,
+     "8": 0
+    }
+   },
+   "verdict": "FALSIFIED_AND_FIXED (C=8 barrel: 0 bubbles on every fixture; the waste is 7L not 6L: 59.9% on transformer_s3)",
+   "proof": "Strict round-robin barrel over C contexts: consecutive instructions of one context are C cycles apart, so any RAW dependency spans >= C cycles. With C >= lam (Neon spacing lam = 8 issue slots: 1 barrier issue + 7 flush, from cycles = G + 7L) no dependency can stall, for ANY DAG and any level structure; the simulation confirms 0 bubbles at C = 8 on all three fixtures. Cost: C x the slot file (rtx: 8 x 336 = 2688 slots = 6 x 512x36 EBR per read-port copy)."
+  }
+ ],
+ "formal_gate0": {
+  "grade": "PROVED_SMT_K_INDUCTION (z3 via yowasp-sby) + BOUNDED_FINITE_CHECK exhaustive CXXRTL",
+  "theorem_1": "for ALL x[31:0], y[29:0]: in_valid at t -> at t+3 out_valid, and gate0_trap == (y zero-flag OR sign) and result_tag == TRAP when so (sound AND complete; no silent NaN / complex value can commit untagged)",
+  "theorem_2": "for ALL x: overflow_flag == (x >= 93032665 ~ 88.7229 = 128 ln 2 in Q.20) with exp_word == SAT_MAX; underflow_flag == (x <= -93032665) with exp_word == ZERO; exp_word sign bit is 0 for every input (saturates, never wraps); no flag fires without in_valid",
+  "gate0_pipeline_prove": {
+   "status": "PASS",
+   "wall_seconds": 1.88
+  },
+  "reachability_cover": {
+   "status": "PASS",
+   "wall_seconds": 1.99
+  },
+  "pass_log": [
+   "engine_0.induction: ##   0:00:00  Temporal induction successful.",
+   "summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)",
+   "summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)",
+   "summary: engine_0 (smtbmc z3) returned pass for basecase",
+   "summary: engine_0 (smtbmc z3) returned pass for induction",
+   "summary: engine_0 did not produce any traces",
+   "summary: successful proof by k-induction.",
+   "DONE (PASS, rc=0)"
+  ],
+  "mutation_tests": {
+   "M1_trap_ignores_zero_flag": "FAIL",
+   "M2_overflow_threshold_off_by_one": "FAIL",
+   "M3_overflow_wraps_instead_of_saturating": "FAIL"
+  },
+  "tree_exactness": {
+   "exp_tree_inputs_checked": 186065329,
+   "exp_tree_mismatches": 0,
+   "exp_tree_monotonicity_violations": 0,
+   "ln_tree_inputs_checked": 268435456,
+   "ln_tree_mismatches": 0,
+   "seconds": 12.34,
+   "returncode": 0,
+   "grade": "BOUNDED_FINITE_CHECK (exhaustive over the whole in-range input domain, on the CXXRTL of the RTL)"
+  },
+  "tree_exactness_smt": "TIMEOUT_900s (z3 undecided; exactness carried by the exhaustive CXXRTL check)",
+  "zero_multipliers": true,
+  "cells": {
+   "ecp5": {
+    "$scopeinfo": 3,
+    "CCU2C": 78,
+    "L6MUX21": 32,
+    "LUT4": 992,
+    "PFUMX": 165,
+    "TRELLIS_FF": 186
+   },
+   "xcup": {
+    "$scopeinfo": 3,
+    "BUFG": 1,
+    "CARRY4": 28,
+    "FDRE": 186,
+    "IBUF": 65,
+    "LUT2": 112,
+    "LUT3": 207,
+    "LUT4": 152,
+    "LUT5": 182,
+    "LUT6": 97,
+    "OBUF": 64
+   }
+  },
+  "scope": "Gate-0 / range-guard front end and the two exponent trees; the Gaussian-log subtraction of the full cell is not in the proof"
+ },
+ "scalability_roofline": {
+  "headline": {
+   "best_measured_fp32_class": {
+    "name": "RunPod RTX 4090 CUDA NVRTC fp32 SFU, 1080p",
+    "GEML_s": 27.92578
+   },
+   "best_measured_fp64_class": {
+    "name": "RunPod RTX 4090 fp64 tiled 256x256",
+    "GEML_s": 2.98689
+   },
+   "best_f2_projection_GEML_s": 85.0,
+   "reading": "Per joule the F2 projections are 1.4-17.4x the measured RTX 4090 fp32 run (0.070 G-EML/J at an assumed 400 W), but F2 watts are unmetered and no design is placed. Per rental dollar the 4090 gives 31.4 G-EML/s per $/hr; F2 projections span 3.9-46.8, and only 2 of 12 projected rows beat it, all of them 'retimed' (250 MHz assumed, not routed). Every FPGA design is fp32-class and traps on rtx_spheres5, as does 4090 fp32; against the trap-free fp64 rows (4090 fp64 2.99, L40S 2.86 G-EML/s) an FPGA needs a >=33-bit lane or fp64 replay first.",
+   "reading_numbers": {
+    "f2_over_4090_GEML_J_range": [
+     1.448064356021719,
+     17.39304276243262
+    ],
+    "f2_GEML_s_per_usd_hr_range": [
+     3.8990122097070166,
+     46.83195592286501
+    ],
+    "rtx4090_GEML_s_per_usd_hr": 31.377280898876403,
+    "f2_rows_beating_4090_per_usd": [
+     "AWS f2.6xlarge VU47P: Neon neon-1 SIMD lane, single stream (level barriers) [retimed, 250.0 MHz]",
+     "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes) [retimed, 250.0 MHz]"
+    ]
+   }
+  },
+  "arithmetic_intensity": {
+   "prompt_36B": {
+    "bytes_per_ray": 36,
+    "EML_gates_per_byte": 509.6111111111111,
+    "GB_s_needed_at_peak": 0.16679385152076748,
+    "PCIe_gen4_x16_per_direction_headroom": 188.9020010055304,
+    "HBM2_headroom": 2757.8954248366013
+   },
+   "origin_dir_6xfp32_in_4xfp32_out_40B": {
+    "bytes_per_ray": 40,
+    "EML_gates_per_byte": 458.65,
+    "GB_s_needed_at_peak": 0.18532650168974163,
+    "PCIe_gen4_x16_per_direction_headroom": 170.01180090497738,
+    "HBM2_headroom": 2482.105882352941
+   },
+   "all_49_inputs_4_outputs_fp32_212B": {
+    "bytes_per_ray": 212,
+    "EML_gates_per_byte": 86.5377358490566,
+    "GB_s_needed_at_peak": 0.9822304589556307,
+    "PCIe_gen4_x16_per_direction_headroom": 32.07769828395799,
+    "HBM2_headroom": 468.3218645948946
+   },
+   "verdict": "Compute/BRAM-capacity bound at every projection. With the scene resident (36-40 B/ray) the peak F2 projection needs 0.185 GB/s: HBM2 headroom 2482x, PCIe Gen4 x16 per-direction headroom 170x. Streaming all 49 inputs (212 B/ray) needs 0.98 GB/s: HBM2 468x, PCIe 32x, so the brief's '>1000x' holds only for the resident-scene case. Correction: Gen4 x16 is 31.5 GB/s per direction (64 GB/s counts both directions raw)."
+  },
+  "rows": [
+   {
+    "tier": 1,
+    "name": "16-core x86 CPU SoA fp64 (2048-ray batch, under concurrent load)",
+    "GEML_s": 0.08300152098227585,
+    "grade": "MEASURED_SILICON",
+    "power_W": 90.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.0009222391220252873,
+    "precision_class": "fp64",
+    "rtx_spurious_traps_per_ray": 0
+   },
+   {
+    "tier": 2,
+    "name": "AMD Radeon Navi14 Vulkan fp64 (GPT run, PPT sensor)",
+    "GEML_s": 0.42028673182300536,
+    "grade": "MEASURED_SILICON",
+    "power_W": 24.609756097560975,
+    "power_grade": "MEASURED_SILICON (GPU PPT only, no host)",
+    "GEML_J": 0.017078053523035895,
+    "precision_class": "fp64",
+    "rtx_spurious_traps_per_ray": 0
+   },
+   {
+    "tier": 2,
+    "name": "AMD Radeon Navi14 Vulkan fp64 tiled 256x256",
+    "GEML_s": 0.68536,
+    "grade": "MEASURED_SILICON",
+    "power_W": 50.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.0137072,
+    "precision_class": "fp64",
+    "rtx_spurious_traps_per_ray": 0
+   },
+   {
+    "tier": 2,
+    "name": "AMD Radeon Navi14 native fp32 SFU tiled",
+    "GEML_s": 4.98333,
+    "grade": "MEASURED_SILICON",
+    "power_W": 50.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.0996666,
+    "precision_class": "fp32",
+    "rtx_spurious_traps_per_ray": "fp32 class: 17 per ray in the ideal-fp32 model"
+   },
+   {
+    "tier": 3,
+    "name": "RunPod RTX 4090 CUDA NVRTC fp32 SFU, 1080p",
+    "GEML_s": 27.92578,
+    "grade": "MEASURED_SILICON",
+    "power_W": 400.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.06981445,
+    "precision_class": "fp32",
+    "rtx_spurious_traps_per_ray": "fp32 class: 17 per ray in the ideal-fp32 model",
+    "GEML_s_per_usd_hr": 31.377280898876403
+   },
+   {
+    "tier": 3,
+    "name": "RunPod RTX 4090 fp64 tiled 256x256",
+    "GEML_s": 2.98689,
+    "grade": "MEASURED_SILICON",
+    "power_W": 400.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.007467224999999999,
+    "precision_class": "fp64",
+    "rtx_spurious_traps_per_ray": 0,
+    "GEML_s_per_usd_hr": 3.3560561797752806
+   },
+   {
+    "tier": 3,
+    "name": "RunPod L40S fp64 continuous RTX",
+    "GEML_s": 2.8561069000000003,
+    "grade": "MEASURED_SILICON",
+    "power_W": 350.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.00816030542857143,
+    "precision_class": "fp64",
+    "rtx_spurious_traps_per_ray": 0,
+    "GEML_s_per_usd_hr": 2.620281559633028
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F GPT 1 core @ routed Fmax (8 contexts)",
+    "GEML_s": 0.04422941975386396,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.02211470987693198,
+    "precision_class": "21-bit float",
+    "rtx_spurious_traps_per_ray": 12,
+    "latency_us_per_ray": 414.7663516969281
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F GPT 2 cores (pair routed)",
+    "GEML_s": 0.06671594826106979,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.033357974130534894,
+    "precision_class": "21-bit float",
+    "rtx_spurious_traps_per_ray": 12
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F Neon 8 lanes, peak",
+    "GEML_s": 0.27024000000000004,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.13512000000000002,
+    "precision_class": "FL32 (CSD-3)",
+    "rtx_spurious_traps_per_ray": "18 (datapath model)"
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F Neon 8 lanes, sustained rtx (G+7L barriers)",
+    "GEML_s": 0.2069812983759863,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.10349064918799315,
+    "precision_class": "FL32 (CSD-3)",
+    "rtx_spurious_traps_per_ray": "18 (datapath model)",
+    "latency_us_per_ray": 709.0882178804026
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F Claude LNS 1 core, rtx single stream",
+    "GEML_s": 0.06968287163062829,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.034841435815314147,
+    "precision_class": "LNS Q8.20",
+    "rtx_spurious_traps_per_ray": 27,
+    "latency_us_per_ray": 263.2784724666287
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F Claude LNS 1 core, jepa x8 interleaved",
+    "GEML_s": 0.10200187759204886,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.05100093879602443,
+    "precision_class": "LNS Q8.20",
+    "rtx_spurious_traps_per_ray": null
+   },
+   {
+    "tier": 4,
+    "name": "ECP5-85F Round-2 ensemble champion, 4 lanes x 16 contexts",
+    "GEML_s": 0.24179390397008757,
+    "grade": "MEASURED_EDA_PNR_AND_CXXRTL",
+    "power_W": 2.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.12089695198504379,
+    "precision_class": "binary32",
+    "rtx_spurious_traps_per_ray": 6.0
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: GPT codex-1 8-context core (shared program ROM per SLR) [as_is_rtl, 110.6 MHz]",
+    "GEML_s": 7.076707160618235,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.1010958165802605,
+    "precision_class": "21-bit significand float",
+    "rtx_spurious_traps_per_ray": 12,
+    "GEML_s_per_usd_hr": 3.8990122097070166,
+    "latency_us_per_ray": 165.9167142783713
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: GPT codex-1 8-context core (shared program ROM per SLR) [retimed, 250.0 MHz]",
+    "GEML_s": 15.999018919858017,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.2285574131408288,
+    "precision_class": "21-bit significand float",
+    "rtx_spurious_traps_per_ray": 12,
+    "GEML_s_per_usd_hr": 8.814886457222048,
+    "latency_us_per_ray": 73.3885
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Neon neon-1 SIMD lane, single stream (level barriers) [as_is_rtl, 84.5 MHz]",
+    "GEML_s": 21.991762952448543,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.31416804217783634,
+    "precision_class": "FL32 / Q8.23, CSD-3 (256 ulp tables)",
+    "rtx_spurious_traps_per_ray": "18 (datapath model; RTL latches one flag)",
+    "GEML_s_per_usd_hr": 12.116673803001952,
+    "latency_us_per_ray": 283.6352871521611
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Neon neon-1 SIMD lane, single stream (level barriers) [retimed, 250.0 MHz]",
+    "GEML_s": 65.10290986515258,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.9300415695021798,
+    "precision_class": "FL32 / Q8.23, CSD-3 (256 ulp tables)",
+    "rtx_spurious_traps_per_ray": "18 (datapath model; RTL latches one flag)",
+    "GEML_s_per_usd_hr": 35.86937182653035,
+    "latency_us_per_ray": 95.812
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts (CA-4 fix: +8.5 RAMB18 slot file) [as_is_rtl, 84.5 MHz]",
+    "GEML_s": 18.579,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.2654142857142857,
+    "precision_class": "FL32 / Q8.23",
+    "rtx_spurious_traps_per_ray": "18 (datapath model)",
+    "GEML_s_per_usd_hr": 10.236363636363636,
+    "latency_us_per_ray": 217.24097098875075
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts (CA-4 fix: +8.5 RAMB18 slot file) [retimed, 250.0 MHz]",
+    "GEML_s": 55.0,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.7857142857142857,
+    "precision_class": "FL32 / Q8.23",
+    "rtx_spurious_traps_per_ray": "18 (datapath model)",
+    "GEML_s_per_usd_hr": 30.303030303030305,
+    "latency_us_per_ray": 73.384
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes) [as_is_rtl, 84.5 MHz]",
+    "GEML_s": 28.713,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.4101857142857143,
+    "precision_class": "FL32 / Q8.23",
+    "rtx_spurious_traps_per_ray": "18 (datapath model)",
+    "GEML_s_per_usd_hr": 15.819834710743802,
+    "latency_us_per_ray": 217.24097098875075
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Neon lane + C=8 barrel contexts, slot file in 2 URAM288 per lane (1R1W each, duplicated writes) [retimed, 250.0 MHz]",
+    "GEML_s": 85.0,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 1.2142857142857142,
+    "precision_class": "FL32 / Q8.23",
+    "rtx_spurious_traps_per_ray": "18 (datapath model)",
+    "GEML_s_per_usd_hr": 46.83195592286501,
+    "latency_us_per_ray": 73.384
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Claude claude-1 LNS core, ROMs shared by core pairs, x8 interleave [as_is_rtl, 300.0 MHz]",
+    "GEML_s": 14.297195308516065,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.20424564726451522,
+    "precision_class": "LNS Q8.20 (30-bit word)",
+    "rtx_spurious_traps_per_ray": 27,
+    "GEML_s_per_usd_hr": 7.877242594223727,
+    "latency_us_per_ray": 76.9913242595446
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Claude claude-1 LNS core, ROMs shared by core pairs, x8 interleave [retimed, 300.0 MHz]",
+    "GEML_s": 14.297195308516065,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.20424564726451522,
+    "precision_class": "LNS Q8.20 (30-bit word)",
+    "rtx_spurious_traps_per_ray": 27,
+    "GEML_s_per_usd_hr": 7.877242594223727,
+    "latency_us_per_ray": 76.9913242595446
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Round-2 ensemble champion (16-context barrel, BRAM+URAM slot banks) [as_is_rtl, 151.1 MHz]",
+    "GEML_s": 32.18881346601791,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.45984019237168444,
+    "precision_class": "binary32 + curvature-correction tables",
+    "rtx_spurious_traps_per_ray": 6.0,
+    "GEML_s_per_usd_hr": 17.73488345235147,
+    "latency_us_per_ray": 121.399255804362
+   },
+   {
+    "tier": 5,
+    "name": "AWS f2.6xlarge VU47P: Round-2 ensemble champion (16-context barrel, BRAM+URAM slot banks) [retimed, 250.0 MHz]",
+    "GEML_s": 53.246734842652415,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 70.0,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 0.7606676406093202,
+    "precision_class": "binary32 + curvature-correction tables",
+    "rtx_spurious_traps_per_ray": 6.0,
+    "GEML_s_per_usd_hr": 29.337043990442105,
+    "latency_us_per_ray": 73.38850000000008
+   },
+   {
+    "tier": 6,
+    "name": "7 nm EML-CGRA-Guard ASIC 25 mm^2 chiplet, fp32-class (traps on rtx)",
+    "GEML_s": 750.0,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 2.6999999999999997,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 277.7777777777778,
+    "precision_class": "fp32-class (traps on rtx)",
+    "rtx_spurious_traps_per_ray": "fp32 class",
+    "latency_us_per_ray": 18.346
+   },
+   {
+    "tier": 6,
+    "name": "7 nm EML-CGRA-Guard ASIC 25 mm^2 chiplet, fp64-class (>=33-bit, trap-free on rtx)",
+    "GEML_s": 250.0,
+    "grade": "ANALYTICAL_HARDWARE_MODEL",
+    "power_W": 2.25,
+    "power_grade": "ANALYTICAL_HARDWARE_MODEL",
+    "GEML_J": 111.11111111111111,
+    "precision_class": "fp64-class (>=33-bit, trap-free on rtx)",
+    "rtx_spurious_traps_per_ray": 0,
+    "latency_us_per_ray": 18.346
+   }
+  ],
+  "full_model": "formal/scalability_roofline.json"
+ },
+ "position": "Keep the Round-2 champion's barrel issue (CA-4) and table-corrected interpolation (CA-3), add this proved Gate-0/range guard, and stop calling any <=32-bit lane an fp64 substitute: rtx_spheres5 needs >=33 explicit bits (CA-1). The FPGA case is energy per gate, not dollars per gate."
+}

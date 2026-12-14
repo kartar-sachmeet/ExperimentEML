@@ -1,0 +1,1716 @@
+{
+  "protocol": {
+    "dense_math": "ieee",
+    "corpus": {
+      "context": 128,
+      "excluded_cross_split_substring_length": 63,
+      "split_seed": 41,
+      "splits": {
+        "test": {
+          "bytes_sha256": "9cde67afdfc1a89fa56d19bc0a97b2d03f5af6047133fa9fa2fcb9b312c1b60a",
+          "documents": 454,
+          "documents_sha256": "17a503747acec407d5f79be8d54c759a497b3dcedbcd799bd329bb2a2d547ce6",
+          "rejected": 271,
+          "windows": 5274
+        },
+        "train": {
+          "bytes_sha256": "789ced10a164807e2d82a94344e82a6421c00ffdfad6ec32ec9ebff613e02b58",
+          "documents": 8411,
+          "documents_sha256": "b613b03ac910157110d734a68f248fb67bf6a502c39fd1a0544dcb2f28176894",
+          "rejected": 49899,
+          "windows": 58222
+        },
+        "val": {
+          "bytes_sha256": "5bbb277f5b37053f41a42943476b08c89d02e5c923396bc440bc38352a56f07a",
+          "documents": 484,
+          "documents_sha256": "6ae430cc5278cb3d35dc66498f834f010f0fbe2410f8731765a8d8f65f5086f2",
+          "rejected": 3357,
+          "windows": 3885
+        }
+      },
+      "vocab": 256
+    },
+    "lr": 0.0009765625,
+    "batch": 16,
+    "stream_seed": 73,
+    "validation_tokens": 16384,
+    "torch_version": "2.4.1+cu124",
+    "source": "local",
+    "revision": null,
+    "optimizer_contract": "binary32-dyadic-v1",
+    "tokenizer": "raw bytes",
+    "lr_eml": 0.03125,
+    "dense_grad_clip": 1.0,
+    "implementation_sha256": {
+      "models.py": "91a72b1cb35f45eb6986bf46564dc6e73b7dd5a663cfa1bb6849a7406adfb1fd",
+      "optimizer.py": "c810b5725faf331031d337bb7452002ededcf7041d7a14cd304fb2f33d8ec245",
+      "corpus.py": "1ad6cd8a4cea9bce9b7e35c2577962b090cb4f510af958967d665287d02a6ff7",
+      "run_scaling_sweep.py": "58c5b7a25b3b68ff634153c5d67b559ac3895dd9055d74d4c640d85f72449893",
+      "fast_lse_kernel.py": "37c546369da02b74844c44437840cb9f2d532b9c731fd968be1b6521b75c84ec",
+      "log.hex": "5db7875c13db2ab65b85f1f277f77d2b124b77ff9eb80e38ca748692c9f656ec",
+      "exp.hex": "44469008bd0f8a62933483f7616db2db5ba5e7ade0a9282ca11a0a78494f8cec",
+      "bias1.hex": "fd49f7f11e4bf2df3bb08ff28b0ab1d233a7ad3e6d5e9993c36fea1b848f0d51",
+      "bias2.hex": "3852d8109c192f845cb942ebebd47c18ab8a54e8de8ac446cb16cbe7b5f178fe"
+    }
+  },
+  "observations": [
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.364672399612534,
+      "BPB": 4.8541961851369715,
+      "train_seconds": 1.2852639043703675
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.944265420159397,
+      "BPB": 4.2476771207248225,
+      "train_seconds": 2.3787680566310883
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6563164571592717,
+      "BPB": 3.832254579775422,
+      "train_seconds": 4.6018966608680785
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4432769163142085,
+      "BPB": 3.5249034906849874,
+      "train_seconds": 9.056627547368407
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.3284570784643734,
+      "BPB": 4.801948520912319,
+      "train_seconds": 1.0856536952778697
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.9394784581619016,
+      "BPB": 4.240770994390112,
+      "train_seconds": 2.1889499966055155
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.643989085919395,
+      "BPB": 3.814469942420455,
+      "train_seconds": 4.443480473943055
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4215745706474037,
+      "BPB": 3.4935936242158303,
+      "train_seconds": 8.881483454722911
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.3094839333963697,
+      "BPB": 4.774576058612643,
+      "train_seconds": 1.0927188526839018
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.8949487676387218,
+      "BPB": 4.1765282307,
+      "train_seconds": 2.187687198165804
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.593515694486031,
+      "BPB": 3.7416522309026927,
+      "train_seconds": 4.40575239341706
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.419293211135316,
+      "BPB": 3.4903023181612562,
+      "train_seconds": 8.837070364505053
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.9186548241908845,
+      "BPB": 4.210728840926839,
+      "train_seconds": 2.130216475110501
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.591958748126145,
+      "BPB": 3.7394060321103555,
+      "train_seconds": 3.8457629401236773
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.40338465653676,
+      "BPB": 3.467351125334208,
+      "train_seconds": 7.214365638792515
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2323804335777737,
+      "BPB": 3.220644180900208,
+      "train_seconds": 13.89535788493231
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.911157352225429,
+      "BPB": 4.199912275303072,
+      "train_seconds": 1.674816086422652
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6232613779739835,
+      "BPB": 3.7845661809586146,
+      "train_seconds": 3.348946693819016
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.445577524440073,
+      "BPB": 3.528222566619201,
+      "train_seconds": 6.725658404640853
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.261808111874548,
+      "BPB": 3.2630993464438403,
+      "train_seconds": 13.435679187998176
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.915720440309148,
+      "BPB": 4.206495419852593,
+      "train_seconds": 1.6761841010302305
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6306872534254113,
+      "BPB": 3.7952794546466486,
+      "train_seconds": 3.350144785363227
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.419643403584591,
+      "BPB": 3.490807539071182,
+      "train_seconds": 6.710109147708863
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.224271867607659,
+      "BPB": 3.208945992986403,
+      "train_seconds": 13.421998823992908
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.9187507287646812,
+      "BPB": 4.210867201979854,
+      "train_seconds": 9.23154679313302
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.584414912262436,
+      "BPB": 3.728522577520502,
+      "train_seconds": 18.442795152775943
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.3982715160882786,
+      "BPB": 3.4599744229658156,
+      "train_seconds": 36.822142460383475
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2468957291933505,
+      "BPB": 3.241585325901838,
+      "train_seconds": 74.22424446884543
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.9110991288258554,
+      "BPB": 4.1998282766932435,
+      "train_seconds": 9.548418272286654
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6169997500175333,
+      "BPB": 3.7755325613579522,
+      "train_seconds": 19.060816512443125
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4237556291153712,
+      "BPB": 3.4967402264514558,
+      "train_seconds": 38.04826578358188
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.25326854996365,
+      "BPB": 3.2507793628236232,
+      "train_seconds": 75.98498301533982
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.9157318495587914,
+      "BPB": 4.206511879920473,
+      "train_seconds": 9.49063888983801
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6323522911031927,
+      "BPB": 3.797681596247277,
+      "train_seconds": 18.731519266031682
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4164796808884192,
+      "BPB": 3.4862432520266675,
+      "train_seconds": 37.37674967106432
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "N_total": 1599984,
+      "N_non_emb": 1548784,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2227133678860778,
+      "BPB": 3.2066975531668507,
+      "train_seconds": 74.48015824891627
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.332699031024527,
+      "BPB": 4.808068364834538,
+      "train_seconds": 1.6473673842847347
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.947572761627952,
+      "BPB": 4.252448605860033,
+      "train_seconds": 3.236320226918906
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6459834438340675,
+      "BPB": 3.81734719269371,
+      "train_seconds": 6.4439076175913215
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4351039704693083,
+      "BPB": 3.513112422245096,
+      "train_seconds": 12.872139577753842
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.382332846983158,
+      "BPB": 4.879674824978451,
+      "train_seconds": 1.5820284620858729
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.913511300667342,
+      "BPB": 4.203308305046728,
+      "train_seconds": 3.1770253125578165
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.620292082916809,
+      "BPB": 3.780282393704693,
+      "train_seconds": 6.42284173797816
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.420114961095191,
+      "BPB": 3.4914878527532185,
+      "train_seconds": 12.896009469870478
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 3.275393450418275,
+      "BPB": 4.725393887878636,
+      "train_seconds": 1.6044746730476618
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.880106443467536,
+      "BPB": 4.155115283222964,
+      "train_seconds": 3.205983120482415
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.6194180028031795,
+      "BPB": 3.77902136265942,
+      "train_seconds": 6.424359654542059
+    },
+    {
+      "architecture": "StandardTransformerLM_MuP",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4280260292215066,
+      "BPB": 3.502901111507189,
+      "train_seconds": 12.873730478808284
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.7973346495269857,
+      "BPB": 4.035700826579449,
+      "train_seconds": 2.4930607001297176
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.546930917433355,
+      "BPB": 3.6744446040678795,
+      "train_seconds": 4.948363005183637
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4111230562971824,
+      "BPB": 3.478515276292986,
+      "train_seconds": 9.856326934881508
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.225680712757586,
+      "BPB": 3.210978526897583,
+      "train_seconds": 19.704893953166902
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.754420753193635,
+      "BPB": 3.9737891611541007,
+      "train_seconds": 2.446675378829241
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5380717490308253,
+      "BPB": 3.6616635257471497,
+      "train_seconds": 4.898543506395072
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.3980130655756535,
+      "BPB": 3.459601557692936,
+      "train_seconds": 9.805961090140045
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2205998893218215,
+      "BPB": 3.203648448123173,
+      "train_seconds": 19.61913833906874
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.81940605157509,
+      "BPB": 4.0675431288597155,
+      "train_seconds": 2.4517444521188736
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.584976620578075,
+      "BPB": 3.7293329513219002,
+      "train_seconds": 4.90559016354382
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4695334147551433,
+      "BPB": 3.562783610776833,
+      "train_seconds": 9.8231420381926
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2149282845865175,
+      "BPB": 3.1954660520976677,
+      "train_seconds": 19.66538583440706
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.795623257606237,
+      "BPB": 4.033231809942367,
+      "train_seconds": 12.637863797601312
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.559838255819753,
+      "BPB": 3.6930659571490114,
+      "train_seconds": 25.340749942697585
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4156365285265173,
+      "BPB": 3.4850268402954376,
+      "train_seconds": 50.67919742036611
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 7,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.230171495584139,
+      "BPB": 3.21745735701116,
+      "train_seconds": 101.4407629724592
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.7532829623192034,
+      "BPB": 3.9721476759019896,
+      "train_seconds": 12.678979812189937
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.5383510654889063,
+      "BPB": 3.6620664942160617,
+      "train_seconds": 25.383148514200002
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.3853637360247664,
+      "BPB": 3.441352432679301,
+      "train_seconds": 50.83563227299601
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2326166676572843,
+      "BPB": 3.220984994635207,
+      "train_seconds": 101.48150246497244
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 131072,
+      "steps": 64,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.820660188889509,
+      "BPB": 4.069352466543822,
+      "train_seconds": 12.574772738851607
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 262144,
+      "steps": 128,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.579374490360279,
+      "BPB": 3.721250785838272,
+      "train_seconds": 25.305974999442697
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 524288,
+      "steps": 256,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.4175814526704658,
+      "BPB": 3.4878327727128173,
+      "train_seconds": 50.71490273065865
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 59,
+      "stream_seed": 73,
+      "shape": {
+        "width": 344,
+        "hidden": 816,
+        "layers": 6,
+        "heads": 4
+      },
+      "N_total": 6400112,
+      "N_non_emb": 6312048,
+      "device": "cuda",
+      "device_name": "NVIDIA L40S",
+      "D": 1048576,
+      "steps": 512,
+      "context": 128,
+      "val_tokens": 16384,
+      "val_nll_nats": 2.2276173940815562,
+      "BPB": 3.213772567439457,
+      "train_seconds": 101.737758343108
+    }
+  ],
+  "fits": {
+    "LogMuP_PureEML_LM": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    },
+    "LogMuP_PureEML_LM_ShiftAdamW": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    },
+    "StandardTransformerLM_MuP": {
+      "D=131072": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=262144": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=524288": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "D=1048576": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      },
+      "joint": {
+        "status": "insufficient evidence",
+        "reason": "need an independent N by D experimental grid"
+      }
+    }
+  },
+  "conditional_optima": {},
+  "optimizer_exponent_comparison": {
+    "status": "insufficient evidence",
+    "reason": "need an independent N by D experimental grid"
+  },
+  "cost_frontiers": []
+}

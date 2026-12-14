@@ -1,0 +1,103 @@
+{
+  "architecture": "ARCH_NEON_SIMD_CLUSTER",
+  "ecp5_85f_pnr_sweep": [
+    {
+      "n_lanes": 1,
+      "MULT18X18D": 0,
+      "lut4_synth": 3812,
+      "trellis_comb_used": 4542,
+      "trellis_comb_avail": 83640,
+      "trellis_ff_used": 559,
+      "dp16kd_ebr_used": 10,
+      "dp16kd_ebr_avail": 208,
+      "routed_fmax_mhz": 36.16,
+      "peak_g_eml_per_s": 0.0362,
+      "pnr_returncode": 1
+    },
+    {
+      "n_lanes": 2,
+      "MULT18X18D": 0,
+      "lut4_synth": 7691,
+      "trellis_comb_used": 9091,
+      "trellis_comb_avail": 83640,
+      "trellis_ff_used": 871,
+      "dp16kd_ebr_used": 16,
+      "dp16kd_ebr_avail": 208,
+      "routed_fmax_mhz": 34.99,
+      "peak_g_eml_per_s": 0.07,
+      "pnr_returncode": 1
+    },
+    {
+      "n_lanes": 4,
+      "MULT18X18D": 0,
+      "lut4_synth": 15121,
+      "trellis_comb_used": 17863,
+      "trellis_comb_avail": 83640,
+      "trellis_ff_used": 1495,
+      "dp16kd_ebr_used": 28,
+      "dp16kd_ebr_avail": 208,
+      "routed_fmax_mhz": 33.36,
+      "peak_g_eml_per_s": 0.1335,
+      "pnr_returncode": 1
+    },
+    {
+      "n_lanes": 8,
+      "MULT18X18D": 0,
+      "lut4_synth": 30548,
+      "trellis_comb_used": 35990,
+      "trellis_comb_avail": 83640,
+      "trellis_ff_used": 2743,
+      "dp16kd_ebr_used": 52,
+      "dp16kd_ebr_avail": 208,
+      "routed_fmax_mhz": 33.78,
+      "peak_g_eml_per_s": 0.2703,
+      "pnr_returncode": 1
+    }
+  ],
+  "ecp5_bitstream": {
+    "optimal_n_lanes": 8,
+    "bitstream_path": "hardware/eml_fpga/arch_neon_array/eml_neon_ecp5.bit",
+    "bitstream_bytes": 2048261
+  },
+  "xilinx_vu47p_xcup_sweep": [
+    {
+      "n_lanes": 1,
+      "DSP48E2": 0,
+      "total_lut_cells": 2516,
+      "lut6_only": 277,
+      "CARRY8": 0,
+      "flip_flops": 359,
+      "RAMB18E2": 2,
+      "RAMB36E2": 4,
+      "equiv_ramb18": 10,
+      "luts_per_lane": 2516.0,
+      "equiv_ramb18_per_lane": 10.0
+    },
+    {
+      "n_lanes": 4,
+      "DSP48E2": 0,
+      "total_lut_cells": 9706,
+      "lut6_only": 1065,
+      "CARRY8": 0,
+      "flip_flops": 1094,
+      "RAMB18E2": 8,
+      "RAMB36E2": 10,
+      "equiv_ramb18": 28,
+      "luts_per_lane": 2426.5,
+      "equiv_ramb18_per_lane": 7.0
+    },
+    {
+      "n_lanes": 16,
+      "DSP48E2": 0,
+      "total_lut_cells": 38478,
+      "lut6_only": 4204,
+      "CARRY8": 0,
+      "flip_flops": 4034,
+      "RAMB18E2": 32,
+      "RAMB36E2": 34,
+      "equiv_ramb18": 100,
+      "luts_per_lane": 2404.9,
+      "equiv_ramb18_per_lane": 6.25
+    }
+  ]
+}

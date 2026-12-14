@@ -1,0 +1,382 @@
+{
+  "compiler": "16.2.1",
+  "flags": [
+    "-O2",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wpedantic",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-frounding-math"
+  ],
+  "kernels": {
+    "oncology": {
+      "status": "CERTIFIED_ARB_256B",
+      "visited": 7,
+      "leaves": 4,
+      "absolute_fp64_error": 8.174402343575106e-16,
+      "min_eml_log_argument": 0.019917152948370518,
+      "precision": 256,
+      "shared_gates": 302,
+      "individual_gates": [
+        148,
+        248,
+        302
+      ],
+      "wavefronts": 138,
+      "rule2_budget": 4096,
+      "box": [
+        [
+          0.125,
+          0.25
+        ],
+        [
+          0.5,
+          1.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "outputs": [
+        "dose",
+        "bed",
+        "ntcp"
+      ]
+    },
+    "vde": {
+      "status": "CERTIFIED_ARB_256B",
+      "visited": 7,
+      "leaves": 4,
+      "absolute_fp64_error": 1.8114773406428619e-16,
+      "min_eml_log_argument": 0.3678794411714423,
+      "precision": 256,
+      "shared_gates": 154,
+      "individual_gates": [
+        154
+      ],
+      "wavefronts": 64,
+      "rule2_budget": 4096,
+      "box": [
+        [
+          -0.25,
+          0.25
+        ],
+        [
+          -0.25,
+          0.25
+        ]
+      ],
+      "outputs": [
+        "kick"
+      ]
+    },
+    "descent": {
+      "status": "CERTIFIED_ARB_256B",
+      "visited": 15,
+      "leaves": 8,
+      "absolute_fp64_error": 5.178079739932695e-16,
+      "min_eml_log_argument": 0.08494630713934515,
+      "precision": 256,
+      "shared_gates": 225,
+      "individual_gates": [
+        78,
+        119,
+        177,
+        225
+      ],
+      "wavefronts": 121,
+      "rule2_budget": 4096,
+      "box": [
+        [
+          0.5,
+          1.0
+        ],
+        [
+          -0.25,
+          0.0
+        ],
+        [
+          1.0,
+          1.25
+        ]
+      ],
+      "outputs": [
+        "mass",
+        "delta_v",
+        "velocity",
+        "height"
+      ]
+    }
+  },
+  "header_sha256": "4e2dd915b25ac95f7dc69d535a86a6fb86ae1a1a087a00aa95fcc6366b6f8dd1",
+  "lean": {
+    "dose_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dose_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dose_scale_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "depth_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "buildup_slope_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bed_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ntcp_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ntcp_strict_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sat_restoring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "saturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kick_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "energy_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "energy_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dissipation_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dry_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "impulse_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "impulse_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "descent_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "adversary": {
+    "float_probes": 10000,
+    "max_abs_difference": 2.8694238096704794e-09,
+    "closest_probe": 1.738612423429764e-05,
+    "model": "1/(1+x) + 2^-60/(x-3/8)^2",
+    "status": "REJECTED_UNSAFE_POLE",
+    "site": "source 11 DIV zero denominator",
+    "witness": [
+      0.375
+    ],
+    "visited": 6,
+    "depth": 2
+  },
+  "differential": {
+    "oncology": {
+      "random": 50000,
+      "corners": 8,
+      "max_abs_difference": [
+        1.1102230246251565e-16,
+        2.7755575615628914e-16,
+        1.1102230246251565e-16
+      ]
+    },
+    "vde": {
+      "random": 50000,
+      "corners": 4,
+      "max_abs_difference": [
+        0.0
+      ]
+    },
+    "descent": {
+      "random": 50000,
+      "corners": 8,
+      "max_abs_difference": [
+        0.0,
+        1.1102230246251565e-16,
+        1.1102230246251565e-16,
+        2.220446049250313e-16
+      ]
+    }
+  },
+  "vde_host_timing": {
+    "repetitions_per_batch": 100000,
+    "batches": 11,
+    "min_batch_mean_ns": 11.76431,
+    "max_batch_mean_ns": 11.91538,
+    "median_batch_mean_ns": 11.79433
+  },
+  "certificate_audit": {
+    "strict_pedantic/oncology": {
+      "points": 4125,
+      "status_counts": {
+        "0": 4125
+      },
+      "max_abs_error_vs_arb": 2.1944725853685057e-16,
+      "certificate": 8.174402343575106e-16,
+      "ratio": 0.2684566397803151,
+      "within": true
+    },
+    "strict_pedantic/vde": {
+      "points": 4081,
+      "status_counts": {
+        "0": 4081
+      },
+      "max_abs_error_vs_arb": 8.30638013713018e-17,
+      "certificate": 1.8114773406428619e-16,
+      "ratio": 0.4585417631656596,
+      "within": true
+    },
+    "strict_pedantic/descent": {
+      "points": 4200,
+      "status_counts": {
+        "0": 4150,
+        "1": 50
+      },
+      "max_abs_error_vs_arb": 1.2197767598075242e-16,
+      "certificate": 5.178079739932695e-16,
+      "ratio": 0.23556546462596167,
+      "within": true
+    },
+    "strict_pedantic_ftz_daz/oncology": {
+      "points": 4125,
+      "status_counts": {
+        "0": 4125
+      },
+      "max_abs_error_vs_arb": 2.0621606931013019e-16,
+      "certificate": 8.174402343575106e-16,
+      "ratio": 0.252270515497945,
+      "within": true
+    },
+    "strict_pedantic_ftz_daz/vde": {
+      "points": 4081,
+      "status_counts": {
+        "0": 4081
+      },
+      "max_abs_error_vs_arb": 8.277233693018903e-17,
+      "certificate": 1.8114773406428619e-16,
+      "ratio": 0.456932775658207,
+      "within": true
+    },
+    "strict_pedantic_ftz_daz/descent": {
+      "points": 4200,
+      "status_counts": {
+        "0": 4175,
+        "1": 25
+      },
+      "max_abs_error_vs_arb": 1.2337916499309207e-16,
+      "certificate": 5.178079739932695e-16,
+      "ratio": 0.23827204521708611,
+      "within": true
+    },
+    "fma_contracted/oncology": {
+      "points": 4125,
+      "status_counts": {
+        "0": 4125
+      },
+      "max_abs_error_vs_arb": 2.1938856785740898e-16,
+      "certificate": 8.174402343575106e-16,
+      "ratio": 0.26838484165125953,
+      "within": true
+    },
+    "fma_contracted/vde": {
+      "points": 4081,
+      "status_counts": {
+        "0": 4081
+      },
+      "max_abs_error_vs_arb": 7.720220668786124e-17,
+      "certificate": 1.8114773406428619e-16,
+      "ratio": 0.4261836731585255,
+      "within": true
+    },
+    "fma_contracted/descent": {
+      "points": 4200,
+      "status_counts": {
+        "0": 4150,
+        "1": 50
+      },
+      "max_abs_error_vs_arb": 1.2845777707817386e-16,
+      "certificate": 5.178079739932695e-16,
+      "ratio": 0.2480799515069723,
+      "within": true
+    },
+    "strict_box/oncology": {
+      "points": 4125,
+      "status_counts": {
+        "0": 4125
+      },
+      "max_abs_error_vs_arb": 2.292915627817473e-16,
+      "certificate": 8.174402343575106e-16,
+      "ratio": 0.2804994825853724,
+      "within": true
+    },
+    "strict_box/vde": {
+      "points": 4081,
+      "status_counts": {
+        "0": 4081
+      },
+      "max_abs_error_vs_arb": 7.528665444147088e-17,
+      "certificate": 1.8114773406428619e-16,
+      "ratio": 0.4156091426170032,
+      "within": true
+    },
+    "strict_box/descent": {
+      "points": 4200,
+      "status_counts": {
+        "0": 4150,
+        "1": 50
+      },
+      "max_abs_error_vs_arb": 1.2223047482434918e-16,
+      "certificate": 5.178079739932695e-16,
+      "ratio": 0.23605367426407756,
+      "within": true
+    }
+  }
+}

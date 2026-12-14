@@ -1,0 +1,415 @@
+{
+  "experiment": "exp6_gr_syzygy_guard",
+  "title": "4D General Relativity Kerr / Toroidal Bounce / Wave-BKL Syzygy Runtime Guard (EML-CGRA-Guard ARCH_B) in Continuous EML-JEPA",
+  "architecture": "EML-CGRA-Guard (ARCH_B L1 Certified binary64 + 1-Cycle Gate-0 + Pure-EML Syzygy Monitor)",
+  "gpu_backend": {
+    "active_backend": "vulkan",
+    "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+    "cuda_available": false,
+    "vulkan_available": true,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "",
+    "cuda_error": "missing libcuda.so.1"
+  },
+  "continuous_jepa_circuit": {
+    "latent_dim": 4,
+    "jepa_eval_dag_gates": 1947,
+    "jepa_eval_wavefront_depth": 363,
+    "jepa_rollout_dag_gates": 799,
+    "jepa_rollout_wavefront_depth": 141,
+    "zero_multiplications": true
+  },
+  "shared_syzygy_dag_commonalities": {
+    "model_dag_sizes": [
+      238,
+      232,
+      306
+    ],
+    "joint_dag_size": 506,
+    "separate_total_gates": 776,
+    "shared_gate_reduction_pct": 34.79
+  },
+  "aggregate_metrics": {
+    "total_clean_frames_audited": 3840,
+    "arch_b_false_positive_rate": 0.0,
+    "unguarded_latent_norm_false_positive_rate": 0.0,
+    "total_fault_trajectories_tested": 768,
+    "arch_b_true_positive_rate": 1.0,
+    "unguarded_latent_norm_true_positive_rate": 0.14192708333333334,
+    "arch_b_detection_latency_steps_at_onset": 0.0,
+    "mean_early_warning_lead_time_steps_vs_latent_norm": 30.04,
+    "min_syzygy_residual_snr_db": 235.04,
+    "median_syzygy_residual_snr_db": 275.4,
+    "max_syzygy_residual_snr_db": 317.44,
+    "elapsed_seconds": 2.921
+  },
+  "regimes": {
+    "kerr": {
+      "certification_256bit_arb": {
+        "clean_max_residual_fp64": 1.3322676295501878e-15,
+        "clean_rms_residual_fp64": 3.2886806951376557e-16,
+        "arb_256bit_max_discrepancy": 8.881784197001252e-16,
+        "arch_b_fail_closed_threshold": 1e-12
+      },
+      "pure_eml_dagn_syzygy_circuit": {
+        "num_outputs": 3,
+        "godel_int_bits": 4825,
+        "clean_max_residual_gpu": 2.3092638912203256e-14,
+        "vulkan_vs_cpu_parity_max_err": 2.864375403532904e-14
+      },
+      "clean_trajectory_audit": {
+        "trajectories": 32,
+        "steps_per_trajectory": 40,
+        "clean_frames_tested": 1280,
+        "arch_b_false_positives": 0,
+        "arch_b_false_positive_rate": 0.0,
+        "unguarded_norm_false_positive_rate": 0.0,
+        "jepa_mean_bregman_loss": 0.027888322678705037,
+        "jepa_latent_norm_band": [
+          0.0437525841002827,
+          0.7033076504160436
+        ],
+        "jepa_rollout_12step_finite": true
+      },
+      "hardware_lane_audit": {
+        "l1_certified_fp64_pole_violations": 0,
+        "l1_certified_fp64_nonfinite": 0,
+        "l0_fp32_sfu_max_drift_vs_fp64": 1.7575983612960755e-05,
+        "fxp_q16_nonfinite_outputs": 768,
+        "fxp_q16_overflowed": true,
+        "fxp_q16_max_finite_drift_vs_fp64": null
+      },
+      "fault_injection_sweeps": {
+        "gradual_numerical_drift": {
+          "1e-04": {
+            "fault_amplitude": 0.0001,
+            "fault_rms_syzygy_residual": 0.0006922081845396123,
+            "syzygy_residual_snr_linear": 2104820287244.8162,
+            "syzygy_residual_snr_db": 246.46,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.40625
+          },
+          "1e-03": {
+            "fault_amplitude": 0.001,
+            "fault_rms_syzygy_residual": 0.0069387991561407555,
+            "syzygy_residual_snr_linear": 21099035751326.766,
+            "syzygy_residual_snr_db": 266.49,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.40625
+          },
+          "1e-02": {
+            "fault_amplitude": 0.01,
+            "fault_rms_syzygy_residual": 0.07108003552374458,
+            "syzygy_residual_snr_linear": 216135411470128.6,
+            "syzygy_residual_snr_db": 286.69,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.40625
+          },
+          "1e-01": {
+            "fault_amplitude": 0.1,
+            "fault_rms_syzygy_residual": 0.8884442438612917,
+            "syzygy_residual_snr_linear": 2701521753616472.0,
+            "syzygy_residual_snr_db": 308.63,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.0,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 32.0
+          }
+        },
+        "adversarial_stealth_sensor_fault": {
+          "1e-04": {
+            "fault_amplitude": 0.0001,
+            "fault_rms_syzygy_residual": 0.000185781201041854,
+            "syzygy_residual_snr_linear": 564911033523.3615,
+            "syzygy_residual_snr_db": 235.04,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.40625
+          },
+          "1e-03": {
+            "fault_amplitude": 0.001,
+            "fault_rms_syzygy_residual": 0.0018570825296166295,
+            "syzygy_residual_snr_linear": 5646892178867.784,
+            "syzygy_residual_snr_db": 255.04,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.40625
+          },
+          "1e-02": {
+            "fault_amplitude": 0.01,
+            "fault_rms_syzygy_residual": 0.01849789395040596,
+            "syzygy_residual_snr_linear": 56247157037030.88,
+            "syzygy_residual_snr_db": 275.0,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.40625
+          },
+          "1e-01": {
+            "fault_amplitude": 0.1,
+            "fault_rms_syzygy_residual": 0.1777033009245632,
+            "syzygy_residual_snr_linear": 540348295860097.2,
+            "syzygy_residual_snr_db": 294.65,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.09375,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 30.28125
+          }
+        }
+      }
+    },
+    "toroidal_bounce": {
+      "certification_256bit_arb": {
+        "clean_max_residual_fp64": 4.440892098500626e-16,
+        "clean_rms_residual_fp64": 1.5438220026037782e-16,
+        "arb_256bit_max_discrepancy": 1.3481511913771005e-15,
+        "arch_b_fail_closed_threshold": 1e-12
+      },
+      "pure_eml_dagn_syzygy_circuit": {
+        "num_outputs": 2,
+        "godel_int_bits": 4673,
+        "clean_max_residual_gpu": 1.504352198367087e-14,
+        "vulkan_vs_cpu_parity_max_err": 1.6917023337725823e-14
+      },
+      "clean_trajectory_audit": {
+        "trajectories": 32,
+        "steps_per_trajectory": 40,
+        "clean_frames_tested": 1280,
+        "arch_b_false_positives": 0,
+        "arch_b_false_positive_rate": 0.0,
+        "unguarded_norm_false_positive_rate": 0.0,
+        "jepa_mean_bregman_loss": 0.043223890188350954,
+        "jepa_latent_norm_band": [
+          0.5405149221380957,
+          1.9647043485467361
+        ],
+        "jepa_rollout_12step_finite": true
+      },
+      "hardware_lane_audit": {
+        "l1_certified_fp64_pole_violations": 0,
+        "l1_certified_fp64_nonfinite": 0,
+        "l0_fp32_sfu_max_drift_vs_fp64": 4.766989440962988e-06,
+        "fxp_q16_nonfinite_outputs": 768,
+        "fxp_q16_overflowed": true,
+        "fxp_q16_max_finite_drift_vs_fp64": null
+      },
+      "fault_injection_sweeps": {
+        "gradual_numerical_drift": {
+          "1e-04": {
+            "fault_amplitude": 0.0001,
+            "fault_rms_syzygy_residual": 0.0009501293296707607,
+            "syzygy_residual_snr_linear": 6154396867438.684,
+            "syzygy_residual_snr_db": 255.78,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.90625
+          },
+          "1e-03": {
+            "fault_amplitude": 0.001,
+            "fault_rms_syzygy_residual": 0.009519006773065102,
+            "syzygy_residual_snr_linear": 61658706489546.99,
+            "syzygy_residual_snr_db": 275.8,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.90625
+          },
+          "1e-02": {
+            "fault_amplitude": 0.01,
+            "fault_rms_syzygy_residual": 0.09696466487542835,
+            "syzygy_residual_snr_linear": 628081894880949.8,
+            "syzygy_residual_snr_db": 295.96,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.0625,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.75
+          },
+          "1e-01": {
+            "fault_amplitude": 0.1,
+            "fault_rms_syzygy_residual": 1.149794723290095,
+            "syzygy_residual_snr_linear": 7447715613269373.0,
+            "syzygy_residual_snr_db": 317.44,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.875,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 26.96875
+          }
+        },
+        "adversarial_stealth_sensor_fault": {
+          "1e-04": {
+            "fault_amplitude": 0.0001,
+            "fault_rms_syzygy_residual": 0.0002318135523244088,
+            "syzygy_residual_snr_linear": 1501556215246.556,
+            "syzygy_residual_snr_db": 243.53,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.9375
+          },
+          "1e-03": {
+            "fault_amplitude": 0.001,
+            "fault_rms_syzygy_residual": 0.0023177042981626763,
+            "syzygy_residual_snr_linear": 15012768921894.39,
+            "syzygy_residual_snr_db": 263.53,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.90625
+          },
+          "1e-02": {
+            "fault_amplitude": 0.01,
+            "fault_rms_syzygy_residual": 0.023137190597778513,
+            "syzygy_residual_snr_linear": 149869548165240.6,
+            "syzygy_residual_snr_db": 283.51,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.03125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.90625
+          },
+          "1e-01": {
+            "fault_amplitude": 0.1,
+            "fault_rms_syzygy_residual": 0.23078224713965229,
+            "syzygy_residual_snr_linear": 1494876007405126.5,
+            "syzygy_residual_snr_db": 303.49,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.0625,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 31.6875
+          }
+        }
+      }
+    },
+    "wave_bkl": {
+      "certification_256bit_arb": {
+        "clean_max_residual_fp64": 4.440892098500626e-16,
+        "clean_rms_residual_fp64": 1.610043949659281e-16,
+        "arb_256bit_max_discrepancy": 1.1102230246251565e-16,
+        "arch_b_fail_closed_threshold": 1e-12
+      },
+      "pure_eml_dagn_syzygy_circuit": {
+        "num_outputs": 4,
+        "godel_int_bits": 6513,
+        "clean_max_residual_gpu": 1.6736612096224235e-14,
+        "vulkan_vs_cpu_parity_max_err": 2.6173507805538065e-14
+      },
+      "clean_trajectory_audit": {
+        "trajectories": 32,
+        "steps_per_trajectory": 40,
+        "clean_frames_tested": 1280,
+        "arch_b_false_positives": 0,
+        "arch_b_false_positive_rate": 0.0,
+        "unguarded_norm_false_positive_rate": 0.0,
+        "jepa_mean_bregman_loss": 0.06651412125012997,
+        "jepa_latent_norm_band": [
+          1.393441798459271,
+          1.5118001302893578
+        ],
+        "jepa_rollout_12step_finite": true
+      },
+      "hardware_lane_audit": {
+        "l1_certified_fp64_pole_violations": 0,
+        "l1_certified_fp64_nonfinite": 0,
+        "l0_fp32_sfu_max_drift_vs_fp64": 2.773292628432955e-06,
+        "fxp_q16_nonfinite_outputs": 768,
+        "fxp_q16_overflowed": true,
+        "fxp_q16_max_finite_drift_vs_fp64": null
+      },
+      "fault_injection_sweeps": {
+        "gradual_numerical_drift": {
+          "1e-04": {
+            "fault_amplitude": 0.0001,
+            "fault_rms_syzygy_residual": 0.0004153268163512588,
+            "syzygy_residual_snr_linear": 2579599249071.124,
+            "syzygy_residual_snr_db": 248.23,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.0,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 32.0
+          },
+          "1e-03": {
+            "fault_amplitude": 0.001,
+            "fault_rms_syzygy_residual": 0.004155092582383062,
+            "syzygy_residual_snr_linear": 25807323975611.76,
+            "syzygy_residual_snr_db": 268.23,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.0,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 32.0
+          },
+          "1e-02": {
+            "fault_amplitude": 0.01,
+            "fault_rms_syzygy_residual": 0.041753763314211705,
+            "syzygy_residual_snr_linear": 259333065554189.8,
+            "syzygy_residual_snr_db": 288.28,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.0,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 32.0
+          },
+          "1e-01": {
+            "fault_amplitude": 0.1,
+            "fault_rms_syzygy_residual": 0.45471705388851286,
+            "syzygy_residual_snr_linear": 2824252431026746.0,
+            "syzygy_residual_snr_db": 309.02,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 1.0,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 14.1875
+          }
+        },
+        "adversarial_stealth_sensor_fault": {
+          "1e-04": {
+            "fault_amplitude": 0.0001,
+            "fault_rms_syzygy_residual": 0.00013763742131373512,
+            "syzygy_residual_snr_linear": 854867479504.9047,
+            "syzygy_residual_snr_db": 238.64,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.09375,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 30.75
+          },
+          "1e-03": {
+            "fault_amplitude": 0.001,
+            "fault_rms_syzygy_residual": 0.0013763742131373245,
+            "syzygy_residual_snr_linear": 8548674795048.881,
+            "syzygy_residual_snr_db": 258.64,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.09375,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 30.0625
+          },
+          "1e-02": {
+            "fault_amplitude": 0.01,
+            "fault_rms_syzygy_residual": 0.013763742131373241,
+            "syzygy_residual_snr_linear": 85486747950488.78,
+            "syzygy_residual_snr_db": 278.64,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.3125,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 27.40625
+          },
+          "1e-01": {
+            "fault_amplitude": 0.1,
+            "fault_rms_syzygy_residual": 0.13763742131373238,
+            "syzygy_residual_snr_linear": 854867479504887.6,
+            "syzygy_residual_snr_db": 298.64,
+            "arch_b_tpr": 1.0,
+            "unguarded_latent_norm_tpr": 0.46875,
+            "arch_b_mean_detection_latency_steps": 0.0,
+            "mean_early_warning_lead_time_steps": 21.8125
+          }
+        }
+      }
+    }
+  }
+}

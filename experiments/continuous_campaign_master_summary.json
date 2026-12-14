@@ -1,0 +1,356 @@
+{
+  "campaign": "continuous_multiplication_free_eml_8exp_wave1",
+  "all_8_completed_locally": true,
+  "exp1_eml_lm": {
+    "optimizer": "Adam_cosine_with_pure_EML_eval_and_grad",
+    "steps": 520,
+    "batch_size": 48,
+    "base_lr": 0.095,
+    "min_lr": 0.004,
+    "wall_time_sec": 8.051066734013148,
+    "pure_eml_kernel_time_sec": 7.830631291726604,
+    "samples_per_sec_wall": 3100.2102981648495,
+    "samples_per_sec_kernel": 3187.4824736507903,
+    "pure_eml_fwd_bwd_mega_gates_per_sec": 98.04696088949831,
+    "learned_lam_q": 1.8681713408104665,
+    "learned_rate_q_softplus": 2.0117570582889877,
+    "learned_lam_sym_by_char": {
+      "e": 2.43852,
+      "m": -3.41558,
+      "l": 1.48717,
+      "(": 2.56089,
+      "x": 1.71546,
+      ",": 0.29542,
+      "y": 2.75621,
+      ")": 3.00579,
+      "=": 1.61122,
+      "-": 1.17396,
+      "1": -3.03325,
+      "+": 1.21576,
+      "0": -0.383,
+      ";": 2.22128,
+      "z": -2.49883,
+      "t": -1.07501
+    },
+    "history": [
+      {
+        "step": 1,
+        "lr": 0.095,
+        "batch_nll_nats": 2.82060935171323,
+        "batch_accuracy": 0.041666666666666664
+      },
+      {
+        "step": 100,
+        "lr": 0.087101,
+        "batch_nll_nats": 0.21848818289583852,
+        "batch_accuracy": 0.9375
+      },
+      {
+        "step": 200,
+        "lr": 0.065891,
+        "batch_nll_nats": 0.09800678124011793,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 300,
+        "lr": 0.038878,
+        "batch_nll_nats": 0.07579411268209633,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 400,
+        "lr": 0.015626,
+        "batch_nll_nats": 0.046337976770157496,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 500,
+        "lr": 0.004366,
+        "batch_nll_nats": 0.039206319218391315,
+        "batch_accuracy": 1.0
+      },
+      {
+        "step": 520,
+        "lr": 0.004001,
+        "batch_nll_nats": 0.05883753757391869,
+        "batch_accuracy": 1.0
+      }
+    ]
+  },
+  "exp3_rtx_tiled_256": {
+    "experiment": "exp3_continuous_rtx_tiled_256x256_and_fp32_sfu",
+    "zero_multiplications_in_eml_circuit": true,
+    "gpu": {
+      "active_backend": "vulkan",
+      "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+      "cuda_available": false,
+      "vulkan_available": true,
+      "fp64": true,
+      "int64": true,
+      "vulkan_error": "",
+      "cuda_error": "missing libcuda.so.1"
+    },
+    "scene": {
+      "total_3d_gaussians": 32,
+      "top_k_per_ray": 5,
+      "resolution": [
+        256,
+        256
+      ],
+      "total_continuous_rays": 65536
+    },
+    "culling_validation_64x64": {
+      "full_32_dag_gates_per_ray": 104368,
+      "culled_top5_dag_gates_per_ray": 18346,
+      "gate_reduction_factor": 5.689,
+      "full_32_gpu_ms": 5761.85,
+      "culled_top5_gpu_ms": 1459.83,
+      "measured_speedup": 3.947,
+      "culling_vs_full_mae": 0.019085105700649405
+    },
+    "render_256x256_vulkan_fp64": {
+      "culled_ratio": 6.4,
+      "avg_active_spheres_per_ray": 19.158584594726562,
+      "elapsed_ms": 7569.470276999999,
+      "active_dag_gates": 18346,
+      "throughput_mega_eml_gates_per_sec": 158.84,
+      "rendered_ppm": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/exp3_rtx_256x256_32gaussians.ppm"
+    },
+    "render_256x256_fp32_sfu": {
+      "culled_ratio": 6.4,
+      "avg_active_spheres_per_ray": 19.158584594726562,
+      "elapsed_ms": 3179.253516,
+      "active_dag_gates": 18346,
+      "throughput_mega_eml_gates_per_sec": 378.18,
+      "vs_fp64_mse": 1.1218997390825877e-12,
+      "vs_fp64_psnr_db": 119.5,
+      "vs_fp64_max_abs_err": 1.3313853385543695e-05
+    }
+  },
+  "exp8_runpod_plan": {
+    "selected_tier": "parallel-3x4090-existing",
+    "plan": {
+      "description": "Wake all 3 of your existing SECURE RTX 4090 pods in parallel (Pod 1: Causal EML-LM d_model=128 training; Pod 2: 1080p 300-frame Continuous RTX turntable; Pod 3: 1M-sample Gate-0 + JEPA Robot MPC sweep)",
+      "gpus": [
+        {
+          "role": "Pod 1 \u2014 Causal Continuous EML-LM Training",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 1.0,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "f3vfep79ilxllt"
+        },
+        {
+          "role": "Pod 2 \u2014 1080p Continuous EML-RTX 3D Turntable",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 1.0,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "bgvp95g1ydrgq3"
+        },
+        {
+          "role": "Pod 3 \u2014 EML-JEPA MPC + 1M Gate-0 & LNS Hardware Sweep",
+          "gpu_type": "NVIDIA GeForce RTX 4090",
+          "count": 1,
+          "hours": 1.0,
+          "rate_usd_hr": 0.89,
+          "reuse_existing_pod": "u84lvt44rg70qm"
+        }
+      ],
+      "total_gpus": 3,
+      "total_gpu_hours": 3.0,
+      "estimated_cost_usd": 2.67
+    },
+    "all_tiers": {
+      "fast-validation": {
+        "description": "Quick cloud CUDA NVRTC verification + 1080p Continuous RTX frame + EML-LM & JEPA benchmark",
+        "gpus": [
+          {
+            "role": "fp32-SFU & Tiled 1080p RTX + Causal EML-LM",
+            "gpu_type": "NVIDIA GeForce RTX 4090",
+            "count": 1,
+            "hours": 0.5,
+            "rate_usd_hr": 0.89,
+            "reuse_existing_pod": "f3vfep79ilxllt"
+          },
+          {
+            "role": "Full-rate 1:2 fp64 Gate-0 & GR-Syzygy Exact Wavefront",
+            "gpu_type": "NVIDIA A100 80GB PCIe",
+            "count": 1,
+            "hours": 0.5,
+            "rate_usd_hr": 1.39,
+            "reuse_existing_pod": null
+          }
+        ],
+        "total_gpus": 2,
+        "total_gpu_hours": 1.0,
+        "estimated_cost_usd": 1.14
+      },
+      "parallel-3x4090-existing": {
+        "description": "Wake all 3 of your existing SECURE RTX 4090 pods in parallel (Pod 1: Causal EML-LM d_model=128 training; Pod 2: 1080p 300-frame Continuous RTX turntable; Pod 3: 1M-sample Gate-0 + JEPA Robot MPC sweep)",
+        "gpus": [
+          {
+            "role": "Pod 1 \u2014 Causal Continuous EML-LM Training",
+            "gpu_type": "NVIDIA GeForce RTX 4090",
+            "count": 1,
+            "hours": 1.0,
+            "rate_usd_hr": 0.89,
+            "reuse_existing_pod": "f3vfep79ilxllt"
+          },
+          {
+            "role": "Pod 2 \u2014 1080p Continuous EML-RTX 3D Turntable",
+            "gpu_type": "NVIDIA GeForce RTX 4090",
+            "count": 1,
+            "hours": 1.0,
+            "rate_usd_hr": 0.89,
+            "reuse_existing_pod": "bgvp95g1ydrgq3"
+          },
+          {
+            "role": "Pod 3 \u2014 EML-JEPA MPC + 1M Gate-0 & LNS Hardware Sweep",
+            "gpu_type": "NVIDIA GeForce RTX 4090",
+            "count": 1,
+            "hours": 1.0,
+            "rate_usd_hr": 0.89,
+            "reuse_existing_pod": "u84lvt44rg70qm"
+          }
+        ],
+        "total_gpus": 3,
+        "total_gpu_hours": 3.0,
+        "estimated_cost_usd": 2.67
+      },
+      "deep-4gpu-hybrid": {
+        "description": "3x existing RTX 4090 pods + 1x H100 80GB SXM (1:2 fp64) for larger d_model=256 Continuous EML-LM pretraining + 1080p RTX video + full fp64 exactness certification",
+        "gpus": [
+          {
+            "role": "3x RTX 4090 Sharded EML-LM + RTX Turntable + JEPA MPC",
+            "gpu_type": "NVIDIA GeForce RTX 4090",
+            "count": 3,
+            "hours": 1.5,
+            "rate_usd_hr": 0.89,
+            "reuse_existing_pod": "f3vfep79ilxllt,bgvp95g1ydrgq3,u84lvt44rg70qm"
+          },
+          {
+            "role": "1x H100 80GB SXM Full-Rate fp64 Exactness & Wavefront Scaling",
+            "gpu_type": "NVIDIA H100 80GB HBM3",
+            "count": 1,
+            "hours": 1.5,
+            "rate_usd_hr": 2.69,
+            "reuse_existing_pod": null
+          }
+        ],
+        "total_gpus": 4,
+        "total_gpu_hours": 6.0,
+        "estimated_cost_usd": 8.04
+      }
+    },
+    "account_pods": [
+      {
+        "id": "f3vfep79ilxllt",
+        "name": "eml-3track-2h-4090",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "status": "EXITED",
+        "cost_usd_hr": 0.89
+      },
+      {
+        "id": "bgvp95g1ydrgq3",
+        "name": "eml-rtx4090-discovery",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "status": "EXITED",
+        "cost_usd_hr": 0.89
+      },
+      {
+        "id": "u84lvt44rg70qm",
+        "name": "eml9-sweep",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "status": "EXITED",
+        "cost_usd_hr": 0.89
+      }
+    ]
+  },
+  "summary_files": [
+    "experiments/exp10_decoder_diffusion_summary.json",
+    "experiments/exp11_discover_math_summary.json",
+    "experiments/exp12_layer_identities_summary.json",
+    "experiments/exp13_runpod_digest.json",
+    "experiments/exp14_frontiers_summary.json",
+    "experiments/exp15_notation_identities_summary.json",
+    "experiments/exp16_discovered_algorithms_summary.json",
+    "experiments/exp17_new_math_summary.json",
+    "experiments/exp18_unnamed_quantum_summary.json",
+    "experiments/exp19_all_bets_summary.json",
+    "experiments/exp19_bet1_bet3_summary.json",
+    "experiments/exp19_gpu_all_bets_summary.json",
+    "experiments/exp19_targeted_probe.json",
+    "experiments/exp1_continuous_eml_lm_summary.json",
+    "experiments/exp20_inspirations_summary.json",
+    "experiments/exp20_ledger_summary.json",
+    "experiments/exp21_next_plays_summary.json",
+    "experiments/exp22_liquid_argon_md_summary.json",
+    "experiments/exp23_argon_fg_respa_summary.json",
+    "experiments/exp24_mlip_fg_and_respa_fg_summary.json",
+    "experiments/exp25_bilinear_frontier_summary.json",
+    "experiments/exp26_integrator_frontier_summary.json",
+    "experiments/exp27_single_operator_frontier_summary.json",
+    "experiments/exp28_super2x_quantum_speedups_summary.json",
+    "experiments/exp29_complexity_bounds_summary.json",
+    "experiments/exp2_jepa_robot_mpc_summary.json",
+    "experiments/exp2_results.json",
+    "experiments/exp30_tsp_held_karp_43_summary.json",
+    "experiments/exp31_dales_zelazko_summary.json",
+    "experiments/exp32_dales_zelazko_frontier_summary.json",
+    "experiments/exp32_hardy_littlewood_summary.json",
+    "experiments/exp33_size_diffusion_summary.json",
+    "experiments/exp34_cracked_conjectures_summary.json",
+    "experiments/exp36_dag_formula_hunter_summary.json",
+    "experiments/exp37_quantum_track3_summary.json",
+    "experiments/exp3_continuous_rtx_tiled_summary.json",
+    "experiments/exp3_registry_summary.json",
+    "experiments/exp40_decompiler_showcase_summary.json",
+    "experiments/exp4_hardware_lns_stress_summary.json",
+    "experiments/exp4_phase5_summary.json",
+    "experiments/exp4_phase6_summary.json",
+    "experiments/exp5_gate0_positive_cone_audit.json",
+    "experiments/exp5_gpu_ceiling.json",
+    "experiments/exp5_gpu_discovery_log.json",
+    "experiments/exp5_gpu_rejections.json",
+    "experiments/exp5_gpu_summary.json",
+    "experiments/exp6_gr_syzygy_guard_summary.json",
+    "experiments/exp6_mitm_summary.json",
+    "experiments/exp7_bounds_summary.json",
+    "experiments/exp7_constants_summary.json",
+    "experiments/exp7_spine_summary.json",
+    "experiments/exp8_constant_discovery_summary.json",
+    "experiments/exp8_crossref_summary.json",
+    "experiments/exp8_family_laws_summary.json",
+    "experiments/exp8_family_laws_x_summary.json",
+    "experiments/exp8_fixed_constants_summary.json",
+    "experiments/exp8_gate0_bounds_summary.json",
+    "experiments/exp8_gate0_constants_summary.json",
+    "experiments/exp8_gate0_summary.json",
+    "experiments/exp8_gate1_summary.json",
+    "experiments/exp8_laws_n6_xi_summary.json",
+    "experiments/exp8_laws_n6_xy_summary.json",
+    "experiments/exp8_laws_n7_xy_summary.json",
+    "experiments/exp8_rational_trees_summary.json",
+    "experiments/exp8_rh_eml_summary.json",
+    "experiments/exp8_root_fix_summary.json",
+    "experiments/exp8_runpod_campaign_plan.json",
+    "experiments/exp8_sector_catalogue_summary.json",
+    "experiments/exp8_sector_domains_summary.json",
+    "experiments/exp8_symmetry_summary.json",
+    "experiments/exp8_vocabulary_summary.json",
+    "experiments/exp9_corpus_summary.json",
+    "experiments/exp9_decoder_summary.json",
+    "experiments/exp9_identities_summary.json",
+    "experiments/exp9_law_proposer_summary.json",
+    "experiments/exp9_rankers_summary.json",
+    "experiments/exp9_scale_cpu_summary.json",
+    "experiments/exp9_scale_g10_t256x6_summary.json",
+    "experiments/exp9_scale_g10_t512x8_summary.json",
+    "experiments/exp9_scale_g_gru128_summary.json",
+    "experiments/exp9_scale_g_t256x6_summary.json",
+    "experiments/exp9_targeted_gru_summary.json",
+    "experiments/exp9_targeted_round2_sample_summary.json",
+    "experiments/exp9_targeted_t128x3_sample_summary.json"
+  ]
+}
