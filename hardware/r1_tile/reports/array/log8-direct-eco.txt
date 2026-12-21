@@ -1,0 +1,96 @@
+Log8 direct 256 rows, Nangate45 typical, 5 ns. Persistent rebuild before ECO.
+5a8fd76462a8ba8b8e3e486c6f7af0d2d93dcc8863337d1be0e150599fc59f8a  route.odb
+94bd8e4585470bd2c00271fbb30f91cd8133aae9c1f7f56fa4ee5a64be1e2d93  extract.limits
+[INFO DRT-0199]   Number of violations = 0.
+design_is_routed=1
+Design area 532313 um^2 51% utilization.
+worst slack max 1.3623
+worst slack min 0.0575
+tns max 0.00
+tns min 0.00
+Total                1.890378e-01 8.509950e-02 1.039200e-02 2.845294e-01 100.0%
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+Found 54838 unannotated drivers.
+Found 0 partially unannotated drivers.
+total=54838 missing=0 loaded=0
+max capacitance violations 49
+hold17907/Z                           181.88  235.87  -53.98 (VIOLATED)
+SPEF sections 262753 closed 262753
+Incremental ECO before detailed reroute
+      1 AND2_X1 AND2_X2
+      3 BUF_X1 BUF_X2
+     13 CLKBUF_X3 BUF_X4
+      1 CLKBUF_X3 BUF_X8
+      2 INV_X1 INV_X2
+     25 NAND2_X1 NAND2_X2
+      2 NAND3_X1 NAND3_X2
+      1 NAND4_X1 NAND4_X2
+      1 OAI21_X1 OAI21_X2
+AFFECTED 169
+
+First repair after detailed reroute and SPEF readback
+8a1296afa98999cef70d9f02a5a2b87a7d6e55a9f4be035fa0af64bfcf53b8a4  route.odb
+2f81ca7a5582c34de2778474114c3170767701b19e15b361c48ede3200f0e4b9  extract.limits
+f4501ecab4f188dc4a227e6dcd92e43900fb3a2ae5a0facb2775cd62f50d38bd  extract.timing
+[INFO DRT-0199]   Number of violations = 0.
+design_is_routed=1
+Design area 532340 um^2 51% utilization.
+worst slack max 1.3603
+worst slack min -0.0026
+_10706_/ZN                             59.36   61.40   -2.04 (VIOLATED)
+Startpoint: weights[20] (input port clocked by core)
+Endpoint: group[4].row[2].u/_1044_
+    96  235.1976    0.0492    0.0512    0.4665 ^ hold17907/Z (BUF_X8)
+                                       -0.0026   slack (VIOLATED)
+
+Second repair after detailed reroute and extraction
+83dd0ee20e74066caeb17f9a89cb25ab7a8d90028f621d0ab61234df9f433912  route.odb
+16ddbe2e7b3d988a67bbfbad9c3e08cc6ddfaef026f3eca250d26e232b144920  extract.timing
+[INFO DRT-0199]   Number of violations = 0.
+design_is_routed=1
+Design area 532339 um^2 51% utilization.
+worst slack max 1.3615
+worst slack min -0.0005
+Total                1.890392e-01 8.510010e-02 1.039410e-02 2.845334e-01 100.0%
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+0 extract.limits
+Found 54838 unannotated drivers.
+Found 0 partially unannotated drivers.
+total=54838 missing=0 loaded=0
+Startpoint: weights[19] (input port clocked by core)
+Endpoint: group[4].row[2].u/_1019_
+     2    6.1896    0.0087    0.0326    0.4106 v hold17972/Z (CLKBUF_X3)
+    78  187.6275    0.0266    0.0471    0.4577 v hold17987/Z (BUF_X4)
+                                       -0.0005   slack (VIOLATED)
+
+Third pass estimate with previous SPEF only, hold17972 CLKBUF_X3 to CLKBUF_X1
+worst slack min -0.000496
+worst slack min 0.009881
+worst slack max 1.361511
+0 trial.limits
+
+Third pass, fresh detailed route and extraction
+dfe93bb69fb92cfb6e730f7ab9419d91534104e8cdf3f26a767fb1b1c77b57f4  route.odb
+597363519e81a618345b80d89ce365681edee937b8933e6e577bc70687828a47  route.spef
+Design area 532339 um^2 51% utilization.
+worst slack max 1.3613
+worst slack min 0.0094
+tns max 0.00
+tns min 0.00
+Total                1.890391e-01 8.510014e-02 1.039408e-02 2.845334e-01 100.0%
+PASS route + router DRC
+PASS SPEF 262753/262753
+PASS annotation
+PASS max slack and TNS
+PASS min slack and TNS
+PASS net antenna
+PASS pin antenna
+PASS VDD
+PASS VSS
+PASS electrical violations 0

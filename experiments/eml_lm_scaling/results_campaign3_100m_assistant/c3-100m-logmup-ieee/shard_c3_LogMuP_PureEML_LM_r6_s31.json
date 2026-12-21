@@ -1,0 +1,154 @@
+{
+  "campaign": "track_b3_campaign3_100m_tokens_and_assistant",
+  "architecture": "LogMuP_PureEML_LM",
+  "rung": 6,
+  "seed": 31,
+  "N_total": 100000064,
+  "max_D": 100663296,
+  "corpus": {
+    "corpus_npz": "/tmp/b3_corpus_100m_ctx128.npz",
+    "sha256": "46a837b729be06b6e913db2183855dcebc845f1832792657a9c721ea7e3b32ac",
+    "train_unique_tokens": 176462720,
+    "val_unique_tokens": 10254464,
+    "test_unique_tokens": 12480896,
+    "manifest": {
+      "context": 128,
+      "vocab": 256,
+      "split_seed": 41,
+      "splits": {
+        "test": {
+          "documents": 12671,
+          "windows": 97507,
+          "rejected": 8,
+          "documents_sha256": "df42d9e1b0ffa06cc7142689019764da1236e5322112c837aac209ea06e55329",
+          "bytes_sha256": "1262d56a8460fbe8c1cd035d43d588e188b984ee5cb0417786210f5601047e70"
+        },
+        "val": {
+          "documents": 12760,
+          "windows": 80113,
+          "rejected": 20093,
+          "documents_sha256": "9fa08915e784ba13a8cff84f02f768c51e180d2dea40c5b0a3f1f93e2f354765",
+          "bytes_sha256": "51baf460f77c39a52f160385e3d949a2a266a9a6a0427627d47d5998d9cf3ef3"
+        },
+        "train": {
+          "documents": 230571,
+          "windows": 1378615,
+          "rejected": 416648,
+          "documents_sha256": "e7c929f60c528a25815dd4c98ce0b721a435a8bec2c7f0888ec6b8168bb85e35",
+          "bytes_sha256": "6b83bd92e8280a6cef7ee5609545619b0d1a0956ae525eb0b22dce171d89cb91"
+        }
+      },
+      "excluded_cross_split_substring_length": 63
+    }
+  },
+  "dense_lr_calibration": null,
+  "observations": [
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 1048576,
+      "steps": 256,
+      "context": 128,
+      "val_nll_nats": 2.0683580025439765,
+      "BPB": 2.984009833053197,
+      "train_seconds": 36.102,
+      "tokens_per_second": 29045.2,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 4194304,
+      "steps": 1024,
+      "context": 128,
+      "val_nll_nats": 1.4736915466860752,
+      "BPB": 2.126087486203987,
+      "train_seconds": 142.985,
+      "tokens_per_second": 29333.9,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 16777216,
+      "steps": 4096,
+      "context": 128,
+      "val_nll_nats": 1.1999474921952333,
+      "BPB": 1.7311582963172114,
+      "train_seconds": 573.228,
+      "tokens_per_second": 29268.0,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 50331648,
+      "steps": 12288,
+      "context": 128,
+      "val_nll_nats": 1.132565718825028,
+      "BPB": 1.633946946029712,
+      "train_seconds": 1714.547,
+      "tokens_per_second": 29355.7,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 100663296,
+      "steps": 24576,
+      "context": 128,
+      "val_nll_nats": 1.116280002276833,
+      "BPB": 1.610451623528308,
+      "train_seconds": 3425.909,
+      "tokens_per_second": 29382.9,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    }
+  ],
+  "assistant_sft": null,
+  "assistant_evaluation": null
+}

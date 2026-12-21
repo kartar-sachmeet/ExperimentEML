@@ -1,0 +1,2 @@
+# How much history does a pole need?
+Use a shared real clock tending to positive infinity. First distinguish exact tails, magnitudes and sheet data. Test a finite additive scale dictionary for lifted exponentials. Then stress cancellation, compare independent limit engines, run the repository grammar, and inspect a geometric quotient. The answer must specify allowed probes and observations. A single indistinguishable pair separated by a legal context refutes sufficiency. Neither successful samples nor a literature gap establish a theorem or priority.

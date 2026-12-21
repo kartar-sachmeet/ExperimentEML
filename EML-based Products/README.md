@@ -1,5 +1,7 @@
 # EML-Based Products — Real-World Translated Artifacts from `ExperimentEML`
 
+**Working with a customer problem?** [Start here](START_HERE.md) for the workflow and reusable brief. The [commercial review](COMMERCIAL_PORTFOLIO.md) covers these 12 packages and related experiments.
+
 Every package in this directory translates a verified discovery from `ExperimentEML` into a **standalone, runnable, real-world engineering artifact**, strictly adhering to [`../TRUST_BOUNDARY.md`](../TRUST_BOUNDARY.md) (**evidence first, claims second**).
 
 Products are ordered from **easiest / fastest path to real-world adoption** to **longest-horizon hardware targets**:

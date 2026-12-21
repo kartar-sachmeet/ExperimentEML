@@ -31,6 +31,37 @@ def test_stage1_self_improve_and_macro():
     assert DP.verify_arb_100digits(DP.m_inv(DP.m_inv(x)), x, ["generic"])["arb_passed"]
 
 
+def test_verify_arb_100digits_rejects_ball_failures_and_unsafe_cuts(monkeypatch):
+    x = Leaf(1)
+    # 1. Forced ball evaluation failure must NOT pass as Arb evidence
+    def _boom(*args, **kwargs):
+        raise RuntimeError("forced ball failure")
+
+    monkeypatch.setattr(DP.Circuit, "evaluate_ball", _boom)
+    res_fail = DP.verify_arb_100digits(x, x, ["generic"])
+    assert res_fail["points_checked"] >= 2
+    assert res_fail["arb_zero_enclosures"] == 0
+    assert len(res_fail["arb_errors"]) >= 1
+    assert res_fail["arb_passed"] is False
+
+    # 2. Unsafe cut site that jumps across flip=True must NOT pass as Arb evidence
+    monkeypatch.undo()
+    orig_eval = DP.Circuit.evaluate_ball
+
+    def _unsafe_cut(self, prec, env=None, known=None, flip=False, only=None):
+        vals, _ = orig_eval(self, prec, env=env, known=known, flip=flip, only=only)
+        if flip:
+            vals = list(vals)
+            vals[0] = vals[0] + 1
+        return vals, [0]
+
+    monkeypatch.setattr(DP.Circuit, "evaluate_ball", _unsafe_cut)
+    monkeypatch.setattr(DP.Circuit, "cut_sites_safe", lambda self, root, sites: False)
+    res_cut = DP.verify_arb_100digits(x, x, ["generic"])
+    assert res_cut["arb_cut_unsafe"] >= 1
+    assert res_cut["arb_passed"] is False
+
+
 def test_stage2_3_triage_blocks_useless_mod2pi_keeps_independent():
     basis = DP.load_n6_basis()
     pts = DP.Points.default()

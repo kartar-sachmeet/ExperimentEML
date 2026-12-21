@@ -1,0 +1,1283 @@
+{
+ "rulebook": "laws/rules.json",
+ "rules": 212,
+ "verifier": "laws-chain-2026-12-08.2",
+ "mp_uneval_cap": 8,
+ "dry_run": true,
+ "labels_before": {
+  "real-line": 100,
+  "global": 111,
+  "strip": 1
+ },
+ "labels_after": {
+  "real-line": 102,
+  "global": 107,
+  "strip": 1,
+  "generic-partial": 2
+ },
+ "grades_after": {
+  "filtered-sampled": 196,
+  "filtered": 16
+ },
+ "verification_after": {
+  "sampled": 196,
+  "full": 16
+ },
+ "lean_before": {
+  "proved": 107,
+  "conjecture": 105
+ },
+ "lean_of_refuted": {},
+ "lean_of_unverified": {},
+ "changed": 35,
+ "previous_verifier": {
+  "None": 212
+ },
+ "label_changes": {
+  "real-line -> real-line": 31,
+  "global -> generic-partial": 2,
+  "global -> real-line": 2
+ },
+ "strata_lost": {
+  "pos_real: flagged-unevaluable": 30,
+  "neg_real: flagged-unevaluable": 5,
+  "generic: flagged-unevaluable": 2,
+  "strip: flagged-unevaluable": 2,
+  "right_half: flagged-unevaluable": 2
+ },
+ "unchecked_downgraded": 35,
+ "refuted": [],
+ "unverified": [],
+ "narrowed": [
+  {
+   "name": "law_27",
+   "lhs": "eml(eml(x, 1), eml(eml(eml(x, 1), x), 1))",
+   "rhs": "eml(1, eml(eml(1, x), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_29",
+   "lhs": "eml(eml(x, x), eml(eml(eml(x, x), x), 1))",
+   "rhs": "eml(1, eml(eml(1, x), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_30",
+   "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), x), 1)), 1)",
+   "rhs": "x",
+   "previous": [
+    "global",
+    [
+     "generic",
+     "strip",
+     "right_half",
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "generic-partial",
+    [
+     "generic",
+     "strip",
+     "right_half",
+     "pos_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {},
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_31",
+   "lhs": "eml(eml(eml(x, x), eml(eml(eml(x, x), x), 1)), 1)",
+   "rhs": "x",
+   "previous": [
+    "global",
+    [
+     "generic",
+     "strip",
+     "right_half",
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {},
+   "unchecked": {
+    "generic": "flagged-unevaluable",
+    "strip": "flagged-unevaluable",
+    "right_half": "flagged-unevaluable",
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_60",
+   "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), 1), 1)), x)",
+   "rhs": "eml(eml(1, eml(eml(1, 1), 1)), x)",
+   "previous": [
+    "global",
+    [
+     "generic",
+     "strip",
+     "right_half",
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "generic-partial",
+    [
+     "generic",
+     "strip",
+     "right_half",
+     "pos_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {},
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_61",
+   "lhs": "eml(eml(eml(x, x), eml(eml(eml(x, x), 1), 1)), x)",
+   "rhs": "eml(eml(1, eml(eml(1, 1), 1)), x)",
+   "previous": [
+    "global",
+    [
+     "generic",
+     "strip",
+     "right_half",
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {},
+   "unchecked": {
+    "generic": "flagged-unevaluable",
+    "strip": "flagged-unevaluable",
+    "right_half": "flagged-unevaluable",
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_126",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+   "rhs": "eml(eml(x, 1), 1)",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_127",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, 1), x), 1)), 1))",
+   "rhs": "eml(eml(x, 1), x)",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_128",
+   "lhs": "eml(eml(x, 1), eml(eml(eml(x, 1), eml(1, x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(1, x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_135",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, 1), 1), x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(x, 1), 1), x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_136",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, 1), x), x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(x, 1), x), x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_149",
+   "lhs": "eml(x, eml(eml(eml(x, 1), eml(eml(1, 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(eml(x, 1), eml(eml(x, 1), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_150",
+   "lhs": "eml(x, eml(eml(eml(x, 1), eml(eml(1, x), 1)), 1))",
+   "rhs": "eml(1, eml(eml(eml(x, 1), eml(eml(x, x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_151",
+   "lhs": "eml(eml(x, 1), eml(eml(x, eml(eml(1, 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_152",
+   "lhs": "eml(eml(x, 1), eml(eml(x, eml(eml(1, x), 1)), 1))",
+   "rhs": "eml(1, eml(eml(x, eml(eml(eml(x, 1), x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_165",
+   "lhs": "eml(x, eml(eml(1, eml(eml(eml(x, 1), 1), 1)), 1))",
+   "rhs": "eml(eml(x, 1), eml(eml(1, eml(eml(x, 1), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_166",
+   "lhs": "eml(x, eml(eml(1, eml(eml(eml(x, 1), x), 1)), 1))",
+   "rhs": "eml(eml(x, 1), eml(eml(1, eml(eml(x, x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real",
+     "imag_axis"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_179",
+   "lhs": "eml(eml(x, x), eml(eml(eml(x, x), eml(x, 1)), 1))",
+   "rhs": "x",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_180",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, x), 1), 1)), 1))",
+   "rhs": "eml(eml(x, x), 1)",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_181",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, x), x), 1)), 1))",
+   "rhs": "eml(eml(x, x), x)",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_182",
+   "lhs": "eml(eml(x, x), eml(eml(eml(x, x), eml(1, x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(1, x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_183",
+   "lhs": "eml(eml(x, 1), eml(eml(eml(x, 1), eml(x, x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(x, x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_184",
+   "lhs": "eml(x, eml(eml(x, x), eml(eml(eml(x, 1), 1), 1)))",
+   "rhs": "eml(1, eml(eml(1, x), eml(eml(eml(1, 1), 1), 1)))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_185",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(1, x), 1), x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(1, x), 1), x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "pos_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "held-out"
+   },
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_186",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(1, x), x), 1)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(1, x), x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "pos_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_187",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(1, x), x), x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(1, x), x), x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "pos_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_188",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, x), 1), x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(x, x), 1), x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_189",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, x), x), x)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(x, x), x), x)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_194",
+   "lhs": "eml(x, eml(eml(eml(x, x), eml(eml(1, 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(eml(x, x), eml(eml(x, 1), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_195",
+   "lhs": "eml(x, eml(eml(eml(x, x), eml(eml(1, x), 1)), 1))",
+   "rhs": "eml(1, eml(eml(eml(x, x), eml(eml(x, x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_196",
+   "lhs": "eml(eml(x, x), eml(eml(x, eml(eml(1, 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(x, eml(eml(eml(x, x), 1), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_197",
+   "lhs": "eml(eml(x, x), eml(eml(x, eml(eml(1, x), 1)), 1))",
+   "rhs": "eml(1, eml(eml(x, eml(eml(eml(x, x), x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "counterexample",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_201",
+   "lhs": "eml(x, eml(eml(x, eml(x, eml(eml(x, 1), x))), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(x, eml(eml(x, 1), x))), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "signature",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_206",
+   "lhs": "eml(eml(x, x), eml(eml(1, eml(eml(x, 1), 1)), 1))",
+   "rhs": "eml(x, eml(eml(1, eml(eml(eml(x, x), 1), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  },
+  {
+   "name": "law_207",
+   "lhs": "eml(eml(x, x), eml(eml(1, eml(eml(x, x), 1)), 1))",
+   "rhs": "eml(x, eml(eml(1, eml(eml(eml(x, x), x), 1)), 1))",
+   "previous": [
+    "real-line",
+    [
+     "pos_real",
+     "neg_real"
+    ]
+   ],
+   "now": [
+    "real-line",
+    [
+     "neg_real"
+    ]
+   ],
+   "fails": {
+    "generic": "signature",
+    "strip": "counterexample",
+    "right_half": "signature",
+    "imag_axis": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   }
+  }
+ ],
+ "lean_proved_strata_unchecked": [
+  {
+   "name": "law_30",
+   "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), x), 1)), 1)",
+   "rhs": "x",
+   "lean_status": "proved",
+   "lean_domain": "all complex (off zero log arguments)",
+   "previous_holds": [
+    "generic",
+    "strip",
+    "right_half",
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "generic",
+    "strip",
+    "right_half",
+    "pos_real",
+    "imag_axis"
+   ],
+   "fails": {},
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   },
+   "counterexamples": null
+  },
+  {
+   "name": "law_31",
+   "lhs": "eml(eml(eml(x, x), eml(eml(eml(x, x), x), 1)), 1)",
+   "rhs": "x",
+   "lean_status": "proved",
+   "lean_domain": "all complex (off zero log arguments)",
+   "previous_holds": [
+    "generic",
+    "strip",
+    "right_half",
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "neg_real",
+    "imag_axis"
+   ],
+   "fails": {},
+   "unchecked": {
+    "generic": "flagged-unevaluable",
+    "strip": "flagged-unevaluable",
+    "right_half": "flagged-unevaluable",
+    "pos_real": "flagged-unevaluable"
+   },
+   "counterexamples": null
+  },
+  {
+   "name": "law_60",
+   "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), 1), 1)), x)",
+   "rhs": "eml(eml(1, eml(eml(1, 1), 1)), x)",
+   "lean_status": "proved",
+   "lean_domain": "all complex (off zero log arguments)",
+   "previous_holds": [
+    "generic",
+    "strip",
+    "right_half",
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "generic",
+    "strip",
+    "right_half",
+    "pos_real",
+    "imag_axis"
+   ],
+   "fails": {},
+   "unchecked": {
+    "neg_real": "flagged-unevaluable"
+   },
+   "counterexamples": null
+  },
+  {
+   "name": "law_61",
+   "lhs": "eml(eml(eml(x, x), eml(eml(eml(x, x), 1), 1)), x)",
+   "rhs": "eml(eml(1, eml(eml(1, 1), 1)), x)",
+   "lean_status": "proved",
+   "lean_domain": "all complex (off zero log arguments)",
+   "previous_holds": [
+    "generic",
+    "strip",
+    "right_half",
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "neg_real",
+    "imag_axis"
+   ],
+   "fails": {},
+   "unchecked": {
+    "generic": "flagged-unevaluable",
+    "strip": "flagged-unevaluable",
+    "right_half": "flagged-unevaluable",
+    "pos_real": "flagged-unevaluable"
+   },
+   "counterexamples": null
+  },
+  {
+   "name": "law_126",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+   "rhs": "eml(eml(x, 1), 1)",
+   "lean_status": "proved",
+   "lean_domain": "real line",
+   "previous_holds": [
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "neg_real",
+    "imag_axis"
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   },
+   "counterexamples": {
+    "generic": [
+     "(4.670087476890548-1.7576023307805522j)",
+     "(-3.056444301141729-3.6529628470721063j)",
+     "(-4.673479174284917-0.5845503484964047j)"
+    ],
+    "strip": [
+     "(4.992526973854597+1.6973241499945853j)",
+     "(-0.17646358439665555+2.3852187763521333j)",
+     "(-1.5319041137234137+2.4241016613321738j)"
+    ]
+   }
+  },
+  {
+   "name": "law_149",
+   "lhs": "eml(x, eml(eml(eml(x, 1), eml(eml(1, 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(eml(x, 1), eml(eml(x, 1), 1)), 1))",
+   "lean_status": "proved",
+   "lean_domain": "real line",
+   "previous_holds": [
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "neg_real",
+    "imag_axis"
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   },
+   "counterexamples": {
+    "generic": [
+     "(4.326257155551736-1.592110634134989j)",
+     "(2.632214164450371-2.9217528849575105j)",
+     "(2.992283882952315-1.8215775998158672j)"
+    ],
+    "strip": [
+     "(4.890275735202838-1.5943314009967722j)",
+     "(0.4050682919730253+2.5782468872725164j)",
+     "(2.532994614829372+2.4829598462149716j)"
+    ]
+   }
+  },
+  {
+   "name": "law_151",
+   "lhs": "eml(eml(x, 1), eml(eml(x, eml(eml(1, 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+   "lean_status": "proved",
+   "lean_domain": "real line",
+   "previous_holds": [
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "neg_real",
+    "imag_axis"
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   },
+   "counterexamples": {
+    "generic": [
+     "(4.305320103695518+1.48786690141616j)",
+     "(-0.21562275655972205+4.458877635630561j)",
+     "(2.7303010009445003-2.7116280618497135j)"
+    ],
+    "strip": [
+     "(3.5227433100033974-1.3405630720370658j)",
+     "(4.3526940474523155+2.1504310912196547j)",
+     "(-4.670662379190434-1.8010365431090327j)"
+    ],
+    "right_half": [
+     "(2.1191464398637896-0.6012290098150199j)",
+     "(1.5092937311097694+2.8217683897334025j)",
+     "(4.523613915037037-0.09843293533957542j)"
+    ]
+   }
+  },
+  {
+   "name": "law_165",
+   "lhs": "eml(x, eml(eml(1, eml(eml(eml(x, 1), 1), 1)), 1))",
+   "rhs": "eml(eml(x, 1), eml(eml(1, eml(eml(x, 1), 1)), 1))",
+   "lean_status": "proved",
+   "lean_domain": "real line",
+   "previous_holds": [
+    "pos_real",
+    "neg_real",
+    "imag_axis"
+   ],
+   "holds": [
+    "neg_real",
+    "imag_axis"
+   ],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "signature"
+   },
+   "unchecked": {
+    "pos_real": "flagged-unevaluable"
+   },
+   "counterexamples": {
+    "generic": [
+     "(3.9173027256989714+1.5626419315694284j)",
+     "(-3.2300666415221335+0.033573599479130786j)",
+     "(-3.5024842774405065+1.259753932423429j)"
+    ],
+    "strip": [
+     "(4.6786934157540205-1.5805818690186402j)",
+     "(-1.6596575126437916+1.9588818816594542j)",
+     "(0.21124172699321075+3.1147386639582906j)"
+    ]
+   }
+  }
+ ],
+ "lean_conflicts": [],
+ "seconds": 20.7
+}

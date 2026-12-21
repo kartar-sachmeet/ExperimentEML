@@ -1,0 +1,3 @@
+# Scope and decision rule
+
+See [the complete assignment](DIRECTIVE.md). Local pilot, December 17, 2026. First disprove universal automatic alignment if possible. Then measure the gap between no pairing, a small adapter, predictive training and explicit factor supervision. Primary endpoint is exact image→caption R@1 on unseen combinations, with reverse retrieval and shuffled pairs as checks. Shared class labels count as semantic supervision. A useful adapter must outperform corrupted pairs across seeds. No scaling or hardware deployment decision from synthetic results. User owns independent review.

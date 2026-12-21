@@ -25,9 +25,10 @@
 // writes have been acknowledged (B). Use it before reading back spilled checkpoints.
 //
 // Descriptor modes (interpreted by the compute side):
-//   0 READ: consume only.
-//   1 SPILL: write f(beat).
+//   0 FWD: retain the tape and operands through the next descriptor.
+//   1 BWD: reload the full image and recompute the tape.
 //   2 STEP: optimizer-state update in place.
+//   3 RESUME: backward from the preceding FWD, reading only the seed vector.
 `default_nettype none
 
 module b2_uram_sdp #(parameter W = 64, parameter AB = 12) (
@@ -186,13 +187,17 @@ module eml_hbm2_pingpong_streamer #(
     reg          d_fe [0:NDS-1];
     // Descriptors express complete bus words: partial lanes cannot be represented by WSTRB.
     reg          d_bad [0:NDS-1];
+    // Index by successor so reprogramming descriptors in any order is safe.
+    // Descriptor zero cannot resume across command boundaries.
+    reg follows_forward [0:NDS-1];
+    wire [ND-1:0] successor = desc_idx + 1'b1;
     wire [AW:0] read_end = {1'b0,desc_rd_addr} + ({{(AW-TB){1'b0}},desc_rd_beats} << BBL);
     wire [AW:0] write_end = {1'b0,desc_wr_addr} + ({{(AW-TB){1'b0}},desc_wr_beats} << BBL);
     wire invalid_desc = (read_end[AW] && (|read_end[AW-1:0]))
                      || (write_end[AW] && (|write_end[AW-1:0])) || ((desc_rd_beats != 0) && (|desc_rd_addr[BBL-1:0]))
                      || ((desc_wr_beats != 0) && (|desc_wr_addr[BBL-1:0]))
                      || (desc_rd_beats > (1 << TB)) || (desc_wr_beats > (1 << TB))
-                     || (desc_mode == 3)
+                     || (desc_mode == 3 && (desc_idx == 0 || desc_rd_beats != 3 || desc_wr_beats != 19))
                      || (desc_mode == 0 && (desc_rd_beats != 24 || desc_wr_beats != 3))
                      || (desc_mode == 1 && (desc_rd_beats != 27 || desc_wr_beats != 19))
                      || (desc_mode == 2 && (desc_rd_beats != 16 || desc_wr_beats != 16));
@@ -200,10 +205,15 @@ module eml_hbm2_pingpong_streamer #(
         d_ra[desc_idx] <= desc_rd_addr;  d_rn[desc_idx] <= invalid_desc ? 0 : desc_rd_beats;
         d_wa[desc_idx] <= desc_wr_addr;  d_wn[desc_idx] <= invalid_desc ? 0 : desc_wr_beats;
         d_bad[desc_idx] <= invalid_desc;
+        follows_forward[successor] <= !invalid_desc && desc_mode == 0;
         d_md[desc_idx] <= desc_mode;     d_fe[desc_idx] <= desc_fence;
     end
     assign c_mode     = d_md[c_idx];
-    assign c_rd_beats = d_rn[c_idx];
+    function invalid_resume;
+        input [ND-1:0] idx;
+        begin invalid_resume = d_md[idx] == 3 && !follows_forward[idx]; end
+    endfunction
+    assign c_rd_beats = invalid_resume(c_idx) ? 0 : d_rn[c_idx];
     assign c_wr_beats = d_wn[c_idx];
 
     // ---------------- buffers
@@ -251,6 +261,7 @@ module eml_hbm2_pingpong_streamer #(
     reg [15:0]    aw_cnt, b_cnt, aw_accepted, wlast_accepted;
 
     wire [ND-1:0] rti = r_tile[ND-1:0];
+    wire [TB:0] read_count = invalid_resume(rti) ? 0 : d_rn[rti];
     wire          rhn = r_tile[0];
     wire          fence_ok = !w_act && (w_tile == r_tile) && (aw_cnt == b_cnt);
     wire          r_start = run && !r_act && (r_tile < n_tiles) && (rbs[{rhn, 1'b0} +: 2] == 2'd0)
@@ -289,8 +300,8 @@ module eml_hbm2_pingpong_streamer #(
             if (nbusy > max_rd_out) max_rd_out <= nbusy;
             if (m_arvalid && m_arready) m_arvalid <= 1'b0;
             if (r_start) begin
-                if (d_bad[rti]) err_r[1] <= 1'b1;
-                r_act <= 1'b1; r_h <= rhn; r_addr <= d_ra[rti]; r_rem <= d_rn[rti]; r_off <= 0;
+                if (d_bad[rti] || invalid_resume(rti)) err_r[1] <= 1'b1;
+                r_act <= 1'b1; r_h <= rhn; r_addr <= d_ra[rti]; r_rem <= read_count; r_off <= 0;
                 r_tile <= r_tile + 1'b1;
             end else if (r_act && !m_arvalid && (r_rem == 0)) begin
                 r_act <= 1'b0;
@@ -318,7 +329,7 @@ module eml_hbm2_pingpong_streamer #(
             // half state: FREE -> FILL (r_start) -> FULL (all beats in) -> FREE (compute done)
             for (ir = 0; ir < 2; ir = ir + 1) begin
                 if (r_start && rhn == ir) begin
-                    rbs[(ir<<1) +: 2] <= 2'd1; rneed[ir] <= d_rn[rti]; rgot[ir] <= 0;
+                    rbs[(ir<<1) +: 2] <= 2'd1; rneed[ir] <= read_count; rgot[ir] <= 0;
                 end else begin
                     if (m_rvalid && valid_rid && rh == ir) rgot[ir] <= rgot[ir] + 1'b1;
                     if (rbs[(ir<<1) +: 2] == 2'd1 && rgot[ir] == rneed[ir])
@@ -353,6 +364,7 @@ module eml_hbm2_pingpong_streamer #(
     reg [3:0]     wf_n;
 
     wire [ND-1:0] wti = w_tile[ND-1:0];
+    wire [TB:0] write_count = invalid_resume(wti) ? 0 : d_wn[wti];
     wire          whn = w_tile[0];
     wire          w_start = run && !w_act && (w_tile < n_tiles) && (wbs[{whn, 1'b0} +: 2] == 2'd2);
     wire [7:0]    wlen = blen(w_rem, w_addr[11:BBL], cap);
@@ -378,8 +390,8 @@ module eml_hbm2_pingpong_streamer #(
             if (wf_pop && m_wlast) wlast_accepted <= wlast_accepted + 1'b1;
             if (w_start) begin
                 w_tile <= w_tile + 1'b1;
-                if (d_wn[wti] != 0) begin
-                    w_act <= 1'b1; w_h <= whn; w_addr <= d_wa[wti]; w_rem <= d_wn[wti]; w_off <= 0;
+                if (write_count != 0) begin
+                    w_act <= 1'b1; w_h <= whn; w_addr <= d_wa[wti]; w_rem <= write_count; w_off <= 0;
                 end
             end else if (w_act && !m_awvalid && (w_rem == 0)) begin
                 w_act <= 1'b0;
@@ -420,7 +432,7 @@ module eml_hbm2_pingpong_streamer #(
                 else if (c_start && c_start_h == iw)
                     wbs[(iw<<1) +: 2] <= 2'd1;
                 else if (w_start && whn == iw)
-                    wbs[(iw<<1) +: 2] <= (d_wn[wti] != 0) ? 2'd3 : 2'd0;
+                    wbs[(iw<<1) +: 2] <= (write_count != 0) ? 2'd3 : 2'd0;
                 else if (wb_re && cl == 8'd1 && ctl && ch == iw)
                     wbs[(iw<<1) +: 2] <= 2'd0;      // last beat of the tile has left the URAM
             end

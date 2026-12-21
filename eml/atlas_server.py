@@ -27,7 +27,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import mpmath as mp
 import numpy as np
@@ -56,6 +56,7 @@ from eml import (
 )
 from eml.canonical import deserialize, serialize
 from eml.circuit import Circuit
+from eml.poincare_atlas import MODES, build_poincare_atlas
 from eml.lawlib import Points, sample as law_sample, vec_eval
 from eml.tree import EML, Leaf, Node, depth as tree_depth, internal_count, pretty
 
@@ -619,6 +620,169 @@ def load_atlas_data() -> dict[str, Any]:
 
 # ------------------------------------------------------------------ HTTP Handler
 
+# The dashboard template lives outside the server module. Compose this section
+# into both HTML routes so the static dashboard can still be used independently.
+POINCARE_PANEL = r"""
+<section class="card" id="poincare-atlas">
+  <h2>Poincaré disk</h2>
+  <p class="sub" id="disk-stats" aria-live="polite">Loading law books…</p>
+  <div class="grid-2">
+    <div>
+      <svg id="disk-plot" viewBox="-1.08 -1.08 2.16 2.16" aria-label="Law and function disk"
+           style="aspect-ratio:1;touch-action:none;cursor:grab"></svg>
+      <p class="sub">Drag to pan · Scroll to zoom · Click a point to pin its expression</p>
+    </div>
+    <div>
+      <div class="row"><label>View <select id="disk-mode">
+        <option value="boundary_one">1 on the boundary</option><option value="center_one">1 at the center</option>
+      </select></label>
+      <label>Sector <select id="disk-family"><option value="">All sectors</option></select></label></div>
+      <div class="presets"><label><input type="checkbox" id="disk-guides" checked> Size rings</label>
+        <button class="sec" id="disk-out" aria-label="Zoom out">−</button>
+        <button class="sec" id="disk-in" aria-label="Zoom in">+</button>
+        <button class="sec" id="disk-reset">Reset view</button></div>
+      <p id="disk-scale" class="sub"></p>
+      <label>Inspect <select id="disk-node"></select></label>
+      <pre id="disk-info"></pre>
+      <div id="disk-legend" class="presets" aria-label="Sector colors"></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const el = key => document.getElementById('disk-' + key);
+  const plot = el('plot'), picker = el('node'), filter = el('family');
+  let data, nodes, sectors, pinned, request = 0, drag;
+  let cx = 0, cy = 0, span = 2.16;
+  function svg(tag, attrs) {
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k,v] of Object.entries(attrs)) shape.setAttribute(k,v);
+    return plot.appendChild(shape);
+  }
+  function inspect(node) {
+    el('info').textContent = node ? [
+      node.name, node.lhs + ' = ' + node.rhs, '',
+      'Tree size (lhs)  ' + node.size, 'Family  ' + sectors.get(node.family).label,
+      'Domain  ' + node.domain, 'Lean 4  ' + node.lean_status, node.lean_theorem || ''
+    ].join('\n').trimEnd() : 'No entries in this sector.';
+  }
+  function visible(node) { return !filter.value || filter.value === node.family; }
+  function draw() {
+    if (!data) return;
+    plot.replaceChildren();
+    plot.setAttribute('viewBox', [cx-span/2, cy-span/2, span, span].join(' '));
+    for (const s of data.sectors) {
+      const point = angle => [Math.cos(angle),Math.sin(angle)].join(' ');
+      svg('path', {d:`M0 0 L${point(s.start)} A1 1 0 ${+(s.end-s.start>Math.PI)} 1 ${point(s.end)} Z`,
+        fill:s.color, 'fill-opacity': filter.value && filter.value !== s.id ? .015 : .09,
+        stroke:s.color, 'stroke-opacity':.35, 'stroke-width':.002});
+    }
+    if (el('guides').checked) {
+      for (const ring of data.rings) {
+        svg('circle',{cx:0,cy:0,r:ring.r,fill:'none',stroke:'#688095','stroke-opacity':.5,'stroke-width':.002});
+        const angle = -Math.PI/2 + .08*(ring.size%3-1);
+        svg('text',{x:ring.r*Math.cos(angle),y:ring.r*Math.sin(angle),fill:'#ccd8e0',
+          'font-size':.04,'text-anchor':'middle'}).textContent = ring.size;
+      }
+    }
+    for (const edge of data.edges) {
+      const a = nodes.get(edge.source), b = nodes.get(edge.target);
+      if (!visible(a) || !visible(b)) continue;
+      const segment = edge.kind === 'arc' ? `A${edge.radius} ${edge.radius} 0 0 ${edge.sweep}` : 'L';
+      svg('path',{d:`M${a.x} ${a.y} ${segment} ${b.x} ${b.y}`,fill:'none',
+        stroke:'#91b7c8','stroke-opacity':.42,'stroke-width':.002});
+    }
+    for (const node of data.nodes.filter(visible)) {
+      const dot = svg('circle',{cx:node.x,cy:node.y,r:.004*span,fill:sectors.get(node.family).color,
+        stroke:node === pinned ? '#fff' : 'none','stroke-width':.003*span, 'data-id':node.id});
+      dot.style.cursor = 'pointer';
+    }
+  }
+  function select(node) {
+    pinned = node;
+    picker.value = node?.id || '';
+    inspect(node);
+    draw();
+  }
+  function populate() {
+    const shown = data.nodes.filter(visible);
+    picker.replaceChildren(...shown.map(n => new Option(n.name,n.id)));
+    select(shown.find(n => n.id === pinned?.id) || shown[0]);
+  }
+  async function load() {
+    const ticket = ++request;
+    try {
+      const response = await fetch('/api/poincare-atlas?mode=' + el('mode').value);
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      const book = await response.json();
+      if (ticket !== request) return;
+      data = book;
+      nodes = new Map(data.nodes.map(n => [n.id,n]));
+      sectors = new Map(data.sectors.map(s => [s.id,s]));
+      const previous = filter.value;
+      filter.replaceChildren(new Option('All sectors',''), ...data.sectors.map(s => new Option(s.label,s.id)));
+      filter.value = previous;
+      el('legend').replaceChildren(...data.sectors.map(s => {
+        const label = document.createElement('span');
+        label.className = 'pill'; label.style.color = s.color; label.textContent = s.label;
+        return label;
+      }));
+      const s = data.stats;
+      el('stats').textContent = `${s.seed} seed laws · ${s.proposed} proposed laws · ${s.proved} laws proved in Lean · ${s.core} named trees`;
+      el('scale').textContent = data.mode === 'boundary_one'
+        ? 'Larger trees approach the center. Rings show lhs gate count n = 0…12.'
+        : 'Larger trees approach the boundary. The three leaves share the center. Select any leaf below.';
+      populate();
+    } catch (error) {
+      if (ticket === request) el('stats').textContent = 'Could not load the disk. ' + error.message;
+    }
+  }
+  function point(event) {
+    return new DOMPoint(event.clientX,event.clientY).matrixTransform(plot.getScreenCTM().inverse());
+  }
+  function zoom(factor, anchor = {x:cx,y:cy}) {
+    const next = Math.min(4,Math.max(.045,span*factor));
+    cx = anchor.x + (cx-anchor.x)*next/span;
+    cy = anchor.y + (cy-anchor.y)*next/span;
+    span = next; draw();
+  }
+  plot.onwheel = event => {
+    event.preventDefault();
+    zoom(event.deltaY < 0 ? .85 : 1/.85, point(event));
+  };
+  plot.onpointerdown = event => {
+    if (event.button !== 0 || !data) return;
+    drag = {point:point(event), id:event.target.dataset.id, x:event.clientX, y:event.clientY, moved:false};
+    plot.setPointerCapture(event.pointerId);
+  };
+  plot.onpointermove = event => {
+    if (!data) return;
+    if (!drag) { inspect(nodes.get(event.target.dataset.id) || pinned); return; }
+    if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>3) drag.moved = true;
+    if (drag.moved) {
+      const p = point(event);
+      cx += drag.point.x-p.x; cy += drag.point.y-p.y; draw();
+    }
+  };
+  plot.onpointerup = () => {
+    if (drag && !drag.moved && drag.id) select(nodes.get(drag.id));
+    drag = null;
+  };
+  plot.onlostpointercapture = () => { drag = null; };
+  plot.onpointerleave = () => { if (data) inspect(pinned); };
+  el('in').onclick = () => zoom(.75);
+  el('out').onclick = () => zoom(1/.75);
+  el('reset').onclick = () => { cx=0; cy=0; span=2.16; draw(); };
+  picker.onchange = () => select(nodes.get(picker.value));
+  filter.onchange = () => { if (data) populate(); };
+  el('guides').onchange = draw;
+  el('mode').onchange = load;
+  load();
+})();
+</script>
+"""
+
+
 def _json_resp(handler: BaseHTTPRequestHandler, code: int, payload: Any) -> None:
     raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     handler.send_response(code)
@@ -642,15 +806,30 @@ def make_handler(atlas_cache: dict[str, Any]):
             self.end_headers()
 
         def do_GET(self) -> None:
-            path = urlsplit(self.path).path
+            url = urlsplit(self.path)
+            path = url.path
             if path in ("/", "/index.html"):
                 html_path = DASHBOARD_DIR / "atlas.html"
-                body = html_path.read_bytes()
+                body = html_path.read_text(encoding="utf-8").replace(
+                    "</header>", "</header>" + POINCARE_PANEL, 1
+                ).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
+                return
+            if path == "/api/poincare-atlas":
+                modes = parse_qs(url.query, keep_blank_values=True).get("mode", ["boundary_one"])
+                if len(modes) != 1 or modes[0] not in MODES:
+                    _json_resp(self, 400, {"error": "Choose boundary_one or center_one"})
+                    return
+                try:
+                    payload = build_poincare_atlas(modes[0])
+                except (OSError, ValueError, KeyError) as exc:
+                    _json_resp(self, 500, {"error": f"Could not load law book: {exc}"})
+                    return
+                _json_resp(self, 200, payload)
                 return
             if path == "/api/atlas":
                 _json_resp(self, 200, atlas_cache)

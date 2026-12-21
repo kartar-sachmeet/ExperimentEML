@@ -1,0 +1,153 @@
+{
+  "pod_id": "f3vfep79ilxllt",
+  "uptime_s": 6967,
+  "approx_cost_usd": 1.72,
+  "track1_100k_rust_screen": {
+    "raw_candidates": 100254,
+    "probe_true": 13731,
+    "novel_count": 11283,
+    "novel_jsonl": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/runpod_2h_final/runpod_out/track1_novel_probe_true.jsonl",
+    "elapsed_s": 70.18
+  },
+  "track2_h2_balanced_d384": {
+    "val_small": {
+      "n": 50,
+      "solved": 41,
+      "solve_pct": 82.0,
+      "median_candidates": 3.0,
+      "mean_raw_size": 5.02,
+      "elapsed_s": 38.42
+    },
+    "val_mid": {
+      "n": 50,
+      "solved": 21,
+      "solve_pct": 42.0,
+      "median_candidates": 9.0,
+      "mean_raw_size": 9.72,
+      "elapsed_s": 67.94
+    },
+    "ood_deep": {
+      "n": 50,
+      "solved": 2,
+      "solve_pct": 4.0,
+      "median_candidates": 3.5,
+      "mean_raw_size": 14.44,
+      "elapsed_s": 108.46
+    }
+  },
+  "track2_h2_balanced_xl_d512": {
+    "val_small": {
+      "n": 50,
+      "solved": 43,
+      "solve_pct": 86.0,
+      "median_candidates": 4.0,
+      "mean_raw_size": 5.02,
+      "elapsed_s": 59.69
+    },
+    "val_mid": {
+      "n": 50,
+      "solved": 20,
+      "solve_pct": 40.0,
+      "median_candidates": 6.0,
+      "mean_raw_size": 9.72,
+      "elapsed_s": 115.95
+    },
+    "ood_deep": {
+      "n": 50,
+      "solved": 2,
+      "solve_pct": 4.0,
+      "median_candidates": 12.5,
+      "mean_raw_size": 14.44,
+      "elapsed_s": 167.46
+    }
+  },
+  "track3_h2_grover_cert": {
+    "lam0.0005_L100": {
+      "lam_min": 0.0005,
+      "L": 100,
+      "certified_min_p_pct": 95.022,
+      "certified_mean_p_pct": 99.678
+    },
+    "lam0.0001_L220": {
+      "lam_min": 0.0001,
+      "L": 220,
+      "certified_min_p_pct": 38.02,
+      "certified_mean_p_pct": 96.918
+    }
+  },
+  "track3_h2_gatenet_xl": {
+    "val_unseen_n": 80,
+    "val_unseen_solved": 77,
+    "val_unseen_pct": 96.2,
+    "classic": {
+      "bell_prep": {
+        "solved": true,
+        "depth": 2,
+        "gates": [
+          "H0",
+          "CNOT01"
+        ]
+      },
+      "swap_from_cnots": {
+        "solved": true,
+        "depth": 3,
+        "gates": [
+          "CNOT10",
+          "CNOT01",
+          "CNOT10"
+        ]
+      },
+      "cz_from_h_cnot": {
+        "solved": true,
+        "depth": 3,
+        "gates": [
+          "H0",
+          "CNOT10",
+          "H0"
+        ]
+      },
+      "cnot10_from_h_cnot01": {
+        "solved": true,
+        "depth": 5,
+        "gates": [
+          "H0",
+          "H1",
+          "CNOT01",
+          "H0",
+          "H1"
+        ]
+      },
+      "grover_2q_diffusion": {
+        "solved": true,
+        "depth": 7,
+        "gates": [
+          "H0",
+          "X1",
+          "H1",
+          "CZ",
+          "H0",
+          "H1",
+          "X0"
+        ]
+      },
+      "s_entangled_bell": {
+        "solved": true,
+        "depth": 3,
+        "gates": [
+          "H0",
+          "CNOT01",
+          "S0"
+        ]
+      },
+      "t_entangled_circuit": {
+        "solved": true,
+        "depth": 3,
+        "gates": [
+          "T0",
+          "H1",
+          "CNOT01"
+        ]
+      }
+    }
+  }
+}

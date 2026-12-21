@@ -52,10 +52,13 @@ def certified() -> dict:
 
 def law_trees() -> dict:
     trees = {}
-    for k, r in enumerate(json.load(open(ROOT / "laws" / "rules_n6_xy.json"))):
+    from eml import rulebook
+    for k, r in enumerate(rulebook.live(ROOT / "laws" / "rules_n6_xy.json")):
         trees[f"law_{k} lhs"] = deserialize(bytes.fromhex(r["lhs_hex"]))
         trees[f"law_{k} rhs"] = deserialize(bytes.fromhex(r["rhs_hex"]))
     s = json.load(open(HERE / "exp8_laws_n6_xy_summary.json"))
+    # Known gap (separate task): schema_rules come from the run summary, which
+    # carries no verifier stamp or grade, so they are read unchecked.
     for k, r in enumerate((s.get("schemas") or {}).get("schema_rules", [])):
         if "lhs_hex" in r:
             trees[f"schema_{k} lhs"] = deserialize(bytes.fromhex(r["lhs_hex"]))

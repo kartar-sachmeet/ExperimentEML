@@ -1,0 +1,78 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec 17 12:29:22 2026
+| Host removed
+| Command      : report_drc -file audit-half/drc.rpt
+| Design       : top
+| Device       : xcvu47p-fsvh2892-2-e
+| Speed File   : -2
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: checkpoint_cl_mem_perf.2026_12_17-110153.post_route
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 4
++-----------+----------+-----------------------------------+--------+
+| Rule      | Severity | Description                       | Checks |
++-----------+----------+-----------------------------------+--------+
+| PDCN-1569 | Warning  | LUT equation term check           | 1      |
+| REQP-1853 | Warning  | BUFGCE_DIV_cascade_from_clock_buf | 1      |
+| RTSTAT-10 | Warning  | No routable loads                 | 1      |
+| HDPRA-57  | Advisory | Gap with Location Constraints     | 1      |
++-----------+----------+-----------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+PDCN-1569#1 Warning
+LUT equation term check
+Used physical LUT pin 'A4' of cell WRAPPER/CL/CL_ILA/CL_DEBUG_BRIDGE/inst/xsdbm/inst/BSCANID.u_xsdbm_id/EXT_BSCAN.id_state[0]_i_1 (pin WRAPPER/CL/CL_ILA/CL_DEBUG_BRIDGE/inst/xsdbm/inst/BSCANID.u_xsdbm_id/EXT_BSCAN.id_state[0]_i_1/I0) is not included in the LUT equation: 'O6=(A6+~A6)*((A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+Related violations: <none>
+
+REQP-1853#1 Warning
+BUFGCE_DIV_cascade_from_clock_buf
+Cascaded clock buffers exist in the design with constant CE pin. This may result in large clock skew and timing violations. Cell BUFGCE_DIV WRAPPER/CL/CL_DRAM_HBM_DMA_AXI_MSTR/divider I pin is driven by another clock buffer WRAPPER/IO_SHIM/BUFG_CLK_HBM_EXT.
+Related violations: <none>
+
+RTSTAT-10#1 Warning
+No routable loads
+2884 net(s) have no routable loads. The problem bus(es) and/or net(s) are WRAPPER/CL/CL_ILA/CL_DEBUG_BRIDGE/inst/xsdbm/inst/BSCANID.u_xsdbm_id/EXT_BSCAN.reset_i,
+WRAPPER/CL/CL_ILA/CL_DEBUG_BRIDGE/inst/xsdbm/inst/BSCANID.u_xsdbm_id/EXT_BSCAN.runtest_i,
+WRAPPER/CL/CL_ILA/CL_DEBUG_BRIDGE/inst/xsdbm/inst/BSCANID.u_xsdbm_id/EXT_BSCAN.tck_i,
+WRAPPER/CL/CL_ILA/CL_DEBUG_BRIDGE/inst/xsdbm/inst/BSCANID.u_xsdbm_id/EXT_BSCAN.tms_i,
+WRAPPER/CL/SH_DDR/genblk1.IS_DDR_PRESENT.DDR4_0/inst/u_ddr4_mem_intfc/u_ddr_cal_riu/LMB_CE_riu,
+WRAPPER/CL/SH_DDR/genblk1.IS_DDR_PRESENT.DDR4_0/inst/u_ddr4_mem_intfc/u_ddr_cal_riu/LMB_UE_riu,
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/ar.ar_pipe/M_PAYLOAD_DATA[0],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/ar.ar_pipe/M_PAYLOAD_DATA[1],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/ar.ar_pipe/M_PAYLOAD_DATA[2],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/ar.ar_pipe/M_PAYLOAD_DATA[3],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/aw.aw_pipe/M_PAYLOAD_DATA[0],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/aw.aw_pipe/M_PAYLOAD_DATA[1],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/aw.aw_pipe/M_PAYLOAD_DATA[2],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/aw.aw_pipe/M_PAYLOAD_DATA[3],
+WRAPPER/RL_SHIM/PCIM_AXI_REG_SLC/AXI_REGISTER_SLICE/inst/w.w_pipe/M_PAYLOAD_DATA[576:0]
+ (the first 15 of 1846 listed nets/buses).
+Related violations: <none>
+
+HDPRA-57#1 Advisory
+Gap with Location Constraints
+RP pblock 'pblock_CL' contains a gap with location constraints that likely will impact implementation results.  If possible, it is best to avoid gaps within an RP. If that cannot be done, nested pblock may be required in the pblock to minimize crossings. Also, you may need to add a static EXCLUDE_PLACEMENT pblock that covers the gap and add contains only essential logic to this pblock.  TAG='57_G79_RP1_S'.   Sites in gap: SLICE_X117Y357, SLICE_X117Y358, SLICE_X117Y359, SLICE_X118Y357,
+SLICE_X118Y358, SLICE_X118Y359, SLICE_X119Y357, SLICE_X119Y358,
+SLICE_X119Y359, SLICE_X120Y357, SLICE_X120Y358, SLICE_X120Y359,
+SLICE_X121Y357, SLICE_X121Y358, SLICE_X121Y359
+ (the first 15 of 540 listed)
+Related violations: <none>
+
+

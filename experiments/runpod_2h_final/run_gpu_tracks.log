@@ -1,0 +1,55 @@
+++ pwd
++ export PYTHONPATH=/workspace/ExperimentEML:
++ PYTHONPATH=/workspace/ExperimentEML:
++ export OMP_NUM_THREADS=2
++ OMP_NUM_THREADS=2
++ export MKL_NUM_THREADS=2
++ MKL_NUM_THREADS=2
++ export OPENBLAS_NUM_THREADS=2
++ OPENBLAS_NUM_THREADS=2
++ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
++ PY=python3
++ mkdir -p runpod_logs runpod_out/checkpoints
++ echo '=== GPU & Rust Core Check (Pure-GPU Mode + 130x Rust DAG+Macro Collate) ==='
+=== GPU & Rust Core Check (Pure-GPU Mode + 130x Rust DAG+Macro Collate) ===
++ python3 -c 'import torch; print('\''PyTorch:'\'', torch.__version__, '\''CUDA:'\'', torch.cuda.is_available(), '\''HIP:'\'', getattr(torch.version, '\''hip'\'', None), '\''Device:'\'', torch.cuda.get_device_name(0) if torch.cuda.is_available() else '\''CPU'\'')'
+PyTorch: 2.4.1+cu124 CUDA: True HIP: None Device: NVIDIA GeForce RTX 4090
++ python3 -c 'import sys; sys.path.insert(0, '\''eml-core-rs'\''); import eml_core_rs as rs; assert hasattr(rs, '\''dag_macro_subgoals_batch'\''); print('\''Rust libeml_core.so: LOADED'\'')'
+Rust libeml_core.so: LOADED
++ echo '=== [Track 1 GPU-ONLY] 2-Hour Scaled DagMacroExpansionDiffusion + DagMacroLawProposer -> raw JSONL ==='
+=== [Track 1 GPU-ONLY] 2-Hour Scaled DagMacroExpansionDiffusion + DagMacroLawProposer -> raw JSONL ===
++ PID_T1=243
++ python3 experiments/runpod_gpu_track1.py --out-dir runpod_out --d-model 384 --n-layers 8 --n-heads 8 --diff-epochs 35 --ar-epochs 35 --batch-size 128 --samples-per-round 2048 --max-minutes 105
++ echo '=== [Track 2 GPU-ONLY] 2-Hour Scaled Bidirectional-Subgoal DagMacroFormulaHunter (d=384 + XL d=512) ==='
+=== [Track 2 GPU-ONLY] 2-Hour Scaled Bidirectional-Subgoal DagMacroFormulaHunter (d=384 + XL d=512) ===
++ PID_T2=244
++ python3 experiments/runpod_gpu_track2.py --bundle-dir experiments/runpod_bundle --out-dir runpod_out --steps-384 25000 --steps-512 25000 --chunk-steps 5000 --batch-size 128 --max-minutes 105
++ echo '=== [Track 3 GPU-ONLY] 2-Hour 2q+3q Pauli (Toffoli/CCZ/Fredkin/QFT_3) + Ultra-Deep Fixed-Point Grover + GateNet ==='
+=== [Track 3 GPU-ONLY] 2-Hour 2q+3q Pauli (Toffoli/CCZ/Fredkin/QFT_3) + Ultra-Deep Fixed-Point Grover + GateNet ===
++ PID_T3=245
++ echo '=== Waiting for all parallel pure-GPU tracks ==='
+=== Waiting for all parallel pure-GPU tracks ===
++ wait
++ python3 experiments/runpod_gpu_track3.py --bundle-dir experiments/runpod_bundle --out-dir runpod_out --gate-steps 15000 --batch-size 128 --max-minutes 105
++ echo '=== ALL_GPU_TRACKS_DONE ==='
+=== ALL_GPU_TRACKS_DONE ===
++ ls -lh runpod_out/ runpod_out/checkpoints/
+runpod_out/:
+total 51M
+drwxr-xr-x 2 root root  190 Dec  7 05:58 checkpoints
+-rw-r--r-- 1 root root  298 Dec  7 07:12 track1_gpu_summary.json
+-rw-r--r-- 1 root root  19M Dec  7 07:11 track1_raw_candidates.jsonl
+-rw-r--r-- 1 root root  693 Dec  7 06:21 track2_gpu_summary.json
+-rw-r--r-- 1 root root  547 Dec  7 05:43 track3_gpu_summary.json
+-rw-r--r-- 1 root root  17K Dec  7 05:35 track3_grover_raw.json
+-rw-r--r-- 1 root root 3.7K Dec  7 05:27 track3_pauli_raw.json
+
+runpod_out/checkpoints/:
+total 378M
+-rw-r--r-- 1 root root  55M Dec  7 07:12 track1_dag_ar_gpu.pt
+-rw-r--r-- 1 root root  55M Dec  7 07:11 track1_dag_diffusion_gpu.pt
+-rw-r--r-- 1 root root  70M Dec  7 05:53 track2_dag_hunter_gpu.pt
+-rw-r--r-- 1 root root 157M Dec  7 06:21 track2_dag_hunter_xl_gpu.pt
+-rw-r--r-- 1 root root  43M Dec  7 05:43 track3_gate_net_gpu.pt
+RUNPOD_BUNDLE_DONE

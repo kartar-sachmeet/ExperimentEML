@@ -1,0 +1,82 @@
+{
+  "created_from": "Radeon gfx1012 FP32 Overnight Sweep (Exp 35) + Track 2 Bidirectional Macro Subgoals Trial (Exp 36) + Track 3 Quantum Trial (Exp 37)",
+  "total_lean_proved_book_now": 358,
+  "seed_116_proved": 116,
+  "proposed_60_proved": 60,
+  "overnight_proved": 182,
+  "local_rocm_trial_results": {
+    "exp36_track2_dag_formula_hunter_exec": {
+      "val_sz_1_6_pct": 90.0,
+      "val_sz_7_12_pct": 54.0,
+      "ood_sz_13_16_pct": 26.0,
+      "vs_struct_only_baseline_pct": {
+        "val_sz_1_6": 14.0,
+        "val_sz_7_12": 8.0,
+        "ood_sz_13_16": 2.0
+      },
+      "summary": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/exp36_dag_formula_hunter_summary.json"
+    },
+    "exp37_track3_quantum": {
+      "pauli_pslq_80dps_exact": "5/5 (CZ, SWAP, iSWAP, CNOT, 3-T QFT_2)",
+      "grover_exact_zero_error": "n=3,4,10,20 certified 100.00% (err <= 5.1e-79)",
+      "grover_fixed_point_min_p_pct": 98.64,
+      "shor_modmul_n15_zero_t": "6/6 exact 0-T circuits recovering factors [3, 5]",
+      "shor_modmul_n21": "4/4 exact unitary circuits recovering factors [3, 7] (a=2, 8)",
+      "neural_gate_net_unseen_pct": 98.8,
+      "neural_gate_net_classic": "7/7 solved (compressed 9-gate Grover diffusion to 7 gates!)",
+      "summary": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/exp37_quantum_track3_summary.json"
+    }
+  },
+  "checkpoints": {
+    "dag_ar_latest.pt": {
+      "path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/overnight_rocm/checkpoints/dag_ar_latest.pt",
+      "track": 1
+    },
+    "dag_diffusion_latest.pt": {
+      "path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/overnight_rocm/checkpoints/dag_diffusion_latest.pt",
+      "track": 1
+    },
+    "raw_ar_latest.pt": {
+      "path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/overnight_rocm/checkpoints/raw_ar_latest.pt",
+      "track": 1
+    },
+    "dag_formula_hunter_exec_rocm.pt": {
+      "path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/overnight_rocm/checkpoints/dag_formula_hunter_exec_rocm.pt",
+      "track": 2
+    },
+    "quantum_gate_net_rocm.pt": {
+      "path": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/overnight_rocm/checkpoints/quantum_gate_net_rocm.pt",
+      "track": 3
+    }
+  },
+  "verified_books": [
+    "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/laws/rules_n6_xy.json",
+    "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/laws/rules_proposed_lean.json",
+    "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/laws/rules_overnight_lean.json"
+  ],
+  "runpod_launch_script": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/scripts/runpod_all_tracks.sh",
+  "runpod_commands": {
+    "push": "scripts/runpod_all_tracks.sh push root@<RUNPOD_IP> <PORT>",
+    "run_all": "scripts/runpod_all_tracks.sh run root@<RUNPOD_IP> <PORT> all",
+    "tail": "scripts/runpod_all_tracks.sh tail root@<RUNPOD_IP> <PORT>",
+    "pull": "scripts/runpod_all_tracks.sh pull root@<RUNPOD_IP> <PORT>",
+    "local_on_pod": "scripts/runpod_all_tracks.sh local all"
+  },
+  "runpod_tracks": [
+    {
+      "track": "1_deep_law_proposers",
+      "description": "Continue DagMacroExpansionDiffusion & DagMacroLawProposer (sizes 10-22+) seeded from our 358 Lean-proved laws and Radeon overnight checkpoints.",
+      "entrypoint": "experiments/exp35_overnight_rocm_sweep.py"
+    },
+    {
+      "track": "2_formula_hunter_ood",
+      "description": "Scale upgraded DagMacroFormulaHunter (exact bidirectional macro subgoals + dead-branch pruning) + exp9_scale ResidualTreeDecoder on sizes 8-16+.",
+      "entrypoint": "experiments/exp36_dag_formula_hunter.py + experiments/exp9_scale.py"
+    },
+    {
+      "track": "3_quantum_grover_shor_lie_trotter",
+      "description": "Scale Pauli-Circuit PSLQ discovery, Exact/Fixed-Point Grover (n=3..20+), Shor QFT Pareto & Reversible ModMul (N=15, 21), QuantumGateExpansionNet (unitary residuals), and Lie-Trotter discovery.",
+      "entrypoint": "experiments/exp37_quantum_track3_trial.py + eml/lie_trotter_discovery.py"
+    }
+  ]
+}

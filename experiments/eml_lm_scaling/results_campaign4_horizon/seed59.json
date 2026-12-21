@@ -1,0 +1,287 @@
+{
+  "seed": 59,
+  "corpus_sha256": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+  "initial_rates": {
+    "StandardTransformerLM": 0.03125,
+    "LogMuP_PureEML_LM_ShiftAdamW": 0.125
+  },
+  "halve_after": [
+    131072,
+    262144
+  ],
+  "torch_version": "2.15.0+cpu",
+  "runs": {
+    "dense_fixed": [
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 131072,
+        "steps": 64,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.7035384811002228,
+        "BPB": 3.9003815595357723,
+        "train_seconds": 1.585013163043186
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 262144,
+        "steps": 128,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.586256136346262,
+        "BPB": 3.731178902375403,
+        "train_seconds": 3.127568256575614
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 524288,
+        "steps": 256,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.5109747570035874,
+        "BPB": 3.6225708297264454,
+        "train_seconds": 6.318509224220179
+      }
+    ],
+    "dense_halved": [
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 131072,
+        "steps": 64,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.7035384811002228,
+        "BPB": 3.9003815595357723,
+        "train_seconds": 1.4755251995520666
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 262144,
+        "steps": 128,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.5437294423539436,
+        "BPB": 3.669825851847283,
+        "train_seconds": 3.012733284733258
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 524288,
+        "steps": 256,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.4379169616528253,
+        "BPB": 3.5171707106756203,
+        "train_seconds": 6.1134867913788185
+      }
+    ],
+    "eml_fixed": [
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 131072,
+        "steps": 64,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.7415840946108427,
+        "BPB": 3.9552697774751215,
+        "train_seconds": 4.000641309772618
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 262144,
+        "steps": 128,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.6124818926124656,
+        "BPB": 3.769014670884218,
+        "train_seconds": 7.7319522553589195
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 524288,
+        "steps": 256,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.5572766934853512,
+        "BPB": 3.689370403872242,
+        "train_seconds": 15.48550212488044
+      }
+    ],
+    "eml_halved": [
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 131072,
+        "steps": 64,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.7415840946108427,
+        "BPB": 3.9552697774751215,
+        "train_seconds": 3.8519615615950897
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 262144,
+        "steps": 128,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.5796895188980895,
+        "BPB": 3.7217052759475098,
+        "train_seconds": 7.938076411373913
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 59,
+        "stream_seed": 73,
+        "shape": {
+          "width": 32,
+          "hidden": 64,
+          "layers": 1,
+          "heads": 4
+        },
+        "N_total": 25056,
+        "N_non_emb": 16864,
+        "device": "cpu",
+        "device_name": "CPU",
+        "D": 524288,
+        "steps": 256,
+        "context": 128,
+        "val_tokens": 16384,
+        "val_nll_nats": 2.499684417010498,
+        "BPB": 3.606282312208465,
+        "train_seconds": 16.032601058133878
+      }
+    ]
+  }
+}

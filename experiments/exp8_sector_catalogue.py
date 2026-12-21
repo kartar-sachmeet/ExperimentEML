@@ -48,7 +48,8 @@ def verify_sectors(lhs, rhs, target, sectors):
 
 
 def process_rulebook(path: Path) -> dict:
-    rules = json.load(path.open())
+    from eml import rulebook
+    rules = rulebook.live(path)
     counts = Counter()
     certified = []
     for r in rules:

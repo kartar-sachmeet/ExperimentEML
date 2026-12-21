@@ -1,0 +1,191 @@
+{
+  "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+  "shape": {
+    "width": 64,
+    "hidden": 128,
+    "layers": 2,
+    "heads": 4
+  },
+  "N_total": 99456,
+  "heldout_prompts_evaluated": 16,
+  "exact_key_matches": 4,
+  "exact_key_accuracy": 0.25,
+  "hardware_envelope_audit": {
+    "multiplications_in_eml_form": 0,
+    "sinh2_layer_invocations_audited": 13,
+    "max_signed_exp_arg_z": 3.262093,
+    "min_signed_exp_arg_z": -7.688154,
+    "max_exp_value": 26.1041,
+    "mode2_q8_24_saturation_ceiling": 128.0,
+    "non_saturating_q8_24_verified": true,
+    "gate0_pole_violations": 0
+  },
+  "metadata": {
+    "mode": "local_verified_smoke",
+    "pretrain_checkpoint": "experiments/eml_lm_scaling/results_assistant_smoke/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N99456_D8192_s31.pt",
+    "sft_checkpoint": "experiments/eml_lm_scaling/results_assistant_smoke/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_assistant_sft.pt",
+    "sft_val_nll_drop_nats": 3.6103
+  },
+  "assistant_transcripts": [
+    {
+      "category": "arithmetic",
+      "user_prompt": "Compute 21 + 53 and state the exact integer result.",
+      "eml_lm_assistant_output": "Step 1: Evaluate 77 + 82 = 13. Answer: 110",
+      "reference_response": "Step 1: Evaluate 21 + 53 = 74. Answer: 74",
+      "expected_key": "Answer: 74",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.8761
+    },
+    {
+      "category": "compositional_binding",
+      "user_prompt": "Given beta = 51, sigma = 17, alpha = 38, what value is bound to sigma?",
+      "eml_lm_assistant_output": "From the bindings, sigma is assigned 70. Answer: 17",
+      "reference_response": "From the bindings, sigma is assigned 17. Answer: 17",
+      "expected_key": "Answer: 17",
+      "key_matched": true,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9497
+    },
+    {
+      "category": "symbolic_eml",
+      "user_prompt": "Evaluate eml(0, 1) + 28 using eml(x, y) = exp(x) - ln(y).",
+      "eml_lm_assistant_output": "Since exp(0) - ln(1) = 1 - 0 = 1, adding 16 gives 17. Answer: 17",
+      "reference_response": "Since exp(0) - ln(1) = 1 - 0 = 1, adding 28 gives 29. Answer: 29",
+      "expected_key": "Answer: 29",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9509
+    },
+    {
+      "category": "architecture_qa",
+      "user_prompt": "What is the universal EML operator?",
+      "eml_lm_assistant_output": "The universal EML operator is eml(x, y) = exp(x) - ln(y), which forms a complete single-gate continuous basis without hardware multipliers.",
+      "reference_response": "The universal EML operator is eml(x, y) = exp(x) - ln(y), which forms a complete single-gate continuous basis without hardware multipliers.",
+      "expected_key": "exp(x) - ln(y)",
+      "key_matched": true,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9853
+    },
+    {
+      "category": "arithmetic",
+      "user_prompt": "Compute 88 - 61 and state the exact integer result.",
+      "eml_lm_assistant_output": "Step 1: Evaluate 86 - 17 = -1. Answer: -36",
+      "reference_response": "Step 1: Evaluate 88 - 61 = 27. Answer: 27",
+      "expected_key": "Answer: 27",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.8778
+    },
+    {
+      "category": "compositional_binding",
+      "user_prompt": "Given beta = 37, theta = 34, gamma = 57, what value is bound to gamma?",
+      "eml_lm_assistant_output": "From the bindings, omega is assigned 71. Answer: 11",
+      "reference_response": "From the bindings, gamma is assigned 57. Answer: 57",
+      "expected_key": "Answer: 57",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9385
+    },
+    {
+      "category": "symbolic_eml",
+      "user_prompt": "Check Gate-0 domain safety for eml(2, 10).",
+      "eml_lm_assistant_output": "The logarithm argument is y = -1, so Gate-0 status is TRAP (y <= 0).",
+      "reference_response": "The logarithm argument is y = 10, so Gate-0 status is SAFE (y > 0).",
+      "expected_key": "SAFE (y > 0)",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9736
+    },
+    {
+      "category": "architecture_qa",
+      "user_prompt": "How does LogMuP_PureEML_LM avoid hardware multipliers in linear projections?",
+      "eml_lm_assistant_output": "It expands projections via hyperbolic prostaphaeresis: exp(w+ + + x) - exp(w+ - + x) + exp(w- + + x) + exp(w- + - x) + exp(w- + - x) + - exp(w- + x) + - exp(w- + x) + + exp(w- + -",
+      "reference_response": "It expands projections via hyperbolic prostaphaeresis: exp(w+ + x) - exp(w+ - x) - exp(w- + x) + exp(w- - x), using zero multiplications.",
+      "expected_key": "zero multiplications",
+      "key_matched": false,
+      "stopped_on_end_token": false,
+      "mean_top1_confidence": 0.9282
+    },
+    {
+      "category": "arithmetic",
+      "user_prompt": "Compute 91 + 43 and state the exact integer result.",
+      "eml_lm_assistant_output": "Step 1: Evaluate 77 + 82 = 13. Answer: 110",
+      "reference_response": "Step 1: Evaluate 91 + 43 = 134. Answer: 134",
+      "expected_key": "Answer: 134",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.8754
+    },
+    {
+      "category": "compositional_binding",
+      "user_prompt": "Given omega = 88, beta = 44, gamma = 43, what value is bound to gamma?",
+      "eml_lm_assistant_output": "From the bindings, omega is assigned 87. Answer: 87",
+      "reference_response": "From the bindings, gamma is assigned 43. Answer: 43",
+      "expected_key": "Answer: 43",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9373
+    },
+    {
+      "category": "symbolic_eml",
+      "user_prompt": "Express exp(w) using a single EML gate.",
+      "eml_lm_assistant_output": "Sind|>\nSince Eva 1: Evaluate 77 - 10 = 1. Answer: 10",
+      "reference_response": "Set y = 1 so ln(1) = 0: eml(w, 1) = exp(w).",
+      "expected_key": "eml(w, 1)",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9085
+    },
+    {
+      "category": "architecture_qa",
+      "user_prompt": "Why did naive outer-ln Signed4 EML transformers stop scaling with model width?",
+      "eml_lm_assistant_output": "Derrida Random Energy Model Gibbs delocalization shrinks output variance as O(1/d), pushing gradients below AdamW epsilon while uniform softmax signs cance-glons muons mare musilal",
+      "reference_response": "Derrida Random Energy Model Gibbs delocalization shrinks output variance as O(1/d), pushing gradients below AdamW epsilon while uniform softmax signs cancel.",
+      "expected_key": "Gibbs delocalization",
+      "key_matched": true,
+      "stopped_on_end_token": false,
+      "mean_top1_confidence": 0.9827
+    },
+    {
+      "category": "arithmetic",
+      "user_prompt": "Compute 89 - 70 and state the exact integer result.",
+      "eml_lm_assistant_output": "Step 1: Evaluate 86 - 17 = -1. Answer: -36",
+      "reference_response": "Step 1: Evaluate 89 - 70 = 19. Answer: 19",
+      "expected_key": "Answer: 19",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.8787
+    },
+    {
+      "category": "compositional_binding",
+      "user_prompt": "Given delta = 49, omega = 60, beta = 16, what value is bound to omega?",
+      "eml_lm_assistant_output": "From the bindings, omega is assigned 87. Answer: 87",
+      "reference_response": "From the bindings, omega is assigned 60. Answer: 60",
+      "expected_key": "Answer: 60",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9331
+    },
+    {
+      "category": "symbolic_eml",
+      "user_prompt": "Evaluate eml(0, 1) + 30 using eml(x, y) = exp(x) - ln(y).",
+      "eml_lm_assistant_output": "Since exp(0) - ln(1) = 1 - 0 = 1, adding 16 gives 1. Answer: 17",
+      "reference_response": "Since exp(0) - ln(1) = 1 - 0 = 1, adding 30 gives 31. Answer: 31",
+      "expected_key": "Answer: 31",
+      "key_matched": false,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9511
+    },
+    {
+      "category": "architecture_qa",
+      "user_prompt": "How many DSP48E2 multiplier blocks are used in the EML VU47P training and inference RTL?",
+      "eml_lm_assistant_output": "Exactly 0 DSP48E2 blocks and 0 MULT18X18D blocks are used used across all synthesized and routed EML cores.",
+      "reference_response": "Exactly 0 DSP48E2 blocks and 0 MULT18X18D blocks are used across all synthesized and routed EML cores.",
+      "expected_key": "0 DSP48E2",
+      "key_matched": true,
+      "stopped_on_end_token": true,
+      "mean_top1_confidence": 0.9836
+    }
+  ]
+}

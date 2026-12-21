@@ -1,12 +1,123 @@
 # Handoff: ExperimentEML — Zero-Multiplier Silicon, 100M EML-LM Scaling, Quantum/Math Discovery & 12 Products
 
-## Latest, 2026-12-14 (v2.0.0 Release — Track B1+B2 Zero-Multiplier Training Silicon, Track B3 100M-Parameter EML-LM Chinchilla Scaling Law, AWS F2 FPGA Architecture & 12 Real-World Products)
+**New to the repo?** [Start here](START_HERE.md) for the architecture, current experiments and required checks.
+
+## Current handoff · 20 December 2026
+
+**[R1 hardware restart guide](docs/research/R1_HARDWARE_HANDOFF.md)** · Includes final SSB archive locations, evidence, local checks and next steps.
+
+- **Custom silicon** — Both [1×1 layouts](docs/research/R1_CHIP.md) passed local LVS and expanded flat and hierarchical checks. The paired Log8 + INT8 candidate goes next to official shuttle precheck and multi-corner timing. No submission.
+- **Energy** — The [matched array study](docs/research/R1_ARRAY_ACTIVITY.md) now includes BF16. Log8, INT8 and BF16-input Q14 estimates were 89.37, 96.58 and 152.53 pJ per dot. The smaller paired chip estimated 2.18% higher energy for Log8 than INT8. Keep the [early reload trial](docs/research/R1_RELOAD.md) separate.
+- **FPGA** — Hold Direct32 board release. The [uniform FIFO stress test](docs/research/r1_direct32/routed_fifo.md) found 340 negative paths on a diagnostic copy. Preserve the original route and resolve payload constraints, reset, RAM and clock coverage.
+
+[Mining to formula search](docs/research/MINING_FEEDBACK.md) · Reuse shared expressions in the decoder and trace their source families.
+
+[Hardware feedback](docs/research/HARDWARE_FEEDBACK.md) · Pass a representative probe batch to compare both DAGs on CPU or Vulkan before mining.
+
+[Lean-checked compiler rewrites](docs/research/VERIFIED_REWRITES.md) · Enable `verified_rewrites=True` to optimize shared outputs before scheduling and mining.
+
+Before adding a runner, converter or trainer, check the [reuse guide](docs/TOOL_INVENTORY.md) and [source index](docs/TOOL_INDEX.tsv), then inspect the matching tests and results.
+
+[Feedback-loop audit](docs/FEEDBACK_AUDIT.md) · Trace outputs and their consumers with `python3 scripts/tool_index.py --feedback`.
+
+Search the live checkout with `python3 scripts/tool_index.py wavefront`. See [reviewed implementations, checks and evidence](docs/TOOL_ROUTES.tsv) and [search instructions](docs/TOOL_INVENTORY.md).
+
+## Earlier handoff · 19 December 2026
+
+**Direct32 timing.** [Recovered build and trial RTL](docs/research/R1_DIRECT32.md#timing-recovery--19-december-2026). The December 18 drain build routed but missed 100 MHz core setup by 1.864 ns and main 250 MHz setup by 0.543 ns. The new vector pipeline and encoder passed full system and ATG replays at 30,710,089 and 32,280,561 clocks. The [December 19 route](docs/research/R1_DIRECT32.md#routed-timing-met--19-december-2026) met constrained timing with +0.048 ns setup and +0.001 ns hold. All 175 [bus-skew checks](docs/research/R1_DIRECT32.md#bus-skew-on-the-reopened-checkpoint) passed, including 128 native FIFO pointer constraints. Review [overridden FIFO data constraints, reset hazards and RAM enables](docs/research/R1_DIRECT32.md#remaining-signoff-work--20-december-2026) before packaging. The [routed review](docs/research/R1_DIRECT32.md#routed-object-review--20-december-2026) found 362 ignored data delays over budget. Board release remains on hold. The isolated [reset candidate](docs/research/r1_direct32/reset_candidate.md) passed local tests. Check the supervised restart contract and vendor FIFO behavior before integration.
+
+## Earlier handoff · 18 December 2026
+
+**Direct32 vector · HOLD packaging and board use.** The [local audit](docs/research/R1_DIRECT32.md#local-board-audit--18-december-2026) found an empty `r1-direct32-build.KhS7Kh/results`. Monitoring ended after physical optimization samples at 13:52:35 UTC and five polling errors (255). HC confirmed tag `2026_12_18-103830` from ImplCL and verified the post-placement SHA-256. The local campaign record confirms build instance termination at the 210-minute cap. The routed checkpoint, synthesis flags and vendor results remain unverified. The operator marked `board/done` without packaging, AWS access or physical measurements. Review the unmatched multicycle source and high congestion warning with full route, DRC, timing, pulse, CDC/reset, HBM locality, resource, zero R1 DSP and 100/250 MHz evidence. The vector replay matched tokens 692 and 151649, all 56 layers and both logits in 30,696,833 system clocks. ATG took 32,267,087 clocks and rejected both injected faults. Both runs matched all 32 counters and 169,027,168 beats each. Keep the four-reader results below separate.
+
+**HC board operator · HOLD · `2026_12_18-090424`.** The four-reader HBM32 checkpoint matched its recorded SHA-256. Independent [report checks](docs/research/R1_HBM32.md#vivado-qualification) confirmed unresolved CDC, timing coverage and RAM warnings. Stopped before packaging or AWS access. No physical measurements.
+
+### Parallel projection and vector execution
+
+The [direct32 branch of the RTL](docs/research/R1_DIRECT32.md) connects 32 independent readers to 16 banks and 512 lanes. The routed HBM32 implementation still uses four readers. Keep the signatures and layouts separate. Direct32 passed the paired projection tests, with a 6.05× cycle ratio on 1,024 Q rows and 7.42× on 512 down rows. Check the [port layout](docs/research/R1_PACK32.md), [profile](docs/research/R1_PROFILE.md) and full replay acceptance gates before inferring end-to-end performance. R1_VECTOR adds optional activation streaming and an eight-element SwiGLU pipeline. The [custom silicon array](docs/research/R1_ARRAY.md) broadcasts inputs to 256 rows. The direct Log8 rebuild reached extracted timing at 5 ns with 49 capacitance violations. The second repair cleared capacitance but missed hold by 0.496 ps. The third repair passed the routed single-corner checks with +1.3613 ns setup and +9.4 ps hold at 5 ns. INT8 passed the repaired extraction with +24.8 ps hold. BF16 still needs repaired extraction. The [optional early reload](docs/research/R1_RELOAD.md) saved 17 direct and 18 pipelined clocks per switch in simulation. It remains separate from the routed baselines.
+
+The [319-token pilot](docs/research/R1_LOG_QUALITY.md) now has an [8,192-token follow-up](docs/research/R1_LOG_EXPANDED.md). With quantized inputs, Log8 reduced loss by 0.0395 nats/token versus pilot INT8 and 0.0358 versus symmetric INT8 across 64 documents. INT8 led overall with weights alone. These decoded FP32 results support testing Log8 with matched hardware arithmetic. [Certify pilot](EML-based%20Products/eml-certify/PILOT.md) retains both baseline kernels after accuracy and CPU timing checks.
+
+### Direct 32-port F2 and standalone silicon tile
+
+The next candidate is [hbm32](docs/research/R1_HBM32.md). Use all 32 AXI3 ports directly, with the corrected 100 MHz R1 and H0 250 MHz HBM targets. Keep ref_h0 as a control. The new weight layout needs the matching R1_HBM32=1 host, full readback before launch and all 32 port counters. The full native replay matched tokens 692 and 151649 in 104,835,546 clocks with 169,027,168 delivered weight beats across all 32 interfaces. The proposed memory model omits physical waits. The previous AFI is diagnostic only. Local checks do not clear the previous board fault. The December 18 Vivado builder passed native XPM and the integrated HDK control retry, then completed H0 synthesis and route under `2026_12_18-090424`. **HOLD packaging.** All 430,988 routable nets routed at 100/250 MHz constraints with zero R1 DSPs. Global setup/hold slack was +0.091/+0.007 ns and worst pulse slack was 0.000 ns. Review 29 critical CDC findings including both HBM reset inputs and R1 ready, 35 unclocked pins, 883 constant-clock endpoints, one pending pulse check and 130 R1 RAM warnings. Follow the [HDK reset and implementation checks](docs/research/R1_HBM32.md#vivado-qualification) before packaging. No new AFI, board inference or physical training yet.
+
+The [standalone tile](docs/research/R1_TILE.md) combines local storage with three dot formats and a fused forward LSE branch. Read its timing and power assumptions before extrapolating. It does not execute the full B1+B2 trainer.
+
+## Previous handoff · 17 December 2026
+
+### Local candidate for the next F2 build
+
+Read [R1 local qualification](docs/research/R1_LOCAL.md) and use [the offline runner](hardware/r1_local/run.sh). Keep 64 lanes and 14-bit weights. Select R1_SHORT=1 and R1_BUFFERED=1 before staging ref_h0 and explicitly pass H0 during the build. The optimized core saved 7.93% of clocks with bit-identical outputs. The combined AXI simulation saved 36.61% at unchanged traffic and reached 0x2f. Two internal ports overlapped, still on one external bus. No new physical timing, XPM verification or hardware training result. Recheck the real control path and routed timing before packaging. Keep cloud off until the next approved session.
+
+### R1 hardware decision
+
+[Fixed bandwidth comparison](docs/research/R1_FIXED.md) completed. Use 64 lanes for the [F2 integration](docs/research/R1_F2.md). At 64 B/clock the two-decision runs took 151,235,569 and 150,580,185 cycles for 64 and 128 lanes. Both were bit exact with zero DSPs. The 64-lane wrapper passed a separate independent-port memory rehearsal. Scratch in /dev/shm/r1-dec17, using /dev/shm/eml-r1-image and /dev/shm/r1-strong, may be hidden by sandbox namespaces. Use the archived evidence for tests.
+
+**AWS build completed.** The [standalone core](docs/research/R1_VIVADO.md) routed at 100 MHz with +0.582 ns setup and +0.019 ns hold slack and zero DSPs. The standard EC2 builder in us-east-1 terminated. Estimated compute was $0.37 against the $20 first-build allowance. No F2 launch or AFI creation. The [adapter and host](docs/research/R1_HDK.md) passed local checks. The [serialized replay](docs/research/r1_atg_replay.txt) matched both tokens in 289,941,078 clocks. Profile memory stalls before increasing lane count. Scratch logs are in /dev/shm/r1-vivado.
+
+**Physical F2 result.** [Three board runs and GPU measurements](docs/research/R1_CLOUD.md) on the two-decision fixture. Only the 50 MHz R1 / 250 MHz HBM build met timing. All three runs produced 692 and 151649 with the exact traffic count, but status 0xaf includes command denied. Launch to completion took 11.371 s versus 52.28 ms on the 4090. Treat the AFI as diagnostic. The corrected crossing passed the strengthened HDK replay (one write and three reads, previously two and six). It has not run on a board. Both EC2 instances and the RunPod pod were released. The temporary S3 bucket was deleted. The private AFI was retained. A future build should test the command filter and try the 100 MHz R1 clock with the 250 MHz HBM recipe. All 236 failures in the 100/450 build were in the HBM domain. Recheck changed image timing, OCL counts, readback, tokens, traffic and status 0x2f before calling it a pass.
+
+Full GPU SGD took 116.77 ms on three positions. For R1 training reuse the [software block](docs/research/R1_SOFTWARE.md) and [B1+B2 oracle](hardware/eml_training/integrated_b1_b2/board.py). The scalar trainer and byte-LM adapter are separate experiments. Neither supplies a board training time. The local opcode trace identifies SwiGLU as the largest original response wait.
+
+### Delegation preference
+
+For future Codex subagents on this project the user requested interactive HC chats with YOLO enabled. Launch with `hc run --bg --name NAME --cwd "$PWD" -- codex --yolo "TASK"` so the user can attach and steer. For independent cross-reviews when needed, the user requested interactive HC with `claude --dangerously-skip-permissions`. These settings bypass approval prompts and Codex sandboxing. Keep the scope explicit, including the existing hold on paid launches.
+
+### Infinity Information Algebra
+
+Interactive HC agent t6p completed the [isolated prototype](infinity_algebra/README.md). See its [paper](infinity_algebra/RESEARCH_PAPER.md), [benchmarks](infinity_algebra/BENCHMARK_RESULTS.md) and [pole atlas](infinity_algebra/sphere.html). The parent ran the reproduction script and checked the viewer in Herdr. Interactive HC t6t extended [EML context search](infinity_algebra/EML_CONTEXTS.md) and t6s reviewed it. The two-node separation proof uses pair-specific auxiliary functions. It does not establish a universal finite decoder. Reproduce with bash infinity_algebra/verify_eml.sh. Novelty remains open.
+
+## Previous handoff · 16 December 2026
+
+### Resume the R1 hardware work
+
+The implementation is in `50ae313` and the standalone test permission fix is in `ced38df`. Read [the parallel report](docs/research/R1_PARALLEL.md) before comparing designs. The 1.91× cycle ratio uses eight simulated weight ports. The 1.15× figure at the original bandwidth is an estimate. Both refer to a two-decision job.
+
+**First check** the archived evidence with `.venv/bin/python -m pytest -q tests/test_r1_parallel.py`. If the local artifacts below survive, regenerate the report without rerunning synthesis. The verified directory points to the clean rerun. An earlier trace under `/tmp/r1-scale/all/out.bin` dropped a layer when temporary storage filled. Exclude that trace from comparisons.
+
+```bash
+set -o pipefail
+source /tmp/eml-wide/env
+.venv/bin/python -m hardware.r1_parallel.evidence /tmp/r1-scale/verified \
+  /tmp/r1-strong/paged /dev/shm/r1-strong/gold.json | cmp - docs/research/r1_parallel.json
+```
+
+If scratch files have expired, follow [the reproduction steps](docs/research/R1_PARALLEL.md#reproduce-locally). Keep inference multiplier-free and use only HC for delegated work. The user reported a quota increase to 24 F-instance vCPUs in US East (N. Virginia). Continue locally pending an explicit decision to launch a paid instance.
+
+**Next experiment** replay the same two decisions with shared attention and two banks (64 lanes), then four banks (128 lanes), limiting both to 64 aggregate weight bytes per clock. The standalone bank fixture already models this cap. Add it to the system memory driver before comparing end-to-end cycles. Require identical layer and logit hashes, ordered tokens, fully drained queues and zero mapped DSPs. Record memory stalls and resource counts before choosing a board configuration.
+
+### Prior work and local artifacts
+
+The latest [parallel R1 experiment](docs/research/R1_PARALLEL.md) combines shared attention through 4,096 positions, four value channels and four 32-lane banks. Reproduce via `hardware/r1_parallel/run.sh`. The [evidence](docs/research/r1_parallel.json) distinguishes the eight-port replay from the fixed-bandwidth estimate. Next measure clock and sustained bandwidth with realistic memory arbitration, then profile the remaining 63.1M non-bank clocks. No cloud instance was launched.
+
+The [autonomous R1 system](docs/research/R1_SYSTEM.md) and [full-block benchmarks](docs/research/R1_SOFTWARE.md) provide the baselines. The paged RTL build combines the scheduler, executor, 32-lane bank and external KV interface. The pinned checkpoint is under `/tmp/eml-r1`, the stripe files under `/dev/shm/eml-r1-image` and the paged simulation under `/tmp/r1-strong/paged`. Use the archived JSON as the durable record. Beyond 4,096 visible positions, the serial fallback still costs 320 reads per historical position per head. Verify the mapped memory ports, board constraints and timing before quoting hardware speed. Physical access remains deferred.
+
+Start with the [HBM experiment](docs/research/QWEN_HBM.md), [timing evidence](docs/research/QWEN_HBM_TIMING.md) and [roadmap](docs/research/INFERENCE_ROADMAP.md). The [tagged activation and MAC study](docs/research/QWEN_REUSE.md) uses the same two read ports for both arithmetic designs. Reproduce with [compare.sh](hardware/qwen_hbm/compare.sh). The [four-position EML bank](docs/research/QWEN_TILE.md) now shares weights and paired exponential tables. Keep inference multiplier-free. Use [tile.sh](hardware/qwen_hbm/tile.sh) for reproduction. The corrected temporary run is under `/tmp/eml-tile/final`. Use its trace0 and trace1 SAIF files with the [matched flow](docs/research/QWEN_TILE_TIMING.md) when Vivado is available. The [queue and 64-lane comparison](docs/research/QWEN_WIDE.md) is complete locally. Use [wide.sh](hardware/qwen_hbm/wide.sh) and `/tmp/eml-wide` for its evidence. The 64 lanes accelerate prefill only. The [fast variant](docs/research/QWEN_FAST.md) uses short DMA chunks and a formally checked normalized aligner. Reproduce with `hardware/qwen_hbm/wide.sh /tmp/eml-qwen /tmp/eml-prepacked /tmp/eml-fast all fast`. Decode reached 30.11 products per cycle under ideal memory. Prioritize weight bandwidth and real memory traces before adding lanes. Physical throughput, power and timing closure are open. Keep execution local. No RunPod or cloud launch is required for simulation.
+
+### Resume locally
+
+- [Chat and training tradeoffs](docs/research/EML_CHAT.md) covers the native 100M greeting failure, the correct Qwen greeting, and the CPU speed measurement. Run `.venv/bin/python -m experiments.eml_lm_scaling.eml_chat hi` for the native model. The frozen projections are for inference only.
+
+- [Reproduction script](hardware/qwen_hbm/run.sh) covers image conversion, simulation, inference and synthesis. Temporary files may still be present in `/tmp/eml-prepacked` and `/tmp/eml-hbm`. The original run used separate directories. A fresh run puts the image under the work directory. For the temporary Verilator install, source `/tmp/eml-vlt/env` if present.
+- Review the [weight image contract](docs/research/QWEN_PREPACKED.md). Treat results as provisional until the bank reports done. Drain on AXI faults before resetting. The integrated projection replay uses isolated attention on the host. The separate CPU prepacked parity check intentionally preserves the old shared scale for comparison.
+
+- See the [offline runner](experiments/eml_lm_scaling/run_qwen_integer.sh) and [evidence checks](experiments/eml_lm_scaling/qwen_evidence.py). Check the SHA before reusing the temporary checkpoint directory. Weight files and simulation binaries stay out of Git.
+- Use the default isolated attention path for new results. Only the original packed-prefix and single-stream replays explicitly enable shared scale selection. Preserve the [legacy bandwidth study](docs/research/LANE_ARRAY.md) as a separate experiment.
+- The [toy V4.1 study](docs/research/V41_DEEPSEEK_EML.md) covers mechanisms with synthetic weights. The V4.1 study uses no pretrained V4.1 checkpoint. For prior Qwen floating-point baselines see [the conversion report](docs/research/QWEN_EQUIVALENCE.md).
+- Use only HC for delegation. Claude ran into its usage limit during the hardware work. Independent HC Codex review confirmed the 55 decisions and both array sweeps and identified the masked precision issue.
+
+### Suggested skills
+
+Use the handoff skill to refresh session notes. The local multi-agent debate skill may help with independent design review if its workflow is compatible with HC-only delegation.
+
+## Historical release, 2026-12-14 (v2.0.0 Release — Track B1+B2 Zero-Multiplier Training Silicon, Track B3 100M-Parameter EML-LM Chinchilla Scaling Law, AWS F2 FPGA Architecture & 12 Real-World Products)
 
 ### 1. What Was Built, Cross-Audited & Verified (`Claude + Codex/GPT + Gemini Neon`)
 - **Track B1 — On-Chip Backward EML Adjoint + Shift-Only AdamW + Fused-LSE RTL (`hardware/eml_training/`, `DSP48E2 = 0`, `MULT18X18D = 0`):**
   - `b1_claude_lns_backward`: Signed-LNS / `URAM288` tape core (`CPI = 1.0039`, `70.42 MHz` routed on `ECP5-85F`, `5,120/5,120` bit-exact `CXXRTL` words across 40 steps, `7.92x` loss drop, `2.01e-6` grad rel err vs `fp64`; `left == right` URAM collision fixed by Gemini Neon `t4n`).
   - `b1_gpt_barrel_backward`: Binary32 `24`-ctx Barrel-SIMD `URAM288` core (`10,766` LUTs, `103,168/103,168` bit-exact words across 32 steps, `22.11x` loss drop; 6-stage pipelined & Gate-0 hardened by Gemini Neon `t4m`).
-  - `fused_lse_unit` (`eml_fused_signed4_lane.v`): `2,203` LUTs/lane (`364` lanes on `VU47P`), `47.22 MHz` routed on `ECP5-85F`, **`42.46x` measured end-to-end clock speedup** over atomic EML gates (widened to `D_in = 4,096` by Codex `t4h`).
+  - `fused_lse_unit` (`eml_fused_signed4_lane.v`): `2,203` LUTs/lane (projected `364` lanes on `VU47P`), `47.22 MHz` routed on `ECP5-85F`, **`42.46x` simulated cycle ratio** against an atomic EML proxy (widened to `D_in = 4,096` by Codex `t4h`).
 - **Track B2 — `460 GB/s` HBM2 AXI4 Burst Streamers + Integrated B1+B2 Trainer (`hardware/eml_training/`, `DSP48E2 = 0`):**
   - `b2_claude_hbm_streamer`: `8` OoO `ARID`s placing `23,107` bursts / `480,344` interleaved beats into `URAM288`, `0` `4 KB` violations across `1,023,810` beats, `>= 99.98%` compute overlap (6 edge-case defects fixed by Codex `t4h`).
   - `b2_neon_hbm_ring`: `SLR0`-anchored 3-SLR broadcast + reverse gradient all-reduce ring (`647` Laguna SLL wires/boundary = `2.81%`, `18,432/18,432` bit-exact words; `W`-before-`AW` deadlock fixed by Codex `t4d`).

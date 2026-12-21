@@ -99,6 +99,11 @@ def crossings(lhs: Node, rhs: Node, stratum: str, rng=None) -> np.ndarray:
     """Test points next to every place where a ``Log`` argument of either
     side crosses the negative real axis along the stratum's lines: an array
     of shape ``(3, m)`` holding x, y, z (``m`` may be 0)."""
+    return crossings_at(log_sites(lhs, rhs), stratum, rng)
+
+
+def crossings_at(sites, stratum: str, rng=None) -> np.ndarray:
+    """``crossings`` for an explicit list of ``Log`` arguments (trees)."""
     P0, D = lines(stratum)
     t = np.linspace(-SPAN, SPAN, N_STEPS)
     P = P0[:, :, None] + t[None, None, :] * D[:, :, None]       # (3, lines, steps)
@@ -107,7 +112,7 @@ def crossings(lhs: Node, rhs: Node, stratum: str, rng=None) -> np.ndarray:
     xf, yf, zf = (P[i].ravel() for i in range(3))
     rng = rng or np.random.default_rng(0)
     found_t, found_line = [], []
-    for site in log_sites(lhs, rhs):
+    for site in sites:
         v, _, bad, _ = vec_eval(site, xf, yf, memo, zf)
         v, bad = v.reshape(ok.shape), bad.reshape(ok.shape) | ~ok
         with np.errstate(invalid="ignore"):

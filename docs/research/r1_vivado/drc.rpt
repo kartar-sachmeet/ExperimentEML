@@ -1,0 +1,51 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Dec 17 07:24:24 2026
+| Host         : [host removed] running 64-bit Rocky Linux release 8.10 (Green Obsidian)
+| Command      : report_drc -file reports/drc.rpt
+| Design       : r1_f2_smoke
+| Device       : xcvu47p-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: r1_f2_smoke
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 1
++-----------+----------+-------------------+--------+
+| Rule      | Severity | Description       | Checks |
++-----------+----------+-------------------+--------+
+| RTSTAT-10 | Warning  | No routable loads | 1      |
++-----------+----------+-------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+RTSTAT-10#1 Warning
+No routable loads
+205 net(s) have no routable loads. The problem bus(es) and/or net(s) are constants/const_rready, core/controller/cache/awvalid,
+core/controller/cache/bready, core/controller/cache/kv_araddr[21:0],
+core/controller/kv_araddr[0], core/controller/kv_araddr[1],
+core/controller/kv_araddr[2],
+core/engine/projections/banks[0].part/ports[0].dma/arlen[0][7:0],
+core/engine/projections/banks[0].part/ports[0].dma/hbm_addr[0][33:0],
+core/engine/projections/banks[0].part/ports[1].dma/arlen[1][7:0],
+core/engine/projections/banks[0].part/ports[1].dma/hbm_addr[1][33:0],
+core/engine/projections/banks[1].part/ports[0].dma/arlen[2][7:0],
+core/engine/projections/banks[1].part/ports[0].dma/hbm_addr[2][33:0],
+core/engine/projections/banks[1].part/ports[1].dma/arlen[3][7:0],
+core/engine/projections/banks[1].part/ports[1].dma/hbm_addr[3][33:0]
+ (the first 15 of 24 listed nets/buses).
+Related violations: <none>

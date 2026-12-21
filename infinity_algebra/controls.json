@@ -1,0 +1,128 @@
+[
+  {
+    "form": "0/0",
+    "expression": "t*sin(1/t)",
+    "expected": "1",
+    "limit": "1",
+    "limit_us": 1775.7,
+    "gruntz": "1",
+    "gruntz_us": 8737.9
+  },
+  {
+    "form": "0/0",
+    "expression": "t**2*(exp(1/t) - 1 - 1/t)",
+    "expected": "1/2",
+    "limit": "1/2",
+    "limit_us": 86677.9,
+    "gruntz": "1/2",
+    "gruntz_us": 114361.8
+  },
+  {
+    "form": "inf/inf",
+    "expression": "log(t)/sqrt(t)",
+    "expected": "0",
+    "limit": "0",
+    "limit_us": 13839.5,
+    "gruntz": "0",
+    "gruntz_us": 32.5
+  },
+  {
+    "form": "inf/inf",
+    "expression": "(t + sin(t))/t",
+    "expected": "1",
+    "limit": "1",
+    "limit_us": 9176.8,
+    "gruntz": "1",
+    "gruntz_us": 17901.8
+  },
+  {
+    "form": "0*inf",
+    "expression": "sqrt(t**2 + 1)/t",
+    "expected": "1",
+    "limit": "1",
+    "limit_us": 8996.8,
+    "gruntz": "1",
+    "gruntz_us": 24711.9
+  },
+  {
+    "form": "0*inf",
+    "expression": "exp(t)/t",
+    "expected": "oo",
+    "limit": "oo",
+    "limit_us": 32271.8,
+    "gruntz": "oo",
+    "gruntz_us": 34.2
+  },
+  {
+    "form": "inf-inf",
+    "expression": "-t + sqrt(t**2 + t)",
+    "expected": "1/2",
+    "limit": "1/2",
+    "limit_us": 30876.9,
+    "gruntz": "1/2",
+    "gruntz_us": 57547.5
+  },
+  {
+    "form": "inf-inf",
+    "expression": "t*cos(1/t) - t",
+    "expected": "0",
+    "limit": "0",
+    "limit_us": 35115.6,
+    "gruntz": "0",
+    "gruntz_us": 30661.5
+  },
+  {
+    "form": "0^0",
+    "expression": "(1/t)**(1/log(t))",
+    "expected": "exp(-1)",
+    "limit": "exp(-1)",
+    "limit_us": 15725.9,
+    "gruntz": "exp(-1)",
+    "gruntz_us": 1435.6
+  },
+  {
+    "form": "0^0",
+    "expression": "exp(-t)**(1/sqrt(t))",
+    "expected": "0",
+    "limit": "0",
+    "limit_us": 36532.6,
+    "gruntz": "0",
+    "gruntz_us": 176.6
+  },
+  {
+    "form": "inf^0",
+    "expression": "t**(I/log(t))",
+    "expected": "exp(I)",
+    "limit": "exp(I)",
+    "limit_us": 1449.3,
+    "gruntz": "exp(I)",
+    "gruntz_us": 343.5
+  },
+  {
+    "form": "inf^0",
+    "expression": "t**(-1/sqrt(log(t)))",
+    "expected": "0",
+    "limit": "0",
+    "limit_us": 111005.8,
+    "gruntz": "0",
+    "gruntz_us": 29.7
+  },
+  {
+    "form": "1^inf",
+    "expression": "(1 + 1/t)**t",
+    "expected": "E",
+    "limit": "E",
+    "limit_us": 7062.4,
+    "gruntz": "E",
+    "gruntz_us": 27829.2
+  },
+  {
+    "form": "1^inf",
+    "expression": "(1 - 1/t)**(t**2)",
+    "expected": "0",
+    "limit": "0",
+    "limit_us": 23743.1,
+    "gruntz": "0",
+    "gruntz_us": 92526.2
+  }
+]

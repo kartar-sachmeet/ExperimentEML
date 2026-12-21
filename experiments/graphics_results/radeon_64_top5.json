@@ -1,0 +1,166 @@
+{
+  "scene": "crystal_helix",
+  "gaussians": 32,
+  "resolution": [
+    64,
+    64
+  ],
+  "device": {
+    "active_backend": "vulkan",
+    "device_name": "AMD Radeon Graphics (RADV NAVI14)",
+    "cuda_available": false,
+    "vulkan_available": true,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "",
+    "cuda_error": "missing libcuda.so.1"
+  },
+  "warmups_per_case": 2,
+  "repeats_per_case": 6,
+  "order": "listed modes, top5 then all, reversed on alternate measured rounds",
+  "error_source": "last measured raw frame at matching resolution",
+  "modes": {
+    "gpu_fp64": {
+      "paired_wall_speedup_all_over_top5": 5.475006356930992,
+      "top5_vs_all": {
+        "rgba_mae": 0.018632928592952097,
+        "rgba_max_abs": 0.5174664763510037,
+        "rgb_rmse": 0.04981970266647657
+      },
+      "top5": {
+        "k": 5,
+        "wall": {
+          "samples_ms": [
+            424.243963,
+            429.429448,
+            427.644991,
+            424.66217,
+            427.768265,
+            427.436487
+          ],
+          "median_ms": 427.54073900000003,
+          "min_ms": 424.243963,
+          "max_ms": 429.429448
+        },
+        "renderer": {
+          "samples_ms": [
+            423.844243,
+            429.041069,
+            427.190625,
+            424.265932,
+            427.37402000000003,
+            427.035006
+          ],
+          "median_ms": 427.1128155,
+          "min_ms": 423.844243,
+          "max_ms": 429.041069
+        }
+      },
+      "all": {
+        "k": 32,
+        "wall": {
+          "samples_ms": [
+            2342.200021,
+            2338.970438,
+            2348.539073,
+            2327.961926,
+            2332.429279,
+            2337.264471
+          ],
+          "median_ms": 2338.1174545,
+          "min_ms": 2327.961926,
+          "max_ms": 2348.539073
+        },
+        "renderer": {
+          "samples_ms": [
+            2341.322887,
+            2338.287503,
+            2347.826159,
+            2327.268617,
+            2331.46137,
+            2335.729273
+          ],
+          "median_ms": 2337.008388,
+          "min_ms": 2327.268617,
+          "max_ms": 2347.826159
+        }
+      }
+    },
+    "gpu_fp32_sfu": {
+      "paired_wall_speedup_all_over_top5": 4.917394030848998,
+      "top5_vs_all": {
+        "rgba_mae": 0.018632157266611493,
+        "rgba_max_abs": 0.5174660086631775,
+        "rgb_rmse": 0.04981963592174635
+      },
+      "top5": {
+        "k": 5,
+        "wall": {
+          "samples_ms": [
+            48.922035,
+            47.399276,
+            47.504233,
+            47.367758,
+            50.167731,
+            51.957291
+          ],
+          "median_ms": 48.213134,
+          "min_ms": 47.367758,
+          "max_ms": 51.957291
+        },
+        "renderer": {
+          "samples_ms": [
+            48.475979,
+            47.00707,
+            47.13337799999999,
+            47.013147,
+            49.812670000000004,
+            51.461204
+          ],
+          "median_ms": 47.804678499999994,
+          "min_ms": 47.00707,
+          "max_ms": 51.461204
+        },
+        "vs_gpu_fp64": {
+          "rgba_mae": 1.5405974995216785e-06,
+          "rgba_max_abs": 2.112104794771419e-05,
+          "rgb_rmse": 1.9331167858359986e-06
+        }
+      },
+      "all": {
+        "k": 32,
+        "wall": {
+          "samples_ms": [
+            243.742405,
+            236.43478,
+            232.280858,
+            234.238323,
+            238.338639,
+            233.573701
+          ],
+          "median_ms": 235.33655149999998,
+          "min_ms": 232.280858,
+          "max_ms": 243.742405
+        },
+        "renderer": {
+          "samples_ms": [
+            242.77912700000002,
+            235.277216,
+            231.583112,
+            233.54640700000002,
+            237.39101200000002,
+            232.60566799999998
+          ],
+          "median_ms": 234.4118115,
+          "min_ms": 231.583112,
+          "max_ms": 242.77912700000002
+        },
+        "vs_gpu_fp64": {
+          "rgba_mae": 2.1862281765636433e-06,
+          "rgba_max_abs": 2.4343101266866007e-05,
+          "rgb_rmse": 2.33255813973042e-06
+        }
+      }
+    }
+  }
+}

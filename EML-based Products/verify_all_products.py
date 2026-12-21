@@ -1,4 +1,4 @@
-"""Master end-to-end verification runner for all 5 EML-based Products."""
+"""Master end-to-end verification runner for all 12 EML-based Products."""
 from __future__ import annotations
 
 import json

@@ -1,0 +1,15 @@
+# Repository audit · 17 December 2026
+
+Base HEAD d679ceb815c117c7da46ab28b18e63450cad59be with existing uncommitted work, including the root handoff, R1 build and simulation files and research notes. References below describe inspected local sources and archived reports. No claim about live cloud state. No project files outside this directory were edited.
+
+| Source relative to repository root | What can be reused and where it stops |
+|---|---|
+| HANDOFF.md, current decision and historical scaling and discovery entries, docs/research/R1_FIXED.md | Keep 64 lanes. The archived two-decision fixed-bandwidth comparison found little gain from 128. It is a fixed text workload. No extrapolation to multimodal latency. |
+| experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md, experiments/eml_lm_scaling/models.py | Byte embedding, Signed4 and LogMuP projections, causal lag penalty and attention. Scale experiments concern language. Inject vectors after embedding for a smoke test at width 16. No retraining of the 100M run. |
+| experiments/eml_lm_scaling/{deepseek_r1,qwen_equivalence,qwen_integer}.py, docs/research/{DEEPSEEK_R1,QWEN_FIXED}.md | Local distilled Qwen architecture, dense and signed-log comparisons, Q32.32 conversion. Import quant directly. Do not transplant Qwen's 64-channel head scaling to R1's 128. |
+| experiments/jepa_2_0/{models_jepa2,spherical_geometry,transfer_vitl,fetch_backbone}.py and {RAY_ALIGNMENT_COMPARISON,VITL_TRANSFER}.md | Trained small EML student, patch projection, interpolated position table, ray transport, seam interpolation, solid-angle weighting, ViT image patch weights and rotary positions. The transfer report shows weak ray retrieval even with predictor training. Here the synthetic raster is planar, so no latitude weighting. |
+| infinity_algebra/{GEOMETRY,EML_CONTEXTS}.md, root handoff | Stereographic quotient, retained spectrum and local context witnesses. Extreme cancellation can require subleading terms. Pair-specific separation does not give a fixed finite decoder. |
+| eml/tree.py, lean/EML/Arithmetic.lean, eml/lean_verify.py | Leaf and binary EML trees, generated logarithm and difference trees, project verification infrastructure. Our symbolic observations are scene descriptions, not executable EML trees. New Lean proofs use core only. |
+| hardware/r1_control/control.sv, hardware/r1_exec/r1_exec.sv, hardware/r1_system/{fixture.py,history.sv,system.sv}, docs/research/{R1_SYSTEM,R1_FIXED}.md | ROM row addressing, prompt checks, scheduler, paged history and bandwidth evidence. Reproduce just the address and value contract in an isolated probe. Training silicon, earlier Qwen banks and the fixed R1 build have different interfaces. |
+
+Local optional inputs were present for this run. The small student and sparse EMA checkpoint are ignored project artifacts. R1 weights and auxiliary Python libraries reside in temporary directories. No model files are redistributed. The isolated script records fingerprints of data used, without verifying the entire R1 or V-JEPA checkpoint against its release hash.

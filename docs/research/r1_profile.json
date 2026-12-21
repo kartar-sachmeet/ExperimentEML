@@ -1,0 +1,793 @@
+{
+  "checkpoint": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+  "prompt": [
+    151646
+  ],
+  "tokens": [
+    692,
+    151649
+  ],
+  "units": "simulated clocks for both decisions unless specified",
+  "legacy_core": {
+    "source": "r1_local/inference.json",
+    "banks": 2,
+    "peak_beats_per_clock": 2,
+    "summary": {
+      "base": {
+        "cycles": 151235569,
+        "bank": 88135865,
+        "nonbank": 63099704,
+        "nonprojection_opcodes": 49348067,
+        "projection_overhead": 13751637,
+        "wait": 37479768
+      },
+      "short": {
+        "cycles": 139245844,
+        "bank": 88135883,
+        "nonbank": 51109961,
+        "nonprojection_opcodes": 38039458,
+        "projection_overhead": 13070503,
+        "wait": 26881368
+      }
+    },
+    "short_opcodes": {
+      "IDLE": {
+        "base_total": 1,
+        "total": 1,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 1,
+        "encode": 0
+      },
+      "EMBED": {
+        "base_total": 9736,
+        "total": 9734,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 9734,
+        "encode": 0
+      },
+      "NORM": {
+        "base_total": 5769295,
+        "total": 5253207,
+        "issue": 602224,
+        "response": 3097248,
+        "pair_wait": 0,
+        "other": 1553735,
+        "encode": 0
+      },
+      "Q": {
+        "base_total": 5961016,
+        "total": 5450246,
+        "issue": 172032,
+        "response": 516096,
+        "pair_wait": 0,
+        "other": 4762118,
+        "encode": 1032192
+      },
+      "K": {
+        "base_total": 1853998,
+        "total": 1768782,
+        "issue": 100352,
+        "response": 516096,
+        "pair_wait": 0,
+        "other": 1152334,
+        "encode": 1032192
+      },
+      "V": {
+        "base_total": 1853941,
+        "total": 1768791,
+        "issue": 100352,
+        "response": 516096,
+        "pair_wait": 0,
+        "other": 1152343,
+        "encode": 1032192
+      },
+      "ROTQ": {
+        "base_total": 5768350,
+        "total": 3881674,
+        "issue": 258048,
+        "response": 1032192,
+        "pair_wait": 1032192,
+        "other": 1559242,
+        "encode": 0
+      },
+      "ROTK": {
+        "base_total": 961610,
+        "total": 647143,
+        "issue": 43008,
+        "response": 172032,
+        "pair_wait": 172032,
+        "other": 260071,
+        "encode": 0
+      },
+      "STORE": {
+        "base_total": 86016,
+        "total": 86016,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 86016,
+        "encode": 0
+      },
+      "FETCH": {
+        "base_total": 72618,
+        "total": 72612,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 72612,
+        "encode": 0
+      },
+      "ATTN": {
+        "base_total": 461328,
+        "total": 461328,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 461328,
+        "encode": 0
+      },
+      "O": {
+        "base_total": 4837415,
+        "total": 4837428,
+        "issue": 86016,
+        "response": 516096,
+        "pair_wait": 0,
+        "other": 4235316,
+        "encode": 1032192
+      },
+      "ADD": {
+        "base_total": 1118432,
+        "total": 602336,
+        "issue": 86016,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 516320,
+        "encode": 0
+      },
+      "POST": {
+        "base_total": 5769320,
+        "total": 5253215,
+        "issue": 602224,
+        "response": 3097248,
+        "pair_wait": 0,
+        "other": 1553743,
+        "encode": 0
+      },
+      "GATE": {
+        "base_total": 23227592,
+        "total": 23227601,
+        "issue": 86016,
+        "response": 516096,
+        "pair_wait": 0,
+        "other": 22625489,
+        "encode": 1032192
+      },
+      "UP": {
+        "base_total": 23227570,
+        "total": 23227568,
+        "issue": 86016,
+        "response": 516096,
+        "pair_wait": 0,
+        "other": 22625456,
+        "encode": 1032192
+      },
+      "SWIGLU": {
+        "base_total": 27095264,
+        "total": 20070624,
+        "issue": 2007040,
+        "response": 9031680,
+        "pair_wait": 3010560,
+        "other": 6021344,
+        "encode": 0
+      },
+      "DOWN": {
+        "base_total": 27447504,
+        "total": 27447504,
+        "issue": 501760,
+        "response": 3010560,
+        "pair_wait": 0,
+        "other": 23935184,
+        "encode": 6021120
+      },
+      "RESID": {
+        "base_total": 1118432,
+        "total": 602336,
+        "issue": 86016,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 516320,
+        "encode": 0
+      },
+      "FINAL_NORM": {
+        "base_total": 206046,
+        "total": 187614,
+        "issue": 21508,
+        "response": 110616,
+        "pair_wait": 0,
+        "other": 55490,
+        "encode": 0
+      },
+      "VOCAB": {
+        "base_total": 13478466,
+        "total": 13478466,
+        "issue": 3072,
+        "response": 18432,
+        "pair_wait": 0,
+        "other": 13456962,
+        "encode": 36864
+      },
+      "MAXIMUM": {
+        "base_total": 911616,
+        "total": 911616,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 911616,
+        "encode": 0
+      },
+      "EMIT": {
+        "base_total": 3,
+        "total": 2,
+        "issue": 0,
+        "response": 0,
+        "pair_wait": 0,
+        "other": 2,
+        "encode": 0
+      }
+    },
+    "bank_minus_fixed_tile_proxy": 151
+  },
+  "hbm32_atg": {
+    "source": "r1_hbm32/atg.txt",
+    "banks": 2,
+    "opcode_trace": false,
+    "cycles": 104835546,
+    "peak_readers": 4,
+    "parallel_clocks": 46722304,
+    "weight_beats": 169027168,
+    "physical_ports": 32
+  },
+  "hypothetical_16_bank": {
+    "tile_source": "r1_parallel.json",
+    "banks": 16,
+    "lanes_per_bank": 32,
+    "readers": 32,
+    "assumptions": [
+      "Serial commands, short core nonbank cycles held fixed",
+      "One column per bank per clock, independent 32-byte readers",
+      "Issue floor ignores startup, stalls and drain",
+      "Speedup bounds include serialized output writes after issue"
+    ],
+    "matrices": {
+      "Q": {
+        "calls": 56,
+        "rows": 1536,
+        "depth": 1536,
+        "tiles128": 672,
+        "waves512": 168,
+        "weight_beats": 7236096,
+        "busiest_reader_beats": 226128,
+        "issue_floor": 258048,
+        "ordered_writes": 86016,
+        "fixed_bank_proxy": 3804864,
+        "drain_scenario": 370776,
+        "encode": 1032192,
+        "nonbank_min": 1634640
+      },
+      "K": {
+        "calls": 56,
+        "rows": 256,
+        "depth": 1536,
+        "tiles128": 112,
+        "waves512": 56,
+        "weight_beats": 1206016,
+        "busiest_reader_beats": 75376,
+        "issue_floor": 86016,
+        "ordered_writes": 14336,
+        "fixed_bank_proxy": 634144,
+        "drain_scenario": 109256,
+        "encode": 1032192,
+        "nonbank_min": 1132880
+      },
+      "V": {
+        "calls": 56,
+        "rows": 256,
+        "depth": 1536,
+        "tiles128": 112,
+        "waves512": 56,
+        "weight_beats": 1206016,
+        "busiest_reader_beats": 75376,
+        "issue_floor": 86016,
+        "ordered_writes": 14336,
+        "fixed_bank_proxy": 634144,
+        "drain_scenario": 109256,
+        "encode": 1032192,
+        "nonbank_min": 1132880
+      },
+      "O": {
+        "calls": 56,
+        "rows": 1536,
+        "depth": 1536,
+        "tiles128": 672,
+        "waves512": 168,
+        "weight_beats": 7236096,
+        "busiest_reader_beats": 226128,
+        "issue_floor": 258048,
+        "ordered_writes": 86016,
+        "fixed_bank_proxy": 3804864,
+        "drain_scenario": 370776,
+        "encode": 1032192,
+        "nonbank_min": 1032528
+      },
+      "GATE": {
+        "calls": 56,
+        "rows": 8960,
+        "depth": 1536,
+        "tiles128": 3920,
+        "waves512": 1008,
+        "weight_beats": 42210560,
+        "busiest_reader_beats": 1356768,
+        "issue_floor": 1548288,
+        "ordered_writes": 501760,
+        "fixed_bank_proxy": 22195040,
+        "drain_scenario": 2210320,
+        "encode": 1032192,
+        "nonbank_min": 1032528
+      },
+      "UP": {
+        "calls": 56,
+        "rows": 8960,
+        "depth": 1536,
+        "tiles128": 3920,
+        "waves512": 1008,
+        "weight_beats": 42210560,
+        "busiest_reader_beats": 1356768,
+        "issue_floor": 1548288,
+        "ordered_writes": 501760,
+        "fixed_bank_proxy": 22195040,
+        "drain_scenario": 2210320,
+        "encode": 1032192,
+        "nonbank_min": 1032528
+      },
+      "DOWN": {
+        "calls": 56,
+        "rows": 1536,
+        "depth": 8960,
+        "tiles128": 672,
+        "waves512": 168,
+        "weight_beats": 42158592,
+        "busiest_reader_beats": 1317456,
+        "issue_floor": 1505280,
+        "ordered_writes": 86016,
+        "fixed_bank_proxy": 21426048,
+        "drain_scenario": 1683360,
+        "encode": 6021120,
+        "nonbank_min": 6021456
+      },
+      "VOCAB": {
+        "calls": 2,
+        "rows": 151936,
+        "depth": 1536,
+        "tiles128": 2374,
+        "waves512": 594,
+        "weight_beats": 25563232,
+        "busiest_reader_beats": 799524,
+        "issue_floor": 912384,
+        "ordered_writes": 303872,
+        "fixed_bank_proxy": 13441588,
+        "drain_scenario": 1310702,
+        "encode": 36864,
+        "nonbank_min": 36876
+      }
+    },
+    "weight_transfer_floor": 5282099,
+    "busiest_reader_floor": 5433524,
+    "packed_issue_floor": 6029568,
+    "waves": 3226,
+    "issue_floor": 6202368,
+    "ordered_bank_floor": 7796480,
+    "nonbank": 51109961,
+    "encoding": 12251136,
+    "projection_overhead_except_encoding": 819367,
+    "serial_floor_by_opcode": {
+      "IDLE": 1,
+      "EMBED": 9734,
+      "NORM": 5253207,
+      "Q": 1978704,
+      "K": 1233232,
+      "V": 1233232,
+      "ROTQ": 3881674,
+      "ROTK": 647143,
+      "STORE": 86016,
+      "FETCH": 72612,
+      "ATTN": 461328,
+      "O": 1376592,
+      "ADD": 602336,
+      "POST": 5253215,
+      "GATE": 3082576,
+      "UP": 3082576,
+      "SWIGLU": 20070624,
+      "DOWN": 7612752,
+      "RESID": 602336,
+      "FINAL_NORM": 187614,
+      "VOCAB": 1253132,
+      "MAXIMUM": 911616,
+      "EMIT": 2
+    },
+    "unallocated_matrix_extra_rom": 14187,
+    "issue_only_serial_floor": 57312329,
+    "serial_floor": 58906441,
+    "drain_scenario": 59484727,
+    "optimistic_sensitivity": {
+      "omitted_opcodes": [
+        "IDLE",
+        "STORE",
+        "FETCH",
+        "ATTN",
+        "EMIT"
+      ],
+      "omitted_extra_rom": 37522,
+      "nonbank": 50452480,
+      "cycles": 58248960,
+      "vs_hbm32": 1.799784
+    },
+    "vs_hbm32_ceiling": 1.779696,
+    "vs_hbm32_instant_bank": 2.051176,
+    "speedup_bounds": {
+      "swiglu": {
+        "target_cycles": 20070624,
+        "scenarios": {
+          "2": {
+            "cycles": 48871129,
+            "vs_modeled_16": 1.205342,
+            "vs_hbm32": 2.145143
+          },
+          "4": {
+            "cycles": 43853473,
+            "vs_modeled_16": 1.343256,
+            "vs_hbm32": 2.390587
+          },
+          "8": {
+            "cycles": 41344645,
+            "vs_modeled_16": 1.424766,
+            "vs_hbm32": 2.53565
+          },
+          "16": {
+            "cycles": 40090231,
+            "vs_modeled_16": 1.469347,
+            "vs_hbm32": 2.61499
+          },
+          "32": {
+            "cycles": 39463024,
+            "vs_modeled_16": 1.4927,
+            "vs_hbm32": 2.656551
+          },
+          "instant": {
+            "cycles": 38835817,
+            "vs_modeled_16": 1.516807,
+            "vs_hbm32": 2.699455
+          }
+        }
+      },
+      "rms": {
+        "target_cycles": 10694036,
+        "scenarios": {
+          "2": {
+            "cycles": 53559423,
+            "vs_modeled_16": 1.099833,
+            "vs_hbm32": 1.957369
+          },
+          "4": {
+            "cycles": 50885914,
+            "vs_modeled_16": 1.157618,
+            "vs_hbm32": 2.060208
+          },
+          "8": {
+            "cycles": 49549160,
+            "vs_modeled_16": 1.188848,
+            "vs_hbm32": 2.115789
+          },
+          "16": {
+            "cycles": 48880783,
+            "vs_modeled_16": 1.205104,
+            "vs_hbm32": 2.144719
+          },
+          "32": {
+            "cycles": 48546594,
+            "vs_modeled_16": 1.2134,
+            "vs_hbm32": 2.159483
+          },
+          "instant": {
+            "cycles": 48212405,
+            "vs_modeled_16": 1.221811,
+            "vs_hbm32": 2.174452
+          }
+        }
+      },
+      "rotary": {
+        "target_cycles": 4528817,
+        "scenarios": {
+          "2": {
+            "cycles": 56642033,
+            "vs_modeled_16": 1.039978,
+            "vs_hbm32": 1.850844
+          },
+          "4": {
+            "cycles": 55509829,
+            "vs_modeled_16": 1.061189,
+            "vs_hbm32": 1.888594
+          },
+          "8": {
+            "cycles": 54943727,
+            "vs_modeled_16": 1.072123,
+            "vs_hbm32": 1.908053
+          },
+          "16": {
+            "cycles": 54660676,
+            "vs_modeled_16": 1.077675,
+            "vs_hbm32": 1.917934
+          },
+          "32": {
+            "cycles": 54519150,
+            "vs_modeled_16": 1.080472,
+            "vs_hbm32": 1.922912
+          },
+          "instant": {
+            "cycles": 54377624,
+            "vs_modeled_16": 1.083285,
+            "vs_hbm32": 1.927917
+          }
+        }
+      },
+      "encode": {
+        "target_cycles": 12251136,
+        "scenarios": {
+          "2": {
+            "cycles": 52780873,
+            "vs_modeled_16": 1.116057,
+            "vs_hbm32": 1.986241
+          },
+          "4": {
+            "cycles": 49718089,
+            "vs_modeled_16": 1.184809,
+            "vs_hbm32": 2.1086
+          },
+          "8": {
+            "cycles": 48186697,
+            "vs_modeled_16": 1.222463,
+            "vs_hbm32": 2.175612
+          },
+          "16": {
+            "cycles": 47421001,
+            "vs_modeled_16": 1.242202,
+            "vs_hbm32": 2.210741
+          },
+          "32": {
+            "cycles": 47038153,
+            "vs_modeled_16": 1.252312,
+            "vs_hbm32": 2.228734
+          },
+          "instant": {
+            "cycles": 46655305,
+            "vs_modeled_16": 1.262588,
+            "vs_hbm32": 2.247023
+          }
+        }
+      },
+      "hot_combined": {
+        "target_cycles": 47544613,
+        "scenarios": {
+          "2": {
+            "cycles": 35134135,
+            "vs_modeled_16": 1.676616,
+            "vs_hbm32": 2.983866
+          },
+          "4": {
+            "cycles": 23247982,
+            "vs_modeled_16": 2.53383,
+            "vs_hbm32": 4.509447
+          },
+          "8": {
+            "cycles": 17304905,
+            "vs_modeled_16": 3.404031,
+            "vs_hbm32": 6.058141
+          },
+          "16": {
+            "cycles": 14333367,
+            "vs_modeled_16": 4.109742,
+            "vs_hbm32": 7.314091
+          },
+          "32": {
+            "cycles": 12847598,
+            "vs_modeled_16": 4.585016,
+            "vs_hbm32": 8.159934
+          },
+          "instant": {
+            "cycles": 11361828,
+            "vs_modeled_16": 5.184592,
+            "vs_hbm32": 9.226996
+          }
+        }
+      },
+      "reuse_inputs": {
+        "target_cycles": 3096576,
+        "scenarios": {
+          "2": {
+            "cycles": 57358153,
+            "vs_modeled_16": 1.026993,
+            "vs_hbm32": 1.827736
+          },
+          "4": {
+            "cycles": 56584009,
+            "vs_modeled_16": 1.041044,
+            "vs_hbm32": 1.852742
+          },
+          "8": {
+            "cycles": 56196937,
+            "vs_modeled_16": 1.048214,
+            "vs_hbm32": 1.865503
+          },
+          "16": {
+            "cycles": 56003401,
+            "vs_modeled_16": 1.051837,
+            "vs_hbm32": 1.87195
+          },
+          "32": {
+            "cycles": 55906633,
+            "vs_modeled_16": 1.053657,
+            "vs_hbm32": 1.87519
+          },
+          "instant": {
+            "cycles": 55809865,
+            "vs_modeled_16": 1.055484,
+            "vs_hbm32": 1.878441
+          }
+        }
+      },
+      "maximum": {
+        "target_cycles": 911616,
+        "scenarios": {
+          "2": {
+            "cycles": 58450633,
+            "vs_modeled_16": 1.007798,
+            "vs_hbm32": 1.793574
+          },
+          "4": {
+            "cycles": 58222729,
+            "vs_modeled_16": 1.011743,
+            "vs_hbm32": 1.800595
+          },
+          "8": {
+            "cycles": 58108777,
+            "vs_modeled_16": 1.013727,
+            "vs_hbm32": 1.804126
+          },
+          "16": {
+            "cycles": 58051801,
+            "vs_modeled_16": 1.014722,
+            "vs_hbm32": 1.805897
+          },
+          "32": {
+            "cycles": 58023313,
+            "vs_modeled_16": 1.01522,
+            "vs_hbm32": 1.806783
+          },
+          "instant": {
+            "cycles": 57994825,
+            "vs_modeled_16": 1.015719,
+            "vs_hbm32": 1.807671
+          }
+        }
+      },
+      "attention": {
+        "target_cycles": 461328,
+        "scenarios": {
+          "2": {
+            "cycles": 58675777,
+            "vs_modeled_16": 1.003931,
+            "vs_hbm32": 1.786692
+          },
+          "4": {
+            "cycles": 58560445,
+            "vs_modeled_16": 1.005908,
+            "vs_hbm32": 1.790211
+          },
+          "8": {
+            "cycles": 58502779,
+            "vs_modeled_16": 1.0069,
+            "vs_hbm32": 1.791975
+          },
+          "16": {
+            "cycles": 58473946,
+            "vs_modeled_16": 1.007396,
+            "vs_hbm32": 1.792859
+          },
+          "32": {
+            "cycles": 58459530,
+            "vs_modeled_16": 1.007645,
+            "vs_hbm32": 1.793301
+          },
+          "instant": {
+            "cycles": 58445113,
+            "vs_modeled_16": 1.007893,
+            "vs_hbm32": 1.793744
+          }
+        }
+      },
+      "waits": {
+        "target_cycles": 26881368,
+        "scenarios": {
+          "2": {
+            "cycles": 45465757,
+            "vs_modeled_16": 1.295622,
+            "vs_hbm32": 2.305813
+          },
+          "4": {
+            "cycles": 38745415,
+            "vs_modeled_16": 1.520346,
+            "vs_hbm32": 2.705754
+          },
+          "8": {
+            "cycles": 35385244,
+            "vs_modeled_16": 1.664718,
+            "vs_hbm32": 2.962691
+          },
+          "16": {
+            "cycles": 33705159,
+            "vs_modeled_16": 1.747698,
+            "vs_hbm32": 3.110371
+          },
+          "32": {
+            "cycles": 32865116,
+            "vs_modeled_16": 1.79237,
+            "vs_hbm32": 3.189873
+          },
+          "instant": {
+            "cycles": 32025073,
+            "vs_modeled_16": 1.839385,
+            "vs_hbm32": 3.273546
+          }
+        }
+      },
+      "all_nonbank": {
+        "target_cycles": 51109961,
+        "scenarios": {
+          "2": {
+            "cycles": 33351461,
+            "vs_modeled_16": 1.766233,
+            "vs_hbm32": 3.143357
+          },
+          "4": {
+            "cycles": 20573971,
+            "vs_modeled_16": 2.863154,
+            "vs_hbm32": 5.095543
+          },
+          "8": {
+            "cycles": 14185226,
+            "vs_modeled_16": 4.152661,
+            "vs_hbm32": 7.390474
+          },
+          "16": {
+            "cycles": 10990853,
+            "vs_modeled_16": 5.359588,
+            "vs_hbm32": 9.538436
+          },
+          "32": {
+            "cycles": 9393667,
+            "vs_modeled_16": 6.270867,
+            "vs_hbm32": 11.160237
+          },
+          "instant": {
+            "cycles": 7796480,
+            "vs_modeled_16": 7.555517,
+            "vs_hbm32": 13.446523
+          }
+        }
+      }
+    }
+  }
+}

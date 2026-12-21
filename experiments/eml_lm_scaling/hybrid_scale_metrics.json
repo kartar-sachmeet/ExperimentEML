@@ -1,0 +1,549 @@
+{
+  "corpus_sha256": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+  "ordered_frames_sha256": {
+    "train": "63ec5abcc0753caf85d12e3179a5328ba4945153f19b173970dca6088753b1ce",
+    "val": "ccdf73a07498c8d12b58b4d7557a821bbb669160004fa15933d163d2dbffd701"
+  },
+  "context": 128,
+  "stream_seed": 73,
+  "seeds": [
+    7,
+    31,
+    59
+  ],
+  "batch": 4,
+  "budgets": [
+    16384,
+    65536
+  ],
+  "val_tokens_per_checkpoint": 4096,
+  "total_train_tokens": 1179648,
+  "total_validation_tokens": 147456,
+  "optimizer": "AdamW",
+  "optimizer_options": {
+    "lr": 0.0078125,
+    "betas": [
+      0.875,
+      0.96875
+    ],
+    "eps": 5.960464477539063e-08,
+    "weight_decay": 0.0009765625
+  },
+  "grad_clip": 1.0,
+  "torch_version": "2.15.0+cpu",
+  "device": "cpu",
+  "threads": 1,
+  "scales": [
+    {
+      "shape": {
+        "width": 64,
+        "hidden": 128,
+        "layers": 2,
+        "heads": 4
+      },
+      "parameters": 99456,
+      "rows": [
+        {
+          "arm": "eml",
+          "seed": 7,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.7284118810202926,
+          "val_nll_nats": 3.653343325048551,
+          "bits_per_byte": 5.270660297712341
+        },
+        {
+          "arm": "eml",
+          "seed": 7,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 6.662581471027806,
+          "val_nll_nats": 3.0573157154903705,
+          "bits_per_byte": 4.41077422116985
+        },
+        {
+          "arm": "hybrid",
+          "seed": 7,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.6135139054385945,
+          "val_nll_nats": 3.3182101811743356,
+          "bits_per_byte": 4.787165373007483
+        },
+        {
+          "arm": "hybrid",
+          "seed": 7,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 6.365213668788783,
+          "val_nll_nats": 2.765056698561697,
+          "bits_per_byte": 3.9891335867917697
+        },
+        {
+          "arm": "transformer",
+          "seed": 7,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 0.6192082338966429,
+          "val_nll_nats": 3.072829807688726,
+          "bits_per_byte": 4.433156325048312
+        },
+        {
+          "arm": "transformer",
+          "seed": 7,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 2.458719126530923,
+          "val_nll_nats": 2.633522104239899,
+          "bits_per_byte": 3.7993692798583703
+        },
+        {
+          "arm": "hybrid",
+          "seed": 31,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.473267814842984,
+          "val_nll_nats": 3.2902991286493886,
+          "bits_per_byte": 4.746898235943751
+        },
+        {
+          "arm": "hybrid",
+          "seed": 31,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 6.00004616600927,
+          "val_nll_nats": 2.7503398690902743,
+          "bits_per_byte": 3.9679016898957395
+        },
+        {
+          "arm": "transformer",
+          "seed": 31,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 0.7401100174756721,
+          "val_nll_nats": 3.005309923782914,
+          "bits_per_byte": 4.335745723375999
+        },
+        {
+          "arm": "transformer",
+          "seed": 31,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 2.7328385341679677,
+          "val_nll_nats": 2.660223035340425,
+          "bits_per_byte": 3.837890580744217
+        },
+        {
+          "arm": "eml",
+          "seed": 31,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.6199859612388536,
+          "val_nll_nats": 3.6412078089297615,
+          "bits_per_byte": 5.253152448789136
+        },
+        {
+          "arm": "eml",
+          "seed": 31,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 6.680598862003535,
+          "val_nll_nats": 3.0421595155281618,
+          "bits_per_byte": 4.388908446645651
+        },
+        {
+          "arm": "transformer",
+          "seed": 59,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 0.7501854182919487,
+          "val_nll_nats": 2.997363739660438,
+          "bits_per_byte": 4.324281802948511
+        },
+        {
+          "arm": "transformer",
+          "seed": 59,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 3.029355079983361,
+          "val_nll_nats": 2.666246384343631,
+          "bits_per_byte": 3.8465804364806853
+        },
+        {
+          "arm": "eml",
+          "seed": 59,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.934665953158401,
+          "val_nll_nats": 3.641982637203275,
+          "bits_per_byte": 5.254270289696874
+        },
+        {
+          "arm": "eml",
+          "seed": 59,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 7.00307932915166,
+          "val_nll_nats": 3.04554466499497,
+          "bits_per_byte": 4.393792184994083
+        },
+        {
+          "arm": "hybrid",
+          "seed": 59,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.6889067376032472,
+          "val_nll_nats": 3.27034098921558,
+          "bits_per_byte": 4.7181047271572245
+        },
+        {
+          "arm": "hybrid",
+          "seed": 59,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 7.59297493332997,
+          "val_nll_nats": 2.749250830011726,
+          "bits_per_byte": 3.966330538617784
+        }
+      ],
+      "summary": [
+        {
+          "D": 16384,
+          "means": {
+            "eml": {
+              "val_nll_nats": 3.6455112570605293,
+              "bits_per_byte": 5.259361012066117,
+              "train_seconds": 1.7610212651391823
+            },
+            "hybrid": {
+              "val_nll_nats": 3.2929500996797683,
+              "bits_per_byte": 4.750722778702819,
+              "train_seconds": 1.5918961526282753
+            },
+            "transformer": {
+              "val_nll_nats": 3.0251678237106927,
+              "bits_per_byte": 4.364394617124274,
+              "train_seconds": 0.7031678898880879
+            }
+          },
+          "paired_nll_nats": {
+            "hybrid_minus_eml": {
+              "mean": -0.35256115738076116,
+              "sample_sd": 0.018310262930293107,
+              "by_seed": [
+                -0.33513314387421556,
+                -0.3509086802803729,
+                -0.37164164798769495
+              ]
+            },
+            "hybrid_minus_transformer": {
+              "mean": 0.2677822759690754,
+              "sample_sd": 0.02030900523805627,
+              "by_seed": [
+                0.24538037348560948,
+                0.2849892048664744,
+                0.27297724955514235
+              ]
+            }
+          }
+        },
+        {
+          "D": 65536,
+          "means": {
+            "eml": {
+              "val_nll_nats": 3.048339965337834,
+              "bits_per_byte": 4.397824950936528,
+              "train_seconds": 6.782086554061
+            },
+            "hybrid": {
+              "val_nll_nats": 2.754882465887899,
+              "bits_per_byte": 3.974455271768431,
+              "train_seconds": 6.652744922709341
+            },
+            "transformer": {
+              "val_nll_nats": 2.6533305079746516,
+              "bits_per_byte": 3.827946765694424,
+              "train_seconds": 2.740304246894084
+            }
+          },
+          "paired_nll_nats": {
+            "hybrid_minus_eml": {
+              "mean": -0.293457499449935,
+              "sample_sd": 0.00246614295006922,
+              "by_seed": [
+                -0.2922590169286736,
+                -0.2918196464378875,
+                -0.2962938349832438
+              ]
+            },
+            "hybrid_minus_transformer": {
+              "mean": 0.1015519579132474,
+              "sample_sd": 0.026208116692388803,
+              "by_seed": [
+                0.13153459432179782,
+                0.09011683374984925,
+                0.08300444566809517
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "shape": {
+        "width": 96,
+        "hidden": 192,
+        "layers": 3,
+        "heads": 6
+      },
+      "parameters": 272608,
+      "rows": [
+        {
+          "arm": "eml",
+          "seed": 7,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 4.581706884899177,
+          "val_nll_nats": 3.5935416792600625,
+          "bits_per_byte": 5.18438475989629
+        },
+        {
+          "arm": "eml",
+          "seed": 7,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 16.460827881121077,
+          "val_nll_nats": 2.982942234309986,
+          "bits_per_byte": 4.303475968697262
+        },
+        {
+          "arm": "hybrid",
+          "seed": 7,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 3.704853442264721,
+          "val_nll_nats": 3.1263340647014557,
+          "bits_per_byte": 4.510346651307026
+        },
+        {
+          "arm": "hybrid",
+          "seed": 7,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 15.21523653762415,
+          "val_nll_nats": 2.7041446060482475,
+          "bits_per_byte": 3.9012560129924463
+        },
+        {
+          "arm": "transformer",
+          "seed": 7,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 2.421056110993959,
+          "val_nll_nats": 3.048624140032917,
+          "bits_per_byte": 4.39823492835987
+        },
+        {
+          "arm": "transformer",
+          "seed": 7,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 10.370088497060351,
+          "val_nll_nats": 2.745566880353738,
+          "bits_per_byte": 3.96101572271532
+        },
+        {
+          "arm": "hybrid",
+          "seed": 31,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 5.188570863450877,
+          "val_nll_nats": 3.1869756284130695,
+          "bits_per_byte": 4.597833934545523
+        },
+        {
+          "arm": "hybrid",
+          "seed": 31,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 18.794270069221966,
+          "val_nll_nats": 2.7093016492090904,
+          "bits_per_byte": 3.9086960535862447
+        },
+        {
+          "arm": "transformer",
+          "seed": 31,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 1.9820246517192572,
+          "val_nll_nats": 3.0909897379930054,
+          "bits_per_byte": 4.459355566441185
+        },
+        {
+          "arm": "transformer",
+          "seed": 31,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 7.868062235065736,
+          "val_nll_nats": 2.735284540141801,
+          "bits_per_byte": 3.9461814414828256
+        },
+        {
+          "arm": "eml",
+          "seed": 31,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 4.798086483730003,
+          "val_nll_nats": 3.597174397939395,
+          "bits_per_byte": 5.189625665119908
+        },
+        {
+          "arm": "eml",
+          "seed": 31,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 19.49817993666511,
+          "val_nll_nats": 2.9388852827184793,
+          "bits_per_byte": 4.239915223119509
+        },
+        {
+          "arm": "transformer",
+          "seed": 59,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 2.1378064590971917,
+          "val_nll_nats": 3.086231940181127,
+          "bits_per_byte": 4.452491515132436
+        },
+        {
+          "arm": "transformer",
+          "seed": 59,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 8.2311074975878,
+          "val_nll_nats": 2.6935168226525295,
+          "bits_per_byte": 3.885923362591802
+        },
+        {
+          "arm": "eml",
+          "seed": 59,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 5.2932057729922235,
+          "val_nll_nats": 3.616030680437171,
+          "bits_per_byte": 5.216829530369051
+        },
+        {
+          "arm": "eml",
+          "seed": 59,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 24.92905101715587,
+          "val_nll_nats": 2.9810780625964477,
+          "bits_per_byte": 4.300786537410774
+        },
+        {
+          "arm": "hybrid",
+          "seed": 59,
+          "D": 16384,
+          "steps": 32,
+          "train_seconds": 7.23630417289678,
+          "val_nll_nats": 3.1527299399601816,
+          "bits_per_byte": 4.548427849642714
+        },
+        {
+          "arm": "hybrid",
+          "seed": 59,
+          "D": 65536,
+          "steps": 128,
+          "train_seconds": 21.643357927678153,
+          "val_nll_nats": 2.6898783177041885,
+          "bits_per_byte": 3.8806741095465807
+        }
+      ],
+      "summary": [
+        {
+          "D": 16384,
+          "means": {
+            "eml": {
+              "val_nll_nats": 3.6022489192122094,
+              "bits_per_byte": 5.196946651795083,
+              "train_seconds": 4.890999713873801
+            },
+            "hybrid": {
+              "val_nll_nats": 3.1553465443582356,
+              "bits_per_byte": 4.552202811831754,
+              "train_seconds": 5.37657615953746
+            },
+            "transformer": {
+              "val_nll_nats": 3.0752819394023496,
+              "bits_per_byte": 4.436694003311164,
+              "train_seconds": 2.1802957406034693
+            }
+          },
+          "paired_nll_nats": {
+            "hybrid_minus_eml": {
+              "mean": -0.44690237485397394,
+              "sample_sd": 0.03184622268508831,
+              "by_seed": [
+                -0.4672076145586068,
+                -0.4101987695263256,
+                -0.4633007404769893
+              ]
+            },
+            "hybrid_minus_transformer": {
+              "mean": 0.08006460495588581,
+              "sample_sd": 0.014884297533163896,
+              "by_seed": [
+                0.07770992466853865,
+                0.09598589042006411,
+                0.06649799977905468
+              ]
+            }
+          }
+        },
+        {
+          "D": 65536,
+          "means": {
+            "eml": {
+              "val_nll_nats": 2.9676351932083045,
+              "bits_per_byte": 4.281392576409182,
+              "train_seconds": 20.296019611647353
+            },
+            "hybrid": {
+              "val_nll_nats": 2.7011081909871755,
+              "bits_per_byte": 3.8968753920417574,
+              "train_seconds": 18.550954844841424
+            },
+            "transformer": {
+              "val_nll_nats": 2.7247894143826894,
+              "bits_per_byte": 3.931040175596649,
+              "train_seconds": 8.823086076571295
+            }
+          },
+          "paired_nll_nats": {
+            "hybrid_minus_eml": {
+              "mean": -0.26652700222112885,
+              "sample_sd": 0.032589300284877845,
+              "by_seed": [
+                -0.2787976282617386,
+                -0.22958363350938882,
+                -0.2911997448922592
+              ]
+            },
+            "hybrid_minus_transformer": {
+              "mean": -0.023681223395514078,
+              "sample_sd": 0.018996751348517697,
+              "by_seed": [
+                -0.041422274305490614,
+                -0.025982890932710667,
+                -0.003638504948340948
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "initialization": "Native LogMuP and StandardTransformerLM. Hybrid replaces only the LogMuP readout with its trainable dense linearization at zero."
+}

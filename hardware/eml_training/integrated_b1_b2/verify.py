@@ -6,12 +6,12 @@ import torch
 import ref_trainer as ref
 
 
-def generate():
+def generate(root=ref.HERE):
     prog, initial, x, _ = ref.init_state()
     state = ref.train_bits()
-    address, offsets, _, descriptors = ref.layout()
-    mem = ref.image_words(dict(state, w0=[[ref.bits(w) for w in t] for t in initial]))
-    root = ref.HERE
+    _, _, _, descriptors = ref.layout()
+    mem = ref.initial_words(state)
+    root.mkdir(parents=True, exist_ok=True)
     (root / 'hbm_init.txt').write_text(''.join(f'{a:x} {w:x}\n' for a, w in sorted(mem.items())))
     (root / 'descriptors.txt').write_text(''.join(' '.join(f'{v:x}' for v in d)+'\n' for d in descriptors))
     tensor = lambda data: torch.tensor(data, dtype=torch.float64)
@@ -48,20 +48,7 @@ def generate():
         adam.step()
         losses.append(step['loss'])
         torch_losses.append(torch_loss.item())
-        updates = {}
-        def write(base, words):
-            for i, word in enumerate(words):
-                updates[base+4*i] = word
-        write(address['Y'], step['y'])
-        write(address['image1']+32*offsets['inp'], step['c0'])
-        write(address['image0_seed'], step['g1'])
-        write(address['S0x'], step['adj0'])
-        for t in range(2):
-            base = address[f'image{t}']+32*offsets['rec']
-            for p in range(ref.K):
-                old = [mem[base+16*p+4*i] for i in range(3)]
-                write(address[f'S{t}']+16*p, old+[step['grad'][t][p]])
-                write(base+16*p, [step[k][t][p] for k in ('w','m','v')]+[0])
+        updates = ref.step_updates(mem, step)
         lines.append(str(len(updates))+'\n'+''.join(f'{a:x} {w:x}\n' for a,w in sorted(updates.items())))
         mem.update(updates)
         weights = torch.stack([observed(t) for t in step['w']])
@@ -74,4 +61,8 @@ def generate():
 
 
 if __name__=='__main__':
-    generate()
+    import argparse
+    from pathlib import Path
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--out', type=Path, default=ref.HERE)
+    generate(parser.parse_args().out)

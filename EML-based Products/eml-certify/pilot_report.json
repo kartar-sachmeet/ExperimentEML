@@ -1,0 +1,223 @@
+{
+  "scope": "public real formulas only, no compiled guarantee or audit score",
+  "source": "torch 2.15.0+cpu/_refs/nn/functional/__init__.py",
+  "sha256": "cb14b16ba143568e7ecc3f07d6e1beb4d29a9ec460abc2f58be8711e86519084",
+  "python": "3.13.15",
+  "flint": "0.9.0",
+  "verifier": "1.1.0",
+  "precision_bits": 256,
+  "numeric": {
+    "gelu": {
+      "target": "gelu(x)",
+      "pieces": [
+        {
+          "domain": [
+            -6,
+            6
+          ],
+          "formula": "0.5*x*(1+tanh(sqrt(2/pi)*(x+0.044715*x**3)))",
+          "boxes": 600,
+          "max_abs_error": [
+            0.00047323513130936547,
+            0.00048026743625254883
+          ]
+        }
+      ],
+      "max_abs_error": [
+        0.00047323513130936547,
+        0.00048026743625254883
+      ],
+      "checks": [
+        {
+          "budget": "0.0005",
+          "verdict": "pass"
+        },
+        {
+          "budget": "0.00045",
+          "verdict": "fail",
+          "counterexample": {
+            "x": -2.87109375,
+            "target": [
+              -0.005872164640970251,
+              -0.00587216464097025
+            ],
+            "candidate": [
+              -0.005420595107152892,
+              -0.005420595107152891
+            ],
+            "abs_error": [
+              0.00045156953381735894,
+              0.000451569533817359
+            ]
+          }
+        },
+        {
+          "budget": "0.000475",
+          "verdict": "unresolved",
+          "reason": "upper bound exceeds budget without a verified point violation"
+        }
+      ]
+    },
+    "hardsigmoid": {
+      "target": "sigmoid(x)",
+      "pieces": [
+        {
+          "domain": [
+            -6,
+            -3
+          ],
+          "formula": "0",
+          "boxes": 256,
+          "max_abs_error": [
+            0.047161867034176644,
+            0.04742587363580242
+          ]
+        },
+        {
+          "domain": [
+            -3,
+            3
+          ],
+          "formula": "x/6+0.5",
+          "boxes": 256,
+          "max_abs_error": [
+            0.06917961529355961,
+            0.06924842764543057
+          ]
+        },
+        {
+          "domain": [
+            3,
+            6
+          ],
+          "formula": "1",
+          "boxes": 256,
+          "max_abs_error": [
+            0.047161867034176644,
+            0.047425875440239906
+          ]
+        }
+      ],
+      "max_abs_error": [
+        0.06917961529355961,
+        0.06924842764543057
+      ],
+      "checks": [
+        {
+          "budget": "0.05",
+          "verdict": "fail",
+          "counterexample": {
+            "x": -1.95703125,
+            "target": [
+              0.12378869371586462,
+              0.12378869371586464
+            ],
+            "candidate": [
+              0.173828125,
+              0.173828125
+            ],
+            "abs_error": [
+              0.05003943128413536,
+              0.05003943128413537
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "cpu": "x86_64",
+  "torch": "2.15.0+cpu",
+  "build": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+  "threads": 1,
+  "grid": "float32 linspace(-6,6,65537) CPU",
+  "sampled": {
+    "gelu": {
+      "x": 2.68817138671875,
+      "baseline": 2.6785147190093994,
+      "candidate": 2.678988218307495,
+      "sampled_max_abs_difference": 0.0004734992980957031
+    },
+    "hardsigmoid": {
+      "x": -1.31707763671875,
+      "baseline": 0.2113049030303955,
+      "candidate": 0.280487060546875,
+      "sampled_max_abs_difference": 0.06918215751647949
+    }
+  },
+  "timing_ns_per_batch": {
+    "gelu": {
+      "baseline": {
+        "raw": [
+          117365.9,
+          117895.9,
+          117600.96,
+          118689.8,
+          116826.82,
+          117628.66,
+          117147.72,
+          119567.24,
+          117833.14,
+          118634.54
+        ],
+        "median": 117730.9,
+        "minimum": 116826.82,
+        "maximum": 119567.24
+      },
+      "candidate": {
+        "raw": [
+          392018.62,
+          382275.9,
+          385307.9,
+          384761.92,
+          383293.08,
+          381473.22,
+          383314.4,
+          385436.94,
+          384307.46,
+          385370.92
+        ],
+        "median": 384534.69,
+        "minimum": 381473.22,
+        "maximum": 392018.62
+      }
+    },
+    "hardsigmoid": {
+      "baseline": {
+        "raw": [
+          87005.34,
+          86256.64,
+          85789.94,
+          85451.3,
+          85644.06,
+          86577.5,
+          85701.96,
+          85360.1,
+          85069.4,
+          85320.52
+        ],
+        "median": 85673.01000000001,
+        "minimum": 85069.4,
+        "maximum": 87005.34
+      },
+      "candidate": {
+        "raw": [
+          26314.16,
+          26975.18,
+          26228.48,
+          26150.6,
+          25894.64,
+          26020.28,
+          26064.06,
+          26336.68,
+          25761.36,
+          25736.12
+        ],
+        "median": 26107.33,
+        "minimum": 25736.12,
+        "maximum": 26975.18
+      }
+    }
+  },
+  "timing_method": "alternating order, 2 warmup + 10 measured rounds of 50 calls",
+  "exit": 1
+}

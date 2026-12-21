@@ -1,15 +1,97 @@
 # ExperimentEML — Verified EML-Based Tooling, Lean 4 Proofs, Zero-Multiplier Silicon & 100M EML-LM Scaling
 
+**New to the repo?** [Start here](START_HERE.md) for the architecture, current experiments and required checks.
+
+[Mining to formula search](docs/research/MINING_FEEDBACK.md) · Reuse shared expressions in the decoder and trace their source families.
+
+[Hardware feedback](docs/research/HARDWARE_FEEDBACK.md) · Pass a representative probe batch to compare both DAGs on CPU or Vulkan before mining.
+
+[Lean-checked compiler rewrites](docs/research/VERIFIED_REWRITES.md) · Enable `verified_rewrites=True` to optimize shared outputs before scheduling and mining.
+
+[Find existing tools](docs/TOOL_INVENTORY.md) · [Searchable source index](docs/TOOL_INDEX.tsv)
+
+[Feedback-loop audit](docs/FEEDBACK_AUDIT.md) · Trace outputs and their consumers with `python3 scripts/tool_index.py --feedback`.
+
+Search the live checkout with `python3 scripts/tool_index.py wavefront`. See [reviewed implementations, checks and evidence](docs/TOOL_ROUTES.tsv) and [search instructions](docs/TOOL_INVENTORY.md).
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24827580.svg)](https://doi.org/10.5281/zenodo.24827580)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Lean 4](https://img.shields.io/badge/Lean%204-4%2C382%2B%20decls%20%7C%200%20sorry-brightgreen)](lean/EML.lean)
+[![Lean 4](https://img.shields.io/badge/Lean%204-5%2C262%20decls%20%7C%20167%20modules%20%7C%200%20sorry-brightgreen)](lean/EML.lean)
 [![Zero-Multiplier RTL](https://img.shields.io/badge/Track%20B%20RTL-DSP48E2%3D0%20%7C%20116%2F116%20tests-brightgreen)](experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md)
 [![Trust Boundary](https://img.shields.io/badge/Epistemic%20Policy-TRUST__BOUNDARY.md-informational)](TRUST_BOUNDARY.md)
 [![Errata](https://img.shields.io/badge/Honest%20Corrections-ERRATA.md-orange)](ERRATA.md)
 
-**Evidence first, claims second.** `ExperimentEML` (Kartar AI Labs) is a verified mathematical tooling, formal-proof, zero-multiplier FPGA/ASIC hardware, and `EML-LM` scaling-law suite built around Odrzywołek's universal single operator `eml(a, b) = exp(a) - Log(b)`.
+**Evidence first, claims second.** `ExperimentEML` (Kartar AI Labs) is a verified mathematical tooling, formal-proof, zero-multiplier FPGA/ASIC hardware, and `EML-LM` scaling-law suite built around Odrzywołek's single operator `eml(a, b) = exp(a) - Log(b)`, which with the constant `1` generates the elementary functions in the paper's sense (multivalued-log monodromy arguments show that not every algebraic function is an EML term; see [Related work](#related-work)).
+
+**Commercial evaluation?** Start with [EML-based Products/START_HERE.md](EML-based%20Products/START_HERE.md), the [commercial portfolio review](EML-based%20Products/COMMERCIAL_PORTFOLIO.md), and the [CPU activation release pilot](EML-based%20Products/eml-certify/PILOT.md).
 
 ---
+
+## Try the native EML assistant
+
+Run `.venv/bin/python -m experiments.eml_lm_scaling.eml_chat hi` with the local 100M checkpoint. Omit `hi` for an interactive prompt. [See both models’ actual replies and the software and hardware results](docs/research/EML_CHAT.md).
+
+## R1 hardware & quantization · 20 December 2026
+
+**[Hardware handoff](docs/research/R1_HARDWARE_HANDOFF.md)** · Both [SKY130 1×1 layouts](docs/research/R1_CHIP.md) passed local schematic matching (LVS) and expanded flat and hierarchical geometry checks with zero violations (`4,457 µm²` Log8-only, `9,932 µm²` paired Log8 + INT8, `+25 ns` setup slack at 25 MHz). The paired Log8 + INT8 design is the lead candidate for a 16-term dot-product test chip. Official shuttle checks, multi-corner timing and fabrication remain ahead.
+
+The [repaired 256-row Nangate45 array study](docs/research/R1_ARRAY_ACTIVITY.md) (`0` unannotated pins, `0` electrical violations at 200 MHz) estimated **89.37 pJ/dot** for Log8 vs **96.58 pJ/dot** for INT8 (**7.47% lower**) and **152.53 pJ/dot** for our bounded BF16-input Q14 design (**41.41% lower**). On the smaller pin-driven paired SKY130 test chip, Log8 instead estimated **2.18% higher** energy than INT8 (`417.57 vs 408.67 pJ`). The workloads, parallelism, and controller overheads differ; all energy figures are single-corner gate-activity models.
+
+**[Log8 vs INT8 model quality on DeepSeek-R1-Distill-Qwen-1.5B](docs/research/R1_LOG_EXPANDED.md)** (64 documents / 8,192 tokens): with **quantized weights and projection inputs (`W+A`)**, `Log8+A` lowered loss by **0.0395 nats/token** versus pilot `INT8+A` (95% paired CI `[-0.0565, -0.0221]`, winning `45/64` documents) and **0.0358 nats/token** versus `Sym127+A` (`44/64` docs), while costing `+0.0140` nats/token versus FP32. With weights alone, INT8 led overall. On the 512-token exact PE integer check ([R1_Q14_MODEL.md](docs/research/R1_Q14_MODEL.md)), `Log8 Q14` stayed within `+0.00385` nats of FP32 (`90.23%` top-1 agreement). A 96-question forced-choice probe ([R1_REASONING.md](docs/research/R1_REASONING.md)) was inconclusive due to choice-position bias.
+
+**[Direct32](docs/research/R1_DIRECT32.md)** used all 32 HBM readers concurrently across 16 banks / 512 zero-DSP lanes (`30.71M` system / `32.28M` ATG simulated clocks for two decisions, bit-exact across all 56 layers and both full logits vectors) and met constrained 100 MHz core / 250 MHz HBM timing after routing (`+0.048/+0.001 ns`, 175/175 FIFO pointer bus-skew checks passed). **Board release remains on HOLD** pending [masked FIFO payload coverage](docs/research/r1_direct32/routed_fifo.md) (False Path 283 masks 71 channels; 340 negative paths in a uniform 2.222 ns stress test, 306 on ports 28–31), reset recovery, 130 split-enable RAM warnings, and clock-coverage signoff.
+
+## Earlier results · 16 December 2026
+
+**[R1 at fixed bandwidth](docs/research/R1_FIXED.md)** favors 64 lanes for the [first F2 integration](docs/research/R1_F2.md). Doubling to 128 saved 0.43% of simulated clocks on two decisions. Both variants preserved all layer and logit hashes with zero mapped DSPs. The [standalone 64-lane core](docs/research/R1_VIVADO.md) passed internal timing at 100 MHz. On [physical F2 hardware](docs/research/R1_CLOUD.md), the 50 MHz image returned both expected tokens in 11.371 s versus 52.28 ms on a 4090. All three board runs flagged a denied command (`0xaf`) despite correct arithmetic.
+
+**[Infinity Information Algebra](infinity_algebra/README.md)** studies which asymptotic details survive cancellation. The isolated prototype includes a [paper draft](infinity_algebra/RESEARCH_PAPER.md), [benchmark](infinity_algebra/BENCHMARK_RESULTS.md), [EML tree search](infinity_algebra/EML_CONTEXTS.md) and [interactive sphere](infinity_algebra/sphere.html).
+
+**[Parallel R1 simulation](docs/research/R1_PARALLEL.md)** completed two token decisions in 91.05 million cycles versus 173.86 million for the serial baseline. Shared attention and 128 projection lanes preserved all 56 layer outputs and both logit vectors. The 1.91× ratio assumes equal clocks and four times the available weight bandwidth. At fixed bandwidth, the estimated ratio is 1.15×.
+
+**[DeepSeek-R1-Distill-Qwen-1.5B on EML](docs/research/DEEPSEEK_R1.md)** preserved 1,113/1,113 greedy choices across three chats and six raw completions in the signed-log CPU comparison. Fixed-point execution matched all 12 short decisions. The [32-lane HBM and stream RTL replay](docs/research/R1_HBM.md) matched the integer reference on five prompt positions and one cached step under host control. The [autonomous RTL simulation](docs/research/R1_SYSTEM.md) now executes two decisions with a hardware scheduler, arithmetic and external KV interface. The [full-block software study](docs/research/R1_SOFTWARE.md) found dense training faster on CPU and Radeon. See also the [packed inference kernels](docs/research/R1_BENCHMARK.md).
+
+**[Earlier weight delivery and smaller EML lanes](docs/research/QWEN_FAST.md)** reduced simulated single-token projection cycles from 17,678,819 to 16,407,353 on the ideal Qwen replay. Both widths preserved logits exactly. The 32-lane bank used 11.15% fewer logic LUTs. Single-position stress tests with irregular memory responses regressed by up to 0.10% in aggregate, so shorter transfers remain opt-in.
+
+**[64 multiplier-free lanes](docs/research/QWEN_WIDE.md) cut simulated prefill projection cycles by 43.97%** against the four-position 32-lane bank on `2+3=`. Both queued designs reproduced the original logits exactly. The additional lanes work on two prompt positions together, so single-token decode remains unchanged. [Timing checks](docs/research/QWEN_WIDE_TIMING.md) cover logic depth. Physical speed and power remain open.
+
+**The multiplier-free bank now shares weights across four prompt positions.** In the four-token Qwen replay, [weight reuse](docs/research/QWEN_TILE.md) reduced prefill weight traffic by 68.48% and fixed-projection cycles by 5.83%. One-token decode still takes 17,678,819 bank cycles. [Matched timing and activity checks](docs/research/QWEN_TILE_TIMING.md) are ready for routing.
+
+**Activation reuse cut simulated Qwen decode cycles by 17.22%.** The 32-lane EML bank needed 17,678,819 cycles for one cached step. A 32-lane conventional MAC bank using the same weights and memory ports needed 17,689,508. Both chose the same two tokens. The host still handles operations outside fixed projections. Physical speed and energy efficiency remain open.
+
+[Activation reuse and conventional baseline](docs/research/QWEN_REUSE.md) · [HBM integration and stall tests](docs/research/QWEN_HBM.md) · [Offline weights](docs/research/QWEN_PREPACKED.md) · [Timing checks](docs/research/QWEN_HBM_TIMING.md)
+
+[Fixed-point Qwen and lane measurements](docs/research/QWEN_FIXED.md) · [Legacy array controls](docs/research/LANE_ARRAY.md) · [Toy DeepSeek routing and attention](docs/research/V41_DEEPSEEK_EML.md)
+
+[Read the ELI5 roadmap and lane evidence](docs/research/INFERENCE_ROADMAP.md) · [Resume from the handoff](HANDOFF.md)
+
+[Pretrained Qwen comparison](docs/research/QWEN_EQUIVALENCE.md) tests signed-log inference across all 24 layers and reports fixed-point range limits.
+
+[Matched Transformer training and hardware replay](docs/research/EQUIVALENCE.md) compares full model arithmetic and identifies a fixed-point saturation failure.
+
+[Attention math and circuit checks](docs/research/ATTENTION_PARITY.md) trace the 14.6% example and verify the corrected LogMuP variant.
+
+[Adaptive reasoning verdict](docs/research/ADAPTIVE_VERDICT.md) covers the predeclared test, natural-language failures, external Markdown memory and CPU scale runs.
+
+[Recurrent retrieval and EML readout](docs/research/RECURRENT_MEMORY.md) tests multi-byte keys, predicted stopping, five-step paths and full-width sinh output.
+
+[Combined memory and language experiment](docs/research/PARALLEL_MEMORY.md) tests variable offsets, competing digits and multi-step retrieval.
+
+[Integrated memory trial](docs/research/INTEGRATED_TRIAL.md) compares four-layer Transformer, EML and gated memory models on CPU and Radeon.
+
+[Teaching memory and reasoning](docs/research/TEACHING_TRANSFER.md) covers dataset licenses, measured byte budgets and transfer experiments on fresh formats and longer chains.
+
+[Selective context](docs/research/SELECTIVE_CONTEXT.md) tests retrieval up to one million bytes, conflicting updates and patch routing.
+
+[Learned memory reader](docs/research/MEMORY_READER.md) compares a trained byte lookup with simple parsers on corrections, misleading mentions and unfamiliar wording.
+
+[Joint local comparison](docs/research/JOINT_LOCAL.md) tests language and retrieval on the same checkpoints and includes an AMD GPU training comparison.
+
+[Five local experiments](docs/research/LOCAL_FIVE.md) compare language quality, retrieval, cached decoding and trainer memory traffic.
+
+[LM research and context audit](docs/research/LM_LEVERAGE.md) explains the retrieval failures, the evidence for testing a hybrid output layer and the proposed local experiments.
+
+[Updated benchmarks and limitations](docs/EML_BENCHMARKS.md) cover the Campaign IV pilot, measured GPU rendering times, panoramic vision and FPGA timing.
 
 ## v2.0.0 Highlights — Zero-Multiplier Training Silicon (Track B1+B2), 100M EML-LM Chinchilla Scaling Law (Track B3) & AWS F2 FPGA Architecture
 
@@ -17,10 +99,10 @@ All Track B silicon cores, FPGA scalability models, and `504`-checkpoint GPU sca
 
 | Track | Deliverable | Epistemic Grade | Key Verified Result |
 | :--- | :--- | :--- | :--- |
-| **Track B1** | On-Chip Backward EML Adjoint + Shift-Only AdamW + Fused-LSE RTL ([`hardware/eml_training/`](hardware/eml_training/)) | `VERIFIED_CXXRTL` + `YOSYS_XCUP` + `NEXTPNR_ECP5` | **`0` `*` operators, `DSP48E2 = 0`, `MULT18X18D = 0`**: Signed-LNS tape core (`CPI = 1.0039`, `70.42 MHz` routed on `ECP5-85F`, `5,120/5,120` bit-exact words, `7.92x` loss drop); Binary32 `24`-ctx Barrel-SIMD core (`103,168/103,168` bit-exact words, `22.11x` loss drop); **Fused-LSE 1-cycle/term lane** (`2,203` LUTs/lane -> `364` lanes/`VU47P`, **`42.46x` measured speedup** over atomic EML) |
-| **Track B2** | `460 GB/s` HBM2 AXI4 Burst Streamers + Integrated B1+B2 Multi-Tile Trainer ([`integrated_b1_b2/`](hardware/eml_training/integrated_b1_b2/)) | `VERIFIED_CXXRTL` + `YOSYS_XCUP` | **`DSP48E2 = 0`**: `8` OoO `ARID`s (`>= 99.98%` compute overlap, `0` `4 KB` AXI violations across `1,023,810` beats), `647` Laguna SLL wires/SLR boundary (`2.81%`), and **`16` full 2-tile HBM2-resident training steps (`262,144` words/step -> `0` mismatches, `16.65x` monotone loss drop)** |
-| **Track B3** | **`100M`-Parameter `EML-LM` Chinchilla Scaling Law** ([`experiments/eml_lm_scaling/`](experiments/eml_lm_scaling/)) | `EMPIRICAL_504_GPU_CKPTS` + `3_FAMILY_AUDIT` | **Campaign I (`252` ckpts)** proved `1.4e-7` median `ShiftAdamW` parity across `25K..100M` while exposing naive `Signed4` Gibbs delocalization (`100%` `Q/K` gradients `< eps_AdamW`). **Campaign II (`252` ckpts, `25K..100M`, `D <= 1.05M`)** introduced zero-multiplier hyperbolic `LogMuP_PureEML_LM`, proving 2D Chinchilla scaling: **`LogMuP_PureEML_LM`** $L(N,D)=1.480+1.956/N^{0.1853}+45.33/D^{0.3046}$ ($R^2=0.9766$, `100M` holdout RMSE `0.0376` nats); **`LogMuP_PureEML_LM_ShiftAdamW`** $L(N,D)=1.553+2.033/N^{0.1890}+59.20/D^{0.3322}$ ($R^2=0.9814$, `100M` holdout RMSE `0.0306` nats); **Shift-AdamW equivalence** $\Delta\alpha=+0.00371$, 95% CI $[-0.0195,+0.0349]$ (`within_margin=true`, wins `47/84` pairs). *(Honest caveat: tuned midrange dense Transformers still score `~0.18-0.21` nats lower at `1.6M-6.4M`; see [r3_claude_independent_b3_audit.json](experiments/eml_lm_scaling/debate/r3_claude_independent_b3_audit.json).)* |
-| **AWS F2 FPGA & Silicon Frontier** | `champion_v2` `45`-bit/`URAM288` AWS F2 RTL & `7nm` ASIC Model ([`hardware/eml_fpga/`](hardware/eml_fpga/)) | `YOSYS_XCUP` + `ANALYTICAL_HARDWARE_MODEL` | **33+ bit 3D RTX / Physics / Syzygies**: `15x-19x` faster & `~6x` cheaper/hr on AWS F2 FPGA vs RTX 4090 (`fp64` cliff). **100M LLM Training**: `364`-lane Fused Mode-2 cuts `VU47P` time `33.9x` over atomic EML (`1.33h` vs `45.0h`); **`7nm` `16,384`-lane Fused-EML ASIC** projects **`17.37s`, `1,604 J` (`4.9x` < GPU), `$0.00217` (`3.6x` < GPU)** |
+| **Track B1** | On-Chip Backward EML Adjoint + Shift-Only AdamW + Fused-LSE RTL ([`hardware/eml_training/`](hardware/eml_training/)) | `VERIFIED_CXXRTL` + `YOSYS_XCUP` + `NEXTPNR_ECP5` | **`0` `*` operators, `DSP48E2 = 0`, `MULT18X18D = 0`**: Signed-LNS tape core (`CPI = 1.0039`, `70.42 MHz` routed on `ECP5-85F`, `5,120/5,120` bit-exact words, `7.92x` loss drop); Binary32 `24`-ctx Barrel-SIMD core (`103,168/103,168` bit-exact words, `22.11x` loss drop); **Fused-LSE 1-cycle/term lane** (`2,203` LUTs/lane -> projected `364` lanes/`VU47P`, **`42.46x` simulated cycle ratio** against an atomic EML proxy) |
+| **Track B2** | `460 GB/s` HBM2 AXI4 Burst Streamers + Integrated B1+B2 Multi-Tile Trainer ([`integrated_b1_b2/`](hardware/eml_training/integrated_b1_b2/)) | `VERIFIED_CXXRTL` + `YOSYS_XCUP` | **`DSP48E2 = 0`**: `8` OoO `ARID`s (`>= 99.98%` compute overlap, `0` `4 KB` AXI violations across `1,023,810` beats), `647` Laguna SLL wires/SLR boundary (`2.81%`), and **`16` full 2-tile HBM2-resident scalar-chain steps (`262,144` words/step -> `0` mismatches, `16.65x` monotone loss drop)** *(Vivado VU47P `Fmax = 114.97 MHz`, separate from full Transformer training)* |
+| **Track B3** | **`100M`-Parameter `EML-LM` Chinchilla Scaling Law** ([`experiments/eml_lm_scaling/`](experiments/eml_lm_scaling/)) | `EMPIRICAL_504_GPU_CKPTS` + `3_FAMILY_AUDIT` | **Campaign I (`252` ckpts)** proved `1.4e-7` median `ShiftAdamW` parity across `25K..100M` while exposing naive `Signed4` Gibbs delocalization (`100%` `Q/K` gradients `< eps_AdamW`). **Campaign II (`252` ckpts, `25K..100M`, `D <= 1.05M`)** introduced zero-multiplier hyperbolic `LogMuP_PureEML_LM`, establishing 2D Chinchilla scaling: **`LogMuP_PureEML_LM`** $L(N,D)=1.480+1.956/N^{0.1853}+45.33/D^{0.3046}$ ($R^2=0.9766$, `100M` holdout RMSE `0.0376` nats); **`LogMuP_PureEML_LM_ShiftAdamW`** $L(N,D)=1.553+2.033/N^{0.1890}+59.20/D^{0.3322}$ ($R^2=0.9814$, `100M` holdout RMSE `0.0306` nats); **Shift-AdamW equivalence** $\Delta\alpha=+0.00371$, 95% CI $[-0.0195,+0.0349]$ (`within_margin=true`, wins `47/84` pairs). *(Honest caveat: tuned midrange dense Transformers still score `~0.18-0.21` nats lower at `1.6M-6.4M`; see [r3_claude_independent_b3_audit.json](experiments/eml_lm_scaling/debate/r3_claude_independent_b3_audit.json) and [Campaign IV pilot](docs/EML_BENCHMARKS.md).)* |
+| **AWS F2 FPGA & Silicon Frontier** | `champion_v2` `45`-bit/`URAM288` AWS F2 RTL & `7nm` ASIC Model ([`hardware/eml_fpga/`](hardware/eml_fpga/)) | `YOSYS_XCUP` + `ANALYTICAL_HARDWARE_MODEL` | **3D rendering** — [RTX 4090 measurements](docs/EML_BENCHMARKS.md) show an 8.21× speedup within the EML renderer from changing precision. F2 throughput and costs remain projections. **100M LM training projections** — `364`-lane Fused Mode-2 cuts `VU47P` time `33.9x` over atomic EML (`1.33h` vs `45.0h`); **`7nm` `16,384`-lane Fused-EML ASIC** projects **`17.37s`, `1,604 J` (`4.9x` < GPU), `$0.00217` (`3.6x` < GPU)** (analytical fixed-workload model, not equal-quality measured silicon) |
 | **Continuous `eml-core-rs` & RunPod Campaign** | Multiplier-Free Continuous Transformers, JEPA Robot MPC & 3D RTX ([`RUNPOD_10USD_CAMPAIGN_REPORT.md`](experiments/RUNPOD_10USD_CAMPAIGN_REPORT.md)) | `EMPIRICAL_GPU` + `PROVED_LEAN4` (`ContinuousModels.lean`) | Native multiplier-free `EML-LM`, stochastic JEPA robot MPC, `256x256` 32-Gaussian RTX ray-tracer, `Q8.20` LNS stress tests, and Gate-0 positive-cone & GR syzygy audits |
 
 ### Verify Track B Silicon, FPGA & Scaling Suites Locally
@@ -39,32 +121,36 @@ All Track B silicon cores, FPGA scalability models, and `504`-checkpoint GPU sca
 
 # 3. All 12 EML-Based Products End-to-End
 .venv/bin/python "EML-based Products/verify_all_products.py"
+
+# 4. Compiled Lean 4 Axiom Audit across all 167 modules
+(cd lean && lake build EML && lake env lean --run scripts/AxiomAudit.lean)
 ```
 
 ---
 
 ### What Is Formally Proved vs. Certified vs. Empirically Tested
-- **Lean 4.19.0 (`PROVED_LEAN4`, `4,382+` declarations across `134+` modules, `0 sorry`, `0` custom axioms, all imported by [`lean/EML.lean`](lean/EML.lean)):**
-  - Includes [`EML.TreeN`](lean/EML/TreeN.lean), [`EML.DiscoveredMathRun`](lean/EML/DiscoveredMathRun.lean), [`EML.GRQuantumIdentities`](lean/EML/GRQuantumIdentities.lean), [`EML.GRKerrSpacetime`](lean/EML/GRKerrSpacetime.lean), [`EML.GRToroidalBounce`](lean/EML/GRToroidalBounce.lean), [`EML.GRWaveBKLSpacetime`](lean/EML/GRWaveBKLSpacetime.lean), [`EML.ContinuousModels`](lean/EML/ContinuousModels.lean), and `18` safety-foundry theorems in [`EML-based Products/eml-safety-foundry/`](EML-based%20Products/eml-safety-foundry/), alongside machine-generated EML rewrite identities (`Laws`, `LawsI`, `Laws7`) and structured proofs (`EML.BilinearKernels`, `EML.BilinearFrontier`, `EML.HeldKarp43`, `EML.DalesZelazko`, `EML.HardyLittlewood`, `EML.RHDomainCheck`, `EML.RHLagariasBounds`, `EML.MonotoneIntervals`, `EML.Compact`, `EML.Operators`, `EML.Programs`, `EML.ForAll`).
-  - Among the 12 real-world packages below, **`eml-fast-bilinear`**, **`eml-safety-foundry`**, and **`eml-fhe-zk-accelerator`** carry direct Lean 4 proofs (`sorry = 0`); the remaining packages are verified via 256-bit Arb interval arithmetic, Stim/PyMatching, SPICE MNA, C99 (`-Werror`), and Verilog/CXXRTL simulation as labeled below.
-- **Prior Work & Attribution:** Many algebraic and numerical schemes synthesized or compiled here recover or build on classical literature: **Strassen (1969)**, **Winograd / Toom–Cook**, **Laderman (1976)**, **Hopcroft–Kerr (1971)**, **Howell–Lafon**, **Kauers–Moosbauer (2022)** flip-graph rank search, **Omelyan–Mryglod–Folk (2002)** / **Yoshida (1990)** / **Suzuki (1990)** symplectic splittings, **Tomita–Svore / Gidney** rotated surface-code scheduling, **Yang et al. (2022)** `muP`, and **Hoffmann et al. (2022)** Chinchilla scaling. Every claim carries an explicit epistemic grade in [`TRUST_BOUNDARY.md`](TRUST_BOUNDARY.md), and bugs caught during development are logged in [`ERRATA.md`](ERRATA.md).
+- **Lean 4.19.0 (`PROVED_LEAN4`, `5,262` user-facing declarations — `4,793` theorems and `469` definitions; `5,657` gated declarations, `14,522` total — across all `167` modules imported by [`lean/EML.lean`](lean/EML.lean)):**
+  - The count and axiom check are derived directly from the compiled build by [`lean/scripts/AxiomAudit.lean`](lean/scripts/AxiomAudit.lean) (also enforced in CI), which verifies **zero violations**: no dependency on `sorryAx`, `native_decide` (`Lean.ofReduceBool`), or any axiom beyond `{propext, Classical.choice, Quot.sound}`, and zero modules missing from the `EML` aggregate. Compiler-generated auxiliaries and private declarations are excluded from the user-facing count (making `5,262` a lower bound on total declarations). Earlier text-scan/release figures (`3,864`, `4,077`, `4,297`, `4,382+`) are superseded.
+  - About **72%** of user-facing declarations (`3,788` theorems) are machine-generated EML algebraic rewrite identities (`Laws`, `LawSchemas`, `LawsI`, `LawsISchemas`, `Laws7`, `Laws7Schemas`, `CrackedLaws`, `ProposedLaws`, `OvernightLaws`, `RunPod2HLaws`, `BigDagLaws`); the remaining `~1,474` comprise structured/hand-written proofs and definitions including [`EML.TreeN`](lean/EML/TreeN.lean), [`EML.DiscoveredMathRun`](lean/EML/DiscoveredMathRun.lean), [`EML.GRQuantumIdentities`](lean/EML/GRQuantumIdentities.lean), [`EML.GRKerrSpacetime`](lean/EML/GRKerrSpacetime.lean), [`EML.GRToroidalBounce`](lean/EML/GRToroidalBounce.lean), [`EML.GRWaveBKLSpacetime`](lean/EML/GRWaveBKLSpacetime.lean), [`EML.ContinuousModels`](lean/EML/ContinuousModels.lean), [`EML.BilinearKernels`](lean/EML/BilinearKernels.lean), [`EML.BilinearFrontier`](lean/EML/BilinearFrontier.lean), [`EML.HeldKarp43`](lean/EML/HeldKarp43.lean), [`EML.DalesZelazko`](lean/EML/DalesZelazko.lean), [`EML.HardyLittlewood`](lean/EML/HardyLittlewood.lean), [`EML.RHDomainCheck`](lean/EML/RHDomainCheck.lean), [`EML.RHLagariasBounds`](lean/EML/RHLagariasBounds.lean), [`EML.RHPrimeBlocks`](lean/EML/RHPrimeBlocks.lean), [`EML.RHBlockFamilies`](lean/EML/RHBlockFamilies.lean), [`EML.RHTwoAdic`](lean/EML/RHTwoAdic.lean), [`EML.MonotoneIntervals`](lean/EML/MonotoneIntervals.lean), [`EML.Compact`](lean/EML/Compact.lean), [`EML.Operators`](lean/EML/Operators.lean), [`EML.Programs`](lean/EML/Programs.lean), and [`EML.ForAll`](lean/EML/ForAll.lean), alongside `18` standalone safety-foundry theorems in [`EML-based Products/eml-safety-foundry/`](EML-based%20Products/eml-safety-foundry/).
+  - Among the 12 real-world packages below, **`eml-fast-bilinear`** (11 denominator-cleared algebraic identities proved over any `CommRing R` in `EML.BilinearKernels` using only `[propext, Quot.sound]`; `cmat2_21mult` and `quat_8mult` C99/Verilog/R1CS checked), **`eml-safety-foundry`** (18 Lean theorems), and **`eml-fhe-zk-accelerator`** (bilinear identities) carry direct Lean 4 proofs (`sorry = 0`); the remaining packages are verified via 256-bit Arb interval arithmetic, Stim/PyMatching, SPICE MNA, C99 (`-Werror`), and Verilog/CXXRTL simulation as labeled below.
+- **Prior Work & Attribution:** Many algebraic and numerical schemes synthesized or compiled here recover or build on classical literature: **Strassen (1969)**, **Winograd / Toom–Cook**, **Laderman (1976)**, **Hopcroft–Kerr (1971)**, **Howell–Lafon**, **Makarov (1986)**, **Rosowski (2019)**, **Kauers–Moosbauer (2022)** flip-graph rank search, **Omelyan–Mryglod–Folk (2002)** / **Blanes–Moan (2002)** / **Yoshida (1990)** / **Suzuki (1990)** symplectic splittings, **Tomita–Svore / Gidney** rotated surface-code scheduling, **Montanaro–Jozsa–Mitchison (2015)** / **Ambainis (2013)** exact quantum query complexity, **Yang et al. (2022)** `muP`, and **Hoffmann et al. (2022)** Chinchilla scaling (see [Related work](#related-work) and [`docs/references.bib`](docs/references.bib)). Every claim carries an explicit epistemic grade in [`TRUST_BOUNDARY.md`](TRUST_BOUNDARY.md), and bugs caught during development are logged in [`ERRATA.md`](ERRATA.md) and [`EXPERIMENT_EML_KILLTEST_REPORT.md`](EXPERIMENT_EML_KILLTEST_REPORT.md).
 
 ## Ready-to-Use Real-World Packages ([`EML-based Products/`](EML-based%20Products/README.md))
 
 | # | Package | What It Solves | Epistemic Grade | Key Verified Result |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **[`eml-integrators`](EML-based%20Products/eml-integrators/README.md)** | Drop-in symplectic, MLIP autodiff-HVP (`FG-4A`), stiff HMC & quantum Trotter integrators (ASE / Qiskit / PennyLane) | `CERTIFIED_ARB_256B` + `EMPIRICAL_BENCHMARK` | `EML-5S`: **8.84x** lower 8q TFIM error & **3.22x** lower 6q Heisenberg error than Suzuki-4; `EML-RKN-4S`: **1.35x** vs PEFRL; `EML-O6-9S`: **2.04x** vs Yoshida-6 |
-| **2** | **[`eml-fast-bilinear`](EML-based%20Products/eml-fast-bilinear/README.md)** | **13** depth-1 fast bilinear kernels for **FPGA/ASIC Verilog**, **ZK-SNARK/R1CS (Circom/Arkworks)**, & **FHE/MPC** | **`PROVED_LEAN4`** (`EML.BilinearKernels`) + C99/Verilog/R1CS | **164k** C99 + **1,640** Icarus Verilog checks; **BN254 R1CS** `335->197` (**-41.19%**); Yosys Xilinx `Cl(3,0)` `256->96` DSP48E1, `Sym_4` `64->44`, `3x3@3x3` `27->23` |
-| **3** | **[`eml-certify`](EML-based%20Products/eml-certify/README.md)** | Production CLI, CI gate, IEEE-754 `bf16`/`fp16` ULP certifier & minimax `exp` synthesizer (C99 & Triton) | `CERTIFIED_ARB_256B` + `EXHAUSTIVE_BF16/FP16` | Certifies **8** ML/DSP/QSVT kernels (`tanh_gelu <= 4.80e-4`), catches `E-001`/hidden poles/Lean `sorry`, emits C99 & `@triton.jit` |
-| **4** | **[`eml-qec-scheduler`](EML-based%20Products/eml-qec-scheduler/README.md)** | Dropout-aware rotated surface code Stim distance verifier & `stim` + `pymatching` QEC benchmark | `STIM_EXACT_GRAPHLIKE_DISTANCE` + `STIM_MC` | `d=7` (`97` active qubits on `105q` Willow grid): Stim exact `d_stag=7` vs `d_naive=4` (`d_eff=3` under central `q24` dropout) |
-| **5** | **[`eml-quantum-circuits`](EML-based%20Products/eml-quantum-circuits/README.md)** | Executable OpenQASM 3.0 Willow-routed circuits & 256-bit Arb exact query speedups (`n=3..6`) | `CERTIFIED_ARB_256B` | **23** Arb-certified exact speedups (`11/11` `n=3`, `6/6` `n=4`, `3` `n=5`, `3` `n=6` `2.0x`); Bell **11 CZ**, 64q QSVT **199 CZ** (`CosSim=0.99897`) |
-| **6** | **[`eml-quant`](EML-based%20Products/eml-quant/)** | Rust high-speed engine (`eml-core-rs`), Arb-certified Black-Scholes/Greeks C99 (`6.27M` opts/s), Heston/HMC & purged-DSR | `CERTIFIED_ARB_256B` + `SYNTHETIC_MARKET_BENCHMARK` | `Phi`/`exp`/`log` Arb-certified (`fp64 <= 2.91e-11`); `EML-5S` beats Verlet `7,000x` on Heston splitting (`9/9` pytest) |
+| **1** | **[`eml-integrators`](EML-based%20Products/eml-integrators/README.md)** | Drop-in symplectic, MLIP autodiff-HVP (`FG-4A`), stiff HMC & quantum Trotter integrators (ASE / Qiskit / PennyLane) | `CERTIFIED_ARB_256B` (order residuals) + `EMPIRICAL_BENCHMARK` | `EML-5S` (5-stage): **8.84×** lower 8q TFIM error & **3.22×** lower 6q Heisenberg error than 5-stage Suzuki-4 (`EML-4S` is 4-stage, ~1.02× Suzuki-4 on TFIM); `EML-RKN-4S`: **1.35×** vs PEFRL; `EML-O6-9S`: **2.04×** vs Yoshida-6. *(Comparator caveat: equal-cost benchmarks vs Omelyan–Mryglod–Folk 2002, Blanes–Moan 2002, and Morales et al. 2025 remain pending.)* |
+| **2** | **[`eml-fast-bilinear`](EML-based%20Products/eml-fast-bilinear/README.md)** | **13** depth-1 fast bilinear kernels for **FPGA/ASIC Verilog**, **ZK-SNARK/R1CS (Circom/Arkworks)**, & **FHE/MPC** | **`PROVED_LEAN4`** (11 kernels in `EML.BilinearKernels`) + C99/Verilog/R1CS | **164k** C99 + **1,640** Icarus Verilog + full-width signed RTL wraparound checks (`test_rtl_widths.py`); **BN254 R1CS** `335→197` (**-41.19%**); Yosys Xilinx (pre-width-fix RTL) `Cl(3,0)` `256→96` DSP48E1, `Sym_4` `64→44`, `3×3@3×3` `27→23`. *(Note: Lean proves 11 denominator-cleared identities over `CommRing R`; symmetric-input counts are not comparable to general non-commutative Laderman/Strassen.)* |
+| **3** | **[`eml-certify`](EML-based%20Products/eml-certify/README.md)** | Production CLI, CI gate, IEEE-754 `bf16`/`fp16` ULP certifier & minimax `exp` synthesizer (C99 & Triton) | `CERTIFIED_ARB_256B` + `EXHAUSTIVE_BF16/FP16` | Certifies **8** ML/DSP/QSVT kernels (`tanh_gelu <= 4.80e-4`), catches `E-001`/hidden poles/Lean `sorry`, emits C99 & `@triton.jit`. *(Phase 0 historical Triton study stopped under Rule 2 `INSUFFICIENT_EVIDENCE`; see [PILOT.md](EML-based%20Products/eml-certify/PILOT.md).)* |
+| **4** | **[`eml-qec-scheduler`](EML-based%20Products/eml-qec-scheduler/README.md)** | Dropout-aware rotated surface code Stim distance verifier & `stim` + `pymatching` QEC benchmark | `STIM_EXACT_GRAPHLIKE_DISTANCE` + `STIM_MC` (not Lean-proved) | `d=7` (`97` active qubits on `105q` Willow grid): Stim exact `d_stag=7` vs `d_naive=4` (`d_eff=3` under central `q24` dropout) |
+| **5** | **[`eml-quantum-circuits`](EML-based%20Products/eml-quantum-circuits/README.md)** | Executable OpenQASM 3.0 Willow-routed circuits & 256-bit Arb exact query speedups (`n=3..6`) | `CERTIFIED_ARB_256B` (not Lean-proved) | **23** Arb-certified exact speedups (`11/11` `n=3`, `6/6` `n=4`, `3` `n=5`, `3` `n=6` `2.0×`); Bell **11 CZ**, 64q QSVT **199 CZ** (`CosSim=0.99897`). *(Prior work: `n=3` exact algorithms and `n≤4` SDP census appear in Montanaro–Jozsa–Mitchison 2015; contribution here is Arb certification and QASM compilation.)* |
+| **6** | **[`eml-quant`](EML-based%20Products/eml-quant/)** | Rust high-speed engine (`eml-core-rs`), Arb-certified Black-Scholes/Greeks C99 (`6.27M` fp32 / `5.94M` fp64 opts/s), Heston/HMC & purged-DSR | `CERTIFIED_ARB_256B` + `SYNTHETIC_MARKET_BENCHMARK` | `Phi`/`exp`/`log` Arb-certified (`fp64 <= 2.91e-11`); `EML-5S` beats Verlet `7,000×` on Heston splitting (`9/9` pytest; no live trading edge claimed) |
 | **7** | **[`eml-syzygy-sensor`](EML-based%20Products/eml-syzygy-sensor/)** | Calibration-free nuisance-canceling sensor front-end (MRI `R2`, NDT `beta`, GW Kerr Ringdown) + ANSI C99 header | `CERTIFIED_ARB_256B` + `SIMULATED_FORWARD_MODEL` | Exact nullspace + SVD syzygy miner (`dS/dnu = 0`), `0 ulp` across **150k** C99 frames (`14-119 ns/frame`, `18/18` pytest) |
-| **8** | **[`eml-safety-foundry`](EML-based%20Products/eml-safety-foundry/)** | Rung-5 proof-carrying safety foundry for Radiation Oncology `BED`, Tokamak `VDE`, and Spacecraft powered descent | **`PROVED_LEAN4`** (`18` thms) + `CERTIFIED_ARB_256B` + C99 | Arb Gate-0 scanner catches hidden `x=3/8` pole missed by 10k float probes; **18** zero-`sorry` Lean theorems bound to C99 (`44/44` pytest) |
-| **9** | **[`eml-fhe-zk-accelerator`](EML-based%20Products/eml-fhe-zk-accelerator/)** | Ring-LWE CKKS/BFV encrypted ECG/genomic inference & exact BN254 R1CS prover using Lean-proved bilinear EML kernels | **`PROVED_LEAN4`** + `EXACT_BN254_R1CS` + `RING_LWE_CKKS` | Cuts CKKS `ct_mul` `155->88` (**-43.23%**, `1.64x` speedup) & BN254 R1CS `156->89` (**-42.95%**, `21/21` pytest) |
-| **10** | **[`eml-matter-phototherapy`](EML-based%20Products/eml-matter-phototherapy/)** | Vulkan `fp64` Fusion-alloy Frenkel-defect phase designer & Inverse Photodynamic Cancer Therapy (`PDT`) optimizer | `CERTIFIED_ARB_256B` + `MEAN_FIELD_RATE_THEORY` | **3,072** Vulkan `fp64` trajectories (`2.27e-13` parity) + joint 2D Arb-certified PDT windows (`1,289->784` shared gates, `19/19` pytest) |
-| **11** | **[`eml-translinear-analog`](EML-based%20Products/eml-translinear-analog/)** | SPICE `.cir` subcircuit compiler & nonlinear Ebers-Moll/EKV MNA solver + analog-vs-digital kill-test | `ANALYTICAL_DEVICE_MNA_SIMULATION` + `CERTIFIED_ARB_256B` | Proves Gate-0 positive-current silicon law & `V_OS/V_T` `<= 7.0` ENOB cap, isolating analog to shallow pre-ADC front-ends (`23/23` pytest) |
-| **12** | **[`eml-debate-ensemble`](EML-based%20Products/eml-debate-ensemble/)** | Multi-agent adversarial counterargument ledger, Rung-5 falsification-weighted veto scorer & multi-substrate chip router | `CERTIFIED_ARB_256B` oracle + `BOUNDED_FINITE_CHECK` | Defeats 5-agent correlated pole hallucination (`8.5e5 -> 2.22e-16`), cuts stiff-law error `177x`, adjudicates 6-agent chip debates (`23/23` pytest) |
+| **8** | **[`eml-safety-foundry`](EML-based%20Products/eml-safety-foundry/)** | Rung-5 proof-carrying safety foundry for Radiation Oncology `BED`, Tokamak `VDE`, and Spacecraft powered descent | **`PROVED_LEAN4`** (`18` thms) + `CERTIFIED_ARB_256B` + C99 | Arb Gate-0 scanner catches hidden `x=3/8` pole missed by 10k float probes; **18** zero-`sorry` Lean theorems bound to C99 (`44/44` pytest; no clinical/deployment safety claim) |
+| **9** | **[`eml-fhe-zk-accelerator`](EML-based%20Products/eml-fhe-zk-accelerator/)** | Ring-LWE CKKS/BFV encrypted ECG/genomic inference & exact BN254 R1CS prover using Lean-proved bilinear EML kernels | **`PROVED_LEAN4`** + `EXACT_BN254_R1CS` + `RING_LWE_CKKS` | Cuts CKKS `ct_mul` `155→88` (**-43.23%**, `1.64×` speedup vs equal-depth `naive_pow2`) & BN254 R1CS `156→89` (**-42.95%**, `21/21` pytest) |
+| **10** | **[`eml-matter-phototherapy`](EML-based%20Products/eml-matter-phototherapy/)** | Vulkan `fp64` Fusion-alloy Frenkel-defect phase designer & Inverse Photodynamic Cancer Therapy (`PDT`) optimizer | `CERTIFIED_ARB_256B` + `MEAN_FIELD_RATE_THEORY` | **3,072** Vulkan `fp64` trajectories (`2.27e-13` parity) + joint 2D Arb-certified PDT windows (`1,289→784` shared gates, `19/19` pytest; exploratory reduced models) |
+| **11** | **[`eml-translinear-analog`](EML-based%20Products/eml-translinear-analog/)** | SPICE `.cir` subcircuit compiler & nonlinear Ebers-Moll/EKV MNA solver + analog-vs-digital kill-test | `ANALYTICAL_DEVICE_MNA_SIMULATION` + `CERTIFIED_ARB_256B` | Proves Gate-0 positive-current silicon law & `V_OS/V_T` `<= 7.0` ENOB cap; direct 1-cell/gate lost 4/4 to digital, isolating analog to shallow pre-ADC front-ends (`23/23` pytest) |
+| **12** | **[`eml-debate-ensemble`](EML-based%20Products/eml-debate-ensemble/)** | Multi-agent adversarial counterargument ledger, Rung-5 falsification-weighted veto scorer & multi-substrate chip router | `CERTIFIED_ARB_256B` oracle + `BOUNDED_FINITE_CHECK` | Defeats 5-agent correlated pole hallucination (`8.5e5 → 2.22e-16`), cuts stiff-law error `177×`, adjudicates 6-agent chip debates (`23/23` pytest) |
 
 See [`EML-based Products/MULTI_AGENT_DEBATE_AND_CHIP_ARCHITECTURE.md`](EML-based%20Products/MULTI_AGENT_DEBATE_AND_CHIP_ARCHITECTURE.md) for the full 6-agent cross-verification audit and chip architecture synthesis.
 
@@ -114,9 +200,10 @@ the side of the branch cut can change a result by `2πi`.
 | [Operators](#operators) | Added the non-commutative layer: apply (substitution), d/dx, multiplication by x. `[X, P] = i`, the Weyl relation and the harmonic oscillator (n ≤ 7) hold on EML states; qubit gates are substitutions, and CHSH reaches 2√2 with non-commuting observables, 2 with commuting ones. Lean proves the tree derivative rule and `[X, P] = i`. | [Run](experiments/quantum_operators_summary.json) · [Lean](lean/EML/Operators.lean) |
 | [Apply on sums, RH, Γ, integrals](#apply) | One EML step map plus log₂ n apply nodes replaces a flat circuit: Ramanujan's 30-term π in 572 (was 3,335), the Lagarias/RH quantity at n = 64 in 480 (was 93,970), Γ at 1,024 steps in 80, Simpson with 128 panels in 473 (flat 22,235). Values unchanged. | [Run](experiments/apply_compression_summary.json) |
 | [Apply programs in Lean; RH as a program](#programs-lean) | Programs (a step substitution, init, readout) have a Lean semantics: the flat tree equals the iterated step, and composing by squaring builds the same tree. A fixed-size program computes Lagarias's `L_n` exactly for every n ≥ 1, and Lean proves "every `L_n` ≥ 0" ⇔ Lagarias's criterion (Lagarias's own equivalence with RH is not formalized). | [Lean](lean/EML/Programs.lean) |
-| [Where "for all" lives](#forall) | The identity judgement is the universal quantifier. Lean proves a Π₁ sentence (∀ integers, P ≠ 0) is one identity `exp(log G(x)) = G(x)` over the reals; with Davis–Matiyasevich–Robinson this makes RH one EML identity. False Π₁ identities pass all 1,000 random probes and fail only at integer points. | [Lean](lean/EML/ForAll.lean) · [Run](experiments/forall_identity_summary.json) |
+| [Where "for all" lives](#forall) | The identity judgement is the universal quantifier. Lean proves a Π₁ sentence (∀ integers, P ≠ 0) is one identity `exp(log G(x)) = G(x)` over the reals; combined with the Davis–Matiyasevich–Robinson encoding of RH as a Π₁ sentence (not formalized here), RH would be one EML identity. False Π₁ identities pass all 1,000 random probes and fail only at integer points. | [Lean](lean/EML/ForAll.lean) · [Run](experiments/forall_identity_summary.json) |
 | [v1.6.0 · Rust/Vulkan GPU Core, 3-Layer Math IR, 4D GR Spacetimes & Script of Emergence](docs/FULL_RUN_DISCOVERY_AND_EMERGENCE.md) | Pure-Rust `DagArenaN` + zero-crate Vulkan/CUDA `fp64`/`int64` GPU engine; 3-layer Math IR + 4 Anti-Circle rules + blind `32/32` MITM decoder; noncommutative $M_2(\mathbb{C})$ law transfer (`35` Lean thms); 4-track 4D General Relativity formal suite (`129` Lean thms across charged/bounce horizons, rotating Kerr Chern–Pontryagin $K^2+P^2=144s^4/\Sigma^6$ & rotating throat syzygies, toroidal Painlevé–Gullstrand white-hole exit & cyclic rays, and 4-coord Brinkmann pp-wave VSI + Kasner $t^4K=-16p_1p_2p_3$ / BKL); Materials, Radiation & 5-Rung Script of Emergence (`35.28%` shared gate savings + 1,024-trajectory Vulkan Rung-4 $\to$ Rung-5 phase diagram). | [Report](docs/FULL_RUN_DISCOVERY_AND_EMERGENCE.md) · [Core Flowcharts](docs/CORE_TREE_AND_GODEL_CARDS.md) |
-| [v2.0.0 · Zero-Multiplier Training Silicon (B1+B2), 100M EML-LM Chinchilla Scaling Law (B3), AWS F2 FPGA & 12 Products](experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md) | Track B1 backward EML adjoint + Shift-Only AdamW + `42.46x` Fused-LSE RTL (`DSP48E2=0`, `MULT18X18D=0`); Track B2 `460 GB/s` HBM2 AXI4 streamers + 16-step integrated B1+B2 trainer (`0` mismatches); Track B3 `504`-checkpoint `25K..100M` GPU scaling law proving `LogMuP_PureEML_LM` 2D Chinchilla scaling ($R^2=0.981$, `100M` holdout RMSE `0.031` nats) and hardware `ShiftAdamW` exponent equivalence ($\Delta\alpha=+0.00371$); AWS F2 `champion_v2` FPGA shell (`15x-19x` faster on `33+` bit physics/RTX); 6 new real-world EML products (`12` total) cross-audited across `Claude + Codex + Gemini Neon`. | [Track B Proof](experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md) · [FPGA Report](hardware/eml_fpga/FINAL_FPGA_DEBATE_AND_SCALABILITY_REPORT.md) · [6-Agent Chip Debate](EML-based%20Products/MULTI_AGENT_DEBATE_AND_CHIP_ARCHITECTURE.md) |
+| [v2.0.0 · Zero-Multiplier Training Silicon (B1+B2), 100M EML-LM Chinchilla Scaling Law (B3), AWS F2 FPGA & 12 Products](experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md) | Track B1 backward EML adjoint + Shift-Only AdamW + `42.46x` Fused-LSE RTL (`DSP48E2=0`, `MULT18X18D=0`); Track B2 `460 GB/s` HBM2 AXI4 streamers + 16-step integrated B1+B2 trainer (`0` mismatches); Track B3 `504`-checkpoint `25K..100M` GPU scaling law proving `LogMuP_PureEML_LM` 2D Chinchilla scaling ($R^2=0.981$, `100M` holdout RMSE `0.031` nats) and hardware `ShiftAdamW` exponent equivalence ($\Delta\alpha=+0.00371$); AWS F2 `champion_v2` FPGA shell (projected speedups on high-precision physics and rendering workloads); 6 new real-world EML products (`12` total) cross-audited across `Claude + Codex + Gemini Neon`. | [Track B Proof](experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md) · [FPGA Report](hardware/eml_fpga/FINAL_FPGA_DEBATE_AND_SCALABILITY_REPORT.md) · [6-Agent Chip Debate](EML-based%20Products/MULTI_AGENT_DEBATE_AND_CHIP_ARCHITECTURE.md) |
+| [v2.1.0 · R1 SKY130 Silicon, Nangate45 Activity, Direct32, Log8 W+A & Complete Lean Audit](docs/research/R1_HARDWARE_HANDOFF.md) | Both SKY130 1×1 dot-product layouts passed local LVS and flat/hierarchical DRC (`0/0`); Nangate45 256-row array estimates `7.47%` lower energy/dot for Log8 vs INT8 (`41.41%` vs BF16-Q14) while paired SKY130 reverses (`+2.18%`); DeepSeek-R1 8,192-token study shows `Log8+A` beats `INT8+A` by `0.0395` nats/token; Direct32 meets constrained 100 MHz routing (`HOLD` on FIFO payload/CDC/RAM signoff); all `167` Lean 4 modules imported into `lean/EML.lean` (`5,262` user-facing decls, `0` violations via compiled `AxiomAudit.lean`); verified compiler rewrites, hardware feedback, mining feedback, and commercial workflow added. | [Hardware Handoff](docs/research/R1_HARDWARE_HANDOFF.md) · [Log8 Quality](docs/research/R1_LOG_EXPANDED.md) · [Commercial Portfolio](EML-based%20Products/COMMERCIAL_PORTFOLIO.md) |
 
 **How to read the numbers.** Depth counts the longest path. Internal-node count
 charges each EML operation in a written tree. A DAG gate count charges a repeated
@@ -154,14 +241,14 @@ Beyond the initial EML symbolic regression experiments (1–9 below), this repos
 
 | Track / Module | Key Result | Trust / Epistemic Grade | Artifact / Link |
 | :--- | :--- | :--- | :--- |
-| **Epistemic Governance** | 3,864 Lean 4 declarations across 117 modules (all imported by `lean/EML.lean`, incl. `EML.BilinearKernels`, `EML.F16`, `EML.Khovanskii`, `EML.Laws7`, `EML.Laws7Schemas`; `sorry=0`, custom axioms `=0`; ~82% machine-generated rewrite rules, ~700+ hand-written/structured proofs) | `PROVED_LEAN4` / Automated | [TRUST_BOUNDARY.md](TRUST_BOUNDARY.md) · [ERRATA.md](ERRATA.md) · [eml/ledger.py](eml/ledger.py) |
+| **Epistemic Governance** | 5,262 user-facing Lean 4 declarations (`4,793` theorems + `469` definitions; `5,657` gated) across all `167` modules, build-derived by [`lean/scripts/AxiomAudit.lean`](lean/scripts/AxiomAudit.lean) (earlier 3,864 / 4,077 / 4,297 / 4,382+ figures superseded; 100% imported by `lean/EML.lean`; `0` axiom violations, `sorry=0`, custom axioms `=0`; ~72% machine-generated rewrite rules) | `PROVED_LEAN4` / Automated | [TRUST_BOUNDARY.md](TRUST_BOUNDARY.md) · [ERRATA.md](ERRATA.md) · [eml/ledger.py](eml/ledger.py) · [AxiomAudit.lean](lean/scripts/AxiomAudit.lean) |
 | **Discovery & Research Notes** | Complete audit of `exp11`–`exp20` (Four High-Demand Bets) & Monogate comparative study | Synthesis + Citations | [RESEARCH_AND_DISCOVERY_NOTES.md](RESEARCH_AND_DISCOVERY_NOTES.md) |
 | **Exp 15–18 & 21 (Quantum & Math)** | 25 ODE/PSLQ/Lie/Bilinear laws, Shor $N=15$, `23` Arb-256b exact quantum speedups across $n=3$ (`11/11`, $1.5\times$), $n=4$ (`6/6`, up to $2.0\times$, $Q_E=2<D=4$), $n=5$ (`3`, $1.667\times$), and $n=6$ (`3`, $2.0\times$, $Q_E=3<D=6$); `0` remaining float-only `C6` classes | `CERTIFIED_ARB_256B` | [exp17_new_math_summary.json](experiments/exp17_new_math_summary.json) · [exp18_unnamed_quantum_summary.json](experiments/exp18_unnamed_quantum_summary.json) |
-| **Exp 19 & 21 (Four High-Demand Bets)** | Bet 1 (`EML-4S` Cardano-closed, `EML-5S/6S` + 9-stage Order-6 `EML-O6-9S` $2.56\times$ vs Yoshida-6 at Arb $2.33\times 10^{-70}$), Bet 2 (`11/11` bilinear records incl. `Sym_3` $27\to 18$ beating Laderman 23, `Sym_4` $64\to 44$ beating Strassen 49, `3x3@3x3` $27\to 23$, `Cl(3,0)` $64\to 21$, `DualQuat` $64\to 24$, `F(3,3)` $9\to 5$), Bet 3 (105q Willow surface code + DEM MC $\Lambda_{3\to 5}=4.25\times$ vs $1.06\times$ at $p=0.002$), Bet 4 (Bell SWAP Kernel `-87.5%` CNOTs + 64q E2E QSVT Attention on Willow `CosSim=0.99897`, 199 CZ) | `CERTIFIED_ARB_256B` / `VERIFIED_EXACT_CLIFFORD` | [exp21_next_plays_summary.json](experiments/exp21_next_plays_summary.json) · [exp19_all_bets_summary.json](experiments/exp19_all_bets_summary.json) · [exp19_gpu_all_bets_summary.json](experiments/exp19_gpu_all_bets_summary.json) |
+| **Exp 19 & 21 (Four High-Demand Bets)** | Bet 1 (`EML-4S` Cardano-closed, `EML-5S/6S` + 9-stage Order-6 `EML-O6-9S` $2.56\times$ vs Yoshida-6 at Arb $2.33\times 10^{-70}$), Bet 2 (11 certified bilinear kernels incl. `Sym_3` $27\to 18$, `Sym_4` $64\to 44$ (symmetric inputs over a commutative ring, so not comparable with Laderman's 23 or Strassen's 49 for general non-commutative products), `3x3@3x3` $27\to 23$, `Cl(3,0)` $64\to 21$, `DualQuat` $64\to 24$, `F(3,3)` $9\to 5$), Bet 3 (105q Willow surface code + DEM MC $\Lambda_{3\to 5}=4.25\times$ vs $1.06\times$ at $p=0.002$), Bet 4 (Bell SWAP Kernel `-87.5%` CNOTs + 64q E2E QSVT Attention on Willow `CosSim=0.99897`, 199 CZ) | `CERTIFIED_ARB_256B` / `VERIFIED_EXACT_CLIFFORD` | [exp21_next_plays_summary.json](experiments/exp21_next_plays_summary.json) · [exp19_all_bets_summary.json](experiments/exp19_all_bets_summary.json) · [exp19_gpu_all_bets_summary.json](experiments/exp19_gpu_all_bets_summary.json) |
 | **Exp 20–21 (Monogate Inspirations & RTL)** | Khovanskii multi-point certificates (`6/6` + `EML.Khovanskii`), `F16` circuit compression (up to `-79.2%` gates + `EML.F16`), 11 C99 & Verilog-2001 RTL modules + cycle-accurate `tb_all_kernels.v` (`140,000` C99 checks via `gcc -O2 -std=c99` + live Icarus Verilog 13.0 simulation `1,400` RTL checks) | `PROVED_LEAN4` / `CERTIFIED_ARB_256B` | [exp20_monogate_inspirations.py](experiments/exp20_monogate_inspirations.py) · [generated_hw/](generated_hw/) |
 | **Exp 22–24 (3D Liquid Argon MD, FG-4A, r-RESPA & MLIP Autodiff)** | C99 (`-O3 -march=native`) & PyTorch MLIP NVE benchmarks preserving liquid RDF $g(r)$ (smooth $C^4$ LJ, $N=108$). On the exp23 step-size grid, `EML-4S` **ties** Omelyan PEFRL (2,120 / 2,800 / 3,680 forces at `rel_rms_dE <= 1e-4 / 1e-5 / 1e-6`); `EML-5S` uses **17% / 5% fewer** forces at `1e-4 / 1e-5` and **9% more** at `1e-6`. The earlier "`EML-4S` saves 21.9% forces / 22.1% wall-clock vs PEFRL at `1e-5`" came from exp22's coarser step grid (2,500 vs 3,200) and is withdrawn ([ERRATA E-006](ERRATA.md)). The large savings come from published methods: Chin (1997) `FG-4A` saves **42.8% full forces (plus 800 force-gradient passes) / 36.3% wall-clock** at `1e-5` & **42.4% / 35.1%** at `1e-6`; Tuckerman-Berne-Martyna `r-RESPA-M4` saves **71.2% full forces (plus 2,440 short-range passes) / 43.1% wall-clock** at `1e-4`. On a PyTorch MLIP (`N=32`), autodiff-HVP `FG-4A` edges PEFRL in wall-clock at `1e-5` (1.40 vs 1.44 s) and `EML-5S` edges it at `1e-6` (2.68 vs 3.04 s, both 1,000 forces) | `EMPIRICAL_BENCHMARK` (C99 & PyTorch) | [exp22_liquid_argon_md.py](experiments/exp22_liquid_argon_md.py) · [exp23_argon_fg_respa.py](experiments/exp23_argon_fg_respa.py) · [exp24_mlip_fg_and_respa_fg.py](experiments/exp24_mlip_fg_and_respa_fg.py) · [Pareto Plot](docs/liquid_argon_pareto.png) |
-| **Exp 25–29 (Five-Frontier Discovery Sweep, +54 Lean 4 Theorems)** | `Cl(3,1)` **256→49** (-80.86%), `Cl(1,3)` **256→56** (-78.13%), `Sym_5` **125→59** / 533 adds, `3×3` 23 mults / 84 adds; **`EML-FG6`** 6th-order force-gradient (Arb `1.29e-76`) + 215-digit PSLQ closure; single-operator universality & quotient obstruction (26 Lean theorems); **`Ambainis NE^2`** `n=9` **`2.25×`** strict super-2× speedup (Arb `1.36e-74`); unconditional Pfaffian/Khovanskii circuit lower bounds + GCT Koszul flattening ($\underline{W}(\mathrm{perm}_3)\ge 14$, $W_{\mathbb{Q}}\le 16$; `perm_3` 7 mults, `perm_4` 20 mults, `det_3` 8 mults, `det_4` 24 mults) | **`PROVED_LEAN4`** (`3,907` decls, `sorry=0`) / `CERTIFIED_ARB_256B` | [exp25](experiments/exp25_bilinear_frontier_summary.json) · [exp26](experiments/exp26_integrator_frontier_summary.json) · [exp27](experiments/exp27_single_operator_frontier_summary.json) · [exp28](experiments/exp28_super2x_quantum_speedups_summary.json) · [exp29](experiments/exp29_complexity_bounds_summary.json) |
-| **Exp 30–32 (Open Conjecture Challenges, +170 Lean 4 Theorems)** | **4/3 Held–Karp sTSP** (86 Lean theorems: $\mathrm{HK}(G_k)=3k+3, \mathrm{OPT}(G_k)=4k+2 \uparrow 4/3$, `xGk_all_metrics_4_3`, `sep4/5` exact integral, Boyd–Carr prism tight `10/9`, 2,954-graph rational search); **Dales–Żelazko / Grigorchuk $\ell^1(\mathcal{G},\omega)$** (58 Lean theorems: kills all subexponential radial weights, proves exponential $\omega_c=e^{c\|g\|}$ survives all finite-codim tests, pinpoints infinite-codim spectrum frontier); **Hardy–Littlewood 1 & 2** (26 Lean theorems: Hensley–Richards incompatibility proof, verified $H_{447}$ $447>446=\pi(3159)$, Arb $\mathfrak{S}(H_{447})\approx 7.13\times 10^{339}$ to `5.52e-75`, 624.95M-pair C sieve) | **`PROVED_LEAN4`** (`4,077` decls, `sorry=0`) / `CERTIFIED_ARB_256B` | [exp30](experiments/exp30_tsp_held_karp_43_summary.json) · [exp31](experiments/exp31_dales_zelazko_summary.json) · [exp32](experiments/exp32_hardy_littlewood_summary.json) |
+| **Exp 25–29 (Five-Frontier Discovery Sweep, +54 Lean 4 Theorems)** | `Cl(3,1)` **256→49** (-80.86%), `Cl(1,3)` **256→56** (-78.13%), `Sym_5` **125→59** / 533 adds, `3×3` 23 mults / 84 adds; **`EML-FG6`** 6th-order force-gradient (Arb bound `1.29e-76` on the order-condition residuals at the stored coefficients); 215-digit PSLQ searches for `EML-5S`, `EML-6S` and `EML-O6-9S` (for nine of the ten `EML-O6-9S` weights no relation through degree 12 was found; their algebraic degree 39 comes from a separate exact computation); single-operator universality & quotient obstruction (26 Lean theorems); **`Ambainis NE^2`** `n=9` **`2.25×`** speedup (Ambainis 2013's own example, re-certified in Arb `1.36e-74`; 2.25× is a lower bound on the separation); Pfaffian/Khovanskii circuit lower bounds (conditional: the Lean theorem takes the zero bound `hKhov` as a premise) + GCT Koszul flattening ($\underline{W}(\mathrm{perm}_3)\ge 14$ from a finite-field rank computation, $W_{\mathbb{Q}}\le 16$; `perm_3` 7 mults, `perm_4` 20 mults, `det_3` 8 mults, `det_4` 24 mults) | **`PROVED_LEAN4`** (`3,907` decls at that release, `sorry=0`) / `CERTIFIED_ARB_256B` | [exp25](experiments/exp25_bilinear_frontier_summary.json) · [exp26](experiments/exp26_integrator_frontier_summary.json) · [exp27](experiments/exp27_single_operator_frontier_summary.json) · [exp28](experiments/exp28_super2x_quantum_speedups_summary.json) · [exp29](experiments/exp29_complexity_bounds_summary.json) |
+| **Exp 30–32 (Open Conjecture Challenges, +170 Lean 4 Theorems)** | **4/3 Held–Karp sTSP** (a classical integrality-gap family — Williamson 1990, Goemans 1995, Boyd–Carr 2011 — formalized here; 86 Lean theorems: $\mathrm{HK}(G_k)=3k+3$, $\mathrm{OPT}(G_k)=4k+2$, ratio $\to 4/3$, `xGk_all_metrics_4_3`, `sep4/5` exact integral, Boyd–Carr prism tight `10/9`, 2,954-graph float-LP screen with exact rational certification of each size's best); **Dales–Żelazko / Grigorchuk $\ell^1(\mathcal{G},\omega)$** (58 Lean theorems: kills all subexponential radial weights; that exponential $\omega_c=e^{c\|g\|}$ survives the finite-codimension tests is graded analytic obstruction/reduction, and the Lean result covers the augmentation ideal); **Hardy–Littlewood 1 & 2** (26 Lean theorems: Hensley–Richards incompatibility proof, verified a 447-element admissible tuple $H_{447}$ with $447>446=\pi(3159)$ — found by the repo's own seeded search; tuples with these parameters were first given by Engelsma 2005 — Arb $\mathfrak{S}(H_{447})\approx 7.13\times 10^{339}$ with relative radius `5.52e-75`, 624.95M-pair C sieve) | **`PROVED_LEAN4`** (current build-derived count: `5,262` across `167` modules) / `CERTIFIED_ARB_256B` | [exp30](experiments/exp30_tsp_held_karp_43_summary.json) · [exp31](experiments/exp31_dales_zelazko_summary.json) · [exp32](experiments/exp32_hardy_littlewood_summary.json) |
 
 Live interactive dashboard & REST API (`GET /api/ledger`, `POST /api/verify_inspirations`): `python -m eml.atlas_server` · License: [MIT](LICENSE) · Cite: [CITATION.cff](CITATION.cff).
 
@@ -308,7 +395,8 @@ from enumerated libraries. For a full binary tree, total nodes `K = 2n + 1`
 when `n` counts internal operations. The search uses three engines:
 
 - `eml/constlib.py`: every constant tree (leaf `1` only) through 17 internals,
-  deduplicated by value (31.5M values). Gives exact minimal sizes for constants.
+  deduplicated by value (31.5M values). Gives minimal sizes for constants under
+  its value-dedup and precision limits (a search result, not a Lean proof).
 - `eml/funclib.py`: every single-variable function through 10 internals,
   deduplicated by its signature at wide probes (22.5M classes). Together with
   meet-in-the-middle and a leaf step, this is exhaustive through 12 internals
@@ -333,25 +421,34 @@ python experiments/exp7_constants.py --mitm                      # constants, ~2
 python -m eml.certify_compact                                    # Lean certificates
 ```
 
-**Headline: `x+1` needs exactly 13 internal nodes (K = 27).** No tree with at
-most 12 internals matches `x+1` at the wide probes, and the 13-internal global
-construction is proved in Lean (`EML.Compact.x_plus_one`).
+**Headline: `x+1` has a Lean-proved 13-internal construction (K = 27), and the
+search found no smaller tree under its recorded limits.** The 13-internal
+global construction is proved in Lean (`EML.Compact.x_plus_one`, for `x ≠ 0`).
+The exclusion of ≤ 12 internals is numerical, not a theorem: `funclib` prunes
+trees whose intermediates reach modulus 10¹⁰, overflow `exp` or take a tiny
+`Log` argument at a probe; it keeps one representative per 36-bit
+relative-grid signature; and meet-in-the-middle inspects a capped number of
+matches (the `x+1` row recorded 10 probe coincidences, 0 verified, 0 window
+overflows). The figure is also specific to complex-global correctness with
+principal `Log` and no ±∞. Odrzywołek's Table 4 lists `x+1` at K = 19
+(9 internals) under the paper's conventions, which matches the real-line
+figure below.
 
-| target | best exact (internals / K) | grade | Lean theorem | lower bound |
+| target | best exact (internals / K) | grade | Lean theorem | lower bound (search grade, see above) |
 |---|---|---|---|---|
-| x − 1 | 5 / 11 | global | (Exp 4) | **5 (exact)** |
-| x + 1 | 13 / 27 | global | `x_plus_one` | **13 (exact)** |
+| x − 1 | 5 / 11 | global | (Exp 4) | **5 (search)** |
+| x + 1 | 13 / 27 | global | `x_plus_one` | **13 (search)** |
 | −x | 16 / 33 | global | `neg_x_global` | ≥ 13 |
-| 1/x | 8 / 17 | global | `reciprocal_x` | **8 (exact)** |
-| x² | 8 / 17 | global | `square_x` | **8 (exact)** |
-| exp(−x) | 9 / 19 | global | `exp_neg_x` | **9 (exact)** |
-| x − 2 | 10 / 21 | global | `x_minus_two_ten` | **10 (exact)** |
+| 1/x | 8 / 17 | global | `reciprocal_x` | **8 (search)** |
+| x² | 8 / 17 | global | `square_x` | **8 (search)** |
+| exp(−x) | 9 / 19 | global | `exp_neg_x` | **9 (search)** |
+| x − 2 | 10 / 21 | global | `x_minus_two_ten` | **10 (search)** |
 | x + 2 | 18 / 37 | global | `x_plus_two` | ≥ 13 |
 | 2x | 17 / 35 | global | `two_x` | ≥ 13 |
 | x/2 | 17 / 35 | global | `half_x` | ≥ 13 |
 | x³ | 12 / 25 | global | `x_cubed_twelve` | 12 ‡ (≥ 11 strictly) |
-| eˣ + 1 | 10 / 21 | global | `exp_x_plus_one` | **10 (exact)** |
-| −ln x | 7 / 15 | principal | (`negLogTree`) | **7 (exact)** |
+| eˣ + 1 | 10 / 21 | global | `exp_x_plus_one` | **10 (search)** |
+| −ln x | 7 / 15 | principal | (`negLogTree`) | **7 (search)** |
 | ln x | 23 / 47 | principal | `ln_x` | ≥ 3 † |
 | ln(x + 1) | 36 / 73 | principal | `ln_x_plus_one` | ≥ 13 |
 | xˣ | 32 / 65 | principal | `x_pow_x` | ≥ 12 † |
@@ -367,11 +464,15 @@ construction is proved in Lean (`EML.Compact.x_plus_one`).
 
 ‡ One tolerance window exceeded 5M rows and was truncated, so a smaller tree cannot be fully excluded.
 
-On the real line the picture changes. `x+y` takes 9 internals (K = 19,
-`add_xy_real`), `x+1` takes 9, and `−x` takes 8 (K = 17, the paper's figure).
+On the real line the picture changes. The smallest recorded constructions are
+`x+y` in 9 internals (K = 19, `add_xy_real`, for `y ≠ e`), `x+1` in 9, and `−x`
+in 8 (K = 17, for `x ≠ e`). Odrzywołek's Table 4 lists `−x` at
+K = 15 (7 internals); an earlier version of this README misquoted 17 as the
+paper's figure, and the difference is not yet reconciled.
 The recorded complex-global constructions use 37, 13 and 16 respectively. Only the 13-operation result here has a matching search lower bound.
 
-Exact minimal constants, by exhaustive enumeration through 17 internals plus
+Minimal constants (search grade: exhaustive under value-dedup and precision
+limits, not Lean-proved lower bounds), by exhaustive enumeration through 17 internals plus
 meet-in-the-middle through 19, each re-checked at 50 digits:
 
 | constant | minimal internals |
@@ -399,6 +500,13 @@ meet-in-the-middle through 19, each re-checked at 50 digits:
 | -i | ≥ 20, Lean 29 |
 | pi | ≥ 20, Lean 48 |
 | i*pi | ≥ 20, found 23 |
+
+Odrzywołek's Table 4 reports timed-out searches at K > 55 for `i`, K > 53 for
+`π` and K > 47 for `√2`, i.e. at least 28, 27 and 24 internals. Those are
+stronger than the ≥ 20 here (they would give `i ∈ [28, 33]`) but come from
+float search, which Gate 0 showed can take the wrong branch on the negative
+real axis that the `i` and `π` trees pass through. They have not been
+re-checked with the branch-exact evaluator.
 
 `i`, `−i` and `π` come from `w = L(−1) = −πi` (11 internals) and the 8-internal
 division gadget: `−i = exp(w/2)` (29, `neg_i_twenty_nine`), `i = exp(w/(−2))`
@@ -611,6 +719,23 @@ statuses; the Lean module belongs to the `{1, x, y}` run.
 - The 29 Wilkie candidates are not derivable from smaller rules within the
   10× budget, which saturated. That is evidence, not a non-derivability
   proof. Each one is listed with its failed attempt.
+- **At n ≤ 7 the budget did bind** (`experiments/exp8_laws_n7_xy_summary.json`):
+  3,137,844 trees, 75,955 surviving identities, basis 1,475 (802 with
+  schemas), 411 rules Lean-proved as stated and 1,064 conjectures; 782 exp-lifted
+  forms are proved, 737 of them for rules not proved as stated. Of 3,269 saturations, 3,107 stopped
+  on the wall-clock limit, 160 saturated and 2 hit the iteration cap. The
+  n = 7 basis therefore depends on machine speed; read it as an upper bound
+  on what a larger budget would keep, not as evidence about a finite basis.
+  Of the 373 Wilkie candidates through n ≤ 7, 371 (including all 344 of
+  size 7) had at least one rewrite blocked by the numeric context check, so they measure the guard mechanism more than
+  non-derivability.
+- "Wilkie candidate" is a loose name. Wilkie's identity concerns
+  exponentiation on the positive integers. For exponential polynomials over
+  ℂ, every true identity follows from the exponential-ring axioms together
+  with the true relations among constants (van den Dries 1984; Henson–Rubel
+  1984), so the analogue for `exp` alone is largely settled. These results do
+  not by themselves settle the question for EML's fixed language with `Log`
+  and its branch cut.
 
 ### Near-zero impostors (a filter bug, found by the novelty screen)
 
@@ -653,9 +778,23 @@ Reruns at n = 6 with it:
   - size 6 has 1,212 rules (1,216 before), so the basis is 1,169 (1,173 before).
   The four false rules are gone, and `tests/test_laws.py` checks this directly.
 
-  The committed `laws/rules_n6_xi.json`, its summary and `LawsI.lean` are still
-  from the earlier run. They list the four pairs as unproved conjectures; no
-  theorem depends on them.
+  In the re-judged rulebooks (merged from `polly/fix-laws-soundness`), `laws/rules_n6_xi.json` is re-judged
+  with the fixed verifier and stamped with its version. Exactly four rules were
+  refuted: the four pairs now fail on every stratum and stay in the file
+  labelled `rejected`, so they are counted rather than dropped. Separately, a
+  re-check that reaches no verdict now leaves its stratum unchecked rather than
+  holding: 107 rules lost at least one held stratum that way (none to a
+  failure), moving 6 labels from `global` to `real-line` and 3 to
+  `generic-partial`. Of the 1,173 rules, 183 had every flagged point re-checked
+  (`filtered`); 986 are `filtered-sampled`, meaning the flagged-point cap left
+  some points unchecked or a re-check reached no verdict; and 4 are refuted.
+  The same re-judge of `laws/rules_n6_xy.json` refutes nothing and changes no
+  labels; 47 rules newly lost a held stratum to unchecked, and 49 now have an
+  unchecked stratum in total. Exporters treat a rulebook without the current
+  stamp as stale, and every consumer loads only positively graded rules. The
+  four refuted rules were Lean `conjecture`s in the rulebook records, so no
+  theorem depends on them. The `{1,x,i}` experiment summary and `LawsI.lean`
+  are still from the earlier run.
 
 ### `i` as a token: laws over `{1, x, i}`
 
@@ -672,8 +811,8 @@ Results at n ≤ 6 over `{1, x, i}` (`experiments/exp8_laws_n6_xi_summary.json`,
 | | `{1, x, y}` | `{1, x, i}` |
 |---|---|---|
 | identities surviving | 6,809 | 6,718 (3,987 global, 2,335 real-line, 351 half-plane) |
-| basis curve n = 1…6 | 0, 0, 1, 7, 17, 116 | 0, 0, 4, 21, 115, **1,173** |
-| basis with schemas | 66 | **113** (96 schemas) |
+| basis curve n = 1…6 | 0, 0, 1, 7, 17, 116 | 0, 0, 4, 21, 115, **1,173** (1,169 after removing the 4 refuted rules) |
+| basis with schemas | 66 | **113** (96 schemas; earlier run, not re-verified) |
 | Lean, stated / exp-lifted | 35 / 74 of 74 | 412 / 583 of 584 |
 | gap at n = 6 (stated / `mod 2πi`) | 0.012 / 0.003 | 0.116 / 0.029 |
 | cut-ambiguous trees (generic) | – | 288 |
@@ -681,7 +820,7 @@ Results at n ≤ 6 over `{1, x, i}` (`experiments/exp8_laws_n6_xi_summary.json`,
 
 - **Adding `i` multiplies the basis by 10 and the gap by 10.** That is the
   direction Richardson's theorem predicts once `i` (hence `π`) is cheap.
-  Schemas pull most of it back (1,173 → 113), so most of the growth is
+  Schemas pull most of it back (1,173 → 113 in the earlier run), so most of the growth is
   again specialisations of a few three-variable laws.
 - **No trigonometry yet.** `sin`/`cos` need multiplication by `i`, which
   costs about 8 more nodes; n ≤ 6 is too small. The `i` laws are the
@@ -1728,12 +1867,13 @@ ranker score + α·decoder log-probability. α is chosen on held-out classes;
 one larger than every training tree. The ranker is trained on trees ≤ 8 with
 a full softmax. Budget: 10,000 candidates per target; censored above that.
 
-| decoder (train data) | test | best held-out loss | in first 10,000 | ≤ 10 (rerank α=0) | ≤ 100 | median |
+| method (decoder train data, reranking α) | test | best held-out loss | in first 10,000 | ≤ 10 | ≤ 100 | median |
 |---|---|---|---|---|---|---|
-| GRU 0.7M (571k trees ≤ 8) | size 9 | 0.218 | 22% → 32% | 15% → 21% | 21% → 31% | > 10,000 |
-| transformer 5M (571k ≤ 8) | size 9 | 0.141 (overfits after) | 74% → 81% | 41% → 45% | 64% → 69% | 21 → **16** |
-| transformer 5M (3.58M ≤ 9) | size 10 | 0.146 | 45% → 50% | 14% → 16% | 34% → 39% | > 10,000 |
-| transformer 26M (3.58M ≤ 9) | size 10 | **0.084** | 75% → **81%** | 23% → 22% | 56% → **58%** | 72 → **60** |
+| GRU 0.7M (571k trees ≤ 8), α = 0 ablation | size 9 | 0.218 | 22% → 32% | 15% → 21% | 21% → 31% | > 10,000 |
+| transformer 5M (571k ≤ 8), α = 0 ablation | size 9 | 0.141 (overfits after) | 74% → 81% | 41% → 45% | 64% → 69% | 21 → **16** |
+| transformer 5M (3.58M ≤ 9), α = 0 ablation | size 10 | 0.146 | 45% → 50% | 14% → 16% | 34% → 39% | > 10,000 |
+| transformer 26M (3.58M ≤ 9), **validation-selected α = 4** | size 10 | **0.084** | 75% → 81% | 8% → 13% | 31% → 35% | 416 → 262 |
+| transformer 26M (3.58M ≤ 9), α = 0 ablation | size 10 | | 75% → 81% | 23% → 22% | 56% → 58% | 72 → 60 |
 | *ranker alone, all 5.84M trees* | size 9 | | 99% | 47% | 77% | 13 |
 | *ranker alone, all 40.2M trees* | size 10 | | 93% | 14% | 45% | 132 |
 
@@ -1745,19 +1885,35 @@ for one function) is about 0.002 nats/token.
   transformer's held-out loss bottomed at 0.141 after ~27 epochs, then rose
   while training loss fell. With every minimal tree ≤ 9 (3.58M), neither
   transformer overfit, and the 26M one reached 0.084, still falling.
-- **Decoder + ranker beats the exhaustive ranker at small budgets.** At size
-  10, the 26M decoder with reranking solves more targets within 10 and 100
-  candidates than the ranker scanning all 40.2M trees, with a lower median
-  (60 vs 132). Beyond size 10 the exhaustive scan is not available; the pair
-  is.
+- **With α chosen as specified, decoder + ranker does not beat the exhaustive
+  ranker.** At size 10 after one round, the validation-selected α = 4 solves
+  12.6% of targets within 10 candidates and 35.4% within 100 (median 262),
+  against 14.2%, 45.2% and 132 for the ranker scanning all 40.2M trees
+  (`experiments/exp9_scale_g10_t512x8_summary.json`). The α = 0 ablation,
+  which was not the validation choice, does better at small budgets (22.4%,
+  58.0%, median 60) but solves fewer targets by 10,000 (81.4% vs 93.4%). Ranks
+  count candidates verified, not compute: the decoder generates a list per
+  target, while the ranker scores 40.2M pre-embedded trees. Claiming a win
+  needs a pre-registered α, fresh test classes, several training seeds and a
+  wall-clock comparison. Beyond size 10 the exhaustive scan is not available;
+  the pair is.
+- **The size-9 GRU / 5M-transformer comparison is not compute-matched.** Both used a
+  2,000-candidate pool budget, but the transformer trained for 1,790 s
+  (30,000 steps) against 214.7 s (20,000 steps) and its pool search took
+  738 s against 200 s, with different learning rates and parameter counts and
+  one training seed each. It shows higher yield for that configuration, not
+  an architecture effect.
 - **Coverage is what grows with model size.** The share of targets with a
   solution among the first 10,000 decoded trees went 22% → 74% (GRU → 5M, size
   9) and 45% → 75% (5M → 26M, size 10). The ranker then moves the solution
   near the top.
 - **α tuned on same-size classes is too high for larger targets.** The
-  decoder's probabilities are least reliable outside its training sizes; α = 0
-  is best on every test.
-- **Every solution found is a minimal tree.**
+  decoder's probabilities are least reliable outside its training sizes. The
+  code compares only the selected α and α = 0; α = 0 does better at budgets
+  10 and 100 on every test, and the two tie on coverage within 10,000.
+- **Every solution found is a minimal tree for its signature class.** A class
+  is defined by quantized values at eight probes, and a hit is a class-ID
+  match, not a proof of functional equality.
 - Next: a bigger decoder on trees ≤ 10 (34M more trees at size 10), the ranker
   retrained on ≤ 9, and targets beyond enumeration (the open gaps).
 
@@ -1891,6 +2047,51 @@ skipped samples, failures, and complexity limits remain separate from proofs.
 These are known mathematical targets for measuring capability; the suite does
 not label them new discoveries. Its saved dashboard report is
 `math_benchmarks/latest.json`.
+
+<a id="related-work"></a>
+
+## Related work
+
+Checked 2026-12-08 against the primary sources where accessible; BibTeX in
+[`docs/references.bib`](docs/references.bib). Items marked *(secondary)* were
+confirmed only through abstracts or citing papers.
+
+- **The operator and its 2026 follow-ups.** Odrzywołek (arXiv:2603.21852;
+  Table 4 gives direct-search sizes under the paper's conventions, see
+  Experiment 7) and *Diversity of EML-type operators* (arXiv:2609.11210, which
+  overlaps any operator census); Stachowiak on the algebraic structure
+  (arXiv:2604.23893); Carney on inexpressibility and computability of EML
+  numbers (arXiv:2605.01636); Germany, Abdo and Bakarji on EML trees as
+  universal approximators (arXiv:2606.23179); Gupta and LaGrow on
+  recoverability bias in differentiable symbolic regression
+  (arXiv:2604.23256); R. Smith's Khovanskii-monodromy argument that a branch
+  of the generic quintic is not an EML term (stylewarning.com, Apr 2026); the
+  Monogate Lean library (monogate.org). arXiv:2604.13871 was withdrawn and is
+  not cited as a result.
+- **Rule inference.** Ruler (Nandi et al., OOPSLA 2021), Enumo (Pal et al.,
+  OOPSLA 2023), TheSy (Singher and Itzhaky, CAV 2021), colored e-graphs
+  (Singher and Itzhaky, arXiv:2305.19203) and CHOMPY (A. Cheung, Nandi and Lerner,
+  FMCAD 2026), which synthesizes conditional rewrite rules. What is specific
+  here is branch-cut and unwinding-number guards over ℂ with Lean binding,
+  not conditional rule inference in general.
+- **Finite bases.** Wilkie (1981, publ. 2000) and Gurevič (1990) for
+  positive-integer exponentiation *(secondary)*; van den Dries (1984) and
+  Henson–Rubel (1984, *secondary*) for exponential polynomials over ℂ, whose
+  true identities follow from the exponential-ring axioms together with the
+  true relations among constants; Burris–Yeats (2004) survey *(secondary)*.
+- **Undecidability.** Richardson (1968) and Laczkovich (2003), who removes π.
+  A single-operator principal-`Log` encoding of floor or Π₁ sentences was not
+  found in the seven EML papers checked; that is not a full search.
+- **Results outside the core method.** Optimal exact quantum query algorithms
+  for every 3-bit Boolean function and a numerical (SDP) census of all
+  functions on ≤ 4 bits (Montanaro, Jozsa and Mitchison 2015) and
+  superlinear exact separations (Ambainis 2013); optimized splittings
+  (Omelyan, Mryglod and Folk 2002; Blanes and Moan 2002) and quantum product
+  formulae (Morales et al. 2025, arXiv:2210.15817); commutative 3×3 products
+  (Makarov 1986 *(secondary)*, Rosowski 2019) and `A·Aᵀ` (Dumas, Pernet and
+  Sedoglavic 2020); the 4/3 Held–Karp family (Williamson 1990, Goemans 1995,
+  Boyd–Carr 2011); the 447-tuple for the second Hardy–Littlewood conjecture
+  (Engelsma 2005 *(secondary)*; Hensley–Richards 1974).
 
 ## Reference
 

@@ -85,9 +85,12 @@ def sample(stratum: str, rng: np.random.Generator, n: int) -> np.ndarray:
 
 
 def in_stratum(z: np.ndarray, stratum: str) -> np.ndarray:
-    """Membership of values in a stratum's region (for rule guards)."""
+    """Membership of values in a stratum's (unbounded) region.  Exact, like
+    the e-graph's abstract guard: the lines are the open rays ``Im = 0``,
+    ``Re > 0`` / ``Re < 0`` and ``Re = 0, Im != 0`` (0 is on no line; the
+    verifier never samples it there)."""
     z = np.asarray(z)
-    real = np.abs(z.imag) <= 1e-12 * (1 + np.abs(z))
+    real = z.imag == 0
     if stratum == "generic":
         return np.isfinite(z)
     if stratum == "strip":
@@ -99,7 +102,7 @@ def in_stratum(z: np.ndarray, stratum: str) -> np.ndarray:
     if stratum == "neg_real":
         return real & (z.real < 0)
     if stratum == "imag_axis":
-        return np.abs(z.real) <= 1e-12 * (1 + np.abs(z))
+        return (z.real == 0) & (z.imag != 0)
     raise KeyError(stratum)
 
 
@@ -107,22 +110,43 @@ LINES = ("pos_real", "neg_real", "imag_axis")
 
 
 def in_domain(z: np.ndarray, profile) -> np.ndarray:
-    """Where an identity with this stratum profile is claimed to hold.
+    """Where an identity with this stratum profile is claimed to hold
+    (strata are unbounded regions).
 
-    With ``generic`` the claim is the whole plane minus the lines whose
-    stratum failed (an identity can hold off a cut but not on it); without
-    it, the union of the claimed strata.
+    With ``generic`` the claim is the whole plane minus the region of every
+    stratum not in the profile (failed or unchecked: a line such as a cut,
+    or a planar region such as the strip); without it, the union of the
+    claimed strata, where a planar stratum (strip, right half) excludes the
+    lines not in the profile -- the verifier judges planar strata at random
+    points, never on a line, and each line as a stratum of its own.
     """
     z = np.asarray(z)
     if "generic" in profile:
+        return in_claimed(z, "generic", profile)
+    ok = np.zeros(z.shape, bool)
+    for s in profile:
+        ok |= in_claimed(z, s, profile)
+    return ok
+
+
+def in_claimed(z: np.ndarray, stratum: str, profile) -> np.ndarray:
+    """The part of ``in_domain(z, profile)`` that stratum ``stratum`` of the
+    profile claims: ``generic`` -- the plane minus every stratum not in the
+    profile; a line -- itself; a planar stratum -- itself minus the lines
+    not in the profile.  (Witness replay tests membership with this, so a
+    point outside the declared region never demotes a claim.)"""
+    z = np.asarray(z)
+    if stratum == "generic":
         ok = np.isfinite(z)
-        for s in LINES:
+        for s in STRATA:
             if s not in profile:
                 ok &= ~in_stratum(z, s)
         return ok
-    ok = np.zeros(z.shape, bool)
-    for s in profile:
-        ok |= in_stratum(z, s)
+    ok = in_stratum(z, stratum)
+    if stratum not in LINES:
+        for s in LINES:
+            if s not in profile:
+                ok &= ~in_stratum(z, s)
     return ok
 
 

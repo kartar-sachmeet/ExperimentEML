@@ -11,11 +11,11 @@ which its CXXRTL run matched bit for bit; mode "exact" is float64 math with the 
 The training step, as the hardware runs it from HBM (six B2 descriptors):
   F0  read image0 (header, program, records, x)       -> write C0 into image1's input slot
   F1  read image1 (header, program, records, C0)       -> write y to the Y region       [fence]
-  B1  read image1 (+ targets); recompute tile 1, seed (y - target)/16, reverse
+  B1  read targets; reuse tile 1 tape, seed (y - target)/16, reverse
                                                         -> write G1 into image0's seed slot, then S1 records (w, m, v, g)
   B0  read image0 (+ G1); recompute tile 0, reverse     -> write adj(x), then S0 records          [fence]
-  A1  read S1 records; shift-only AdamW                 -> write image1 records (w', m', v', 0)   [fence]
-  A0  read S0 records; shift-only AdamW                 -> write image0 records
+  A1  read S1 records; shift-only AdamW                 -> write image1 records (w', m', v', 0)
+  A0  read S0 records; shift-only AdamW                 -> write image0 records                  [fence]
 """
 import json, math, struct, sys
 from pathlib import Path
@@ -146,7 +146,7 @@ def train_exact(steps=STEPS):
 
 
 # ---------------------------------------------------------------- HBM layout and descriptors
-def layout():
+def layout(resident=True):
     PB, RB = (K + 7) // 8, (K + 1) // 2
     img = 1 + PB + RB + 3 + 3                       # header, program, records, input, seed
     L = {}
@@ -162,7 +162,7 @@ def layout():
     L["S1"] = a(L["image0_seed"], 3)
     L["S0"] = a(L["S0x"], 3)
     fwd_rd = off["seed"]
-    # (rd_addr, rd_beats, wr_addr, wr_beats, mode, fence); mode 0 FWD, 1 BWD, 2 ADAM
+    # (rd_addr, rd_beats, wr_addr, wr_beats, mode, fence); mode 0 FWD, 1 BWD, 2 ADAM, 3 RESUME
     desc = [
         (L["image0"], fwd_rd, a(L["image1"], off["inp"]), 3, 0, 0),
         (L["image1"], fwd_rd, L["Y"], 3, 0, 1),
@@ -171,6 +171,12 @@ def layout():
         (L["S1"], RB, a(L["image1"], off["rec"]), RB, 2, 1),
         (L["S0"], RB, a(L["image0"], off["rec"]), RB, 2, 1),
     ]
+    if resident:
+        # F1 leaves all operands and the tape live. Targets do not alias Y,
+        # so prefetch them during F1. The B0 fence makes S1 durable before
+        # A1 can prefetch it during B0. A0 still waits for B0's S0 writes.
+        desc[2] = (a(L["image1"], off["seed"]), 3, L["image0_seed"], 3 + RB, 3, 0)
+        desc[4] = (L["S1"], RB, a(L["image1"], off["rec"]), RB, 2, 0)
     return L, off, img, desc
 
 
@@ -194,6 +200,31 @@ def image_words(state):
     put(L["image0"], off["inp"], x)
     put(L["image1"], off["seed"], targets)
     return mem
+
+
+def initial_words(state):
+    _, initial, _, _ = init_state()
+    return image_words(dict(state, w0=[[bits(w) for w in t] for t in initial]))
+
+
+def step_updates(mem, step):
+    """Return the sparse writes for one step using pre-update optimizer records."""
+    address, offsets, _, _ = layout()
+    updates = {}
+    def write(base, words):
+        for i, word in enumerate(words):
+            updates[base+4*i] = word
+    write(address['Y'], step['y'])
+    write(address['image1']+32*offsets['inp'], step['c0'])
+    write(address['image0_seed'], step['g1'])
+    write(address['S0x'], step['adj0'])
+    for t in range(2):
+        base = address[f'image{t}']+32*offsets['rec']
+        for p in range(K):
+            old = [mem[base+16*p+4*i] for i in range(3)]
+            write(address[f'S{t}']+16*p, old+[step['grad'][t][p]])
+            write(base+16*p, [step[k][t][p] for k in ('w','m','v')]+[0])
+    return updates
 
 
 def main():

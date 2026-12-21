@@ -18,9 +18,18 @@ wire s4=|u8[7:4]; wire [3:0] u4=s4?u8[7:4]:u8[3:0];
 wire s2=|u4[3:2]; wire [1:0] u2=s2?u4[3:2]:u4[1:0];
 wire [4:0] pos={s16,s8,s4,s2,u2[1]};
 wire [31:0] norm=u<<(31-pos);
-wire [24:0] rnd={1'b0,norm[31:8]}+(norm[7]&&((|norm[6:0])||norm[8]));
-wire signed [10:0] e=$signed({3'b0,hi[30:23]})+$signed({6'b0,pos})-26+$signed({10'd0,rnd[24]});
-assign y=sum==0 || e<=0 ? 0 : e>=255 ? {hi[31],31'h7f7fffff}:{hi[31],e[7:0],rnd[22:0]};
+// Rounding carries into the exponent only when every retained bit is one
+// and the guard bit is set. Compute both exponent outcomes during normalization.
+wire inc = norm[7] && ((|norm[6:0]) || norm[8]);
+wire [22:0] fraction = norm[30:8] + inc;
+wire carry = &norm[31:7];
+wire [8:0] biased = {1'b0, hi[30:23]} + {4'b0, pos};
+wire [8:0] exp0 = biased - 9'd26;
+wire [8:0] exp1 = biased - 9'd25;
+wire [7:0] exponent = carry ? exp1[7:0] : exp0[7:0];
+wire underflow = carry ? biased <= 9'd25 : biased <= 9'd26;
+wire overflow = carry ? biased >= 9'd280 : biased >= 9'd281;
+assign y = (sum == 0 || underflow) ? 32'd0 : overflow ? {hi[31], 31'h7f7fffff} : {hi[31], exponent, fraction};
 endmodule
 
 module b1_interp #(parameter FILE="hardware/eml_training/b1_gpt_barrel_backward/log.hex")(input [9:0] idx,input [11:0] remn,output [24:0] value);

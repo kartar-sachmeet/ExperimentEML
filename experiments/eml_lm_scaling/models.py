@@ -203,7 +203,7 @@ class LogMuP_Sinh2(nn.Module):
 
 
 def eml_sinh_attn(q, k, v, bias):
-    """Pure-EML causal attention via hyperbolic sinh-difference contractions (0 '*' in silicon)."""
+    """Legacy transformed attention for existing checkpoints. Not raw Q/K/V SDPA."""
     qt, kt, vt = eml_squash(q), eml_squash(k), eml_squash(v)
     sh_q = torch.exp(qt) - torch.exp(-qt)
     sh_k = torch.exp(kt) - torch.exp(-kt)
@@ -214,6 +214,8 @@ def eml_sinh_attn(q, k, v, bias):
 
 
 class LogMuPBlock(nn.Module):
+    attend = staticmethod(eml_sinh_attn)
+
     def __init__(self, shape):
         super().__init__()
         d, h = shape.width, shape.hidden
@@ -228,7 +230,7 @@ class LogMuPBlock(nn.Module):
         b, t, d = x.shape
         z = eml_center(x)
         q, k, v = [layer(z).reshape(b, t, self.heads, -1).transpose(1, 2) for layer in (self.q, self.k, self.v)]
-        out = eml_sinh_attn(q, k, v, bias)
+        out = self.attend(q, k, v, bias)
         x = x + self.o(out.transpose(1, 2).reshape(b, t, d))
         z = self.up(eml_center(x))
         return x + self.down(F.softplus(z))
@@ -236,21 +238,54 @@ class LogMuPBlock(nn.Module):
 
 class LogMuP_PureEML_LM(nn.Module):
     """Continuous Log-Space MuP Pure-EML Language Model (exact Shape.total parity, 0 '*' in silicon)."""
+    block_type = LogMuPBlock
+
     def __init__(self, shape):
         super().__init__()
         self.embedding = nn.Embedding(256, shape.width)
         nn.init.normal_(self.embedding.weight, std=0.5)
-        self.blocks = nn.ModuleList(LogMuPBlock(shape) for _ in range(shape.layers))
+        self.blocks = nn.ModuleList(self.block_type(shape) for _ in range(shape.layers))
         self.output = LogMuP_Sinh2(shape.width, 256, is_output=True)
+
+    # Experimental subclasses may leave alternating heads free of distance penalties.
+    mixed_distance = False
+
+    def attention_bias(self, bias):
+        if not self.mixed_distance:
+            return bias
+        # Preserve the causal mask even on distance-neutral heads.
+        neutral = torch.where(torch.isneginf(bias), bias, 0.)
+        heads = torch.arange(self.blocks[0].heads, device=bias.device)
+        return torch.where((heads % 2 == 0)[:, None, None], bias, neutral)
 
     def forward(self, tokens):
         x = self.embedding(tokens)
         pos = torch.arange(tokens.size(1), device=tokens.device)
         lag = pos[:, None] - pos
         bias = -torch.log1p(lag.clamp_min(0).to(x.dtype)).masked_fill(lag < 0, torch.inf)
+        bias = self.attention_bias(bias)
         for blk in self.blocks:
             x = blk(x, bias)
         return self.output(eml_center(x))
+
+
+class ExactAttentionBlock(LogMuPBlock):
+    """Raw Q/K/V with true inverse square root scaling and additive bias.
+
+    PyTorch training backend for the function lowered by
+    eml.transformer.Ops.scaled_dot_product. No extra squash or sinh.
+    """
+    attend = staticmethod(F.scaled_dot_product_attention)
+
+
+class LogMuP_ExactAttention_LM(LogMuP_PureEML_LM):
+    """EML projections and centering with standard attention semantics."""
+    block_type = ExactAttentionBlock
+
+    def __init__(self, shape):
+        super().__init__(shape)
+        # Strict state loading must reject accidental cross-mode checkpoint reuse.
+        self.register_buffer("raw_qkv_sdpa_v1", torch.tensor(True))
 
 
 class LogMuP_PureEML_LM_ShiftAdamW(LogMuP_PureEML_LM):

@@ -1,0 +1,87 @@
+=== first.status
+0x500 000000af 175
+0x504 000002b4 692
+0x508 00025061 151649
+0x50c 21e436f0 568604400
+0x510 00000000 0
+0x514 0a132660 169027168
+0x518 00000000 0
+0x51c 52313634 1378956852
+=== second.status
+0x500 000000af 175
+0x504 000002b4 692
+0x508 00025061 151649
+0x50c 21e37eac 568557228
+0x510 00000000 0
+0x514 0a132660 169027168
+0x518 00000000 0
+0x51c 52313634 1378956852
+=== third.status
+0x500 000000af 175
+0x504 000002b4 692
+0x508 00025061 151649
+0x50c 21e2c708 568510216
+0x510 00000000 0
+0x514 0a132660 169027168
+0x518 00000000 0
+0x51c 52313634 1378956852
+=== repeat.log
+AFI          0       No AFI                  cleared           1        ok               0       0x10052623
+AFIDEVICE    0       0x1d0f      0x9048      0000:34:00.0
+AFI          0       agfi-04341ae4b9db030fa  loaded            0        ok               0       0x10052623
+AFIDEVICE    0       0x1d0f      0xf004      0000:34:00.0
+Type  FpgaImageSlot  FpgaImageId             StatusName    StatusCode   ErrorName    ErrorCode   ShVersion
+AFI          0       agfi-04341ae4b9db030fa  loaded            0        ok               0       0x10052623
+Type  FpgaImageSlot  VendorId    DeviceId    DBDF
+AFIDEVICE    0       0x1d0f      0xf004      0000:34:00.0
+R1 status 0xaf tokens 692 151649 weight_beats 169027168 cycles 568510216
+upload_ms 2821.074606 verify_ms 3264.314509 launch_to_done_ms 11370.741497
+R1 failure: command denied during completed run
+=== first.metrics
+Type  FpgaImageSlot  FpgaImageId             StatusName    StatusCode   ErrorName    ErrorCode   ShVersion
+AFI          0       agfi-04341ae4b9db030fa  loaded            0        ok               0       0x10052623
+Type  FpgaImageSlot  VendorId    DeviceId    DBDF
+AFIDEVICE    0       0x1d0f      0xf004      0000:34:00.0
+Metrics
+virtual-jtag-slave-timeout=0
+ocl-slave-timeout=0
+sda-slave-timeout=0
+dma-pcis-timeout=0
+pcim-range-error=0
+pcim-axi-protocol-error=0
+dma-range-error=0
+pcim-axi-protocol-4K-cross-error=0
+pcim-axi-protocol-bus-master-enable-error=0
+pcim-axi-protocol-request-size-error=0
+pcim-axi-protocol-write-incomplete-error=0
+pcim-axi-protocol-first-byte-enable-error=0
+pcim-axi-protocol-last-byte-enable-error=0
+pcim-axi-protocol-bready-error=0
+pcim-axi-protocol-rready-error=0
+pcim-axi-protocol-wchannel-error=0
+pcim-range-error-addr=0x0
+pcim-range-error-count=0
+pcim-axi-protocol-error-addr=0x0
+pcim-axi-protocol-error-count=0
+pcim-write-count=0
+pcim-read-count=0
+dma-pcis-timeout-addr=0x0
+dma-pcis-timeout-count=0
+ocl-slave-timeout-addr=0x0
+ocl-slave-timeout-count=0
+sda-slave-timeout-addr=0x0
+sda-slave-timeout-count=0
+virtual-jtag-slave-timeout-addr=0x0
+virtual-jtag-slave-timeout-count=0
+virtual-jtag-slave-write-count=0
+virtual-jtag-slave-read-count=0
+DDR0
+   write-count=134221423
+   read-count=134462658
+Power consumption (Vccint):
+   Last measured: 9 watts
+   Average: 9 watts
+   Max measured: 11 watts
+Cached agfis:
+   agfi-04341ae4b9db030fa
+[  283.963219] xdma:xdma_xfer_submit: xfer 0x00000000f9fb0342,1048576, s 0x1 timed out, ep 0x1000100000.

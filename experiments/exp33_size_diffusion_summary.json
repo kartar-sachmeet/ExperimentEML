@@ -1,0 +1,456 @@
+{
+  "budget": 300,
+  "models": {
+    "tree_diffusion_exp10_baseline": {
+      "params": 1177995,
+      "best_val_loss": 0.7509,
+      "train_sec": 229.4,
+      "eval_sec": 435.1,
+      "val_same_size": {
+        "n": 120,
+        "median": 38.5,
+        "geo_mean": 43.48806094420055,
+        "mean": 106.45833333333333,
+        "solved_within": {
+          "10": 0.15833333333333333,
+          "50": 0.5666666666666667,
+          "150": 0.725,
+          "300": 0.7333333333333333
+        },
+        "solved": 0.7333
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 301.0,
+        "geo_mean": 285.147452854121,
+        "mean": 292.975,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.008333333333333333,
+          "150": 0.03333333333333333,
+          "300": 0.03333333333333333
+        },
+        "solved": 0.0333
+      }
+    },
+    "residual_tdecoder_dewey": {
+      "params": 1206275,
+      "best_val_loss": 0.1096,
+      "train_sec": 758.5,
+      "eval_sec": 692.7,
+      "val_same_size": {
+        "n": 120,
+        "median": 37.0,
+        "geo_mean": 37.510828843859,
+        "mean": 38.56666666666667,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.8916666666666667,
+          "150": 1.0,
+          "300": 1.0
+        },
+        "solved": 1.0
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 135.0,
+        "geo_mean": 160.25640385205955,
+        "mean": 182.93333333333334,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.0,
+          "150": 0.5416666666666666,
+          "300": 0.675
+        },
+        "solved": 0.675
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.7333,
+        "right_leaf_0 (n=27)": 0.3704,
+        "interior_both>=1 (n=48)": 0.7917
+      }
+    },
+    "rope_mdlm_size_agent": {
+      "params": 1156355,
+      "best_val_loss": 0.8198,
+      "train_sec": 1486.7,
+      "eval_sec": 1614.4,
+      "val_same_size": {
+        "n": 120,
+        "median": 189.0,
+        "geo_mean": 112.87035456613546,
+        "mean": 184.99166666666667,
+        "solved_within": {
+          "10": 0.075,
+          "50": 0.20833333333333334,
+          "150": 0.44166666666666665,
+          "300": 0.55
+        },
+        "solved": 0.55
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 301.0,
+        "geo_mean": 256.37066270957655,
+        "mean": 284.225,
+        "solved_within": {
+          "10": 0.016666666666666666,
+          "50": 0.05,
+          "150": 0.06666666666666667,
+          "300": 0.06666666666666667
+        },
+        "solved": 0.0667
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.0889,
+        "right_leaf_0 (n=27)": 0.1111,
+        "interior_both>=1 (n=48)": 0.0208
+      }
+    },
+    "rope_mdlm_oracle_size": {
+      "params": 1156355,
+      "best_val_loss": 0.8198,
+      "train_sec": 1486.7,
+      "eval_sec": 678.4,
+      "val_same_size": {
+        "n": 120,
+        "median": 43.5,
+        "geo_mean": 45.34067585670576,
+        "mean": 119.6,
+        "solved_within": {
+          "10": 0.20833333333333334,
+          "50": 0.5416666666666666,
+          "150": 0.6666666666666666,
+          "300": 0.6833333333333333
+        },
+        "solved": 0.6833
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 301.0,
+        "geo_mean": 237.4738923697739,
+        "mean": 274.825,
+        "solved_within": {
+          "10": 0.016666666666666666,
+          "50": 0.075,
+          "150": 0.1,
+          "300": 0.1
+        },
+        "solved": 0.1
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.0889,
+        "right_leaf_0 (n=27)": 0.1852,
+        "interior_both>=1 (n=48)": 0.0625
+      }
+    },
+    "tree_exp_exec_bf_min_entropy": {
+      "params": 1229503,
+      "best_val_loss": 0.2551,
+      "train_sec": 930.0,
+      "eval_sec": 579.8,
+      "val_same_size": {
+        "n": 120,
+        "median": 18.5,
+        "geo_mean": 20.62339740611373,
+        "mean": 31.675,
+        "solved_within": {
+          "10": 0.058333333333333334,
+          "50": 0.925,
+          "150": 0.95,
+          "300": 0.975
+        },
+        "solved": 0.975
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 65.0,
+        "geo_mean": 87.47675328329322,
+        "mean": 126.65,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.3333333333333333,
+          "150": 0.7,
+          "300": 0.7416666666666667
+        },
+        "solved": 0.7417
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.6889,
+        "right_leaf_0 (n=27)": 0.7407,
+        "interior_both>=1 (n=48)": 0.7917
+      }
+    },
+    "tree_exp_exec_bf_leftmost": {
+      "params": 1229503,
+      "best_val_loss": 0.2551,
+      "train_sec": 930.0,
+      "eval_sec": 399.9,
+      "val_same_size": {
+        "n": 120,
+        "median": 22.0,
+        "geo_mean": 29.292801093477635,
+        "mean": 55.03333333333333,
+        "solved_within": {
+          "10": 0.05,
+          "50": 0.8333333333333334,
+          "150": 0.8833333333333333,
+          "300": 0.9083333333333333
+        },
+        "solved": 0.9083
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 96.5,
+        "geo_mean": 110.19021166981564,
+        "mean": 161.44166666666666,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.275,
+          "150": 0.5583333333333333,
+          "300": 0.6
+        },
+        "solved": 0.6
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.6222,
+        "right_leaf_0 (n=27)": 0.1481,
+        "interior_both>=1 (n=48)": 0.8333
+      }
+    },
+    "tree_exp_exec_mc": {
+      "params": 1229503,
+      "best_val_loss": 0.2551,
+      "train_sec": 930.0,
+      "eval_sec": 3632.5,
+      "val_same_size": {
+        "n": 120,
+        "median": 1.5,
+        "geo_mean": 2.95802409420035,
+        "mean": 20.991666666666667,
+        "solved_within": {
+          "10": 0.8333333333333334,
+          "50": 0.9333333333333333,
+          "150": 0.9416666666666667,
+          "300": 0.9583333333333334
+        },
+        "solved": 0.9583
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 28.0,
+        "geo_mean": 24.08690521909491,
+        "mean": 128.05,
+        "solved_within": {
+          "10": 0.4166666666666667,
+          "50": 0.5416666666666666,
+          "150": 0.6083333333333333,
+          "300": 0.6083333333333333
+        },
+        "solved": 0.6083
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.5556,
+        "right_leaf_0 (n=27)": 0.6296,
+        "interior_both>=1 (n=48)": 0.6458
+      }
+    },
+    "tree_exp_exec_mc_size_agent": {
+      "params": 1229503,
+      "best_val_loss": 0.2551,
+      "train_sec": 930.0,
+      "eval_sec": 3632.5,
+      "val_same_size": {
+        "n": 120,
+        "median": 1.5,
+        "geo_mean": 3.107460109073351,
+        "mean": 22.041666666666668,
+        "solved_within": {
+          "10": 0.8,
+          "50": 0.925,
+          "150": 0.9333333333333333,
+          "300": 0.9583333333333334
+        },
+        "solved": 0.9583
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 34.5,
+        "geo_mean": 27.08557610989032,
+        "mean": 129.325,
+        "solved_within": {
+          "10": 0.36666666666666664,
+          "50": 0.55,
+          "150": 0.6,
+          "300": 0.6083333333333333
+        },
+        "solved": 0.6083
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.5556,
+        "right_leaf_0 (n=27)": 0.6296,
+        "interior_both>=1 (n=48)": 0.6458
+      }
+    },
+    "tree_exp_struct_mc": {
+      "params": 1160383,
+      "best_val_loss": 0.3397,
+      "train_sec": 569.9,
+      "eval_sec": 907.4,
+      "val_same_size": {
+        "n": 120,
+        "median": 18.0,
+        "geo_mean": 20.048103066616555,
+        "mean": 64.16666666666667,
+        "solved_within": {
+          "10": 0.375,
+          "50": 0.7,
+          "150": 0.8416666666666667,
+          "300": 0.8833333333333333
+        },
+        "solved": 0.8833
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 301.0,
+        "geo_mean": 293.5808402170234,
+        "mean": 296.6333333333333,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.008333333333333333,
+          "150": 0.008333333333333333,
+          "300": 0.03333333333333333
+        },
+        "solved": 0.0333
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.0222,
+        "right_leaf_0 (n=27)": 0.037,
+        "interior_both>=1 (n=48)": 0.0417
+      }
+    },
+    "tree_exp_struct_bf_min_entropy": {
+      "params": 1160383,
+      "best_val_loss": 0.3397,
+      "train_sec": 569.9,
+      "eval_sec": 77.4,
+      "val_same_size": {
+        "n": 120,
+        "median": 38.0,
+        "geo_mean": 47.75352672762492,
+        "mean": 73.60833333333333,
+        "solved_within": {
+          "10": 0.008333333333333333,
+          "50": 0.625,
+          "150": 0.8583333333333333,
+          "300": 0.9416666666666667
+        },
+        "solved": 0.9417
+      },
+      "test_ood_size7": {
+        "n": 120,
+        "median": 301.0,
+        "geo_mean": 270.88989544690673,
+        "mean": 278.7083333333333,
+        "solved_within": {
+          "10": 0.0,
+          "50": 0.0,
+          "150": 0.06666666666666667,
+          "300": 0.18333333333333332
+        },
+        "solved": 0.1833
+      },
+      "ood7_by_side": {
+        "left_leaf_0 (n=45)": 0.0889,
+        "right_leaf_0 (n=27)": 0.0741,
+        "interior_both>=1 (n=48)": 0.3333
+      }
+    }
+  },
+  "complementarity": {
+    "rope_mdlm_size_agent": {
+      "residual_only": 75,
+      "diffusion_only": 2,
+      "both": 6,
+      "union_at_300_each": 0.6917,
+      "interleaved_150_plus_150_solved": 0.575
+    },
+    "rope_mdlm_oracle_size": {
+      "residual_only": 72,
+      "diffusion_only": 3,
+      "both": 9,
+      "union_at_300_each": 0.7,
+      "interleaved_150_plus_150_solved": 0.5833
+    },
+    "tree_exp_exec_bf_min_entropy": {
+      "residual_only": 15,
+      "diffusion_only": 23,
+      "both": 66,
+      "union_at_300_each": 0.8667,
+      "interleaved_150_plus_150_solved": 0.8
+    },
+    "tree_exp_exec_bf_leftmost": {
+      "residual_only": 21,
+      "diffusion_only": 12,
+      "both": 60,
+      "union_at_300_each": 0.775,
+      "interleaved_150_plus_150_solved": 0.6667
+    },
+    "tree_exp_exec_mc": {
+      "residual_only": 26,
+      "diffusion_only": 18,
+      "both": 55,
+      "union_at_300_each": 0.825,
+      "interleaved_150_plus_150_solved": 0.7667
+    },
+    "tree_exp_exec_mc_size_agent": {
+      "residual_only": 26,
+      "diffusion_only": 18,
+      "both": 55,
+      "union_at_300_each": 0.825,
+      "interleaved_150_plus_150_solved": 0.7583
+    },
+    "tree_exp_struct_mc": {
+      "residual_only": 78,
+      "diffusion_only": 1,
+      "both": 3,
+      "union_at_300_each": 0.6833,
+      "interleaved_150_plus_150_solved": 0.55
+    },
+    "tree_exp_struct_bf_min_entropy": {
+      "residual_only": 63,
+      "diffusion_only": 4,
+      "both": 18,
+      "union_at_300_each": 0.7083,
+      "interleaved_150_plus_150_solved": 0.5667
+    }
+  },
+  "size_agent": {
+    "params": 169922,
+    "train_sec": 130.3,
+    "eval_sec": 9.0,
+    "direct_continuous_reg": {
+      "val_mean": 5.2,
+      "val_mae": 0.788,
+      "ood7_mean": 5.269,
+      "ood7_mae": 1.731,
+      "ood7_frac_ge_6_5": 0.0,
+      "auroc_ood7_vs_val_all": 0.5278,
+      "auroc_ood7_vs_val_6": 0.536
+    },
+    "bidirectional_decomp_agent": {
+      "val_mean": 5.661,
+      "val_mae": 0.785,
+      "val_by_size": {
+        "4": 4.924,
+        "5": 5.892,
+        "6": 5.684
+      },
+      "ood7_mean": 5.903,
+      "ood7_mae": 1.097,
+      "ood7_frac_ge_6_5": 0.1917,
+      "auroc_ood7_vs_val_all": 0.5815,
+      "auroc_ood7_vs_val_6": 0.5703
+    }
+  }
+}

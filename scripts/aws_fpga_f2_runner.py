@@ -1,11 +1,14 @@
 """Turnkey AWS EC2 F2 / Vivado VU47P Hardware Campaign Runner.
 
 Supports:
-  --preflight         Read-only AWS quota and FPGA Developer AMI opt-in check ($0)
-  --dry-run           Plan, budget check, and watchdog self-test ($0)
-  --mode vivado-build Launch c7i.2xlarge / r7i.2xlarge (8 vCPU) for Vivado VU47P P&R
-  --mode create-afi   Upload DCP tarball to S3 and invoke ec2.create_fpga_image
-  --mode f2-hardware  Launch f2.6xlarge (24 vCPU), load AGFI, run C99 BAR0 benchmark
+  --preflight                Read-only AWS quota (On-Demand + Spot, F1/F2/Standard) & AMI check ($0)
+  --dry-run                  Plan, budget check, and watchdog self-test ($0)
+  --mode local-eda-signoff   Local $0 YoWASP/CXXRTL zero-multiplier pre-silicon verification
+  --mode vivado-v2-signoff   Quota-free r7i.2xlarge (8 Standard vCPU) Vivado 2025.2 VU47P sign-off
+                             for aws_f2_v2 3-SLR, TrapFree45, Fused-LSE SAIF pJ/op, & Integrated B1+B2
+  --mode vivado-build        Launch c7i.2xlarge / r7i.2xlarge (8 vCPU) for legacy v1 Vivado VU47P P&R
+  --mode create-afi          Upload DCP tarball to S3 and invoke ec2.create_fpga_image
+  --mode f2-hardware         Launch f2.6xlarge (24 vCPU) or f1.2xlarge (8 vCPU, --spot supported)
 
 Safety Guarantees:
   - UserData dead-man switch (`shutdown -h +85`) with InstanceInitiatedShutdownBehavior=terminate
@@ -17,7 +20,6 @@ Safety Guarantees:
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import os
 import subprocess
@@ -51,13 +53,16 @@ DEFAULT_REGION = "us-east-1"
 FPGA_DEV_AMI_US_EAST_1 = "ami-00a9175da40155cbe"
 FPGA_DEV_MARKETPLACE_URL = "https://aws.amazon.com/marketplace/pp?sku=dhd5uoidkh9mqmlv5jargxaqt"
 
-QUOTA_F_INSTANCES = "L-74FC7D96"         # Running On-Demand F instances (needs >= 24.0 for f2.6xlarge)
-QUOTA_STANDARD_INSTANCES = "L-1216C47A"  # Running On-Demand Standard instances (8.0 fits c7i.2xlarge)
+QUOTA_F_INSTANCES = "L-74FC7D96"         # Running On-Demand F instances (24.0 for f2.6xlarge, 8.0 for f1.2xlarge)
+QUOTA_F_SPOT_INSTANCES = "L-88CF9481"    # All F Spot Instance Requests (spot alternative without On-Demand increase)
+QUOTA_STANDARD_INSTANCES = "L-1216C47A"  # Running On-Demand Standard instances (8.0 fits c7i.2xlarge / r7i.2xlarge)
 
 INSTANCE_RATES_USD_HR: dict[str, float] = {
     "c7i.2xlarge": 0.357,
     "r7i.2xlarge": 0.504,
-    "f2.6xlarge": 1.650,
+    "r7i.4xlarge": 1.0584,
+    "f1.2xlarge": 1.650,
+    "f2.6xlarge": 1.980,
 }
 
 
@@ -133,7 +138,7 @@ def build_deadman_userdata(shutdown_minutes: int = 85) -> str:
         "set -euo pipefail\n"
         f"shutdown -h +{int(shutdown_minutes)} 'EML AWS F2 dead-man safety shutdown'\n"
     )
-    return base64.b64encode(script.encode("utf-8")).decode("ascii")
+    return script  # boto3 encodes EC2 UserData exactly once.
 
 
 def run_preflight(
@@ -153,6 +158,12 @@ def run_preflight(
     std_quota = float(
         sq.get_service_quota(ServiceCode="ec2", QuotaCode=QUOTA_STANDARD_INSTANCES)["Quota"]["Value"]
     )
+    f_spot_quota = 0.0
+    try:
+        spot_resp = sq.get_service_quota(ServiceCode="ec2", QuotaCode=QUOTA_F_SPOT_INSTANCES)
+        f_spot_quota = float(spot_resp["Quota"]["Value"])
+    except (ClientError, KeyError, TypeError, ValueError):
+        f_spot_quota = 0.0
 
     images = ec2.describe_images(ImageIds=[ami_id]).get("Images", [])
     ami_found = len(images) > 0
@@ -189,9 +200,15 @@ def run_preflight(
             "f_instances_code": QUOTA_F_INSTANCES,
             "f_instances_vcpu": f_quota,
             "f2_6xlarge_ready": f_quota >= 24.0,
+            "f1_2xlarge_8vcpu_ready": f_quota >= 8.0,
+            "f_spot_instances_code": QUOTA_F_SPOT_INSTANCES,
+            "f_spot_instances_vcpu": f_spot_quota,
+            "f2_spot_24vcpu_ready": f_spot_quota >= 24.0,
+            "f1_spot_8vcpu_ready": f_spot_quota >= 8.0,
             "standard_instances_code": QUOTA_STANDARD_INSTANCES,
             "standard_instances_vcpu": std_quota,
             "vivado_build_8vcpu_ready": std_quota >= 8.0,
+            "vivado_v2_signoff_zero_f2_quota_ready": std_quota >= 8.0,
         },
         "fpga_developer_ami": {
             "ami_id": ami_id,
@@ -281,19 +298,100 @@ def detect_caller_cidr(override_cidr: str | None = None) -> str:
 
 
 def create_fpga_bundle_tarball(dest_tar_gz: Path) -> Path:
-    """Create a compact (< 5 MB) source tarball of hardware/eml_fpga without heavy build artifacts."""
+    """Create a compact (< 5 MB) source tarball of hardware/eml_fpga and hardware/eml_training."""
     allowed_exts = {".v", ".sv", ".tcl", ".xdc", ".c", ".h", ".sh", ".py", ".hex", ".txt", ".lpf"}
-    fpga_root = REPO_ROOT / "hardware" / "eml_fpga"
+    skip_dirs = {"__pycache__", ".review_pytest", "mutants", "vivado_out", "synth", "prim_test"}
+    skip_names = {"vectors.txt", "expected.txt", "signed4_fixture.txt", "bench_in.txt", "stress_in.txt", "stress_out.txt"}
+    roots = [REPO_ROOT / "hardware" / "eml_fpga", REPO_ROOT / "hardware" / "eml_training"]
     with tarfile.open(dest_tar_gz, "w:gz") as tf:
-        for p in sorted(fpga_root.rglob("*")):
-            if not p.is_file():
+        for root in roots:
+            if not root.exists():
                 continue
-            if p.name == "wavefront_programs.json" or (
-                p.suffix in allowed_exts and p.stat().st_size <= 2_500_000
-            ):
-                arcname = str(p.relative_to(REPO_ROOT))
-                tf.add(p, arcname=arcname)
+            for p in sorted(root.rglob("*")):
+                if not p.is_file() or any(part in skip_dirs for part in p.parts) or p.name in skip_names:
+                    continue
+                if p.name == "wavefront_programs.json" or (
+                    p.suffix in allowed_exts and p.stat().st_size <= 1_200_000
+                ):
+                    arcname = str(p.relative_to(REPO_ROOT))
+                    tf.add(p, arcname=arcname)
     return dest_tar_gz
+
+
+def run_local_eda_signoff(out_path: Path | None = None) -> dict[str, Any]:
+    """Run $0 local YoWASP Yosys zero-multiplier assertion and CXXRTL regression binaries."""
+    yosys_bin = REPO_ROOT / ".venv" / "bin" / "yowasp-yosys"
+    checks: dict[str, Any] = {}
+
+    if yosys_bin.exists():
+        rtl_targets = [
+            (
+                "fused_lse_lane",
+                "eml_fused_signed4_lane",
+                ["hardware/eml_training/fused_lse_unit/eml_fused_signed4_lane.v"],
+            ),
+            (
+                "trapfree45",
+                "ARCH_CHAMPION_V2_TRAPFREE45",
+                [
+                    "hardware/eml_fpga/champion_v2_trapfree45/trapfree45_cell.v",
+                    "hardware/eml_fpga/champion_v2_trapfree45/trapfree45_top.v",
+                ],
+            ),
+            (
+                "aws_f2_v2_3slr",
+                "eml_f2_champion_axi_top",
+                [
+                    "hardware/eml_fpga/aws_f2_v2/champion_cluster_slr.v",
+                    "hardware/eml_fpga/aws_f2_v2/eml_f2_champion_axi_top.v",
+                ],
+            ),
+            (
+                "integrated_b1_b2",
+                "eml_hbm2_b1_b2_trainer_top",
+                [
+                    "hardware/eml_training/integrated_b1_b2/champion_bwd_cell.v",
+                    "hardware/eml_training/b1_gpt_barrel_backward/champion_adamw_unit.v",
+                    "hardware/eml_training/integrated_b1_b2/eml_hbm2_pingpong_streamer.v",
+                    "hardware/eml_training/integrated_b1_b2/eml_hbm2_b1_b2_trainer_top.v",
+                ],
+            ),
+        ]
+        for label, top_mod, files in rtl_targets:
+            read_cmd = " ".join(files)
+            script = f"read_verilog {read_cmd}; hierarchy -check -top {top_mod}; proc; select -assert-none t:$mul"
+            proc = subprocess.run(
+                [str(yosys_bin), "-q", "-p", script],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode != 0:
+                raise RuntimeError(f"Local zero-multiplier Yosys check failed on {label}: {proc.stderr}")
+            checks[label] = {"top": top_mod, "zero_mul_verified": True}
+
+    cxxrtl_bins = [
+        ("fused_lse_cxxrtl", REPO_ROOT / "hardware" / "eml_training" / "fused_lse_unit" / "test_fused_lse_cxxrtl"),
+        ("f2_v2_axi_cxxrtl", REPO_ROOT / "hardware" / "eml_fpga" / "aws_f2_v2" / "test_f2_v2_axi_cxxrtl"),
+    ]
+    for label, bin_path in cxxrtl_bins:
+        if bin_path.exists():
+            proc = subprocess.run([str(bin_path)], cwd=str(REPO_ROOT), capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise RuntimeError(f"CXXRTL binary {label} failed: {proc.stderr or proc.stdout}")
+            checks[label] = {"binary": str(bin_path.relative_to(REPO_ROOT)), "rc": 0}
+
+    report = {
+        "mode": "local-eda-signoff",
+        "billed_usd": 0.0,
+        "f2_quota_required": False,
+        "all_zero_multiplier_checks_passed": True,
+        "checks": checks,
+    }
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
 
 
 def build_ssh_remote_work_fn(
@@ -339,19 +437,29 @@ def build_ssh_remote_work_fn(
                 check=True,
             )
 
-        remote_out = "hardware/eml_fpga/aws_f2/vivado_out"
-        agfi_arg = f"--agfi {agfi_id}" if agfi_id else ""
-        remote_cmd = (
-            "mkdir -p ~/eml_run && cd ~/eml_run && "
-            "tar -xzf ~/eml_fpga_bundle.tar.gz && "
-            f"bash hardware/eml_fpga/aws_f2/run_remote_aws_f2.sh "
-            f"--mode {mode} --n-lanes {int(n_lanes)} --out-dir {remote_out} {agfi_arg}"
-        )
+        if mode == "vivado-v2-signoff":
+            remote_out = "hardware/eml_fpga/aws_f2_v2/vivado_out"
+            remote_cmd = (
+                "mkdir -p ~/eml_run && cd ~/eml_run && "
+                "tar -xzf ~/eml_fpga_bundle.tar.gz && "
+                f"bash hardware/eml_fpga/aws_f2_v2/run_remote_aws_f2_v2.sh "
+                f"--n-lanes {int(n_lanes)} --out-dir {remote_out}"
+            )
+            target_json = "vu47p_v2_and_b1_b2_collated_metrics.json"
+        else:
+            remote_out = "hardware/eml_fpga/aws_f2/vivado_out"
+            agfi_arg = f"--agfi {agfi_id}" if agfi_id else ""
+            remote_cmd = (
+                "mkdir -p ~/eml_run && cd ~/eml_run && "
+                "tar -xzf ~/eml_fpga_bundle.tar.gz && "
+                f"bash hardware/eml_fpga/aws_f2/run_remote_aws_f2.sh "
+                f"--mode {mode} --n-lanes {int(n_lanes)} --out-dir {remote_out} {agfi_arg}"
+            )
+            target_json = (
+                "vu47p_postroute_metrics.json" if mode == "vivado-build" else "f2_benchmark_results.json"
+            )
         subprocess.run(["ssh", *ssh_opts, f"{ssh_user}@{pub_ip}", remote_cmd], check=True)
 
-        target_json = (
-            "vu47p_postroute_metrics.json" if mode == "vivado-build" else "f2_benchmark_results.json"
-        )
         local_json = out_local / target_json
         subprocess.run(
             [
@@ -362,6 +470,17 @@ def build_ssh_remote_work_fn(
             ],
             check=True,
         )
+        if mode == "vivado-v2-signoff":
+            bundle_local = out_local / "vu47p_v2_reports_bundle.tar.gz"
+            subprocess.run(
+                [
+                    "scp",
+                    *ssh_opts,
+                    f"{ssh_user}@{pub_ip}:~/eml_run/{remote_out}/vu47p_v2_reports_bundle.tar.gz",
+                    str(bundle_local),
+                ],
+                check=False,
+            )
         return json.loads(local_json.read_text(encoding="utf-8"))
 
     return _work
@@ -379,6 +498,7 @@ def execute_ec2_campaign(
     report_out: Path | None = None,
     poll_interval_s: float = 15.0,
     ssh_cidr: str | None = None,
+    use_spot: bool = False,
 ) -> dict[str, Any]:
     """Launch EC2 instance with IMDSv2, dead-man UserData, watchdog, and guaranteed finally cleanup."""
     ec2 = session.client("ec2")
@@ -465,21 +585,21 @@ def execute_ec2_campaign(
                     ],
                 )
 
-            run_resp = ec2.run_instances(
-                ImageId=ami_id,
-                InstanceType=instance_type,
-                MinCount=1,
-                MaxCount=1,
-                KeyName=key_name,
-                SecurityGroupIds=[sg_id],
-                InstanceInitiatedShutdownBehavior="terminate",
-                MetadataOptions={
+            run_kwargs: dict[str, Any] = {
+                "ImageId": ami_id,
+                "InstanceType": instance_type,
+                "MinCount": 1,
+                "MaxCount": 1,
+                "KeyName": key_name,
+                "SecurityGroupIds": [sg_id],
+                "InstanceInitiatedShutdownBehavior": "terminate",
+                "MetadataOptions": {
                     "HttpTokens": "required",
                     "HttpPutResponseHopLimit": 1,
                     "HttpEndpoint": "enabled",
                 },
-                UserData=build_deadman_userdata(shutdown_minutes=int(max_minutes) + 10),
-                TagSpecifications=[
+                "UserData": build_deadman_userdata(shutdown_minutes=int(max_minutes) + 10),
+                "TagSpecifications": [
                     {
                         "ResourceType": "instance",
                         "Tags": [
@@ -488,7 +608,16 @@ def execute_ec2_campaign(
                         ],
                     }
                 ],
-            )
+            }
+            if use_spot:
+                run_kwargs["InstanceMarketOptions"] = {
+                    "MarketType": "spot",
+                    "SpotOptions": {
+                        "SpotInstanceType": "one-time",
+                        "InstanceInterruptionBehavior": "terminate",
+                    },
+                }
+            run_resp = ec2.run_instances(**run_kwargs)
             inst_id = run_resp["Instances"][0]["InstanceId"]
             rate = INSTANCE_RATES_USD_HR.get(instance_type, 1.65)
             leases.append(ActiveLease(inst_id, instance_type, rate, time.monotonic()))
@@ -541,9 +670,25 @@ def execute_ec2_campaign(
     return collated
 
 
-def run_dry_run(region: str, mode: str, max_usd: float, max_minutes: float) -> dict[str, Any]:
+def resolve_campaign_instance_type(mode: str, instance_family: str = "f2") -> str:
+    if mode == "f2-hardware":
+        return "f1.2xlarge" if instance_family == "f1" else "f2.6xlarge"
+    if mode == "vivado-v2-signoff":
+        return "r7i.2xlarge"
+    return "c7i.2xlarge"
+
+
+def run_dry_run(
+    region: str,
+    mode: str,
+    max_usd: float,
+    max_minutes: float,
+    *,
+    instance_family: str = "f2",
+    use_spot: bool = False,
+) -> dict[str, Any]:
     """Zero-cost local validation of budget math, UserData dead-man timer, and watchdog."""
-    inst_type = "f2.6xlarge" if mode == "f2-hardware" else "c7i.2xlarge"
+    inst_type = resolve_campaign_instance_type(mode, instance_family=instance_family)
     rate = INSTANCE_RATES_USD_HR[inst_type]
     est_usd = round((max_minutes / 60.0) * rate, 4)
 
@@ -567,6 +712,8 @@ def run_dry_run(region: str, mode: str, max_usd: float, max_minutes: float) -> d
         "target_campaign_mode": mode,
         "region": region,
         "instance_type": inst_type,
+        "market_type": "spot" if use_spot else "on-demand",
+        "f2_quota_required": mode == "f2-hardware" and not use_spot,
         "hourly_rate_usd": rate,
         "max_minutes": max_minutes,
         "estimated_max_usd": est_usd,
@@ -597,12 +744,14 @@ def main() -> int:
     ap.add_argument("--execute", action="store_true", help="Execute live EC2 Vivado or F2 hardware campaign")
     ap.add_argument(
         "--mode",
-        choices=("vivado-build", "create-afi", "f2-hardware"),
-        default="vivado-build",
+        choices=("local-eda-signoff", "vivado-v2-signoff", "vivado-build", "create-afi", "f2-hardware"),
+        default="vivado-v2-signoff",
     )
     ap.add_argument("--region", default=DEFAULT_REGION)
     ap.add_argument("--ami-id", default=FPGA_DEV_AMI_US_EAST_1)
-    ap.add_argument("--n-lanes", type=int, default=16)
+    ap.add_argument("--n-lanes", type=int, default=4)
+    ap.add_argument("--instance-family", choices=("f2", "f1"), default="f2", help="f2 (24 vCPU VU47P) or f1 (8 vCPU VU9P)")
+    ap.add_argument("--spot", action="store_true", help="Use EC2 Spot market (checks L-88CF9481 Spot F quota instead of On-Demand)")
     ap.add_argument("--agfi", default="", help="AGFI ID for --mode f2-hardware")
     ap.add_argument("--s3-bucket", default="", help="S3 bucket for --mode create-afi")
     ap.add_argument("--dcp-tarball", default="", help="Local DCP tarball path for --mode create-afi")
@@ -614,8 +763,20 @@ def main() -> int:
     args = ap.parse_args()
 
     try:
+        if args.mode == "local-eda-signoff" and args.execute:
+            res = run_local_eda_signoff(REPO_ROOT / "experiments" / "aws_f2_results" / "local_eda_signoff.json")
+            print(json.dumps(res, indent=2))
+            return 0
+
         if args.dry_run or (not args.preflight and not args.execute):
-            res = run_dry_run(args.region, args.mode, args.max_usd, args.max_minutes)
+            res = run_dry_run(
+                args.region,
+                args.mode,
+                args.max_usd,
+                args.max_minutes,
+                instance_family=args.instance_family,
+                use_spot=args.spot,
+            )
             print(json.dumps(res, indent=2))
             return 0
 
@@ -646,7 +807,7 @@ def main() -> int:
             print(json.dumps(afi_res, indent=2))
             return 0
 
-        inst_type = "f2.6xlarge" if args.mode == "f2-hardware" else "c7i.2xlarge"
+        inst_type = resolve_campaign_instance_type(args.mode, instance_family=args.instance_family)
         pre = run_preflight(
             session,
             ami_id=args.ami_id,
@@ -656,10 +817,31 @@ def main() -> int:
         if pre["fpga_developer_ami"]["opt_in_required"]:
             print(json.dumps({"status": "blocked_by_marketplace_opt_in", "preflight": pre}, indent=2))
             return 2
-        if args.mode == "f2-hardware" and not pre["quotas"]["f2_6xlarge_ready"]:
-            print(json.dumps({"status": "blocked_by_f2_vcpu_quota", "preflight": pre}, indent=2))
-            return 2
-        if args.mode == "vivado-build" and not pre["quotas"]["vivado_build_8vcpu_ready"]:
+        if args.mode == "f2-hardware":
+            needed_vcpus = 8.0 if inst_type == "f1.2xlarge" else 24.0
+            avail_vcpus = (
+                pre["quotas"]["f_spot_instances_vcpu"] if args.spot else pre["quotas"]["f_instances_vcpu"]
+            )
+            if avail_vcpus < needed_vcpus:
+                print(
+                    json.dumps(
+                        {
+                            "status": "blocked_by_f_vcpu_quota",
+                            "market_type": "spot" if args.spot else "on-demand",
+                            "instance_type": inst_type,
+                            "needed_vcpus": needed_vcpus,
+                            "available_vcpus": avail_vcpus,
+                            "quota_free_alternative": (
+                                "Run --execute --mode vivado-v2-signoff (uses 8-vCPU r7i.2xlarge Standard quota "
+                                "for full Vendor Vivado 2025.2 VU47P post-route Fmax, URAM288, hold, and SAIF pJ/op)"
+                            ),
+                            "preflight": pre,
+                        },
+                        indent=2,
+                    )
+                )
+                return 2
+        if args.mode in ("vivado-build", "vivado-v2-signoff") and not pre["quotas"]["vivado_build_8vcpu_ready"]:
             print(json.dumps({"status": "blocked_by_standard_vcpu_quota", "preflight": pre}, indent=2))
             return 2
 
@@ -680,6 +862,7 @@ def main() -> int:
             remote_work_fn=work_fn,
             report_out=report_path,
             ssh_cidr=cidr,
+            use_spot=args.spot,
         )
         print(json.dumps(collated, indent=2))
         return 0

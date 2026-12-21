@@ -66,22 +66,23 @@ KNOWN = {
 }
 
 GADGETS = {
-    # name: (tree, numpy fn, mpmath fn, strata where Lean says it holds)
+    # name: (tree, numpy fn, mpmath fn, strata where Lean says it holds,
+    #        the target's Log arguments: () for an entire function)
     "x - 1 = eml(L x, e)  [decTree, global]":
-        (compact.dec_tree(x), lambda z: z - 1, lambda z: z - 1, ALL),
+        (compact.dec_tree(x), lambda z: z - 1, lambda z: z - 1, ALL, ()),
     "-Log x  [negLogTree, global]":
-        (compact.neg_log_tree(x), lambda z: -np.log(z), lambda z: -mp.log(z), ALL),
+        (compact.neg_log_tree(x), lambda z: -np.log(z), lambda z: -mp.log(z), ALL, (x,)),
     "exp x = eml(x, 1)  [global]":
-        (EML(x, ONE), np.exp, mp.exp, ALL),
+        (EML(x, ONE), np.exp, mp.exp, ALL, ()),
     "Log x = L(x)  [off the negative axis: Im Log < pi]":
-        (L(x), np.log, mp.log, ALL - {"neg_real"}),
+        (L(x), np.log, mp.log, ALL - {"neg_real"}, (x,)),
     "e - x = eml(1, exp x)  [strip]":
         (EML(ONE, EML(x, ONE)), lambda z: np.e - z, lambda z: mp.e - z,
-         {"strip", "pos_real", "neg_real"}),
+         {"strip", "pos_real", "neg_real"}, ()),
     "-x  [negTree, strip only]":
-        (compact.neg_tree(x), lambda z: -z, lambda z: -z, {"strip", "pos_real", "neg_real"}),
+        (compact.neg_tree(x), lambda z: -z, lambda z: -z, {"strip", "pos_real", "neg_real"}, ()),
     "-x  [negGlobalTree, global]":
-        (compact.neg_global_tree(x), lambda z: -z, lambda z: -z, ALL),
+        (compact.neg_global_tree(x), lambda z: -z, lambda z: -z, ALL, ()),
 }
 
 IMPOSTOR_LN2 = EML(ONE, EML(E, EML(E, EML(EML(E, ONE), E))))
@@ -95,7 +96,12 @@ IMPOSTORS = {
 
 
 def known_laws(res, budget) -> dict:
+    """Each known law: a basis rule or derivable (empirical tier: the pass
+    criterion), and separately its sound status: Lean-proved itself, or
+    derivable from Lean-bound rules only."""
+    from eml import lean_laws
     rules = res["selection"].rules
+    sound = res.get("sound_selection")
     pts = res["library"].points
     alive = {(i.lhs, i.rhs): i for i in res["identities"]}
     out = {}
@@ -103,25 +109,38 @@ def known_laws(res, budget) -> dict:
         idn = alive.get((lhs, rhs)) or laws.judge(lhs, rhs, points=pts)
         is_rule = any(r.lhs == lhs and r.rhs == rhs for r in rules)
         ok, st = ruler.derivable(lhs, rhs, idn.holds, rules, budget, pts) if idn.alive else (False, None)
+        law = lean_laws.lookup(lhs, rhs)
+        s_rules = sound.rules if sound is not None else []
+        s_ok, s_st = (ruler.derivable(lhs, rhs, idn.holds, s_rules, budget, pts)
+                      if idn.alive and s_rules else (False, None))
         label_ok = idn.label == want
         out[name] = {"lhs": pretty(lhs), "rhs": pretty(rhs), "size": internal_count(lhs),
                      "label": idn.label, "expected_label": want, "holds": list(idn.holds),
                      "basis_rule": is_rule, "derivable": ok,
+                     "derivability": st.derivability if st is not None else None,
+                     "lean_theorem": law.theorem if law is not None else None,
+                     "sound": ("lean-proved" if law is not None else
+                               "derived from Lean rules" if s_ok else "not sound"),
+                     "empirical": "basis rule" if is_rule else (
+                         f"derived ({st.derivability})" if ok else "not derived"),
                      "pass": bool(idn.alive and (is_rule or ok) and label_ok)}
     return out
 
 
 def gadgets(pts) -> dict:
     out = {}
-    for name, (tree, f_np, f_mp, want) in GADGETS.items():
-        prof = laws.profile_against(tree, f_np, f_mp, pts)
+    for name, (tree, f_np, f_mp, want, sites) in GADGETS.items():
+        prof = laws.profile_against(tree, f_np, f_mp, pts, target_sites=sites)
         holds = {s for s, v in prof.items() if v == "holds"}
         fails = {s for s, v in prof.items() if v.startswith("fails")}
-        # Unchecked strata (overflow at probes) count as neither.
-        ok = holds <= want and not (want - holds - {s for s, v in prof.items() if v == "unchecked"})
+        # Unchecked strata ("unchecked: <cause>": overflow at probes, a cut the
+        # exact evaluator cannot settle) count as neither.
+        unchecked = {s for s, v in prof.items() if v.startswith("unchecked")}
+        ok = holds <= want and not (want - holds - unchecked)
         out[name] = {"tree": pretty(tree), "internals": internal_count(tree), "profile": prof,
                      "expected_holds": sorted(want, key=STRATA.index),
                      "strip_only": "generic" not in holds and "strip" in holds,
+                     "unchecked_expected": sorted(unchecked & want, key=STRATA.index),
                      "pass": bool(ok and not (fails & want))}
     return out
 
@@ -169,6 +188,8 @@ def main() -> None:
         print(f"\n== {k}: {'PASS' if passed[k] else 'FAIL'}")
         for name, v in c.items():
             extra = v.get("label") or v.get("caught_by") or v.get("profile")
+            if "sound" in v:
+                extra = f"{extra}; sound: {v['sound']}; empirical: {v['empirical']}"
             print(f"  {'ok ' if v['pass'] else 'BAD'} {name}: {extra}")
     print("\nGate 1:", "PASS" if summary["all_passed"] else "FAIL")
 

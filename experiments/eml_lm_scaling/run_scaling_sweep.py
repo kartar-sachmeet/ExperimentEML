@@ -18,6 +18,7 @@ from .models import (
     PureEMLLM,
     PureEMLLM_ShiftAdamW,
     LogMuP_PureEML_LM,
+    LogMuP_ExactAttention_LM,
     LogMuP_PureEML_LM_ShiftAdamW,
     Shape,
     counts,
@@ -35,13 +36,14 @@ MODELS = {
         PureEMLLM,
         PureEMLLM_ShiftAdamW,
         LogMuP_PureEML_LM,
+        LogMuP_ExactAttention_LM,
         LogMuP_PureEML_LM_ShiftAdamW,
     )
 }
 MICRO = [Shape(8,16,1,2),Shape(12,24,1,2),Shape(16,32,1,2)]
 
 
-def train_run(corpus, shape, architecture, budgets, *, seed, stream_seed, batch, val_tokens, device, lr=2**-10, grad_clip=0.0):
+def train_run(corpus, shape, architecture, budgets, *, seed, stream_seed, batch, val_tokens, device, lr=2**-10, grad_clip=0.0, fixed_lr=None, halve_after=()):
     budgets = sorted(set(budgets))
     context = corpus.manifest["context"]
     if not budgets or any(d<=0 or d%context for d in budgets):
@@ -49,13 +51,24 @@ def train_run(corpus, shape, architecture, budgets, *, seed, stream_seed, batch,
     # All checkpoints except the final one must be at a full optimizer update.
     if any(d%(batch*context) for d in budgets[:-1]):
         raise ValueError("intermediate checkpoint would change optimizer batch size")
+    if halve_after:
+        if fixed_lr is None or architecture not in ("StandardTransformerLM", "LogMuP_PureEML_LM_ShiftAdamW"):
+            raise ValueError("halving requires an explicit rate on the paired dense or shift arm")
+        if (list(halve_after) != sorted(set(halve_after)) or
+                any(d <= 0 or d >= budgets[-1] or d % (batch * context) for d in halve_after)):
+            raise ValueError("halving points must be increasing full batches inside the run")
+        if architecture.endswith("ShiftAdamW") and fixed_lr * 2**-len(halve_after) < 2**-31:
+            raise ValueError("halving exceeds the hardware shift range")
     torch.manual_seed(seed)
     model = MODELS[architecture](shape).to(device)
-    is_logmup = architecture in ("LogMuP_PureEML_LM", "LogMuP_PureEML_LM_ShiftAdamW")
+    is_logmup = isinstance(model, LogMuP_PureEML_LM)
     is_shift_opt = architecture in ("PureEMLLM_ShiftAdamW", "LogMuP_PureEML_LM_ShiftAdamW")
     target_shift = 5 + max(0, int(round(0.5 * math.log2(max(1.0, shape.width / 48.0))))) if is_logmup else None
     init_lr = (2.0 ** (-target_shift)) if is_logmup else lr
-    if architecture == "StandardTransformerLM_MuP":
+    # Explicit fixed rates override both MuP parameter groups and LogMuP warmup.
+    if fixed_lr is not None:
+        init_lr = fixed_lr
+    if architecture == "StandardTransformerLM_MuP" and fixed_lr is None:
         lr_emb = 2.0 ** -9
         lr_hid = lr_emb * min(1.0, 32.0 / float(shape.width))
         emb_params = list(model.embedding.parameters())
@@ -84,7 +97,13 @@ def train_run(corpus, shape, architecture, budgets, *, seed, stream_seed, batch,
         if torch.device(device).type=="cuda":
             torch.cuda.synchronize()
         start = time.perf_counter()
-        if is_logmup:
+        if consumed in halve_after:
+            for group in optimizer.param_groups:
+                group["lr"] *= 0.5
+                # Keep the per-update weight decay equal to B1's fixed 2^-17.
+                if architecture == "StandardTransformerLM":
+                    group["weight_decay"] *= 2
+        if is_logmup and fixed_lr is None:
             step_idx = steps + 1
             cur_shift = target_shift + max(0, 2 - (step_idx + 3) // 4)
             cur_lr = 2.0 ** (-cur_shift)

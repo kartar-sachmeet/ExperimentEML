@@ -1,0 +1,89 @@
+{
+  "mode": "execute",
+  "started_epoch_s": 1797208978.591229,
+  "finished_epoch_s": 1797216237.5394347,
+  "wall_clock_minutes": 120.98,
+  "watchdog_triggered": false,
+  "safety_cap_usd": 5.0,
+  "total_accrued_usd": 1.9321,
+  "total_gpu_hours": 2.0144,
+  "pods": [
+    {
+      "role": "eml-lm-cuda",
+      "pod_id": "fmy00qt20g43qg",
+      "gpu_type": "NVIDIA GeForce RTX 4090",
+      "ephemeral": true,
+      "hourly_rate_usd": 0.89,
+      "elapsed_minutes": 120.86,
+      "accrued_usd": 1.7928,
+      "job_rc": null,
+      "artifacts_downloaded": true,
+      "error": "TimeoutExpired(['ssh', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=4', '-T', '-i', '/home/sachmeet/.ssh/id_ed25519_runpod', '-p', '40140', 'root@213.192.2.102', 'bash /workspace/ExperimentEML/scripts/runpod_continuous_emlrs.sh --role eml-lm-cuda'], 7199.999975559069)",
+      "note": "All 3 d_model=128 CUDA heads trained & evaluated; auto-terminated at 120m lease cap during CPU float64 micro-ablation"
+    },
+    {
+      "role": "rtx-1080p",
+      "pod_id": "7dotuxixbbehrg",
+      "gpu_type": "NVIDIA GeForce RTX 4090",
+      "ephemeral": true,
+      "hourly_rate_usd": 0.89,
+      "elapsed_minutes": 0.64,
+      "accrued_usd": 0.0095,
+      "job_rc": 0,
+      "artifacts_downloaded": true,
+      "error": ""
+    },
+    {
+      "role": "jepa-mpc-v2",
+      "pod_id": "v7kzdksgr0p3dt",
+      "gpu_type": "NVIDIA GeForce RTX 4090",
+      "ephemeral": true,
+      "hourly_rate_usd": 0.89,
+      "elapsed_minutes": 1.05,
+      "accrued_usd": 0.0156,
+      "job_rc": 0,
+      "artifacts_downloaded": true,
+      "error": ""
+    },
+    {
+      "role": "gr-syzygy-a100-fp64",
+      "pod_id": "sjdidl7coo5a3e",
+      "gpu_type": "NVIDIA L40S",
+      "ephemeral": true,
+      "hourly_rate_usd": 1.09,
+      "elapsed_minutes": 0.0,
+      "accrued_usd": 0.0,
+      "job_rc": 0,
+      "artifacts_downloaded": true,
+      "error": ""
+    }
+  ],
+  "shutdown_actions": [
+    {
+      "pod_id": "fmy00qt20g43qg",
+      "role": "eml-lm-cuda",
+      "action": "terminated",
+      "usd": 1.7928
+    }
+  ],
+  "post_shutdown_account_snapshot": [
+    {
+      "id": "f3vfep79ilxllt",
+      "name": "eml-3track-2h-4090",
+      "status": "EXITED"
+    },
+    {
+      "id": "bgvp95g1ydrgq3",
+      "name": "eml-rtx4090-discovery",
+      "status": "EXITED"
+    },
+    {
+      "id": "u84lvt44rg70qm",
+      "name": "eml9-sweep",
+      "status": "EXITED"
+    }
+  ],
+  "previous_runs_usd": 0.0753,
+  "cumulative_campaign_usd": 1.8681,
+  "initial_tar_timeout_pod_usd": 0.064
+}

@@ -1,0 +1,18 @@
+Verilator 5.054, local simulation
+PASS windows=8256 readers=4 peak_in_flight=32 faults=6
+R1 OCL accepted writes=1 reads=3
+R1 CONTROL PASS
+PASS mux=15 ports=32 bursts=256 beats=4096
+Yosys 0.69, pre-map checks on R1_HBM32 ATG
+Found and reported 0 problems.
+Full fixture mock SDK. Simulated registers and counters. Deliberate wrong ID and readback corruption, then clean run.
+R1_HBM32=0
+R1 failure: wrong image
+R1 failure: DMA readback mismatch
+R1 PASS
+R1_HBM32=1
+R1 failure: wrong image
+R1 failure: DMA readback mismatch
+R1 PASS
+PASS rom-error rejected at 11
+PASS weight-error rejected at 119314

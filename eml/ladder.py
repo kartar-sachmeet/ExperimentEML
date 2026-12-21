@@ -16,8 +16,9 @@ Rungs (Lean theorem in brackets):
 6. ``fract x`` and ``floor x`` for every real ``x``, from the branch cut of
    ``Log`` (``fract_real``, ``floor_real``).
 7. ``Gamma`` and ``x!`` as the limit of a certified family (``gamma_limit``).
-8. The 2-point DFT and the Gaussian as a fixed point of the Fourier integral
-   (``dft_two``, ``gauss_fourier_fixed``).
+19. The 2-point DFT, the multiplication-free 4-point complex DFT on ``C^4``,
+20. and the Gaussian as a fixed point of the Fourier integral
+    (``dft_two``, ``dft_four_complex``, ``gauss_fourier_fixed``).
 """
 from __future__ import annotations
 
@@ -186,6 +187,46 @@ def gamma_seq(t: Node, n: int) -> Node:
 
 
 # ------------------------------------------------------------------ rung 8
+
+def dft4_re0(xr0: Node, xr1: Node, xr2: Node, xr3: Node) -> Node:
+    """``Re DFT_4[0] = (xr0 + xr2) + (xr1 + xr3)`` (``dft4Re0Tree``)."""
+    return add_total(add_total(xr0, xr2), add_total(xr1, xr3))
+
+
+def dft4_im0(xi0: Node, xi1: Node, xi2: Node, xi3: Node) -> Node:
+    """``Im DFT_4[0] = (xi0 + xi2) + (xi1 + xi3)`` (``dft4Im0Tree``)."""
+    return add_total(add_total(xi0, xi2), add_total(xi1, xi3))
+
+
+def dft4_re1(xr0: Node, xr2: Node, xi1: Node, xi3: Node) -> Node:
+    """``Re DFT_4[1] = (xr0 - xr2) + (xi1 - xi3)`` (``dft4Re1Tree``)."""
+    return add_total(sub_total(xr0, xr2), sub_total(xi1, xi3))
+
+
+def dft4_im1(xr1: Node, xr3: Node, xi0: Node, xi2: Node) -> Node:
+    """``Im DFT_4[1] = (xi0 - xi2) - (xr1 - xr3)`` (``dft4Im1Tree``)."""
+    return sub_total(sub_total(xi0, xi2), sub_total(xr1, xr3))
+
+
+def dft4_re2(xr0: Node, xr1: Node, xr2: Node, xr3: Node) -> Node:
+    """``Re DFT_4[2] = (xr0 + xr2) - (xr1 + xr3)`` (``dft4Re2Tree``)."""
+    return sub_total(add_total(xr0, xr2), add_total(xr1, xr3))
+
+
+def dft4_im2(xi0: Node, xi1: Node, xi2: Node, xi3: Node) -> Node:
+    """``Im DFT_4[2] = (xi0 + xi2) - (xi1 + xi3)`` (``dft4Im2Tree``)."""
+    return sub_total(add_total(xi0, xi2), add_total(xi1, xi3))
+
+
+def dft4_re3(xr0: Node, xr2: Node, xi1: Node, xi3: Node) -> Node:
+    """``Re DFT_4[3] = (xr0 - xr2) - (xi1 - xi3)`` (``dft4Re3Tree``)."""
+    return sub_total(sub_total(xr0, xr2), sub_total(xi1, xi3))
+
+
+def dft4_im3(xr1: Node, xr3: Node, xi0: Node, xi2: Node) -> Node:
+    """``Im DFT_4[3] = (xi0 - xi2) + (xr1 - xr3)`` (``dft4Im3Tree``)."""
+    return add_total(sub_total(xi0, xi2), sub_total(xr1, xr3))
+
 
 def gauss() -> Node:
     """``exp(-pi x^2) = 1/exp(pi x^2)``: its own Fourier transform (``gauss_fourier_fixed``)."""

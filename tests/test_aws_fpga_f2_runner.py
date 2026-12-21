@@ -219,7 +219,70 @@ def test_imdsv2_required_and_cidr_32_ssh_ingress_and_bundle_tarball(tmp_path: Pa
     assert sg_kwargs["GroupId"] == "sg-imdsv2-01"
     assert sg_kwargs["IpPermissions"][0]["IpRanges"][0]["CidrIp"] == "203.0.113.5/32"
 
-    # Verify compact bundle tarball builds cleanly under 5 MB
+    # Verify compact bundle tarball builds cleanly under 5 MB and includes both eml_fpga v2 and eml_training
     tar_out = runner.create_fpga_bundle_tarball(tmp_path / "bundle.tar.gz")
     assert tar_out.exists()
     assert 10_000 < tar_out.stat().st_size < 5_000_000
+    import tarfile
+    with tarfile.open(tar_out, "r:gz") as tf:
+        names = set(tf.getnames())
+    assert "hardware/eml_fpga/aws_f2_v2/run_remote_aws_f2_v2.sh" in names
+    assert "hardware/eml_fpga/aws_f2_v2/build_vu47p_b1_b2_and_trapfree_vivado.tcl" in names
+    assert "hardware/eml_fpga/aws_f2_v2/tb_fused_lane_saif_xsim.v" in names
+    assert "hardware/eml_training/fused_lse_unit/eml_fused_signed4_lane.v" in names
+    assert "hardware/eml_training/integrated_b1_b2/eml_hbm2_b1_b2_trainer_top.v" in names
+
+
+def test_quota_free_vivado_v2_signoff_and_spot_f1_f2_routing(tmp_path: Path) -> None:
+    # 1. Quota-free vivado-v2-signoff dry-run uses r7i.2xlarge (Standard 8-vCPU quota, 0 F2 quota required)
+    dry_v2 = runner.run_dry_run("us-east-1", "vivado-v2-signoff", max_usd=2.0, max_minutes=60.0)
+    assert dry_v2["instance_type"] == "r7i.2xlarge"
+    assert dry_v2["f2_quota_required"] is False
+    assert dry_v2["within_cap"] is True
+
+    # 2. Spot F1 (8 vCPU) routing passes Spot InstanceMarketOptions without On-Demand F quota
+    ec2 = MagicMock()
+    ec2.describe_images.return_value = {
+        "Images": [{"ImageId": runner.FPGA_DEV_AMI_US_EAST_1, "Name": "FPGA Developer AMI 1.19.5"}]
+    }
+    ec2.create_key_pair.return_value = {"KeyMaterial": "mock"}
+    ec2.create_security_group.return_value = {"GroupId": "sg-spot-01"}
+    ec2.run_instances.return_value = {"Instances": [{"InstanceId": "i-spotf101"}]}
+    ec2.describe_instances.return_value = {
+        "Reservations": [{"Instances": [{"InstanceId": "i-spotf101", "PublicIpAddress": "198.51.100.55"}]}]
+    }
+    ec2.get_waiter.return_value = MagicMock()
+
+    sq = MagicMock()
+
+    def _get_quota(ServiceCode: str, QuotaCode: str):
+        mapping = {
+            runner.QUOTA_F_INSTANCES: 0.0,
+            runner.QUOTA_F_SPOT_INSTANCES: 8.0,
+            runner.QUOTA_STANDARD_INSTANCES: 8.0,
+        }
+        return {"Quota": {"QuotaCode": QuotaCode, "Value": mapping[QuotaCode]}}
+
+    sq.get_service_quota.side_effect = _get_quota
+    sess = _mock_session(ec2, sq)
+
+    pre = runner.run_preflight(sess)
+    assert pre["quotas"]["f2_6xlarge_ready"] is False
+    assert pre["quotas"]["f1_spot_8vcpu_ready"] is True
+    assert pre["quotas"]["vivado_v2_signoff_zero_f2_quota_ready"] is True
+
+    res_spot = runner.execute_ec2_campaign(
+        sess,
+        mode="f2-hardware",
+        ami_id=runner.FPGA_DEV_AMI_US_EAST_1,
+        instance_type="f1.2xlarge",
+        max_usd=3.0,
+        max_minutes=30.0,
+        remote_work_fn=lambda inst, ip, kf: {"spot_ok": True},
+        report_out=tmp_path / "spot_report.json",
+        use_spot=True,
+    )
+    assert res_spot["all_instances_terminated"] is True
+    run_kwargs = ec2.run_instances.call_args.kwargs
+    assert run_kwargs["InstanceMarketOptions"]["MarketType"] == "spot"
+    assert run_kwargs["InstanceType"] == "f1.2xlarge"

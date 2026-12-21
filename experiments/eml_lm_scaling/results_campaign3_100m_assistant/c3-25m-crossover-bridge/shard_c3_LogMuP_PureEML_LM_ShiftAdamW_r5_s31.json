@@ -1,0 +1,130 @@
+{
+  "campaign": "track_b3_campaign3_100m_tokens_and_assistant",
+  "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+  "rung": 5,
+  "seed": 31,
+  "N_total": 24999072,
+  "max_D": 50331648,
+  "corpus": {
+    "corpus_npz": "/tmp/b3_corpus_100m_ctx128.npz",
+    "sha256": "4afb9cc1d56534df05a5ce15ef04334e53de74da5d51ffac5d0c4b4d4b2c5be0",
+    "manifest": {
+      "context": 128,
+      "excluded_cross_split_substring_length": 63,
+      "split_seed": 41,
+      "splits": {
+        "test": {
+          "bytes_sha256": "1262d56a8460fbe8c1cd035d43d588e188b984ee5cb0417786210f5601047e70",
+          "documents": 12671,
+          "documents_sha256": "df42d9e1b0ffa06cc7142689019764da1236e5322112c837aac209ea06e55329",
+          "rejected": 8,
+          "windows": 97507
+        },
+        "train": {
+          "bytes_sha256": "90e9b44ca51d3c6bbef983de132300159a790a3f0cedc5f1572dc2351c5dae6b",
+          "documents": 230571,
+          "documents_sha256": "25a0ee49657cafe458d77ec6098cc5c0da121b17949b432887481242fae27318",
+          "rejected": 416643,
+          "windows": 1378618
+        },
+        "val": {
+          "bytes_sha256": "51baf460f77c39a52f160385e3d949a2a266a9a6a0427627d47d5998d9cf3ef3",
+          "documents": 12760,
+          "documents_sha256": "9fa08915e784ba13a8cff84f02f768c51e180d2dea40c5b0a3f1f93e2f354765",
+          "rejected": 20093,
+          "windows": 80113
+        }
+      },
+      "vocab": 256
+    }
+  },
+  "dense_lr_calibration": null,
+  "observations": [
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "shape": {
+        "width": 544,
+        "hidden": 1748,
+        "layers": 8,
+        "heads": 4
+      },
+      "N_total": 24999072,
+      "N_non_emb": 24859808,
+      "D": 1048576,
+      "steps": 128,
+      "context": 128,
+      "val_nll_nats": 2.315940793793104,
+      "BPB": 3.3411962981977608,
+      "train_seconds": 33.475,
+      "tokens_per_second": 31324.1,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "shape": {
+        "width": 544,
+        "hidden": 1748,
+        "layers": 8,
+        "heads": 4
+      },
+      "N_total": 24999072,
+      "N_non_emb": 24859808,
+      "D": 4194304,
+      "steps": 512,
+      "context": 128,
+      "val_nll_nats": 1.7426954513910307,
+      "BPB": 2.5141780855015936,
+      "train_seconds": 131.974,
+      "tokens_per_second": 31781.3,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "shape": {
+        "width": 544,
+        "hidden": 1748,
+        "layers": 8,
+        "heads": 4
+      },
+      "N_total": 24999072,
+      "N_non_emb": 24859808,
+      "D": 16777216,
+      "steps": 2048,
+      "context": 128,
+      "val_nll_nats": 1.3104366267271237,
+      "BPB": 1.8905604227784831,
+      "train_seconds": 525.858,
+      "tokens_per_second": 31904.5,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "seed": 31,
+      "shape": {
+        "width": 544,
+        "hidden": 1748,
+        "layers": 8,
+        "heads": 4
+      },
+      "N_total": 24999072,
+      "N_non_emb": 24859808,
+      "D": 50331648,
+      "steps": 6144,
+      "context": 128,
+      "val_nll_nats": 1.1141526380352365,
+      "BPB": 1.607382485686792,
+      "train_seconds": 1575.555,
+      "tokens_per_second": 31945.3,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    }
+  ],
+  "assistant_sft": null,
+  "assistant_evaluation": null
+}

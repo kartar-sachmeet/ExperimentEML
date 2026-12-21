@@ -1,0 +1,31 @@
+# Reasoning sources for the 128-byte LM
+
+Reviewed 2026-12-15 using publisher documentation, papers and license files. The [local audit](TEACHING_TRANSFER.md) measures the original GSM8K and AQuA training splits. **Start with short, independently checkable arithmetic and deduction.** For the Apache-2.0 preference, start with selected Reasoning Gym generators and review their dependencies. NVIDIA’s packaged dataset has different terms. Keep GSM8K for a longer-context comparison.
+
+## Published examples with explicit terms
+
+| Source | Evidence and proposed use |
+|---|---|
+| [NVIDIA Nemotron-RL-ReasoningGym-v1](https://huggingface.co/datasets/nvidia/Nemotron-RL-ReasoningGym-v1/blob/main/README.md) | **CC BY 4.0** explicitly covers this dataset. NVIDIA describes 15,000 samples across 104 environments and commercial use. Select short arithmetic and logic tasks, verify the answer format against the environment and exclude metadata from prompts. The card does not establish how many fit our context. |
+| [OpenAI GSM8K dataset card](https://huggingface.co/datasets/openai/gsm8k) | **MIT** on the dataset card, consistent with the [repository license](https://github.com/openai/grade-school-math/blob/master/LICENSE). [OpenAI describes](https://github.com/openai/grade-school-math#dataset-details) human-written multistep problems, calculator annotations and a final numeric answer. Use the main training split only for development, reserve test and disclose calculator use. Full solutions can exceed the byte budget. |
+| [NVIDIA OpenMathInstruct-2](https://huggingface.co/datasets/nvidia/OpenMathInstruct-2/blob/main/README.md) | **CC BY 4.0** on the dataset card. Llama-generated solutions and augmented problems draw on GSM8K and MATH training questions. Defer for this experiment given length, possible solution errors and overlap with those benchmarks. Track parent problems and review upstream terms before republishing. |
+
+For shared CC BY material, credit the source, link [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), indicate modifications and preserve applicable notices. Keep OpenAI’s copyright and MIT permission notice with copies or substantial portions.
+
+## Generators and releases with narrower evidence
+
+| Source | What the primary evidence supports | Byte LM decision |
+|---|---|---|
+| [AI2 ProofWriter paper](https://arxiv.org/pdf/2012.13048) | The authors extend RuleTaker with proof and abduction tasks. I could not access the [AI2 release page](https://allenai.org/data/proofwriter) or verify a permissive grant for the examples or generator. | Hold the archive pending confirmation. For fresh tasks, label open-world unknowns separately from falsehoods and validate proof steps. Group related RuleTaker theories together across sources. |
+| [AI2 RuleTaker](https://github.com/allenai/ruletaker#dataset) | [Apache-2.0 repository](https://github.com/allenai/ruletaker/blob/master/LICENSE) includes a generator using ProbLog. The README links a separate dataset without stating its license and flags inconsistent theories involving negation. | Prefer short, positive rules with independently recomputed closure. Check solver terms separately. Leave the external archive out until its terms are verified. |
+| [PrOntoQA and PrOntoQA-OOD](https://github.com/asaparov/prontoqa) | [Apache-2.0 repository](https://github.com/asaparov/prontoqa/blob/main/LICENSE) includes the generator and a bundled OOD archive. The README distinguishes the original v1 branch from main and notes regenerated examples. No separate data-specific terms verified. | Pin the revision. Generate short fictional taxonomies, verify each inference and reserve unseen depths and rule structures for evaluation. Keep the published OOD set out of training. |
+| [Google DeepMind mathematics_dataset](https://github.com/google-deepmind/mathematics_dataset#pre-generated-data) | [Apache-2.0 code](https://github.com/google-deepmind/mathematics_dataset/blob/master/LICENSE). The README links separately hosted files without specifying a data license. Version 1 allows questions up to 160 characters and answers up to 30. | Generate small arithmetic, remainder or comparison problems. Recompute answers and hold out operand ranges. Measure serialized UTF-8 bytes before inclusion. |
+| [Reasoning Gym](https://github.com/open-thought/reasoning-gym) | [Apache-2.0 library](https://github.com/open-thought/reasoning-gym/blob/main/LICENSE) offers task scorers. [Basic arithmetic](https://github.com/open-thought/reasoning-gym/blob/main/reasoning_gym/arithmetic/basic_arithmetic.py) seeds each item with base seed plus index. | Use disjoint effective seed ranges. Adjacent base seeds can reproduce nearly the same stream. Check task-specific assets and scoring, including partial credit. NVIDIA’s grant above covers its named release. |
+
+[Apache-2.0 §4](https://www.apache.org/licenses/LICENSE-2.0#redistribution) sets conditions for redistributing covered code, including retaining relevant notices, providing the license and identifying modified files. A code license alone does not settle rights to separately hosted examples or every generated output. Record template and asset provenance before distributing generated text.
+
+## Controls for this repository
+
+1. [The corpus packer](../../experiments/eml_lm_scaling/corpus.py) skips documents of 128 bytes or fewer at context 128 and slices longer ones into 129-byte frames. Passing individual short questions directly would silently discard them. Use a separate example-aware loader with a masked padding loss. Keep the prompt, delimiter, answer and terminator together within 129 bytes. Report exclusions by task.
+2. Split by underlying problem, proof graph and template family before rendering variants. Preserve official test boundaries. Pin source revisions, license evidence, generator settings, ordered frame hashes and scored byte counts. Replay identical examples across [all three arms](../../experiments/eml_lm_scaling/hybrid_scale.py).
+3. Report answer-only loss and free-generation accuracy by difficulty alongside whole-frame bits per byte. Verify arithmetic results or proof steps independently. Frequent template text can lower whole-frame loss without improving reasoning.

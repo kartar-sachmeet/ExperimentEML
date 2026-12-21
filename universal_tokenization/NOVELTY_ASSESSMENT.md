@@ -1,0 +1,3 @@
+# Novelty assessment
+
+No priority claim. Latent gauge freedom, channel sufficiency, occupancy descriptors, embedding regression, teacher prediction, common token sequences and signed-log projection all have established precedents. The local contribution is a reproducible combination of a checked fiber criterion, explicit view-dependent retrieval ceilings, complementary splits, residual modality probes, and an isolated bridge to this repository's trained models and row format. The most interesting observation is the reversal of the local descriptor advantage under grayscale. Comparison against contrast-invariant local descriptors, larger independent grids and matched dual encoders is necessary before proposing a method. See [literature](LITERATURE_REVIEW.md).

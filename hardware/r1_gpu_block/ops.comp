@@ -1,0 +1,94 @@
+#version 450
+layout(local_size_x=64) in;
+layout(binding=0,std430) buffer Data { float a[]; };
+layout(push_constant) uniform P {uint op,x,w,y,g,z,d,b,c;} p;
+shared float red[64];
+float reduce(float v){
+    uint u=gl_LocalInvocationID.x;
+    red[u]=v;
+    for(uint s=32;s>0;s>>=1){
+        barrier();
+        if(u<s) red[u]+=red[u+s];
+    }
+    barrier();
+    return red[0];
+}
+void main(){
+    uint i=(gl_WorkGroupID.y*gl_NumWorkGroups.x+gl_WorkGroupID.x)*64+gl_LocalInvocationID.x;
+    uint x=p.x,w=p.w,y=p.y,g=p.g,z=p.z,d=p.d,b=p.b,c=p.c;
+    if(p.op<=1){ // RMSNorm and input gradient
+        uint off=gl_WorkGroupID.x*1536, lane=gl_LocalInvocationID.x;
+        float r=0;
+        for(uint j=lane;j<1536;j+=64) r+=a[x+off+j]*a[x+off+j];
+        float inv=inversesqrt(reduce(r)/1536+1e-6);
+        float proj=0;
+        if(p.op==1){
+            barrier(); r=0;
+            for(uint j=lane;j<1536;j+=64) r+=a[x+off+j]*a[w+j]*a[g+off+j];
+            proj=reduce(r)*inv*inv/1536;
+        }
+        for(uint j=lane;j<1536;j+=64)
+            a[y+off+j]=inv*(p.op==0 ? a[x+off+j]*a[w+j] : a[g+off+j]*a[w+j]-a[x+off+j]*proj);
+    } else if(p.op==2 || p.op==3){ // rotary, inverse rotary, bias
+        uint l=i%128, t=i/d, h=i^64;
+        bool f=p.op==2;
+        float v=a[x+i]+(f?a[w+i%d]:0),u=a[x+h]+(f?a[w+h%d]:0);
+        a[y+i]=v*a[g+t*128+l]+((l<64)==f?-u:u)*a[z+t*128+l];
+    } else if(p.op==4) a[y+i]=a[x+i]+a[w+i%d];
+    else if(p.op==5){ // attention probabilities (16 positions)
+        uint h=i%12,t=i/12;
+        float v[16],peak=-1e30,total=0;
+        for(uint j=0;j<=t;j++){
+            float score=0;
+            for(uint k=0;k<128;k++) score+=a[x+i*128+k]*a[w+j*256+(h/6)*128+k];
+            v[j]=score*inversesqrt(128.0);
+            peak=max(peak,v[j]);
+        }
+        for(uint j=0;j<=t;j++) total+=exp(v[j]-peak);
+        for(uint j=0;j<16;j++) a[y+i*16+j]=j>t?0:exp(v[j]-peak)/total;
+    } else if(p.op==6 || p.op==7){
+        uint h=i/128%12,l=i%128;
+        float v=0;
+        for(uint j=0;j<16;j++) v+=a[x+i/128*16+j]*a[w+j*256+h/6*128+l];
+        a[y+i]=p.op==6?v:v*inversesqrt(128.0);
+    } else if(p.op==8){ // dScores
+        float v[16],mean=0;
+        for(uint j=0;j<16;j++){
+            float r=0;
+            for(uint l=0;l<128;l++) r+=a[g+i*128+l]*a[w+j*256+i%12/6*128+l];
+            v[j]=r;mean+=a[x+i*16+j]*r;
+        }
+        for(uint j=0;j<16;j++) a[y+i*16+j]=a[x+i*16+j]*(v[j]-mean);
+    } else if(p.op==9 || p.op==10){ // dK and dV
+        uint t=i/256,h=i%256/128,l=i%128;
+        float v=0;
+        for(uint j=0;j<16;j++) for(uint u=0;u<6;u++){
+            uint q=j*12+h*6+u;
+            v+=a[x+q*16+t]*a[w+q*128+l];
+        }
+        a[y+i]=p.op==9?v*inversesqrt(128.0):v;
+    } else if(p.op==11 || p.op==12){
+        float v=a[x+i],s=1/(1+exp(-v));
+        if(p.op==11) a[y+i]=v*s*a[w+i];
+        else {a[y+i]=a[g+i]*a[w+i]*s*(1+v*(1-s));a[z+i]=a[g+i]*v*s;}
+    } else if(p.op==13) a[y+i]=a[x+i]+a[w+i];
+    else if(p.op==14) a[y+i]=(a[x+i]-a[w+i])/12288;
+    else if(p.op==15) a[y+i]=a[x+i]-0.01*a[w+i];
+    else if(p.op==16){ // Bias gradient
+        float v=0;
+        for(uint t=0;t<16;t++) v+=a[x+t*d+i];
+        a[y+i]=v;
+    } else if(p.op==17){ // RMS scale gradient, one workgroup per channel tile
+        float v=0;
+        for(uint t=0;t<16;t++){
+            float r=0;
+            for(uint j=gl_LocalInvocationID.x;j<1536;j+=64){
+                float q=a[x+t*1536+j]; r+=q*q;
+            }
+            float inv=inversesqrt(reduce(r)/1536+1e-6);
+            barrier();
+            v+=inv*a[x+t*1536+i]*a[w+t*1536+i];
+        }
+        a[y+i]=v;
+    }
+}

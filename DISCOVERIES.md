@@ -9,7 +9,7 @@ Updated 2026-11-24 (circuits and Arb, derivatives, Lie groups, symmetries, the f
 
 **Grades used below** (spec rule 11–14):
 - **Lean** – kernel-checked theorem, no `sorry`;
-- **exhaustive** – every tree up to the stated size was examined (a bound);
+- **exhaustive** – every tree up to the stated size was examined, subject to the library's pruning, value-dedup and precision limits (a search bound, not a Lean proof);
 - **probe-true** – passed probes, 50/100-digit checks, random and cut-crossing searches;
 - **measured** – a count or curve produced by a stated procedure and budget.
 
@@ -20,23 +20,24 @@ Updated 2026-11-24 (circuits and Arb, derivatives, Lie groups, symmetries, the f
 ### Minimal sizes (Exp 6–7, re-audited in Exp 8 Gate 0)
 | result | grade |
 |---|---|
-| `x + 1` needs exactly 13 internal nodes | exhaustive (≤ 12 excluded) + Lean (13) |
-| `2 = 9`, `−1 = 8`, `1/e = 9`, `ln 2 = 12`, `3 = 14`, `1/2 = 15`, `4 = 19` | exhaustive minima |
+| `x + 1`: Lean-proved 13-internal construction; no tree with ≤ 12 internals found (complex-global, principal `Log`, no ±∞; Odrzywołek's Table 4 lists 9 internals under the paper's conventions) | exhaustive search under pruning, dedup and match-cap limits (≤ 12) + Lean (13) |
+| `2 = 9`, `−1 = 8`, `1/e = 9`, `ln 2 = 12`, `3 = 14`, `1/2 = 15`, `4 = 19` | exhaustive-search minima (value-dedup and precision limits; not Lean lower bounds) |
 | `i ≤ 33`, `−i ≤ 29`, `π ≤ 48` (Oct 2026 records were 75 and 126) | Lean |
-| `−x ∈ [13, 16]`, `i, π ≥ 20` | exhaustive lower bound + construction |
+| `−x ∈ [13, 16]`, `i, π ≥ 20` (Odrzywołek's timed-out float searches imply `i ≥ 28`, `π ≥ 27`; not re-checked branch-exactly) | exhaustive-search lower bound + construction |
 | Ω = W(1), γ, ζ(3), Catalan G, golden ratio: no tree with ≤ 19 internals | exhaustive + MITM, no overflow |
 
-### The laws of EML (Exp 8, n ≤ 6 internal nodes)
+### The laws of EML (Exp 8; n ≤ 6 internal nodes unless a row says n ≤ 7)
 | finding | grade |
 |---|---|
 | Over `{1, x, y}`: 6,809 identities follow from **116 rules**, or **66** when three-variable schemas are allowed (61 of them schemas) | measured, derivable within budget |
-| Over `{1, x, i}`: basis **1,173**, **113** with schemas; adding `i` multiplies the basis and the unproved share by ~10 (Richardson's direction) | measured |
+| Over `{1, x, i}`: basis **1,173**, **113** with schemas (committed run; the flagged-probe fix refutes 4 of these, leaving 1,169; the 113-with-schemas figure has not been re-verified); adding `i` multiplies the basis and the gap statistic (0.012 → 0.116 at size 6) by ~10 (Richardson's direction) | measured |
 | ~99% of all rules (113/116, 1,167/1,173, 156/157 schemas) are "exp and Log cancel, modulo 2πi": their content is their **exact domain** | measured (normal-form screen) |
 | Every mod-2πi rule has a global form `exp(lhs) = exp(rhs)`: 657 of 658 proved | Lean |
 | Exact domains are sectors: the log-lift example with `a=i, b=1` holds for `x ≠ 0` and `sin 1 − π ≤ Arg x < π`; earlier probes missed both endpoint conventions | **Lean** sufficient sector, exact Python tree binding; analytic interval union separately tested |
 | Most compressive law: `eml(a, eml(eml(a, w), 1))` does not depend on `a` (for real `a`), support 645 rule pairs | probe-true; global exp-form Lean |
 | Basis curves 0,0,1,7,17,116 (`{1,x,y}`) and 0,0,4,21,115,1173 (`{1,x,i}`): **no plateau yet** | measured |
 | 29 (`{1,x,y}`) and 398 (`{1,x,i}`) Wilkie candidates: Lean-proved, not derivable from smaller rules at 10× budget | measured; not a non-derivability proof |
+| At n ≤ 7 over `{1,x,y}`: basis 1,475 (802 with schemas), 411 Lean as stated, 1,064 conjectures; 3,107 of 3,269 saturations stopped on wall-clock time, and 371 of the 373 Wilkie candidates through n ≤ 7 had a numerically blocked rewrite | measured, **budget-bound**: an upper bound on the basis, not evidence about a finite basis |
 
 ### Structure and size
 | finding | grade |
@@ -154,13 +155,13 @@ Sweep: every `F` over `{1, x}` with ≤ 9 internals (5.8M trees, 1.19M converge,
 |---|---|
 | Every tree over `{1,x}` to 8 internals (862,118) with branch-exact values; 560,220 classes; only 264 trees of size ≤ 6 equal a smaller one | measured (probe classes) |
 | Inverse search on unseen functions of size 7–8 (larger than all training): a compositional tree encoder over structure only needs a median of **34** candidates (68% within 100, 90% within 1,000) vs 175,718 for cost order; whole-tree ID embeddings 431,502 | measured, held-out |
-| A 659k-parameter GRU decoder trained on trees of size ≤ 6 writes a correct minimal tree for 92% of unseen size-7 functions within 10,000 verified candidates (cost order: 0%); three rounds of generate → verify → retrain on pool targets lift unseen size-8 functions from 15% to 74% | measured, held-out (test classes never trained on) |
+| A 659k-parameter GRU decoder trained on trees of size ≤ 6 writes a minimal-size tree in the target's signature class for 92% of unseen size-7 functions within 10,000 verified candidates (cost order: 0%); two rounds of generate → verify → retrain (after round 0) on pool targets lift unseen size-8 functions from 15% to 74% | measured, held-out (test classes never trained on) |
 
 ### Cross-reference with the literature (Fungrim)
 - 152/152 evaluable elementary Fungrim entries hold at 30/80 digits, edge points included — **no table error found**.
 - Fungrim identities in EML are large: median 447 nodes (DAG 113); a Machin-type π formula is 1.69M (DAG 442k).
 - All 11 RH-equivalent statements in Fungrim need constructs no finite EML tree has (ζ, its zeros, π(x)+li, σ(n)+γ, Keiper–Li λ, de Bruijn–Newman Λ, Landau g).
-- **No identity new modulo 2πi has been found.** What is new is domains, counts, curves and bounds.
+- **No identity new modulo 2πi has been found.** What may be new is domains, counts, curves and bounds, subject to an itemized literature check: identities of exponential polynomials over ℂ follow from the exponential-ring axioms plus the true constant relations (van den Dries 1984; Henson–Rubel 1984), conditional rule inference exists (CHOMPY, FMCAD 2026; colored e-graphs), and operator diversity is studied in Odrzywołek arXiv:2609.11210. See README [Related work](README.md#related-work).
 
 ## B. Soundness findings (bugs in our own method, found and fixed)
 1. Float `Log` picks the sign of `iπ` from rounding at exact negative reals → Gate 0 branch-exact evaluator (`eml/exact_eval.py`).

@@ -134,6 +134,7 @@ enum Kernel {
     Join,
     Wave,
     CopyRegs,
+    RealWave,
 }
 #[derive(Copy, Clone)]
 struct Dispatch {
@@ -1139,6 +1140,31 @@ void main(){
 }
 "#;
 
+const REAL_GLSL: &str = r#"#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) buffer Storage { uint words[]; };
+layout(push_constant,std430) uniform Parameters {
+    uint rows, points, right_rows, bits, right, output_at, keys, valid, plane, ops;
+} p;
+void main() {
+    uint pt = gl_GlobalInvocationID.x;
+    if (pt >= p.points) return;
+    uint i = p.ops + 3 * gl_WorkGroupID.y;
+    float l = uintBitsToFloat(words[words[i+1]*p.plane+pt]);
+    uint rb = words[words[i+2]*p.plane+pt];
+    float r = uintBitsToFloat(rb);
+    // Some SFUs flush subnormal log operands to zero. Reconstruct their
+    // log from the integer significand (r = rb * 2^-149).
+    float lr = -87.4982335338; // log(1e-38)
+    if (rb >= 0x00800000u && rb <= 0x7f800000u) lr = log(r);
+    else if (rb > 7136238u && rb < 0x00800000u) lr = log(float(rb)) - 103.2789299034;
+    float v = exp(l) - lr;
+    if (rb == 0 || (rb >> 31) != 0 || isnan(r) || isinf(r) || isnan(l) || isinf(l) || isnan(v) || isinf(v))
+        atomicAdd(words[p.valid+pt], 1);
+    words[words[i]*p.plane+pt] = floatBitsToUint(v);
+}
+"#;
+
 fn checked(rc: i32, op: &str) -> Result<(), String> {
     if rc == 0 {
         Ok(())
@@ -1175,7 +1201,14 @@ fn spirv(kind: usize) -> Result<Vec<u32>, String> {
         .stdin
         .take()
         .unwrap()
-        .write_all(GLSL.as_bytes())
+        .write_all(
+            if kind == Kernel::RealWave as usize {
+                REAL_GLSL
+            } else {
+                GLSL
+            }
+            .as_bytes(),
+        )
         .map_err(|e| e.to_string())?;
     let out = child.wait_with_output().map_err(|e| e.to_string())?;
     if !out.status.success() {
@@ -1217,7 +1250,7 @@ struct VulkanBackend {
     set: usize,
     command_pool: usize,
     cmd: usize,
-    pipelines: [usize; 4],
+    pipelines: [usize; 5],
     buffer: usize,
     memory: usize,
     mapped: *mut u64,
@@ -1265,7 +1298,7 @@ impl VulkanBackend {
             set: 0,
             command_pool: 0,
             cmd: 0,
-            pipelines: [0; 4],
+            pipelines: [0; 5],
             buffer: 0,
             memory: 0,
             mapped: ptr::null_mut(),
@@ -1532,7 +1565,8 @@ impl VulkanBackend {
         use vk::*;
         self.reserve(
             std::mem::size_of_val(data),
-            jobs.iter().any(|j| matches!(j.kind, Kernel::CopyRegs)),
+            jobs.iter()
+                .any(|j| matches!(j.kind, Kernel::CopyRegs | Kernel::RealWave)),
         )?;
         for r in &transfers.upload {
             ptr::copy_nonoverlapping(data[r.clone()].as_ptr(), self.mapped.add(r.start), r.len());
@@ -1693,6 +1727,19 @@ extern "C" __global__ void eml_cuda_copy_regs(W*w,Params p){
  for(unsigned j=0;j<4;j++)w[dst+j*p.plane]=w[src+j*p.plane];
  if(p.valid){unsigned at=p.output+2*(pt*p.rows+col);w[at]=w[src];w[at+1]=w[src+p.plane];}
 }
+extern "C" __global__ void eml_cuda_real_wave(unsigned *w, Params p) {
+ unsigned pt=blockIdx.x*64+threadIdx.x;
+ if(pt>=p.points)return;
+ unsigned i=p.ops+3*blockIdx.y;
+ unsigned rb=w[w[i+2]*p.plane+pt];
+ float l=__uint_as_float(w[w[i+1]*p.plane+pt]), r=__uint_as_float(rb);
+ float lr=-87.4982335338f;
+ if(rb>=0x00800000u && rb<=0x7f800000u) lr=__logf(r);
+ else if(rb>7136238u && rb<0x00800000u) lr=__logf((float)rb)-103.2789299034f;
+ float v=__expf(l)-lr;
+ if(rb==0 || (rb>>31)!=0 || !isfinite(r) || !isfinite(l) || !isfinite(v)) atomicAdd(w+p.valid+pt,1u);
+ w[w[i]*p.plane+pt]=__float_as_uint(v);
+}
 extern "C" __global__ void eml_cuda_wavefront_step_f64(W*w,Params p){
  unsigned pt=blockIdx.x*64+threadIdx.x,op=blockIdx.y;
  if(pt>=p.points||op>=p.op_count)return;unsigned i=p.ops+3*op,dst=w[i]*p.points+pt;
@@ -1719,7 +1766,7 @@ struct CudaBackend {
     lib: Library,
     ctx: Handle,
     module: Handle,
-    functions: [Handle; 4],
+    functions: [Handle; 5],
     name: String,
     mem: u64,
     capacity: usize,
@@ -1827,7 +1874,7 @@ impl CudaBackend {
             lib,
             ctx: ptr::null_mut(),
             module: ptr::null_mut(),
-            functions: [ptr::null_mut(); 4],
+            functions: [ptr::null_mut(); 5],
             mem: 0,
             capacity: 0,
             name: CStr::from_ptr(name.as_ptr()).to_string_lossy().into_owned(),
@@ -1839,6 +1886,7 @@ impl CudaBackend {
             c"eml_cuda_join_frontier_f64",
             c"eml_cuda_wavefront_step_f64",
             c"eml_cuda_copy_regs",
+            c"eml_cuda_real_wave",
         ]) {
             checked(function(slot, s.module, name.as_ptr()), "CUDA kernel")?;
         }
@@ -2596,6 +2644,8 @@ pub fn run_dagn(
     rollout: bool,
     backend: Backend,
 ) -> Result<Vec<Complex>, String> {
+    let compact = (!rollout).then(|| plan.forward_slots());
+    let plan = compact.as_ref().unwrap_or(plan);
     let (vars, b, m) = (plan.num_vars as usize, run.batch, plan.output_regs.len());
     if b == 0
         || m == 0
@@ -2693,7 +2743,7 @@ pub fn run_dagn(
     for start in (0..b).step_by(max_batch) {
         let p = max_batch.min(b - start);
         let plane = (plan.registers + m) * p;
-        let gates = plan.registers - vars - 1;
+        let gates: usize = plan.levels.iter().map(Vec::len).sum();
         let words = (per_point as u128) * (p as u128) + 3 * (gates as u128) + 2 * (m as u128);
         if words > u32::MAX as u128 {
             return Err("GPU storage exceeds register index range".into());
@@ -2802,6 +2852,137 @@ pub fn run_dagn(
         }
     }
     Ok(snapshots)
+}
+/// Batch-major real outputs and the number of invalid gates per point.
+pub fn run_real_f32(
+    plan: &WavefrontPlanN,
+    data: &[f32],
+    batch: usize,
+    backend: Backend,
+) -> Result<(Vec<f32>, Vec<u32>), String> {
+    let vars = plan.num_vars as usize;
+    if batch == 0 || batch.checked_mul(vars) != Some(data.len()) {
+        return Err("invalid real wavefront dimensions".into());
+    }
+    let plan = plan.forward_slots();
+    let mut values = Vec::with_capacity(
+        batch
+            .checked_mul(plan.output_regs.len())
+            .ok_or("output overflow")?,
+    );
+    let mut counts = vec![0; batch];
+    if backend == Backend::CpuSoa {
+        let mut regs = vec![0f32; plan.registers];
+        for (j, count) in counts.iter_mut().enumerate() {
+            regs[0] = 1.;
+            regs[1..1 + vars].copy_from_slice(&data[j * vars..(j + 1) * vars]);
+            for &(dst, l, r) in plan.levels.iter().flatten() {
+                let (l, r) = (regs[l as usize], regs[r as usize]);
+                let v = l.exp() - r.max(1e-38).ln();
+                *count += u32::from(r <= 0. || !r.is_finite() || !l.is_finite() || !v.is_finite());
+                regs[dst as usize] = v;
+            }
+            values.extend(plan.output_regs.iter().map(|&r| regs[r as usize]));
+        }
+        return Ok((values, counts));
+    }
+    let gates: usize = plan.levels.iter().map(Vec::len).sum();
+    let tile = (16 * 1024 * 1024 / (plan.registers + 1)).clamp(1, 65535 * 64);
+    for start in (0..batch).step_by(tile) {
+        let n = tile.min(batch - start);
+        // Even pitch aligns every register and transfer on a u64 boundary.
+        let pitch = n.next_multiple_of(2);
+        let valid = pitch * plan.registers;
+        let metadata = valid + pitch;
+        let end = metadata + 3 * gates;
+        if end > u32::MAX as usize {
+            return Err("real wavefront exceeds address range".into());
+        }
+        let mut storage = vec![0u64; end.div_ceil(2)];
+        fn lanes(storage: &mut [u64]) -> &mut [u32] {
+            // u64 alignment suffices for u32. Both types accept every bit pattern.
+            unsafe {
+                std::slice::from_raw_parts_mut(storage.as_mut_ptr().cast(), storage.len() * 2)
+            }
+        }
+        let words = lanes(&mut storage);
+        words[..n].fill(1f32.to_bits());
+        for j in 0..n {
+            for v in 0..vars {
+                words[(v + 1) * pitch + j] = data[(start + j) * vars + v].to_bits();
+            }
+        }
+        let mut jobs = Vec::new();
+        let mut cursor = metadata;
+        for level in &plan.levels {
+            for chunk in level.chunks(65535) {
+                jobs.push(Dispatch {
+                    kind: Kernel::RealWave,
+                    x: n.div_ceil(64) as u32,
+                    y: chunk.len() as u32,
+                    p: Params {
+                        points: n as u32,
+                        plane: pitch as u32,
+                        valid: valid as u32,
+                        ops: cursor as u32,
+                        ..Default::default()
+                    },
+                });
+                for &(dst, l, r) in chunk {
+                    words[cursor..cursor + 3].copy_from_slice(&[dst, l, r]);
+                    cursor += 3;
+                }
+            }
+        }
+        if !jobs.is_empty() {
+            let mut download = Vec::with_capacity(1 + plan.output_regs.len());
+            download.push(valid / 2..metadata / 2);
+            download.extend(plan.output_regs.iter().map(|&r| {
+                let at = r as usize * pitch / 2;
+                at..at + pitch / 2
+            }));
+            let upload = vec![0..(vars + 1) * pitch / 2, valid / 2..storage.len()];
+            backend.run(&mut storage, &jobs, &Transfers { upload, download })?;
+        }
+        let words = lanes(&mut storage);
+        counts[start..start + n].copy_from_slice(&words[valid..valid + n]);
+        for j in 0..n {
+            values.extend(
+                plan.output_regs
+                    .iter()
+                    .map(|&r| f32::from_bits(words[r as usize * pitch + j])),
+            );
+        }
+    }
+    Ok((values, counts))
+}
+
+/// # Safety
+/// Forest, input, output and count buffers must be valid and disjoint.
+/// Input and output hold batch*vars and batch*m floats; counts holds batch u32s.
+#[no_mangle]
+pub unsafe extern "C" fn eml_gpu_eval_real_f32(
+    blobs: *const u8,
+    off: *const u32,
+    m: usize,
+    vars: usize,
+    data: *const f32,
+    batch: usize,
+    backend: u8,
+    out: *mut f32,
+    counts: *mut u32,
+) -> i32 {
+    status(|| {
+        if out.is_null() || counts.is_null() {
+            return Err("null output".into());
+        }
+        let plan = WavefrontPlanN::new(&crate::dagn::forest(blobs, off, m)?, u32size(vars)?)?;
+        let x = input(data, batch.checked_mul(vars).ok_or("batch overflow")?)?;
+        let (y, c) = run_real_f32(&plan, x, batch, Backend::select(backend)?)?;
+        ptr::copy_nonoverlapping(y.as_ptr(), out, y.len());
+        ptr::copy_nonoverlapping(c.as_ptr(), counts, c.len());
+        Ok(())
+    })
 }
 unsafe fn grid<'a>(p: *const Complex, b: usize, n: usize) -> Result<&'a [Complex], String> {
     if n == 0 {

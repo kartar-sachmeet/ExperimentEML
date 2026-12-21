@@ -1,0 +1,2 @@
+# Objects
+A germ is a continuous complex function on some real tail modulo equality on a further tail. Zero means identically zero there. Infinitesimals tend to zero and may have zeros. A unit avoids zero eventually. A lift of a unit is a continuous pair (F,G) with value exp(F+iG). All clocks are common unless explicitly changed. Undefined means a proved domain failure. Unknown means the calculus declined to decide. Neither is zero.

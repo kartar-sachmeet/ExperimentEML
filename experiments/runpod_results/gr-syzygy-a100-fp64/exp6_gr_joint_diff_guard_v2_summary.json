@@ -1,0 +1,234 @@
+{
+  "experiment": "exp6_gr_joint_diff_guard_v2",
+  "fixes": "CA-NEON-2",
+  "gpu_backend": {
+    "active_backend": "cuda",
+    "device_name": "NVIDIA L40S",
+    "cuda_available": true,
+    "vulkan_available": false,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "missing libvulkan.so.1",
+    "cuda_error": ""
+  },
+  "aggregate_metrics": {
+    "total_clean_frames": 3840,
+    "clean_false_positive_rate": 0.0,
+    "off_manifold_joint_tpr": 1.0,
+    "manifold_tangential_static_tpr_before": 0.0,
+    "manifold_tangential_joint_tpr_after": 1.0,
+    "elapsed_seconds": 0.627
+  },
+  "regimes": {
+    "kerr": {
+      "pure_eml_clean_max_residual_gpu": 1.7763568394002505e-14,
+      "thresholds": {
+        "static_arch_b": 1e-12,
+        "jepa_bregman_innov": 0.0006574798751984029,
+        "temporal_d2_norm": 0.02658965995378999
+      },
+      "clean_false_positives": 0,
+      "clean_fpr": 0.0,
+      "off_manifold_faults": {
+        "gradual_numerical_drift_1e-03": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.012185359707084675,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "gradual_numerical_drift_1e-02": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.3125,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.1257502730708433,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "adversarial_stealth_sensor_fault_1e-03": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.0031701324711010948,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "adversarial_stealth_sensor_fault_1e-02": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.75,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.03164382281909717,
+          "tp_count": 32,
+          "trials": 32
+        }
+      },
+      "manifold_tangential_stealth_faults": {
+        "eps_tan_0.02": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 8.881784197001252e-16,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "eps_tan_0.05": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 1.3322676295501878e-15,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "eps_tan_0.10": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 1.3322676295501878e-15,
+          "tp_count": 32,
+          "trials": 32
+        }
+      }
+    },
+    "toroidal_bounce": {
+      "pure_eml_clean_max_residual_gpu": 1.3433698597964394e-14,
+      "thresholds": {
+        "static_arch_b": 1e-12,
+        "jepa_bregman_innov": 0.003602656706535507,
+        "temporal_d2_norm": 0.018358740153476074
+      },
+      "clean_false_positives": 0,
+      "clean_fpr": 0.0,
+      "off_manifold_faults": {
+        "gradual_numerical_drift_1e-03": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.022425475599209488,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "gradual_numerical_drift_1e-02": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.375,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.22815143199209276,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "adversarial_stealth_sensor_fault_1e-03": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.0038323223220233515,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "adversarial_stealth_sensor_fault_1e-02": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.1562,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.03885748225039931,
+          "tp_count": 32,
+          "trials": 32
+        }
+      },
+      "manifold_tangential_stealth_faults": {
+        "eps_tan_0.02": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 1.7763568394002505e-15,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "eps_tan_0.05": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 1.4432899320127035e-15,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "eps_tan_0.10": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 1.3322676295501878e-15,
+          "tp_count": 32,
+          "trials": 32
+        }
+      }
+    },
+    "wave_bkl": {
+      "pure_eml_clean_max_residual_gpu": 1.4654943925052066e-14,
+      "thresholds": {
+        "static_arch_b": 1e-12,
+        "jepa_bregman_innov": 0.0002460481720255875,
+        "temporal_d2_norm": 0.040213503328960835
+      },
+      "clean_false_positives": 0,
+      "clean_fpr": 0.0,
+      "off_manifold_faults": {
+        "gradual_numerical_drift_1e-03": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.0066696863037531695,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "gradual_numerical_drift_1e-02": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.6875,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.06763206527753149,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "adversarial_stealth_sensor_fault_1e-03": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.001402173333614476,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "adversarial_stealth_sensor_fault_1e-02": {
+          "static_syzygy_tpr": 1.0,
+          "diff_jepa_or_bkl_tpr": 0.5625,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 0.014021733336144537,
+          "tp_count": 32,
+          "trials": 32
+        }
+      },
+      "manifold_tangential_stealth_faults": {
+        "eps_tan_0.02": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 4.440892098500626e-16,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "eps_tan_0.05": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 4.440892098500626e-16,
+          "tp_count": 32,
+          "trials": 32
+        },
+        "eps_tan_0.10": {
+          "static_syzygy_tpr": 0.0,
+          "diff_jepa_or_bkl_tpr": 1.0,
+          "joint_guard_tpr": 1.0,
+          "max_static_residual": 4.440892098500626e-16,
+          "tp_count": 32,
+          "trials": 32
+        }
+      }
+    }
+  }
+}

@@ -4,17 +4,20 @@ from __future__ import annotations
 
 import cmath
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 
 import mpmath as mp
 
-from eml import exact_eval, math_ir as ir
+from eml import exact_eval
+from eml import math_ir as ir
 from eml.anti_circle import AntiCirclePipeline
 from eml.circuit import Circuit
+from eml.hardware_feedback import ProfileBatch, compare
 from eml.macros import expand
 from eml.quat_tree import PairTree
 from eml.tree import LEAF_SYMBOLS, VAR_IDS, Node, fold
+from eml.verified_rewrites import RewriteAudit, rewrite
 
 
 @dataclass(frozen=True)
@@ -121,6 +124,7 @@ class CompilationReceipt:
     artifact: ir.LoweredEmlArtifact
     schedule: WavefrontSchedule
     probes: tuple[ProbeResult, ...]
+    rewrite_audit: RewriteAudit | None = None
 
     @property
     def outputs(self):
@@ -192,12 +196,34 @@ def _verify(name, expr, artifact):
     return tuple(results)
 
 
+def _plan(original, profile):
+    candidate, audit = rewrite(original)
+    if profile is None or not audit.steps:
+        return candidate, audit
+    measurement = compare(profile, original, candidate)
+    if measurement.accepted:
+        return candidate, replace(audit, measurement=measurement)
+    return original, replace(
+        audit, steps=(), rejected_steps=audit.steps, measurement=measurement
+    )
+
+
 def compile_algebraic_program(
-    expr: Program, *, name: str = "unnamed", verify_probes: bool = True
+    expr: Program,
+    *,
+    name: str = "unnamed",
+    verify_probes: bool = True,
+    verified_rewrites: bool = False,
+    profile: ProfileBatch | None = None,
 ) -> CompilationReceipt:
+    if profile is not None and not verified_rewrites:
+        raise ValueError("Profiling requires verified_rewrites=True")
     graph = _port_graph(expr)
     optimized = graph.optimize_2cells()
     artifact = optimized.lower()
+    audit = None
+    if verified_rewrites:
+        artifact, audit = _plan(artifact, profile)
     schedule = schedule_dag_wavefronts(artifact.outputs)
     probes = _verify(name, expr, artifact) if verify_probes else ()
     return CompilationReceipt(
@@ -208,6 +234,7 @@ def compile_algebraic_program(
         artifact,
         schedule,
         probes,
+        audit,
     )
 
 
@@ -218,6 +245,8 @@ def compile_and_mine_suite(
     targets: Mapping[str, object] | None = None,
     governance: AntiCirclePipeline | None = None,
     verify_probes: bool = True,
+    verified_rewrites: bool = False,
+    profile: ProfileBatch | None = None,
 ) -> dict:
     """Screen targets, compile eligible programs, mine shared gates, and audit laws.
 
@@ -227,6 +256,8 @@ def compile_and_mine_suite(
     """
     from eml.commonalities import ModelSpec, mine_commonalities
 
+    if profile is not None and not verified_rewrites:
+        raise ValueError("Profiling requires verified_rewrites=True")
     gatekeeper = governance if governance is not None else AntiCirclePipeline()
     programs = tuple(named_programs)
     names = {name for name, _, _ in programs}
@@ -240,10 +271,33 @@ def compile_and_mine_suite(
         target_audits[name] = verdict
         if verdict.status in {"IMPOSSIBLE_INFINITE_SIZE", "CONDITIONAL_INFINITE_SIZE"}:
             continue
-        receipt = compile_algebraic_program(
-            expr, name=name, verify_probes=verify_probes
+        receipts[name] = compile_algebraic_program(
+            expr, name=name, verify_probes=verify_probes and not verified_rewrites
         )
-        receipts[name] = receipt
+
+    # A per-program saving can destroy sharing across programs. Optimize all ports
+    # together and keep the joint cost trace at suite scope.
+    joint_audit = None
+    if verified_rewrites and receipts:
+        roots = tuple(t for r in receipts.values() for t in r.outputs)
+        baseline = schedule_dag_wavefronts(roots)
+        joint, joint_audit = _plan(
+            ir.LoweredEmlArtifact(roots, baseline.total_dag_gates), profile
+        )
+        offset = 0
+    for name, domain, expr in programs:
+        if name not in receipts:
+            continue
+        receipt = receipts[name]
+        if verified_rewrites:
+            ports = joint.outputs[offset : offset + len(receipt.outputs)]
+            offset += len(ports)
+            local = schedule_dag_wavefronts(ports)
+            artifact = ir.LoweredEmlArtifact(ports, local.total_dag_gates)
+            probes = _verify(name, expr, artifact) if verify_probes else ()
+            receipt = receipts[name] = replace(
+                receipt, artifact=artifact, schedule=local, probes=probes
+            )
         catalog.append(
             ModelSpec(name, domain, type(expr).__name__, name, receipt.outputs)
         )
@@ -266,4 +320,5 @@ def compile_and_mine_suite(
         schedule=schedule,
         target_audits=target_audits,
         law_audits=law_audits,
+        **({"rewrite_audit": joint_audit} if verified_rewrites else {}),
     )

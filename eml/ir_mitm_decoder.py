@@ -10,6 +10,7 @@ import numpy as np
 
 from eml.anti_circle import check_rule4_impossibility
 from eml.godel import CanonicalDag
+from eml.mined_kernels import Kernel
 from eml.math_ir import PortGraphIR, ScalarExpr as S
 from eml.tree import NUM_LEAVES, Node
 
@@ -55,6 +56,7 @@ class DecodeResult:
     candidates_checked: int = 0
     max_rel_err: float | None = None
     search_cost: int | None = None
+    kernel: Kernel | None = None
 
 
 def _points(coords):
@@ -100,7 +102,9 @@ JOINS = (operator.add, operator.sub, lambda a,b: b-a, operator.mul,
 
 
 class Layer2GpuMitmDecoder:
-    def __init__(self, px, py, pz=None, *, use_z=None, bank_max_cost=2, backend="vulkan"):
+    def __init__(self, px, py, pz=None, *, use_z=None, bank_max_cost=2, backend="vulkan",
+                 kernels=()):
+        self.kernels = tuple(kernels)
         self.use_z = pz is not None if use_z is None else use_z
         self.coords = _points((px, py, pz) if self.use_z else (px, py))
         if not isinstance(bank_max_cost, int) or bank_max_cost < 0:
@@ -175,6 +179,27 @@ class Layer2GpuMitmDecoder:
             levels.append((start_idx, len(rows)))
         self.bank_size = levels[self.bank_max_cost][1]
         self.matrix = np.array(rows[:self.bank_size])
+        # Add a lookup-only fringe after normal enumeration. Each reusable
+        # expression costs one macro call and never grows the Cartesian bank.
+        self.kernel_rows = {}
+        self._kernel_values = {}
+        if self.kernels:
+            envs = [dict(zip("xyz", p)) for p in zip(*self.coords)]
+            for kernel in self.kernels:
+                if not self.use_z and 3 in bytes.fromhex(kernel.tree_hex):
+                    continue
+                expr = kernel.expression()
+                try:
+                    values = np.array([expr.evaluate(env) for env in envs], dtype=complex)
+                except (ArithmeticError, ValueError):
+                    continue
+                if not np.isfinite(values).all():
+                    continue
+                start_idx = len(rows)
+                insert(values[None, :], lambda _: expr, 1)
+                if len(rows) > start_idx:
+                    self.kernel_rows[start_idx] = kernel
+                    self._kernel_values[kernel] = rows[start_idx]
         self.bank_build_ms = 1000 * (perf_counter()-start)
 
     @np.errstate(all="ignore")
@@ -199,10 +224,15 @@ class Layer2GpuMitmDecoder:
                                for coords in (self.coords, held))
         wrappers = [w for w in _wrappers(target) if np.isfinite(w[0]).all()]
         direct = self._keys(np.stack([w[0] for w in wrappers]))
+        # Also exclude disguised copies such as multiplying a mined answer by one.
+        copies = {k for k, v in self._kernel_values.items() if _error(v, target) <= 1e-9}
         hits = {}
         for (_, wrap, depth), key in zip(wrappers, direct):
             for i in self.index.get(key, ()):
-                hits.setdefault(depth+self.costs[i], []).append(wrap(self.exprs[i]))
+                kernel = self.kernel_rows.get(i)
+                if kernel is not None and depth == 0:
+                    continue
+                hits.setdefault(depth+self.costs[i], []).append((wrap(self.exprs[i]), kernel))
 
         # Schedule each inverse join once at its lower cost bound. Queue its
         # collisions by actual grammar cost so a deeper wrapper cannot win early.
@@ -223,9 +253,9 @@ class Layer2GpuMitmDecoder:
                         op, j = divmod(int(row), len(a))
                         for i in bucket:
                             expr = JOINS[op](self.exprs[lo+j], self.exprs[i])
-                            hits.setdefault(cost+self.costs[i], []).append(wrap(expr))
-            for expr in hits.pop(cost, ()):
-                if expr in seen:
+                            hits.setdefault(cost+self.costs[i], []).append((wrap(expr), self.kernel_rows.get(i)))
+            for expr, kernel in hits.pop(cost, ()):
+                if kernel in copies or expr in seen:
                     continue
                 seen.add(expr)
                 checked += 1
@@ -252,5 +282,5 @@ class Layer2GpuMitmDecoder:
                                     ir_box_count=sum(n.op != "LEAF" for n in graph.nodes),
                                     eml_dag_size=dag.size, eml_tree_internals=counts[dag.root],
                                     dagn_godel_bits=code.bit_length(), candidates_checked=checked,
-                                    max_rel_err=max(ir_error, dag_error), search_cost=cost)
+                                    max_rel_err=max(ir_error, dag_error), search_cost=cost, kernel=kernel)
         return DecodeResult(reason="No verified match in search grammar", candidates_checked=checked)

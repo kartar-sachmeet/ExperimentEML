@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same scene, different codes</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#132e32;font:15px/1.5 system-ui;margin:0}main{max-width:1180px;margin:auto;padding:24px}
+header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font:normal clamp(30px,5vw,54px)/1.08 Georgia;margin:10px 0}h2{font-size:18px;margin:0 0 10px}small,.dim{color:#506665}
+b,small{font-weight:600}small{letter-spacing:.06em}button,select{font:inherit;padding:7px 12px;background:white;border:1px solid #b8c2bb;border-radius:7px;color:inherit;cursor:pointer}
+button:hover,select:hover{background:#d7f6eb}input{accent-color:#087e71}nav{border-block:1px solid #cbd4cb;margin:18px 0;padding:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1.22fr;gap:16px;margin-bottom:16px}article{background:white;padding:20px;border-radius:12px;min-width:0;border:1px solid #dde1db}
+canvas{width:100%;display:block}#frame{image-rendering:pixelated;width:144px;border-radius:8px}code{display:block;background:#f5f5f0;padding:10px;overflow-wrap:anywhere}
+#match{margin-top:12px;padding:10px;border-left:4px solid #dd693c;background:#fff5eb}#plot{cursor:crosshair}#sphere{width:160px}.strong{color:#047565}.orange{color:#bf501d}
+#sound{width:60%}.stack{flex:1;min-width:150px}.meter{font:26px Georgia}p{margin:9px 0}#neighbors{padding-left:26px;font-size:14px}li{margin:6px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:12px}article{padding:14px}}
+</style><main>
+<header><div><small>EXPERIMENT EML &nbsp; / &nbsp; LOCAL RESEARCH</small><h1>Same scene, different codes</h1></div>
+<div><small>IMAGE → TEXT · SEED 17</small><div class="meter" id="rate"></div></div></header>
+<nav><div><button id="prev" aria-label="Previous scene">←</button> <b id="number"></b> <button id="next" aria-label="Next scene">→</button></div>
+<label>Representation <select id="arm"><option value="B">Frozen</option><option value="D" selected>Paired adapter</option><option value="local_64">Local patterns · 64 pairs</option><option value="local_192">Local patterns · 192 pairs</option><option value="E">Masked prediction</option><option value="F_sphere">Sphere</option><option value="A">Factor labels</option><option value="H_shuffle">Shuffled pairs</option></select></label>
+<button id="failure">Find wrong match</button></nav>
+<div class="grid"><article><h2>One physical state</h2>
+<div class="line"><canvas id="frame" width="32" height="32"></canvas><div class="stack"><small>CAPTION</small><p id="caption"></p><label>Video frame <input id="time" type="range" min="0" max="2" value="1"></label></div></div>
+<p class="dim">The middle frame is the retrieval query. Motion is invisible in a still.</p><code id="symbol"></code>
+<div class="line"><canvas id="sound" width="400" height="80"></canvas><button id="play">▶ Impact</button></div>
+<small>CLOSEST CAPTION</small><div id="match"></div>
+<details><summary>Top five candidates</summary><ol id="neighbors"></ol></details></article>
+<article><div class="line"><h2>Joint projection</h2><label>Color by <select id="color"><option value="-1">Modality</option></select></label></div>
+<canvas id="plot" width="650" height="370"></canvas>
+<div class="line"><b class="strong" id="legend1"></b><b class="orange" id="legend2"></b></div>
+<p class="dim">Circles are images. Squares are captions. The solid line joins the selected image to its full-space neighbor. The dashed line points to the true caption. Click a point to inspect its scene.</p>
+<small>JOINT PCA · DISPLAY ONLY</small><p>Ties use gallery order here. Reported recall averages tied ranks. Chance is 1.56% and the still-image ceiling is 50%.</p></article></div>
+<div class="grid"><article><div class="line"><h2>Frozen input measurements</h2><select id="mod"><option>image</option><option>text</option><option>symbol</option><option>audio</option><option>video</option></select></div>
+<p id="flow"></p><canvas id="bars" width="560" height="136"></canvas>
+<label>Keep first <input type="range" min="1" max="192" id="keep" value="96"> <span id="retained"></span></label>
+<p id="loss"></p><p class="dim">Top strip shows the pooled input. Bottom strip shows the frozen EML transform. Faded coordinates are dropped in this illustration only.</p></article>
+<article><h2>One complex channel</h2><div class="line"><canvas id="sphere" width="220" height="220"></canvas><div class="stack">
+<label>Pair <input id="pair" type="range" min="0" max="95" value="0"></label><p><button id="nonzero">Next active pair</button></p><code id="polar"></code></div></div>
+<p class="dim">Two adjacent real measurements form z. The dot shows inverse stereographic projection. Zero maps to the south pole and has no phase.</p></article></div>
+<footer>Eight runs and all controls are documented in BENCHMARK_RESULTS.md. These synthetic scenes are a test of alignment, not evidence of general understanding.</footer></main>
+<script src="data.js"></script><script src="viewer.js"></script></html>

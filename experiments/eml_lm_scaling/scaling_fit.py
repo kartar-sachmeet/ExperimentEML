@@ -1,10 +1,10 @@
 """Loss fits and conditional frontiers; fitting never turns a model into a silicon measurement."""
 from dataclasses import dataclass
 import numpy as np
-from scipy.optimize import least_squares
 
 
 def fit_scaling(rows, joint=False, bootstrap=100, seed=0):
+    from scipy.optimize import least_squares
     n,d,y = np.array([[r["N_total"],r["D"],r["val_nll_nats"]] for r in rows],float).T
     if not np.isfinite([n,d,y]).all() or min(n.min(),d.min())<=0 or y.min()<0:
         raise ValueError("invalid observations")

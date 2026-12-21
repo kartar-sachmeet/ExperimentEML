@@ -1,0 +1,64 @@
+{
+  "experiment": "exp3_continuous_rtx_tiled_256x256_and_fp32_sfu",
+  "zero_multiplications_in_eml_circuit": true,
+  "gpu": {
+    "active_backend": "cuda",
+    "device_name": "NVIDIA GeForce RTX 4090",
+    "cuda_available": true,
+    "vulkan_available": false,
+    "fp64": true,
+    "int64": true,
+    "vulkan_error": "missing libvulkan.so.1",
+    "cuda_error": ""
+  },
+  "scene": {
+    "total_3d_gaussians": 32,
+    "top_k_per_ray": 5,
+    "resolution": [
+      256,
+      256
+    ],
+    "total_continuous_rays": 65536
+  },
+  "culling_validation_64x64": {
+    "full_32_dag_gates_per_ray": 104368,
+    "culled_top5_dag_gates_per_ray": 18346,
+    "gate_reduction_factor": 5.689,
+    "full_32_gpu_ms": 258.17,
+    "culled_top5_gpu_ms": 411.91,
+    "measured_speedup": 0.627,
+    "culling_vs_full_mae": 0.01863292859295223
+  },
+  "render_256x256_vulkan_fp64": {
+    "culled_ratio": 6.4,
+    "avg_active_spheres_per_ray": 19.158584594726562,
+    "elapsed_ms": 402.533063,
+    "active_dag_gates": 18346,
+    "throughput_mega_eml_gates_per_sec": 2986.89,
+    "rendered_ppm": "/outputs/exp3_rtx_256x256_32gaussians.ppm"
+  },
+  "render_256x256_fp32_sfu": {
+    "culled_ratio": 6.4,
+    "avg_active_spheres_per_ray": 19.158584594726562,
+    "elapsed_ms": 49.008291,
+    "active_dag_gates": 18346,
+    "mode": "gpu_fp32_sfu_native",
+    "throughput_mega_eml_gates_per_sec": 24533.06,
+    "vs_fp64_mse": 1.524457646311747e-11,
+    "vs_fp64_psnr_db": 108.17,
+    "vs_fp64_max_abs_err": 2.238749985633559e-05
+  },
+  "render_1080p_gpu_fp32_sfu": {
+    "culled_ratio": 6.4,
+    "avg_active_spheres_per_ray": 19.158612075617285,
+    "elapsed_ms": 1362.263132,
+    "active_dag_gates": 18346,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "rays": 2073600,
+    "throughput_mega_eml_gates_per_sec": 27925.78,
+    "rendered_ppm": "/outputs/exp3_rtx_1080p_32gaussians.ppm"
+  }
+}

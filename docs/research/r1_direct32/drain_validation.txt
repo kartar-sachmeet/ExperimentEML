@@ -1,0 +1,133 @@
+Direct32 vector registered drain | 18 December 2026 | local evidence only
+D=/dev/shm/r1-drain.JE4mWm
+System Verilator metadata and atg/files include R1_VECTOR, R1_SHORT, R1_BANKS=16,
+R1_PARALLEL, R1_DIRECT32, R1_SHARED and R1_PAGED. Both generated bank models
+contain drain.issued. All 41 entries in inputs.sha256 matched the checkout.
+
+Replay validation
+.venv/bin/python -m hardware.r1_parallel.direct_report "$D" /dev/shm/r1-strong/gold.json
+PASS (exit 0) for 56 ordered layer hashes, two full logits hashes and argmaxes,
+traffic, counters, concurrency, drain and ATG checks. First layer at 509310.
+cmp "$D/out.bin" /dev/shm/r1-direct-run/vector-full/out.bin
+PASS (exit 0), 3119104 bytes. Both SHA-256 digests follow.
+ba8f1e047a5e46814e05c0eafc11ead991a19dabaec359316c1726b73e30b17a  /dev/shm/r1-drain.JE4mWm/out.bin
+ba8f1e047a5e46814e05c0eafc11ead991a19dabaec359316c1726b73e30b17a  /dev/shm/r1-direct-run/vector-full/out.bin
+
+full.log (selected lines)
+token 692
+token 151649
+cycles 30709580 weight_beats 169027168 kv_written 7168 kv_read 10752
+memory 32 0 32 0 0 0 drained
+concurrency 0 cycles 25276056
+concurrency 16 cycles 301504
+concurrency 24 cycles 2692
+concurrency 32 cycles 5129328
+
+atg.log (selected lines)
+PASS rom-error rejected at 11
+PASS weight-error rejected at 102415
+weight_peak 32 parallel_clocks 5433524 accepted 169027168
+PASS cycles 32279433 tokens 692 151649 HBM_lines 0 constant_lines 237651 KV_stores 3584
+Identical ordered counts in each log, 169027168 beats per replay
+port 0 beats 5433524
+port 1 beats 5433524
+port 2 beats 5433524
+port 3 beats 5433524
+port 4 beats 5433524
+port 5 beats 5433524
+port 6 beats 5433524
+port 7 beats 5433524
+port 8 beats 5433524
+port 9 beats 5433524
+port 10 beats 5433524
+port 11 beats 5433524
+port 12 beats 5433524
+port 13 beats 5433524
+port 14 beats 5433524
+port 15 beats 5433524
+port 16 beats 5132020
+port 17 beats 5132020
+port 18 beats 5132020
+port 19 beats 5132020
+port 20 beats 5132020
+port 21 beats 5132020
+port 22 beats 5132020
+port 23 beats 5132020
+port 24 beats 5129328
+port 25 beats 5129328
+port 26 beats 5129328
+port 27 beats 5129328
+port 28 beats 5129328
+port 29 beats 5129328
+port 30 beats 5129328
+port 31 beats 5129328
+
+Initial build-first.log and atg-first.log include compiler failures with
+"Disk quota exceeded". The completed replays above use the retry artifacts.
+
+Backpressure and reset
+cmp "$D/waves/2.bin" "$D/waves/16.bin" passed (34816 bytes, 4352 outputs).
+Both traces and hashes match drain_waves.txt. Direct32 measurements follow.
+ports 32 depth 1536 rows 1024 stalls 0 clocks 4422 beats 86144 peak 32 full 2692
+ports 32 depth 1536 rows 1024 stalls 1 clocks 5836 beats 86144 peak 24 full 0
+ports 32 depth 1536 rows 256 stalls 0 clocks 1955 beats 21536 peak 16 full 0
+ports 32 depth 1536 rows 256 stalls 1 clocks 2491 beats 21536 peak 12 full 0
+ports 32 depth 1536 rows 384 stalls 0 clocks 2083 beats 32304 peak 24 full 0
+ports 32 depth 1536 rows 384 stalls 1 clocks 2705 beats 32304 peak 18 full 0
+ports 32 depth 8960 rows 512 stalls 0 clocks 10024 beats 250944 peak 32 full 7842
+ports 32 depth 8960 rows 512 stalls 1 clocks 12255 beats 250944 peak 24 full 0
+3f184fc7eef6d77f87330e97a0503c4ea08f6c44a7a7298db2be91ea4dada0e4  /dev/shm/r1-drain.JE4mWm/waves/16.bin
+.venv/bin/python -m pytest -q tests/test_r1_drain.py tests/test_r1_direct32.py
+8 passed. The standalone drain test checks 2016 signed values, including
+rounding, saturation and per-row overflow while stalled, and reset on stall.
+
+overlay.log (saved result, test_native_overlay_direct32_0)
+1 passed, 5 deselected in 183.23s (0:03:03)
+test_native_overlay[direct32] checks H0, gen_clk_hbm_ref, RELATED_CLOCKS(0),
+control (1 write, 4 reads) and native mux=15 ports=32 bursts=256 beats=4096.
+Generated crossing RTL has three-stage DDR/HBM ready synchronizers and
+eight-stage slow reset synchronization. Functional overlay only, no CDC signoff.
+
+bank_map.sh | Yosys 0.69 | hbm_bank GROUPS=1 R1_DIRECT32 | xcup -noiopad
+old/map.log uses the archived bank and new/map.log uses the workspace bank.
+Both completed with zero reported check problems and passed the DSP48E1/E2
+absence assertion. Each has the same 106 port resize warnings (32 each
+16->15, 64->32, 8->4 and 10 of 8->9). Both standalone .depth logs agree
+with the pre-map ltp -noff results in the map logs.
+
+Metric                       old       new
+Generic path length           22        20
+Estimated LCs              31245     31155
+DSP48E1/E2                     0         0
+LUT1-6                     41264     40969
+FDRE+FDSE                  12788     13067
+Total cells                62059     62057
+BUFG                           1         1
+CARRY4                      3288      3292
+FDRE                       12756     12972
+FDSE                          32        95
+INV                         1098      1237
+LUT1                           1         1
+LUT2                       10018      9813
+LUT3                       13087     12135
+LUT4                        2042      2840
+LUT5                       13477     13239
+LUT6                        2639      2941
+MUXF7                        264       296
+MUXF8                          1         0
+RAM32M16                     207        47
+RAM64M8                       16        16
+RAMB36E2                      16        16
+SRL16E                      3106      3106
+URAM288                       10        10
+
+SHA-256 evidence identifiers
+86c2b068179cd08bc0b0a58c89f2768f7a44da545e4fb969d5c2895d1c508568  full.log
+44ccf55b08307ed254fe9682121ab7eaceb34b91f86d68320479685d5c275a9d  atg.log
+00195e95cde559efaa7f57293ccb5be7f71ac66375a2d74c118a37bd324776f2  overlay.log
+0f3285710adda4c6b327ad88f6f3734ee12b6037d5e2a733707671dfe95eefde  old/map.log
+70c40aafbdee1f65d8163f2fda6b8cebd6e1cb22a2dd7b1923152b06eccf9471  old/area.json
+8a7c9100e66cbdc612828674328e6cf10a2395e8b5fe049800b389796c6ccb9d  new/map.log
+83ddfd04a70eceea317788150d65cd0e929e93f9f5e9029946ce751d6473a880  new/area.json
+78e7f26f9448572dab03c8ab4b92603c169fb780aa8008da017da8bf35fbe79c  hardware/qwen_hbm/hbm_bank.sv
+3d110b90712ea474f069e1435ec080a70b7488b6dbe84ee15d1e5106a051c41d  /dev/shm/r1-strong/gold.json

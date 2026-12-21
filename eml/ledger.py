@@ -24,6 +24,43 @@ EXP_DIR = ROOT / "experiments"
 STANDARD_LEAN_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
 
+# Match literal openers in code before treating a double quote as a normal string.
+_LEAN_NONCODE = re.compile(
+    r"--[^\n]*|/-"
+    r"|(?<![\w'])'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'])'"
+    r"|(?<![\w'])r(?P<hashes>#*)\""
+    r'|"(?:\\.|[^"\\])*"',
+    re.DOTALL,
+)
+_BLOCK_DELIMITER = re.compile(r"/-|-/")
+
+
+def _strip_lean_noncode(source: str) -> str:
+    pieces = []
+    pos = 0
+    while match := _LEAN_NONCODE.search(source, pos):
+        pieces.append(source[pos:match.start()])
+        end = match.end()
+        if (hashes := match.group("hashes")) is not None:
+            terminator = '"' + hashes
+            closing = source.find(terminator, end)
+            end = len(source) if closing == -1 else closing + len(terminator)
+        elif match.group() == "/-":
+            depth = 1
+            for delimiter in _BLOCK_DELIMITER.finditer(source, end):
+                depth += 1 if delimiter.group() == "/-" else -1
+                if depth == 0:
+                    end = delimiter.end()
+                    break
+            else:
+                end = len(source)
+        # Preserve line numbers and keep tokens on either side separated.
+        pieces.append(" " + "\n" * source.count("\n", match.start(), end))
+        pos = end
+    pieces.append(source[pos:])
+    return "".join(pieces)
+
+
 def audit_lean_codebase(lean_dir: Path = LEAN_DIR) -> dict[str, Any]:
     """Scan all ``.lean`` files in ``lean/EML`` for theorems, lemmas, ``sorry`` tokens,
     and custom ``axiom`` declarations."""
@@ -36,24 +73,43 @@ def audit_lean_codebase(lean_dir: Path = LEAN_DIR) -> dict[str, Any]:
     thm_re = re.compile(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_'.]+)", re.MULTILINE)
     lem_re = re.compile(r"^\s*(?:private\s+|protected\s+)?lemma\s+([A-Za-z0-9_'.]+)", re.MULTILINE)
     ax_re = re.compile(r"^\s*axiom\s+([A-Za-z0-9_'.]+)", re.MULTILINE)
-    # Strip line comments (`-- ...`) and check standalone sorry tokens cleanly
     sorry_re = re.compile(r"\bsorry\b")
 
     for fp in files:
+        filename = str(fp.relative_to(ROOT) if fp.is_relative_to(ROOT) else fp)
         txt = fp.read_text(errors="replace")
-        # Ignore block comments /- ... -/ lightly & line comments --
-        clean_lines = []
-        for ln_no, raw in enumerate(txt.splitlines(), 1):
-            code = raw.split("--", 1)[0]
-            clean_lines.append((ln_no, code))
-        stripped = "\n".join(c for _, c in clean_lines)
+        stripped = _strip_lean_noncode(txt)
         theorem_count += len(thm_re.findall(stripped))
         lemma_count += len(lem_re.findall(stripped))
         for m in ax_re.finditer(stripped):
-            custom_axioms.append({"file": str(fp.relative_to(ROOT)), "axiom": m.group(1)})
-        for ln_no, code in clean_lines:
+            custom_axioms.append({"file": filename, "axiom": m.group(1)})
+        for ln_no, code in enumerate(stripped.splitlines(), 1):
             if sorry_re.search(code):
-                sorry_occurrences.append({"file": str(fp.relative_to(ROOT)), "line": ln_no})
+                sorry_occurrences.append({"file": filename, "line": ln_no})
+
+    lean_root = lean_dir.parent
+    root_file = lean_root / "EML.lean"
+    missing_from_root: list[str] = []
+    if root_file.exists():
+        visited: set[str] = set()
+        stack = ["EML"]
+        imp_re = re.compile(r"^\s*import\s+(EML(?:\.[A-Za-z0-9_]+)*)", re.MULTILINE)
+        while stack:
+            mod = stack.pop()
+            if mod in visited:
+                continue
+            visited.add(mod)
+            mod_path = lean_root.joinpath(*mod.split(".")).with_suffix(".lean")
+            if mod_path.exists():
+                for imp in imp_re.findall(_strip_lean_noncode(mod_path.read_text(errors="replace"))):
+                    if imp not in visited:
+                        stack.append(imp)
+        visited_paths = {lean_root.joinpath(*m.split(".")).with_suffix(".lean").resolve() for m in visited}
+        missing_from_root = [
+            str(fp.relative_to(ROOT) if fp.is_relative_to(ROOT) else fp)
+            for fp in files
+            if fp.resolve() not in visited_paths
+        ]
 
     return {
         "lean_files_scanned": len(files),
@@ -65,6 +121,8 @@ def audit_lean_codebase(lean_dir: Path = LEAN_DIR) -> dict[str, Any]:
         "custom_axiom_declarations": len(custom_axioms),
         "custom_axioms": custom_axioms,
         "allowed_lean_axioms": list(STANDARD_LEAN_AXIOMS),
+        "imported_in_root": len(missing_from_root) == 0,
+        "missing_from_root": missing_from_root[:20],
         "lean_clean": (len(sorry_occurrences) == 0 and len(custom_axioms) == 0),
     }
 
@@ -108,14 +166,19 @@ def build_epistemic_ledger() -> dict[str, Any]:
         e2e = d21["play4_qec_mc_and_e2e_attention"]["e2e_qsvt_attention"]
         e2e_note = f"; E2E 64q Willow CosSim={e2e['e2e_cosine_sim_vs_classical']:.5f} ({e2e['willow_native_cz_count']} CZ)"
 
+    root_import_note = (
+        "all imported in lean/EML.lean"
+        if lean_audit["imported_in_root"]
+        else f"{len(lean_audit['missing_from_root'])} missing from lean/EML.lean"
+    )
     claims: list[dict[str, Any]] = [
         {
             "id": "C1_LEAN_CORPUS",
             "category": "EML Algebraic, Branch & Operator Proofs",
             "grade": "PROVED_LEAN4",
-            "statement": f"{lean_audit['total_formal_declarations']} Lean 4 declarations across {lean_audit['lean_files_scanned']} modules (all imported in lean/EML.lean, incl. EML.BilinearKernels, EML.F16, EML.Khovanskii, EML.Laws7; sorry={lean_audit['sorry_count']}, custom_axioms={lean_audit['custom_axiom_declarations']}).",
+            "statement": f"{lean_audit['total_formal_declarations']} Lean 4 declarations across {lean_audit['lean_files_scanned']} modules ({root_import_note}, incl. EML.BilinearKernels, EML.F16, EML.Khovanskii, EML.Laws7; sorry={lean_audit['sorry_count']}, custom_axioms={lean_audit['custom_axiom_declarations']}).",
             "source": "lean/EML/*.lean",
-            "verified": lean_audit["lean_clean"] and lean_audit["total_formal_declarations"] > 0,
+            "verified": lean_audit["lean_clean"] and lean_audit["imported_in_root"] and lean_audit["total_formal_declarations"] > 0,
         },
         {
             "id": "C2_ARB_ATLAS_EXP13",

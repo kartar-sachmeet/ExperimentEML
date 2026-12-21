@@ -100,33 +100,54 @@ CLOSERS = """  all_goals first
 """
 
 
+class Unguardable(ValueError):
+    """A stratum profile no Lean guard states: nothing to claim."""
+
+
 def guards(holds, variables) -> tuple[list[str], str]:
     """Lean hypotheses for a stratum profile, and a description.
 
-    The Lean statement claims the largest region the profile supports:
-    ``generic`` without failures -> no guard; ``generic`` with failing lines
-    -> off those lines; ``strip``; ``right_half``; both real lines -> real;
-    one real line; the imaginary axis.
+    The Lean statement claims the largest region the profile supports
+    (strata are unbounded regions, as ``lawlib.in_domain``): ``generic``
+    without failures -> no guard; ``generic`` with failing lines -> off those
+    lines; ``strip`` / ``right_half`` minus the lines not claimed; both real
+    lines -> real, nonzero, and with several variables all of one sign (the
+    verifier's tuples lie in one stratum, never one variable per ray); one
+    real ray; the imaginary axis without 0 (``lawlib.in_stratum``).
+
+    Raises ``Unguardable`` for an empty profile, and for ``generic`` without
+    both planar sub-regions (``strip``, ``right_half``): line guards cannot
+    exclude a planar region, so the statement would claim strata that were
+    never verified.
     """
     h = set(holds)
+    if not h:
+        raise Unguardable("empty profile: the identity holds on no stratum")
+    if "generic" in h and not {"strip", "right_half"} <= h:
+        raise Unguardable(f"generic without {sorted({'strip', 'right_half'} - h)}: "
+                          "no Lean guard excludes a planar region")
     out, desc = [], "all complex (off zero log arguments)"
     for v in sorted(variables):
         z = f"(env {v})"
+        off = [(line, cond, d) for line, cond, d in (
+            ("neg_real", f"(0 < {z}.re ∨ {z}.im ≠ 0)", "off the negative axis"),
+            ("pos_real", f"({z}.re < 0 ∨ {z}.im ≠ 0)", "off the positive axis"),
+            ("imag_axis", f"{z}.re ≠ 0", "off the imaginary axis")) if line not in h]
         if "generic" in h:
-            for line, cond, d in (("neg_real", f"(0 < {z}.re ∨ {z}.im ≠ 0)", "off the negative axis"),
-                                  ("pos_real", f"({z}.re < 0 ∨ {z}.im ≠ 0)", "off the positive axis"),
-                                  ("imag_axis", f"{z}.re ≠ 0", "off the imaginary axis")):
-                if line not in h:
-                    out.append(cond)
-                    desc = d
+            for _, cond, d in off:
+                out.append(cond)
+                desc = d
         elif "strip" in h:
-            out += [f"-Real.pi < {z}.im", f"{z}.im < Real.pi"]
-            desc = "strip |Im| < pi"
+            # a planar claim excludes the lines it does not claim (in_domain)
+            out += [f"-Real.pi < {z}.im", f"{z}.im < Real.pi"] + [c for _, c, _ in off]
+            desc = "strip |Im| < pi" + "".join(f", {d}" for _, _, d in off)
         elif "right_half" in h:
-            out.append(f"0 < {z}.re")
-            desc = "right half-plane"
+            out += [f"0 < {z}.re"] + [c for ln, c, _ in off if ln == "pos_real"]
+            desc = "right half-plane" + (", off the positive axis" if "pos_real" not in h else "")
         elif {"pos_real", "neg_real"} <= h:
             out.append(f"{z}.im = 0")
+            if len(variables) == 1:
+                out.append(f"{z}.re ≠ 0")
             desc = "real line"
         elif "pos_real" in h:
             out += [f"{z}.im = 0", f"0 < {z}.re"]
@@ -135,8 +156,16 @@ def guards(holds, variables) -> tuple[list[str], str]:
             out += [f"{z}.im = 0", f"{z}.re < 0"]
             desc = "negative reals"
         elif "imag_axis" in h:
-            out.append(f"{z}.re = 0")
+            out += [f"{z}.re = 0", f"{z}.im ≠ 0"]
             desc = "imaginary axis"
+    if not h & {"generic", "strip", "right_half"} and {"pos_real", "neg_real"} <= h \
+            and len(variables) > 1:
+        # the verifier judged tuples with every variable on one ray: all
+        # positive or all negative, not each variable on either ray
+        zs = [f"(env {v})" for v in sorted(variables)]
+        out.append("((" + " ∧ ".join(f"0 < {z}.re" for z in zs) + ") ∨ ("
+                   + " ∧ ".join(f"{z}.re < 0" for z in zs) + "))")
+        desc = "real line, all variables of one sign"
     return out, desc
 
 
@@ -351,9 +380,13 @@ def certify(rules: list[tuple[str, Node, Node, tuple]], timeout: int = 3600,
     ``lifted``: names of rules that also get an exp-lifted theorem
     ``<name>_exp`` (reported under that name).
     """
-    desc, src = {}, {}
+    desc, src, unguardable = {}, {}, {}
     for name, lhs, rhs, holds in rules:
-        src[name], desc[name] = theorem(name, lhs, rhs, holds)
+        try:
+            src[name], desc[name] = theorem(name, lhs, rhs, holds)
+        except Unguardable as e:
+            unguardable[name] = str(e)
+    rules = [r for r in rules if r[0] not in unguardable]
     extra = []
     for name, lhs, rhs, holds in rules:
         if name in lifted:
@@ -381,9 +414,24 @@ def certify(rules: list[tuple[str, Node, Node, tuple]], timeout: int = 3600,
                 if a <= ln < b:
                     errors.setdefault(name, m.group(2).strip()[:2000])
     outcome = {}
-    for name, *_ in rules:
+    for name, lhs, rhs, _ in rules:
         outcome[name] = {"status": "conjecture" if name in errors else "proved",
-                         "domain": desc[name], "diagnostics": errors.get(name, "")}
+                         "domain": desc[name], "diagnostics": errors.get(name, ""),
+                         "hypotheses": None}
+        if name in errors:
+            continue
+        # The status a record may carry comes from the exact-tree binding:
+        # the generated theorem, read back by the strict parser
+        # (``lean_laws.parse_source``), must state exactly these trees (as
+        # ``exp lhs = exp rhs`` for the ``_exp`` theorems).
+        from eml import lean_laws
+        kind = "exp" if name.endswith("_exp") else "eq"
+        bound = [b for b in lean_laws.parse_source("\n" + src[name], "")
+                 if b.kind == kind and b.states(lhs, rhs)]
+        if bound:
+            outcome[name]["hypotheses"] = list(bound[0].hyps)
+        else:
+            outcome[name]["status"] = "unbound"
 
     # Pass 2: proved rules only, re-checked, with an axiom audit.
     proved = [r for r in rules if r[0] not in errors]
@@ -399,6 +447,8 @@ def certify(rules: list[tuple[str, Node, Node, tuple]], timeout: int = 3600,
                     or not axioms <= ALLOWED_AXIOMS or "error" in output:
                 outcome[name] = {"status": "error", "domain": desc[name],
                                  "diagnostics": output[-2000:]}
+    for name, why in unguardable.items():
+        outcome[name] = {"status": "unguardable", "domain": None, "diagnostics": why}
     if out_path is not None:
         write_lean(out_path, [src[r[0]] for r in proved if outcome[r[0]]["status"] == "proved"],
                    shard)

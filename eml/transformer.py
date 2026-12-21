@@ -170,16 +170,38 @@ class Ops:
 
     def attention(self, X, Wq, Wk, Wv, Wo):
         """Single-head self-attention over the rows of ``X``."""
-        d = len(Wq)
         Q = [self.matvec(Wq, x) for x in X]
         K = [self.matvec(Wk, x) for x in X]
         V = [self.matvec(Wv, x) for x in X]
+        return [self.matvec(Wo, row) for row in self.scaled_dot_product(Q, K, V)]
+
+    def scaled_dot_product(self, Q, K, V, bias=None):
+        """One raw Q/K/V head, including rectangular cached queries.
+
+        Bias entries are finite EML nodes or None for masked pairs. Omit masked
+        pairs entirely, since negative infinity is not a real circuit input.
+        A fully masked row has zero output, as in PyTorch SDPA.
+        """
+        if not Q or not K or not V or len(K) != len(V):
+            raise ValueError("expected non-empty queries and matching keys and values")
+        d, dv = len(Q[0]), len(V[0])
+        if (not d or not dv or any(len(row) != d for row in (*Q, *K))
+                or any(len(row) != dv for row in V)):
+            raise ValueError("invalid head dimensions")
+        if bias is not None and (len(bias) != len(Q) or any(len(row) != len(K) for row in bias)):
+            raise ValueError("expected one bias entry per query and key")
         scale = self.sqrt(const(d))
         out = []
-        for q in Q:
-            a = self.softmax([self.div(self.dot(q, k), scale) for k in K])
-            ctx = [self.sum([self.mul(a[j], V[j][c]) for j in range(len(X))]) for c in range(d)]
-            out.append(self.matvec(Wo, ctx))
+        for i, q in enumerate(Q):
+            active = [j for j in range(len(K)) if bias is None or bias[i][j] is not None]
+            if not active:
+                out.append([const(0)] * dv)
+                continue
+            scores = [self.div(self.dot(q, K[j]), scale) for j in active]
+            if bias is not None:
+                scores = [self.add(score, bias[i][j]) for score, j in zip(scores, active)]
+            weights = self.softmax(scores)
+            out.append([self.dot(weights, [V[j][c] for j in active]) for c in range(dv)])
         return out
 
     def block(self, X, P):

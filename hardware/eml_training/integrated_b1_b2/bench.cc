@@ -349,10 +349,12 @@ static Result run(Top &top, int epoch, const std::vector<Desc> &prog,
     top.p_clk.set(false);
     top.step();
   }
+  if (top.p_err.get<unsigned>())
+    throw std::runtime_error("streamer err=" + std::to_string(top.p_err.get<unsigned>()));
   if (cyc >= LIMIT || !expected_aw.empty() || !expected_ar.empty() ||
       !rq.empty() || !bq.empty() || !awq.empty() || !wpre.empty() ||
       R.schedule_errors || R.viol_4k || R.viol_proto || R.viol_wlast ||
-      R.viol_raw || R.viol_id || top.p_err.get<unsigned>())
+      R.viol_raw || R.viol_id)
     throw std::runtime_error("AXI scoreboard or timeout failure");
   for (size_t i = 0; i < mem.size(); ++i)
     if (mem[i] != golden[i]) {
@@ -366,7 +368,7 @@ static Result run(Top &top, int epoch, const std::vector<Desc> &prog,
   R.sw = top.p_adamw__cycles.get<unsigned>();
   return R;
 }
-int main() {
+int main() try {
   Top top;
   std::ifstream image("hbm_init.txt"), descriptors("descriptors.txt"),
       expected("expected.txt");
@@ -385,6 +387,13 @@ int main() {
   Cfg c = {"training", 80, 80,    .35,  .65,   .30, .40, .40,
            10,         80, false, true, false, 3,   0,   193};
   std::ofstream out("cycles.json");
+  out.exceptions(std::ios::failbit | std::ios::badbit);
+  // Optional DMA-format trace for testing the same readback checker as a board.
+  std::ofstream trace;
+  if (auto path = std::getenv("B2_TRACE")) {
+    trace.exceptions(std::ios::failbit | std::ios::badbit);
+    trace.open(path, std::ios::binary);
+  }
   out << std::setprecision(17) << "[";
   auto fp32 = [&](uint64_t address) {
     float f;
@@ -405,10 +414,16 @@ int main() {
     if (r.mem_mismatch_words || !r.w_before_aw || !r.interleave || !r.ooo ||
         r.cycles != r.busy + r.sw + r.stall_r)
       return 1;
+    if (trace.is_open()) {
+      for (uint32_t word : mem)
+        for (int shift = 0; shift < 32; shift += 8)
+          trace.put(static_cast<char>((word >> shift) & 255));
+      trace.flush();
+    }
     double loss = 0;
     for (unsigned ctx = 0; ctx < 24; ++ctx) {
       const double y = fp32(prog[1].wa + 4 * ctx);
-      const double target = fp32(prog[2].ra + 24 * 32 + 4 * ctx);
+      const double target = fp32(prog[1].ra + 24 * 32 + 4 * ctx);
       loss += (y - target) * (y - target) / 32;
     }
     if (epoch > 1)
@@ -424,5 +439,12 @@ int main() {
         << ",\"protocol_violations\":" << r.viol_proto
         << ",\"boundary_crossings\":" << r.viol_4k << "}\n";
   }
+  if (trace.is_open())
+    trace.close();
   out << "]\n";
+  out.close();
+  return 0;
+} catch (const std::exception &error) {
+  std::fprintf(stderr, "trainer bench: %s\n", error.what());
+  return 1;
 }

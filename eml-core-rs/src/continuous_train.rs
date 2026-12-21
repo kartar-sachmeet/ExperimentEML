@@ -485,13 +485,54 @@ pub fn render_continuous_rtx_tiled(
     top_k: usize,
     precision_mode: u8,
 ) -> Result<(Vec<f64>, [f64; 4]), String> {
+    render_tiled(
+        width,
+        height,
+        fov,
+        cam_pos,
+        light_dir,
+        spheres,
+        n_spheres,
+        top_k,
+        precision_mode,
+        None,
+    )
+}
+
+const ADAPTIVE_K: [usize; 3] = [5, 12, 32];
+
+#[allow(clippy::too_many_arguments)]
+fn render_tiled(
+    width: usize,
+    height: usize,
+    fov: f64,
+    cam_pos: [f64; 3],
+    light_dir: [f64; 3],
+    spheres: &[f64],
+    n_spheres: usize,
+    top_k: usize,
+    precision_mode: u8,
+    adaptive: Option<(f64, &mut [usize; 3])>,
+) -> Result<(Vec<f64>, [f64; 4]), String> {
+    let tolerance = adaptive.as_ref().map(|(t, _)| *t);
+    if let Some(t) = tolerance {
+        if n_spheres != 32 || !t.is_finite() || t < 0. {
+            return Err(
+                "adaptive rendering requires 32 spheres and finite nonnegative tolerance".into(),
+            );
+        }
+    }
     if width == 0 || height == 0 || n_spheres == 0 || top_k == 0 || spheres.len() != n_spheres * 8 {
         return Err("invalid tiled RTX dimensions".into());
     }
     let k_eff = top_k.min(n_spheres);
-    let model = cached_rtx_model(k_eff).map_err(String::from)?;
+    let fixed_model = if adaptive.is_none() {
+        Some(cached_rtx_model(k_eff)?)
+    } else {
+        None
+    };
     let n_rays = width * height;
-    let nv = model.num_vars as usize; // 9 + 8 * k_eff
+    let nv = 9 + 8 * k_eff;
 
     let t_start = Instant::now();
 
@@ -507,17 +548,25 @@ pub fn render_continuous_rtx_tiled(
 
     // Build culled input tensor in parallel across scanlines
     let mut ray_inputs = vec![0.0_f64; n_rays * nv];
+    let mut choices = vec![0usize; if adaptive.is_some() { n_rays } else { 0 }];
     let total_active_hits = Mutex::new(0usize);
     let n_threads = crate::workers(16, height);
     let rows_per_thread = height.div_ceil(n_threads);
 
     thread::scope(|s| {
         let mut out_rem = ray_inputs.as_mut_slice();
+        let mut remaining = choices.as_mut_slice();
         let mut y0 = 0usize;
         while y0 < height {
             let h_chunk = (height - y0).min(rows_per_thread);
             let (chunk_buf, rest) = out_rem.split_at_mut(h_chunk * width * nv);
             out_rem = rest;
+            let (selected, rest) = remaining.split_at_mut(if tolerance.is_some() {
+                h_chunk * width
+            } else {
+                0
+            });
+            remaining = rest;
             let hit_ref = &total_active_hits;
             let max_b2_ref = &max_b2;
             s.spawn(move || {
@@ -554,13 +603,31 @@ pub fn render_continuous_rtx_tiled(
                             }
                         }
                         local_hits += cands.len();
-                        // Keep top k_eff spheres with strongest optical overlap, then sort front-to-back by t_star!
-                        if cands.len() > k_eff {
-                            cands.select_nth_unstable_by(k_eff - 1, |a, b| {
-                                b.0.total_cmp(&a.0).then_with(|| a.2.cmp(&b.2))
-                            });
-                            cands.truncate(k_eff);
-                        }
+                        let strongest = |a: &(f64, f64, usize), b: &(f64, f64, usize)| {
+                            b.0.total_cmp(&a.0).then_with(|| a.2.cmp(&b.2))
+                        };
+                        // Scores are log optical depths. Sum the weakest tail directly
+                        // to avoid cancellation. Re-sort only retained candidates by depth.
+                        let k = if let Some(limit) = tolerance {
+                            cands.sort_unstable_by(strongest);
+                            let mut tail = 0.;
+                            let mut choice = 5;
+                            for (rank, candidate) in cands.iter().enumerate().skip(5).rev() {
+                                tail += candidate.0.exp();
+                                if tail > limit {
+                                    choice = if rank >= 12 { 32 } else { 12 };
+                                    break;
+                                }
+                            }
+                            selected[dy_idx * width + px] = choice;
+                            choice
+                        } else {
+                            if cands.len() > k_eff {
+                                cands.select_nth_unstable_by(k_eff - 1, strongest);
+                            }
+                            k_eff
+                        };
+                        cands.truncate(k);
                         cands.sort_unstable_by(|a, b| {
                             a.1.total_cmp(&b.1).then_with(|| a.2.cmp(&b.2))
                         });
@@ -578,7 +645,7 @@ pub fn render_continuous_rtx_tiled(
                             light_dir[1],
                             light_dir[2],
                         ]);
-                        for slot in 0..k_eff {
+                        for slot in 0..k {
                             let s_dst = &mut dst[9 + 8 * slot..9 + 8 * (slot + 1)];
                             if slot < cands.len() {
                                 let sb = 8 * cands[slot].2;
@@ -597,8 +664,68 @@ pub fn render_continuous_rtx_tiled(
         }
     });
 
+    let hits = *total_active_hits.lock().map_err(|_| "hits mutex")?;
+    let avg_hits = hits as f64 / n_rays as f64;
+    let Some((_, counts)) = adaptive else {
+        let model = fixed_model.unwrap();
+        let rgba = dispatch_rays(&model, &ray_inputs, n_rays, precision_mode)?;
+        return Ok((
+            rgba,
+            [
+                n_spheres as f64 / k_eff as f64,
+                avg_hits,
+                t_start.elapsed().as_secs_f64() * 1000.0,
+                model.dag_gates as f64,
+            ],
+        ));
+    };
+
+    let mut rgba = vec![0.; n_rays * 4];
+    let mut gates = 0;
+    let mut slots = 0;
+    for (bucket, k) in ADAPTIVE_K.into_iter().enumerate() {
+        let indices: Vec<_> = choices
+            .iter()
+            .enumerate()
+            .filter_map(|(i, &choice)| (choice == k).then_some(i))
+            .collect();
+        counts[bucket] = indices.len();
+        if indices.is_empty() {
+            continue;
+        }
+        let model = cached_rtx_model(k)?;
+        let stride = model.num_vars as usize;
+        let mut packed = Vec::with_capacity(indices.len() * stride);
+        for &i in &indices {
+            packed.extend_from_slice(&ray_inputs[i * nv..i * nv + stride]);
+        }
+        let pixels = dispatch_rays(&model, &packed, indices.len(), precision_mode)?;
+        for (&i, pixel) in indices.iter().zip(pixels.chunks_exact(4)) {
+            rgba[4 * i..4 * i + 4].copy_from_slice(pixel);
+        }
+        gates += model.dag_gates as usize * indices.len();
+        slots += k * indices.len();
+    }
+    Ok((
+        rgba,
+        [
+            (n_spheres * n_rays) as f64 / slots as f64,
+            avg_hits,
+            t_start.elapsed().as_secs_f64() * 1000.0,
+            gates as f64 / n_rays as f64,
+        ],
+    ))
+}
+
+fn dispatch_rays(
+    model: &CompiledContinuousModel,
+    ray_inputs: &[f64],
+    n_rays: usize,
+    precision_mode: u8,
+) -> Result<Vec<f64>, String> {
+    let nv = model.num_vars as usize;
     // Dispatch compiled pure-EML circuit in 16,384-ray batches on GPU (fp64) or fp32-SFU mode
-    let rgba = match precision_mode {
+    Ok(match precision_mode {
         3 => {
             let inputs = ray_inputs.iter().map(|&v| v as f32).collect::<Vec<_>>();
             let (values, _) =
@@ -606,7 +733,7 @@ pub fn render_continuous_rtx_tiled(
             values.into_iter().map(f64::from).collect()
         }
         1 => {
-            let (out, _) = eval_plan_hardware_mode(&model.plan, &ray_inputs, n_rays, 1, 23.0, 0)
+            let (out, _) = eval_plan_hardware_mode(&model.plan, ray_inputs, n_rays, 1, 23.0, 0)
                 .map_err(String::from)?;
             out
         }
@@ -628,17 +755,7 @@ pub fn render_continuous_rtx_tiled(
             }
             all_out
         }
-    };
-
-    let elapsed_ms = t_start.elapsed().as_secs_f64() * 1000.0;
-    let hits = *total_active_hits.lock().map_err(|_| "hits mutex")?;
-    let avg_hits = (hits as f64) / (n_rays as f64);
-    let culled_ratio = (n_spheres as f64) / (k_eff as f64);
-
-    Ok((
-        rgba,
-        [culled_ratio, avg_hits, elapsed_ms, model.dag_gates as f64],
-    ))
+    })
 }
 
 // ============================================================================
@@ -755,6 +872,55 @@ pub unsafe extern "C" fn eml_continuous_hardware_eval(
         }
         Err(_) => -3,
     }
+}
+
+/// Adaptive variant for 32 Gaussians. Stats append ray counts for K=5,12,32.
+/// # Safety
+/// As for eml_continuous_rtx_tiled_render, with seven writable stats.
+#[no_mangle]
+pub unsafe extern "C" fn eml_continuous_rtx_adaptive_render(
+    width: usize,
+    height: usize,
+    fov: f64,
+    cam_pos: *const f64,
+    light_dir: *const f64,
+    spheres: *const f64,
+    n_spheres: usize,
+    tolerance: f64,
+    precision_mode: u8,
+    rgba_out: *mut f64,
+    stats_out: *mut f64,
+) -> i32 {
+    if cam_pos.is_null()
+        || light_dir.is_null()
+        || spheres.is_null()
+        || rgba_out.is_null()
+        || stats_out.is_null()
+        || n_spheres != 32
+    {
+        return -1;
+    }
+    let mut counts = [0usize; 3];
+    let Ok((rgba, stats)) = render_tiled(
+        width,
+        height,
+        fov,
+        ptr::read(cam_pos.cast()),
+        ptr::read(light_dir.cast()),
+        std::slice::from_raw_parts(spheres, n_spheres * 8),
+        n_spheres,
+        32,
+        precision_mode,
+        Some((tolerance, &mut counts)),
+    ) else {
+        return -2;
+    };
+    ptr::copy_nonoverlapping(rgba.as_ptr(), rgba_out, rgba.len());
+    ptr::copy_nonoverlapping(stats.as_ptr(), stats_out, 4);
+    for (i, count) in counts.iter().enumerate() {
+        *stats_out.add(4 + i) = *count as f64;
+    }
+    0
 }
 
 /// Tile-culled high-res Continuous EML-RTX renderer (`0` multiplications inside EML radiance circuit).

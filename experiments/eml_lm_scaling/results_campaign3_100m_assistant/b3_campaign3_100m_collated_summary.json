@@ -1,0 +1,725 @@
+{
+  "campaign": "track_b3_campaign3_100m_tokens_and_assistant_collated",
+  "status": "COMPLETE_AND_VERIFIED",
+  "active_runpod_pods_remaining": 0,
+  "shard_files": [
+    "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-100m-logmup-ieee/shard_c3_LogMuP_PureEML_LM_r6_s31.json",
+    "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-100m-shiftadamw-assistant/shard_c3_LogMuP_PureEML_LM_ShiftAdamW_r6_s31.json",
+    "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-100m-tuned-dense-control/shard_c3_StandardTransformerLM_r6_s31.json",
+    "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-25m-crossover-bridge/shard_c3_LogMuP_PureEML_LM_ShiftAdamW_r5_s31.json",
+    "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-25m-crossover-bridge/shard_c3_StandardTransformerLM_r5_s31.json"
+  ],
+  "dense_per_rung_lr_calibrations": {
+    "StandardTransformerLM_N100000064_s31": {
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "best_lr": 0.000244140625,
+      "best_lr_log2": -12.0,
+      "best_val_nll_nats": 1.6432098842356777,
+      "grid_results": [
+        {
+          "lr": 0.000244140625,
+          "lr_log2": -12.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 1.6432098842356777,
+          "BPB": 2.37065075112654,
+          "seconds": 49.199
+        },
+        {
+          "lr": 0.00048828125,
+          "lr_log2": -11.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 1.688361096199127,
+          "BPB": 2.4357901807163347,
+          "seconds": 49.272
+        },
+        {
+          "lr": 0.0009765625,
+          "lr_log2": -10.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 2.248517845273212,
+          "BPB": 3.2439255447260007,
+          "seconds": 49.396
+        },
+        {
+          "lr": 0.001953125,
+          "lr_log2": -9.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 14.505941078259712,
+          "BPB": 20.92764925703279,
+          "seconds": 49.63
+        },
+        {
+          "lr": 0.00390625,
+          "lr_log2": -8.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 218.3602099452991,
+          "BPB": 315.0271920155559,
+          "seconds": 49.673
+        }
+      ]
+    },
+    "StandardTransformerLM_N24999072_s31": {
+      "shape": {
+        "width": 544,
+        "hidden": 1748,
+        "layers": 8,
+        "heads": 4
+      },
+      "N_total": 24999072,
+      "best_lr": 0.00048828125,
+      "best_lr_log2": -11.0,
+      "best_val_nll_nats": 1.6200150417857029,
+      "grid_results": [
+        {
+          "lr": 0.000244140625,
+          "lr_log2": -12.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 1.638189680322757,
+          "BPB": 2.363408127837118,
+          "seconds": 8.802
+        },
+        {
+          "lr": 0.00048828125,
+          "lr_log2": -11.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 1.6200150417857029,
+          "BPB": 2.3371876669497604,
+          "seconds": 8.504
+        },
+        {
+          "lr": 0.0009765625,
+          "lr_log2": -10.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 1.7132400083454231,
+          "BPB": 2.471682863892508,
+          "seconds": 8.512
+        },
+        {
+          "lr": 0.001953125,
+          "lr_log2": -9.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 2.3339148991487435,
+          "BPB": 3.3671274508587574,
+          "seconds": 8.63
+        },
+        {
+          "lr": 0.00390625,
+          "lr_log2": -8.0,
+          "calibration_tokens": 2097152,
+          "diverged": false,
+          "val_nll_nats": 19.383806867435993,
+          "BPB": 27.96492204119934,
+          "seconds": 8.628
+        }
+      ]
+    }
+  },
+  "matched_100m_trajectory_comparison": [
+    {
+      "D": 1048576,
+      "dense_100m_tuned_nll": 2.057482,
+      "eml_100m_ieee_nll": 2.068358,
+      "eml_100m_shiftadamw_nll": 2.052187,
+      "shift_minus_ieee_nats": -0.016171,
+      "eml_shift_minus_tuned_dense_nats": -0.005296,
+      "eml_25m_shiftadamw_nll": 2.315941,
+      "dense_25m_tuned_nll": 1.984032
+    },
+    {
+      "D": 4194304,
+      "dense_100m_tuned_nll": 1.410389,
+      "eml_100m_ieee_nll": 1.473692,
+      "eml_100m_shiftadamw_nll": 1.488736,
+      "shift_minus_ieee_nats": 0.015044,
+      "eml_shift_minus_tuned_dense_nats": 0.078347,
+      "eml_25m_shiftadamw_nll": 1.742695,
+      "dense_25m_tuned_nll": 1.415747
+    },
+    {
+      "D": 16777216,
+      "dense_100m_tuned_nll": 1.128201,
+      "eml_100m_ieee_nll": 1.199947,
+      "eml_100m_shiftadamw_nll": 1.207326,
+      "shift_minus_ieee_nats": 0.007379,
+      "eml_shift_minus_tuned_dense_nats": 0.079125,
+      "eml_25m_shiftadamw_nll": 1.310437,
+      "dense_25m_tuned_nll": 1.156941
+    },
+    {
+      "D": 50331648,
+      "dense_100m_tuned_nll": 0.981383,
+      "eml_100m_ieee_nll": 1.132566,
+      "eml_100m_shiftadamw_nll": 1.132581,
+      "shift_minus_ieee_nats": 1.5e-05,
+      "eml_shift_minus_tuned_dense_nats": 0.151198,
+      "eml_25m_shiftadamw_nll": 1.114153,
+      "dense_25m_tuned_nll": 1.020724
+    },
+    {
+      "D": 100663296,
+      "dense_100m_tuned_nll": 0.913,
+      "eml_100m_ieee_nll": 1.11628,
+      "eml_100m_shiftadamw_nll": 1.12127,
+      "shift_minus_ieee_nats": 0.00499,
+      "eml_shift_minus_tuned_dense_nats": 0.20827,
+      "eml_25m_shiftadamw_nll": null,
+      "dense_25m_tuned_nll": null
+    }
+  ],
+  "assistant_100m_zero_multiplier": {
+    "assistant_sft": {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "optimizer": "B1_ShiftAdamW_ZeroMultiplier",
+      "sft_steps": 2400,
+      "sft_seconds": 709.979,
+      "sft_val_nll_before_nats": 2.153648615576117,
+      "sft_val_nll_after_nats": 0.0551317026051386,
+      "sft_val_bpb_after": 0.0795382339441986,
+      "checkpoint_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_s31_assistant_sft.pt",
+      "checkpoint_sha256": "970d07f904275f8291093cc0f7309cd6f6c9fb37fdd1ad49390eb729588514c7"
+    },
+    "assistant_evaluation_summary": {
+      "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "heldout_prompts_evaluated": 24,
+      "exact_key_matches": 9,
+      "exact_key_accuracy": 0.375,
+      "hardware_envelope_audit": {
+        "multiplications_in_eml_form": 0,
+        "sinh2_layer_invocations_audited": 73,
+        "max_signed_exp_arg_z": 4.213336,
+        "min_signed_exp_arg_z": -9.137744,
+        "max_exp_value": 67.5816,
+        "mode2_q8_24_saturation_ceiling": 128.0,
+        "non_saturating_q8_24_verified": true,
+        "gate0_pole_violations": 0
+      },
+      "metadata": {
+        "pretrain_tokens": 100663296,
+        "pretrain_checkpoint": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_latest_s31.pt",
+        "sft_checkpoint": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_s31_assistant_sft.pt"
+      },
+      "json_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/eml_lm_assistant_outputs.json",
+      "markdown_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/eml_lm_assistant_outputs.md"
+    },
+    "local_checkpoint_pt": "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_s31_assistant_sft.pt",
+    "local_assistant_markdown": "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-100m-shiftadamw-assistant/eml_lm_assistant_outputs.md",
+    "local_assistant_json": "experiments/eml_lm_scaling/results_campaign3_100m_assistant/c3-100m-shiftadamw-assistant/eml_lm_assistant_outputs.json"
+  },
+  "curves": {
+    "LogMuP_PureEML_LM_N100000064_s31": [
+      {
+        "architecture": "LogMuP_PureEML_LM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 1048576,
+        "steps": 256,
+        "context": 128,
+        "val_nll_nats": 2.0683580025439765,
+        "BPB": 2.984009833053197,
+        "train_seconds": 36.102,
+        "tokens_per_second": 29045.2,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 4194304,
+        "steps": 1024,
+        "context": 128,
+        "val_nll_nats": 1.4736915466860752,
+        "BPB": 2.126087486203987,
+        "train_seconds": 142.985,
+        "tokens_per_second": 29333.9,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 16777216,
+        "steps": 4096,
+        "context": 128,
+        "val_nll_nats": 1.1999474921952333,
+        "BPB": 1.7311582963172114,
+        "train_seconds": 573.228,
+        "tokens_per_second": 29268.0,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 50331648,
+        "steps": 12288,
+        "context": 128,
+        "val_nll_nats": 1.132565718825028,
+        "BPB": 1.633946946029712,
+        "train_seconds": 1714.547,
+        "tokens_per_second": 29355.7,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 100663296,
+        "steps": 24576,
+        "context": 128,
+        "val_nll_nats": 1.116280002276833,
+        "BPB": 1.610451623528308,
+        "train_seconds": 3425.909,
+        "tokens_per_second": 29382.9,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      }
+    ],
+    "LogMuP_PureEML_LM_ShiftAdamW_N100000064_s31": [
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 1048576,
+        "steps": 256,
+        "context": 128,
+        "val_nll_nats": 2.052186521762061,
+        "BPB": 2.960679317925296,
+        "train_seconds": 89.95,
+        "tokens_per_second": 11657.3,
+        "checkpoint_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_latest_s31.pt",
+        "checkpoint_sha256": "8d334803e53ed769c489d4f96d5c54f938b1257bf0438b3eec7ec48fa0e47722"
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 4194304,
+        "steps": 1024,
+        "context": 128,
+        "val_nll_nats": 1.4887356012176653,
+        "BPB": 2.147791469071575,
+        "train_seconds": 193.921,
+        "tokens_per_second": 21628.9,
+        "checkpoint_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_latest_s31.pt",
+        "checkpoint_sha256": "1208437b4724aae0bec0db5ff82ea51ed6248b0ef94d747fd35d8cc12fe77c3b"
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 16777216,
+        "steps": 4096,
+        "context": 128,
+        "val_nll_nats": 1.2073261657279484,
+        "BPB": 1.741803472031198,
+        "train_seconds": 609.604,
+        "tokens_per_second": 27521.5,
+        "checkpoint_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_latest_s31.pt",
+        "checkpoint_sha256": "56547f343c061abfd0f9836346994d5d763b5e7083667ca530a1fd494cf3e69b"
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 50331648,
+        "steps": 12288,
+        "context": 128,
+        "val_nll_nats": 1.1325810833431451,
+        "BPB": 1.6339691123438054,
+        "train_seconds": 1726.94,
+        "tokens_per_second": 29145.0,
+        "checkpoint_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_latest_s31.pt",
+        "checkpoint_sha256": "4c5eb0cf1eb0117ab895e9281aaa1b00cc62ae94c4380524b97fbfe108710062"
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 100663296,
+        "steps": 24576,
+        "context": 128,
+        "val_nll_nats": 1.1212702349828534,
+        "BPB": 1.6176510075061654,
+        "train_seconds": 3410.062,
+        "tokens_per_second": 29519.5,
+        "checkpoint_path": "/tmp/b3_out/c3-100m-shiftadamw-assistant/checkpoints/LogMuP_PureEML_LM_ShiftAdamW_N100000064_latest_s31.pt",
+        "checkpoint_sha256": "e6f1456c251ebb1e24ebbdab84ceac15f99d1124d314c074256eaed6ff114c45"
+      }
+    ],
+    "StandardTransformerLM_N100000064_s31": [
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 1048576,
+        "steps": 128,
+        "context": 128,
+        "val_nll_nats": 2.0574820990111142,
+        "BPB": 2.96831922096115,
+        "train_seconds": 24.835,
+        "tokens_per_second": 42222.3,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 4194304,
+        "steps": 512,
+        "context": 128,
+        "val_nll_nats": 1.4103887217921427,
+        "BPB": 2.034760814655248,
+        "train_seconds": 99.226,
+        "tokens_per_second": 42270.1,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 16777216,
+        "steps": 2048,
+        "context": 128,
+        "val_nll_nats": 1.128200836954205,
+        "BPB": 1.6276497526006095,
+        "train_seconds": 396.641,
+        "tokens_per_second": 42298.2,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 50331648,
+        "steps": 6144,
+        "context": 128,
+        "val_nll_nats": 0.981382945057518,
+        "BPB": 1.4158363080474874,
+        "train_seconds": 1191.412,
+        "tokens_per_second": 42245.4,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 740,
+          "hidden": 4124,
+          "layers": 12,
+          "heads": 4
+        },
+        "N_total": 100000064,
+        "N_non_emb": 99810624,
+        "D": 100663296,
+        "steps": 12288,
+        "context": 128,
+        "val_nll_nats": 0.9130002651446609,
+        "BPB": 1.317180954854511,
+        "train_seconds": 2384.735,
+        "tokens_per_second": 42211.5,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      }
+    ],
+    "LogMuP_PureEML_LM_ShiftAdamW_N24999072_s31": [
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 1048576,
+        "steps": 128,
+        "context": 128,
+        "val_nll_nats": 2.315940793793104,
+        "BPB": 3.3411962981977608,
+        "train_seconds": 33.475,
+        "tokens_per_second": 31324.1,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 4194304,
+        "steps": 512,
+        "context": 128,
+        "val_nll_nats": 1.7426954513910307,
+        "BPB": 2.5141780855015936,
+        "train_seconds": 131.974,
+        "tokens_per_second": 31781.3,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 16777216,
+        "steps": 2048,
+        "context": 128,
+        "val_nll_nats": 1.3104366267271237,
+        "BPB": 1.8905604227784831,
+        "train_seconds": 525.858,
+        "tokens_per_second": 31904.5,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "LogMuP_PureEML_LM_ShiftAdamW",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 50331648,
+        "steps": 6144,
+        "context": 128,
+        "val_nll_nats": 1.1141526380352365,
+        "BPB": 1.607382485686792,
+        "train_seconds": 1575.555,
+        "tokens_per_second": 31945.3,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      }
+    ],
+    "StandardTransformerLM_N24999072_s31": [
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 1048576,
+        "steps": 128,
+        "context": 128,
+        "val_nll_nats": 1.984032017460354,
+        "BPB": 2.862353152554978,
+        "train_seconds": 4.334,
+        "tokens_per_second": 241932.0,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 4194304,
+        "steps": 512,
+        "context": 128,
+        "val_nll_nats": 1.4157465040154968,
+        "BPB": 2.042490460499044,
+        "train_seconds": 17.376,
+        "tokens_per_second": 241390.1,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 16777216,
+        "steps": 2048,
+        "context": 128,
+        "val_nll_nats": 1.1569410916008773,
+        "BPB": 1.6691131754532498,
+        "train_seconds": 69.914,
+        "tokens_per_second": 239969.6,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      },
+      {
+        "architecture": "StandardTransformerLM",
+        "seed": 31,
+        "shape": {
+          "width": 544,
+          "hidden": 1748,
+          "layers": 8,
+          "heads": 4
+        },
+        "N_total": 24999072,
+        "N_non_emb": 24859808,
+        "D": 50331648,
+        "steps": 6144,
+        "context": 128,
+        "val_nll_nats": 1.0207236577997107,
+        "BPB": 1.4725929592256861,
+        "train_seconds": 213.777,
+        "tokens_per_second": 235440.4,
+        "checkpoint_path": null,
+        "checkpoint_sha256": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "round": 2,
+  "auditor_agent": "t4q",
+  "auditor_model_family": "gemini-4-carbon",
+  "target_artifact": "docs/paper/eml_zero_multiplier_silicon_scaling.{tex,pdf} + EML_ZERO_MULTIPLIER_SILICON_AND_SCALING_PAPER.md",
+  "target_author_agent": "t4r (codex-paper)",
+  "target_author_family": "codex",
+  "verifier_script": "docs/paper/verify_paper_claims.py",
+  "verified_claims_count": 111,
+  "verified_tables_count": 9,
+  "verified_plotted_coordinates_count": 28,
+  "verified_pre_mapping_rtl_audits": 4,
+  "counterarguments": [
+    {
+      "id": "CA-PAPER-1",
+      "claim_attacked": "Round-1 draft had only 6 references with truncated 'and others' author lists and omitted Odrzywolek (2026), Kaplan et al. (2020), Miyashita et al. (2016), AdderNet (Chen et al., 2020), BitNet b1.58 (Ma et al., 2024), and Khovanskii (1991).",
+      "executable_witness": "docs/paper/verify_paper_claims.py bibliography parity check across references.bib and paper_claims_manifest.json",
+      "measured_defect_before": 6,
+      "measured_defect_after_fix": 0,
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-PAPER-2",
+      "claim_attacked": "Round-1 ISCA/NeurIPS draft contained 9 tables and 0 figures.",
+      "executable_witness": "Added pgfplots semilogx scaling plot (Figure 1, 28 machine-verified JSON coordinates) and TikZ wavefront/HBM2 training microarchitecture block diagram (Figure 2).",
+      "measured_defect_before": 2,
+      "measured_defect_after_fix": 0,
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-PAPER-3",
+      "claim_attacked": "Section 3.2 described ShiftAdamW qualitatively without the exact binary32 flush-to-zero, exponent-decrement, and Q10.24 ROM recurrence of champion_adamw_unit.v.",
+      "executable_witness": "Added explicit register-matching equations for m_t, s_t, v_t, d_t, ell_t, Delta_t, and w_t in Section 3.2.",
+      "measured_defect_before": 1,
+      "measured_defect_after_fix": 0,
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-PAPER-4",
+      "claim_attacked": "aws_f2_v2/champion_cluster_slr.v contained dynamic bit-slice offsets scan_ctx*3 and scan_ctx*15 in the E7 replay drain scanner that synthesized pre-mapping $mul cells under yowasp-yosys select -assert-none t:$mul.",
+      "executable_witness": "scripts/aws_fpga_f2_runner.py --execute --mode local-eda-signoff -> experiments/aws_f2_results/local_eda_signoff.json",
+      "measured_defect_before": 2,
+      "measured_defect_after_fix": 0,
+      "verdict": "FALSIFIED_AND_FIXED"
+    },
+    {
+      "id": "CA-PAPER-5",
+      "claim_attacked": "Visual inspection of Round-2 PDF pages 1 and 13 showed OT1 font-encoding dropped the Polish l-stroke in Odrzywolek ('Odrzywo ek').",
+      "executable_witness": "Encoded Odrzywo{\\l}ek in LaTeX/BibTeX while retaining UTF-8 in Markdown and re-verified rendered PDF pages 1 and 13.",
+      "measured_defect_before": 2,
+      "measured_defect_after_fix": 0,
+      "verdict": "FALSIFIED_AND_FIXED"
+    }
+  ],
+  "round1_codex_self_audit_corrections_confirmed": [
+    "Mode-2 Q8.24 clamp w in [-10.0, 3.3] yields one-sided upper exponent bound w +- t < 4.3 (exp < 74.2 < 128), not two-sided |w +- t| < 4.30685.",
+    "Max atomic EmlDag micro-slice deviation from fp64 is 8.32667e-15 (rounds to 8.33e-15, slightly above 8.3e-15 prose shorthand).",
+    "Counter-derived AWS F2 atomic 100M runtime in hardware_calibration_b3_campaign2.json is 245,568.21s ($112.55) vs 162,155s ($74.32) in earlier prose table."
+  ],
+  "overall_verdict": "CAMERA_READY_VERIFIED"
+}

@@ -1,0 +1,272 @@
+{
+ "rulebook": "laws/rules_n6_xi.json",
+ "rules": 1173,
+ "verifier": "laws-chain-2026-12-10.8",
+ "mp_uneval_cap": 8,
+ "dry_run": false,
+ "labels_before": {
+  "half-plane": 9,
+  "real-line": 587,
+  "global": 564,
+  "strip": 1,
+  "generic-partial": 5,
+  "unverified": 2,
+  "rejected": 4,
+  "imag-axis": 1
+ },
+ "labels_after": {
+  "half-plane": 9,
+  "real-line": 587,
+  "global": 564,
+  "strip": 1,
+  "generic-partial": 5,
+  "unverified": 2,
+  "rejected": 4,
+  "imag-axis": 1
+ },
+ "grades_after": {
+  "probes-full": 28,
+  "probes-sampled": 1139,
+  "unverified": 2,
+  "refuted": 4
+ },
+ "verification_after": {
+  "full": 32,
+  "sampled": 1141
+ },
+ "lean_before": {
+  "conjecture": 761,
+  "proved": 412
+ },
+ "lean_of_refuted": {
+  "conjecture": 4
+ },
+ "lean_of_unverified": {
+  "conjecture": 2
+ },
+ "changed": 0,
+ "wide_demoted": 49,
+ "witness_demoted": 10,
+ "evidence": {
+  "probes": 755,
+  "lean": 412,
+  "none ": 6
+ },
+ "fresh_pass_demoted": 3,
+ "previous_verifier": {
+  "laws-chain-2026-12-10.7": 1173
+ },
+ "label_changes": {},
+ "strata_lost": {},
+ "unchecked_downgraded": 0,
+ "refuted": [
+  {
+   "name": "lawi_1149",
+   "lhs": "eml(eml(eml(1, x), eml(eml(eml(1, x), i), 1)), 1)",
+   "rhs": "eml(eml(i, x), eml(eml(eml(i, x), eml(i, 1)), 1))",
+   "lhs_hex": "ffffff0001ffffff0001080000",
+   "rhs_hex": "ffff0801ffffff0801ff080000",
+   "previous_label": "rejected",
+   "previous_holds": [],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "pos_real": "boundary",
+    "neg_real": "boundary",
+    "imag_axis": "held-out"
+   },
+   "counterexamples": {
+    "generic": [
+     "(-0.04769558201848087+0.45538378092598325j)",
+     "(-1.8260950651586108+3.1332617568413896j)",
+     "(-3.4991398553548962+2.41161270867481j)"
+    ],
+    "strip": [
+     "(-0.41050580545104776+0.4350372159075677j)",
+     "(-1.517766732289505-1.6588848800867833j)",
+     "(4.242785962250796+0.46089169616415937j)"
+    ],
+    "right_half": [
+     "(0.016024138616762145+0.4639599279777542j)",
+     "(4.233542280684954-4.11968161780766j)",
+     "(3.6112210017675492-2.070899741441239j)"
+    ],
+    "pos_real": [
+     "(0.09434232811331084+0j)",
+     "(2.403928324593639+0j)",
+     "(3.446530799673608+0j)"
+    ],
+    "neg_real": [
+     "(-0.5976313922659648+0j)",
+     "(-0.71587969286521+0j)",
+     "(-3.5771236464915668+0j)"
+    ]
+   },
+   "lean_status": "conjecture"
+  },
+  {
+   "name": "lawi_1161",
+   "lhs": "eml(1, eml(eml(i, i), eml(eml(eml(i, i), x), 1)))",
+   "rhs": "eml(1, eml(eml(i, x), eml(eml(eml(i, x), x), 1)))",
+   "lhs_hex": "ff00ffff0808ffffff08080100",
+   "rhs_hex": "ff00ffff0801ffffff08010100",
+   "previous_label": "rejected",
+   "previous_holds": [],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "pos_real": "boundary",
+    "neg_real": "counterexample",
+    "imag_axis": "signature"
+   },
+   "counterexamples": {
+    "generic": [
+     "(0.40568816324556084-0.02858548155262507j)",
+     "(4.360836040921392-2.2667651158099376j)",
+     "(0.2859696189118437-0.8471338162532712j)"
+    ],
+    "strip": [
+     "(0.05503432644762363-0.02684216291983832j)",
+     "(3.89480481378018-0.6265303179432307j)",
+     "(-3.664952017513048+3.029486947094759j)"
+    ],
+    "right_half": [
+     "(0.11308213910010435-0.002606520838371651j)",
+     "(0.4392053293334542-2.3684073158708188j)",
+     "(1.6275892642381762+2.5110174691986717j)"
+    ],
+    "neg_real": [
+     "(-0.05063817899162979+0j)",
+     "(-4.457598602646305+0j)",
+     "(-1.0142878724182691+0j)"
+    ],
+    "pos_real": [
+     "(0.4073994114956151+0j)",
+     "(2.7169854079759435+0j)",
+     "(3.759587883055912+0j)"
+    ]
+   },
+   "lean_status": "conjecture"
+  },
+  {
+   "name": "lawi_1162",
+   "lhs": "eml(x, eml(eml(i, i), eml(eml(eml(i, i), x), 1)))",
+   "rhs": "eml(x, eml(eml(i, x), eml(eml(eml(i, x), x), 1)))",
+   "lhs_hex": "ff01ffff0808ffffff08080100",
+   "rhs_hex": "ff01ffff0801ffffff08010100",
+   "previous_label": "rejected",
+   "previous_holds": [],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "pos_real": "boundary",
+    "neg_real": "counterexample",
+    "imag_axis": "signature"
+   },
+   "counterexamples": {
+    "generic": [
+     "(0.40568816324556084-0.02858548155262507j)",
+     "(4.360836040921392-2.2667651158099376j)",
+     "(0.2859696189118437-0.8471338162532712j)"
+    ],
+    "strip": [
+     "(0.2843620161437155-0.08395768808275417j)",
+     "(4.336082528152611-0.756623008210656j)",
+     "(-4.167771280651356+1.2843959435527172j)"
+    ],
+    "right_half": [
+     "(0.3623600853362506-0.03248871103184481j)",
+     "(0.7131881788714151-4.122884623235259j)",
+     "(4.7619308835437835-4.3361573626409395j)"
+    ],
+    "neg_real": [
+     "(-0.05063817899162979+0j)",
+     "(-4.457598602646305+0j)",
+     "(-1.0142878724182691+0j)"
+    ],
+    "pos_real": [
+     "(0.4073994114956151+0j)",
+     "(2.7169854079759435+0j)",
+     "(3.759587883055912+0j)"
+    ]
+   },
+   "lean_status": "conjecture"
+  },
+  {
+   "name": "lawi_1165",
+   "lhs": "eml(i, eml(eml(i, i), eml(eml(eml(i, i), x), 1)))",
+   "rhs": "eml(i, eml(eml(i, x), eml(eml(eml(i, x), x), 1)))",
+   "lhs_hex": "ff08ffff0808ffffff08080100",
+   "rhs_hex": "ff08ffff0801ffffff08010100",
+   "previous_label": "rejected",
+   "previous_holds": [],
+   "fails": {
+    "generic": "counterexample",
+    "strip": "counterexample",
+    "right_half": "counterexample",
+    "pos_real": "boundary",
+    "neg_real": "counterexample",
+    "imag_axis": "signature"
+   },
+   "counterexamples": {
+    "generic": [
+     "(0.40568816324556084-0.02858548155262507j)",
+     "(4.360836040921392-2.2667651158099376j)",
+     "(0.2859696189118437-0.8471338162532712j)"
+    ],
+    "strip": [
+     "(0.2843620161437155-0.08395768808275417j)",
+     "(4.336082528152611-0.756623008210656j)",
+     "(-4.167771280651356+1.2843959435527172j)"
+    ],
+    "right_half": [
+     "(0.47379640031637915-0.08380887424248673j)",
+     "(4.732229579896509+0.9754610254782232j)",
+     "(4.47594756104372-1.994244419431773j)"
+    ],
+    "neg_real": [
+     "(-0.05063817899162979+0j)",
+     "(-4.457598602646305+0j)",
+     "(-1.0142878724182691+0j)"
+    ],
+    "pos_real": [
+     "(0.4073994114956151+0j)",
+     "(2.7169854079759435+0j)",
+     "(3.759587883055912+0j)"
+    ]
+   },
+   "lean_status": "conjecture"
+  }
+ ],
+ "unverified": [
+  {
+   "name": "lawi_1079",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(i, x), 1), 1)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(i, x), 1), 1)), 1))",
+   "previous_holds": [],
+   "unchecked": {
+    "pos_real": "boundary-unevaluable",
+    "neg_real": "boundary-unevaluable"
+   },
+   "lean_status": "conjecture"
+  },
+  {
+   "name": "lawi_1082",
+   "lhs": "eml(x, eml(eml(x, eml(eml(eml(i, x), x), 1)), 1))",
+   "rhs": "eml(1, eml(eml(1, eml(eml(eml(i, x), x), 1)), 1))",
+   "previous_holds": [],
+   "unchecked": {
+    "pos_real": "boundary-unevaluable",
+    "neg_real": "boundary-unevaluable"
+   },
+   "lean_status": "conjecture"
+  }
+ ],
+ "narrowed": [],
+ "lean_proved_strata_unchecked": [],
+ "lean_conflicts": [],
+ "seconds": 579.7
+}

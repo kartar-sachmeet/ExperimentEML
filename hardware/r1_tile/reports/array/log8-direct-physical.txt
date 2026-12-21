@@ -1,0 +1,34 @@
+HC t8k | 2026-12-18 19:17 IST | r1_array, 256 rows, Log8 direct
+Nangate45 typical, OpenROAD dcf36133, 4 threads after floorplan
+Completed through global routing and global vectorless power only.
+
+map/log8-direct.log + floorplan.log: 258496 cells, 49171 DFF_X1,
+518752.934 um^2 mapped, 1036527.520 um^2 core, 660/660 pins with sinks.
+place/cts/global DEFs: all components PLACED, no reported placement errors.
+cts.log: one core clock on clk, 49171 sinks, 7718 CLKBUF_X3 tree buffers,
+5685 dummy loads. *.timing: 5.0000 ns, setup/hold uncertainty 0.10/0.03 ns.
+Ideal at placement, propagated thereafter. Single-corner estimates.
+
+Stage logs, *.timing and *.limits (slack and TNS in ns, area in um^2)
+Stage     Placed   Area  Util  Worst setup    Hold   Setup TNS  Hold TNS  Max cap violations
+place     253777 516758   50%      +1.1751 +0.0164       0.00      0.00       1
+cts       268150 532210   51%      +1.4361 -0.0099       0.00     -0.02      14
+global    268279 532313   51%      +1.4024 +0.0006       0.00      0.00      39
+
+CTS inserted 970 hold buffers but final hold failed from weights[26].
+Global added 129 hold buffers. Worst hold from weights[7] has 0.6 ps margin.
+Worst global cap at hold17907/Z: 228.48 fF vs 181.88 fF, slack -46.60 fF.
+No max slew or max fanout violations listed. Power timing and limits match global.
+global.log GRT-0096: demand 1252940 / 7526397 (16.65%), peak metal2 38.54%,
+zero H/V/total overflow on every layer. 262753 nets, 5370505 um wirelength.
+
+power.log: estimated global RC, input activity 0.1, duty 0.5, rst held low.
+Vectorless mW: internal 189.5139, switching 91.58243, leakage 10.39200,
+total 291.4883. PSM-0040: all VDD and VSS shapes connected. No IR-drop result.
+
+First stop, route-initial.log DRT-0305: TritonRoute rejected ordinary GROUND
+net group[0].row[0].u/genblk1.pe/zero_ while reading the design.
+global.def NETS contains 256 terminal-free /zero_ entries with USE GROUND.
+Retry route.log reports 256 empty constant nets removed and reached pin access.
+No completed detailed route, final DRC count, antenna check, SPEF, extracted
+timing or extracted vectorless power at snapshot. No power delta available.

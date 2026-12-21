@@ -1,0 +1,112 @@
+{
+  "heat_transfer_equation": {
+    "recognized_name": "HeatKernel_1D(x, y)",
+    "latex": "\\frac{1}{\\sqrt{4\\pi y}} e^{-x^2/(4y)}",
+    "eml_gates": 184,
+    "dag_tokens": 122,
+    "pde_check": {
+      "satisfies_heat_equation": true,
+      "alpha": "1",
+      "rel_err": 9.414880698388473e-07
+    }
+  },
+  "complex_i_trig": {
+    "euler_u1": {
+      "name": "exp(i*x)",
+      "gates": 42
+    },
+    "so2_rotor": {
+      "kind": "so2_euler_rotation",
+      "summary": "SO(2) / U(1) planar rotation circuit (cos x, sin x) in EML (351 gates)."
+    },
+    "pythagorean_trig_equals": "1",
+    "hyperbolic_identity_equals": "1"
+  },
+  "transformer_circuit": {
+    "kind": "transformer_circuit",
+    "summary": "Transformer block circuit in EML (Softmax_1(x, y), LogSumExp(x, y), SiLU(x), tanh(x); 184 gates -> 148 DAG tokens).",
+    "components": [
+      {
+        "output": "attn_softmax_w0",
+        "size": 49,
+        "dag_tokens": 38,
+        "recognized": "Softmax_1(x, y)",
+        "category": "2-way Softmax attention weight",
+        "human_math": "Softmax_1(x, y)"
+      },
+      {
+        "output": "attn_logsumexp",
+        "size": 43,
+        "dag_tokens": 37,
+        "recognized": "LogSumExp(x, y)",
+        "category": "smooth max (tropical / Softmax kernel)",
+        "human_math": "LogSumExp(x, y)"
+      },
+      {
+        "output": "ffn_silu",
+        "size": 38,
+        "dag_tokens": 32,
+        "recognized": "SiLU(x)",
+        "category": "Swish/SiLU activation (Transformer FFN)",
+        "human_math": "SiLU(x)"
+      },
+      {
+        "output": "gate_tanh",
+        "size": 54,
+        "dag_tokens": 41,
+        "recognized": "tanh(x)",
+        "category": "hyperbolic tangent (ML activation)",
+        "human_math": "tanh(x)"
+      }
+    ]
+  },
+  "cleaned_big_boys": [
+    {
+      "name": "big_dag_law_5",
+      "size": 35,
+      "before": "-2*ln(x - ln(y)) + exp(x)/y",
+      "after": "-2*ln(x - ln(y)) + exp(x)/y"
+    },
+    {
+      "name": "big_dag_law_6",
+      "size": 35,
+      "before": "-3*ln(x - ln(y)) + exp(x)/y",
+      "after": "-3*ln(x - ln(y)) + exp(x)/y"
+    },
+    {
+      "name": "big_dag_law_27",
+      "size": 28,
+      "before": "x - ln(y) - ln(x - ln(y))",
+      "after": "x - ln(y) - ln(x - ln(y))"
+    },
+    {
+      "name": "big_dag_law_28",
+      "size": 28,
+      "before": "x - ln(y) - ln(x - ln(y))",
+      "after": "x - ln(y) - ln(x - ln(y))"
+    },
+    {
+      "name": "big_dag_law_41",
+      "size": 28,
+      "before": "y - ln(x) - ln(y - ln(x))",
+      "after": "y - ln(x) - ln(y - ln(x))"
+    },
+    {
+      "name": "big_dag_law_45",
+      "size": 28,
+      "before": "(-2*exp(x)*ln(-ln(1/x)) + exp(y)*ln(-ln(1/x))**2 + exp(x + y) - ln(-ln(1/x))**3)/(exp(x) - exp(y)*ln(-ln(1/x)) + ln(-ln(1/x))**2)",
+      "after": "-ln(ln(x)) - exp(x)/(ln(ln(x)) - exp(x)/(exp(y) - ln(ln(x))))"
+    }
+  ],
+  "noncommuting_decompilations": {
+    "grover_7gate": "This discrete gate sequence ['X1', 'X0', 'H0', 'H1', 'CZ', 'H1', 'H0'] implements **2-Qubit Grover Diffusion Operator** (2|\\psi_0\\rangle\\langle\\psi_0| - I) with fidelity 1.000000 (unitarity err 1.1e-15). Compressed: 7 gates vs textbook 9 (saves 2 gates / 22%!)",
+    "QFT_2": "This 9-term Pauli exponential circuit implements **2-Qubit Quantum Fourier Transform (QFT_2)** (\\operatorname{QFT}_2) with fidelity 1.000000 (unitarity err 6.7e-16).",
+    "CCZ_3q": "This 7-term Pauli exponential circuit implements **Controlled-Controlled-Z (CCZ / Grover 3q Reflection)** (\\operatorname{CCZ}) with fidelity 1.000000 (unitarity err 9.4e-16).",
+    "Toffoli_3q": "This 7-term Pauli exponential circuit implements **Toffoli Gate (CCX \u2014 Universal Reversible Logic)** (\\operatorname{CCX}) with fidelity 1.000000 (unitarity err 6.4e-16).",
+    "Fredkin_3q": "This 9-term Pauli exponential circuit implements **Fredkin Gate (CSWAP \u2014 Conservative Quantum Logic)** (\\operatorname{CSWAP}) with fidelity 1.000000 (unitarity err 8.6e-16).",
+    "QFT_3": "This 28-term Pauli exponential circuit implements **3-Qubit Quantum Fourier Transform (QFT_3 \u2014 Shor Core)** (\\operatorname{QFT}_3) with fidelity 1.000000 (unitarity err 3.9e-15).",
+    "grover_fixed_point_L100": "Souffle-Free Fixed-Point Grover (L=100 queries across unknown marked fraction lam in [0.0005, 1.0]): certified worst-case P_succ >= 95.02% (~20.0x quadratic speedup over 2000 classical queries without over-rotation collapse).",
+    "quaternion_rotor": "Unit quaternion q_y(60deg) in SU(2) ~= Spin(3): encodes an exact 3D rotation of 60.00 deg (0.3333*pi rad) around axis (0.0, 1.0, 0.0).",
+    "trotter_yoshida_4th": "Palindromic time-reversible Order-4 Lie-Trotter / Symplectic product formula (4 A-stages, 3 B-stages; uses backward steps per Sheng-Suzuki theorem) approximating exp(t(A+B)) for non-commuting quantum Hamiltonians [A, B] != 0."
+  }
+}

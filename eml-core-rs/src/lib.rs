@@ -15,3 +15,5 @@ pub mod cards;
 pub mod commonalities;
 pub mod gpu;
 pub mod dagn;
+pub mod continuous;
+pub mod continuous_train;

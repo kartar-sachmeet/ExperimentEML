@@ -317,16 +317,10 @@ def propose_bivariate_identities_neural(
     lib = LawLibrary.build(4, ("1", "x", "y"))
     pts = lib.points
     root = Path(__file__).resolve().parent.parent
-    raw_rules = json.loads((root / "laws" / "rules_n6_xy.json").read_text())
-    rules_list = raw_rules.get("rules", raw_rules) if isinstance(raw_rules, dict) else raw_rules
+    from eml import rulebook
+    rules_list = rulebook.live(root / "laws" / "rules_n6_xy.json")
     basis_rules = [
-        ruler.Rule(
-            deserialize(bytes.fromhex(r["lhs_hex"])),
-            deserialize(bytes.fromhex(r["rhs_hex"])),
-            tuple(r["holds"]),
-            name=r.get("name", f"b{i}"),
-            free=bool(r.get("mod2pi")),
-        )
+        ruler.rule_from_record(r, name=r.get("name", f"b{i}"))
         for i, r in enumerate(rules_list)
     ]
 
@@ -467,17 +461,10 @@ def discover_and_prove_open_targets(
 def load_n6_basis(rules_path: Path | None = None) -> list[ruler.Rule]:
     root = Path(__file__).resolve().parent.parent
     p = rules_path or (root / "laws" / "rules_n6_xy.json")
-    import json
-    raw = json.loads(p.read_text())
-    rules_list = raw.get("rules", raw) if isinstance(raw, dict) else raw
+    from eml import rulebook
+    rules_list = rulebook.live(p)
     return [
-        ruler.Rule(
-            deserialize(bytes.fromhex(r["lhs_hex"])),
-            deserialize(bytes.fromhex(r["rhs_hex"])),
-            tuple(r["holds"]),
-            name=r.get("name", f"b{i}"),
-            free=bool(r.get("mod2pi")),
-        )
+        ruler.rule_from_record(r, name=r.get("name", f"b{i}"))
         for i, r in enumerate(rules_list)
     ]
 
@@ -570,37 +557,82 @@ def _domain_points(holds: list[str], seed: int = 11) -> list[dict[str, mp.mpc]]:
 
 
 def verify_arb_100digits(lhs: Node, rhs: Node, holds: list[str]) -> dict:
-    """Confirm ``lhs == rhs`` numerically via 100-digit ``exact_eval`` and Arb ball
-    enclosures from ``eml.circuit.Circuit`` inside the surviving domain."""
+    """Confirm ``lhs == rhs`` via 100-digit ``exact_eval`` and 256-bit Arb ball
+    enclosures from ``eml.circuit.Circuit`` inside the surviving domain.
+
+    ``arb_passed`` requires at least two branch-safe, finite, narrow Arb zero
+    enclosures with zero Arb evaluation errors in addition to 100-digit
+    ``exact_eval`` agreement (``max_rel_err < 1e-60``).
+    """
     c = Circuit()
     il = c.from_tree(lhs)
     ir = c.from_tree(rhs)
+    domain_pts = _domain_points(holds)
     max_err = 0.0
     checked = 0
+    arb_evaluated = 0
     arb_certified = 0
+    arb_cut_unsafe = 0
+    mpmath_errors: list[str] = []
+    arb_errors: list[str] = []
     with mp.workdps(105):
-        for env_mp in _domain_points(holds):
+        for env_mp in domain_pts:
             try:
                 vl = exact_eval.evaluate(lhs, env_mp)
                 vr = exact_eval.evaluate(rhs, env_mp)
-            except Exception:
+            except Exception as exc:
+                mpmath_errors.append(f"{type(exc).__name__}: {exc}")
                 continue
             err = float(abs(vl - vr) / max(mp.mpf(1), abs(vl), abs(vr)))
             max_err = max(max_err, err)
             checked += 1
             try:
                 env_c = {1: complex(env_mp["x"]), 2: complex(env_mp["y"])}
-                vals, _ = c.evaluate_ball(256, env=env_c)
+                vals, sites = c.evaluate_ball(256, env=env_c)
+                arb_evaluated += 1
+                cut_safe = (not sites) or c.cut_sites_safe((il, ir), sites)
                 diff_ball = vals[il] - vals[ir]
-                if diff_ball.contains(0):
+                scale = max(1.0, float(abs(vals[il]).mid()), float(abs(vals[ir]).mid()))
+                ok_primary = (
+                    diff_ball.is_finite()
+                    and diff_ball.contains(0)
+                    and float(diff_ball.rad()) < 1e-40 * scale
+                )
+                if not cut_safe:
+                    vals_flip, _ = c.evaluate_ball(256, env=env_c, flip=True)
+                    diff_flip = vals_flip[il] - vals_flip[ir]
+                    scale_flip = max(
+                        1.0, float(abs(vals_flip[il]).mid()), float(abs(vals_flip[ir]).mid())
+                    )
+                    ok_flip = (
+                        diff_flip.is_finite()
+                        and diff_flip.contains(0)
+                        and float(diff_flip.rad()) < 1e-40 * scale_flip
+                    )
+                    if not (ok_primary and ok_flip):
+                        arb_cut_unsafe += 1
+                        continue
                     arb_certified += 1
-            except Exception:
-                pass
-    passed = (checked >= 2) and (max_err < 1e-60)
+                elif ok_primary:
+                    arb_certified += 1
+            except Exception as exc:
+                arb_errors.append(f"{type(exc).__name__}: {exc}")
+    passed = (
+        (checked >= 2)
+        and (max_err < 1e-60)
+        and (arb_certified >= 2)
+        and (arb_cut_unsafe == 0)
+        and (len(arb_errors) == 0)
+    )
     return {
         "arb_passed": passed,
+        "points_requested": len(domain_pts),
         "points_checked": checked,
+        "arb_evaluated": arb_evaluated,
         "arb_zero_enclosures": arb_certified,
+        "arb_cut_unsafe": arb_cut_unsafe,
+        "mpmath_errors": mpmath_errors[:5],
+        "arb_errors": arb_errors[:5],
         "max_rel_err": max_err,
     }
 

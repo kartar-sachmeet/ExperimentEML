@@ -1048,6 +1048,28 @@ def eval_dagn_batch(trees, values, *, backend="auto"):
     return result
 
 
+_f32_vector = array(np.float32, 1, flags="C_CONTIGUOUS,ALIGNED")
+_eval_real = _bind_optional("eml_gpu_eval_real_f32", [
+    C.c_char_p, _u32_1d, size, size, _f32_vector, size, C.c_uint8, _f32_vector, _u32_1d,
+], C.c_int)
+
+
+def eval_dagn_real_f32(trees, values, *, backend="auto"):
+    """Return batch-major real outputs and invalid-gate counts per row."""
+    blobs, offsets, m = _gpu_forest(trees)
+    x = np.require(values, np.float32, ["C", "A"])
+    if x.ndim != 2 or not len(x):
+        raise ValueError("expected a nonempty batch with shape [B,N]")
+    if _eval_real is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    result = np.empty((len(x), m), np.float32)
+    counts = np.empty(len(x), np.uint32)
+    if _eval_real(blobs, offsets, m, x.shape[1], x.ravel(), len(x),
+                  _gpu_backend(backend), result.ravel(), counts):
+        raise ValueError("real DAG evaluation failed")
+    return result, counts
+
+
 def rollout_dagn(trees, initial_states, params=None, *, n_steps, record_stride=1, backend="auto"):
     """Simultaneous state updates; snapshots include step zero and the final step."""
     blobs, offsets, m = _gpu_forest(trees)
@@ -1137,3 +1159,311 @@ def analyze_commonalities_n(model_tree_bytes_list, *, top_k=25):
     blobs, offsets, count = _gpu_forest(trees)
     return json.loads(_sized_n(_common_n, blobs, offsets, np.asarray(ids, np.uint32),
                                count, ids[-1]+1, _n_index(top_k, size(-1).value)))
+
+
+# ---- Multiplication-Free Continuous Transformer, JEPA & RTX Suite ----------
+
+_f64_1d_in = array(np.float64, 1, flags="C_CONTIGUOUS,ALIGNED")
+_f64_1d_out = array(np.float64, 1, flags="C_CONTIGUOUS,ALIGNED,WRITEABLE")
+
+_cont_tf = _bind_optional("eml_continuous_transformer_eval", [
+    size, _f64_1d_in, size, C.c_uint8, _f64_1d_out,
+], C.c_int)
+_cont_jepa = _bind_optional("eml_continuous_jepa_eval", [
+    size, _f64_1d_in, size, C.c_uint8, _f64_1d_out,
+], C.c_int)
+_cont_jepa_ro = _bind_optional("eml_continuous_jepa_rollout", [
+    size, _f64_1d_in, _f64_1d_in, size, size, size, C.c_uint8, _f64_1d_out,
+], C.c_int)
+_cont_rtx = _bind_optional("eml_continuous_rtx_render", [
+    size, _f64_1d_in, size, C.c_uint8, _f64_1d_out,
+], C.c_int)
+_cont_suite = _bind_optional("eml_continuous_suite_json", [
+    size, size, size, C.c_void_p, size,
+], C.c_ssize_t)
+
+
+def continuous_suite_info(n_streams: int = 3, latent_dim: int = 4, n_spheres: int = 3) -> dict:
+    """Return circuit, wavefront, Gödel hex, GPU, and commonality metadata for the 3 continuous models."""
+    import json
+    if _cont_suite is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    ns, ld, sp = int(n_streams), int(latent_dim), int(n_spheres)
+    need = _cont_suite(ns, ld, sp, None, 0)
+    if need < 0:
+        raise ValueError("invalid continuous suite parameters (require n_streams>=1, latent_dim>=2, n_spheres>=1)")
+    buf = C.create_string_buffer(need)
+    if _cont_suite(ns, ld, sp, buf, need) != need:
+        raise RuntimeError("native continuous_suite_info length changed")
+    return json.loads(buf.raw.decode())
+
+
+def continuous_transformer_eval(inputs, *, n_streams: int, backend: str = "auto") -> np.ndarray:
+    """Evaluate continuous-domain multiplication-free EML Transformer over continuous Gaussian-linear streams.
+
+    ``inputs`` has shape ``(batch, 2 + 5 * n_streams)`` float64:
+    ``[tau_q, lam_q, (mu_m, lam_m, log_bias_m, v_{m,0}, v_{m,1}) * n_streams]``.
+    Returns ``(batch, 2 + n_streams)`` float64: ``[attended_value, log_Z, w_0, ..., w_{M-1}]``.
+    """
+    if _cont_tf is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    ns = int(n_streams)
+    arr = np.require(inputs, np.float64, ["C", "A"])
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    expected_cols = 2 + 5 * ns
+    if ns < 1 or arr.ndim != 2 or len(arr) == 0 or arr.shape[1] != expected_cols:
+        raise ValueError(f"expected shape (batch, {expected_cols}) for n_streams={ns}")
+    out = np.empty((len(arr), 2 + ns), np.float64)
+    rc = _cont_tf(ns, arr.ravel(), len(arr), _gpu_backend(backend), out.ravel())
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_transformer_eval failed (rc={rc}) on {backend}")
+    return out
+
+
+def continuous_jepa_eval(inputs, *, latent_dim: int, backend: str = "auto") -> np.ndarray:
+    """Evaluate continuous-time Laplace-encoded multiplication-free EML JEPA + Itakura-Saito Bregman energy.
+
+    ``inputs`` has shape ``(batch, 3 * latent_dim + 3)`` float64:
+    ``[ctx_amp_0..D-1, ctx_rate_0..D-1, target_z_0..D-1, laplace_s, horizon_delta, action_u]``.
+    Returns ``(batch, 2 + latent_dim)`` float64: ``[total_energy, bregman_loss, z_pred_0..D-1]``.
+    """
+    if _cont_jepa is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    ld = int(latent_dim)
+    arr = np.require(inputs, np.float64, ["C", "A"])
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    expected_cols = 3 * ld + 3
+    if ld < 2 or arr.ndim != 2 or len(arr) == 0 or arr.shape[1] != expected_cols:
+        raise ValueError(f"expected shape (batch, {expected_cols}) for latent_dim={ld}")
+    out = np.empty((len(arr), 2 + ld), np.float64)
+    rc = _cont_jepa(ld, arr.ravel(), len(arr), _gpu_backend(backend), out.ravel())
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_jepa_eval failed (rc={rc}) on {backend}")
+    return out
+
+
+def continuous_jepa_rollout(
+    init_states,
+    params,
+    *,
+    n_steps: int,
+    record_stride: int = 1,
+    backend: str = "auto",
+) -> np.ndarray:
+    """Roll out the multiplication-free continuous EML JEPA world-model predictor on GPU/CPU.
+
+    ``init_states`` has shape ``(batch, latent_dim)``; ``params`` has shape ``(batch, 2)`` ``[horizon_delta, action_u]``.
+    Returns ``(1 + ceil(n_steps / record_stride), batch, latent_dim)`` float64 trajectory snapshots.
+    """
+    if _cont_jepa_ro is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    st = np.require(init_states, np.float64, ["C", "A"])
+    pr = np.require(params, np.float64, ["C", "A"])
+    if st.ndim != 2 or len(st) == 0 or st.shape[1] < 2:
+        raise ValueError("init_states must have shape (batch, latent_dim >= 2)")
+    if pr.ndim != 2 or pr.shape != (len(st), 2):
+        raise ValueError("params must have shape (batch, 2) [horizon_delta, action_u]")
+    steps = int(n_steps)
+    stride = int(record_stride)
+    if steps < 0 or stride <= 0:
+        raise ValueError("require n_steps >= 0 and record_stride >= 1")
+    snaps = 1 + (steps + stride - 1) // stride if steps > 0 else 1
+    out = np.empty((snaps, len(st), st.shape[1]), np.float64)
+    rc = _cont_jepa_ro(
+        st.shape[1], st.ravel(), pr.ravel(), len(st), steps, stride, _gpu_backend(backend), out.ravel()
+    )
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_jepa_rollout failed (rc={rc}) on {backend}")
+    return out
+
+
+def continuous_rtx_render(inputs, *, n_spheres: int, backend: str = "auto") -> np.ndarray:
+    """Render continuous 3D rays through continuous 3D Gaussian radiance spheres via pure EML gates (0 multiplications).
+
+    ``inputs`` has shape ``(batch, 9 + 8 * n_spheres)`` float64:
+    ``[ox, oy, oz, dx, dy, dz, lx, ly, lz, (cx, cy, cz, log_sharp, log_dens, r, g, b) * n_spheres]``.
+    Returns ``(batch, 4)`` float64: ``[hdr_R, hdr_G, hdr_B, transmittance]``.
+    """
+    if _cont_rtx is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    sp = int(n_spheres)
+    arr = np.require(inputs, np.float64, ["C", "A"])
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    expected_cols = 9 + 8 * sp
+    if sp < 1 or arr.ndim != 2 or len(arr) == 0 or arr.shape[1] != expected_cols:
+        raise ValueError(f"expected shape (batch, {expected_cols}) for n_spheres={sp}")
+    out = np.empty((len(arr), 4), np.float64)
+    rc = _cont_rtx(sp, arr.ravel(), len(arr), _gpu_backend(backend), out.ravel())
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_rtx_render failed (rc={rc}) on {backend}")
+    return out
+
+
+# ---- Pure-EML Autodiff, Causal EML-LM, Hardware Stress & Tiled RTX ---------
+
+_cont_grad = _bind_optional("eml_continuous_eval_and_grad", [
+    C.c_uint8, size, size, size, _f64_1d_in, _f64_1d_in, size, _f64_1d_out, _f64_1d_out,
+], C.c_int)
+_cont_lm_info = _bind_optional("eml_continuous_causal_lm_info_json", [
+    size, size, size, C.c_void_p, size,
+], C.c_ssize_t)
+_cont_hw = _bind_optional("eml_continuous_hardware_eval", [
+    C.c_uint8, size, size, size, _f64_1d_in, size, C.c_uint8, C.c_double, C.c_uint64, _f64_1d_out, _f64_1d_out,
+], C.c_int)
+_cont_rtx_tiled = _bind_optional("eml_continuous_rtx_tiled_render", [
+    size, size, C.c_double, _f64_1d_in, _f64_1d_in, _f64_1d_in, size, size, C.c_uint8, _f64_1d_out, _f64_1d_out,
+], C.c_int)
+
+_cont_rtx_adaptive = _bind_optional("eml_continuous_rtx_adaptive_render", [
+    size, size, C.c_double, _f64_1d_in, _f64_1d_in, _f64_1d_in, size, C.c_double, C.c_uint8, _f64_1d_out, _f64_1d_out,
+], C.c_int)
+
+_MODEL_KINDS = {"transformer": 0, "jepa": 1, "rtx": 2, "causal_lm": 3}
+_HW_MODES = {"fp64": 0, "fp32_sfu": 1, "lns_q8": 2, "analog_bjt": 3, "fxp_q16": 4}
+
+
+def continuous_causal_lm_info(n_ctx: int, d_model: int, vocab: int) -> dict:
+    """Return compiled pure-EML circuit metadata for Causal Continuous Wavepacket EML-LM."""
+    import json
+    if _cont_lm_info is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    need = _cont_lm_info(int(n_ctx), int(d_model), int(vocab), None, 0)
+    if need < 0:
+        raise ValueError("invalid causal EML-LM dimensions")
+    buf = C.create_string_buffer(need)
+    if _cont_lm_info(int(n_ctx), int(d_model), int(vocab), buf, need) != need:
+        raise RuntimeError("native continuous_causal_lm_info length changed")
+    return json.loads(buf.raw.decode())
+
+
+def _model_dims(model: str, p0: int, p1: int = 0, p2: int = 0) -> tuple[int, int, int]:
+    if model == "transformer":
+        return 0, 2 + 5 * p0, 2 + p0
+    if model == "jepa":
+        return 1, 3 * p0 + 3, 2 + p0
+    if model == "rtx":
+        return 2, 9 + 8 * p0, 4
+    if model == "causal_lm":
+        return 3, 1 + p0 * (2 + p1) + p2 * (2 * p1 + 1), p2 + 1
+    raise ValueError(f"unknown model {model!r}")
+
+
+def continuous_eval_and_grad(inputs, seeds, *, model: str, p0: int, p1: int = 0, p2: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """Evaluate forward outputs and 100% multiplication-free pure-EML reverse-mode gradients."""
+    if _cont_grad is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    kind, nv, no = _model_dims(model, int(p0), int(p1), int(p2))
+    arr = np.require(inputs, np.float64, ["C", "A"])
+    sd = np.require(seeds, np.float64, ["C", "A"])
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    if sd.ndim == 1:
+        sd = sd[None, :]
+    if arr.shape[1] != nv or sd.shape != (len(arr), no):
+        raise ValueError(f"expected inputs (B, {nv}) and seeds (B, {no})")
+    out = np.empty((len(arr), no), np.float64)
+    gr = np.empty((len(arr), nv), np.float64)
+    rc = _cont_grad(kind, int(p0), int(p1), int(p2), arr.ravel(), sd.ravel(), len(arr), out.ravel(), gr.ravel())
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_eval_and_grad failed (rc={rc})")
+    return out, gr
+
+
+def continuous_hardware_eval(
+    inputs,
+    *,
+    model: str,
+    p0: int,
+    p1: int = 0,
+    p2: int = 0,
+    hw_mode: str = "fp64",
+    hw_param: float = 0.0,
+    hw_seed: int = 1,
+) -> tuple[np.ndarray, dict]:
+    """Evaluate any continuous model under fp64, fp32_sfu, lns_q8, analog_bjt, or fxp_q16 hardware simulation."""
+    if _cont_hw is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    kind, nv, no = _model_dims(model, int(p0), int(p1), int(p2))
+    if hw_mode not in _HW_MODES:
+        raise ValueError(f"unknown hw_mode {hw_mode!r}")
+    arr = np.require(inputs, np.float64, ["C", "A"])
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    if arr.shape[1] != nv:
+        raise ValueError(f"expected inputs (B, {nv})")
+    out = np.empty((len(arr), no), np.float64)
+    diag = np.zeros(4, np.float64)
+    rc = _cont_hw(
+        kind, int(p0), int(p1), int(p2), arr.ravel(), len(arr),
+        _HW_MODES[hw_mode], float(hw_param), int(hw_seed), out.ravel(), diag,
+    )
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_hardware_eval failed (rc={rc})")
+    info = {
+        "min_ln_arg": float(diag[0]),
+        "max_exp_arg": float(diag[1]),
+        "pole_violations": int(round(diag[2])),
+        "nonfinite_outputs": int(round(diag[3])),
+    }
+    return out, info
+
+
+def continuous_rtx_tiled_render(
+    spheres,
+    *,
+    width: int = 256,
+    height: int = 256,
+    fov: float = 0.58,
+    cam_pos=(0.0, 0.0, -3.2),
+    light_dir=(0.55, 0.70, -0.65),
+    top_k: int = 6,
+    precision_mode: str = "gpu_fp64",
+    adaptive_tolerance: float | None = None,
+) -> tuple[np.ndarray, dict]:
+    """Render fixed top_k by default. For 32 spheres, adaptive_tolerance
+    overrides top_k with the smallest of 5, 12, 32 whose discarded
+    candidates sum to at most this optical depth after visibility filtering.
+    This is not a guarantee on pixel error. Adaptive gate counts are means.
+    """
+    if _cont_rtx_tiled is None:
+        raise RuntimeError("rebuild eml-core-rs with cargo build --release")
+    modes = {"gpu_fp64": 0, "fp32_sfu": 1, "cpu_fp64": 2, "gpu_fp32_sfu": 3}
+    if precision_mode not in modes:
+        raise ValueError(f"unknown precision_mode {precision_mode!r}")
+    sp = np.require(spheres, np.float64, ["C", "A"])
+    if sp.ndim != 2 or sp.shape[1] != 8:
+        raise ValueError("spheres must have shape (n_spheres, 8)")
+    cp = np.require(cam_pos, np.float64, ["C", "A"]).ravel()
+    ld = np.require(light_dir, np.float64, ["C", "A"]).ravel()
+    if cp.size != 3 or ld.size != 3:
+        raise ValueError("cam_pos and light_dir require three components")
+    adaptive = adaptive_tolerance is not None
+    render = _cont_rtx_tiled
+    if adaptive:
+        if len(sp) != 32 or not np.isfinite(adaptive_tolerance) or adaptive_tolerance < 0:
+            raise ValueError("adaptive rendering requires 32 spheres and finite nonnegative tolerance")
+        if _cont_rtx_adaptive is None:
+            raise RuntimeError("rebuild eml-core-rs with cargo build --release --lib")
+        render = _cont_rtx_adaptive
+    ld = ld / np.linalg.norm(ld)
+    rgba = np.empty((int(height), int(width), 4), np.float64)
+    st = np.zeros(7 if adaptive else 4, np.float64)
+    rc = render(
+        int(width), int(height), float(fov), cp, ld, sp.ravel(),
+        len(sp), float(adaptive_tolerance) if adaptive else int(top_k), modes[precision_mode], rgba.ravel(), st,
+    )
+    if rc != 0:
+        raise RuntimeError(f"eml_continuous_rtx_tiled_render failed (rc={rc})")
+    stats = {
+        "culled_ratio": float(st[0]),
+        "avg_active_spheres_per_ray": float(st[1]),
+        "elapsed_ms": float(st[2]),
+        "active_dag_gates": float(st[3]) if adaptive else int(round(st[3])),
+    }
+    if adaptive:
+        stats["rays_by_k"] = dict(zip((5, 12, 32), map(int, st[4:])))
+        stats["mean_k"] = 32 / stats["culled_ratio"]
+    return rgba, stats

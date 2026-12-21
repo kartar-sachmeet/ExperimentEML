@@ -39,6 +39,8 @@ The Python verifier builds sparse matrices for `(A·w) ∘ (B·w) = C·w`. The o
 
 `rtl_area_report.json` counts operations in all 13 Verilog sources under `AST_ESTIMATE_ONLY`. `yosys_synthesis_report.json` records mapped cells under `YOSYS_XILINX_SYNTHESIS`. The Xilinx 7-series comparison uses signed 32-bit inputs and registered 64-bit outputs on both implementations.
 
+The recorded synthesis numbers describe the pre-fix v1.1.0 RTL. Re-synthesis is pending for the six width-corrected kernels: `cl30_21mult`, `cl20_7mult`, `dual_quat_24mult`, `sym2_matmul_6mult`, `winograd_f23_4mult`, and `winograd_f33_5mult`. Only the Cl(3,0) row below corresponds to a changed kernel.
+
 | Kernel | DSP48E1, reference → fast | LUTs, reference → fast | Total cells, reference → fast |
 | :--- | ---: | ---: | ---: |
 | `cl30_21mult` | 256 → 96 | 8,032 → 11,969 | 10,722 → 14,572 |
@@ -48,11 +50,29 @@ The Python verifier builds sparse matrices for `(A·w) ∘ (B·w) = C·w`. The o
 
 LUT use rose on all four mappings. The symmetric 3×3 kernel also used more DSP48E1 cells. Counts include mapped I/O and clock cells. Results use Yosys 0.69 with `synth_xilinx -family xc7`.
 
-Icarus Verilog 13.0 ran the testbench in Verilog-2001 mode.
+### Signed RTL arithmetic
+
+The registered kernels accept the full signed 32-bit input range. Each registered output returns the low 64 bits of its exact integer component (modulo 2^64), with no overflow flag. The Yosys reference kernels use the same port contract. For example, in Cl(3,0), setting only `a0 = b0 = -2^31` gives scalar `+2^62` and seven zeros. The old 64-bit reconstruction interpreted the doubled scalar `+2^63` as `-2^63` and returned `-2^62`. With every Cl(3,0) input set to `-2^31`, the exact components in port order are `[0, 0, 4, 4, 0, 0, 4, 4] × 2^62`. The pseudoscalar (`out7`) and components `out2`, `out3`, and `out6` each equal `4 × 2^62 = 2^64`. All four therefore read as zero, as do the four exact zeros.
+
+The five corrected divide-by-two kernels retain 65 bits in the products and reconstruction. Arithmetic modulo 2^65 followed by a one-bit shift preserves all 64 output bits. The divisor-one kernels already preserve those bits through addition and multiplication. The combinational quaternion and complex matrix modules use signed `2*W+5`-bit products and outputs, sufficient for their full-width results.
+
+Winograd F(3,3) divides by six. Its reconstructed numerator has magnitude at most `6 × 3 × 2^62`, requiring 68 signed bits before division. Its two largest input transforms, `lb_0` and `lb_4`, require 37 and 38 signed bits, respectively.
+
+The table counts input-vector pairs for which at least one exact component fell outside the signed 64-bit range. Each kernel used 200,000 pairs with independent uniform signed 32-bit components. The measurement used the Python integer reference functions, resetting `random.Random(20261208)` for each kernel and drawing `getrandbits(32) - 2**31` for each component of `a`, then `b`.
+
+| Corrected kernel | Pairs outside int64 | Share |
+| --- | ---: | ---: |
+| `cl30_21mult` | 40,748 | 20.374% |
+| `dual_quat_24mult` | 27,956 | 13.978% |
+| `cl20_7mult` | 1,591 | 0.796% |
+| `winograd_f33_5mult` | 328 | 0.164% |
+| `winograd_f23_4mult` | 224 | 0.112% |
+| `sym2_matmul_6mult` | 0 | 0% observed |
+
+Icarus Verilog 13.0 ran the testbench in Verilog-2001 mode, including one vector per kernel with every input set to `-2^31`. The two parameterized modules used `W=32` for this vector and the testbench checked all 69 output bits per component.
 
 ```text
-RTL_VERIFY_OK modules=13 total_scalar_checks=1640
-rtl/tb_all_kernels.v:826: $finish called at 2606000 (1ps)
+RTL_VERIFY_OK modules=13 total_scalar_checks=1751
 ```
 
 The C99 harness reported `C99_VERIFY_OK total_scalar_checks=164000` after compilation with `-Wall -Wextra -Werror`.
@@ -61,7 +81,7 @@ The C99 harness reported `C99_VERIFY_OK total_scalar_checks=164000` after compil
 
 ```bash
 pip install -e .
-pytest -q test_eml_fast_bilinear.py
+pytest -q test_eml_fast_bilinear.py test_rtl_widths.py
 python benchmark_fhe_and_block.py
 python rtl_area_report.py
 python zk_gadgets.py

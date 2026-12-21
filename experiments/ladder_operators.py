@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from eml import compact as C, ladder as LD, vocab          # noqa: E402
 from eml.exact_eval import Ambiguous, evaluate, evaluate_branches  # noqa: E402
 from eml.lean_verify import LEAN_PROJECT, lean_tree          # noqa: E402
-from eml.tree import internal_count                          # noqa: E402
+from eml.tree import internal_count, one                     # noqa: E402
 
 X, Y = LD.X, LD.Y
 CX, CY = "EML.Compact.xTree", "EML.Compact.yTree"
@@ -149,6 +149,22 @@ ROWS += [
      "EML.LadderFourier.dft_two", "all real x, y", lambda x, y: x + y, (real(), real())),
     (8, "DFT_2 (x,y)[1]", LD.sub_total(X, Y), f"EML.Ladder.subTotalTree {CX} {CY}",
      "EML.LadderFourier.dft_two", "all real x, y", lambda x, y: x - y, (real(), real())),
+    (8, "DFT_4 (1,x,y,x)[0].re", LD.dft4_re0(one(), X, Y, X),
+     f"EML.LadderFourier.dft4Re0Tree .one {CX} {CY} {CX}",
+     "EML.LadderFourier.dft_four_complex", "all complex z in C^4 (0 muls)",
+     lambda x, y: (1 + y) + (x + x), (real(), real())),
+    (8, "DFT_4 (1+ix,y+i,x,y)[1].re", LD.dft4_re1(one(), X, one(), Y),
+     f"EML.LadderFourier.dft4Re1Tree .one {CX} .one {CY}",
+     "EML.LadderFourier.dft_four_complex", "all complex z in C^4 (0 muls)",
+     lambda x, y: (1 - x) + (1 - y), (real(), real())),
+    (8, "DFT_4 (1+ix,y+i,x,y)[1].im", LD.dft4_im1(Y, Y, X, one()),
+     f"EML.LadderFourier.dft4Im1Tree {CY} {CY} {CX} .one",
+     "EML.LadderFourier.dft_four_complex", "all complex z in C^4 (0 muls)",
+     lambda x, y: (x - 1) - (y - y), (real(), real())),
+    (8, "DFT_4 (1,x,y,x)[2].re", LD.dft4_re2(one(), X, Y, X),
+     f"EML.LadderFourier.dft4Re2Tree .one {CX} {CY} {CX}",
+     "EML.LadderFourier.dft_four_real_1xyz", "all real (1, x, y, z) (0 muls)",
+     lambda x, y: (1 + y) - (x + x), (real(), real())),
     (8, "exp(-pi x^2) = F[itself]", LD.gauss(), "EML.LadderFourier.gaussTree",
      "EML.LadderFourier.gauss_fourier_fixed", "real x != 0, e^e; pi x^2 != e (a null set)",
      lambda x, y: mp.exp(-mp.pi * x ** 2), (real(-3, 3, (0,)), None)),

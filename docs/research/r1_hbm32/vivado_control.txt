@@ -1,0 +1,85 @@
+2026-12-18 UTC, AWS FPGA Developer AMI, Vivado 2025.2
+aws-fpga c0671419010779e0ebcc136987ba2c8fd167b063
+
+First attempt, source archive SHA256 1fdf7124645d7a20c1c77df5ff8676f570d85cc064c3941ccb5e8ff01dd61b63
+PASS mux=15 ports=32 bursts=256 beats=4096
+R1 OCL accepted writes=1 reads=3
+R1 CONTROL PASS
+Rejected by log scan before synthesis. SmartConnect 500-33 on AR/AW/W and
+500-34 on B/R at the HBM AXI4 to AXI3 converter. Each direction requires
+at least 16 reset cycles observed in the opposite clock domain.
+
+Retry, source archive SHA256 01381d4b7e9792477780991287f0196a40e7b26d1042ee5d5f09b0d01b718630
+40 source files verified on builder. Added reset guard and HDK clock release.
+PASS mux=15 ports=32 bursts=256 beats=4096
+
+Separate extended native Xsim test on the same generated wrapper
+Bench and log archive SHA256 e3dc2fdb875e1194bf88e548be3e1dd2321e7dbe2621dc94ba364ea3a8ff780e
+PASS mux=15 ports=32 bursts=256 beats=4096
+Checks raw ready forced high, HBM reset held, stopped HBM clock, minimum
+32 edges, release, asynchronous reassertion and restart. Real XPM CDC and
+FIFO primitives. Behavioral HBM responder. No physical bandwidth measurement.
+Local Verilator and layout regressions, test_r1_hbm32.py and test_r1_stripe.py
+8 passed in 54.15s
+
+Host-only regression after adding pre-upload markers and per-port counts
+8 passed in 60.87s. Full-size mock SDK rejected wrong image, missing bank
+address bit and corrupt data, then passed upload, full readback and status.
+The small fixture also rejects a one-beat shift with the total unchanged.
+Mock status and timing are synthetic. No board was attached.
+
+Integrated retry, 09:04:24 UTC
+HDK control archive SHA256 7463847e291fc81ee2f99a39ab55f7c87f44b74eb0676a2ce7404f2ef2b8ecd6
+CLKS_AVAIL = 0x1ff, expected MMCM lock mask = 0x151
+SDA address 0x58020 reached 0x151 after five 0x51 samples.
+R1 HBM converter released
+R1 OCL accepted writes=1 reads=3
+R1 CONTROL PASS
+Finished at 12344 ns. Neither the HDK control log nor the raw Xsim log
+reported Fatal:, ERROR: or Error:. Vendor compilation warnings remained.
+SynthCL started with clock_recipe_hbm H0, tag 2026_12_18-090424.
+This test covers control and reset. It does not issue a valid inference.
+The live synth_design command selected cl_mem_perf, R1_SHORT, R1_BANKS=2,
+R1_PARALLEL, R1_SHARED and R1_HBM32 on xcvu47p-fsvh2892-2-e.
+
+2026-12-18 UTC | 2026_12_18-090424 | local routed audit | HOLD
+reports.tgz SHA256 3136d9cf00a06353149d2468b30c04ec6ef987bec4359cd0e20f48d426112275
+checkpoint.sha256 and watch2.log agree on post_route.dcp SHA256
+eea5dd21e93f1f4fa47fde85cebd9803a4c872c4fd5720dcaf8d9aebc03c7252
+Build exit 0 at 10:29:43. SynthCL and ImplCL completed. No fatal build error.
+route.rpt 430988/430988 routable nets fully routed, 0 routing errors.
+timing.rpt setup/hold/WPWS ns, global +0.091/+0.007/0.000, all totals 0.
+clk_hbm_ref 100 MHz +0.306/+0.010/0.000, R1_DSPs 0.
+clk_out1_clk_mmcm_hbm 250 MHz +0.241/+0.013/+0.890.
+ImplCL HBM_TWO_STACK_INTF x1, AXI x32. native_r1[0..31] each has ar_fifo and r_fifo.
+DRC 0 errors, 132 warnings (130 R1 REQP-1773, PDCN-1569, RTSTAT-10), 1 HDPRA-57 advisory.
+CDC critical 29 (CDC-1/4/7/10/11/13 counts 4/5/3/13/2/2), warnings 12020.
+Review CDC-10 rows 81 hbm_cross, 520 sync_main, 666 sync_hbm, all false paths.
+Check reset glitches/release, register ready at source if needed, verify FIFO exceptions
+and RAM WEA[3:1]. Trace no_clock 35, constant-clock endpoints 883 and pulse_width_clock 1
+with verbose timing and exception reports. Resolve or justify findings before packaging.
+No evidence of physical locality, bandwidth or board inference.
+
+2026-12-18 follow-up on the same SHA-verified routed checkpoint, HC t8g
+Verbose check_timing traced 34 no_clock pins to SL/UC_PCIE4_BRIDGE and one to
+WRAPPER/RL/HOST_PCIE4C. Both roots end in bufg_gt_sysclk/O. The single pending
+pulse-width endpoint is hidden. Of 883 constant-clock endpoints, 779 are hidden,
+93 belong to CL_VIO and 11 to SH_DDR. No visible endpoint names R1.
+Joined all 130 REQP-1773 instances in drc.rpt to wea.txt by exact cell name.
+All have WRITE_WIDTH_A=1. All use one net on WEA[0:1] and a different net
+on WEA[2:3]. Do not waive as all four tied together. Functional consequence
+unverified. Detail reports saved under ~/.local/share/r1-hbm32/20261218-0853/detail.
+The subsequent guard revision passed six tests in tests/test_r1_hbm32.py using
+the pinned HDK and Verilator. Standalone XPM test HC t8h passed. No reroute yet.
+
+2026-12-18 10:49:37 UTC, HC t8j, isolated revised Direct32 vector overlay
+Vivado 2025.2, test_r1_control AXI_MEMORY_MODEL=1, exit 0
+R1 HBM converter released
+R1 OCL accepted writes=1 reads=4
+R1 CONTROL PASS
+Zero Fatal:, ERROR: or Error: lines. Remote and downloaded SHA-256 matched.
+control.log 0f96e958c80a1981b8c724d8c77b15644ad9a2648fec0ce107573d390acad0da
+hbm32_reset.svh fbce71257c45a8d577b235a063d1b175c541e4933edb82fac06c2815ed0ee464
+test_native.sv a998e3730f84e43f959d4ab031d1ba1a70d903f56d65fce565a407df771b6bee
+Saved under ~/.local/share/r1-direct32/20261218/cdc.
+Control simulation only. The parallel synthesis job uses the preceding reset logic.

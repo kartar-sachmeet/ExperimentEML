@@ -1,0 +1,212 @@
+{
+  "campaign": "track_b3_campaign3_100m_tokens_and_assistant",
+  "architecture": "StandardTransformerLM",
+  "rung": 6,
+  "seed": 31,
+  "N_total": 100000064,
+  "max_D": 100663296,
+  "corpus": {
+    "corpus_npz": "/tmp/b3_corpus_100m_ctx128.npz",
+    "sha256": "4afb9cc1d56534df05a5ce15ef04334e53de74da5d51ffac5d0c4b4d4b2c5be0",
+    "train_unique_tokens": 176463104,
+    "val_unique_tokens": 10254464,
+    "test_unique_tokens": 12480896,
+    "manifest": {
+      "context": 128,
+      "vocab": 256,
+      "split_seed": 41,
+      "splits": {
+        "test": {
+          "documents": 12671,
+          "windows": 97507,
+          "rejected": 8,
+          "documents_sha256": "df42d9e1b0ffa06cc7142689019764da1236e5322112c837aac209ea06e55329",
+          "bytes_sha256": "1262d56a8460fbe8c1cd035d43d588e188b984ee5cb0417786210f5601047e70"
+        },
+        "val": {
+          "documents": 12760,
+          "windows": 80113,
+          "rejected": 20093,
+          "documents_sha256": "9fa08915e784ba13a8cff84f02f768c51e180d2dea40c5b0a3f1f93e2f354765",
+          "bytes_sha256": "51baf460f77c39a52f160385e3d949a2a266a9a6a0427627d47d5998d9cf3ef3"
+        },
+        "train": {
+          "documents": 230571,
+          "windows": 1378618,
+          "rejected": 416643,
+          "documents_sha256": "25a0ee49657cafe458d77ec6098cc5c0da121b17949b432887481242fae27318",
+          "bytes_sha256": "90e9b44ca51d3c6bbef983de132300159a790a3f0cedc5f1572dc2351c5dae6b"
+        }
+      },
+      "excluded_cross_split_substring_length": 63
+    }
+  },
+  "dense_lr_calibration": {
+    "shape": {
+      "width": 740,
+      "hidden": 4124,
+      "layers": 12,
+      "heads": 4
+    },
+    "N_total": 100000064,
+    "best_lr": 0.000244140625,
+    "best_lr_log2": -12.0,
+    "best_val_nll_nats": 1.6432098842356777,
+    "grid_results": [
+      {
+        "lr": 0.000244140625,
+        "lr_log2": -12.0,
+        "calibration_tokens": 2097152,
+        "diverged": false,
+        "val_nll_nats": 1.6432098842356777,
+        "BPB": 2.37065075112654,
+        "seconds": 49.199
+      },
+      {
+        "lr": 0.00048828125,
+        "lr_log2": -11.0,
+        "calibration_tokens": 2097152,
+        "diverged": false,
+        "val_nll_nats": 1.688361096199127,
+        "BPB": 2.4357901807163347,
+        "seconds": 49.272
+      },
+      {
+        "lr": 0.0009765625,
+        "lr_log2": -10.0,
+        "calibration_tokens": 2097152,
+        "diverged": false,
+        "val_nll_nats": 2.248517845273212,
+        "BPB": 3.2439255447260007,
+        "seconds": 49.396
+      },
+      {
+        "lr": 0.001953125,
+        "lr_log2": -9.0,
+        "calibration_tokens": 2097152,
+        "diverged": false,
+        "val_nll_nats": 14.505941078259712,
+        "BPB": 20.92764925703279,
+        "seconds": 49.63
+      },
+      {
+        "lr": 0.00390625,
+        "lr_log2": -8.0,
+        "calibration_tokens": 2097152,
+        "diverged": false,
+        "val_nll_nats": 218.3602099452991,
+        "BPB": 315.0271920155559,
+        "seconds": 49.673
+      }
+    ]
+  },
+  "observations": [
+    {
+      "architecture": "StandardTransformerLM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 1048576,
+      "steps": 128,
+      "context": 128,
+      "val_nll_nats": 2.0574820990111142,
+      "BPB": 2.96831922096115,
+      "train_seconds": 24.835,
+      "tokens_per_second": 42222.3,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "StandardTransformerLM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 4194304,
+      "steps": 512,
+      "context": 128,
+      "val_nll_nats": 1.4103887217921427,
+      "BPB": 2.034760814655248,
+      "train_seconds": 99.226,
+      "tokens_per_second": 42270.1,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "StandardTransformerLM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 16777216,
+      "steps": 2048,
+      "context": 128,
+      "val_nll_nats": 1.128200836954205,
+      "BPB": 1.6276497526006095,
+      "train_seconds": 396.641,
+      "tokens_per_second": 42298.2,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "StandardTransformerLM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 50331648,
+      "steps": 6144,
+      "context": 128,
+      "val_nll_nats": 0.981382945057518,
+      "BPB": 1.4158363080474874,
+      "train_seconds": 1191.412,
+      "tokens_per_second": 42245.4,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    },
+    {
+      "architecture": "StandardTransformerLM",
+      "seed": 31,
+      "shape": {
+        "width": 740,
+        "hidden": 4124,
+        "layers": 12,
+        "heads": 4
+      },
+      "N_total": 100000064,
+      "N_non_emb": 99810624,
+      "D": 100663296,
+      "steps": 12288,
+      "context": 128,
+      "val_nll_nats": 0.9130002651446609,
+      "BPB": 1.317180954854511,
+      "train_seconds": 2384.735,
+      "tokens_per_second": 42211.5,
+      "checkpoint_path": null,
+      "checkpoint_sha256": null
+    }
+  ],
+  "assistant_sft": null,
+  "assistant_evaluation": null
+}

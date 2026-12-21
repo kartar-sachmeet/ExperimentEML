@@ -88,6 +88,14 @@ class UpperRungs(unittest.TestCase):
     def test_gaussian(self):
         self.assertTrue(close(ev(LD.gauss(), '0.6'), mp.exp(-mp.pi * mp.mpf('0.6') ** 2)))
 
+    def test_dft4_total_complex_at_cancellations(self):
+        from eml.tree import one
+        # (1, x, y, z) at (x, y, z) = (-1, 0, 0) -> DFT_4 = (0, 1 + i, 2, 1 - i)
+        env = {"x": mp.mpf(-1), "y": mp.mpf(0), "z": mp.mpf(0)}
+        self.assertTrue(close(evaluate(LD.dft4_re0(one(), LD.X, LD.Y, LD.Z), env), 0))
+        self.assertTrue(close(evaluate(LD.dft4_re2(one(), LD.X, LD.Y, LD.Z), env), 2))
+        self.assertTrue(close(evaluate(LD.sub_total(LD.Z, LD.X), env), 1))
+
 
 if __name__ == "__main__":
     unittest.main()

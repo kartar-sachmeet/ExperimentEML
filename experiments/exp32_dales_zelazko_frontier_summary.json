@@ -1,0 +1,542 @@
+{
+  "experiment": "exp32_dales_zelazko_frontier",
+  "tracks": [
+    "Track 1: Grigorchuk Parabolic Schreier-Ray Spectral Inflation",
+    "Track 3: Comparative Frontier (G vs GS_3 vs F_2 vs Lamplighter)"
+  ],
+  "epistemic_grades": {
+    "grigorchuk_schreier_ray_spectral_inflation_and_non_symmetry": "PROVED_LEAN4",
+    "grigorchuk_schreier_resolvent_regimes": "CERTIFIED_EXACT_COMPUTATION",
+    "gupta_sidki_growth_quotients_and_schreier_probe": "CERTIFIED_EXACT_COMPUTATION",
+    "comparative_group_classification": "ANALYTIC_OBSTRUCTION_OR_REDUCTION",
+    "infinite_codim_maximal_left_ideals_fg_in_A_c": "OPEN_FRONTIER"
+  },
+  "track1_grigorchuk_schreier_ray": {
+    "exact_path_and_jacobi_verification": {
+      "max_verified_level": 10,
+      "levels": [
+        {
+          "level": 1,
+          "num_vertices": 2,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 2,
+          "num_vertices": 4,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 3,
+          "num_vertices": 8,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 4,
+          "num_vertices": 16,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 5,
+          "num_vertices": 32,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 6,
+          "num_vertices": 64,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 7,
+          "num_vertices": 128,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 8,
+          "num_vertices": 256,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 9,
+          "num_vertices": 512,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        },
+        {
+          "level": 10,
+          "num_vertices": 1024,
+          "exact_path_dist_eq_index": true,
+          "exact_period2_jacobi_verified": true
+        }
+      ]
+    },
+    "closed_form_dual_eigenvector_checks": [
+      {
+        "c": 0.25,
+        "lambda_tip": 4.083910482,
+        "excess_above_4": 0.083910482,
+        "psi_0": 6.428045099,
+        "sup_abs_psi_over_exp_ck": 6.428045099,
+        "max_weighted_eigen_residual": 4.824960362793661e-15
+      },
+      {
+        "c": 0.5,
+        "lambda_tip": 4.342502437,
+        "excess_above_4": 0.342502437,
+        "psi_0": 15.712451413,
+        "sup_abs_psi_over_exp_ck": 15.712451413,
+        "max_weighted_eigen_residual": 2.0092212351258082e-14
+      },
+      {
+        "c": 1.0,
+        "lambda_tip": 5.477586712,
+        "excess_above_4": 1.477586712,
+        "psi_0": 64.958327875,
+        "sup_abs_psi_over_exp_ck": 64.958327875,
+        "max_weighted_eigen_residual": 1.174705510336927e-13
+      }
+    ],
+    "l1_resolvent_regime_probes_c05": {
+      "c": 0.5,
+      "lambda_tip": 4.342502437,
+      "probes": {
+        "interior_real_4": {
+          "lambda": "4.000000 + 0.000000i",
+          "l1_resolvent_norms": {
+            "16": 8022.6,
+            "32": 23978200.0,
+            "64": 213073000000000.0,
+            "128": 1.68249e+28,
+            "256": 1.04906e+56,
+            "512": 4.07843e+111
+          },
+          "ratio_L512_over_L256": 3.8877e+55
+        },
+        "interior_nonreal": {
+          "lambda": "3.294002 + -0.512293i",
+          "l1_resolvent_norms": {
+            "16": 119.246,
+            "32": 4203.27,
+            "64": 4944670.0,
+            "128": 6831680000000.0,
+            "256": 1.30409e+25,
+            "512": 4.75187e+49
+          },
+          "ratio_L512_over_L256": 3.64382e+24
+        },
+        "boundary_real_tip": {
+          "lambda": "4.342502 + 0.000000i",
+          "l1_resolvent_norms": {
+            "16": 17.2448,
+            "32": 35.2834,
+            "64": 71.3606,
+            "128": 143.515,
+            "256": 287.824,
+            "512": 576.442
+          },
+          "ratio_L512_over_L256": 2.00276
+        },
+        "boundary_nonreal_pi_over_2": {
+          "lambda": "3.435443 + -0.965082i",
+          "l1_resolvent_norms": {
+            "16": 10.3903,
+            "32": 20.7234,
+            "64": 41.3896,
+            "128": 82.7219,
+            "256": 165.386,
+            "512": 330.716
+          },
+          "ratio_L512_over_L256": 1.99966
+        },
+        "exterior_real_tip_plus_05": {
+          "lambda": "4.842502 + 0.000000i",
+          "l1_resolvent_norms": {
+            "16": 2.58655,
+            "32": 2.62492,
+            "64": 2.62543,
+            "128": 2.62543,
+            "256": 2.62543,
+            "512": 2.62543
+          },
+          "ratio_L512_over_L256": 1.0
+        }
+      }
+    }
+  },
+  "track3_gupta_sidki_GS3": {
+    "basic_element_orders": {
+      "a": 3,
+      "t": 3,
+      "at": 9,
+      "ati": 9,
+      "atat": 9,
+      "atati": 27
+    },
+    "cayley_growth": {
+      "max_radius": 12,
+      "sphere_sizes": [
+        1,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1020,
+        2020,
+        4016,
+        7936
+      ],
+      "ball_sizes": [
+        1,
+        5,
+        13,
+        29,
+        61,
+        125,
+        253,
+        509,
+        1021,
+        2041,
+        4061,
+        8077,
+        16013
+      ],
+      "ball_nth_roots": [
+        5.0,
+        3.605551,
+        3.072317,
+        2.794682,
+        2.626528,
+        2.514896,
+        2.435981,
+        2.377542,
+        2.332171,
+        2.295426,
+        2.265711,
+        2.240643
+      ],
+      "max_element_order_on_sphere_le8": [
+        1,
+        3,
+        9,
+        9,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "elapsed_sec": 0.1922
+    },
+    "quotients": {
+      "Q_1": {
+        "level": 1,
+        "order": 3,
+        "diameter": 1,
+        "omt_constants": {
+          "unweighted_1": 0.5,
+          "poly_p1": 0.5,
+          "stretched_exp_c05_b05": 0.5,
+          "exp_c050": 0.5,
+          "exp_c100": 0.367879
+        }
+      },
+      "Q_2": {
+        "level": 2,
+        "order": 27,
+        "diameter": 4,
+        "omt_constants": {
+          "unweighted_1": 2.0,
+          "poly_p1": 1.666667,
+          "stretched_exp_c05_b05": 1.897188,
+          "exp_c050": 1.19754,
+          "exp_c100": 0.561042
+        }
+      }
+    },
+    "parabolic_schreier_spectral_probe_c05": {
+      "c": 0.5,
+      "levels": [
+        {
+          "level": 1,
+          "num_vertices": 3,
+          "diameter": 1,
+          "shells": [
+            1,
+            2
+          ],
+          "unweighted_spec_min": 1.0,
+          "unweighted_spec_max": 4.0,
+          "weighted_l1_resolvent_norms_c05": {
+            "4.00": "exact_eigenvalue_inf",
+            "4.10": 14.1853,
+            "4.25": 5.59685,
+            "4.50": 2.7414,
+            "5.00": 1.32436
+          }
+        },
+        {
+          "level": 2,
+          "num_vertices": 9,
+          "diameter": 3,
+          "shells": [
+            1,
+            2,
+            4,
+            2
+          ],
+          "unweighted_spec_min": -2.0,
+          "unweighted_spec_max": 4.0,
+          "weighted_l1_resolvent_norms_c05": {
+            "4.00": "exact_eigenvalue_inf",
+            "4.10": 25.3663,
+            "4.25": 9.42998,
+            "4.50": 4.26247,
+            "5.00": 1.839
+          }
+        },
+        {
+          "level": 3,
+          "num_vertices": 27,
+          "diameter": 7,
+          "shells": [
+            1,
+            2,
+            4,
+            2,
+            4,
+            8,
+            4,
+            2
+          ],
+          "unweighted_spec_min": -2.0,
+          "unweighted_spec_max": 4.0,
+          "weighted_l1_resolvent_norms_c05": {
+            "4.00": "exact_eigenvalue_inf",
+            "4.10": 78.3389,
+            "4.25": 21.7364,
+            "4.50": 7.30242,
+            "5.00": 2.37736
+          }
+        },
+        {
+          "level": 4,
+          "num_vertices": 81,
+          "diameter": 15,
+          "shells": [
+            1,
+            2,
+            4,
+            2,
+            4,
+            8,
+            4,
+            2,
+            4,
+            8,
+            16,
+            8,
+            4,
+            8,
+            4,
+            2
+          ],
+          "unweighted_spec_min": -2.0,
+          "unweighted_spec_max": 4.0,
+          "weighted_l1_resolvent_norms_c05": {
+            "4.00": "exact_eigenvalue_inf",
+            "4.10": 537.021,
+            "4.25": 62.4148,
+            "4.50": 11.0767,
+            "5.00": 2.58015
+          }
+        },
+        {
+          "level": 5,
+          "num_vertices": 243,
+          "diameter": 31,
+          "shells": [
+            1,
+            2,
+            4,
+            2,
+            4,
+            8,
+            4,
+            2,
+            4,
+            8,
+            16,
+            8,
+            4,
+            8,
+            4,
+            2,
+            4,
+            8,
+            16,
+            8,
+            16,
+            32,
+            16,
+            8,
+            4,
+            8,
+            16,
+            8,
+            4,
+            8,
+            4,
+            2
+          ],
+          "unweighted_spec_min": -2.0,
+          "unweighted_spec_max": 4.0,
+          "weighted_l1_resolvent_norms_c05": {
+            "4.00": "exact_eigenvalue_inf",
+            "4.10": 15882.4,
+            "4.25": 233.319,
+            "4.50": 13.4541,
+            "5.00": 2.59499
+          }
+        },
+        {
+          "level": 6,
+          "num_vertices": 729,
+          "diameter": 63,
+          "shells": [
+            1,
+            2,
+            4,
+            2,
+            4,
+            8,
+            4,
+            2,
+            4,
+            8,
+            16,
+            8,
+            4,
+            8,
+            4,
+            2,
+            4,
+            8,
+            16,
+            8,
+            16,
+            32,
+            16,
+            8,
+            4,
+            8,
+            16,
+            8,
+            4,
+            8,
+            4,
+            2,
+            4,
+            8,
+            16,
+            8,
+            16,
+            32,
+            16,
+            8,
+            16,
+            32,
+            64,
+            32,
+            16,
+            32,
+            16,
+            8,
+            4,
+            8,
+            16,
+            8,
+            16,
+            32,
+            16,
+            8,
+            4,
+            8,
+            16,
+            8,
+            4,
+            8,
+            4,
+            2
+          ],
+          "unweighted_spec_min": -2.0,
+          "unweighted_spec_max": 4.0,
+          "weighted_l1_resolvent_norms_c05": {
+            "4.00": "exact_eigenvalue_inf",
+            "4.10": 10489200.0,
+            "4.25": 1510.65,
+            "4.50": 13.9062,
+            "5.00": 2.59504
+          }
+        }
+      ]
+    }
+  },
+  "track3_comparative_matrix": {
+    "Grigorchuk_G": {
+      "amenability": "amenable (not elementary amenable)",
+      "torsion": "2-torsion (periodic)",
+      "growth": "intermediate: gamma(n) <= exp(C n^0.7674)",
+      "reciprocal_summability_threshold_c_star": 0.0,
+      "nuclear_embedding_into_l1_for_all_c_gt_0": true,
+      "abelianization": "(Z/2Z)^3 (finite, order 8)",
+      "I0_fg_under_exp_weight": true,
+      "all_finite_codim_ideals_fg_under_exp_weight": true,
+      "spectral_inflation_T_beyond_Cstar": "PROVED (Lean 4): rho_{A_c}(T) >= 1 + sqrt(5 + 4 cosh(2c)) > 4 for all c > 0",
+      "dales_zelazko_status_under_exp_weight": "OPEN FRONTIER (infinite-codim maximal left ideals only)"
+    },
+    "Gupta_Sidki_GS3": {
+      "amenability": "amenable (Juschenko-Nekrashevych / Bartholdi-Virag / Grigorchuk)",
+      "torsion": "3-torsion (periodic)",
+      "growth": "superpolynomial (branch 3-group; exact intermediate vs exponential subtle in general GGS)",
+      "abelianization": "(Z/3Z)^2 (finite, order 9)",
+      "I0_fg_under_exp_weight": true,
+      "all_finite_codim_ideals_fg_under_exp_weight": true,
+      "spectral_inflation_T_beyond_Cstar": "EMPIRICAL (exp32): resolvent blows up at lambda > 4 on Sch(GS_3, Stab(2^n))",
+      "dales_zelazko_status_under_exp_weight": "OPEN FRONTIER (infinite-codim maximal left ideals only)"
+    },
+    "Free_Group_F2": {
+      "amenability": "non-amenable",
+      "torsion": "torsion-free",
+      "growth": "exponential: gamma(n) = 1 + 2(3^n - 1), rate = 3",
+      "reciprocal_summability_threshold_c_star": 1.098612,
+      "nuclear_embedding_into_l1_for_all_c_gt_0": false,
+      "abelianization": "Z^2 (infinite)",
+      "I0_fg_under_exp_weight": true,
+      "all_finite_codim_ideals_fg_under_exp_weight": false,
+      "dales_zelazko_status_under_exp_weight": "KILLED at codim 1 (boundary characters |chi(x)| = exp(c); White 2023 virtually free)"
+    },
+    "Lamplighter_Z2_wr_Z": {
+      "amenability": "amenable (metabelian / soluble)",
+      "torsion": "contains Z (non-torsion)",
+      "growth": "exponential: growth rate = golden ratio (1 + sqrt(5))/2 ~ 1.618034",
+      "reciprocal_summability_threshold_c_star": 0.481212,
+      "nuclear_embedding_into_l1_for_all_c_gt_0": false,
+      "abelianization": "Z/2Z x Z (infinite)",
+      "I0_fg_under_exp_weight": true,
+      "all_finite_codim_ideals_fg_under_exp_weight": false,
+      "dales_zelazko_status_under_exp_weight": "KILLED at codim 1 (boundary characters on Z-quotient; White 2023 virtually soluble)"
+    }
+  },
+  "total_elapsed_sec": 3.1517
+}

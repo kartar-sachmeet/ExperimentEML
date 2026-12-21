@@ -95,6 +95,7 @@ module eml_hbm2_b1_b2_trainer_top #(
     reg [31:0] weight[0:31], moment[0:31], variance[0:31], gradient[0:31];
     reg [31:0] h[0:23], seed_value[0:23];
     wire adam = c_mode==2;
+    wire resume_bwd = c_mode==3;
     wire backward = c_mode==1;
     wire [4:0] param_idx = program_slot[gate];
     wire [4:0] rec_beat = adam ? beat : beat-5;
@@ -110,8 +111,13 @@ module eml_hbm2_b1_b2_trainer_top #(
     assign c_start = run && tile<command_tiles && state==WAIT_TILE &&
                      rb_full[tile[0]] && wb_free[tile[0]];
     assign c_done = state==RELEASE;
-    assign c_re = state==FETCH;
-    assign c_ra = {tile[0],{(TB-6){1'b0}},beat};
+    // The two-cycle URAM read issued at word 6 reaches c_rd just after
+    // word 7 is consumed. Only the first beat needs FETCH and LATENCY.
+    wire last_input = beat + 1'b1 == c_rd_beats;
+    wire prefetch = state==UNPACK && word_idx==6 && !last_input;
+    wire [5:0] read_beat = prefetch ? beat + 1'b1 : beat;
+    assign c_re = state==FETCH || prefetch;
+    assign c_ra = {tile[0],{(TB-6){1'b0}},read_beat};
 
     // Register the URAM read and matching operands before the six cell stages.
     wire sweep = state==FWD || state==LEFT || state==RIGHT;
@@ -176,7 +182,10 @@ module eml_hbm2_b1_b2_trainer_top #(
             FETCH: state<=LATENCY;
             LATENCY: state<=UNPACK;
             UNPACK: begin
-                if (!adam && beat==0 && word_idx==0) seed_is_adjoint<=word_in[8];
+                // RESUME consumes only the seed. FWD left gate 31, h, program,
+                // zeroed gradients, optimizer records and the whole tape intact.
+                if (resume_bwd) seed_value[{beat[1:0],word_idx}]<=word_in;
+                else if (!adam && beat==0 && word_idx==0) seed_is_adjoint<=word_in[8];
                 else if (!adam && beat>=1 && beat<=4)
                     program_slot[{beat[1:0]-2'd1,word_idx}]<=word_in[4:0];
                 else if (adam || (beat>=5 && beat<21)) case(word_idx[1:0])
@@ -190,8 +199,10 @@ module eml_hbm2_b1_b2_trainer_top #(
                 word_idx<=word_idx+1'b1;
                 if (word_idx==7) begin
                     beat<=beat+1'b1;
-                    if (beat+1==c_rd_beats) begin gate<=0; tick<=0; beat<=0; state<=adam?OPT_START:FWD; end
-                    else state<=FETCH;
+                    if (last_input) begin
+                        gate<=resume_bwd ? 31 : 0; tick<=0; beat<=0;
+                        state<=resume_bwd ? SEED : adam ? OPT_START : FWD;
+                    end
                 end
             end
             FWD,LEFT,RIGHT: begin

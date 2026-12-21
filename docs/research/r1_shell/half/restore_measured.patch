@@ -1,0 +1,51 @@
+--- a/hardware/r1_f2/crossing.sv
++++ b/hardware/r1_f2/crossing.sv
+@@ -25,11 +25,2 @@
+ module r1_shell(
+-`ifdef R1_HBM32
+-    output wire [33:0] ha [0:31],
+-    output wire [3:0] hl [0:31],
+-    output wire [31:0] hv,hr,
+-    input wire [31:0] hack,hvdata,hend,
+-    input wire [255:0] hd [0:31],
+-    input wire [1:0] he [0:31],
+-    output wire h_owner,
+-`endif
+     input wire aclk,aresetn,ddr_ready,hbm_ready,
+@@ -47,14 +38,7 @@
+     cfg_bus_t cfg();
+-    r1_f2_hdk core(
+-`ifdef R1_HBM32
+-        .ha,.hl,.hv,.hr,.hack,.hvdata,.hend,.hd,.he,.h_owner,
+-`endif
+-        .aclk(slow),.aresetn(!slow_rst),.ddr_ready,.hbm_ready,
++    r1_f2_hdk core(.aclk(slow),.aresetn(!slow_rst),.ddr_ready,.hbm_ready,
+                     .cl_axi_mstr_bus(bus),.axi_mstr_cfg_bus(cfg));
+-    // The HDK decoder can hold a request high on consecutive cycles
+-    // while registering slv_did_req. One OCL transaction is outstanding
+-    // until its reply. Capture the assertion edge and retain it through
+-    // FIFO reset/backpressure, even when the strobe outlasts acceptance.
+-    wire strobe = axi_mstr_cfg_bus.wr || axi_mstr_cfg_bus.rd;
+-    logic pending, held;
++    // The OCL decoder pulses rd or wr for one cycle and waits for ack.
++    // Keep that pulse until the request FIFO is out of reset.
++    logic pending;
+     logic [64:0] request;
+@@ -62,12 +46,7 @@
+     always_ff @(posedge aclk) begin
+-        if (rst) begin
+-            pending <= 0;
+-            held <= 0;
+-        end else begin
+-            held <= strobe;
+-            if (strobe && !held) begin
+-                pending <= 1;
+-                request <= {axi_mstr_cfg_bus.wr,axi_mstr_cfg_bus.addr,axi_mstr_cfg_bus.wdata};
+-            end else if (accepted) pending <= 0;
+-        end
++        if (rst) pending <= 0;
++        else if (axi_mstr_cfg_bus.wr || axi_mstr_cfg_bus.rd) begin
++            pending <= 1;
++            request <= {axi_mstr_cfg_bus.wr,axi_mstr_cfg_bus.addr,axi_mstr_cfg_bus.wdata};
++        end else if (accepted) pending <= 0;
+     end

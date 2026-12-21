@@ -1,0 +1,5700 @@
+{
+  "protocol": {
+    "steps": 128,
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "language_targets": 65536,
+    "val_targets": 8192,
+    "test_targets": 8192,
+    "context_bytes": 128,
+    "stream_seed": 73,
+    "joint_retrieval_pairs": 256,
+    "joint_arithmetic_examples": 256,
+    "loss": "language CE + 0.5 * auxiliary CE for joint arms",
+    "threads": 1
+  },
+  "summary": [
+    {
+      "scale": 2,
+      "arm": "transformer",
+      "test_nll": 2.767514611721487,
+      "val_nll": 2.7050727047506182,
+      "train_cpu_s": 22.44007913,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 10.5,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 48,
+          "changed": 1
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 12,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "eml",
+      "test_nll": 3.5194286234136163,
+      "val_nll": 3.486710681001208,
+      "train_cpu_s": 74.2344447635,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 10,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 25,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 7,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 2,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "hybrid",
+      "test_nll": 3.017761478136216,
+      "val_nll": 2.9737642774633732,
+      "train_cpu_s": 72.55544871549999,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 11,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 42,
+          "changed": 1
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 10,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "mixed",
+      "test_nll": 3.028087590138373,
+      "val_nll": 2.9871907341396122,
+      "train_cpu_s": 72.38879169449999,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 11,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 41,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 11,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "mixed_pair",
+      "test_nll": 2.9878025046605696,
+      "val_nll": 2.918118532791704,
+      "train_cpu_s": 72.67733233550001,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 5.5,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 44,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 10,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "hybrid_lm",
+      "test_nll": 2.929535225980093,
+      "val_nll": 2.8705707416946846,
+      "train_cpu_s": 29.988937978999992,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 0,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "mixed_lm",
+      "test_nll": 2.930045425384775,
+      "val_nll": 2.87807163777621,
+      "train_cpu_s": 30.427052727000003,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 0,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "arm": "transformer_lm",
+      "test_nll": 2.5594072742399963,
+      "val_nll": 2.588585840653994,
+      "train_cpu_s": 14.9928554275,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 0,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 0,
+          "changed": 2
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "transformer",
+      "test_nll": 2.898512490559706,
+      "val_nll": 2.9093897955803056,
+      "train_cpu_s": 78.27441947349999,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 9.5,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 45,
+          "changed": 5
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 5,
+          "changed": 1
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 2,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "eml",
+      "test_nll": 3.3733475019644326,
+      "val_nll": 3.3515902957115897,
+      "train_cpu_s": 178.04371206899998,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 9.5,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 27,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 10,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 2,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "hybrid",
+      "test_nll": 2.8822297706110884,
+      "val_nll": 2.8593193105126486,
+      "train_cpu_s": 179.74935830649997,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 11,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 39,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 11,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 2,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "mixed",
+      "test_nll": 2.8814392460065035,
+      "val_nll": 2.8732133929178865,
+      "train_cpu_s": 178.90777437100002,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 11,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 41,
+          "changed": 1
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 10,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 2,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "mixed_pair",
+      "test_nll": 2.7787557501560323,
+      "val_nll": 2.765571168361224,
+      "train_cpu_s": 178.8019989385,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 2.5,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 46,
+          "changed": 1
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 11,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "hybrid_lm",
+      "test_nll": 2.7875277796552824,
+      "val_nll": 2.7710407565144024,
+      "train_cpu_s": 82.0925755415,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 0,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 0,
+          "changed": 1
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "mixed_lm",
+      "test_nll": 2.785310675950441,
+      "val_nll": 2.777584529424427,
+      "train_cpu_s": 81.794205813,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 0,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "arm": "transformer_lm",
+      "test_nll": 2.6954783945909737,
+      "val_nll": 2.687281001928123,
+      "train_cpu_s": 37.8693464575,
+      "prose_both_of_40": 0,
+      "arithmetic_pct": 0,
+      "retrieval": {
+        "128": {
+          "pairs": 200,
+          "both": 0,
+          "digits": 0,
+          "changed": 1
+        },
+        "512": {
+          "pairs": 40,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        },
+        "2048": {
+          "pairs": 10,
+          "both": 0,
+          "digits": 0,
+          "changed": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "eml",
+      "seed": 7,
+      "train_wall_s": 57.87737400701735,
+      "train_cpu_s": 57.027169645,
+      "curve": [
+        [
+          32,
+          4.041498184204102,
+          3.775803804397583
+        ],
+        [
+          64,
+          3.7647736072540283,
+          3.1778876781463623
+        ],
+        [
+          96,
+          3.696730613708496,
+          2.8816030025482178
+        ],
+        [
+          128,
+          3.3303909301757812,
+          2.4691169261932373
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 3.466155014558283,
+      "checkpoint_sha": "bb07fd1cfa77d34b2e3b9013d564da0598ea1254b94c7bacac3b65749cfe00e0",
+      "test_nll": 3.5002092103403855,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 10,
+        "train_domain": 10
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "eml",
+      "seed": 31,
+      "train_wall_s": 104.56049055105541,
+      "train_cpu_s": 91.44171988199997,
+      "curve": [
+        [
+          32,
+          4.085726261138916,
+          3.762610673904419
+        ],
+        [
+          64,
+          3.824984073638916,
+          3.2829456329345703
+        ],
+        [
+          96,
+          3.8362784385681152,
+          3.0322952270507812
+        ],
+        [
+          128,
+          3.327836036682129,
+          2.7019102573394775
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 3.507266347444133,
+      "checkpoint_sha": "a1b39d35ac283d8b85cb955da05a9dce6990ee6cdfa1908bf9d8c06fd27564fb",
+      "test_nll": 3.538648036486847,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 10,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "hybrid",
+      "seed": 7,
+      "train_wall_s": 56.74449545098469,
+      "train_cpu_s": 55.941335829,
+      "curve": [
+        [
+          32,
+          3.58066463470459,
+          3.418466806411743
+        ],
+        [
+          64,
+          3.2728824615478516,
+          2.7180302143096924
+        ],
+        [
+          96,
+          3.282351016998291,
+          2.7618207931518555
+        ],
+        [
+          128,
+          2.6925292015075684,
+          2.595036506652832
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.9600252125429805,
+      "checkpoint_sha": "b9a10268aec513c6e59dedde1cf366493fa6622cbee1f7596584c79bbf289f06",
+      "test_nll": 3.0059416966327897,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "hybrid",
+      "seed": 31,
+      "train_wall_s": 101.29406103293877,
+      "train_cpu_s": 89.16956160199999,
+      "curve": [
+        [
+          32,
+          3.6400976181030273,
+          3.420006513595581
+        ],
+        [
+          64,
+          3.31758189201355,
+          2.5750720500946045
+        ],
+        [
+          96,
+          3.2575418949127197,
+          2.450061082839966
+        ],
+        [
+          128,
+          2.751960277557373,
+          2.543287992477417
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.987503342383766,
+      "checkpoint_sha": "20e55e774afd6d0fbb84a6eff8d1c88e0b207a3ce6234570abcb2a546d5f6d9c",
+      "test_nll": 3.029581259639643,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 8,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "hybrid_lm",
+      "seed": 7,
+      "train_wall_s": 26.88089715805836,
+      "train_cpu_s": 26.51135316,
+      "curve": [
+        [
+          32,
+          3.4324910640716553,
+          0.0
+        ],
+        [
+          64,
+          3.1734557151794434,
+          0.0
+        ],
+        [
+          96,
+          3.218385696411133,
+          0.0
+        ],
+        [
+          128,
+          2.5728111267089844,
+          0.0
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.860404133454576,
+      "checkpoint_sha": "3c61c4656a4650e0c14c9f3e01f3ea7e5c32314f57fb0fdfb88ea76a54453fd6",
+      "test_nll": 2.921996985154486,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "hybrid_lm",
+      "seed": 31,
+      "train_wall_s": 35.45467580598779,
+      "train_cpu_s": 33.466522797999986,
+      "curve": [
+        [
+          32,
+          3.4587934017181396,
+          0.0
+        ],
+        [
+          64,
+          3.1871109008789062,
+          0.0
+        ],
+        [
+          96,
+          3.24306583404541,
+          0.0
+        ],
+        [
+          128,
+          2.6057543754577637,
+          0.0
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.8807373499347935,
+      "checkpoint_sha": "47cb1c24fae38821a6846056810684bf792968df238005c3e4b7c39c13e906d7",
+      "test_nll": 2.9370734668057,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "mixed",
+      "seed": 7,
+      "train_wall_s": 56.851644536014646,
+      "train_cpu_s": 56.035207325,
+      "curve": [
+        [
+          32,
+          3.5831754207611084,
+          3.425394296646118
+        ],
+        [
+          64,
+          3.3146753311157227,
+          2.7393686771392822
+        ],
+        [
+          96,
+          3.290083408355713,
+          2.7751219272613525
+        ],
+        [
+          128,
+          2.707092046737671,
+          2.5939056873321533
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.973505561294743,
+      "checkpoint_sha": "231152868bb94b90bcb6720b1d29e6341f233f40ad00b04e7996fd0a42f5d7bd",
+      "test_nll": 3.016883394377082,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "mixed",
+      "seed": 31,
+      "train_wall_s": 100.34853913600091,
+      "train_cpu_s": 88.74237606399998,
+      "curve": [
+        [
+          32,
+          3.6405680179595947,
+          3.4215705394744873
+        ],
+        [
+          64,
+          3.343852996826172,
+          2.5858688354492188
+        ],
+        [
+          96,
+          3.259550094604492,
+          2.4498581886291504
+        ],
+        [
+          128,
+          2.7681779861450195,
+          2.5355355739593506
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 3.000875906984482,
+      "checkpoint_sha": "0d71d69888722562fe39d5c096d4fed90c9395b92544aa6e8fb62accde34dccf",
+      "test_nll": 3.0392917858996635,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "mixed_lm",
+      "seed": 7,
+      "train_wall_s": 26.544931516982615,
+      "train_cpu_s": 26.140089903,
+      "curve": [
+        [
+          32,
+          3.4390451908111572,
+          0.0
+        ],
+        [
+          64,
+          3.2010841369628906,
+          0.0
+        ],
+        [
+          96,
+          3.245157480239868,
+          0.0
+        ],
+        [
+          128,
+          2.5844528675079346,
+          0.0
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.870988881601315,
+      "checkpoint_sha": "4ff327eb6bd3a434c96e3b127b07b8ba5f73cae69f2bc29c8c0c3620d908a7dc",
+      "test_nll": 2.9272966097315387,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "mixed_lm",
+      "seed": 31,
+      "train_wall_s": 36.81497764005326,
+      "train_cpu_s": 34.714015551,
+      "curve": [
+        [
+          32,
+          3.463392972946167,
+          0.0
+        ],
+        [
+          64,
+          3.2041945457458496,
+          0.0
+        ],
+        [
+          96,
+          3.24853777885437,
+          0.0
+        ],
+        [
+          128,
+          2.61604905128479,
+          0.0
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.885154393951104,
+      "checkpoint_sha": "ac442c95d4da0a052fa2b49e732c87563a4efe6b3dc1faa5dec8380e1b0265fd",
+      "test_nll": 2.9327942410380112,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "mixed_pair",
+      "seed": 7,
+      "train_wall_s": 57.039460739004426,
+      "train_cpu_s": 56.242599139,
+      "curve": [
+        [
+          32,
+          3.5991339683532715,
+          3.1940298080444336
+        ],
+        [
+          64,
+          3.300894260406494,
+          2.7663819789886475
+        ],
+        [
+          96,
+          3.2735884189605713,
+          2.6589207649230957
+        ],
+        [
+          128,
+          2.5446176528930664,
+          2.6776201725006104
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.9177899521065864,
+      "checkpoint_sha": "a5c5995dff65cf6a73c4e88d20cd865aa58dce630755d409bf8c5f9114a507b0",
+      "test_nll": 2.954387893997277,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "mixed_pair",
+      "seed": 31,
+      "train_wall_s": 101.40179255406838,
+      "train_cpu_s": 89.11206553200003,
+      "curve": [
+        [
+          32,
+          3.6010396480560303,
+          3.169625997543335
+        ],
+        [
+          64,
+          3.3012173175811768,
+          2.3949620723724365
+        ],
+        [
+          96,
+          3.2743804454803467,
+          2.420661687850952
+        ],
+        [
+          128,
+          2.551625967025757,
+          2.555104970932007
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.9184471134768217,
+      "checkpoint_sha": "796c17467ff92bc1382f8b7ff1c85afc56e76facc4d8ca581b8a361f5543e273",
+      "test_nll": 3.0212171153238625,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "transformer",
+      "seed": 7,
+      "train_wall_s": 22.08978316106368,
+      "train_cpu_s": 21.780021226,
+      "curve": [
+        [
+          32,
+          3.211636781692505,
+          3.208829641342163
+        ],
+        [
+          64,
+          3.051569700241089,
+          2.9659769535064697
+        ],
+        [
+          96,
+          3.167428493499756,
+          2.872814893722534
+        ],
+        [
+          128,
+          2.2245259284973145,
+          2.8474481105804443
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.7242833850768275,
+      "checkpoint_sha": "3fc3e8b554f0626e9c39f0b82b93cb6773f82dfcfad702aeb6cef21c3997d1f9",
+      "test_nll": 2.7724967045609157,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "transformer",
+      "seed": 31,
+      "train_wall_s": 23.423961942084134,
+      "train_cpu_s": 23.100137034,
+      "curve": [
+        [
+          32,
+          3.145815372467041,
+          2.6645567417144775
+        ],
+        [
+          64,
+          3.1194818019866943,
+          2.741844415664673
+        ],
+        [
+          96,
+          3.3195478916168213,
+          2.6454029083251953
+        ],
+        [
+          128,
+          2.1202142238616943,
+          2.636976957321167
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.6858620244244094,
+      "checkpoint_sha": "896444021d0559573ecd2602968929087a64de4024abc3fc646ba81452d8ceeb",
+      "test_nll": 2.7625325188820584,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 8,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 10,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "transformer_lm",
+      "seed": 7,
+      "train_wall_s": 16.01656036498025,
+      "train_cpu_s": 14.532286748999999,
+      "curve": [
+        [
+          32,
+          2.951906442642212,
+          0.0
+        ],
+        [
+          64,
+          2.895904779434204,
+          0.0
+        ],
+        [
+          96,
+          3.1598856449127197,
+          0.0
+        ],
+        [
+          128,
+          1.9973682165145874,
+          0.0
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.6012314712963565,
+      "checkpoint_sha": "5741f92f5c037c5b5ab4b336dcd21c99f2b0d3dacc0813811d00a04f46baae51",
+      "test_nll": 2.586391024728663,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 2,
+      "shape": {
+        "width": 96,
+        "hidden": 412,
+        "layers": 3,
+        "heads": 4
+      },
+      "parameters": 399988,
+      "arm": "transformer_lm",
+      "seed": 31,
+      "train_wall_s": 16.21844206098467,
+      "train_cpu_s": 15.453424106,
+      "curve": [
+        [
+          32,
+          2.972832202911377,
+          0.0
+        ],
+        [
+          64,
+          2.9297335147857666,
+          0.0
+        ],
+        [
+          96,
+          3.137550115585327,
+          0.0
+        ],
+        [
+          128,
+          2.0351181030273438,
+          0.0
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.5759402100116318,
+      "checkpoint_sha": "f7d4f039b21a9803b8f7de290757451f77ec8f24481f8e8246da37cff9221f1c",
+      "test_nll": 2.532423523751329,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "eml",
+      "seed": 7,
+      "train_wall_s": 230.3097612009151,
+      "train_cpu_s": 213.226301413,
+      "curve": [
+        [
+          32,
+          3.945305109024048,
+          3.4197616577148438
+        ],
+        [
+          64,
+          3.589444160461426,
+          2.7970104217529297
+        ],
+        [
+          96,
+          3.587963104248047,
+          2.7087466716766357
+        ],
+        [
+          128,
+          3.213914632797241,
+          2.3960835933685303
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 3.3770825418766357,
+      "checkpoint_sha": "63c2ed1f2407eddb13e3fa23aa378ba33f54e30bf94c25af86ce6f275858f7a1",
+      "test_nll": 3.417524720009075,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 9,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "eml",
+      "seed": 31,
+      "train_wall_s": 146.8744887590874,
+      "train_cpu_s": 142.86112272499997,
+      "curve": [
+        [
+          32,
+          3.9236769676208496,
+          3.433166265487671
+        ],
+        [
+          64,
+          3.6404523849487305,
+          2.6760032176971436
+        ],
+        [
+          96,
+          3.5336050987243652,
+          2.575711250305176
+        ],
+        [
+          128,
+          3.1628506183624268,
+          2.301447629928589
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 3.3260980495465438,
+      "checkpoint_sha": "420da01ff385b881aa7f7e0e9fd44d344df41ce05f1d1ad21102bc7c24031690",
+      "test_nll": 3.3291702839197903,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 10,
+        "train_domain": 10
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "hybrid",
+      "seed": 7,
+      "train_wall_s": 226.3184993340401,
+      "train_cpu_s": 209.61023230499998,
+      "curve": [
+        [
+          32,
+          3.4426753520965576,
+          3.2266499996185303
+        ],
+        [
+          64,
+          3.1016416549682617,
+          2.769803285598755
+        ],
+        [
+          96,
+          3.1932687759399414,
+          2.766622543334961
+        ],
+        [
+          128,
+          2.53997802734375,
+          2.6879024505615234
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.853173872553327,
+      "checkpoint_sha": "9b2f470319dce185b723d6008566410eaaa747c8279012908e2e48fa7d2c9461",
+      "test_nll": 2.8781013811709104,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "hybrid",
+      "seed": 31,
+      "train_wall_s": 154.9575098620262,
+      "train_cpu_s": 149.888484308,
+      "curve": [
+        [
+          32,
+          3.3980114459991455,
+          2.928654670715332
+        ],
+        [
+          64,
+          3.1117589473724365,
+          2.459787368774414
+        ],
+        [
+          96,
+          3.190826654434204,
+          2.6219234466552734
+        ],
+        [
+          128,
+          2.5584967136383057,
+          2.6844050884246826
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.86546474847197,
+      "checkpoint_sha": "abaad3d8061a55cff88214cbc83c3d97b5c10a0ceb25c2289fadf6ae264e4d55",
+      "test_nll": 2.886358160051266,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "hybrid_lm",
+      "seed": 7,
+      "train_wall_s": 71.41450082196388,
+      "train_cpu_s": 70.362490701,
+      "curve": [
+        [
+          32,
+          3.2970030307769775,
+          0.0
+        ],
+        [
+          64,
+          2.999049663543701,
+          0.0
+        ],
+        [
+          96,
+          3.1046173572540283,
+          0.0
+        ],
+        [
+          128,
+          2.432720422744751,
+          0.0
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.7622959903552964,
+      "checkpoint_sha": "820dc8b40806771ba516e4e52ae50653a52f37ae8a9769031e80bb238b3dcf53",
+      "test_nll": 2.7892508385408212,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 1
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "hybrid_lm",
+      "seed": 31,
+      "train_wall_s": 106.75553910294548,
+      "train_cpu_s": 93.82266038199998,
+      "curve": [
+        [
+          32,
+          3.2692646980285645,
+          0.0
+        ],
+        [
+          64,
+          3.0071730613708496,
+          0.0
+        ],
+        [
+          96,
+          3.108360528945923,
+          0.0
+        ],
+        [
+          128,
+          2.4715511798858643,
+          0.0
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.779785522673508,
+      "checkpoint_sha": "b1d971212a95eda80bdf2d5b55fbfbb9a8447544d3638d169d8f9e7d1a7eb7da",
+      "test_nll": 2.7858047207697436,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "mixed",
+      "seed": 7,
+      "train_wall_s": 221.59457743901294,
+      "train_cpu_s": 205.56353282900002,
+      "curve": [
+        [
+          32,
+          3.443613290786743,
+          3.2099087238311768
+        ],
+        [
+          64,
+          3.105292320251465,
+          2.784278154373169
+        ],
+        [
+          96,
+          3.191945791244507,
+          2.7948806285858154
+        ],
+        [
+          128,
+          2.5414316654205322,
+          2.6826484203338623
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.8629814299494196,
+      "checkpoint_sha": "c2549942947a68962bf622116ccaa98f5170ad51199d7a81700d6c83f01333d7",
+      "test_nll": 2.8740139592299125,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "mixed",
+      "seed": 31,
+      "train_wall_s": 157.21095979295205,
+      "train_cpu_s": 152.25201591299998,
+      "curve": [
+        [
+          32,
+          3.3979709148406982,
+          2.919205904006958
+        ],
+        [
+          64,
+          3.120640277862549,
+          2.4772799015045166
+        ],
+        [
+          96,
+          3.2027230262756348,
+          2.6263678073883057
+        ],
+        [
+          128,
+          2.5865237712860107,
+          2.695425033569336
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.8834453558863533,
+      "checkpoint_sha": "9e6340d82b652e457a1906703713cfdcb8959140212be66a2740a90bed0992e6",
+      "test_nll": 2.888864532783095,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 11,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "mixed_lm",
+      "seed": 7,
+      "train_wall_s": 69.96327647392172,
+      "train_cpu_s": 68.90231410199999,
+      "curve": [
+        [
+          32,
+          3.3067233562469482,
+          0.0
+        ],
+        [
+          64,
+          3.027822971343994,
+          0.0
+        ],
+        [
+          96,
+          3.106001615524292,
+          0.0
+        ],
+        [
+          128,
+          2.423288345336914,
+          0.0
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.7672996893994783,
+      "checkpoint_sha": "12f7ac6a458658b987b9de108455c8bb8e272a512390ae6f2fbf02a8bd2826a3",
+      "test_nll": 2.784194500848625,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "mixed_lm",
+      "seed": 31,
+      "train_wall_s": 108.45717431500088,
+      "train_cpu_s": 94.68609752400002,
+      "curve": [
+        [
+          32,
+          3.281147003173828,
+          0.0
+        ],
+        [
+          64,
+          3.0306761264801025,
+          0.0
+        ],
+        [
+          96,
+          3.128933906555176,
+          0.0
+        ],
+        [
+          128,
+          2.458249807357788,
+          0.0
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.787869369449376,
+      "checkpoint_sha": "1b5894dee81d764ff961fb50535c6aece14db72311706a520202e17be0f92599",
+      "test_nll": 2.7864268510522567,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "mixed_pair",
+      "seed": 7,
+      "train_wall_s": 226.83734385494608,
+      "train_cpu_s": 210.155168031,
+      "curve": [
+        [
+          32,
+          3.3805317878723145,
+          2.9488532543182373
+        ],
+        [
+          64,
+          3.0386767387390137,
+          2.7333972454071045
+        ],
+        [
+          96,
+          3.1204164028167725,
+          2.7841880321502686
+        ],
+        [
+          128,
+          2.3169476985931396,
+          2.677053689956665
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.7590995195010515,
+      "checkpoint_sha": "7e9c5ccbc24caf6da9dc37667148f1017f8e58e56516c3043f55c42533dcb572",
+      "test_nll": 2.769612169486121,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 5,
+        "train_domain": 10
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "mixed_pair",
+      "seed": 31,
+      "train_wall_s": 151.67852955008857,
+      "train_cpu_s": 147.44882984600002,
+      "curve": [
+        [
+          32,
+          3.3461296558380127,
+          2.701744318008423
+        ],
+        [
+          64,
+          3.02878475189209,
+          2.31203293800354
+        ],
+        [
+          96,
+          3.1566479206085205,
+          2.5584771633148193
+        ],
+        [
+          128,
+          2.322589635848999,
+          2.7400028705596924
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.7720428172213962,
+      "checkpoint_sha": "fc9bb5dc516e20e64c2955adc79d6be6de19ea2200bd767b655c2166c4d7a694",
+      "test_nll": 2.7878993308259434,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 1
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 8,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 8
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "transformer",
+      "seed": 7,
+      "train_wall_s": 68.92317911796272,
+      "train_cpu_s": 67.952806063,
+      "curve": [
+        [
+          32,
+          3.29909086227417,
+          4.506957530975342
+        ],
+        [
+          64,
+          3.189565420150757,
+          4.189992427825928
+        ],
+        [
+          96,
+          3.320103406906128,
+          2.9081878662109375
+        ],
+        [
+          128,
+          2.570838451385498,
+          2.6164894104003906
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.8580239887097503,
+      "checkpoint_sha": "07348cf8112d9712a9fa4fde6d73a9ed56e2cb7239a39cca425c93469e4cca4e",
+      "test_nll": 2.9241005264060576,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 3,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 2,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 10,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "transformer",
+      "seed": 31,
+      "train_wall_s": 99.1099001080729,
+      "train_cpu_s": 88.596032884,
+      "curve": [
+        [
+          32,
+          3.2265665531158447,
+          3.948512315750122
+        ],
+        [
+          64,
+          3.09456729888916,
+          2.782412528991699
+        ],
+        [
+          96,
+          3.4026222229003906,
+          3.846675157546997
+        ],
+        [
+          128,
+          2.376041889190674,
+          2.547518014907837
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.9607556024508606,
+      "checkpoint_sha": "00d74268145753c98fd366a58b29f9c07d76e09757edc89089bf98185fa45647",
+      "test_nll": 2.872924454713354,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 5,
+            "changed": 1
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 4,
+            "changed": 1
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 7,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 6,
+            "changed": 2
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 1
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 2,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 1,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 9,
+        "train_domain": 9
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "transformer_lm",
+      "seed": 7,
+      "train_wall_s": 51.83328767691273,
+      "train_cpu_s": 45.411211181999995,
+      "curve": [
+        [
+          32,
+          3.026294469833374,
+          0.0
+        ],
+        [
+          64,
+          3.131242275238037,
+          0.0
+        ],
+        [
+          96,
+          3.2515552043914795,
+          0.0
+        ],
+        [
+          128,
+          2.2904276847839355,
+          0.0
+        ]
+      ],
+      "data_hash": "6c1bfa53da3832046e7acad43dd6a10789e7c6076e67b19b01def93995c302b2",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.688012450457312,
+      "checkpoint_sha": "87d593846c8dbab41ca8fee937d94730ea56b661d4405a014afbc17474f721d5",
+      "test_nll": 2.715829447088502,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 1
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    },
+    {
+      "scale": 3,
+      "shape": {
+        "width": 200,
+        "hidden": 532,
+        "layers": 4,
+        "heads": 4
+      },
+      "parameters": 1599984,
+      "arm": "transformer_lm",
+      "seed": 31,
+      "train_wall_s": 30.820482378010638,
+      "train_cpu_s": 30.327481733000013,
+      "curve": [
+        [
+          32,
+          3.1176464557647705,
+          0.0
+        ],
+        [
+          64,
+          3.0195887088775635,
+          0.0
+        ],
+        [
+          96,
+          3.318635940551758,
+          0.0
+        ],
+        [
+          128,
+          2.3483307361602783,
+          0.0
+        ]
+      ],
+      "data_hash": "8a65f8cb9aa8b64a48838d958eb76366a65c679802070b0d087d1213461ee0b5",
+      "val_hash": "994d438debddad39ff47e9df29aacdad55ff43bdde104c69e952ffc77c83ff30",
+      "corpus_sha": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+      "torch_version": "2.15.0+cpu",
+      "val_nll": 2.6865495533989336,
+      "checkpoint_sha": "092802ebdba143dd206f530bc019396cbe69924bc9fe273a7726021c9af5f752",
+      "test_nll": 2.675127342093445,
+      "test_hash": "17433698d7bd905b23c0c1a363305d0115f3615b116e1b16a57c9b17f3695069",
+      "retrieval": {
+        "128": [
+          {
+            "position": 10,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 20,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "512": [
+          {
+            "position": 10,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 4,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ],
+        "2048": [
+          {
+            "position": 10,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 30,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 50,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 70,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          },
+          {
+            "position": 90,
+            "pairs": 1,
+            "both": 0,
+            "digits": 0,
+            "changed": 0
+          }
+        ]
+      },
+      "sum_correct_of_100": {
+        "heldout": 0,
+        "train_domain": 0
+      },
+      "prose_both_of_40": 0,
+      "prose_digits_of_80": 0
+    }
+  ]
+}

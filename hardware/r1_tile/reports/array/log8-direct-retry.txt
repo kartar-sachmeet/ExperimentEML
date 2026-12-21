@@ -1,0 +1,44 @@
+HC t8p | 2026-12-18 | r1_array, 256 rows, Log8 direct
+Local /dev/shm/r1-array-route.HM8HUq | Nangate45 typical | OpenROAD dcf36133
+Detailed route complete. SPEF readback failed. Timing and power remain global estimates.
+
+Design read and retry
+  route-initial.log DRT-0305 rejected ordinary GROUND net
+  group[0].row[0].u/genblk1.pe/zero_ during design read.
+  physical.tcl skips special nets and refuses connected or wired constants.
+  route.log reports 256 empty constant nets removed. Comparing ordinary DEF
+  net names (global.def 312674, route.def 312418) confirms exactly the 256
+  terminal-free hierarchical /zero_ GROUND entries disappeared. No additions.
+  Both DEFs retain two special nets.
+
+Route evidence
+  route.log DRT-0199 violations 68990 -> 22265 -> 18503 -> 512 -> 1 -> 0.
+  drc.rpt is empty (0 bytes). Router DRC only. No signoff DRC claim.
+  route.odb and route.def written. extract.log confirms design_is_routed=1.
+  Detailed wire length 3667130 um and 1890558 vias. global.log GRT-0018
+  estimated 5370505 um with zero overflow. Different routing stages and
+  accounting preclude inferring a timing or power gain from wire length.
+
+Extraction blocker
+  extract.log OpenRCX reached 100% of 1905547 wires and reported 312418
+  nets finished (RCX-0443). OpenSTA read_spef failed at physical.tcl line
+  109 with STA-0164 on route.spef line 8846143. The 257126400-byte file
+  ends mid-record at "75 *517630:" in *D_NET *248632. It contains 208886
+  *D_NET headers and 208885 *END markers. Cause of truncation unknown.
+  No annotation.rpt, extracted skew, extract.timing, extract.limits or
+  extracted power. Antenna and routed VDD/VSS checks follow read_spef
+  and were never reached. Missing antenna results cannot establish a pass.
+
+Global reference only (global.log, global.timing, global.limits, power.log)
+  Propagated core on clk, 5.0000 ns, setup/hold uncertainty 0.10/0.03 ns.
+  Worst setup +1.4024 ns from rst, hold +0.0006 ns from weights[7].
+  Both TNS 0.00 ns. power.timing and power.limits match global byte for byte.
+  39 max capacitance violations. Worst hold17907/Z 228.48 vs 181.88 fF
+  (slack -46.60 fF). No slew or fanout violations listed.
+  Input activity 0.1, duty 0.5, rst low. Vectorless total 291.4883 mW
+  (internal 189.5139, switching 91.58243, leakage 10.39200).
+  VDD/VSS shapes connected globally. No extracted deltas or workload power.
+
+Recover a complete SPEF from route.odb and verify readback and annotation.
+Check propagated skew, setup, hold, electrical limits, antenna and grid.
+Repair confirmed violations and recheck hold. Compare power at matched activity.

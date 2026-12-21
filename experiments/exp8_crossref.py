@@ -29,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from eml import crossref, laws, ruler                     # noqa: E402
+from eml import crossref, laws, rulebook, ruler           # noqa: E402
 from eml.canonical import deserialize                     # noqa: E402
 from eml.tree import internal_count, pretty               # noqa: E402
 
@@ -47,12 +47,9 @@ ELEMENTARY_HEADS = {"Exp", "Log", "Sqrt", "Pow", "Add", "Sub", "Mul", "Div", "Ne
 
 
 def rules_from(path: Path) -> list:
-    out = []
-    for r in json.load(open(path)):
-        lhs, rhs = deserialize(bytes.fromhex(r["lhs_hex"])), deserialize(bytes.fromhex(r["rhs_hex"]))
-        out.append(ruler.Rule(lhs, rhs, tuple(r["holds"]), name=r.get("name", ""),
-                              free=bool(r.get("mod2pi"))))
-    return out
+    """Live rules only (``eml.rulebook.live``): refuted / stale records never
+    enter the e-graph basis."""
+    return [ruler.rule_from_record(r) for r in rulebook.live(path)]
 
 
 def heads(e, acc):
@@ -139,11 +136,13 @@ def main() -> None:
 
     # 4. novelty screen
     screen = {}
-    lists = {"xy_basis": json.load(open(ROOT / "laws" / "rules_n6_xy.json"))}
+    lists = {"xy_basis": rulebook.live(ROOT / "laws" / "rules_n6_xy.json")}
     if xi_path.exists():
-        lists["xi_basis"] = json.load(open(xi_path))
+        lists["xi_basis"] = rulebook.live(xi_path)
     for key, summ in (("xy_schemas", HERE / "exp8_laws_n6_xy_summary.json"),
                       ("xi_schemas", HERE / "exp8_laws_n6_xi_summary.json")):
+        # Known gap (separate task): schema_rules come from the run summary, which
+        # carries no verifier stamp or grade, so they are read unchecked.
         if summ.exists():
             lists[key] = (json.load(open(summ)).get("schemas") or {}).get("schema_rules", [])
     for key, recs in lists.items():
@@ -156,7 +155,9 @@ def main() -> None:
             c[s] += 1
             if s != "trivial mod 2πi":
                 nontriv.append({"lhs": pretty(lhs), "rhs": pretty(rhs), "label": r.get("label"),
-                                "lean": r.get("lean_status")})
+                                # exact-tree bindings only
+                                "lean": rulebook.lean_status(r),
+                                "lean_exp": rulebook.lean_exp_status(r)})
         screen[key] = {"counts": dict(c), "non_trivial": nontriv}
         print(f"screen {key}: {dict(c)}")
 

@@ -1,0 +1,46 @@
+# Story and memory sources for the local byte LM
+
+Reviewed 15 December 2026. This is a review of publisher documentation, license text and source code. The [local follow-up](TEACHING_TRANSFER.md) uses 100 SimpleStories train rows. License labels below describe the named release. They do not establish rights to every upstream passage, model weight or generation service.
+
+**Start with SimpleStories for prose and original, seeded examples for recall.** Reserve the public memory benchmarks for evaluation. In the [local joint experiment](JOINT_LOCAL.md), all 32 checkpoints failed to answer both prompts of even one swapped-value pair, including at 128 bytes. The [earlier pilot](LOCAL_FIVE.md) solved a simpler task using adjacent bytes, a single block and direct answer supervision. First distinguish a binding failure from a distance failure on the same language checkpoint.
+
+## Synthetic prose
+
+| Release | Data and code terms | How to use it |
+| --- | --- | --- |
+| [SimpleStories, English](https://huggingface.co/datasets/SimpleStories/SimpleStories/blob/main/README.md) | The data card declares **MIT**. I could not verify an explicit license in the [generation repository](https://github.com/simple-stories/simple_stories_generate). The data tag alone does not license the generator. | First choice. The card reports 2,115,696 train and 21,371 test stories, ASCII English and generation metadata. Use only the `story` field as LM input. Split development stories from train before making byte windows. Preserve test for final scoring. ASCII makes offsets simple but cannot test multibyte UTF-8 handling. |
+| [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories/blob/main/README.md) | **CDLA-Sharing-1.0** for the data. No separate generator license verified. [Sections 1.11 and 3](https://cdla.dev/sharing-1-0/) permit computational use and exempt qualifying results containing at most a minimal portion of the data. Publishing original or enhanced data carries sharing, notice and attribution duties. | Useful small-vocabulary control. Keep it separate from an MIT-only release. Use the original GPT-3.5/GPT-4 train and validation files together, or select the GPT-4-only V2 release. V2 includes GPT-4 stories from the original, so these versions cannot serve as independent splits. |
+| [Cosmopedia, stories configuration](https://huggingface.co/datasets/HuggingFaceTB/cosmopedia/blob/main/README.md) | **Apache-2.0** on the data card and [generation code](https://github.com/huggingface/cosmopedia). Mixtral generated stories using prompts seeded from [UltraChat](https://github.com/thunlp/UltraChat) and [OpenHermes 2.5](https://huggingface.co/datasets/teknium/OpenHermes-2.5), itself a compilation. | Secondary diversity test. Use generated `text`, omit source-bearing `prompt`, and retain `seed_data` for provenance. Check for copied passages before redistribution. UltraChat states a research and education intent alongside MIT. I could not verify a blanket license for every OpenHermes input. |
+
+## Recall, long context and conversational memory
+
+### NVIDIA RULER
+
+The [repository](https://github.com/NVIDIA/RULER) and [needle generator](https://github.com/NVIDIA/RULER/blob/main/scripts/data/synthetic/niah.py) use [Apache-2.0](https://github.com/NVIDIA/RULER/blob/main/LICENSE). I did not verify one license covering all generated examples. The default essay mode uses Paul Graham essays, for which I could not verify a permissive redistribution grant. The [QA preparation script](https://github.com/NVIDIA/RULER/blob/main/scripts/data/synthetic/json/download_qa_dataset.sh) fetches [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) and [HotpotQA](https://hotpotqa.github.io/), both published under CC BY-SA 4.0.
+
+For a low-dependency local test, generate fresh numeric IDs, values and filler. Vary the number of keys, values per key and requested keys independently. Add variable tracking to test chains of references. Compare repeated filler with plausible distractors. Report this as a RULER-inspired byte test, with separate results from any official run.
+
+### bAbI and BABILong
+
+* **bAbI.** The [Facebook QA dataset card](https://huggingface.co/datasets/facebook/babi_qa) declares [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The [BSD three-clause license](https://github.com/facebookarchive/bAbI-tasks/blob/master/LICENSE.md) explicitly covers software. For the card's data, retain attribution, link the license and identify adaptations. Start with tasks 1–3 for one to three supporting facts. Use supporting sentence IDs to measure evidence distance and detect truncation. Keep IDs and answers out of the input.
+* **BABILong.** The [authors' release](https://huggingface.co/datasets/RMT-team/babilong#license) expressly licenses **code** under Apache-2.0 and cites BSD for bAbI. That citation points to the software license above. I could not verify a separate blanket grant for the combined text. The [benchmark](https://github.com/booydar/babilong) interleaves facts with [PG-19](https://github.com/google-deepmind/pg19) books published before 1919. PG-19 has an Apache-2.0 repository license and removes book license boilerplate. Check underlying works by jurisdiction under [Project Gutenberg's guidance](https://www.gutenberg.org/policy/license.html) before republishing excerpts.
+* **Local control.** Keep each reasoning problem fixed and vary only background length. Compare evidence alone, evidence plus locally generated filler, and evidence plus held-out stories. Keep every variant of one problem in the same split. Check task and length coverage for the selected release, since the [100-example](https://huggingface.co/datasets/RMT-team/babilong) and [1,000-example](https://huggingface.co/datasets/RMT-team/babilong-1k-samples) configurations are distinct.
+
+### LongMemEval
+
+The [cleaned dataset](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned) and [evaluation code](https://github.com/xiaowu0162/LongMemEval/blob/main/LICENSE) both declare **MIT**. The [paper](https://arxiv.org/html/2410.10813v1) and [construction notes](https://github.com/xiaowu0162/LongMemEval) identify ShareGPT and UltraChat among filler sources. I could not verify redistribution rights for all underlying ShareGPT chats. Review privacy and provenance before reusing conversations as training data or publishing traces.
+
+The 500 questions cover extraction, reasoning across sessions, time, updates and abstention. Oracle supplies evidence sessions only. S has about 40 sessions and 115K Llama 3 tokens, M about 500 sessions. Compare evidence-only accuracy with end-to-end accuracy. Sort by timestamps where required, since oracle order is not guaranteed. For the local model, create short dated updates, contradictory old facts and unanswerable queries with deterministic answers. A shortened exact-match task is a separate diagnostic from the authors' evaluation.
+
+### OpenAI MRCR
+
+The [dataset card and embedded scoring example](https://huggingface.co/datasets/openai/mrcr/blob/main/README.md) carry an **MIT** dataset declaration. No separate generator license was verified. GPT-4o produced assistant turns. Pin a corrected [release](https://huggingface.co/datasets/openai/mrcr/tree/main) and retain `date_added`. The authors report fixes for excess target occurrences and incorrect ground truth.
+
+The model retrieves the requested ordinal response among 2, 4 or 8 repeated requests. Missing the required random prefix scores zero. Otherwise strip the prefix and compute the Python `SequenceMatcher` ratio. Official bins count prompt plus answer tokens. For local diagnosis, repeat identical requests with short distinct replies, change only the requested ordinal, and report selection accuracy, prefix compliance and exact copying separately. This distinguishes selecting the wrong turn from failing to reproduce long text.
+
+## Suggested local protocol
+
+1. **Freeze the inputs.** Record source URL, revision, split, license and notices, transformation, seed, ordered SHA-256 and UTF-8 byte count. Split by story or scenario before cropping. Keep swaps together and hold out names, templates and distractor patterns. Publish recipes, hashes and aggregate metrics where redistribution remains uncertain.
+2. **Test short recall first.** At 128 bytes compare evidence alone, an adjacent binding, a prose binding, an update and a missing fact. Require both sides of a value swap to be right. Report pair counts, per-answer accuracy and abstention errors by seed. Keep a text-only baseline for each architecture.
+3. **Separate distance from difficulty.** Extend to 256, 512, 1,024 and 2,048 bytes. Record evidence-to-query byte distance and position. Run fixed distractor count and fixed distractor density separately. Reserve generation space and flag evicted evidence. Keep external retrieval, full-context attention and sliding-window decoding in separate rows.
+4. **Measure the trade-off.** For 400K and 1.6M checkpoints, report held-out text bits per byte, paired recall, training bytes, supervised answer bytes, updates, wall time and peak memory. Score the same checkpoints on both tasks. Keep benchmark test items out of tuning. Never convert a publisher's token length to bytes with a fixed multiplier.

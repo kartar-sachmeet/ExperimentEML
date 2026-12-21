@@ -1,0 +1,506 @@
+{
+  "corpus_sha256": "5f868ba2a24c5cbddcd4cf717e0637172d330ed0386659f2cbe7173d0319285f",
+  "context": 128,
+  "seeds": [
+    7,
+    31,
+    59,
+    97
+  ],
+  "stream_seed": 73,
+  "shape": {
+    "width": 32,
+    "hidden": 64,
+    "layers": 1,
+    "heads": 2
+  },
+  "parameters": 25056,
+  "batch": 4,
+  "budgets": [
+    4096,
+    16384,
+    65536
+  ],
+  "val_tokens_per_checkpoint": 4096,
+  "device": "cpu",
+  "threads": 1,
+  "torch_version": "2.15.0+cpu",
+  "optimizer": "AdamW",
+  "lr": 0.001953125,
+  "grad_clip": 1.0,
+  "betas": [
+    0.875,
+    0.96875
+  ],
+  "eps": 5.960464477539063e-08,
+  "weight_decay": 0.00390625,
+  "dense_init": "LogMuP Jacobian at zero, trainable full matrix including readout",
+  "total_train_tokens": 1048576,
+  "total_validation_tokens": 196608,
+  "summary": [
+    {
+      "D": 4096,
+      "means": {
+        "dense_standard": {
+          "val_nll_nats": 4.951016805984708,
+          "train_seconds": 0.07065003403113224
+        },
+        "dense_sinh": {
+          "val_nll_nats": 4.9521906445101305,
+          "train_seconds": 0.08639284779201262
+        },
+        "logmup_standard": {
+          "val_nll_nats": 5.456853733355292,
+          "train_seconds": 0.1450968077115249
+        },
+        "logmup_sinh": {
+          "val_nll_nats": 5.457117465625341,
+          "train_seconds": 0.1482980107248295
+        }
+      },
+      "paired_nll_effects": {
+        "logmup_minus_dense": 0.5053818742428969,
+        "sinh_minus_standard": 0.0007187853977356218,
+        "interaction": -0.0009101062553733552
+      }
+    },
+    {
+      "D": 16384,
+      "means": {
+        "dense_standard": {
+          "val_nll_nats": 3.6180193075890843,
+          "train_seconds": 0.2727937971940264
+        },
+        "dense_sinh": {
+          "val_nll_nats": 3.6186878522368198,
+          "train_seconds": 0.35100053271162324
+        },
+        "logmup_standard": {
+          "val_nll_nats": 5.105600633127139,
+          "train_seconds": 0.5633763379300945
+        },
+        "logmup_sinh": {
+          "val_nll_nats": 5.1068873882564745,
+          "train_seconds": 0.6322138535324484
+        }
+      },
+      "paired_nll_effects": {
+        "logmup_minus_dense": 1.4878904307788552,
+        "sinh_minus_standard": 0.0009776498885356033,
+        "interaction": 0.0006182104815996015
+      }
+    },
+    {
+      "D": 65536,
+      "means": {
+        "dense_standard": {
+          "val_nll_nats": 3.130162958581127,
+          "train_seconds": 1.0914710580254905
+        },
+        "dense_sinh": {
+          "val_nll_nats": 3.1350923539211184,
+          "train_seconds": 1.4666500518796965
+        },
+        "logmup_standard": {
+          "val_nll_nats": 3.6880996256900844,
+          "train_seconds": 2.236885033053113
+        },
+        "logmup_sinh": {
+          "val_nll_nats": 3.689370367133527,
+          "train_seconds": 2.444779713609023
+        }
+      },
+      "paired_nll_effects": {
+        "logmup_minus_dense": 0.5561073401606831,
+        "sinh_minus_standard": 0.0031000683917171146,
+        "interaction": -0.003658653896549402
+      }
+    }
+  ],
+  "rows": [
+    {
+      "seed": 7,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 4.950023662566051,
+      "train_seconds": 0.0701351969037205
+    },
+    {
+      "seed": 7,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 3.6174704924485765,
+      "train_seconds": 0.25130285881459713
+    },
+    {
+      "seed": 7,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.119373177914628,
+      "train_seconds": 0.9938036700477824
+    },
+    {
+      "seed": 7,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 4.952637627886722,
+      "train_seconds": 0.08502062002662569
+    },
+    {
+      "seed": 7,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 3.617528538749605,
+      "train_seconds": 0.32479386776685715
+    },
+    {
+      "seed": 7,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.1204020477388985,
+      "train_seconds": 1.251400412293151
+    },
+    {
+      "seed": 7,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 5.459127691702972,
+      "train_seconds": 0.15843353513628244
+    },
+    {
+      "seed": 7,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 5.095257092533402,
+      "train_seconds": 0.5987775297835469
+    },
+    {
+      "seed": 7,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.7028023148801164,
+      "train_seconds": 2.1932597908889875
+    },
+    {
+      "seed": 7,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 5.4597389516378305,
+      "train_seconds": 0.14159706805367023
+    },
+    {
+      "seed": 7,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 5.0977228419493965,
+      "train_seconds": 0.5533398120896891
+    },
+    {
+      "seed": 7,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.7036686118370907,
+      "train_seconds": 2.1347656205762178
+    },
+    {
+      "seed": 31,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 4.996045052311348,
+      "train_seconds": 0.07605650485493243
+    },
+    {
+      "seed": 31,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 3.6356509898508156,
+      "train_seconds": 0.30945656378753483
+    },
+    {
+      "seed": 31,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.138294979567418,
+      "train_seconds": 1.2406367771327496
+    },
+    {
+      "seed": 31,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 5.4687114915450925,
+      "train_seconds": 0.11513880698475987
+    },
+    {
+      "seed": 31,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 5.143896732906362,
+      "train_seconds": 0.4789333862718195
+    },
+    {
+      "seed": 31,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.702818686453175,
+      "train_seconds": 1.9009315703297034
+    },
+    {
+      "seed": 31,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 5.468765076565104,
+      "train_seconds": 0.14536684984341264
+    },
+    {
+      "seed": 31,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 5.1447150039357,
+      "train_seconds": 0.6920360359363258
+    },
+    {
+      "seed": 31,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.706124229940104,
+      "train_seconds": 2.4149446098599583
+    },
+    {
+      "seed": 31,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 4.995530586111535,
+      "train_seconds": 0.06511185003910214
+    },
+    {
+      "seed": 31,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 3.6353399617801703,
+      "train_seconds": 0.26367488596588373
+    },
+    {
+      "seed": 31,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.1340242612017293,
+      "train_seconds": 1.0484277079813182
+    },
+    {
+      "seed": 59,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 5.430869545858467,
+      "train_seconds": 0.12614882492925972
+    },
+    {
+      "seed": 59,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 5.0664496224027875,
+      "train_seconds": 0.5188394070137292
+    },
+    {
+      "seed": 59,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.667637822013587,
+      "train_seconds": 2.241659480612725
+    },
+    {
+      "seed": 59,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 5.431131760112649,
+      "train_seconds": 0.16497181088197976
+    },
+    {
+      "seed": 59,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 5.067458346408023,
+      "train_seconds": 0.696085692034103
+    },
+    {
+      "seed": 59,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.667949923503417,
+      "train_seconds": 2.61715172464028
+    },
+    {
+      "seed": 59,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 4.88448963274452,
+      "train_seconds": 0.06289014394860715
+    },
+    {
+      "seed": 59,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 3.613193760095577,
+      "train_seconds": 0.24841964663937688
+    },
+    {
+      "seed": 59,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.127883882905246,
+      "train_seconds": 1.0076256586471573
+    },
+    {
+      "seed": 59,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 4.8855266274391935,
+      "train_seconds": 0.09044860315043479
+    },
+    {
+      "seed": 59,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 3.614392323966025,
+      "train_seconds": 0.36605444422457367
+    },
+    {
+      "seed": 59,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.135319995232516,
+      "train_seconds": 1.4021597178652883
+    },
+    {
+      "seed": 97,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 5.4688340741857795,
+      "train_seconds": 0.1412563141202554
+    },
+    {
+      "seed": 97,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 5.117653360732779,
+      "train_seconds": 0.5873938740696758
+    },
+    {
+      "seed": 97,
+      "projection": "logmup",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.679738703253496,
+      "train_seconds": 2.612256899359636
+    },
+    {
+      "seed": 97,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 4.974023342516727,
+      "train_seconds": 0.08446294523309916
+    },
+    {
+      "seed": 97,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 3.6060730160320125,
+      "train_seconds": 0.3277777973562479
+    },
+    {
+      "seed": 97,
+      "projection": "dense",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.1393705123029036,
+      "train_seconds": 1.3160271954257041
+    },
+    {
+      "seed": 97,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 4096,
+      "val_nll_nats": 4.974553270403258,
+      "train_seconds": 0.09404566313605756
+    },
+    {
+      "seed": 97,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 16384,
+      "val_nll_nats": 3.6071795563808338,
+      "train_seconds": 0.4036972550675273
+    },
+    {
+      "seed": 97,
+      "projection": "dense",
+      "attention": "sinh",
+      "D": 65536,
+      "val_nll_nats": 3.1463523931456416,
+      "train_seconds": 1.9724033002275974
+    },
+    {
+      "seed": 97,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 4096,
+      "val_nll_nats": 5.4687062043146355,
+      "train_seconds": 0.18066606379579753
+    },
+    {
+      "seed": 97,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 16384,
+      "val_nll_nats": 5.116799084666006,
+      "train_seconds": 0.6569550286512822
+    },
+    {
+      "seed": 97,
+      "projection": "logmup",
+      "attention": "standard",
+      "D": 65536,
+      "val_nll_nats": 3.6791396794134594,
+      "train_seconds": 2.6116892903810367
+    }
+  ]
+}

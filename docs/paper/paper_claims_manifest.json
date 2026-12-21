@@ -1,0 +1,1983 @@
+{
+  "sources": {
+    "first": "experiments/eml_lm_scaling/results/b3_campaign1_unscaled_252pts.json",
+    "second": "experiments/eml_lm_scaling/results_campaign2_logmup/b3_campaign2_logmup_chinchilla_252pts.json",
+    "sealed": "experiments/eml_lm_scaling/results_campaign2_logmup/b3_sealed_test_split_verification.json",
+    "calibration": "experiments/eml_lm_scaling/results_campaign2_logmup/hardware_calibration_b3_campaign2.json",
+    "audit": "experiments/eml_lm_scaling/debate/r3_claude_independent_b3_audit.json",
+    "probe": "experiments/eml_lm_scaling/debate/r1_codex_byte_tree_and_signed4_diagnosis.json",
+    "thesis": "experiments/eml_lm_scaling/debate/r1_neon_logmup_sinh2_thesis.json",
+    "gain": "experiments/eml_lm_scaling/debate/r1_codex2_dyadic_signed4_falsification.json",
+    "mode": "experiments/eml_lm_scaling/debate/r2_codex_audit_logmup.json",
+    "models": "experiments/eml_lm_scaling/models.py",
+    "optimizer": "experiments/eml_lm_scaling/optimizer.py",
+    "counter": "experiments/eml_lm_scaling/generate_b3_calibration.py",
+    "trust": "TRUST_BOUNDARY.md",
+    "handoff": "HANDOFF.md",
+    "report": "hardware/eml_fpga/FINAL_FPGA_DEBATE_AND_SCALABILITY_REPORT.md",
+    "summary": "experiments/EML_LM_TRACK_B_SILICON_AND_SCALING_LAW_PROOF.md",
+    "vivado": "experiments/aws_f2_collated_report.json",
+    "formal": "hardware/eml_fpga/formal/formal_summary.json",
+    "witness": "hardware/eml_fpga/formal/r2_witnesses.json",
+    "blueprint": "hardware/eml_fpga/debate/final_post_vivado_afi_blueprint.json",
+    "trap": "hardware/eml_fpga/debate/round4a_claude_trapfree45.json",
+    "afi": "hardware/eml_fpga/debate/round4a_gpt_champion_v2.json",
+    "lns": "hardware/eml_training/b1_claude_lns_backward/train_result.json",
+    "lnsmap": "hardware/eml_training/debate/r1_b1_claude_thesis.json",
+    "barrel": "hardware/eml_training/b1_gpt_barrel_backward/training.json",
+    "barrel_xcup": "hardware/eml_training/b1_gpt_barrel_backward/xcup.json",
+    "fused": "hardware/eml_training/fused_lse_unit/cxxrtl_fused_lse_report.json",
+    "fusedmap": "hardware/eml_training/debate/r3_gpt_audit_fused_lse.json",
+    "stream": "hardware/eml_training/b2_claude_hbm_streamer/reviewed_roofline.json",
+    "stream_runs": "hardware/eml_training/b2_claude_hbm_streamer/cxxrtl_b2_report.json",
+    "ring": "hardware/eml_training/debate/r2_gpt_audit_b2_neon.json",
+    "ring_run": "hardware/eml_training/b2_neon_hbm_ring/cxxrtl_hbm_ring_report.json",
+    "integration": "hardware/eml_training/debate/r3_gpt_b1_b2_integration.json",
+    "integrated_cycles": "hardware/eml_training/integrated_b1_b2/cycles.json",
+    "local_signoff": "experiments/aws_f2_results/local_eda_signoff.json",
+    "scanner": "hardware/eml_fpga/aws_f2_v2/champion_cluster_slr.v",
+    "adam_rtl": "hardware/eml_training/b1_gpt_barrel_backward/champion_adamw_unit.v",
+    "signoff_driver": "scripts/aws_fpga_f2_runner.py",
+    "attention": "docs/research/attention_parity.json",
+    "matched": "docs/research/equivalence.json",
+    "qwen": "docs/research/qwen_equivalence.json",
+    "continuations": "docs/research/qwen_sequences.json",
+    "ranges": "docs/research/qwen_attention_range.json",
+    "v2routes": "experiments/aws_f2_results/vu47p_v2_and_b1_b2_collated_metrics.json"
+  },
+  "fields": {
+    "delta": [
+      "second",
+      "optimizer_exponent_comparison/delta_alpha_shift_minus_ieee",
+      "+.5f"
+    ],
+    "lo": [
+      "second",
+      "optimizer_exponent_comparison/paired_seed_CI95/0",
+      "+.4f"
+    ],
+    "hi": [
+      "second",
+      "optimizer_exponent_comparison/paired_seed_CI95/1",
+      "+.4f"
+    ],
+    "margin": [
+      "second",
+      "optimizer_exponent_comparison/absolute_margin",
+      ".2f"
+    ],
+    "boot": [
+      "second",
+      "optimizer_exponent_comparison/replications",
+      "d"
+    ],
+    "ctx": [
+      "second",
+      "protocol/corpus/context",
+      "d"
+    ],
+    "batch": [
+      "second",
+      "protocol/batch",
+      "d"
+    ],
+    "val": [
+      "second",
+      "protocol/validation_tokens",
+      ",d"
+    ],
+    "matchlen": [
+      "second",
+      "protocol/corpus/excluded_cross_split_substring_length",
+      "d"
+    ],
+    "q": [
+      "probe",
+      "baseline_probes/real_model_probe/rungs/-1/gradients/first.q/fraction_below_eps",
+      ".1%"
+    ],
+    "k": [
+      "probe",
+      "baseline_probes/real_model_probe/rungs/-1/gradients/first.k/fraction_below_eps",
+      ".1%"
+    ],
+    "up": [
+      "probe",
+      "baseline_probes/real_model_probe/rungs/-1/gradients/first.up/fraction_below_eps",
+      ".4%"
+    ],
+    "gainbefore": [
+      "gain",
+      "largest_rung/initial_nll_before_after/0",
+      ".2f"
+    ],
+    "gainafter": [
+      "gain",
+      "native_100M_gain_crosscheck/nll",
+      ".2f"
+    ],
+    "starved": [
+      "gain",
+      "native_100M_gain_crosscheck/gradients/readout/fraction_below_eps",
+      ".1%"
+    ],
+    "mode_dsp": [
+      "mode",
+      "hardware/dsp48e2",
+      "d"
+    ],
+    "witnessz": [
+      "mode",
+      "hardware/cxxrtl_witness/-1/z",
+      ".5f"
+    ],
+    "decoded": [
+      "mode",
+      "hardware/cxxrtl_witness/-1/decoded",
+      ".4f"
+    ],
+    "kappa": [
+      "witness",
+      "CA-1_rtx_sign_flip/max_producer_cancellation_kappa",
+      ".3g"
+    ],
+    "gates": [
+      "witness",
+      "CA-1_rtx_sign_flip/ln_arguments_total",
+      ",d"
+    ],
+    "threshold": [
+      "witness",
+      "CA-1_rtx_sign_flip/min_bits_zero_spurious_traps/float_rne_p_explicit",
+      "d"
+    ],
+    "narrowtraps": [
+      "witness",
+      "CA-1_rtx_sign_flip/spurious_traps_at/p32_rne",
+      "d"
+    ],
+    "widerate": [
+      "trap",
+      "vu47p_whole_die_trap_free/cases/vivado_calibrated_LUT_div_2.27/GEML_s_rtx_at_250MHz",
+      ".1f"
+    ],
+    "speed": [
+      "trap",
+      "vu47p_whole_die_trap_free/cases/vivado_calibrated_LUT_div_2.27/vs_rtx4090_fp64_2.987_at_250MHz",
+      ".2f"
+    ],
+    "gpurate": [
+      "trap",
+      "vu47p_whole_die_trap_free/rtx4090_reference/fp64_GEML_s",
+      ".3f"
+    ],
+    "rawrate": [
+      "trap",
+      "vu47p_whole_die_trap_free/cases/raw_yosys_LUT/GEML_s_rtx_at_250MHz",
+      ".1f"
+    ],
+    "traps": [
+      "trap",
+      "landmark_checks/rtx_spheres5_gate0_trap_count",
+      "d"
+    ],
+    "rays": [
+      "trap",
+      "landmark_checks/rtx_spheres5_vectors",
+      "d"
+    ],
+    "cpi": [
+      "lnsmap",
+      "cxxrtl_40_step_verification/effective_cpi_fwd_bwd",
+      ".4f"
+    ],
+    "mult": [
+      "lnsmap",
+      "synthesis_ecp5/MULT18X18D",
+      "d"
+    ],
+    "lnsmhz": [
+      "lnsmap",
+      "synthesis_ecp5/routed_fmax_mhz",
+      ".2f"
+    ],
+    "lnswords": [
+      "lns",
+      "bit_exact/words_compared",
+      ",d"
+    ],
+    "lnsgrad": [
+      "lns",
+      "fp64/max_grad_normwise_rel_err",
+      ".3g"
+    ],
+    "barrelwords": [
+      "barrel",
+      "bit_exact_words",
+      ",d"
+    ],
+    "barreldrop": [
+      "barrel",
+      "loss_drop/0",
+      ".2f"
+    ],
+    "contexts": [
+      "barrel",
+      "contexts",
+      "d"
+    ],
+    "fusedratio": [
+      "fused",
+      "total_cycle_reduction_vs_atomic_x",
+      ".2f"
+    ],
+    "elapsed": [
+      "fused",
+      "elapsed_clocks_excluding_reset",
+      ",d"
+    ],
+    "fusedlut": [
+      "fusedmap",
+      "mapping/xcup_luts",
+      ",d"
+    ],
+    "fused_dsp": [
+      "fusedmap",
+      "mapping/DSP48E2",
+      "d"
+    ],
+    "fused_mult": [
+      "fusedmap",
+      "mapping/ecp5_MULT18X18D",
+      "d"
+    ],
+    "ids": [
+      "stream",
+      "verification/max_outstanding_reads",
+      "d"
+    ],
+    "viol": [
+      "stream",
+      "verification/totals/viol_4k",
+      "d"
+    ],
+    "overlap": [
+      "stream",
+      "verification/overlap_sweep/compute_efficiency/nominal_jitter35_120_stall30/read_weights/cpb_2",
+      ".3%"
+    ],
+    "slowoverlap": [
+      "stream",
+      "verification/overlap_sweep/compute_efficiency/shared_rw_jitter_stall30/optimizer_step/cpb_4",
+      ".3%"
+    ],
+    "wires": [
+      "ring",
+      "physical/logical_sll/total_sll_wires_per_boundary",
+      "d"
+    ],
+    "wirepct": [
+      "ring",
+      "physical/logical_sll/sll_utilization_pct",
+      ".2f"
+    ],
+    "ring_mul": [
+      "ring",
+      "verification/active_RTL_multiply_operators",
+      "d"
+    ],
+    "ringwords": [
+      "ring_run",
+      "adamw_words_verified",
+      ",d"
+    ],
+    "slrs": [
+      "ring_run",
+      "n_slr",
+      "d"
+    ],
+    "dsp": [
+      "integration",
+      "synthesis/DSP48E2",
+      "d"
+    ],
+    "mul": [
+      "integration",
+      "synthesis/pre_mapping_mul_cells",
+      "d"
+    ],
+    "tiles": [
+      "integration",
+      "workload/tiles",
+      "d"
+    ],
+    "steps": [
+      "integration",
+      "workload/steps",
+      "d"
+    ],
+    "compared": [
+      "integration",
+      "scoreboard/full_memory_words_compared_per_step",
+      ",d"
+    ],
+    "written": [
+      "integration",
+      "scoreboard/written_words_per_step",
+      ",d"
+    ],
+    "mismatch": [
+      "integration",
+      "scoreboard/word_mismatches",
+      "d"
+    ],
+    "drop": [
+      "integration",
+      "accuracy/loss_drop",
+      ".2f"
+    ],
+    "densea": [
+      "audit",
+      "c_high_scale_advantage_and_shift_adamw/architecture_advantage_inference/campaign_I_recipe_extended_to_D_1048576_seed7_cpu/3/C1_recipe_dense_cpu",
+      ".3f"
+    ],
+    "denseb": [
+      "audit",
+      "c_high_scale_advantage_and_shift_adamw/architecture_advantage_inference/campaign_I_recipe_extended_to_D_1048576_seed7_cpu/7/C1_recipe_dense_cpu",
+      ".3f"
+    ],
+    "cpuseed": [
+      "audit",
+      "c_high_scale_advantage_and_shift_adamw/architecture_advantage_inference/campaign_I_recipe_extended_to_D_1048576_seed7_cpu/3/seed",
+      "d"
+    ],
+    "overround": [
+      "stream",
+      "verification/overlap_sweep/compute_efficiency/nominal_jitter35_120_stall30/read_weights/cpb_2",
+      ".2%"
+    ],
+    "pjop": [
+      "calibration",
+      "platforms/EML_7nm_ASIC_Fused_16384L/pJ_per_op",
+      ".1f"
+    ],
+    "pjbyte": [
+      "calibration",
+      "platforms/EML_7nm_ASIC_Fused_16384L/pJ_per_hbm_byte",
+      ".1f"
+    ],
+    "target": [
+      "vivado",
+      "xcvu47p_postroute_builds/champion_n16/target_clock_mhz",
+      ".0f"
+    ],
+    "ringtiles": [
+      "ring",
+      "measured_defect_after_fix/after_tiles/adamw_words_verified",
+      ",d"
+    ],
+    "qparams": [
+      "qwen",
+      "parameters",
+      ",d"
+    ],
+    "qlayers": [
+      "qwen",
+      "layers",
+      "d"
+    ],
+    "qsteps": [
+      "continuations",
+      "steps",
+      "d"
+    ],
+    "qgates": [
+      "qwen",
+      "atomic/gates",
+      ",d"
+    ],
+    "qsamples": [
+      "qwen",
+      "lane/sampled",
+      ",d"
+    ],
+    "qclipped": [
+      "qwen",
+      "lane/direct/saturated",
+      "d"
+    ],
+    "unscaledL2": [
+      "qwen",
+      "lane/direct/relative_l2",
+      ".2f"
+    ],
+    "scaledL2": [
+      "qwen",
+      "lane/rescaled/relative_l2",
+      ".2e"
+    ],
+    "scaledMax": [
+      "qwen",
+      "lane/rescaled/max_abs",
+      ".2e"
+    ],
+    "lost": [
+      "qwen",
+      "lane/rescaled/rounded_zero",
+      "d"
+    ],
+    "qnodes": [
+      "qwen",
+      "nodes",
+      "d"
+    ],
+    "qtokens": [
+      "qwen",
+      "tokens",
+      "d"
+    ],
+    "cpuDense": [
+      "qwen",
+      "dense_seconds",
+      ".2f"
+    ],
+    "cpuLog": [
+      "qwen",
+      "eml_seconds",
+      ".2f"
+    ],
+    "allheads": [
+      "ranges",
+      "qk/heads",
+      "d"
+    ],
+    "liveover": [
+      "ranges",
+      "qk_live/over",
+      "d"
+    ],
+    "replaygates": [
+      "matched",
+      "trained_circuit/gates",
+      ",d"
+    ],
+    "replayerr": [
+      "matched",
+      "trained_circuit/max_abs_error",
+      ".2e"
+    ],
+    "fusedmhz": [
+      "v2routes",
+      "builds/fused_lse_lane/routed_fmax_mhz",
+      ".0f"
+    ],
+    "clustermhz": [
+      "v2routes",
+      "builds/aws_f2_v2_3slr_n4/routed_fmax_mhz",
+      ".2f"
+    ]
+  },
+  "text_fields": {
+    "lean": [
+      "handoff",
+      "Four-Track 4D General Relativity Spacetimes, and Materials/Radiation Script of Emergence; ([\\d,]+) Lean"
+    ],
+    "sorry": [
+      "handoff",
+      "4,382 Lean 4 Declarations, `sorry = (\\d+)`"
+    ],
+    "clamp": [
+      "models",
+      "w = self.weights.clamp\\(-10.0, ([\\d.]+)\\)"
+    ],
+    "cap": [
+      "report",
+      "(\\d+)\\x60 lanes across 3 SLRs = `79.5"
+    ],
+    "rate": [
+      "report",
+      "lanes across 3 SLRs = `([\\d.]+) G-EML/s` at `250 MHz` \\(`2.85x"
+    ],
+    "parity": [
+      "afi",
+      "24 contexts, (\\d+) rising edges from operand read"
+    ],
+    "contextafi": [
+      "afi",
+      "\"E4\": \"(\\d+) contexts"
+    ],
+    "sigma": [
+      "thesis",
+      "std\\(w\\)=(0\\.35)"
+    ],
+    "floor": [
+      "models",
+      "w = self.weights.clamp\\((-[\\d.]+), 3.3\\)"
+    ],
+    "digits": [
+      "witness",
+      "\"reference\": \"mpmath (\\d+) digits"
+    ],
+    "gpu_ratio": [
+      "report",
+      "(1:64)` ALU throughput penalty"
+    ],
+    "tdpfactor": [
+      "counter",
+      "active_watts = ([\\d.]+) \\* tdp"
+    ],
+    "atomicedge": [
+      "counter",
+      "measured (\\d+) atomic EmlDag gates/edge"
+    ],
+    "oldatomic": [
+      "summary",
+      "`(162,155)s`"
+    ],
+    "node": [
+      "calibration",
+      "Analytical (\\d+)nm Zero-Multiplier Fused-LSE Training ASIC"
+    ]
+  },
+  "preamble": "\\documentclass[10pt,twocolumn]{article}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage[letterpaper,margin=0.83in,columnsep=0.28in]{geometry}\n\\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,listings}\n\\usepackage[hidelinks]{hyperref}\n\\setlength{\\emergencystretch}{1.5em}\n\\raggedbottom\n\\usepackage{pgfplots}\\pgfplotsset{compat=1.16}",
+  "references": {
+    "derrida": "B. Derrida. Random-energy model. Physical Review B. [Article](https://doi.org/10.1103/PhysRevB.24.2613).",
+    "hoffmann": "J. Hoffmann et al. Training Compute-Optimal Large Language Models. [Paper](https://arxiv.org/abs/2203.15556).",
+    "yang": "G. Yang et al. Tensor Programs V. [Paper](https://arxiv.org/abs/2203.03466).",
+    "adam": "I. Loshchilov and F. Hutter. Decoupled Weight Decay Regularization. [Paper](https://arxiv.org/abs/1711.05101).",
+    "lns": "J. Zhao et al. LNS-Madam. [Paper](https://arxiv.org/abs/2106.13914).",
+    "finn": "Y. Umuroglu et al. FINN. [Paper](https://arxiv.org/abs/1612.07119).",
+    "odrzywolek2026": "Andrzej Odrzywołek. All elementary functions from a single binary operator. arXiv:2603.21852v2 (2026). [Source](https://arxiv.org/abs/2603.21852v2).",
+    "kaplan2020": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei. Scaling Laws for Neural Language Models. arXiv:2001.08361 (2020). [Source](https://arxiv.org/abs/2001.08361).",
+    "miyashita2016": "Daisuke Miyashita, Edward H. Lee, Boris Murmann. Convolutional Neural Networks using Logarithmic Data Representation. arXiv:1603.01025 (2016). [Source](https://arxiv.org/abs/1603.01025).",
+    "bitnet2024": "Shuming Ma, Hongyu Wang, Lingxiao Ma, Lei Wang, Wenhui Wang, Shaohan Huang, Li Dong, Ruiping Wang, Jilong Xue, Furu Wei. The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits. arXiv:2402.17764 (2024). [Source](https://arxiv.org/abs/2402.17764).",
+    "addernet2020": "Hanting Chen, Yunhe Wang, Chunjing Xu, Boxin Shi, Chao Xu, Qi Tian, Chang Xu. AdderNet: Do We Really Need Multiplications in Deep Learning?. CVPR, pp. 1468–1477 (2020). [Source](https://openaccess.thecvf.com/content_CVPR_2020/papers/Chen_AdderNet_Do_We_Really_Need_Multiplications_in_Deep_Learning_CVPR_2020_paper.pdf).",
+    "khovanskii1991": "Askold G. Khovanskii. Fewnomials. Translations of Mathematical Monographs, vol. 88, American Mathematical Society (1991). [Source](https://doi.org/10.1090/mmono/088).",
+    "qwencheckpoint": "Qwen Team. Qwen2.5-0.5B-Instruct. [Model card and pinned weights](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775)."
+  },
+  "blocks": [
+    [
+      "title",
+      "Zero-Multiplier Neural Scaling and Wavefront Silicon from the Operator $e^x-\\ln y$"
+    ],
+    [
+      "abstract",
+      "Can a byte language model improve with width when its target datapath lacks a variable multiplier? A direct log-sum-exp projection loses coordinate sensitivity as its input dimension grows. We replace it with a signed difference of exponentials whose initialization preserves signal variance, and evaluate the change across {{minN}} to {{maxN}} trainable parameters. Joint parameter-and-data fits explain a fraction {{IEEE_r2}} of validation-loss variance with IEEE AdamW and {{Shift_r2}} with a hardware-compatible dyadic optimizer. The paired exponent interval lies inside a prespecified equivalence margin. A separate implementation study connects the operator to finite-precision wavefront inference, reverse accumulation and HBM-resident updates. A precision sweep explains why cancellation can change the domain of a downstream logarithm. Vendor routes establish resource and timing costs for small clusters. Cycle simulations test training and memory ordering. A counter model projects an ASIC energy advantage under explicit arithmetic, memory and utilization assumptions. The scaling runs used GPUs. In a separate CPU experiment, signed-log inference with pretrained Qwen weights preserved {{first_positions}} first-token choices and {{qsteps}} greedy continuation decisions. A fixed-point range audit found that {{liveover}} of {{allheads}} attention heads exceeded the signed term limit even on unmasked pairs."
+    ],
+    [
+      "section",
+      "Introduction"
+    ],
+    [
+      "p",
+      "A multiplier-free instruction set settles a question about expressibility. It leaves open two engineering questions. Does the resulting parameterization expose distinguishable directions to a gradient update as width increases? Once expressed as a graph, can those directions be evaluated with a useful initiation interval, numerical precision and memory schedule? A language model can fail the first test while its processing element passes every bit-exact comparison. Conversely, a successful loss curve provides little evidence that the graph fits a particular memory or clock budget."
+    ],
+    [
+      "p",
+      "We study these questions with a common primitive, $\\mathrm{eml}(x,y)=\\exp(x)-\\ln(y)$ for $y>0$. Parameters live in log space. An exponential of a sum can therefore realize the action of a coefficient on an activation using additions, table lookups and shifts. Two nearly equal exponential terms can also cancel. The consequences depend on where their difference goes. Cancellation at a logit perturbs a loss. Cancellation at the input of a logarithm can turn a valid program into a domain trap. A single error statistic cannot characterize both cases."
+    ],
+    [
+      "p",
+      "The evidence spans different levels of abstraction. The historical Lean release records {{lean}} declarations with sorry count {{sorry}}. The kernel establishes statements under their domain hypotheses. A separate finite-word proof concerns the guard that marks invalid inputs. The training design maps to DSP48E2 count {{dsp}}, and the signed-LNS ECP5 mapping has MULT18X18D count {{mult}}. The integrated trainer also has {{mul}} pre-mapping multiply cells. The audited ring datapath contains {{ring_mul}} active RTL multiplication operators. These observations concern arithmetic on the selected datapaths. Parameter counting, host address calculations, GPU simulation and statistical estimation have different contracts."
+    ],
+    [
+      "p",
+      "The central comparison is between two parameterizations of the same width ladder. Campaign I supplies the failure case. Campaign II changes the projection, normalization and width-dependent training recipe while preserving parameter parity with the dense control. A paired optimizer comparison holds the new forward map fixed. In hardware we distinguish a general atomic EML lane from a fused lane that recognizes repeated terms. Both can avoid multipliers, but their operation counts differ substantially. Our comparison carries the unit of work through to the energy calculation."
+    ],
+    [
+      "subsection",
+      "Relation to prior work"
+    ],
+    [
+      "p",
+      "Odrzywołek constructs elementary arithmetic and transcendental functions from the binary EML gate and the unit constant. This gives a compiler a target instruction set, but expression depth and cancellation still determine whether a compiled program is practical at finite precision. Khovanskii's fewnomial theory likewise relates the complexity of a real zero set to the structure of its defining expressions under explicit hypotheses. We use domain witnesses to study whether rounding can change the sign of the argument of a downstream logarithm. [@odrzywolek2026] [@khovanskii1991]"
+    ],
+    [
+      "p",
+      "Kaplan et al. measured how language-model loss depends on parameters, tokens and training compute. The additive Chinchilla fit lets us ask which dependence survives a change in arithmetic. The fixed-budget slice isolates variation along the parameter ladder. The joint fit uses repeated token checkpoints without treating them as independent training runs. [@kaplan2020] [@hoffmann]"
+    ],
+    [
+      "p",
+      "Miyashita et al. encoded CNN weights and activations on a logarithmic grid so that products could be issued as shifts. AdderNet changes the similarity function itself, using a negative sum of absolute differences between inputs and filters. Our hyperbolic projection retains an exact real-arithmetic product of two signed differences. Expanding the product gives a schedule of exponential terms whose backward pass can reuse their values. Quantization and cancellation then enter through the chosen word format. [@miyashita2016] [@addernet2020]"
+    ],
+    [
+      "p",
+      "BitNet b1.58 constrains effective weights to $\\{-1,0,+1\\}$. Its dot products use signed activation sums, with per-token activation scales retained separately from the low-bit activation codes. EML keeps continuously learned log-weights and implements the forward terms and local adjoints with table arithmetic. The training fixtures additionally test multiplier-free optimizer updates. These are distinct mechanisms for reducing arithmetic cost, and the results here give no matched time or accuracy comparison with BitNet. [@bitnet2024]"
+    ],
+    [
+      "p",
+      "LNS-Madam co-designs a logarithmic representation and a multiplicative weight update. Its conversion and partial-sum costs motivate separating the representation of a single product from the cost of reducing many such products. Here the parameterization itself changes between campaigns, and the paired intervention keeps the forward model fixed while varying the optimizer. These experiments isolate a scaling question that a demonstration of low-precision training on one architecture cannot answer. [@lns]"
+    ],
+    [
+      "p",
+      "FINN exploits binary neural operations and heterogeneous streaming stages on reconfigurable logic. In an EML program the dependency graph can change with the workload. Broadcasting a common program to interleaved contexts shares instruction storage, but all live contexts require addressable numerical state. The resulting tradeoff is between arithmetic latency, memory ports and storage per context. The wider mantissa experiment tests one consequence of placing this state in programmable-width memory. [@finn]"
+    ],
+    [
+      "section",
+      "From the operator to a trainable projection"
+    ],
+    [
+      "p",
+      "Logarithmic arithmetic offers a convenient representation of a positive product. Subtraction restores signed values, and accumulating terms then requires attention to both sign and dynamic range. The original Signed4 construction uses log-sum-exp (LSE) reductions to combine positive contributions before subtracting branches. Its attraction is numerical stability. Subtracting the maximum before exponentiating keeps a long reduction within range. Its drawback appears in the derivative with respect to an individual log-weight. Write $m=d/2$, let $u_k$ combine a log-weight and an input, and define"
+    ],
+    [
+      "math",
+      "F(u)=\\ln\\sum_{k=1}^m e^{u_k},\\qquad p_k=\\frac{e^{u_k}}{\\sum_i e^{u_i}}."
+    ],
+    [
+      "p",
+      "Then $\\partial F/\\partial u_k=p_k$ and $\\sum_k p_k=1$. A wider row distributes a fixed amount of derivative mass among more coordinates. One way to escape dilution is to concentrate most mass in a small set of coordinates. This depends on the distribution of logits. At the fixed dispersion used at initialization, widening the row supplies more ordinary terms along with its extreme values. The denominator grows while many coordinates continue to participate. Derrida's random-energy model supplies the high-temperature Gibbs analogy. The corpus experiments probe a finite neural network with correlated inputs and learned weights. [@derrida]"
+    ],
+    [
+      "subsection",
+      "Variance and the optimizer gauge"
+    ],
+    [
+      "p",
+      "For independent positive terms $a_k=e^{u_k}$ with finite first and second moments, let $\\bar a$ be their sample mean. The identity $F=\\ln m+\\ln\\bar a$ and a first-order expansion about $\\mathbb E[a]$ give a variance estimate"
+    ],
+    [
+      "math",
+      "\\operatorname{Var}(F)\\simeq\\frac{\\operatorname{Var}(a)}{m\\,\\mathbb E[a]^2}."
+    ],
+    [
+      "p",
+      "In a signed difference the common log-width offset cancels. Across-token fluctuations can thus shrink as $O(1/d)$. The calculation requires weak dependence or control of the covariance sum. Shared token features and correlations between branches change the prefactor and may change the rate. A corresponding diagnostic is the inverse participation ratio $\\sum_k p_k^2$. When mass is diffuse, a unit-variance independent perturbation of each logit induces a much smaller perturbation of the output. This mechanism acts before an optimizer chooses a step."
+    ],
+    [
+      "p",
+      "At fixed initialization dispersion {{sigma}}, a delocalized branch averages over a growing number of inputs. At the largest rung, a short-context initialization probe places {{q}} of first-query gradients, {{k}} of first-key gradients and {{up}} of first-up gradients strictly below the optimizer stabilizer $\\epsilon=2^{-24}$. Query and key affect loss through a score involving both streams. If both streams vary little across examples, this extra path can suppress their gradients even more strongly than the value path. The probe describes initialization on a specified slice. Fractions measured there do not establish that each coordinate stays frozen throughout training."
+    ],
+    [
+      "p",
+      "There is a second source of lost selectivity even above the stabilizer. Suppose the gradient for column $k$ of row $j$ is approximately $G_j p_{j,k}$ across successive minibatches, with $p_{j,k}>0$ nearly stationary. The first moment scales with $p_{j,k}$ and the second with its square. Their ratio cancels that factor wherever the stabilizer is negligible. Nearly equal updates across columns then translate the entire row. Since $F(u+c\\mathbf{1})=F(u)+c$, such a step changes a bias-like coordinate without substantially changing attention to individual inputs. AdamW's decoupled shrinkage remains a separate contribution. Below the stabilizer the division attenuates small gradients directly. These are distinct regimes of the same update. [@adam]"
+    ],
+    [
+      "subsection",
+      "A failed gain intervention"
+    ],
+    [
+      "p",
+      "A gain after the outer logarithm is cheap in hardware. A dyadic gain changes only a shift. The matched probe raises initial loss from {{gainbefore}} nats in the ungained configuration to {{gainafter}} in the native gained run. Query and key clear the stabilizer, yet {{starved}} of readout weight gradients remain below it. The counterexample distinguishes increasing an internal gradient norm from preserving a usable distribution of logits. At this gain finite-precision evaluation order also changes quantitative gradient norms, so threshold crossings are a more portable diagnostic than the largest individual gradient."
+    ],
+    [
+      "p",
+      "Reference-coordinate normalization introduces a further coupling. In column-vector convention its linear map is $P=I-\\mathbf{1}e_1^\\top$. Every output channel inherits noise in the reference. The transpose convention used for row data gives $I-e_1\\mathbf{1}^\\top$. Both maps have spectral norm $\\sqrt d$. This growth comes from an oblique projection. Subtracting a common scalar preserves translation invariance, but the choice of scalar determines which perturbations get broadcast. A replacement needs to address this mechanism separately from the scale of the projections."
+    ],
+    [
+      "table",
+      "before",
+      "Campaign I at its final budget of {{oldD}} training bytes. Entries are seed-mean validation NLL in nats per byte."
+    ],
+    [
+      "p",
+      "Campaign I contains {{first_count}} checkpoint observations. The median absolute IEEE/Shift difference over matched Campaign I checkpoints is {{oldgap}} nats. The fixed-budget table shows the progression across the entire ladder. The smallest naive model already has a lower final-budget loss than the largest. Changing the optimizer produces a closely tracking trajectory. An interpretation based solely on the hardware optimizer degrading with size is therefore inconsistent with the IEEE control. The result motivates changing the representation. Fitting a declining parameter power law to this endpoint ordering would mask the phenomenon of interest."
+    ],
+    [
+      "section",
+      "A signed hyperbolic alternative"
+    ],
+    [
+      "p",
+      "The new projection, LogMuP_Sinh2 in LogMuP_PureEML_LM, represents a signed coefficient by the difference of two positive coefficients. Squash an input to $t=2\\exp[-\\operatorname{softplus}(-x)]-1$. This is odd in $x$, lies between minus one and one, and its derivative at the origin is finite. For one input and output coordinate define"
+    ],
+    [
+      "math",
+      "h(w,t)=e^{w+t}-e^{w-t}."
+    ],
+    [
+      "math",
+      "y_j=b_j+\\sum_k\\big[h(w^+_{jk},t_k)-h(w^-_{jk},t_k)\\big]."
+    ],
+    [
+      "p",
+      "Factoring gives $(e^{w^+}-e^{w^-})(e^t-e^{-t})$. This hyperbolic prostaphaeresis identity has two execution plans. GPU training computes the factors once and contracts them with dense linear algebra. A custom lane issues the exponentials of sums and differences and accumulates with their prescribed signs. The equality holds over the reals. Factoring changes cancellation and rounding in finite precision. It also changes reuse, so counting multiplies in a GPU trace yields the wrong cost for the target graph."
+    ],
+    [
+      "p",
+      "Removing the outer logarithm changes the derivative with respect to a log-weight. Its sign now depends on the sign of the input and on the chosen branch. A column receiving positive and negative token features need not share the temporal gradient profile of its neighbors. The coefficient scale is also free to decrease continuously with width. In each group of fan-in $m$, let $R$ count the residual branches being scaled. The initialization assigns the common log scale"
+    ],
+    [
+      "math",
+      "\\mu_w=-\\tfrac12\\ln m-\\tfrac12\\ln R-\\mathbf{1}_{\\rm output}\\ln 2."
+    ],
+    [
+      "p",
+      "Positive and negative branches share a random base and receive opposite perturbations. Their difference has a centered signed component while each exponential retains the width scale. For centered, weakly dependent contributions, summing $m$ terms whose individual coefficients scale as $m^{-1/2}$ gives order-one variance. Multiplying residual output scale by $R^{-1/2}$ distributes the variance budget across depth. Query, key and value projections use their own branch settings. The depth correction applies to paths returning to the residual stream. This is a width-dependent initialization inspired by maximal update parameterization. The empirical sweep tests its consequences for this model family. [@yang]"
+    ],
+    [
+      "p",
+      "Before projecting, the network subtracts a symmetric log-domain midpoint. With $F$ the log-sum-exp over channels,"
+    ],
+    [
+      "math",
+      "C(x)=x-\\tfrac12\\big(F(x)-F(-x)\\big)\\mathbf{1}."
+    ],
+    [
+      "p",
+      "A common translation of the input shifts the midpoint by precisely the same amount. At equal coordinates, the derivative of that midpoint distributes uniformly over channels. Away from equality it becomes the average of two softmax weight vectors, one favoring the largest values and the other the smallest. Extreme inputs can still make the midpoint sensitive to particular channels. The construction removes the permanently privileged reference channel while retaining an implementable reduction."
+    ],
+    [
+      "p",
+      "The language model applies centered projections to queries, keys and values. The score contracts signed hyperbolic features, includes a dyadic head scale, and adds a causal lag bias. A normalized mixture of transformed values returns to the residual stream. A second centered projection, softplus and down-projection complete the block. The embedding and byte readout count toward total parameters. Holding this total fixed is important because the signed branches use paired weights and the implementation groups input and output coordinates. Counting each expanded exponential as an independent trainable weight would overstate model size."
+    ],
+    [
+      "subsection",
+      "Range and atomic lowering"
+    ],
+    [
+      "p",
+      "The Mode-2 interface emits a signed Q8.24 exponential term. The implementation clamps weights between ${{floor}}$ and {{clamp}}. Since $|t|<1$, the relevant inequality is $w\\pm t<{{clamp}}+1$. Thus $e^{w\\pm t}<74.2<128$. Negative exponents can have a larger absolute magnitude, so an absolute bound on the argument would be false. At the nearby audit input {{witnessz}} the decoded lane result is {{decoded}}. That witness lies above the mathematical maximum argument reached by the clamped weight formula. It exercises the available headroom. Fitting an individual exponential into a word leaves open the width of the signed reduction and the error incurred when two large terms nearly cancel. This bound depends on the training parameterization. It does not extend to unrestricted pretrained activations."
+    ],
+    [
+      "p",
+      "A compiler can lower even the auxiliary additions and sign operations to atomic EML gates with constants. For the audited micro-slice, the node census contains only variable leaves, the unit constant and EML nodes. Across the recorded initializations the maximum absolute difference from the fp64 reference is approximately {{dagerr}}. The audit observes no invalid logarithm in these runs. The identities used to construct a half or an anchored addition have their own positive-log and finite-exponential preconditions. The audit constructs failing values outside the sampled range, including a reachable problematic head-score range. An empirical error certificate for this slice cannot discharge these obligations in arbitrary full-width execution."
+    ],
+    [
+      "subsection",
+      "The hardware optimizer as a paired intervention"
+    ],
+    [
+      "p",
+      "ShiftAdamW maintains a first moment, a second moment and a decoupled shrinkage update. A decay $1-2^{-k}$ can be applied by subtracting a shifted copy and adding the correspondingly shifted observation. Log-domain tables handle magnitude operations for the second moment and the adaptive denominator. The implementation also fixes rounding, zero handling, bias correction and the schedule of table reads. These details matter when a gradient falls below a representable update. Replacing a floating expression with an algebraically equivalent host expression can give different words after a multi-step recurrence."
+    ],
+    [
+      "p",
+      "Write $A(u,v)=\\mathrm{add}_{\\rm ftz}(u,v)$ for a binary32 add with subnormal results flushed to zero below $2^{-126}$. Let $S_k(u)=\\mathrm{scale}(u,k)$ subtract $k$ from a normal word's biased exponent, flushing to zero on underflow. The hats $H$ and $E$ denote the core's approximate base-two logarithm of a magnitude and its antilogarithm. The signed Q10.24 log coordinate has 24 fractional bits. Base and slope ROMs use a 10-bit address and a 12-bit interpolation fraction. The arithmetic order below follows the registers in champion_adamw_unit.v."
+    ],
+    [
+      "math",
+      "m_t=A\\!\\left(A(m_{t-1},-S_3(m_{t-1})),\\, S_3(g_t)\\right)."
+    ],
+    [
+      "math",
+      "s_t=E\\!\\left(H(|g_t|)\\ll 1\\right),"
+    ],
+    [
+      "math",
+      "v_t=A\\!\\left(A(v_{t-1},-S_5(v_{t-1})),\\, S_5(s_t)\\right)."
+    ],
+    [
+      "p",
+      "The recurrences give $\\beta_1=1-2^{-3}=7/8$ and $\\beta_2=1-2^{-5}=31/32$. Let $i=\\min(t,1023)$ select the two log-domain bias-correction ROM entries. An arithmetic right shift halves the corrected log variance before the antilogarithm. The stabilizer is added after this conversion back to binary32."
+    ],
+    [
+      "math",
+      "d_t=A\\!\\left(E\\!\\left((H(v_t)+b_{2,i})\\gg 1\\right),\\,2^{-24}\\right)."
+    ],
+    [
+      "math",
+      "\\ell_t=H(|m_t|)+b_{1,i}-H(d_t),"
+    ],
+    [
+      "math",
+      "\\Delta_t=\\operatorname{sgn}(m_t)\\,E\\!\\left(\\ell_t-(s_{\\rm lr}\\ll24)\\right),"
+    ],
+    [
+      "math",
+      "w_t=A\\!\\left(A(w_{t-1},-S_{k_{\\rm wd}}(w_{t-1})),\\,-\\Delta_t\\right)."
+    ],
+    [
+      "p",
+      "Here $s_{\\rm lr}=-\\log_2(\\mathrm{lr})$ and the campaign uses $k_{\\rm wd}=17$. The sign in the update is copied as a bit. The exponential unit has a zero bypass keyed to its source word. A zero or subnormal $g_t$, $v_t$ or $m_t$ forces the corresponding squared magnitude, root term or step to zero. Thus $H(0)$ never needs a mathematical value. The integrated trainer fixture has its own shrinkage setting."
+    ],
+    [
+      "p",
+      "The campaign emulates the binary32 barrel implementation. Signed-LNS is a separate training core with a different encoding. A bit-exact word comparison within each encoding and a comparison of validation exponents across optimizer variants answer different questions. The first detects an implementation error on a fixed trace. The second asks whether replacing the update changes the observed scaling behavior of the language model across a grid. A successful trace alone has no statistical power over training seeds. Conversely, two models may have comparable loss while disagreeing on many weight words."
+    ],
+    [
+      "section",
+      "Experimental design and scaling results"
+    ],
+    [
+      "p",
+      "The corpus uses raw bytes, with context length {{ctx}}, batch size {{batch}} and a fixed validation stream of {{val}} target bytes. A document-level audit checks split identity and exact cross-split substrings of length {{matchlen}}. This test addresses literal reuse. Topic overlap and dependence among adjacent bytes survive decontamination. Validation NLL measures next-byte prediction on this distribution. It is sensitive to byte encoding and cannot be compared directly to subword perplexity from a different tokenizer. Bits per byte would equal NLL divided by $\\ln 2$."
+    ],
+    [
+      "p",
+      "Campaign II comprises {{second_count}} checkpoints. Each architecture uses the same size ladder, token budgets and seeds. Successive budgets are checkpoints on a trajectory, so treating every measured loss as an independent fit replicate would artificially narrow uncertainty. Width, feed-forward size and depth change together along the ladder. The parameter exponent describes this joint design path. It does not identify a partial effect of width at fixed depth, or an optimum allocation of parameters between attention and feed-forward layers."
+    ],
+    [
+      "table",
+      "ladder",
+      "Parameter-matched ladder. Entries are mean and population SD over the recorded seeds, in nats per byte. Campaign II uses {{maxD}} bytes. The final column is the fixed-LR Campaign I reference at {{oldD}} bytes."
+    ],
+    [
+      "table",
+      "surface",
+      "ShiftAdamW validation surface. Each column follows the same set of training trajectories to its named byte budget. Entries are seed means in nats per byte."
+    ],
+    [
+      "figure",
+      "scaling",
+      "Final-budget seed means by parameter count. Signed4 uses {{oldD}} bytes in Campaign I. The other three curves use {{maxD}} bytes in Campaign II. The two EML optimizer curves nearly coincide and both turn upward at the last rung. The vertical gap between campaigns includes the change in token budget."
+    ],
+    [
+      "p",
+      "Figure 1 shows why the penultimate and final rungs must be distinguished. The surface makes the dependence on tokens visible. At each model size, later checkpoints have lower mean validation loss. The gap between adjacent sizes is more irregular. At the largest token budget the penultimate size slightly outperforms the final size on average. Improving the fitted parameter exponent therefore does not require every seed mean to fall at every step. The flattening from roughly 25M to 100M parameters at {{maxD}} bytes is consistent with data limitation. A longer training trajectory would be needed to distinguish this explanation from other large-width optimization effects."
+    ],
+    [
+      "subsection",
+      "Estimand, fit and conditional prediction"
+    ],
+    [
+      "p",
+      "Following the additive parameter-and-data ansatz of Hoffmann et al., we fit validation loss in natural units to the total parameter count $N$ and the number of consumed bytes $D$. Each architecture has its own coefficients. At fixed $D$ the data-dependent term is absorbed into an effective floor. This changes the meaning of the fitted intercept. [@hoffmann]"
+    ],
+    [
+      "math",
+      "L(N,D)=L_\\infty+A N^{-\\alpha}+B D^{-\\beta}."
+    ],
+    [
+      "p",
+      "Nonlinear least squares operates on normalized sizes and budgets, then transforms amplitudes back to the original units. The solver enforces nonnegative amplitudes and exponents and checks the rank of the fitted Jacobian. Flat or increasing parameter curves can leave a floor and an exponent weakly identified. A small residual by itself would then be misleading. The held-out-size calculation refits after removing every observation at the largest size and predicts that size from the remaining ladder. This measures extrapolation by one rung with familiar token budgets. It differs from predicting an unseen corpus or a much longer training run."
+    ],
+    [
+      "table",
+      "fits",
+      "Loss-law parameters. Final-budget fits use only {{maxD}} bytes. Holdout RMSE is in nats per byte after withholding the largest size. Joint RMSE spans all budgets."
+    ],
+    [
+      "table",
+      "intervals",
+      "Wild-cluster percentile intervals at 95 percent. Each fit has {{boot}} successful replicates. Fixed-budget floors include the data contribution."
+    ],
+    [
+      "p",
+      "The wild bootstrap draws a residual sign for each size-and-seed trajectory and applies it to all its checkpoints. It keeps the fitted curve fixed when constructing a synthetic response, then refits to that response. Residuals may be correlated across checkpoints of a trajectory. The construction preserves their co-movement. Its uncertainty remains conditional on this corpus, ladder, optimization recipe and finite collection of seeds. The dense control also fits an additive law well. Goodness of fit and superiority at a matched budget are separate quantities."
+    ],
+    [
+      "p",
+      "The optimizer test resamples whole seeds jointly for IEEE and Shift, preserving every matched size and token budget. The joint parameter exponent difference, Shift minus IEEE, is {{delta}}. The 95 percent paired interval [{{lo}}, {{hi}}] is contained in the equivalence interval defined by an absolute margin of {{margin}}. Shift has lower loss in {{wins}} of {{pairs}} comparisons. This last count describes the paired data. It cannot be treated as independent coin flips because later checkpoints share weights with earlier ones. The exponent result supports replacing the optimizer for this particular grid and estimand."
+    ],
+    [
+      "subsection",
+      "Control sensitivity and sealed evaluation"
+    ],
+    [
+      "p",
+      "CA-CLAUDE-B3-1 concerns the dense learning-rate schedule. The Campaign II dense hidden rate scales as ${{densescale}}/d$ times the base rate $2^{-{{densebase}}}$ and stabilizes the large endpoint. LogMuP beats this dense recipe in {{densewins}} of {{pairs}} matched checkpoints. The audit reran the fixed $2^{-{{fixedrate}}}$ dense recipe at the final token budget. On seed {{cpuseed}} its midrange dense losses were {{densea}} and {{denseb}} nats at the sizes near 1.6M and 6.4M. These were lower than the corresponding LogMuP losses. Changing learning rate and initialization changes the comparison even at equal parameter count. A claim of best-per-parameter architecture performance would require an independently tuned control."
+    ],
+    [
+      "table",
+      "sealed",
+      "Sealed-split spot checks from the archived verification. Each row describes one checkpoint. Differences are test minus validation in nats per byte."
+    ],
+    [
+      "p",
+      "The sealed records provide a separate check on how validation transfers to untouched bytes. All listed differences are positive. Their magnitudes should be interpreted against the sampling of documents and windows, as well as against seed variability. The largest fitted trajectories are absent from this spot check. Using these rows as a sealed estimate of the largest-size exponent would thus replace the intended population with a different one."
+    ],
+    [
+      "section",
+      "Wavefront inference and the precision cliff"
+    ],
+    [
+      "p",
+      "Compiling an EML expression to a dependency graph makes register lifetime and read-after-write distance explicit. A gate consumes two slots and retires one result. A deeply pipelined exponential/logarithm cell would otherwise wait for a dependent gate. In the barrel schedule each issue slot belongs to a different context running the same program. The program store broadcasts the opcode and slot addresses. Each context maintains its own state. The issue rate can remain high when successive gates of one context have a long dependence chain."
+    ],
+    [
+      "p",
+      "The champion_v2_afi design interleaves {{contextafi}} contexts. Its operand-read to writeback distance is {{parity}} edges. Reading alternating context parities maps reads and writes onto opposite banks. An UltraRAM configured for NO_CHANGE retains its read output while writing. The scheduling invariant makes that held output harmless. A single additional register in the wrong path changes writeback parity and can invalidate the banking argument despite improving setup slack. Splitting the path while preserving odd latency and keeping the context recurrence longer than the writeback distance addresses both hazards."
+    ],
+    [
+      "p",
+      "The width of the program memory poses a different constraint from the arithmetic lane. Sharing a program across more lanes amortizes storage, but deep block-RAM cascades introduce a fast-corner hold path. Banking the program in UltraRAM, registering its bank selector and using a distinct read/write enable improve the physical implementation without changing the order of retired gates. Adjacent lanes can also share dual-port log and exponential tables. These sharing assumptions are part of the projected whole-device density. The calibrated binary32 estimate is {{cap}} lanes and {{rate}} G-EML/s at the design frequency."
+    ],
+    [
+      "subsection",
+      "A fixture-specific mantissa threshold"
+    ],
+    [
+      "p",
+      "Consider the producer of a downstream log argument $z=a-b$ with $a=\\exp(x)$ and $b=\\ln y$. For relative perturbations bounded by $u$ on each operand, the absolute perturbation in the difference can approach $u(|a|+|b|)$. The relative amplification factor is therefore"
+    ],
+    [
+      "math",
+      "\\kappa_{\\rm sub}=\\frac{|a|+|b|}{|a-b|}."
+    ],
+    [
+      "p",
+      "In the {{digits}}-digit reference for the rtx_spheres5 fixture the maximum reported producer condition number is {{kappa}}. Its base-two logarithm is {{lostbits}} bits. Near this cancellation the sign, rather than the magnitude of an aggregate error, determines whether the consumer can execute. In an ideal nearest-rounded format with 32 explicit fraction bits, {{narrowtraps}} spurious traps remain on the reference ray. The first trap-free precision in the recorded sweep is {{threshold}} explicit bits. This is the mantissa threshold for these inputs and rounding semantics. A condition number explains sensitivity, but alone does not establish a minimum number of fraction bits for every possible implementation or ray."
+    ],
+    [
+      "p",
+      "The trapfree45 design uses a sign bit, eight exponent bits and 36 fraction bits. Internal guard precision protects the subtraction. A native UltraRAM word accommodates the wider slot with zero additional UltraRAM relative to the narrower bank. On {{rays}} fixture vectors the simulator records {{traps}} Gate-0 traps for the {{gates}}-gate program. A Ray Tracing workload name here denotes an arithmetic DAG with downstream domain checks. Performance units count EML gates evaluated per second, without translating them into rendered frames."
+    ],
+    [
+      "p",
+      "The RTX 4090 reference gives {{gpurate}} G-EML/s in fp64. Its nominal double-to-single arithmetic throughput ratio of {{gpu_ratio}} makes widening an expensive fallback, although the end-to-end gate throughput also reflects special functions and issue dependencies. A custom fraction width avoids switching the whole computation to double. At the target clock, the calibrated wide-lane estimate is {{widerate}} G-EML/s, or {{speed}} times the measured GPU reference. Keeping the raw Yosys LUT density instead gives {{rawrate}} G-EML/s. The difference between those projections is the assumed transfer of a placement-and-packing factor from binary32 to a wider arithmetic circuit."
+    ],
+    [
+      "section",
+      "Routed clusters and the formal boundary"
+    ],
+    [
+      "table",
+      "area",
+      "Vivado 2025.2 post-route utilization on xcvu47p-fsvh2892-2L-e. Equiv. 18K counts two units per RAMB36. DSP denotes DSP48E2."
+    ],
+    [
+      "table",
+      "route",
+      "Timing and vectorless power for the same out-of-context routes at the {{target}} MHz target. WNS and WHS denote worst setup and hold slack."
+    ],
+    [
+      "p",
+      "The local EDA sign-off delegates a distinct structural check to Yosys. After hierarchy selection and process lowering, `select -assert-none t:$mul` passes for `eml_fused_signed4_lane`, `ARCH_CHAMPION_V2_TRAPFREE45`, `eml_f2_champion_axi_top` and `eml_hbm2_b1_b2_trainer_top`. In the v2 shell's E7 replay drain scanner, the packed flag and PC slices once used the dynamic offsets `scan_ctx*3` and `scan_ctx*15`. The repaired `champion_cluster_slr.v` forms the first index by doubling the context and adding it back. It forms the second by shifting the context left four places and subtracting the original context. Both expressions use zero extension before the shift. The audit therefore covers indexing logic as well as numerical datapaths before technology mapping can decompose a multiply into LUTs."
+    ],
+    [
+      "p",
+      "The route table reports small implemented builds from the vendor tool. Effective frequency follows from target period minus worst setup slack. A positive setup margin can coexist with a failing hold check. The smaller champion meets setup and fails hold. The larger champion fails both checks. In the wider champion build the interpolation path is also setup-critical. The AXI-wrapped design and the signed-log core have different arithmetic and control paths. Their frequencies should be compared together with the work retired per cycle and the numerical contract. A subsequent VU47P implementation reports {{fusedmhz}} MHz for one fused exponential lane and {{clustermhz}} MHz for a separate general processor with three clusters of four lanes. These are post-route timing estimates. The sixteen-lane Champion in the table executes general EML instructions. Its lane count does not describe the Qwen experiment."
+    ],
+    [
+      "p",
+      "The hold endpoints in the champion program ROM lie on a block-RAM cascade. Reducing arithmetic depth would not repair this path. Conversely, moving the program store does not shorten the interpolation critical path. The post-route blueprint assigns these fixes to different structures. This distinction is consequential when projecting density from LUTs. Slot storage, program memory and table port sharing may bind before logic fabric, while inter-region wiring can reduce the clock of a fully replicated cluster. Whole-die lane rates in the preceding section assume both feasible placement and sufficient independent contexts."
+    ],
+    [
+      "p",
+      "Vectorless dynamic and total watts in the route table are tool estimates for the routed logic and its modeled operating point. The totals include device static power. Replicating a complete total for every lane would repeatedly charge the same static component. A wall-plug calculation also needs shell logic, HBM, PCIe, board conversion losses, operating temperature and actual activity. No conversion of the OOC watts into measured card energy follows from the placement report."
+    ],
+    [
+      "p",
+      "A guard is a different verification target from a placed design. SymbiYosys with Z3 proves by temporal induction that, for a valid issue, the zero flag or negative sign of the log operand produces the specified trap and tag at retirement. The input word widths span $2^{{{pairbits}}}$ possible pairs. The overflow protection saturates the exponential path and prevents sign wrap. Reachability covers and deliberate changes to the zero predicate, threshold and saturation behavior exercise the properties. A tagged trap faithfully reporting a rounded nonpositive operand is compatible with a spurious trap relative to the mathematical real result. This explains how the guard proof and the mantissa threshold coexist."
+    ],
+    [
+      "p",
+      "The constant-coefficient exponential and log shift trees have a separate finite check. Across their in-range domains {{trees}} input values were enumerated with zero reported mismatches. The direct SMT exactness attempt reached its time limit. The evidence for arithmetic equivalence of those trees is exhaustive simulation, whereas the evidence for the temporal guard is induction. Neither result alone establishes instruction ordering, host interaction, or the sign of a real-valued result after a long program."
+    ],
+    [
+      "section",
+      "Reverse-mode training and HBM scheduling"
+    ],
+    [
+      "p",
+      "Figure 2 locates the arithmetic, state storage and communication paths used in the training study. For $z=\\mathrm{eml}(x,y)$ and an incoming adjoint $g$, reverse mode adds $g e^x$ to the adjoint of $x$ and $-g/y$ to that of $y$. A log-domain magnitude turns the product or quotient into an addition or subtraction, with sign handled separately. Reverse evaluation therefore needs a forward tape or a way to reconstruct operands. It also needs a correct accumulation policy when several edges address one slot. Forward issue throughput alone gives no bound on reverse execution time."
+    ],
+    [
+      "figure",
+      "architecture",
+      "Wavefront arithmetic and HBM2 training components. The atomic barrel and the fused term lane are alternative arithmetic schedules. The lower panels show the streamer and the cross-region communication scheme. Arrows describe data movement at interfaces. The components have separate synthesis and simulation evidence."
+    ],
+    [
+      "p",
+      "B1-A stores tape state for signed-LNS training and applies its shift-based update after the adjoint reduction. Effective forward/backward CPI on the test program is {{cpi}}. The ECP5-85F implementation routes at {{lnsmhz}} MHz. The training scoreboard agrees on {{lnswords}} of {{lnswords}} words. Against the floating reference, the maximum normwise relative gradient error is {{lnsgrad}}. The scoreboard and floating comparison use different reference semantics. If the two operands name the same slot, the outgoing adjoints must both contribute there. The repaired collision case is an important test because ordinary disjoint operands can hide a lost contribution."
+    ],
+    [
+      "p",
+      "B1-B keeps binary32 state in a {{contexts}}-context barrel and revisits the graph in reverse. Its trace agrees on {{barrelwords}} of {{barrelwords}} words and its fixture loss drops by a factor of {{barreldrop}}. The barrel hides pipeline latency across independent contexts during both sweeps. Reduction across contexts and optimizer service still consume cycles between training steps. Retiring one gate each cycle in a long sweep cannot by itself establish one completed weight update per cycle over an entire step."
+    ],
+    [
+      "p",
+      "B1 fused-LSE replaces an expanded Signed4 subgraph with a streaming lane. The interface accepts a term on each enabled clock. Forward execution needs a reference maximum and an exponential sum; reverse execution reuses the normalized information. The fixture consumes {{elapsed}} clocks excluding reset. Relative to its atomic-equivalent gate count the clock ratio is {{fusedratio}}. The mapped lane uses {{fusedlut}} LUTs, {{fused_dsp}} DSP48E2 and {{fused_mult}} ECP5 multipliers. This comparison counts the complete simulated fused fixture against the specified atomic proxy. It does not imply the same reduction in elapsed training time at equal physical frequency."
+    ],
+    [
+      "p",
+      "A resource-efficient accumulator must survive both well-separated and equal inputs. When all terms equal the reference maximum, each contributes its full normalized value. A sum sized for a typical random vector can wrap precisely on this simple input. The repaired lane widens the sum and normalization path and supplies a stall input that freezes the transaction coherently. A throughput estimate based on active issue cycles must separately account for stalls, finalization and draining before a new reduction."
+    ],
+    [
+      "subsection",
+      "Transactions, fences and the cross-region ring"
+    ],
+    [
+      "p",
+      "B2-A alternates compute and DMA buffers in UltraRAM. It can maintain {{ids}} outstanding AXI read IDs. Out-of-order completion makes return order insufficient to identify a destination. The controller uses the ID and a per-burst position to place each beat into the reserved tile. A command may finish issuing its writes before the memory system acknowledges them. An operation that rereads those locations must wait for the relevant write responses. Reusing the staging buffer after its data have been accepted and declaring the memory image durable are different events."
+    ],
+    [
+      "p",
+      "The training-step subset contains {{beats}} combined read and write beats with {{viol}} crossings of a 4 KiB AXI burst boundary. The separate unfenced overlap sweep excludes initial warmup. With independent channels and two compute cycles per beat, measured read utilization is {{overlap}}, which rounds to {{overround}}. Under shared read/write service the optimizer fixture reaches {{slowoverlap}} at four cycles per beat. These values depend on the test slave's latency and stalls. High overlap in compute-heavy tiles establishes latency hiding under those conditions. It does not measure peak HBM throughput on a card."
+    ],
+    [
+      "p",
+      "B2-B anchors the memory interface in one region and broadcasts tiles along a {{slrs}}-SLR ring. Local accumulation and return of reduced data replace the need for every tile consumer to connect directly to the HBM controller. The busiest logical boundary uses {{wires}} Laguna crossing wires, {{wirepct}} percent of its stated budget before placement. The recorded ring test verifies {{ringwords}} optimizer words, and the separate repaired multi-tile test agrees on {{ringtiles}} of {{ringtiles}} words. The write channel must tolerate data and address handshakes in either order. A master that waits for the address handshake before asserting data valid can deadlock against a subordinate waiting for data. Checking the two channels independently exposed that failure."
+    ],
+    [
+      "p",
+      "The integrated trainer executes {{steps}} steps over {{tiles}} memory-resident tiles. A forward descriptor spills a boundary activation. A later reverse descriptor reads that boundary, rematerializes local values, and writes an adjoint. The optimizer reads persistent weights and moments and commits a new memory image. The checker compares {{compared}} words per step, including addresses that should retain old contents. Only {{written}} words per step are written. There are {{mismatch}} mismatches and the loss falls by a factor of {{drop}} on the positive-domain chain fixture. An unchanged sentinel can detect a stray write as effectively as a changed parameter can detect a missing one."
+    ],
+    [
+      "section",
+      "End-to-end energy, time and cost"
+    ],
+    [
+      "p",
+      "The platform comparison joins each architecture's best final-budget, largest-size validation checkpoint to the timing or counter record with the same seed. Hence the numerical loss is inherited from the GPU trajectory when assigned to a hardware scenario. The two CUDA rows use the actual selected run; averaging seconds over heterogeneous devices while retaining energy and loss from one run would produce an inconsistent observation. The comparison is per training run at a fixed token budget. It does not match platforms by time to an identical target loss."
+    ],
+    [
+      "table",
+      "cost",
+      "Largest-size, final-budget trajectories. CUDA seconds are measured, CUDA joules use {{tdpfactor}} times device TDP, and all USD entries use assumed hourly rates. F2 and ASIC seconds and joules are modeled."
+    ],
+    [
+      "p",
+      "The selected GPU EML trajectory ran on the A6000. Across the seeds at this endpoint, the mean elapsed time was {{meanseconds}} seconds. For atomic F2, the Track B narrative gives {{oldatomic}} seconds. Both the detailed calibration and the stored cost frontier yield {{atomicseconds}} seconds for this row. We use the counter-derived value throughout."
+    ],
+    [
+      "p",
+      "The F2 atomic case amortizes a corrected forward census of {{atomicedge}} gates per signed weight pair over {{cap}} lanes. Fused execution uses a {{fusedlanes}}-lane target. It counts projection terms, causal attention, auxiliary reductions and optimizer work. The reverse schedule assumes cached inputs allow one clock of reverse work per forward core term. Memory traffic is borrowed from a rematerializing training schedule, and a bandwidth term is added to the FPGA compute time. This is conservative with respect to overlap at that bandwidth. It could still underestimate traffic if cache residence or available bandwidth falls short."
+    ],
+    [
+      "p",
+      "CA-CLAUDE-B3-2 through CA-CLAUDE-B3-4 concern where these constants originate and which work was counted. The standalone Mode-2 sinh synthesis establishes DSP48E2 count {{mode_dsp}}. The lane count, frequency and energy per term used in the fused projection come from Signed4 resources and a separate routed lane calibration. There is no timed, power-characterized integrated Mode-2 backward trainer in this evidence. The atomic model now charges for the expanded signed weight pair; its attention and reverse contributions also involve assumptions. A FLOP, an atomic gate and a fused exponential term each represent different work. Equal nominal operation budgets cannot be substituted across these cases."
+    ],
+    [
+      "p",
+      "In the ASIC scenario a {{node}} nm array of {{asiclanes}} fused lanes runs at {{asicghz}} GHz. Dynamic energy is charged at {{pjop}} pJ per counted term plus {{pjbyte}} pJ per transferred byte, with static power integrated over predicted time. Relative to the selected dense GPU trajectory, the modeled energy ratio is {{eratio}} and the modeled cost ratio is {{cratio}}, both in favor of the ASIC. The dense GPU energy already contains a utilization assumption. The ASIC hourly charge is a scenario price, not a measured silicon production or service cost. These are conditional comparisons between two energy models and two pricing assumptions, even though one elapsed time comes from a real GPU."
+    ],
+    [
+      "p",
+      "The principal uncertainty is the denominator of sustained throughput. A deeper pipeline can preserve issue interval but increase the number of interleaved contexts, the size of saved state and traffic between phases. An unhidden gradient scatter costs more than a single forward term. Slower arithmetic can partially hide memory latency; faster arithmetic can expose it. Moving from FPGA to ASIC thus changes both the arithmetic rate and the fraction of memory traffic that can be hidden. A board-level Mode-2 trace, timing closure and activity-based power for the integrated workload would directly narrow these uncertainties."
+    ],
+    [
+      "section",
+      "Pretrained inference and the limits of fixed-point transfer"
+    ],
+    [
+      "subsection",
+      "Separating the learned function from its arithmetic"
+    ],
+    [
+      "p",
+      "The scaling campaigns changed how a model represents a function. We therefore tested a second question. How closely does a different evaluation of a fixed function reproduce its outputs? The earlier hyperbolic attention map replaces each projected coordinate by $2\\sinh(\\tanh(x/2))$ and rounds the scale to a power of two. On a width-four example with query $q=(1,0,0,0)$, keys $(3q,0)$, values $(q,0)$ and zero bias, the scales coincide. The coordinate transform alone reduces the first output by {{example_gap}}%. Using the raw projections and exact inverse square root recovers the reference on this example."
+    ],
+    [
+      "p",
+      "In a separate matched byte-model experiment, three paired initializations shared data order and optimizer settings. The two evaluation paths agreed at all {{matched_positions}} primary prediction positions. Neither solved both members of any of the {{matched_pairs}} primary premise-swap pairs. Agreement can preserve a failure. An atomic replay using trained weights checked intermediate activations and two logits on one two-byte input. Its {{replaygates}} gates used a finite Gaussian activation series and gave a maximum absolute discrepancy of {{replayerr}} against double precision."
+    ],
+    [
+      "subsection",
+      "One checkpoint and two behavioral tests"
+    ],
+    [
+      "p",
+      "We loaded the same {{qparams}} parameters of Qwen2.5-0.5B-Instruct [@qwencheckpoint] into an eager Transformers reference, a dense double-precision implementation and a signed-log implementation. For nonzero factors the last path computes $|xy|=\\exp(\\ln|x|+\\ln|y|)$ and restores the sign separately. Zero terms underflow to zero by construction. The CPU implementation uses ordinary reductions, sign logic and rotary coefficients across all {{qlayers}} layers. A separate {{qgates}}-gate atomic circuit checked four-coordinate examples of RMSNorm, rotary position encoding and the SwiGLU gate. Only these isolated primitives were lowered to atomic gates in the Qwen experiment."
+    ],
+    [
+      "p",
+      "We packed {{qtokens}} prompt tokens into {{qnodes}} prefix nodes with attention restricted to ancestors and self. The eager reference processed each prompt separately. All three paths chose the same first token on {{first_positions}} prompts. The expected digit appeared first in {{first_hits}} cases. Changing one premise changed the expected answer in each pair. Both predictions were correct in {{pair_hits}} of {{pair_count}} pairs. First-token scoring can penalize a correct answer preceded by an explanation."
+    ],
+    [
+      "p",
+      "On {{reply_count}} further prompts, the eager model generated greedily with a key-value cache. Both other paths independently scored every reference prefix. Agreement at all {{qsteps}} decisions through termination implies the same greedy continuations by induction. Only {{exact_replies}} answers exactly matched the requested numeral. One response correctly evaluated an expression but included its working. Another returned 12 for three bags of six after giving away four. These probes measure behavioral preservation on selected inputs. They cannot establish general reasoning or sampling equivalence."
+    ],
+    [
+      "p",
+      "Across both tests, the largest absolute logit discrepancy was {{dense_gap}} between dense and signed-log implementations and {{hf_gap}} between signed-log and the eager reference. The reference uses single precision internally for normalization and softmax. The primary dense and signed-log CPU passes took {{cpuDense}} and {{cpuLog}} seconds. The latter included instrumentation and overlapped another job. These timings describe the software runs only."
+    ],
+    [
+      "subsection",
+      "Where the word format fails"
+    ],
+    [
+      "table",
+      "inference",
+      "Unscaled magnitudes on the primary batch. The last column counts projections or layer-head combinations with a product magnitude at least 128. For other operations it flags whether the peak crosses that threshold. Live pairs exclude masked positions."
+    ],
+    [
+      "p",
+      "For each projection we selected 64 random products and the product of greatest magnitude. A single simulated Mode-2 lane evaluated the exponential terms of {{qsamples}} products. Signs, logarithms and rescaling remained in software. All {{qclipped}} clipped terms were deliberately selected peaks in feed-forward down projections. The relative Euclidean error over this peak-enriched sample was {{unscaledL2}}. This sample cannot estimate the population frequency of clipping."
+    ],
+    [
+      "p",
+      "Power-of-two shifts of {{shifts}} bits on the affected projections eliminated sample saturation. The maximum absolute error fell to {{scaledMax}}, with relative Euclidean error {{scaledL2}}. Rescaling rounded {{lost}} nonzero term to zero. The same batch determined and tested these shifts. Generalization to unseen prompts remains unmeasured."
+    ],
+    [
+      "p",
+      "A separate dense replay measured attention and intermediate ranges. The implementation computes dot products before applying the mask, so its largest term can come from unrelated branches of the prefix tree. Even after excluding those pairs, {{liveover}} heads exceeded the term limit. The RMSNorm sum covers all normalization inputs, including the final normalization. Its magnitude illustrates the need for separate accumulator widths. The table compares each peak with the same hypothetical Q8.24 limit. Only the sampled projection exponentials went through RTL."
+    ],
+    [
+      "p",
+      "The packed batch issued {{term_billions}} billion matrix-product terms. Counting each input and output once per matrix call gives {{operand_gb}} GB in double precision before scratch storage. Cache reuse determines physical traffic. The routed general-purpose clusters and the single simulated exponential lane execute different operations. Neither supplies a measured full-model inference rate or energy cost."
+    ],
+    [
+      "section",
+      "Discussion and conclusion"
+    ],
+    [
+      "p",
+      "Across these experiments, the same operator induces two different width problems. The outer logarithm drives stochastic gradients toward a diffuse simplex as the model grows. The final subtraction consumes significand bits as a program approaches a domain boundary. One problem calls for an architectural change to how learned features enter a loss. The other calls for a precision choice conditioned on downstream consumers. A hardware design that handles only the worst relative error of an isolated exponential can miss both."
+    ],
+    [
+      "p",
+      "The evidence supports a positive parameter-and-token scaling fit on a byte corpus and a paired equivalence result for the hardware optimizer. It also identifies realizable pieces of a multiplier-free training system. The training path still requires a full-size, numerically validated Mode-2 training execution at a measured board power. Remaining experimental questions include whether the final-budget plateau moves with additional training bytes, how an independently LR-tuned dense model compares along the whole ladder, and whether the same conclusions hold for other corpora and context lengths. The supplied operation counts make prospective hardware performance testable without treating a projection as a completed experiment."
+    ],
+    [
+      "subsection",
+      "Priority experiments for inference"
+    ],
+    [
+      "p",
+      "The most informative next experiment is a complete fixed-point block. Start with the down projection in zero-based layer {{peak_layer}}, which produced the largest projection term, and separately test the head with the largest live attention product. Choose scaling rules on calibration data, freeze them, then replay unseen prompts. Scaling an RMSNorm input by $2^{-s}$ requires scaling its epsilon by $2^{-2s}$. Test the representability of both quantities and the width of the accumulator."
+    ],
+    [
+      "p",
+      "First compare RTL and integer outputs bit for bit. Insert the block into the dense model and report saturation, terms rounded to zero, logit error, the margin between the two highest logits and changed greedy choices. Repeat through the full network to expose accumulated error. If these tests pass, compare one, four and sixteen fused lanes under identical memory constraints. Count stalls and useful terms per cycle before increasing parallelism."
+    ],
+    [
+      "p",
+      "A physical comparison should hold weights, prompts, batch size and decoding policy fixed. Time from request to first token with weights resident, then divide the remaining token count by elapsed decode time. Report latency distributions, measured memory traffic and joules per output token alongside answer agreement. A second checkpoint, such as DeepSeek-R1-Distill-Qwen-1.5B, would test portability. Larger expert models additionally require routing and memory measurements. These experiments remain open."
+    ],
+    [
+      "appendix",
+      ""
+    ],
+    [
+      "section",
+      "Mathematical details and reproduction of the fits"
+    ],
+    [
+      "p",
+      "To derive the reference-coordinate norm, write $Px=x-x_1\\mathbf 1$. The first output coordinate vanishes. Restricted to the other coordinates, $PP^\\top$ has block $I+\\mathbf 1\\mathbf 1^\\top$ of size $d-1$. Its largest eigenvalue is $d$, attained for a common perturbation across that block. The remaining nonzero eigenvalues equal one. The resulting $\\sqrt d$ operator norm explains why a bounded perturbation in a chosen channel can have a growing aggregate effect. This is a deterministic statement about centering, independent of the statistical assumptions in the variance calculation."
+    ],
+    [
+      "p",
+      "For the hyperbolic edge the weight derivative is the signed forward branch contribution, and the input derivative exchanges a difference for a sum. Explicitly, for $h=e^{w+t}-e^{w-t}$ one has $\\partial_w h=h$ and $\\partial_t h=e^{w+t}+e^{w-t}$. Both directions can reuse the pair of exponentials if retained. This supplies the algebra behind the cached reverse proposal. A complete schedule must further multiply by incoming adjoints through the appropriate log-domain operation, accumulate across fan-out, backpropagate the squash and handle RAM port conflicts. The identity fixes terms needed at one edge. Its reuse lifetime is a property of the schedule."
+    ],
+    [
+      "p",
+      "Under an assumed budget $C=kND$, substituting $D=C/(kN)$ into the joint fit yields a stationary allocation. With $A,B,\\alpha,\\beta$ positive and $U=C/k$, the first-order condition balances the marginal loss reduction obtained by spending on each variable."
+    ],
+    [
+      "math",
+      "N_* = \\left(\\frac{\\alpha A}{\\beta B}U^\\beta\\right)^{1/(\\alpha+\\beta)},\\qquad D_*=U/N_*."
+    ],
+    [
+      "p",
+      "The optimum can lie outside the observed rectangle. Its apparent precision can be misleading because the intercept and amplitudes trade off against exponents over a short range, and because the conversion $k$ is hardware dependent. The fitted exponents reported here describe observed loss. A compute-optimal prescription needs a validated cost surface as well. The conditional formula illustrates precisely where the extra assumption enters."
+    ],
+    [
+      "p",
+      "To reproduce the summaries, group the observations by architecture, exact total parameter count and consumed bytes. Compute a seed mean and the population standard deviation within each cell. For optimizer wins, join on size, bytes and seed before comparing losses. Recomputing a fit uses the unaveraged observations. Normalize the independent variables by their minimum observed values, optimize the additive model in loss space, and transform the amplitudes back. Excluding the largest size must occur before estimating any holdout coefficients. The table verifier independently recomputes joint goodness of fit and held-size RMSE from the recorded data and coefficients."
+    ],
+    [
+      "section",
+      "Architectural contracts and reproducibility"
+    ],
+    [
+      "p",
+      "The finite-state guard is synchronous. A comparison between input and output in the same cycle would check the wrong instruction whenever multiple contexts are in flight. The proof delays valid and expected flags to the retirement cycle. Invalid bubbles cannot assert a valid trap. Reset and pipeline fill matter for this statement. The proof covers all encodings presented to that guard, while numerical precision is assessed against a high-precision reference on explicit programs. For CSD, enumerating the legal input domain tests every shift-tree output against the integer reference. Extending any of these guarantees to a modified word width requires revisiting its own domain and comparison rule."
+    ],
+    [
+      "p",
+      "At a memory boundary, verification needs identities as well as counters. A trace with correct numbers of read requests, return beats and final responses can still place data in the wrong tile. The reference executes the descriptor sequence on a private memory image. The implementation sees independent channel stalls and may have several requests in flight. Comparing final memory across written and unwritten addresses catches incorrect ID lookup, aliasing and accidental early release of a buffer. Waiting for the final response before exposing a dependent read is what makes the sequential reference a legitimate oracle."
+    ],
+    [
+      "p",
+      "In the FPGA roofline, let $K$ denote total issued terms or gates, $P$ the lane count, $M$ the number of HBM bytes and $b$ the assumed bytes per fabric cycle. For the archived FPGA scenarios the counters serialize the lane-time and byte-time contributions. In the ASIC scenario the calibration divides compute work by lane count to obtain cycles and charges HBM traffic in energy. Its quoted seconds therefore depend on memory service keeping pace. With frequency $f$, static power $P_s$, per-operation energy $e_o$, and per-byte energy $e_b$, the accounting identities are"
+    ],
+    [
+      "math",
+      "T_{\\rm FPGA}=\\frac{\\lceil K/P\\rceil+\\lceil M/b\\rceil}{f},\\qquad E=Ke_o+Me_b+P_s T."
+    ],
+    [
+      "p",
+      "Parallelism can hide time without eliminating the corresponding energy. Conversely, increasing a byte count changes both time and energy in the FPGA model, and only the explicit byte energy in the ASIC calculation at a fixed compute schedule. The distinction matters most for a very large array where a high fabric issue rate can imply an unrealistically large required memory bandwidth. At the largest endpoint, the calibration charges {{asicbytes}} HBM bytes. Completing that traffic in the projected time would require a mean service rate of {{asicbw}} GB/s, even with no additional transfers from cache misses. The comparison table reports the calibration as supplied and does not convert an unstalled issue count into a bandwidth guarantee."
+    ],
+    [
+      "p",
+      "The artifact manifest identifies the campaign observations, optimizer comparison, per-seed calibration and sealed checks separately from the synthesis, simulation and formal reports. The accompanying verifier reads those records, reconstructs the tables, checks literal cells in both manuscript formats and compares the two renderings to their common claim specifications. A successful check authenticates the transcription and specified arithmetic against the repository snapshot. Replaying GPU training, synthesizing RTL, rebuilding Lean proofs and measuring physical power are distinct reproduction tasks."
+    ],
+    [
+      "subsection",
+      "Primary artifact index"
+    ],
+    [
+      "artifacts",
+      "",
+      [
+        [
+          "first",
+          "Naive campaign"
+        ],
+        [
+          "second",
+          "LogMuP campaign and fits"
+        ],
+        [
+          "sealed",
+          "Sealed evaluation"
+        ],
+        [
+          "audit",
+          "Independent scaling audit"
+        ],
+        [
+          "calibration",
+          "Platform counters"
+        ],
+        [
+          "vivado",
+          "Routed inference clusters"
+        ],
+        [
+          "formal",
+          "Guard and shift trees"
+        ],
+        [
+          "integration",
+          "End-to-end training scoreboard"
+        ],
+        [
+          "trust",
+          "Evidence grades"
+        ],
+        [
+          "local_signoff",
+          "Pre-mapping audit"
+        ],
+        [
+          "adam_rtl",
+          "Optimizer RTL"
+        ],
+        [
+          "attention",
+          "Attention example"
+        ],
+        [
+          "matched",
+          "Matched training"
+        ],
+        [
+          "qwen",
+          "Pretrained probes"
+        ],
+        [
+          "continuations",
+          "Greedy continuations"
+        ],
+        [
+          "ranges",
+          "Arithmetic ranges"
+        ],
+        [
+          "v2routes",
+          "Fused and cluster routes"
+        ]
+      ]
+    ]
+  ],
+  "reported_fields": {
+    "delta": "+0.00371",
+    "lo": "-0.0195",
+    "hi": "+0.0349",
+    "margin": "0.05",
+    "boot": "500",
+    "ctx": "128",
+    "batch": "16",
+    "val": "16,384",
+    "matchlen": "63",
+    "q": "100.0%",
+    "k": "100.0%",
+    "up": "99.9999%",
+    "gainbefore": "5.54",
+    "gainafter": "21.87",
+    "starved": "94.7%",
+    "mode_dsp": "0",
+    "witnessz": "4.30685",
+    "decoded": "74.2066",
+    "kappa": "7.28e+09",
+    "gates": "18,346",
+    "threshold": "33",
+    "narrowtraps": "2",
+    "widerate": "37.5",
+    "speed": "12.55",
+    "gpurate": "2.987",
+    "rawrate": "16.5",
+    "traps": "0",
+    "rays": "48",
+    "cpi": "1.0039",
+    "mult": "0",
+    "lnsmhz": "70.42",
+    "lnswords": "5,120",
+    "lnsgrad": "2.01e-06",
+    "barrelwords": "103,168",
+    "barreldrop": "22.11",
+    "contexts": "24",
+    "fusedratio": "42.46",
+    "elapsed": "212,992",
+    "fusedlut": "2,203",
+    "fused_dsp": "0",
+    "fused_mult": "0",
+    "ids": "8",
+    "viol": "0",
+    "overlap": "99.976%",
+    "slowoverlap": "99.988%",
+    "wires": "647",
+    "wirepct": "2.81",
+    "ring_mul": "0",
+    "ringwords": "12,288",
+    "slrs": "3",
+    "dsp": "0",
+    "mul": "0",
+    "tiles": "2",
+    "steps": "16",
+    "compared": "262,144",
+    "written": "608",
+    "mismatch": "0",
+    "drop": "16.65",
+    "densea": "2.053",
+    "denseb": "2.013",
+    "cpuseed": "7",
+    "overround": "99.98%",
+    "pjop": "3.0",
+    "pjbyte": "3.9",
+    "target": "250",
+    "ringtiles": "18,432",
+    "qparams": "494,032,768",
+    "qlayers": "24",
+    "qsteps": "28",
+    "qgates": "1,832",
+    "qsamples": "10,985",
+    "qclipped": "3",
+    "unscaledL2": "0.85",
+    "scaledL2": "4.91e-08",
+    "scaledMax": "6.30e-05",
+    "lost": "1",
+    "qnodes": "224",
+    "qtokens": "514",
+    "cpuDense": "1.74",
+    "cpuLog": "106.52",
+    "allheads": "336",
+    "liveover": "79",
+    "replaygates": "859,008",
+    "replayerr": "8.88e-16",
+    "fusedmhz": "250",
+    "clustermhz": "254.07",
+    "lean": "4,382",
+    "sorry": "0",
+    "clamp": "3.3",
+    "cap": "318",
+    "rate": "79.5",
+    "parity": "17",
+    "contextafi": "24",
+    "sigma": "0.35",
+    "floor": "-10.0",
+    "digits": "60",
+    "gpu_ratio": "1:64",
+    "tdpfactor": "0.65",
+    "atomicedge": "123",
+    "oldatomic": "162,155",
+    "node": "7",
+    "first_count": "252",
+    "second_count": "252",
+    "maxD": "1,048,576",
+    "minN": "25,056",
+    "maxN": "100,000,064",
+    "IEEE_r2": "0.9766",
+    "Shift_r2": "0.9814",
+    "Dense_r2": "0.9866",
+    "wins": "47",
+    "pairs": "84",
+    "oldD": "524,288",
+    "oldgap": "1.4e-07",
+    "densebase": "9",
+    "densescale": "32",
+    "fixedrate": "10",
+    "densewins": "84",
+    "pairbits": "62",
+    "trees": "454,500,785",
+    "lostbits": "32.8",
+    "dagerr": "8.32667e-15",
+    "beats": "1,023,810",
+    "meanseconds": "61.43",
+    "asiclanes": "16,384",
+    "asicghz": "1.5",
+    "fusedlanes": "364",
+    "atomicseconds": "245,568.21",
+    "asicbytes": "2,885,874,221,056",
+    "asicbw": "166.2",
+    "eratio": "4.9",
+    "cratio": "3.6",
+    "example_gap": "14.6",
+    "matched_positions": "16,704",
+    "matched_pairs": "2,208",
+    "first_positions": "16",
+    "first_hits": "10",
+    "pair_hits": "4",
+    "pair_count": "8",
+    "reply_count": "4",
+    "exact_replies": "2",
+    "dense_gap": "9.40e-13",
+    "hf_gap": "2.80e-05",
+    "peak_layer": "21",
+    "shifts": "4, 4, 5",
+    "term_billions": "84.49",
+    "operand_gb": "5.38"
+  },
+  "reported_tables": {
+    "ladder": [
+      [
+        "Parameters",
+        "Width/FF/depth/heads",
+        "EML IEEE",
+        "EML Shift",
+        "Dense scaled",
+        "Dense fixed (I)"
+      ],
+      [
+        "25,056",
+        "32/64/1/4",
+        "2.4873 $\\pm$ 0.0069",
+        "2.4873 $\\pm$ 0.0069",
+        "2.5999 $\\pm$ 0.0097",
+        "2.8253 $\\pm$ 0.0099"
+      ],
+      [
+        "100,064",
+        "60/164/2/4",
+        "2.3873 $\\pm$ 0.0279",
+        "2.3866 $\\pm$ 0.0238",
+        "2.4883 $\\pm$ 0.0218",
+        "2.5125 $\\pm$ 0.0052"
+      ],
+      [
+        "399,988",
+        "96/412/3/4",
+        "2.3400 $\\pm$ 0.0185",
+        "2.3323 $\\pm$ 0.0078",
+        "2.4246 $\\pm$ 0.0060",
+        "2.3394 $\\pm$ 0.0123"
+      ],
+      [
+        "1,599,984",
+        "200/532/4/4",
+        "2.2395 $\\pm$ 0.0161",
+        "2.2410 $\\pm$ 0.0132",
+        "2.4280 $\\pm$ 0.0108",
+        "2.2221 $\\pm$ 0.0044"
+      ],
+      [
+        "6,400,112",
+        "344/816/6/4",
+        "2.2204 $\\pm$ 0.0044",
+        "2.2301 $\\pm$ 0.0020",
+        "2.4277 $\\pm$ 0.0061",
+        "2.2500 $\\pm$ 0.0131"
+      ],
+      [
+        "24,999,072",
+        "544/1748/8/4",
+        "2.1928 $\\pm$ 0.0051",
+        "2.1945 $\\pm$ 0.0036",
+        "2.3810 $\\pm$ 0.0039",
+        "2.3562 $\\pm$ 0.0132"
+      ],
+      [
+        "100,000,064",
+        "740/4124/12/4",
+        "2.1988 $\\pm$ 0.0109",
+        "2.1991 $\\pm$ 0.0139",
+        "2.3351 $\\pm$ 0.0106",
+        "2.6851 $\\pm$ 0.0193"
+      ]
+    ],
+    "before": [
+      [
+        "Parameters",
+        "Signed4 IEEE",
+        "Signed4 Shift",
+        "Dense fixed"
+      ],
+      [
+        "25,056",
+        "2.6986",
+        "2.6986",
+        "2.8253"
+      ],
+      [
+        "100,064",
+        "2.7114",
+        "2.7114",
+        "2.5125"
+      ],
+      [
+        "399,988",
+        "2.7112",
+        "2.7112",
+        "2.3394"
+      ],
+      [
+        "1,599,984",
+        "2.7527",
+        "2.7527",
+        "2.2221"
+      ],
+      [
+        "6,400,112",
+        "2.8126",
+        "2.8126",
+        "2.2500"
+      ],
+      [
+        "24,999,072",
+        "2.8858",
+        "2.8855",
+        "2.3562"
+      ],
+      [
+        "100,000,064",
+        "3.0658",
+        "3.0669",
+        "2.6851"
+      ]
+    ],
+    "surface": [
+      [
+        "Parameters",
+        "131,072 bytes",
+        "262,144 bytes",
+        "524,288 bytes",
+        "1,048,576 bytes"
+      ],
+      [
+        "25,056",
+        "3.0022",
+        "2.7533",
+        "2.5899",
+        "2.4873"
+      ],
+      [
+        "100,064",
+        "2.9648",
+        "2.7149",
+        "2.5457",
+        "2.3866"
+      ],
+      [
+        "399,988",
+        "2.9516",
+        "2.6834",
+        "2.5019",
+        "2.3323"
+      ],
+      [
+        "1,599,984",
+        "2.9152",
+        "2.6113",
+        "2.4128",
+        "2.2410"
+      ],
+      [
+        "6,400,112",
+        "2.7899",
+        "2.5592",
+        "2.4062",
+        "2.2301"
+      ],
+      [
+        "24,999,072",
+        "2.8114",
+        "2.5593",
+        "2.3976",
+        "2.1945"
+      ],
+      [
+        "100,000,064",
+        "2.8123",
+        "2.5715",
+        "2.4087",
+        "2.1991"
+      ]
+    ],
+    "fits": [
+      [
+        "Model",
+        "Fit",
+        "$L_\\infty$",
+        "$A$",
+        "$\\alpha$",
+        "$B$",
+        "$\\beta$",
+        "$R^2$",
+        "Holdout RMSE"
+      ],
+      [
+        "IEEE",
+        "Final budget",
+        "2.1419",
+        "4.6818",
+        "0.2562",
+        "--",
+        "--",
+        "0.9591",
+        "0.0376"
+      ],
+      [
+        "IEEE",
+        "Joint",
+        "1.4796",
+        "1.9563",
+        "0.1853",
+        "45.3345",
+        "0.3046",
+        "0.9766",
+        "0.0733"
+      ],
+      [
+        "Shift",
+        "Final budget",
+        "2.1500",
+        "5.0489",
+        "0.2662",
+        "--",
+        "--",
+        "0.9710",
+        "0.0306"
+      ],
+      [
+        "Shift",
+        "Joint",
+        "1.5529",
+        "2.0328",
+        "0.1890",
+        "59.1996",
+        "0.3322",
+        "0.9814",
+        "0.0584"
+      ],
+      [
+        "Dense",
+        "Final budget",
+        "2.3523",
+        "7.0383",
+        "0.3342",
+        "--",
+        "--",
+        "0.8988",
+        "0.0668"
+      ],
+      [
+        "Dense",
+        "Joint",
+        "1.9398",
+        "4.0022",
+        "0.2700",
+        "1030.2533",
+        "0.5679",
+        "0.9866",
+        "0.1047"
+      ]
+    ],
+    "intervals": [
+      [
+        "Model",
+        "Fit",
+        "$L_\\infty$ interval",
+        "$\\alpha$ interval",
+        "$\\beta$ interval"
+      ],
+      [
+        "IEEE",
+        "Final budget",
+        "[2.073, 2.178]",
+        "[0.173, 0.353]",
+        "--"
+      ],
+      [
+        "IEEE",
+        "Joint",
+        "[1.134, 1.657]",
+        "[0.081, 0.294]",
+        "[0.221, 0.390]"
+      ],
+      [
+        "Shift",
+        "Final budget",
+        "[2.101, 2.178]",
+        "[0.196, 0.338]",
+        "--"
+      ],
+      [
+        "Shift",
+        "Joint",
+        "[1.267, 1.729]",
+        "[0.106, 0.282]",
+        "[0.253, 0.416]"
+      ],
+      [
+        "Dense",
+        "Final budget",
+        "[2.296, 2.383]",
+        "[0.202, 0.489]",
+        "--"
+      ],
+      [
+        "Dense",
+        "Joint",
+        "[1.731, 2.020]",
+        "[0.097, 0.484]",
+        "[0.524, 0.614]"
+      ]
+    ],
+    "sealed": [
+      [
+        "Parameters",
+        "Bytes trained",
+        "Seed",
+        "Validation",
+        "Sealed test",
+        "Difference"
+      ],
+      [
+        "25,056",
+        "262,144",
+        "7",
+        "2.7474",
+        "2.7834",
+        "0.0360"
+      ],
+      [
+        "100,064",
+        "262,144",
+        "7",
+        "2.7031",
+        "2.7850",
+        "0.0819"
+      ],
+      [
+        "399,988",
+        "262,144",
+        "7",
+        "2.6762",
+        "2.7643",
+        "0.0882"
+      ]
+    ],
+    "area": [
+      [
+        "Top",
+        "Lanes",
+        "DSP",
+        "LUT",
+        "FF",
+        "RAMB36",
+        "RAMB18",
+        "Equiv. 18K",
+        "URAM"
+      ],
+      [
+        "axi_neon_n16",
+        "16",
+        "0",
+        "26987",
+        "4234",
+        "57",
+        "32",
+        "146",
+        "0"
+      ],
+      [
+        "champion_n4",
+        "4",
+        "0",
+        "6999",
+        "4109",
+        "62",
+        "24",
+        "148",
+        "0"
+      ],
+      [
+        "champion_n16",
+        "16",
+        "0",
+        "27086",
+        "15662",
+        "206",
+        "96",
+        "508",
+        "0"
+      ],
+      [
+        "claude_lns_1c",
+        "1",
+        "0",
+        "4877",
+        "4897",
+        "34",
+        "24",
+        "92",
+        "0"
+      ]
+    ],
+    "route": [
+      [
+        "Top",
+        "MHz",
+        "WNS (ns)",
+        "WHS (ns)",
+        "Hold fails",
+        "Dynamic W",
+        "Total W"
+      ],
+      [
+        "axi_neon_n16",
+        "159.57",
+        "-2.267",
+        "+0.019",
+        "0",
+        "0.901",
+        "4.193"
+      ],
+      [
+        "champion_n4",
+        "257.60",
+        "+0.118",
+        "-0.022",
+        "9",
+        "0.757",
+        "4.046"
+      ],
+      [
+        "champion_n16",
+        "237.98",
+        "-0.202",
+        "-0.022",
+        "9",
+        "2.961",
+        "6.299"
+      ],
+      [
+        "claude_lns_1c",
+        "307.60",
+        "+0.749",
+        "+0.015",
+        "0",
+        "0.431",
+        "3.712"
+      ]
+    ],
+    "cost": [
+      [
+        "Execution and grade",
+        "Seed",
+        "NLL",
+        "Seconds",
+        "Joules",
+        "USD"
+      ],
+      [
+        "CUDA dense (timed)",
+        "7",
+        "2.3207",
+        "26.79",
+        "7,837",
+        "0.00781"
+      ],
+      [
+        "CUDA EML (timed)",
+        "59",
+        "2.1844",
+        "102.09",
+        "19,908",
+        "0.02978"
+      ],
+      [
+        "F2 atomic (model)",
+        "31",
+        "2.1870",
+        "245,568.21",
+        "21,317,402",
+        "112.55210"
+      ],
+      [
+        "F2 fused (model)",
+        "31",
+        "2.1870",
+        "4,780.81",
+        "449,750",
+        "2.19121"
+      ],
+      [
+        "ASIC fused (model)",
+        "31",
+        "2.1870",
+        "17.37",
+        "1,604",
+        "0.00217"
+      ]
+    ],
+    "inference": [
+      [
+        "Quantity",
+        "Peak magnitude",
+        "Above range"
+      ],
+      [
+        "Projection products",
+        "1,081.33",
+        "3/169"
+      ],
+      [
+        "Query-key, all",
+        "6,805.40",
+        "84/336"
+      ],
+      [
+        "Query-key, live",
+        "6,755.62",
+        "79/336"
+      ],
+      [
+        "Probability-value",
+        "9.92",
+        "0/336"
+      ],
+      [
+        "RoPE products",
+        "219.53",
+        "yes"
+      ],
+      [
+        "SwiGLU output",
+        "1,817.01",
+        "yes"
+      ],
+      [
+        "Raw attention sum",
+        "13,914.22",
+        "yes"
+      ],
+      [
+        "RMSNorm sum of squares",
+        "3,004,807.19",
+        "yes"
+      ]
+    ]
+  },
+  "pre_mapping_tops": {
+    "fused_lse_lane": "eml_fused_signed4_lane",
+    "trapfree45": "ARCH_CHAMPION_V2_TRAPFREE45",
+    "aws_f2_v2_3slr": "eml_f2_champion_axi_top",
+    "integrated_b1_b2": "eml_hbm2_b1_b2_trainer_top"
+  },
+  "implementation_witnesses": {
+    "signoff_driver": [
+      "proc; select -assert-none t:$mul"
+    ],
+    "scanner": [
+      "({2'b0, scan_ctx} << 1) + {2'b0, scan_ctx}",
+      "({4'b0, scan_ctx} << 4) - {4'b0, scan_ctx}",
+      "[scan_ctx_x3 +: 3]",
+      "[scan_ctx_x15 +: 15]"
+    ],
+    "adam_rtl": [
+      "arg<=lg<<<1",
+      "scale(g,3)",
+      "scale(square_g,5)",
+      "(lg+$signed(bias2[step_index]))>>>1",
+      "bb=32'h33800000",
+      "logm-lg-$signed({5'd0,lr_shift,24'd0})",
+      "bb=scale(w,wd_shift)"
+    ],
+    "optimizer": [
+      "k1=3, k2=5, k_wd=17, eps=2**-24",
+      "square = fexp(flog(g) << 1, g)",
+      "m = add(add(m, -scale(m, 3)), scale(g, 3))",
+      "v = add(add(v, -scale(v, 5)), scale(square, 5))",
+      "min(t, 1023)",
+      "(bits >> 13) & 0x3FF",
+      "(bits >> 1) & 0xFFF",
+      "return add(add(w, -scale(w, opt[\"k_wd\"])), -delta), m, v"
+    ]
+  }
+}

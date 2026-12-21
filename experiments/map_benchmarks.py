@@ -366,8 +366,8 @@ def bench_99_percent_filter() -> dict:
     t0 = time.perf_counter()
     total_checked = 0
     for name, rel in (("n6_xy", "laws/rules_n6_xy.json"), ("n6_xi", "laws/rules_n6_xi.json")):
-        data = json.load(open(ROOT / rel))
-        rules = data.get("rules", data) if isinstance(data, dict) else data
+        from eml import rulebook
+        rules = rulebook.live(ROOT / rel)
         tiers = Counter()
         for r in rules:
             lhs = deserialize(bytes.fromhex(r["lhs_hex"]))

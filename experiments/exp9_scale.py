@@ -43,8 +43,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from eml import decoder as D, rankers as R           # noqa: E402
+from eml import decoder as D, decoder_residual as DR, rankers as R  # noqa: E402
 from eml.corpus import AllTrees                      # noqa: E402
+from eml.funclib import WIDE_PROBES                  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 CORPUS = HERE.parent / "corpus"
@@ -65,13 +66,87 @@ def first_rows(A, classes):
     return np.asarray([first[int(c)] for c in classes])
 
 
-def candidates(model, A, RI, classes, k, max_size, chunk, sampler="best_first", temp=1.0):
+class _RustTreesAdapter:
+    """Adapter exposing ``eml_core_rs.RustForest`` with the ``AllTrees`` interface
+    so ``exp9_scale.py`` can train/evaluate on Rust-collected frontiers at sizes 10..12+."""
+
+    def __init__(self, rf):
+        self._rf = rf
+        self.vals = rf.vals
+        self.size = rf.size
+        # RustForest stores leaves at rows 0..1; map internal rows' parent indices directly
+        # (AllTrees uses -1/-2 for leaf children at row 0..1, but ranker_vectors uses H[li] directly
+        # where H[:2] = leaf embeddings, so unsigned 0/1 works directly!).
+        self.left = rf.left.astype(np.int32)
+        self.right = rf.right.astype(np.int32)
+        self.offsets = rf.offsets
+        # Each RustForest row is already deduplicated across levels -> unique class id = row index
+        n = len(rf)
+        self.cls = np.arange(n, dtype=np.int32)
+        self.class_min = rf.size.copy()
+
+    def __len__(self) -> int:
+        return len(self.size)
+
+    def tokens(self, r: int) -> list[str]:
+        return self._rf.tokens(int(r))
+
+    def rows_of_size(self, n: int) -> slice:
+        return slice(self.offsets[n], self.offsets[n + 1])
+
+
+class _RustRowIndex:
+    """O(length) token-sequence -> row lookup for deduplicated/capped ``_RustTreesAdapter``."""
+
+    def __init__(self, A: _RustTreesAdapter):
+        self.pair_to_row: dict[tuple[int, int], int] = {}
+        for r in range(2, len(A)):
+            self.pair_to_row[(int(A.left[r]), int(A.right[r]))] = r
+
+    def row(self, toks) -> int:
+        stack: list[int] = []
+        for t in reversed(toks):
+            if t == D.ONE_:
+                stack.append(0)
+            elif t == D.X_:
+                stack.append(1)
+            else:
+                ra, rb = stack.pop(), stack.pop()
+                r = self.pair_to_row.get((ra, rb), -1)
+                if r < 0:
+                    return -1
+                stack.append(r)
+        return stack[0] if len(stack) == 1 else -1
+
+
+def _load_tree_corpus(n_max: int, rust_cap: int, threads: int):
+    if rust_cap > 0:
+        sys.path.insert(0, str(HERE.parent / "eml-core-rs"))
+        import eml_core_rs as rs
+        rf = rs.RustForest.build(n_max, WIDE_PROBES, max_per_level=rust_cap, threads=threads)
+        adapter = _RustTreesAdapter(rf)
+        return adapter, _RustRowIndex(adapter)
+    A = AllTrees.build(n_max)
+    return A, D.RowIndex(A)
+
+
+def candidates(model, A, RI, classes, k, max_size, chunk, sampler="best_first", temp=1.0,
+               ranker=None, guide_alpha: float = 0.0):
     """Per target: (rows of its first k decoder trees, decoder logp, hit mask)."""
-    feats = R.target_features(A.vals[first_rows(A, classes)])
+    f_rows = first_rows(A, classes)
+    raw_vals = A.vals[f_rows]
+    feats = R.target_features(raw_vals)
+    is_resid = isinstance(model, DR.ResidualTreeDecoder)
     out = []
     for lo in range(0, len(classes), chunk):
         f_ch = feats[lo:lo + chunk]
-        if sampler == "sample":
+        if is_resid:
+            gen = DR.generate_residual_many(
+                model, raw_vals[lo:lo + chunk], max_size, k, chunk=chunk,
+                ranker=ranker if guide_alpha != 0.0 else None,
+                ranker_alpha=guide_alpha,
+            )
+        elif sampler == "sample":
             gen = D.sample_many(model, f_ch, max_size, k, temp=temp)
         elif sampler == "hybrid":
             k_bf = k // 2
@@ -177,7 +252,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="local")
     ap.add_argument("--device", default="auto")
-    ap.add_argument("--arch", default="gru", choices=("gru", "transformer"))
+    ap.add_argument("--arch", default="gru", choices=("gru", "transformer", "residual"))
     ap.add_argument("--d", type=int, default=128)
     ap.add_argument("--layers", type=int, default=2)
     ap.add_argument("--heads", type=int, default=8)
@@ -202,6 +277,10 @@ def main():
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--sampler", default="best_first", choices=("best_first", "sample", "hybrid"))
     ap.add_argument("--temp", type=float, default=1.0)
+    ap.add_argument("--guide-alpha", type=float, default=0.0,
+                    help="Optional live TreeEncoder partial-tree guidance weight during ResidualTreeDecoder search")
+    ap.add_argument("--rust-forest-cap", type=int, default=0,
+                    help="If >0, collect multi-probe tree frontiers via Rust eml-core-rs (enables sizes 10..12+)")
     ap.add_argument("--ranker-negatives", type=int, default=0)
     ap.add_argument("--stage-cpu", action="store_true",
                     help="Keep packed training tensors on CPU and copy batches to GPU per step")
@@ -213,8 +292,7 @@ def main():
     t0 = time.time()
     log(f"device {dev}; {vars(args)}")
 
-    A = AllTrees.build(args.n_max)
-    RI = D.RowIndex(A)
+    A, RI = _load_tree_corpus(args.n_max, args.rust_forest_cap, args.threads)
     rng = np.random.default_rng(9)
     low = rng.permutation(np.nonzero(A.class_min <= args.train_max)[0])
     val = np.sort(low[:args.val])
@@ -236,8 +314,16 @@ def main():
     floor = float(np.log(kcount[A.cls[tr_rows]]).sum() / tr_len.sum())
     log(f"train: {len(tr_rows):,} minimal trees; held-out: {len(va_rows):,}; loss floor {floor:.4f} nats/token")
 
+    is_resid = args.arch == "residual"
+
     def packed(rows):
-        inp, tgt = D.pack([D.encode(A.tokens(r)) for r in rows], width=2 * args.n_max + 1)
+        seqs = [D.encode(A.tokens(r)) for r in rows]
+        if is_resid:
+            tensors = DR.pack_residual_dataset(seqs, A.vals[rows], width=2 * args.n_max + 1)
+            if args.stage_cpu or (dev.type == "cuda" and len(rows) > 1_000_000):
+                return tensors
+            return tuple(t.to(dev) for t in tensors)
+        inp, tgt = D.pack(seqs, width=2 * args.n_max + 1)
         f = torch.as_tensor(R.target_features(A.vals[rows]))
         if args.stage_cpu or (dev.type == "cuda" and len(rows) > 5_000_000):
             return (f, inp, tgt)
@@ -246,14 +332,23 @@ def main():
     TR, VA = packed(tr_rows), packed(va_rows)
     log(f"packed in {time.time() - t1:.0f} s")
 
-    model = D.make_model(args.arch, args.d, args.layers, args.heads).to(dev)
+    if is_resid:
+        model = DR.ResidualTreeDecoder(d=args.d, layers=args.layers, heads=args.heads,
+                                       max_len=max(64, 2 * args.n_max + 4)).to(dev)
+    else:
+        model = D.make_model(args.arch, args.d, args.layers, args.heads,
+                             max_len=max(64, 2 * args.n_max + 4)).to(dev)
     nparam = sum(p.numel() for p in model.parameters())
     out = {"args": vars(args), "device": str(dev), "params": nparam, "train_trees": len(tr_rows),
            "heldout_trees": len(va_rows), "loss_floor": floor, "rounds": []}
     log(f"decoder: {args.arch} d={args.d} layers={args.layers}, {nparam:,} params")
     t1 = time.time()
-    hist = D.train(model, TR, None, args.steps, batch=args.batch, lr=args.lr, heldout=VA, log_every=args.log_every,
-                   keep_best=True, log=log)
+    if is_resid:
+        hist = DR.train_residual(model, TR, args.steps, batch=args.batch, lr=args.lr,
+                                 heldout=VA, log_every=args.log_every, keep_best=True, log=log)
+    else:
+        hist = D.train(model, TR, None, args.steps, batch=args.batch, lr=args.lr, heldout=VA,
+                       log_every=args.log_every, keep_best=True, log=log)
     out["train_seconds"] = round(time.time() - t1, 1)
     log(f"  trained in {out['train_seconds']} s")
 
@@ -282,7 +377,7 @@ def main():
         row = {"round": rnd, "loss_history": hist, "self_found_trees": len(found_rows)}
         t1 = time.time()
         vf, vc = candidates(model, A, RI, val, args.budget, args.n_max, args.chunk,
-                           sampler=args.sampler, temp=args.temp)
+                           sampler=args.sampler, temp=args.temp, ranker=ranker, guide_alpha=args.guide_alpha)
         vres = score_all(ranker, H, A, vc, vf, args.budget, ALPHAS, dev)
         best_a = min(ALPHAS, key=lambda a: (np.median(vres[f"rerank_{a}"]), np.mean(vres[f"rerank_{a}"])))
         row["alpha"] = best_a
@@ -292,7 +387,7 @@ def main():
             log(line(m, row["val"][m], args.budget))
         t1 = time.time()
         tf, tc = candidates(model, A, RI, test, args.budget, args.n_max, args.chunk,
-                           sampler=args.sampler, temp=args.temp)
+                           sampler=args.sampler, temp=args.temp, ranker=ranker, guide_alpha=args.guide_alpha)
         tres = score_all(ranker, H, A, tc, tf, args.budget, (best_a, 0.0), dev)
         tres["ranker_all"] = ranker_all(ranker, H, A, test, tf, args.budget, dev)
         row["test"] = {m: summ(r, args.budget) for m, r in tres.items()}
@@ -311,7 +406,7 @@ def main():
         # self-improvement on pool targets: verify in reranked order
         t1 = time.time()
         pf, pc = candidates(model, A, RI, pool, args.pool_budget, args.n_max, args.chunk,
-                           sampler=args.sampler, temp=args.temp)
+                           sampler=args.sampler, temp=args.temp, ranker=ranker, guide_alpha=args.guide_alpha)
         have = set(int(A.cls[r]) for r in found_rows)
         new = 0
         for f, (rows, lp, hit) in zip(pf, pc):
@@ -332,8 +427,12 @@ def main():
             # self-found trees are upweighted to about a quarter of each batch
             rep = max(1, len(tr_rows) // (3 * len(found_rows)))
             mix = tuple(torch.cat([a] + [b] * rep) for a, b in zip(TR, FR))
-        hist = D.train(model, mix, None, args.round_steps, batch=args.batch, lr=args.lr / 2, seed=rnd + 1,
-                       heldout=VA, log_every=args.log_every, keep_best=True, log=log)
+        if is_resid:
+            hist = DR.train_residual(model, mix, args.round_steps, batch=args.batch, lr=args.lr / 2,
+                                     seed=rnd + 1, heldout=VA, log_every=args.log_every, keep_best=True, log=log)
+        else:
+            hist = D.train(model, mix, None, args.round_steps, batch=args.batch, lr=args.lr / 2, seed=rnd + 1,
+                           heldout=VA, log_every=args.log_every, keep_best=True, log=log)
     out["seconds"] = round(time.time() - t0, 1)
     (HERE / f"exp9_scale_{args.tag}_summary.json").write_text(json.dumps(out, indent=1))
     log(f"wrote experiments/exp9_scale_{args.tag}_summary.json ({out['seconds']} s)")

@@ -95,6 +95,7 @@ class ScalingPodSpec:
     job_rc: Optional[int] = None
     error: str = ""
     artifacts_downloaded: bool = False
+    custom_remote_cmd: str = ""
 
     @property
     def planned_cost_usd(self) -> float:
@@ -110,6 +111,15 @@ class ScalingPodSpec:
         return self.elapsed_hours(now) * self.hourly_rate_usd
 
     def remote_command(self, device: str = "cuda", out_root: str = "/tmp/b3_out") -> str:
+        role_dir = f"{out_root}/{self.role}"
+        if self.custom_remote_cmd:
+            return (
+                "export PATH=/usr/local/cuda/bin:$PATH PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True && "
+                f"rm -rf {shlex.quote(role_dir)} && mkdir -p {shlex.quote(role_dir)} && "
+                "((python3 -c 'import scipy, datasets' 2>/dev/null && command -v ninja >/dev/null 2>&1) || pip install -q scipy datasets ninja) && "
+                "cd /workspace/ExperimentEML && "
+                f"{self.custom_remote_cmd.format(role_dir=shlex.quote(role_dir), device=shlex.quote(device))}"
+            )
         rungs_str = " ".join(str(r) for r in self.rungs)
         seeds_str = " ".join(str(s) for s in self.seeds)
         budgets_str = " ".join(str(b) for b in self.budgets)
@@ -276,6 +286,100 @@ def campaign2_logmup_scaling_plan() -> List[ScalingPodSpec]:
     ]
 
 
+def campaign3_100m_tokens_assistant_plan() -> List[ScalingPodSpec]:
+    """Campaign-III 4-GPU parallel plan: 100M params on 100.7M tokens + per-rung LR-swept dense control + Assistant SFT."""
+    fast_chain = ("NVIDIA GeForce RTX 4090", "NVIDIA L40S", "NVIDIA A100 80GB PCIe", "NVIDIA RTX A6000")
+    c3_budgets = (1_048_576, 4_194_304, 16_777_216, 50_331_648, 100_663_296)
+    b_str = " ".join(str(b) for b in c3_budgets)
+    b_25m_str = "1048576 4194304 16777216 50331648"
+    return [
+        ScalingPodSpec(
+            role="c3-100m-shiftadamw-assistant",
+            scales=("100m",),
+            rungs=(6,),
+            seeds=(31,),
+            budgets=c3_budgets,
+            architectures=("LogMuP_PureEML_LM_ShiftAdamW",),
+            batch=32,
+            gpu_type="NVIDIA GeForce RTX 4090",
+            hourly_rate_usd=0.89,
+            planned_minutes=120.0,
+            ephemeral=True,
+            fallback_gpus=("NVIDIA GeForce RTX 4090", "NVIDIA L40S", "NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB"),
+            custom_remote_cmd=(
+                "python3 -m experiments.eml_lm_scaling.assistant_and_100m_campaign "
+                "--mode full-100m --device {device} --output-dir {role_dir} "
+                "--rung 6 --seed 31 --architecture LogMuP_PureEML_LM_ShiftAdamW "
+                f"--budgets {b_str} --batch 32 --run-assistant-sft --sft-steps 2400"
+            ),
+        ),
+        ScalingPodSpec(
+            role="c3-100m-logmup-ieee",
+            scales=("100m",),
+            rungs=(6,),
+            seeds=(31,),
+            budgets=c3_budgets,
+            architectures=("LogMuP_PureEML_LM",),
+            batch=32,
+            gpu_type="NVIDIA GeForce RTX 4090",
+            hourly_rate_usd=0.89,
+            planned_minutes=100.0,
+            ephemeral=True,
+            fallback_gpus=("NVIDIA GeForce RTX 4090", "NVIDIA L40S", "NVIDIA A100 80GB PCIe", "NVIDIA A100-SXM4-80GB"),
+            custom_remote_cmd=(
+                "python3 -m experiments.eml_lm_scaling.assistant_and_100m_campaign "
+                "--mode full-100m --device {device} --output-dir {role_dir} "
+                "--rung 6 --seed 31 --architecture LogMuP_PureEML_LM "
+                f"--budgets {b_str} --batch 32"
+            ),
+        ),
+        ScalingPodSpec(
+            role="c3-100m-tuned-dense-control",
+            scales=("100m",),
+            rungs=(6,),
+            seeds=(31,),
+            budgets=c3_budgets,
+            architectures=("StandardTransformerLM",),
+            batch=64,
+            gpu_type="NVIDIA GeForce RTX 4090",
+            hourly_rate_usd=0.89,
+            planned_minutes=110.0,
+            ephemeral=True,
+            fallback_gpus=fast_chain,
+            custom_remote_cmd=(
+                "python3 -m experiments.eml_lm_scaling.assistant_and_100m_campaign "
+                "--mode full-100m --device {device} --output-dir {role_dir} "
+                "--rung 6 --seed 31 --architecture StandardTransformerLM "
+                f"--budgets {b_str} --batch 64 --run-lr-sweep --calibration-tokens 2097152"
+            ),
+        ),
+        ScalingPodSpec(
+            role="c3-25m-crossover-bridge",
+            scales=("25m",),
+            rungs=(5,),
+            seeds=(31,),
+            budgets=(1_048_576, 4_194_304, 16_777_216, 50_331_648),
+            architectures=("LogMuP_PureEML_LM_ShiftAdamW", "StandardTransformerLM"),
+            batch=64,
+            gpu_type="NVIDIA GeForce RTX 4090",
+            hourly_rate_usd=0.89,
+            planned_minutes=100.0,
+            ephemeral=True,
+            fallback_gpus=fast_chain,
+            custom_remote_cmd=(
+                "python3 -m experiments.eml_lm_scaling.assistant_and_100m_campaign "
+                "--mode full-100m --device {device} --output-dir {role_dir} "
+                "--rung 5 --seed 31 --architecture StandardTransformerLM "
+                f"--budgets {b_25m_str} --batch 64 --run-lr-sweep --calibration-tokens 2097152 && "
+                "python3 -m experiments.eml_lm_scaling.assistant_and_100m_campaign "
+                "--mode full-100m --device {device} --output-dir {role_dir} "
+                "--rung 5 --seed 31 --architecture LogMuP_PureEML_LM_ShiftAdamW "
+                f"--budgets {b_25m_str} --batch 64"
+            ),
+        ),
+    ]
+
+
 def resolve_ssh_keys(ssh_key_arg: Optional[str]) -> Tuple[str, str]:
     priv = Path(ssh_key_arg).expanduser() if ssh_key_arg else DEFAULT_SSH_KEY
     pub = Path(str(priv) + ".pub")
@@ -405,7 +509,21 @@ def boot_and_wait_ssh(
 ) -> bool:
     """Start persistent pod (or provision ephemeral pod with PUBLIC_KEY) and verify SSH READY."""
     started = False
-    if not p.ephemeral and p.pod_id:
+    if p.ephemeral and p.pod_id:
+        try:
+            info = rpm_mod.get_pod(p.pod_id, api_key)
+            if info.get("status") == "RUNNING":
+                p.started_at = time.monotonic()
+                if isinstance(info.get("cost"), (int, float)) and info["cost"] > 0:
+                    p.hourly_rate_usd = float(info["cost"])
+                started = True
+            else:
+                print(f"[{p.role}] Reusable ephemeral pod {p.pod_id} not RUNNING ({info.get('status')}); provisioning fresh.", flush=True)
+                p.pod_id = None
+        except Exception as exc:
+            print(f"[{p.role}] Reusable ephemeral pod {p.pod_id} check failed ({exc}); provisioning fresh.", flush=True)
+            p.pod_id = None
+    elif not p.ephemeral and p.pod_id:
         try:
             rpm_mod.start_pod(p.pod_id, api_key)
             p.started_at = time.monotonic()
@@ -643,7 +761,7 @@ def run_execute(
                 p.job_rc = res.returncode
                 dest = results_dir / p.role
                 dest.mkdir(parents=True, exist_ok=True)
-                runner(build_tar_download_shell_cmd(p.ssh_info, dest, priv_key, remote_dir=f"/tmp/b3_out/{p.role}"), shell=True, check=True, timeout=300)
+                runner(build_tar_download_shell_cmd(p.ssh_info, dest, priv_key, remote_dir=f"/tmp/b3_out/{p.role}"), shell=True, check=True, timeout=900)
                 p.artifacts_downloaded = True
             except Exception as exc:
                 p.error = repr(exc)
@@ -720,23 +838,38 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--ssh-key", default=None, help="SSH private key path (default: ~/.ssh/id_ed25519_runpod)")
     ap.add_argument("--roles", default="", help="Optional comma-separated subset of roles to run")
     ap.add_argument("--campaign2-logmup", action="store_true", help="Run Campaign-II LogMuP 25K..100M Chinchilla sweep")
+    ap.add_argument(
+        "--campaign3-100m-assistant",
+        action="store_true",
+        help="Run Campaign-III 100M-param / 100.7M-token + per-rung dense LR sweep + Assistant SFT",
+    )
     ap.add_argument("--results-dir", type=Path, default=None, help="Optional results directory override")
+    ap.add_argument("--reuse-pod-id", default="", help="Optional running ephemeral pod ID to adopt for single-role execution")
     args = ap.parse_args(argv)
 
     if args.max_usd > 10.00:
         raise SystemExit("Refusing --max-usd > 10.00 to protect campaign budget.")
 
-    pods = campaign2_logmup_scaling_plan() if args.campaign2_logmup else default_b3_scaling_plan()
-    res_dir = args.results_dir or (
-        REPO_ROOT / "experiments" / "eml_lm_scaling" / "results_campaign2_logmup"
-        if args.campaign2_logmup
-        else RESULTS_DIR
-    )
+    if args.campaign3_100m_assistant:
+        pods = campaign3_100m_tokens_assistant_plan()
+        default_res_dir = REPO_ROOT / "experiments" / "eml_lm_scaling" / "results_campaign3_100m_assistant"
+    elif args.campaign2_logmup:
+        pods = campaign2_logmup_scaling_plan()
+        default_res_dir = REPO_ROOT / "experiments" / "eml_lm_scaling" / "results_campaign2_logmup"
+    else:
+        pods = default_b3_scaling_plan()
+        default_res_dir = RESULTS_DIR
+    res_dir = args.results_dir or default_res_dir
     if args.roles.strip():
         wanted = {r.strip() for r in args.roles.split(",") if r.strip()}
         pods = [p for p in pods if p.role in wanted]
         if not pods:
             raise SystemExit(f"No matching roles in {wanted}")
+    if args.reuse_pod_id.strip():
+        if len(pods) != 1:
+            raise SystemExit("--reuse-pod-id requires selecting exactly 1 role via --roles")
+        pods[0].pod_id = args.reuse_pod_id.strip()
+        pods[0].ephemeral = True
 
     if args.execute and not args.dry_run:
         res = run_execute(pods, args.max_usd, args.ssh_key, results_dir=res_dir)

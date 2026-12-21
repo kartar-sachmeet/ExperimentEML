@@ -1,0 +1,147 @@
+{
+  "model": "LogMuP_PureEML_LM_ShiftAdamW",
+  "shape": {
+    "width": 96,
+    "hidden": 412,
+    "layers": 3,
+    "heads": 4
+  },
+  "seed": 7,
+  "trained": false,
+  "parameters": 399988,
+  "model_bytes": 1599952,
+  "dtype": "float32",
+  "torch_version": "2.15.0+cpu",
+  "threads": 2,
+  "device": "cpu",
+  "warmups": 1,
+  "repeats": 4,
+  "order": "alternating full/cached",
+  "summary": "median wall times including prefill and allocation, incremental excludes first byte",
+  "cases": [
+    {
+      "context_window": 128,
+      "prefix_bytes": 96,
+      "generated_bytes": 32,
+      "greedy_bytes_equal": true,
+      "max_abs_logit_error": 5.289912223815918e-07,
+      "mean_abs_logit_error": 5.8315215767379414e-08,
+      "rebuilds": 0,
+      "kv_reserved_bytes": 294912,
+      "cache_reserved_bytes": 296448,
+      "kv_used_bytes": 292608,
+      "timing": {
+        "full": {
+          "first_byte_ms": 68.3373535,
+          "incremental_ms": 2938.0777335000002,
+          "total_ms": 2991.982535,
+          "total_ms_samples": [
+            2916.742521,
+            7157.135082,
+            3067.222549,
+            2243.239492
+          ],
+          "bytes_per_second": 10.695249596435227,
+          "incremental_bytes_per_second": 10.551116346084925
+        },
+        "cached": {
+          "first_byte_ms": 89.03680299999999,
+          "incremental_ms": 1503.133261,
+          "total_ms": 1597.4097145,
+          "total_ms_samples": [
+            1154.182366,
+            1945.552864,
+            1718.807658,
+            1476.011771
+          ],
+          "bytes_per_second": 20.03243107233526,
+          "incremental_bytes_per_second": 20.623587278866022
+        }
+      },
+      "speedup": 1.8730213719380757
+    },
+    {
+      "context_window": 512,
+      "prefix_bytes": 480,
+      "generated_bytes": 32,
+      "greedy_bytes_equal": true,
+      "max_abs_logit_error": 3.8743019104003906e-07,
+      "mean_abs_logit_error": 5.5825825739930224e-08,
+      "rebuilds": 0,
+      "kv_reserved_bytes": 1179648,
+      "cache_reserved_bytes": 1185792,
+      "kv_used_bytes": 1177344,
+      "timing": {
+        "full": {
+          "first_byte_ms": 168.125516,
+          "incremental_ms": 7510.676466000001,
+          "total_ms": 7678.801982,
+          "total_ms_samples": [
+            7392.144924,
+            20662.401131,
+            6938.746832,
+            7965.45904
+          ],
+          "bytes_per_second": 4.167316734434838,
+          "incremental_bytes_per_second": 4.127457778315117
+        },
+        "cached": {
+          "first_byte_ms": 165.710828,
+          "incremental_ms": 819.7825815,
+          "total_ms": 1010.16527,
+          "total_ms_samples": [
+            1050.068456,
+            4576.713718,
+            822.191731,
+            970.262084
+          ],
+          "bytes_per_second": 31.6779847321419,
+          "incremental_bytes_per_second": 37.81490446317808
+        }
+      },
+      "speedup": 7.60153037334178
+    },
+    {
+      "context_window": 128,
+      "prefix_bytes": 128,
+      "generated_bytes": 8,
+      "greedy_bytes_equal": true,
+      "max_abs_logit_error": 1.7881393432617188e-07,
+      "mean_abs_logit_error": 2.3878499177953927e-08,
+      "rebuilds": 7,
+      "kv_reserved_bytes": 294912,
+      "cache_reserved_bytes": 296448,
+      "kv_used_bytes": 294912,
+      "timing": {
+        "full": {
+          "first_byte_ms": 47.701021999999995,
+          "incremental_ms": 347.36441349999996,
+          "total_ms": 390.4281615,
+          "total_ms_samples": [
+            379.694761,
+            383.780867,
+            556.319092,
+            397.075456
+          ],
+          "bytes_per_second": 20.490325209289495,
+          "incremental_bytes_per_second": 20.15174764009037
+        },
+        "cached": {
+          "first_byte_ms": 51.759153999999995,
+          "incremental_ms": 340.05474649999996,
+          "total_ms": 391.81390050000005,
+          "total_ms_samples": [
+            544.714292,
+            396.36756,
+            365.265003,
+            387.260241
+          ],
+          "bytes_per_second": 20.417856512469495,
+          "incremental_bytes_per_second": 20.584920728345136
+        }
+      },
+      "speedup": 0.9964632724917832
+    }
+  ],
+  "process_peak_rss_bytes": 331640832
+}

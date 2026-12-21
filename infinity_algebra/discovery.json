@@ -1,0 +1,631 @@
+{
+  "rows": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "x",
+      "log(t)"
+    ],
+    [
+      "y",
+      "exp(t + 2)"
+    ],
+    [
+      "z",
+      "t"
+    ],
+    [
+      "eml(1, 1)",
+      "E"
+    ],
+    [
+      "eml(1, x)",
+      "E - log(log(t))"
+    ],
+    [
+      "eml(1, y)",
+      "-t - 2 + E"
+    ],
+    [
+      "eml(1, z)",
+      "E - log(t)"
+    ],
+    [
+      "eml(x, 1)",
+      "t"
+    ],
+    [
+      "eml(x, x)",
+      "t - log(log(t))"
+    ],
+    [
+      "eml(x, y)",
+      "-2"
+    ],
+    [
+      "eml(x, z)",
+      "t - log(t)"
+    ],
+    [
+      "eml(y, 1)",
+      "exp(exp(t + 2))"
+    ],
+    [
+      "eml(y, x)",
+      "exp(exp(t + 2)) - log(log(t))"
+    ],
+    [
+      "eml(y, y)",
+      "-t + exp(exp(t + 2)) - 2"
+    ],
+    [
+      "eml(y, z)",
+      "exp(exp(t + 2)) - log(t)"
+    ],
+    [
+      "eml(z, 1)",
+      "exp(t)"
+    ],
+    [
+      "eml(z, x)",
+      "exp(t) - log(log(t))"
+    ],
+    [
+      "eml(z, y)",
+      "-t + exp(t) - 2"
+    ],
+    [
+      "eml(z, z)",
+      "exp(t) - log(t)"
+    ],
+    [
+      "eml(1, eml(1, 1))",
+      "-1 + E"
+    ],
+    [
+      "eml(1, eml(1, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(1, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(1, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(x, 1))",
+      "E - log(t)"
+    ],
+    [
+      "eml(1, eml(x, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(x, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(x, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(y, 1))",
+      "E - exp(t + 2)"
+    ],
+    [
+      "eml(1, eml(y, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(y, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(y, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(z, 1))",
+      "E - t"
+    ],
+    [
+      "eml(1, eml(z, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(z, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(1, eml(z, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(1, 1))",
+      "t - 1"
+    ],
+    [
+      "eml(x, eml(1, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(1, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(1, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(x, 1))",
+      "t - log(t)"
+    ],
+    [
+      "eml(x, eml(x, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(x, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(x, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(y, 1))",
+      "t - exp(t + 2)"
+    ],
+    [
+      "eml(x, eml(y, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(y, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(y, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(z, 1))",
+      "0"
+    ],
+    [
+      "eml(x, eml(z, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(z, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(x, eml(z, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(1, 1))",
+      "exp(exp(t + 2)) - 1"
+    ],
+    [
+      "eml(y, eml(1, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(1, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(1, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(x, 1))",
+      "exp(exp(t + 2)) - log(t)"
+    ],
+    [
+      "eml(y, eml(x, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(x, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(x, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(y, 1))",
+      "-exp(t + 2) + exp(exp(t + 2))"
+    ],
+    [
+      "eml(y, eml(y, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(y, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(y, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(z, 1))",
+      "-t + exp(exp(t + 2))"
+    ],
+    [
+      "eml(y, eml(z, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(z, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(y, eml(z, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(1, 1))",
+      "exp(t) - 1"
+    ],
+    [
+      "eml(z, eml(1, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(1, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(1, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(x, 1))",
+      "exp(t) - log(t)"
+    ],
+    [
+      "eml(z, eml(x, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(x, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(x, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(y, 1))",
+      "exp(t) - exp(t + 2)"
+    ],
+    [
+      "eml(z, eml(y, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(y, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(y, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(z, 1))",
+      "-t + exp(t)"
+    ],
+    [
+      "eml(z, eml(z, x))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(z, y))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(z, eml(z, z))",
+      "State.UNKNOWN"
+    ],
+    [
+      "eml(eml(1, 1), 1)",
+      "exp(E)"
+    ],
+    [
+      "eml(eml(1, 1), x)",
+      "-log(log(t)) + exp(E)"
+    ],
+    [
+      "eml(eml(1, 1), y)",
+      "-t - 2 + exp(E)"
+    ],
+    [
+      "eml(eml(1, 1), z)",
+      "-log(t) + exp(E)"
+    ],
+    [
+      "eml(eml(1, x), 1)",
+      "exp(E)/log(t)"
+    ],
+    [
+      "eml(eml(1, x), x)",
+      "-log(log(t)) + exp(E)/log(t)"
+    ],
+    [
+      "eml(eml(1, x), y)",
+      "-t - 2 + exp(E)/log(t)"
+    ],
+    [
+      "eml(eml(1, x), z)",
+      "-log(t) + exp(E)/log(t)"
+    ],
+    [
+      "eml(eml(1, y), 1)",
+      "exp(-t - 2 + E)"
+    ],
+    [
+      "eml(eml(1, y), x)",
+      "exp(-t - 2 + E) - log(log(t))"
+    ],
+    [
+      "eml(eml(1, y), y)",
+      "-t + exp(-t - 2 + E) - 2"
+    ],
+    [
+      "eml(eml(1, y), z)",
+      "exp(-t - 2 + E) - log(t)"
+    ],
+    [
+      "eml(eml(1, z), 1)",
+      "exp(E)/t"
+    ],
+    [
+      "eml(eml(1, z), x)",
+      "-log(log(t)) + exp(E)/t"
+    ],
+    [
+      "eml(eml(1, z), y)",
+      "-t - 2 + exp(E)/t"
+    ],
+    [
+      "eml(eml(1, z), z)",
+      "-log(t) + exp(E)/t"
+    ],
+    [
+      "eml(eml(x, 1), 1)",
+      "exp(t)"
+    ],
+    [
+      "eml(eml(x, 1), x)",
+      "exp(t) - log(log(t))"
+    ],
+    [
+      "eml(eml(x, 1), y)",
+      "-t + exp(t) - 2"
+    ],
+    [
+      "eml(eml(x, 1), z)",
+      "exp(t) - log(t)"
+    ],
+    [
+      "eml(eml(x, x), 1)",
+      "exp(t)/log(t)"
+    ],
+    [
+      "eml(eml(x, x), x)",
+      "exp(t)/log(t) - log(log(t))"
+    ],
+    [
+      "eml(eml(x, x), y)",
+      "-t + exp(t)/log(t) - 2"
+    ],
+    [
+      "eml(eml(x, x), z)",
+      "exp(t)/log(t) - log(t)"
+    ],
+    [
+      "eml(eml(x, y), 1)",
+      "exp(-2)"
+    ],
+    [
+      "eml(eml(x, y), x)",
+      "-log(log(t)) + exp(-2)"
+    ],
+    [
+      "eml(eml(x, y), y)",
+      "-t - 2 + exp(-2)"
+    ],
+    [
+      "eml(eml(x, y), z)",
+      "-log(t) + exp(-2)"
+    ],
+    [
+      "eml(eml(x, z), 1)",
+      "exp(t)/t"
+    ],
+    [
+      "eml(eml(x, z), x)",
+      "-log(log(t)) + exp(t)/t"
+    ],
+    [
+      "eml(eml(x, z), y)",
+      "-t - 2 + exp(t)/t"
+    ],
+    [
+      "eml(eml(x, z), z)",
+      "-log(t) + exp(t)/t"
+    ],
+    [
+      "eml(eml(y, 1), 1)",
+      "exp(exp(exp(t + 2)))"
+    ],
+    [
+      "eml(eml(y, 1), x)",
+      "exp(exp(exp(t + 2))) - log(log(t))"
+    ],
+    [
+      "eml(eml(y, 1), y)",
+      "-t + exp(exp(exp(t + 2))) - 2"
+    ],
+    [
+      "eml(eml(y, 1), z)",
+      "exp(exp(exp(t + 2))) - log(t)"
+    ],
+    [
+      "eml(eml(y, x), 1)",
+      "exp(exp(exp(t + 2)))/log(t)"
+    ],
+    [
+      "eml(eml(y, x), x)",
+      "exp(exp(exp(t + 2)))/log(t) - log(log(t))"
+    ],
+    [
+      "eml(eml(y, x), y)",
+      "-t + exp(exp(exp(t + 2)))/log(t) - 2"
+    ],
+    [
+      "eml(eml(y, x), z)",
+      "exp(exp(exp(t + 2)))/log(t) - log(t)"
+    ],
+    [
+      "eml(eml(y, y), 1)",
+      "exp(-t + exp(exp(t + 2)) - 2)"
+    ],
+    [
+      "eml(eml(y, y), x)",
+      "exp(-t + exp(exp(t + 2)) - 2) - log(log(t))"
+    ],
+    [
+      "eml(eml(y, y), y)",
+      "-t + exp(-t + exp(exp(t + 2)) - 2) - 2"
+    ],
+    [
+      "eml(eml(y, y), z)",
+      "exp(-t + exp(exp(t + 2)) - 2) - log(t)"
+    ],
+    [
+      "eml(eml(y, z), 1)",
+      "exp(exp(exp(t + 2)))/t"
+    ],
+    [
+      "eml(eml(y, z), x)",
+      "-log(log(t)) + exp(exp(exp(t + 2)))/t"
+    ],
+    [
+      "eml(eml(y, z), y)",
+      "-t - 2 + exp(exp(exp(t + 2)))/t"
+    ],
+    [
+      "eml(eml(y, z), z)",
+      "-log(t) + exp(exp(exp(t + 2)))/t"
+    ],
+    [
+      "eml(eml(z, 1), 1)",
+      "exp(exp(t))"
+    ],
+    [
+      "eml(eml(z, 1), x)",
+      "exp(exp(t)) - log(log(t))"
+    ],
+    [
+      "eml(eml(z, 1), y)",
+      "-t + exp(exp(t)) - 2"
+    ],
+    [
+      "eml(eml(z, 1), z)",
+      "exp(exp(t)) - log(t)"
+    ],
+    [
+      "eml(eml(z, x), 1)",
+      "exp(exp(t))/log(t)"
+    ],
+    [
+      "eml(eml(z, x), x)",
+      "exp(exp(t))/log(t) - log(log(t))"
+    ],
+    [
+      "eml(eml(z, x), y)",
+      "-t + exp(exp(t))/log(t) - 2"
+    ],
+    [
+      "eml(eml(z, x), z)",
+      "exp(exp(t))/log(t) - log(t)"
+    ],
+    [
+      "eml(eml(z, y), 1)",
+      "exp(-t + exp(t) - 2)"
+    ],
+    [
+      "eml(eml(z, y), x)",
+      "exp(-t + exp(t) - 2) - log(log(t))"
+    ],
+    [
+      "eml(eml(z, y), y)",
+      "-t + exp(-t + exp(t) - 2) - 2"
+    ],
+    [
+      "eml(eml(z, y), z)",
+      "exp(-t + exp(t) - 2) - log(t)"
+    ],
+    [
+      "eml(eml(z, z), 1)",
+      "exp(exp(t))/t"
+    ],
+    [
+      "eml(eml(z, z), x)",
+      "-log(log(t)) + exp(exp(t))/t"
+    ],
+    [
+      "eml(eml(z, z), y)",
+      "-t - 2 + exp(exp(t))/t"
+    ],
+    [
+      "eml(eml(z, z), z)",
+      "-log(t) + exp(exp(t))/t"
+    ]
+  ],
+  "collisions": {
+    "t": [
+      "z",
+      "eml(x, 1)"
+    ],
+    "E - log(t)": [
+      "eml(1, z)",
+      "eml(1, eml(x, 1))"
+    ],
+    "t - log(t)": [
+      "eml(x, z)",
+      "eml(x, eml(x, 1))"
+    ],
+    "exp(exp(t + 2)) - log(t)": [
+      "eml(y, z)",
+      "eml(y, eml(x, 1))"
+    ],
+    "exp(t)": [
+      "eml(z, 1)",
+      "eml(eml(x, 1), 1)"
+    ],
+    "exp(t) - log(log(t))": [
+      "eml(z, x)",
+      "eml(eml(x, 1), x)"
+    ],
+    "-t + exp(t) - 2": [
+      "eml(z, y)",
+      "eml(eml(x, 1), y)"
+    ],
+    "exp(t) - log(t)": [
+      "eml(z, z)",
+      "eml(z, eml(x, 1))",
+      "eml(eml(x, 1), z)"
+    ]
+  }
+}

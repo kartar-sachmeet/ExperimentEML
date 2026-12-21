@@ -27,6 +27,7 @@ P="python experiments/exp9_scale.py --val 300 --test 500 --budget 10000 --ranker
 $P --tag g_gru128 --arch gru --d 128 --layers 2 --steps 20000 --lr 1e-3 --round-steps 5000 > log_g_gru128.txt 2>&1
 [ -f corpus/scale_ranker_u8_d128.pt ] || { echo RANKER_FAILED; exit 1; }
 $P --tag g_t256x6  --arch transformer --d 256 --layers 6  --steps 30000 --lr 6e-4 --round-steps 8000  > log_g_t256x6.txt 2>&1 &
+$P --tag g_res256x6 --arch residual    --d 256 --layers 6  --steps 30000 --lr 6e-4 --round-steps 8000  > log_g_res256x6.txt 2>&1 &
 $P --tag g_t512x8  --arch transformer --d 512 --layers 8  --steps 40000 --lr 4e-4 --round-steps 10000 > log_g_t512x8.txt 2>&1 &
 $P --tag g_t768x12 --arch transformer --d 768 --layers 12 --steps 40000 --lr 3e-4 --round-steps 10000 > log_g_t768x12.txt 2>&1 &
 wait'

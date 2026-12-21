@@ -87,7 +87,7 @@ def test_iverilog_all_modules(tmp_path):
         check=True,
     )
     output = subprocess.check_output([vvp, str(exe)], text=True)
-    assert output.splitlines()[0] == "RTL_VERIFY_OK modules=13 total_scalar_checks=1640"
+    assert output.splitlines()[0] == "RTL_VERIFY_OK modules=13 total_scalar_checks=1751"
 
 
 def test_bn254_r1cs():

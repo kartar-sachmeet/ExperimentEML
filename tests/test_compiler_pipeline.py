@@ -210,3 +210,37 @@ def test_miner_byte_limit_checked_on_compact_dag():
         shared = shared.eml(shared)
     with pytest.raises(ValueError, match="uint32 input limit"):
         compile_and_mine_suite([("shared", "scalar", shared)], verify_probes=False)
+
+
+def test_verified_joint_workload():
+    project = Path(__file__).resolve().parents[1] / "lean"
+    if not shutil.which("lake") or not (project / ".lake/packages/mathlib").exists():
+        pytest.skip("requires Lake and local mathlib")
+    suite = profile_workload()
+    before = compile_and_mine_suite(suite)
+    after = compile_and_mine_suite(suite, verified_rewrites=True)
+    assert len(after["receipts"]) == len(before["receipts"]) == len(suite)
+    for name, _, expr in suite:
+        original = before["receipts"][name]
+        single = compile_algebraic_program(expr, verified_rewrites=True)
+        joint = after["receipts"][name]
+        assert all(p.exclusion is None for r in (original, single, joint) for p in r.probes)
+        print(name, original.dag_size, single.dag_size,
+              original.schedule.num_wavefronts, single.schedule.num_wavefronts)
+    a, b = before["schedule"], after["schedule"]
+    print("joint", a.total_dag_gates, b.total_dag_gates, a.num_wavefronts, b.num_wavefronts)
+    print(after["rewrite_audit"])
+    assert b.total_dag_gates < a.total_dag_gates and b.num_wavefronts <= a.num_wavefronts
+
+
+def profile_workload():
+    return programs() + [
+        ("add", "scalar", x + y),
+        ("sub", "scalar", x - y),
+        ("mul", "scalar", x * y),
+        ("div", "scalar", x / y),
+        ("sqrt", "scalar", x.sqrt()),
+        ("sin", "scalar", x.sin()),
+        ("cos", "scalar", x.cos()),
+        ("nested", "scalar", x.exp().log_l().eml(y)),
+    ]

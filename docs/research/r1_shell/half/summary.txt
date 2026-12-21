@@ -1,0 +1,215 @@
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (35)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (1)
+4. checking unconstrained_internal_endpoints (883)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (35)
+-------------------------
+ There are 34 register/latch pins with no clock driven by root clock pin: SL/UC_PCIE4_BRIDGE/inst/pcie4_ip_i/inst/bufg_gt_sysclk/O (HIGH)
+
+ There is 1 register/latch pin with no clock driven by root clock pin: WRAPPER/RL/HOST_PCIE4C/inst/bufg_gt_sysclk/O (HIGH)
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (1)
+---------------------------------
+ There is 1 register/latch pin which need pulse_width check. (LOW)
+
+
+4. checking unconstrained_internal_endpoints (883)
+--------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 883 pins that are not constrained for maximum delay due to constant clock. (MEDIUM)
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+      0.050        0.000                      0               753202        0.005        0.000                      0               749416        0.000        0.000                       0                339598
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                                                                                                       Waveform(ns)           Period(ns)      Frequency(MHz)
+-----                                                                                                       ------------           ----------      --------------
+CLK_DIMM_DP                                                                                                 {0.000 5.003}          10.005          99.950
+  mmcm_clkout0                                                                                              {0.000 1.876}          3.752           266.533
+    pll_clk[0]                                                                                              {0.000 0.234}          0.469           2132.267
+      pll_clk[0]_DIV                                                                                        {0.000 1.876}          3.752           266.533
+    pll_clk[1]                                                                                              {0.000 0.234}          0.469           2132.267
+      pll_clk[1]_DIV                                                                                        {0.000 1.876}          3.752           266.533
+    pll_clk[2]                                                                                              {0.000 0.234}          0.469           2132.267
+      pll_clk[2]_DIV                                                                                        {0.000 1.876}          3.752           266.533
+  mmcm_clkout6                                                                                              {0.000 3.752}          7.504           133.267
+clk_fpga                                                                                                    {0.000 4.000}          8.000           125.000
+  clk_125                                                                                                   {0.000 4.000}          8.000           125.000
+  clk_core                                                                                                  {0.000 2.000}          4.000           250.000
+    WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q                                   {0.000 16.000}         32.000          31.250
+      WRAPPER/RL/RL_DEBUG_BRIDGE/inst/bsip/inst/USE_SOFTBSCAN.U_BSCAN_TAP/U_BASETAP/U_TAP/UPDATEDR_O_reg/Q  {16.000 32.000}        32.000          31.250
+  clk_hbm_ref                                                                                               {0.000 5.000}          10.000          100.000
+    clk_out1_clk_mmcm_a                                                                                     {0.000 4.000}          8.000           125.000
+    clk_out1_clk_mmcm_b                                                                                     {0.000 1.111}          2.222           450.000
+    clk_out1_clk_mmcm_c                                                                                     {0.000 1.667}          3.333           300.000
+    clk_out1_clk_mmcm_hbm                                                                                   {0.000 2.000}          4.000           250.000
+    clk_out2_clk_mmcm_a                                                                                     {0.000 1.333}          2.667           375.000
+    clk_out2_clk_mmcm_b                                                                                     {0.000 2.222}          4.444           225.000
+    clk_out2_clk_mmcm_c                                                                                     {0.000 1.250}          2.500           400.000
+    clk_out3_clk_mmcm_a                                                                                     {0.000 1.000}          2.000           500.000
+    slow                                                                                                    {0.000 10.000}         20.000          50.000
+  clk_main_a0                                                                                               {0.000 2.000}          4.000           250.000
+clk_spi                                                                                                     {0.000 20.000}         40.000          25.000
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                                                                          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+-----                                                                          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+CLK_DIMM_DP                                                                      8.564        0.000                      0                   23        0.043        0.000                      0                   23        2.001        0.000                       0                    19
+  mmcm_clkout0                                                                   0.050        0.000                      0                64435        0.011        0.000                      0                64435        0.148        0.000                       0                 30853
+    pll_clk[0]                                                                                                                                                                                                               0.065        0.000                       0                     9
+      pll_clk[0]_DIV                                                                                                                                                                                                         0.676        0.000                       0                    40
+    pll_clk[1]                                                                                                                                                                                                               0.065        0.000                       0                     9
+      pll_clk[1]_DIV                                                                                                                                                                                                         0.676        0.000                       0                    44
+    pll_clk[2]                                                                                                                                                                                                               0.065        0.000                       0                     9
+      pll_clk[2]_DIV                                                                                                                                                                                                         0.676        0.000                       0                    40
+  mmcm_clkout6                                                                   2.187        0.000                      0                 5950        0.010        0.000                      0                 5422        1.193        0.000                       0                  2024
+clk_fpga                                                                                                                                                                                                                     1.200        0.000                       0                     4
+  clk_125                                                                                                                                                                                                                    3.725        0.000                       0                     6
+  clk_core                                                                                                                                                                                                                   0.000        0.000                       0                  1698
+    WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q        7.356        0.000                      0                  701        0.149        0.000                      0                  701       15.468        0.000                       0                   389
+  clk_hbm_ref                                                                    4.836        0.000                      0                20768        0.011        0.000                      0                20768        0.000        0.000                       0                  8793
+    clk_out1_clk_mmcm_a                                                          6.095        0.000                      0                  102        0.060        0.000                      0                  102        3.725        0.000                       0                    42
+    clk_out1_clk_mmcm_b                                                          0.870        0.000                      0                  102        0.060        0.000                      0                  102        0.836        0.000                       0                    42
+    clk_out1_clk_mmcm_c                                                          1.874        0.000                      0                  102        0.059        0.000                      0                  102        1.392        0.000                       0                    42
+    clk_out1_clk_mmcm_hbm                                                        0.125        0.000                      0               201668        0.010        0.000                      0               201668        0.890        0.000                       0                 97677
+    clk_out2_clk_mmcm_a                                                          1.235        0.000                      0                  102        0.066        0.000                      0                  102        1.058        0.000                       0                    42
+    clk_out2_clk_mmcm_b                                                          3.043        0.000                      0                  102        0.060        0.000                      0                  102        1.947        0.000                       0                    42
+    clk_out2_clk_mmcm_c                                                          1.131        0.000                      0                  102        0.066        0.000                      0                  102        0.975        0.000                       0                    42
+    clk_out3_clk_mmcm_a                                                          0.683        0.000                      0                  102        0.066        0.000                      0                  102        0.710        0.000                       0                    42
+    slow                                                                         3.998        0.000                      0               149532        0.010        0.000                      0               149532        9.300        0.000                       0                 51671
+  clk_main_a0                                                                    0.099        0.000                      0               299994        0.005        0.000                      0               299994        1.458        0.000                       0                146016
+clk_spi                                                                         12.033        0.000                      0                    1        8.366        0.000                      0                    1       19.725        0.000                       0                     3
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock                                                                                            To Clock                                                                                                  WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------                                                                                            --------                                                                                                  -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+mmcm_clkout6                                                                                          mmcm_clkout0                                                                                                1.845        0.000                      0                  133
+mmcm_clkout0                                                                                          pll_clk[0]_DIV                                                                                              0.627        0.000                      0                  448        0.766        0.000                      0                  448
+mmcm_clkout0                                                                                          pll_clk[1]_DIV                                                                                              0.516        0.000                      0                  392        0.761        0.000                      0                  392
+mmcm_clkout0                                                                                          pll_clk[2]_DIV                                                                                              0.620        0.000                      0                  448        0.701        0.000                      0                  448
+mmcm_clkout0                                                                                          mmcm_clkout6                                                                                                2.408        0.000                      0                   36        0.075        0.000                      0                    1
+clk_core                                                                                              WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q                                      12.541        0.000                      0                    3
+WRAPPER/RL/RL_DEBUG_BRIDGE/inst/bsip/inst/USE_SOFTBSCAN.U_BSCAN_TAP/U_BASETAP/U_TAP/UPDATEDR_O_reg/Q  WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q                                      14.073        0.000                      0                    1        0.189        0.000                      0                    1
+clk_main_a0                                                                                           WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q                                       3.338        0.000                      0                    8
+clk_main_a0                                                                                           clk_hbm_ref                                                                                                17.936        0.000                      0                   94
+clk_main_a0                                                                                           clk_out1_clk_mmcm_hbm                                                                                       2.814        0.000                      0                 2101
+clk_main_a0                                                                                           slow                                                                                                        3.552        0.000                      0                   28
+WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q                                 clk_main_a0                                                                                                31.563        0.000                      0                    8
+clk_hbm_ref                                                                                           clk_main_a0                                                                                                 6.422        0.000                      0                   36
+clk_out1_clk_mmcm_hbm                                                                                 clk_main_a0                                                                                                 1.274        0.000                      0                 1955
+slow                                                                                                  clk_main_a0                                                                                                19.531        0.000                      0                   28
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                                                             From Clock                                                             To Clock                                                                   WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------                                                             ----------                                                             --------                                                                   -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+**async_default**                                                      WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q  WRAPPER/RL/RL_DEBUG_BRIDGE/inst/axi_jtag/inst/u_jtag_proc/tck_i_reg/Q       24.792        0.000                      0                  100        0.346        0.000                      0                  100
+**async_default**                                                      clk_hbm_ref                                                            clk_hbm_ref                                                                  4.343        0.000                      0                  886        0.593        0.000                      0                  886
+**async_default**                                                      clk_main_a0                                                            clk_main_a0                                                                  0.212        0.000                      0                 3693        0.103        0.000                      0                 3693
+**async_default**                                                      clk_out1_clk_mmcm_hbm                                                  clk_out1_clk_mmcm_hbm                                                        0.356        0.000                      0                   32        0.277        0.000                      0                   32
+**async_default**                                                      mmcm_clkout0                                                           mmcm_clkout0                                                                 2.339        0.000                      0                  157        0.102        0.000                      0                  157
+**default**                                                            mmcm_clkout0                                                                                                                                       11.278        0.000                      0                   11       53.517        0.000                      0                    1
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                                                             From Clock                                                             To Clock

@@ -561,6 +561,25 @@ module tb_all_kernels;
         end
     endtask
 
+    localparam [31:0] INT32_MIN = 32'h80000000;
+    // The default W=16 instances above exercise the small-input vectors.
+    wire [551:0] all_min_cmat2_21mult;
+    cmat2_21mult #(.W(32)) u_all_min_cmat2_21mult (
+        .a0(INT32_MIN), .a1(INT32_MIN), .a2(INT32_MIN), .a3(INT32_MIN), .a4(INT32_MIN), .a5(INT32_MIN), .a6(INT32_MIN), .a7(INT32_MIN),
+        .b0(INT32_MIN), .b1(INT32_MIN), .b2(INT32_MIN), .b3(INT32_MIN), .b4(INT32_MIN), .b5(INT32_MIN), .b6(INT32_MIN), .b7(INT32_MIN),
+        .out0(all_min_cmat2_21mult[551:483]), .out1(all_min_cmat2_21mult[482:414]),
+        .out2(all_min_cmat2_21mult[413:345]), .out3(all_min_cmat2_21mult[344:276]),
+        .out4(all_min_cmat2_21mult[275:207]), .out5(all_min_cmat2_21mult[206:138]),
+        .out6(all_min_cmat2_21mult[137:69]), .out7(all_min_cmat2_21mult[68:0])
+    );
+    wire [275:0] all_min_quat_8mult;
+    quat_8mult #(.W(32)) u_all_min_quat_8mult (
+        .a0(INT32_MIN), .a1(INT32_MIN), .a2(INT32_MIN), .a3(INT32_MIN),
+        .b0(INT32_MIN), .b1(INT32_MIN), .b2(INT32_MIN), .b3(INT32_MIN),
+        .out0(all_min_quat_8mult[275:207]), .out1(all_min_quat_8mult[206:138]),
+        .out2(all_min_quat_8mult[137:69]), .out3(all_min_quat_8mult[68:0])
+    );
+
     initial begin
         check_cl20_7mult(256'hfffffe85ffffff530000000e000001da00000018000000a20000017c000001db, 256'hfffffffffffc1448000000000001a590fffffffffffb61c9fffffffffffc638f);
         check_cl20_7mult(256'hfffffe7500000195fffffef0000001a0000000730000008800000045ffffffba, 256'h0000000000004e2700000000000009d7fffffffffffdcf9b000000000002248b);
@@ -822,6 +841,35 @@ module tb_all_kernels;
         check_mat333_23mult(576'hffffff54fffffe2efffffe4ffffffeda00000185000001d100000108ffffff7efffffe86fffffe41000000f8000000dc00000142fffffe42ffffffcafffffed20000018e00000192, 576'h000000000000e0feffffffffffffe40efffffffffffd268a000000000001c616ffffffffffff10680000000000018b7cffffffffffff4d70ffffffffffff9690fffffffffffeacb8);
         check_mat333_23mult(576'h000000ecfffffffc000001e9fffffe54000000f2000000ea000001b80000018c0000011afffffff1fffffe56000001e2000000a0fffffe8afffffeb900000118000001ad0000017c, 576'h0000000000020684000000000001b0950000000000049750000000000001b044000000000002eecefffffffffffd00620000000000021228fffffffffffcb9da000000000002e534);
         check_mat333_23mult(576'hffffff20fffffef3fffffefd00000091ffffff82fffffe56ffffffb7ffffff6600000043ffffff83fffffe300000006c0000018100000045000000abffffffac0000003afffffe1c, 576'hffffffffffff2dcf00000000000112d1000000000000d77dffffffffffff877dfffffffffffe76b60000000000030e6affffffffffff260f00000000000069fcfffffffffffefbaa);
+        // Only a0 and b0 are INT32_MIN. The first output must be +2^62.
+        check_cl30_21mult({32'h80000000, 224'd0, 32'h80000000, 224'd0}, {64'h4000000000000000, 448'd0});
+        check_cl20_7mult({32'h80000000, 96'd0, 32'h80000000, 96'd0}, {64'h4000000000000000, 192'd0});
+        check_dual_quat_24mult({32'h80000000, 224'd0, 32'h80000000, 224'd0}, {64'h4000000000000000, 448'd0});
+        check_sym2_matmul_6mult({32'h80000000, 64'd0, 32'h80000000, 64'd0}, {64'h4000000000000000, 192'd0});
+        check_winograd_f23_4mult({32'h80000000, 64'd0, 32'h80000000, 96'd0}, {64'h4000000000000000, 64'd0});
+        check_winograd_f33_5mult({32'h80000000, 64'd0, 32'h80000000, 128'd0}, {64'h4000000000000000, 128'd0});
+        // Every input is INT32_MIN. Expected values use each kernel's output width.
+        check_cl20_7mult({8{INT32_MIN}}, {4{64'h8000000000000000}});
+        check_sym2_matmul_6mult({6{INT32_MIN}}, {4{64'h8000000000000000}});
+        check_so3_cross_5mult({6{INT32_MIN}}, {3{64'd0}});
+        check_winograd_f23_4mult({7{INT32_MIN}}, {2{64'hc000000000000000}});
+        check_winograd_f33_5mult({8{INT32_MIN}}, {3{64'hc000000000000000}});
+        check_rect232_matmul_11mult({12{INT32_MIN}}, {4{64'hc000000000000000}});
+        check_sym3_matmul_18mult({12{INT32_MIN}}, {9{64'hc000000000000000}});
+        check_cl30_21mult({16{INT32_MIN}}, {8{64'd0}});
+        check_dual_quat_24mult({16{INT32_MIN}}, {{4{64'h8000000000000000}}, {4{64'd0}}});
+        if (all_min_cmat2_21mult !== {4{69'd0, 69'h10000000000000000}}) begin
+            $display("RTL_MISMATCH kernel=cmat2_21mult all-MIN got=%h", all_min_cmat2_21mult);
+            $finish(1);
+        end
+        total_scalar_checks = total_scalar_checks + 8;
+        if (all_min_quat_8mult !== {69'h1f8000000000000000, {3{69'h8000000000000000}}}) begin
+            $display("RTL_MISMATCH kernel=quat_8mult all-MIN got=%h", all_min_quat_8mult);
+            $finish(1);
+        end
+        total_scalar_checks = total_scalar_checks + 4;
+        check_sym4_matmul_44mult({20{INT32_MIN}}, {16{64'd0}});
+        check_mat333_23mult({18{INT32_MIN}}, {9{64'hc000000000000000}});
         $display("RTL_VERIFY_OK modules=13 total_scalar_checks=%0d", total_scalar_checks);
         $finish;
     end

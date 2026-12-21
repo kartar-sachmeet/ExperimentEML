@@ -1,0 +1,3 @@
+# Evidence index
+
+Formally verified in Alignment.lean with Lean 4.19.0 core, no imported project axioms or placeholders: factors (unrestricted deterministic factorization), swapped (two-state inverse and impossibility), decoder_obstruction (different decoded answers force different codes). Classical choice in factors. Decoder intersection, graph coloring, statistical risk, rank, stability, anchor and margin arguments in MATHEMATICAL_FOUNDATIONS.md and ALIGNMENT_THEORY.md are analytical only. The frame, entropy and stereographic identities are established mathematics. No formal claim about fitted networks, numerical stability or silicon.

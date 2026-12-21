@@ -95,8 +95,10 @@ def test_i_to_minus_i_is_not_a_symmetry_of_the_i_laws():
 
 def test_stored_i_rule_with_probe_counterexample():
     # lawi_1149 claims pos_real and neg_real; at x = -0.37 (a main probe that
-    # the float pipeline marked unevaluable) the two sides differ by 2 pi i
-    ri = {r.name: r for r in S.load_rules(ROOT / "laws" / "rules_n6_xi.json")}
+    # the float pipeline marked unevaluable) the two sides differ by 2 pi i.
+    # It is refuted now, so it is only in the full (audit) listing.
+    ri = {r.name: r for r in S.load_rules(ROOT / "laws" / "rules_n6_xi.json", live_only=False)}
+    assert "lawi_1149" not in {r.name for r in S.load_rules(ROOT / "laws" / "rules_n6_xi.json")}
     r = ri["lawi_1149"]
     a, _ = S.ball(r.lhs, {1: -0.37 + 0j, 8: 1j})
     b, _ = S.ball(r.rhs, {1: -0.37 + 0j, 8: 1j})

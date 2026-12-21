@@ -28,7 +28,7 @@ def test_checkpoint_adjoint_and_optimizer_hbm_words(training):
     for step, row in enumerate(cycles, start=1):
         assert row["step"] == step
         assert row["word_mismatches"] == 0
-        assert (row["read_beats"], row["write_beats"]) == (134, 76)
+        assert (row["read_beats"], row["write_beats"]) == (110, 76)
 
 
 def test_axi_reordering_backpressure_and_cycle_accounting(training):

@@ -27,7 +27,8 @@ from pathlib import Path
 
 import numpy as np
 
-from eml import boundary, laws, ruler
+from eml import laws, ruler
+from eml.laws import fresh_pass  # noqa: F401  (re-exported)
 from eml.lawlib import STRATA, LawLibrary
 from eml.tree import internal_count, pretty
 
@@ -40,44 +41,45 @@ def _peak_gb() -> float:
 
 
 def soundness(identities, seed: int = 99, boundary_seed: int = 7000) -> list:
-    """Fresh random and boundary counterexample searches (new seeds) on every
-    claimed stratum.  Returns ``(identity, probe)`` for each identity that
-    fails a stratum it claimed; ``probe`` carries the corrected statuses."""
-    saved, saved_seed = dict(laws._RANDOM), boundary.SEED
-    laws._RANDOM.clear()
-    laws._random_values.cache_clear()
-    boundary.SEED = boundary_seed
-    bad = []
-    try:
-        for s in STRATA:
-            laws.random_points(s, seed)
-        for idn in identities:
-            probe = laws.Identity(idn.lhs, idn.rhs, dict(idn.status), dict(idn.reason),
-                                  idn.unwinding, dict(idn.counterexamples), idn.mod2pi)
-            laws._counterexample_search(probe)
-            laws._boundary_search(probe)
-            if probe.fails != idn.fails:
-                bad.append((idn, probe))
-    finally:
-        laws._RANDOM.clear()
-        laws._RANDOM.update(saved)
-        laws._random_values.cache_clear()
-        boundary.SEED = saved_seed
-    return bad
+    """``(identity, probe)`` for each identity that loses a held stratum in
+    the fresh pass -- to ``fails`` or to ``unchecked``; ``probe`` carries the
+    corrected statuses."""
+    probes = laws.fresh_pass(identities, seed, boundary_seed)
+    return [(idn, p) for idn, p in zip(identities, probes)
+            if set(idn.holds) - set(p.holds)]
+
+
+def _survivor_digest(identities) -> str:
+    """sha256 of the ordered survivors (sides and held strata) that enter
+    selection, so basis comparisons can check they start from the same set."""
+    from eml.canonical import serialize
+    h = hashlib.sha256()
+    for i in identities:
+        h.update(serialize(i.lhs) + b"=" + serialize(i.rhs) + b"@" + ",".join(i.holds).encode() + b";")
+    return h.hexdigest()
+
+
+def headline(summary: dict) -> dict:
+    """What the CLI prints: counts always with their derivability mode."""
+    keys = ("basis", "derived", "derivability", "unwinding_guards", "lean", "basis_curve",
+            "gap_curve", "rules_sha256", "survivor_digest", "saturation_stops", "budget",
+            "tiers")
+    return {k: summary.get(k) for k in keys}
 
 
 def _unsound_record(idn, probe) -> dict:
-    new = [s for s in probe.fails if s not in idn.fails]
-    return {"lhs": pretty(idn.lhs), "rhs": pretty(idn.rhs), "strata": new,
-            "filters": {s: probe.reason[s] for s in new},
-            "counterexamples": {s: probe.counterexamples.get(s) for s in new}}
+    lost = [s for s in idn.holds if s not in probe.holds]
+    return {"lhs": pretty(idn.lhs), "rhs": pretty(idn.rhs), "strata": lost,
+            "filters": {s: f"{probe.status[s]}: {probe.reason[s]}" if probe.status[s] != "fails"
+                        else probe.reason[s] for s in lost},
+            "counterexamples": {s: probe.counterexamples.get(s) for s in lost}}
 
 
 def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: bool = False,
         lean_out: Path | None = None, wilkie: bool = True, verbose: bool = True,
-        unwinding: bool = True, schemas: bool = True, prefix: str = "law",
+        unwinding: bool = False, schemas: bool = True, prefix: str = "law",
         chunk: int | None = None, workers: int | None = None,
-        cache_mined: Path | None = None) -> dict:
+        cache_mined: Path | None = None, sound_tier: bool = True) -> dict:
     t0 = time.monotonic()
     timing = {}
     lib = LawLibrary.build(n, leaves, verbose=verbose)
@@ -85,15 +87,22 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
     if verbose:
         print(f"{len(lib):,} trees through {n} internals over leaves {leaves}", flush=True)
     t = time.monotonic()
-    if cache_mined is not None and cache_mined.exists():
-        mined = pickle.loads(cache_mined.read_bytes())
+    # A cache judged by another filter chain would be stamped with the
+    # current VERIFIER_VERSION on output, so it is only reused when it matches.
+    cached = pickle.loads(cache_mined.read_bytes()) \
+        if cache_mined is not None and cache_mined.exists() else None
+    if isinstance(cached, dict) and cached.get("verifier") == laws.VERIFIER_VERSION:
+        mined = cached["mined"]
         if verbose:
             print(f"loaded cached mined identities from {cache_mined}", flush=True)
     else:
+        if cached is not None and verbose:
+            print(f"ignoring {cache_mined}: not judged by {laws.VERIFIER_VERSION}", flush=True)
         mined = laws.mine(lib, verbose=verbose, workers=workers)
         if cache_mined is not None:
             cache_mined.parent.mkdir(parents=True, exist_ok=True)
-            cache_mined.write_bytes(pickle.dumps(mined, protocol=pickle.HIGHEST_PROTOCOL))
+            cache_mined.write_bytes(pickle.dumps({"verifier": laws.VERIFIER_VERSION, "mined": mined},
+                                                 protocol=pickle.HIGHEST_PROTOCOL))
             if verbose:
                 print(f"saved mined cache to {cache_mined}", flush=True)
     timing["mine"] = time.monotonic() - t
@@ -107,28 +116,65 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
     # identities may have been derived through it.
     t = time.monotonic()
     unsound_log, rounds = [], 0
+    survivor_digest = _survivor_digest(alive)
     while True:
         sel = ruler.select(alive, budget, lib.points, verbose=verbose, workers=workers,
                            chunk=chunk, unwinding=unwinding)
         rules = sel.rules
         rule_idn = [r.identity for r in rules]
         if verbose:
-            print(f"{len(rules)} basis rules, {len(sel.derived)} derived", flush=True)
+            print(f"{len(rules)} basis rules, {len(sel.derived)} derived "
+                  f"[derivability: {sel.stats['derivability']}]", flush=True)
         ts = time.monotonic()
         bad = soundness(rule_idn)
         timing["soundness"] = timing.get("soundness", 0) + time.monotonic() - ts
         rounds += 1
         unsound_log += [dict(_unsound_record(i, p), round=rounds) for i, p in bad]
-        if not bad or rounds >= 3:
+        if not bad:
             break
+        # Demote first, so a rule refuted in the last round is exported with
+        # what survives (refuted if nothing does), never with its old profile.
         for idn, probe in bad:
             idn.status, idn.reason = probe.status, probe.reason
             idn.counterexamples = probe.counterexamples
         alive = [i for i in alive if i.alive]
+        if rounds >= 3:
+            # Out of re-selection rounds: identities derived through these
+            # rules are no longer guaranteed (summary "soundness_unresolved").
+            break
         if verbose:
             print(f"soundness: {len(bad)} rules demoted; re-selecting", flush=True)
     unsound = [r for r in unsound_log if r["round"] == rounds]
+    soundness_unresolved = bool(unsound)
+    if soundness_unresolved:
+        # The last round's demotions were not followed by a re-selection:
+        # rebuild those rules from the demoted identities, so the in-memory
+        # selection (schemas, Wilkie, callers of run) never uses the old
+        # profile.  A rule left with no held stratum never fires.
+        demoted = {id(i) for i, _ in bad}
+        sel.rules[:] = [
+            ruler.Rule(r.lhs, r.rhs, r.identity.holds, name=r.name, identity=r.identity,
+                       free=unwinding and r.identity.mod2pi,
+                       unchecked=tuple(r.identity.unchecked))
+            if id(r.identity) in demoted else r for r in sel.rules]
+        rules = sel.rules
     timing["select"] = time.monotonic() - t - timing["soundness"]
+
+    # Sound tier: the same survivors, but only Lean-bound rules (a
+    # kernel-checked theorem stating exactly the rule's trees, eml.lean_laws)
+    # may fire, inside their Lean regions.  Every candidate no Lean rule
+    # derives stays in the sound basis.
+    sel_sound = None
+    if sound_tier and not unwinding:
+        t = time.monotonic()
+        sel_sound = ruler.select(alive, budget, lib.points, verbose=verbose, workers=workers,
+                                 chunk=chunk, tier="sound")
+        timing["select_sound"] = time.monotonic() - t
+        if verbose:
+            print(f"sound tier: {len(sel_sound.rules)} basis rules "
+                  f"({sum(r.lean is not None for r in sel_sound.rules)} Lean-bound), "
+                  f"{len(sel_sound.derived)} derived [derivability: "
+                  f"{sel_sound.stats['derivability']}]", flush=True)
 
     # Schemas: anti-unify the basis into 3-variable laws, judge them with
     # the same chain, and select again over identities + schemas.
@@ -136,7 +182,7 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
     if schemas:
         from eml import schemas as schemas_mod
         t = time.monotonic()
-        sch = schemas_mod.mine(rules, lib.points, verbose=verbose)
+        sch = schemas_mod.mine([r for r in rules if r.profile], lib.points, verbose=verbose)
         sel2 = ruler.select(sch.alive + alive, budget, lib.points, verbose=verbose,
                             workers=workers, chunk=chunk, unwinding=unwinding)
         schema_info = schemas_mod.report(sch, sel, sel2, n)
@@ -154,8 +200,10 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
         names = [f"{prefix}_{k}" for k in range(len(rules))]
         lifted = {nm for nm, r in zip(names, rules)
                   if r.identity.mod2pi and r.identity.label != "global"}
+        # r.identity.holds, not r.profile: a rule demoted in the last
+        # soundness round must not be stated on its pre-demotion profile.
         lean_status = certify_laws.certify(
-            [(nm, r.lhs, r.rhs, r.profile) for nm, r in zip(names, rules)], out_path=lean_out,
+            [(nm, r.lhs, r.rhs, r.identity.holds) for nm, r in zip(names, rules)], out_path=lean_out,
             lifted=lifted)
         if sel2 is not None:
             srules = [r for r in sel2.rules if r.identity.schema]
@@ -188,7 +236,7 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
     if wilkie:
         t = time.monotonic()
         todo = [k for k, idn in enumerate(rule_idn)
-                if idn.size >= 5 and not (lean and lean_status[f"{prefix}_{k}"]["status"] != "proved")]
+                if idn.size >= 5 and idn.holds and not (lean and lean_status[f"{prefix}_{k}"]["status"] != "proved")]
         jobs = [(rules[k].lhs, rules[k].rhs, rules[k].profile, -1, rule_idn[k].size) for k in todo]
         for k, (ok, st) in zip(todo, ruler.derivable_all(jobs, rules, big, lib.points)):
             r, idn = rules[k], rule_idn[k]
@@ -244,6 +292,8 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
         rec.update(name=f"{prefix}_{k}", lean_theorem=f"EML.Laws.{prefix}_{k}",
                    lean_status=lean_status.get(f"{prefix}_{k}", {}).get("status", "not run"),
                    lean_domain=lean_status.get(f"{prefix}_{k}", {}).get("domain"),
+                   # what the proof covers (its hypotheses, verbatim), not ``holds``
+                   lean_hypotheses=lean_status.get(f"{prefix}_{k}", {}).get("hypotheses"),
                    lean_diagnostics=(lean_status.get(f"{prefix}_{k}", {}).get("diagnostics") or "")[:600],
                    lean_exp_theorem=(f"EML.Laws.{prefix}_{k}_exp" if f"{prefix}_{k}_exp" in lean_status
                                      else None),
@@ -251,6 +301,27 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
         rule_records.append(rec)
     digest = hashlib.sha256("|".join(rec["lhs_hex"] + "=" + rec["rhs_hex"]
                                      for rec in rule_records).encode()).hexdigest()
+
+    def _tier(s) -> dict:
+        from eml.canonical import serialize
+        by = Counter(r.identity.size for r in s.rules)
+        cum, curve = 0, []
+        for m in range(1, n + 1):
+            cum += by[m]
+            curve.append(cum)
+        sha = hashlib.sha256("|".join(serialize(r.identity.lhs).hex() + "="
+                                      + serialize(r.identity.rhs).hex()
+                                      for r in s.rules).encode()).hexdigest()
+        return {"basis": len(s.rules), "derived": len(s.derived),
+                "removed_in_minimisation": len(s.removed_in_minimisation),
+                "lean_bound_rules": sum(r.lean is not None for r in s.rules),
+                "basis_curve": curve, "derived_by_size": [Counter(i.size for i in s.derived)[m]
+                                                          for m in range(1, n + 1)],
+                "derivability": s.stats["derivability"], "saturation_stops": dict(s.stats["stops"]),
+                "survivor_digest": survivor_digest, "rules_sha256": sha}
+    tiers = {"empirical" if not unwinding else "unsound: unwinding": _tier(sel)}
+    if sel_sound is not None:
+        tiers["sound"] = _tier(sel_sound)
 
     rejected = Counter(i.rejected_by() for i in mined.identities if not i.alive)
     unchecked = Counter(i.reason[s] for i in alive for s in i.unchecked)
@@ -270,6 +341,8 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
         "removed_in_minimisation": len(sel.removed_in_minimisation),
         "saturations": sel.stats,
         "rule_labels": dict(Counter(i.label for i in rule_idn)),
+        "verifier": laws.VERIFIER_VERSION,
+        "rule_verification": dict(Counter(i.verification for i in rule_idn)),
         "lean": dict(Counter(v["status"] for k, v in lean_status.items()
                              if not k.endswith("_exp"))) if lean else None,
         "lean_exp": dict(Counter(v["status"] for k, v in lean_status.items()
@@ -281,7 +354,20 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
         "soundness_counterexamples": unsound,
         "soundness_demoted": unsound_log,
         "soundness_rounds": rounds,
+        "survivor_digest": survivor_digest,
+        "saturation_stops": dict(sel.stats["stops"]),
+        "schema_saturation_stops": dict(sel2.stats["stops"]) if sel2 is not None else None,
+        "schema_derivability": sel2.stats["derivability"] if sel2 is not None else None,
+        "soundness_unresolved": soundness_unresolved,
         "unwinding_guards": unwinding,
+        # The top-level basis / derived counts are the empirical tier: probe-
+        # graded rules fire (unwinding, opt-in, is worse: not sound even on
+        # probes).  "tiers" reports the sound (Lean-only) tier beside it.
+        "derivability": sel.stats["derivability"],
+        "tiers": tiers,
+        "evidence": {"probes": laws.EVIDENCE,
+                     "lean": "kernel-checked theorems stating exactly a rule's trees, "
+                             "lean/EML/{Laws,LawsI,Laws7}/Part*.lean (eml.lean_laws)"},
         "mod2pi": {"identities": sum(i.mod2pi for i in alive),
                    "rules": sum(i.mod2pi for i in rule_idn),
                    "rules_non_global": sum(i.mod2pi and i.label != "global" for i in rule_idn)},
@@ -292,7 +378,7 @@ def run(n: int, leaves=("1", "x"), budget: ruler.Budget = ruler.Budget(), lean: 
         "peak_rss_gb": round(_peak_gb(), 2),
     }
     return {"summary": summary, "rules": rule_records, "identities": alive, "selection": sel,
-            "library": lib}
+            "sound_selection": sel_sound, "library": lib}
 
 
 def main() -> None:
@@ -311,17 +397,24 @@ def main() -> None:
     p.add_argument("--workers", type=int, default=None)
     p.add_argument("--cache-mined", type=Path, default=None,
                    help="Optional pickle cache for mined identities before rule selection")
+    p.add_argument("--no-time-limit", action="store_true",
+                   help="Drop the wall-clock safety limit (deterministic: work / e-node / "
+                        "iteration limits only), for reproducible basis counts")
+    p.add_argument("--unwinding", action="store_true",
+                   help="Opt in to unwinding guards (mod2pi rules fire off their held strata "
+                        "under a probe-only check). UNSOUND: derived counts are labelled so.")
     args = p.parse_args()
     chunk = (256 if args.n >= 7 else None) if args.chunk is None else (args.chunk or None)
-    res = run(args.n, tuple(args.leaves.split(",")), lean=args.lean, lean_out=args.lean_out,
+    budget = ruler.Budget(seconds=float("inf")) if args.no_time_limit else ruler.Budget()
+    res = run(args.n, tuple(args.leaves.split(",")), budget=budget, lean=args.lean,
+              lean_out=args.lean_out,
               wilkie=not args.no_wilkie, prefix=args.prefix, chunk=chunk,
-              workers=args.workers, cache_mined=args.cache_mined)
+              workers=args.workers, cache_mined=args.cache_mined, unwinding=args.unwinding)
     args.out.write_text(json.dumps(res["summary"], indent=2) + "\n")
     if args.rules_out:
         args.rules_out.parent.mkdir(parents=True, exist_ok=True)
         args.rules_out.write_text(json.dumps(res["rules"], indent=2) + "\n")
-    print(json.dumps({k: res["summary"][k] for k in ("basis", "derived", "lean", "basis_curve",
-                                                     "gap_curve", "rules_sha256")}, indent=2))
+    print(json.dumps(headline(res["summary"]), indent=2))
 
 
 if __name__ == "__main__":

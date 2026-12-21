@@ -12,8 +12,19 @@ Writes ``corpus/`` (regenerable, git-ignored) and
 * ``probe_identities.jsonl.gz``: for every training class, each member tree
   ``= `` a minimal tree (the simplification task).  Grade: *probe*.
 * ``laws.jsonl.gz``: the Exp 8 basis rules over ``{1,x,y}`` and ``{1,x,i}``
-  with domain strata and Lean status.  Grade: *filtered* (the six filters),
-  ``lean_status`` ``proved`` where Lean proved them.
+  with domain strata and Lean status.  Grade from ``eml.rulebook.grade``:
+  *probes-full* only for rules judged by the current filter chain
+  (``eml.laws.VERIFIER_VERSION``) with every flagged point re-checked;
+  *probes-sampled* when the re-check cap left some; *stale-unverified* for
+  a rulebook without the current stamp.  Grades are probe evidence, never
+  proof: each row's ``evidence`` is ``lean(<theorem>)`` where a
+  kernel-checked theorem states its exact trees, else the probe grid
+  (``eml.rulebook.evidence``).  Rules the current chain refutes are
+  left out (counted in the summary).  ``lean_status`` is ``proved`` only
+  where a kernel-checked theorem states the row's exact trees
+  (``eml.rulebook.lean_fields``), with that theorem's ``lean_hypotheses``
+  and ``lean_region`` -- what the proof covers, separate from the
+  probe-held ``holds``.
 * ``splits.json``: classes by split.
 
 **Split.** Train = classes whose minimal tree has at most ``TRAIN_MAX``
@@ -36,12 +47,38 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from eml import rulebook                           # noqa: E402
 from eml import vocab as VB                        # noqa: E402
 from eml.corpus import AllTrees, from_hex, from_tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "corpus"
 N_MAX, TRAIN_MAX, N_TEST, SEED = 8, 6, 300, 9
+RULEBOOKS = (("1,x,y", ROOT / "laws" / "rules_n6_xy.json"),
+             ("1,x,i", ROOT / "laws" / "rules_n6_xi.json"))
+
+
+def law_records(books=RULEBOOKS) -> tuple:
+    """Corpus records for the rulebooks' rules, and counts by
+    ``"<leaves> <grade>"``.  Refuted and unverified rules (no held stratum)
+    are counted, not written."""
+    out, counts = [], Counter()
+    for leaves, path in books:
+        for r in rulebook.load(path):
+            g = rulebook.grade(r)
+            counts[f"{leaves} {g}"] += 1
+            if g in ("refuted", "unverified"):
+                continue
+            lt, rt = from_hex(r["lhs_hex"]), from_hex(r["rhs_hex"])
+            from_tokens(lt), from_tokens(rt)            # well-formed
+            out.append({"leaves": leaves, "lhs": " ".join(lt), "rhs": " ".join(rt),
+                        "size": r["size"], "holds": r["holds"], "label": r["label"],
+                        "name": r.get("name"), "verifier": r.get("verifier"), "grade": g,
+                        "evidence": rulebook.evidence(r),
+                        # from the exact-tree binding, never the stored status;
+                        # the proof's region is a separate field from ``holds``
+                        **rulebook.lean_fields(r)})
+    return out, counts
 
 
 def splits(A: AllTrees, seed: int = SEED) -> dict:
@@ -129,19 +166,14 @@ def main():
             n_pid += 1
     print(f"  {n_pid:,} probe identities (member = minimal) in train classes", flush=True)
 
-    n_law, lean = 0, Counter()
+    lean = Counter()
+    law_recs, law_grades = law_records()
     with gzip.open(OUT / "laws.jsonl.gz", "wt") as f:
-        for leaves, path in (("1,x,y", "laws/rules_n6_xy.json"), ("1,x,i", "laws/rules_n6_xi.json")):
-            for r in json.load(open(ROOT / path)):
-                lt, rt = from_hex(r["lhs_hex"]), from_hex(r["rhs_hex"])
-                from_tokens(lt), from_tokens(rt)            # well-formed
-                f.write(json.dumps({"leaves": leaves, "lhs": " ".join(lt), "rhs": " ".join(rt),
-                                    "size": r["size"], "holds": r["holds"], "label": r["label"],
-                                    "lean_status": r.get("lean_status"), "name": r.get("name"),
-                                    "grade": "filtered"}) + "\n")
-                n_law += 1
-                lean[(leaves, r.get("lean_status"))] += 1
-    print(f"  {n_law:,} Exp 8 basis rules", flush=True)
+        for rec in law_recs:
+            f.write(json.dumps(rec) + "\n")
+            lean[(rec["leaves"], rec["lean_status"])] += 1
+    n_law = len(law_recs)
+    print(f"  {n_law:,} Exp 8 basis rules {dict(law_grades)}", flush=True)
 
     (OUT / "splits.json").write_text(json.dumps({k: v.tolist() for k, v in sp.items()}))
     print("tokenizer study", flush=True)
@@ -159,9 +191,16 @@ def main():
         "train_max_size": TRAIN_MAX, "test_per_size": N_TEST, "seed": SEED,
         "probe_identities": n_pid, "laws": n_law,
         "laws_lean": {f"{a} {b}": n for (a, b), n in sorted(lean.items(), key=str)},
+        "laws_grades": dict(sorted(law_grades.items())),
         "tokenizer": tok, "seconds": round(time.time() - t0, 1),
         "grades": {"functions": "probe: equal value keys at 8 complex probes",
-                   "probe_identities": "probe", "laws": "six filters; lean_status where proved"},
+                   "probe_identities": "probe",
+                   "laws": "eml.rulebook.grade: probes-full / probes-sampled positive (probe "
+                           "evidence, not proof; per-row evidence field); "
+                           "probes-only / stale-unverified kept with that grade; refuted and "
+                           "unverified omitted (counted); lean_status proved only with an "
+                           "exact-tree theorem binding, whose hypotheses / region are "
+                           "lean_hypotheses / lean_region (not holds)"},
     }
     (ROOT / "experiments" / "exp9_corpus_summary.json").write_text(json.dumps(summary, indent=1))
     print(f"wrote corpus/ and experiments/exp9_corpus_summary.json ({summary['seconds']} s)")

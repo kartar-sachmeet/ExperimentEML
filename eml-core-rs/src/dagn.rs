@@ -122,7 +122,7 @@ impl DagArenaN {
         }
         out
     }
-    fn postorder(&self, roots: &[u32]) -> Vec<u32> {
+    pub(crate) fn postorder(&self, roots: &[u32]) -> Vec<u32> {
         let mut seen = HashSet::new();
         let mut stack: Vec<_> = roots.iter().rev().map(|&id| (id, false)).collect();
         let mut order = vec![];
@@ -276,7 +276,7 @@ pub fn dagn_godel_decode(a: &mut DagArenaN, code: &BigUint) -> Res<(u64, Vec<u32
     }
     Ok((n, roots))
 }
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct WavefrontPlanN {
     pub num_vars: u32,
     pub levels: Vec<Vec<(u32, u32, u32)>>,
@@ -284,13 +284,59 @@ pub struct WavefrontPlanN {
     pub registers: usize,
 }
 impl WavefrontPlanN {
-    pub fn new(trees: &[&[u8]], num_vars: u32) -> Res<Self> {
-        let mut a = DagArenaN::new();
-        let roots = trees
-            .iter()
-            .map(|b| a.deserialize_tree_n(b))
-            .collect::<Res<Vec<_>>>()?;
-        let c = Canonical::build(&mut a, &roots, Some(num_vars.into()))?;
+    /// Color closed lifetimes for a single forward evaluation. A wave's
+    /// operands remain live until every destination has been assigned.
+    pub fn forward_slots(&self) -> Self {
+        let inputs = self.num_vars as usize + 1;
+        let mut last = vec![0; self.registers];
+        for (wave, level) in self.levels.iter().enumerate() {
+            for &(dst, l, r) in level {
+                for reg in [dst, l, r] {
+                    last[reg as usize] = wave + 1;
+                }
+            }
+        }
+        for &root in &self.output_regs {
+            last[root as usize] = self.levels.len() + 1;
+        }
+        let mut retire = vec![Vec::new(); self.levels.len() + 2];
+        for (reg, wave) in last.into_iter().enumerate() {
+            retire[wave].push(reg);
+        }
+        let mut slots = vec![0; self.registers];
+        for (i, slot) in slots[..inputs].iter_mut().enumerate() {
+            *slot = i as u32;
+        }
+        let mut registers = inputs;
+        let mut free = Vec::new();
+        let mut levels = Vec::new();
+        for (wave, level) in self.levels.iter().enumerate() {
+            free.extend(retire[wave].iter().map(|&reg| slots[reg]));
+            let mut ops = Vec::with_capacity(level.len());
+            for &(dst, l, r) in level {
+                let slot = free.pop().unwrap_or_else(|| {
+                    registers += 1;
+                    (registers - 1) as u32
+                });
+                slots[dst as usize] = slot;
+                ops.push((slot, slots[l as usize], slots[r as usize]));
+            }
+            levels.push(ops);
+        }
+        Self {
+            num_vars: self.num_vars,
+            registers,
+            levels,
+            output_regs: self
+                .output_regs
+                .iter()
+                .map(|&r| slots[r as usize])
+                .collect(),
+        }
+    }
+
+    pub fn from_arena(a: &mut DagArenaN, roots: &[u32], num_vars: u32) -> Res<Self> {
+        let c = Canonical::build(a, roots, Some(num_vars.into()))?;
         let base = num_vars as usize + 1;
         let registers = base + c.steps.len();
         if registers > u32::MAX as usize {
@@ -317,6 +363,14 @@ impl WavefrontPlanN {
             registers,
             output_regs: c.outputs.into_iter().map(|v| v as u32).collect(),
         })
+    }
+    pub fn new(trees: &[&[u8]], num_vars: u32) -> Res<Self> {
+        let mut a = DagArenaN::new();
+        let roots = trees
+            .iter()
+            .map(|b| a.deserialize_tree_n(b))
+            .collect::<Res<Vec<_>>>()?;
+        Self::from_arena(&mut a, &roots, num_vars)
     }
 }
 fn members(bits: &[u64]) -> impl Iterator<Item = usize> + '_ {

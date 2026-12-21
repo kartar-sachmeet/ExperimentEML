@@ -611,9 +611,11 @@ module champion_cluster_slr #(
     reg [3:0] scan_ctx;
     reg [7:0] scan_lane;
 
+    wire [5:0]  scan_ctx_x3  = ({2'b0, scan_ctx} << 1) + {2'b0, scan_ctx};
+    wire [7:0]  scan_ctx_x15 = ({4'b0, scan_ctx} << 4) - {4'b0, scan_ctx};
     wire        cur_seen  = lane_fault_seen[scan_lane][scan_ctx];
-    wire [2:0]  cur_flags = lane_fault_flags[scan_lane][scan_ctx*3 +: 3];
-    wire [14:0] cur_pc    = lane_fault_pc[scan_lane][scan_ctx*15 +: 15];
+    wire [2:0]  cur_flags = lane_fault_flags[scan_lane][scan_ctx_x3 +: 3];
+    wire [14:0] cur_pc    = lane_fault_pc[scan_lane][scan_ctx_x15 +: 15];
 
     always @(posedge clk) begin
         if (reset) begin

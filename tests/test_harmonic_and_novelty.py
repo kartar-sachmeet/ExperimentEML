@@ -1,5 +1,4 @@
 """Tests for harmonic steps, hardware tail models (eml.harmonic), and 99%-cancellation filtering (eml.novelty)."""
-import json
 import math
 import random
 import unittest
@@ -7,7 +6,7 @@ from pathlib import Path
 
 import mpmath as mp
 
-from eml import geom_step as GS, harmonic as H, novelty, operators as O
+from eml import geom_step as GS, harmonic as H, novelty, operators as O, rulebook
 from eml.canonical import deserialize
 
 PREC = 256
@@ -82,8 +81,8 @@ class HarmonicStepTests(unittest.TestCase):
 class CancellationFilterTests(unittest.TestCase):
     def test_rulebooks_100_percent_classified_without_crashes(self):
         for rel in ("laws/rules_n6_xy.json", "laws/rules_n6_xi.json"):
-            data = json.load(open(ROOT / rel))
-            rules = data.get("rules", data) if isinstance(data, dict) else data
+            rules = rulebook.live(ROOT / rel)
+            self.assertTrue(rules, rel)
             tiers = {"useless_global_cancellation": 0, "sector_cancellation": 0, "non_cancellation": 0}
             for r in rules:
                 lhs = deserialize(bytes.fromhex(r["lhs_hex"]))

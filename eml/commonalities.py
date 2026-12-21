@@ -127,6 +127,10 @@ class CommonalityReport:
     _gate_sets: list[set[int]]
     _circuit: Circuit
 
+    def ranked_kernels(self):
+        """Iterate all ranked exact kernels, including those beyond display top_k."""
+        return iter(self._all_kernels)
+
     def within_domain_invariants(self, domain):
         """Intersection across every model in one domain or a collection of domains."""
         domains = {domain} if isinstance(domain, str) else set(domain)

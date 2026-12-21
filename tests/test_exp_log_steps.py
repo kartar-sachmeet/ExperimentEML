@@ -1,11 +1,10 @@
 """Tests for exponential/logarithmic step operators (eml.exp_log_steps) and symbolic unwinding analysis."""
-import json
 import unittest
 from pathlib import Path
 
 import mpmath as mp
 
-from eml import exp_log_steps as EL, novelty, operators as O
+from eml import exp_log_steps as EL, novelty, operators as O, rulebook
 from eml.canonical import deserialize
 from eml.tree import EML, Leaf
 
@@ -87,8 +86,8 @@ class UnwindingTrackerTests(unittest.TestCase):
 
     def test_rulebooks_unwinding_audit(self):
         for rel in ("laws/rules_n6_xy.json", "laws/rules_n6_xi.json"):
-            data = json.load(open(ROOT / rel))
-            rules = data.get("rules", data) if isinstance(data, dict) else data
+            rules = rulebook.live(ROOT / rel)
+            self.assertTrue(rules, rel)
             for r in rules:
                 lhs = deserialize(bytes.fromhex(r["lhs_hex"]))
                 rhs = deserialize(bytes.fromhex(r["rhs_hex"]))

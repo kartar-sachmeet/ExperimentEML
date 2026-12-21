@@ -8,18 +8,76 @@ the rules here need a semantic side condition that is natural in-house:
 
 * every e-class carries an **analysis**, its branch-exact values at the
   context's probe points (``eml.lawlib.step``);
-* a rule ``A -> B`` fires on a match only if (a) its guard holds, i.e. every
-  pattern variable's values lie in the rule's domain (``lawlib.in_domain`` of
-  the rule's stratum profile), and (b) the instance is numerically true at
-  every context probe (catches the finitely many excluded points, such as
-  ``exp(L 0) != 0``, that a global rule still has).
+* a rule ``A -> B`` fires on a match only if (a) its guard holds, i.e. it is
+  **proved without probes**, for every context stratum, that the whole
+  tuple of pattern-variable bindings lies in **one** stratum of the rule's
+  scope (``Rule.scope``) -- the verifier only judged tuples with every
+  variable in a common stratum; for ``generic`` the region is the plane
+  minus the scope's missing strata, as ``lawlib.in_domain`` -- see
+  *Abstract guard* below -- and (b) the instance is numerically true
+  at every context probe (catches the finitely many excluded points, such as
+  ``exp(L 0) != 0``, that a global rule still has).  Probe agreement (b) is
+  only an extra filter, never the justification.
 
-**Unwinding guards** (``select(..., unwinding=True)``, the default): a rule
-whose sides differ by a multiple of ``2*pi*i`` everywhere (``Identity.mod2pi``)
-holds exactly where its integer defect ``(lhs - rhs) / (2*pi*i)`` vanishes.
-The defect is piecewise constant, so check (b) at the probes computes it
-exactly there; such a rule fires wherever (b) passes, with no stratum guard.
-Only rules that are not ``mod2pi`` keep the stratum guard (a).
+**Abstract guard.**  Each e-class gets a sound abstraction of its values
+over the context: an exact real interval (with open ends), or the flags
+"pure imaginary", "in the strip |Im| < pi", "in the right half-plane", "not
+a negative real".
+It is computed once per context stratum (all variables of an input lie in
+one stratum; a derived identity is claimed stratum by stratum), and the
+guard must hold for each.  Leaves: ``1`` is ``[1, 1]``; ``i`` is imaginary
+and in the strip; a variable gets its stratum's abstraction (pos_real
+``(0, inf)``, neg_real ``(-inf, 0)``, imag_axis imaginary, strip /
+right_half their flag, generic nothing).  A planar-stratum input of a
+context with ``generic`` but without ``neg_real`` is not a negative real
+(``lawlib.in_domain``: that context's region is the plane minus the
+negative axis).  ``eml(a, b)`` of a real ``a`` and a positive real ``b`` is real,
+``[e^lo(a) - ln hi(b), e^hi(a) - ln lo(b)]`` rounded outward; with ``b = 1``
+and ``a`` in the strip it is ``exp(a)``, not a negative real; with ``a``
+real and ``b`` not a negative real, ``Im = -Arg b`` is in ``(-pi, pi)``, so
+it is in the strip; anything else is unknown.  An end that overflows (``+inf`` lower or ``-inf`` upper bound)
+makes the result unknown, never a proof.  A class takes the meet over its
+nodes (depth-limited).  If membership is not proved, the rule does not
+fire.  Global rules (every
+stratum) need no guard.
+
+A rule's scope is its held strata.  Only a rule that holds on every stratum
+(``global``) is free of guard (a).
+
+**Two derivability tiers** (Lean is the arbiter of identity; a finite probe
+grid cannot certify an unbounded stratum -- e.g. ``F(z) = eml(z,
+eml(eml(z, u), 1))`` with ``u = eml(e, x)`` passes every probe and every
+wide point, yet ``F(i) = F(1)`` fails by ``2*pi*i`` at ``x = 4e6``):
+
+* **sound** -- an instance is applied soundly only if the rule is
+  **Lean-proved** (``Rule.lean``: a kernel-checked theorem stating exactly
+  its two trees, ``eml.lean_laws``) and the abstract guard proves, for every
+  context stratum, that each binding lies in that theorem's guard region
+  (``EGraph.proves_lean``).  A ``tier="sound"`` rule fires only this way; a
+  sound selection (``select(..., tier="sound")``) uses no probe-graded rule.
+* **empirical** -- a probe-graded rule (or a Lean rule outside its proved
+  region) fires under guard (a) on its held strata; the e-graph is then
+  ``empirical`` for good (``EGraph.empirical``, sticky like unwinding), and
+  every ``SatStats`` / selection says so.
+
+Equalities are those of the Lean statements: the sides agree wherever both
+are defined (``Tree.Defined``).
+
+**Unwinding guards** (opt-in, ``select(..., unwinding=True)``; **unsound**,
+labelled ``"unsound: unwinding"``): a rule whose sides differ by a multiple
+of ``2*pi*i`` everywhere (``Identity.mod2pi``) is let fire on every stratum
+the verifier checked (held or failing) wherever check (b) passes.  Check (b)
+sees only the context's main probes, and a passing instance unions the
+ordinary e-classes, so the rule can be applied off its held strata between
+probes, and the union propagates into contexts where the ``2*pi*i`` is no
+longer invisible: with lawi_0 alone, ``lhs = rhs`` and
+``eml(1, lhs) = eml(1, rhs)`` are both "derived" on generic, though at its
+stored witness the sides differ by ``2*pi*i`` and the contexts by about
+``-0.55 - 3.15i``.  It never fires on a stratum left unchecked.  Every ``SatStats`` and
+``Selection.stats`` carries ``derivability`` ("sound" / "empirical" /
+"unsound: unwinding");
+an e-graph that has seen an unwinding rule (applied or queued) stays
+unsound for every later saturation (``EGraph.unsound``).
 
 So a derivation is a chain of rule instances, each checked at the probes; its
 grade is "derivable within budget B", never a proof.  A context is the
@@ -35,11 +93,11 @@ from __future__ import annotations
 import multiprocessing as mp
 import os
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import numpy as np
 
-from eml.lawlib import STRATA, VAR_SYMS, Points, in_domain, leaf_values, step
+from eml.lawlib import STRATA, VAR_SYMS, Points, leaf_values, step
 from eml.tree import EML, Leaf, Node, internal_count, is_var
 
 REL = 1e-8
@@ -59,7 +117,8 @@ class Budget:
 
     def describe(self) -> dict:
         return {"iterations": self.iterations, "enodes": self.nodes, "work": self.work,
-                "seconds_safety": self.seconds, "term_size_slack": self.slack}
+                "seconds_safety": self.seconds if np.isfinite(self.seconds) else None,
+                "term_size_slack": self.slack}
 
 
 def _vars(p: Node) -> frozenset:
@@ -98,30 +157,293 @@ def _merge(b1: tuple, b2: tuple):
     return tuple(sorted(d.items()))
 
 
-@dataclass
+@dataclass(frozen=True, eq=False)
 class Rule:
+    """A rewrite rule, immutable once built.
+
+    Admission (``__post_init__``) fixes everything saturation runs: the
+    executable directions ``dirs`` (a tuple), the scope, and the Lean
+    binding.  A Lean theorem is never taken from the caller: if ``lean`` is
+    given, the rule resolves its own binding from the read-only index
+    (``eml.lean_laws.lookup`` on its own trees), checks that the theorem's
+    parsed trees are exactly its own, and requires the supplied object to be
+    that index entry; otherwise ``ValueError``.  ``lean_regions`` /
+    ``lean_joint`` are that theorem's guards."""
     lhs: Node
     rhs: Node
     profile: tuple            # strata where the identity holds
     name: str = ""
-    dirs: list = field(default_factory=list)
     identity: object = None   # the eml.laws.Identity it came from
-    free: bool = False        # fires without a stratum guard (global or mod2pi)
+    free: bool = False        # mod2pi: scope widens to the checked strata
+    unchecked: tuple | None = None  # strata the verifier left unchecked (None: unknown)
+    lean: object = None       # the index's LeanLaw stating exactly lhs = rhs (or None)
+    tier: str = "empirical"   # "sound": fires only as a Lean rule inside its Lean region
 
     def __post_init__(self):
-        self.global_ = set(self.profile) >= {"generic"} and len(self.profile) == len(STRATA)
-        self.free = self.free or self.global_
-        self.dirs = []
-        for a, b in ((self.lhs, self.rhs), (self.rhs, self.lhs)):
-            if is_var(a):
-                continue
-            if _vars(b) <= _vars(a):
-                self.dirs.append((intern(a), b))
+        put = lambda k, v: object.__setattr__(self, k, v)   # noqa: E731
+        law = None
+        if self.lean is not None:
+            from eml import lean_laws
+            law = lean_laws.lookup(self.lhs, self.rhs)
+            if law is None or law is not self.lean or law.kind != "eq" \
+                    or not law.states(self.lhs, self.rhs):
+                raise ValueError(f"{getattr(self.lean, 'theorem', self.lean)!s} is not the "
+                                 f"indexed theorem stating this rule's trees")
+        put("lean", law)
+        put("lean_regions", None if law is None else law.regions)
+        put("lean_joint", () if law is None else law.joint)
+        put("profile", tuple(self.profile))
+        put("global_", set(self.profile) == set(STRATA))
+        if self.global_:
+            scope = tuple(STRATA)
+        elif not self.profile:              # holds nowhere: no scope at all
+            scope = ()
+        elif self.free and self.unchecked is not None:
+            scope = tuple(s for s in STRATA if s not in self.unchecked)
+        else:
+            scope = tuple(self.profile)
+        put("scope", tuple(s for s in STRATA if s in scope))
+        # Opt-in unwinding: the scope reaches beyond the held strata (unsound).
+        put("unwinding", bool(set(self.scope) - set(self.profile)))
+        # Free of the stratum guard only if its scope is every stratum.
+        put("free", set(self.scope) == set(STRATA))
+        dirs = []
+        if not (self.tier == "sound" and law is None):   # no Lean theorem: never fires soundly
+            for a, b in ((self.lhs, self.rhs), (self.rhs, self.lhs)):
+                if not self.scope and law is None:
+                    break                   # holds nowhere (e.g. refuted): never fires
+                if is_var(a):
+                    continue
+                if _vars(b) <= _vars(a):
+                    dirs.append((intern(a), b))
+        put("dirs", tuple(dirs))
+
+
+# ---------------------------------------------------------------- abstract guard
+
+INF = float("inf")
+
+
+@dataclass(frozen=True)
+class Abs:
+    """Sound abstraction of a value set: ``real`` with ``lo``/``hi`` (open
+    ends ``lo_open``/``hi_open``), or flags ``imag`` (Re = 0), ``strip``
+    (|Im| < pi), ``rhalf`` (Re > 0).  The default is "nothing known".
+    ``imag`` means on the imaginary-axis line ``Re = 0, Im != 0`` (0 is on
+    no line); a real value is therefore never on it."""
+    real: bool = False
+    lo: float = -INF
+    hi: float = INF
+    lo_open: bool = True
+    hi_open: bool = True
+    imag: bool = False
+    strip: bool = False
+    rhalf: bool = False
+    nnr: bool = False         # not a negative real (Arg != pi)
+    npr: bool = False         # not a positive real
+    nim: bool = False         # not on the imaginary axis (Re != 0)
+
+    @property
+    def positive(self) -> bool:
+        return self.real and (self.lo > 0 or (self.lo == 0 and self.lo_open))
+
+    @property
+    def negative(self) -> bool:
+        return self.real and (self.hi < 0 or (self.hi == 0 and self.hi_open))
+
+
+TOP = Abs()
+
+
+def _norm(a: Abs) -> Abs:
+    pos = a.real and (a.lo > 0 or (a.lo == 0 and a.lo_open))
+    neg = a.real and (a.hi < 0 or (a.hi == 0 and a.hi_open))
+    nnr = a.nnr or a.imag or a.rhalf or (a.real and a.lo >= 0)
+    npr = a.npr or a.imag or (a.real and a.hi <= 0)
+    nim = a.nim or a.rhalf or a.real
+    if not a.real:
+        return Abs(False, -INF, INF, True, True, a.imag, a.strip, a.rhalf, nnr, npr, nim)
+    return Abs(True, a.lo, a.hi, a.lo_open, a.hi_open, a.imag, True, a.rhalf or pos,
+               nnr, npr, nim)
+
+
+def _real(lo, hi, lo_open=False, hi_open=False) -> Abs:
+    return _norm(Abs(True, lo, hi, lo_open, hi_open))
+
+
+_STRATUM_ABS = {"generic": TOP, "strip": Abs(strip=True), "right_half": _norm(Abs(rhalf=True)),
+                "pos_real": _real(0.0, INF, True, True), "neg_real": _real(-INF, 0.0, True, True),
+                "imag_axis": _norm(Abs(imag=True))}
+PLANAR = ("generic", "strip", "right_half")
+
+
+def _lower(a: Abs, b: Abs, pick_max: bool):
+    if a.lo == b.lo:
+        return a.lo, (a.lo_open or b.lo_open) if pick_max else (a.lo_open and b.lo_open)
+    q = (a if a.lo > b.lo else b) if pick_max else (a if a.lo < b.lo else b)
+    return q.lo, q.lo_open
+
+
+def _upper(a: Abs, b: Abs, pick_min: bool):
+    if a.hi == b.hi:
+        return a.hi, (a.hi_open or b.hi_open) if pick_min else (a.hi_open and b.hi_open)
+    q = (a if a.hi < b.hi else b) if pick_min else (a if a.hi > b.hi else b)
+    return q.hi, q.hi_open
+
+
+def join(a: Abs, b: Abs) -> Abs:
+    """Holds for every value of ``a`` and of ``b`` (the hull)."""
+    flags = (a.imag and b.imag, a.strip and b.strip, a.rhalf and b.rhalf, a.nnr and b.nnr,
+             a.npr and b.npr, a.nim and b.nim)
+    if not (a.real and b.real):
+        return Abs(False, -INF, INF, True, True, *flags)
+    (lo, lo_open), (hi, hi_open) = _lower(a, b, False), _upper(a, b, False)
+    return _norm(Abs(True, lo, hi, lo_open, hi_open, *flags))
+
+
+def meet(a: Abs, b: Abs) -> Abs:
+    """Both hold of the same values."""
+    flags = (a.imag or b.imag, a.strip or b.strip, a.rhalf or b.rhalf, a.nnr or b.nnr,
+             a.npr or b.npr, a.nim or b.nim)
+    if a.real and b.real:
+        (lo, lo_open), (hi, hi_open) = _lower(a, b, True), _upper(a, b, True)
+        return _norm(Abs(True, lo, hi, lo_open, hi_open, *flags))
+    q = a if a.real else b if b.real else None
+    if q is None:
+        return Abs(False, -INF, INF, True, True, *flags)
+    return _norm(Abs(True, q.lo, q.hi, q.lo_open, q.hi_open, *flags))
+
+
+_OFF_LINE = {"pos_real": Abs(npr=True), "neg_real": Abs(nnr=True), "imag_axis": Abs(nim=True)}
+
+
+def abstract_leaf(sym: str, strata, context=None) -> Abs:
+    """``1``, ``i`` exactly; a variable by the join over ``strata``.  In a
+    ``context``, a planar-stratum input avoids every line stratum the context
+    does not claim (``lawlib.in_domain``: a planar claim excludes the
+    unclaimed lines, which the verifier judges as strata of their own)."""
+    if sym == "1":
+        return _real(1.0, 1.0)
+    if sym == "i":
+        return _norm(Abs(imag=True, strip=True))
+    out = None
+    for s in strata:
+        a = _STRATUM_ABS[s]
+        if context is not None and s in PLANAR:
+            for line, flag in _OFF_LINE.items():
+                if line not in context:
+                    a = _norm(meet(a, flag))
+        out = a if out is None else join(out, a)
+    return out or TOP
+
+
+def _out(v: float, up: bool) -> float:
+    if not np.isfinite(v):
+        return v
+    d = 1e-9 * (1 + abs(v))
+    return v + d if up else v - d
+
+
+def abstract_eml(a: Abs, b: Abs) -> Abs:
+    """``exp(a) - Log(b)``: real when ``a`` is real and ``b`` positive real;
+    ``exp(a)`` (not a negative real) when ``b = 1`` and ``a`` is in the strip;
+    in the strip when ``a`` is real and ``b`` not a negative real."""
+    if not (a.real and b.positive):
+        if b.real and b.lo == b.hi == 1.0 and a.strip:
+            return _norm(Abs(nnr=True))
+        if a.real and b.nnr:
+            return Abs(strip=True)
+        return TOP
+    with np.errstate(all="ignore"):
+        ea_lo, ea_hi = np.exp(a.lo), np.exp(a.hi)
+        lb_lo = -INF if b.lo <= 0 else np.log(b.lo)
+        lb_hi = np.log(b.hi)
+        lo, hi = float(ea_lo - lb_hi), float(ea_hi - lb_lo)
+    if np.isnan(lo) or np.isnan(hi) or lo == INF or hi == -INF:
+        return TOP                     # overflow: not a finite bound, never a proof
+    # exp / log at 0, 1, +-inf are exact: keep the end (open unless attained);
+    # otherwise round it outward and close it.
+    if a.lo in (-INF, 0.0) and b.hi in (1.0, INF):
+        lo_open = a.lo_open or b.hi_open or a.lo == -INF or b.hi == INF
+    else:
+        lo, lo_open = _out(lo, False), False
+    if a.hi in (0.0, INF) and b.lo in (0.0, 1.0):
+        hi_open = a.hi_open or b.lo_open or a.hi == INF or b.lo == 0.0
+    else:
+        hi, hi_open = _out(hi, True), False
+    return _real(lo, hi, lo_open, hi_open)
+
+
+def _avoids(a: Abs, s: str) -> bool:
+    return {"pos_real": a.npr, "neg_real": a.nnr, "imag_axis": a.nim,
+            "right_half": a.npr and (a.imag or (a.real and a.hi <= 0)),
+            "strip": False}[s]
+
+
+def _in_generic_region(a: Abs, scope) -> bool:
+    """In the plane minus every stratum missing from ``scope``."""
+    return all(_avoids(a, s) for s in STRATA if s not in scope)
+
+
+def _member(a: Abs, s: str, scope=()) -> bool:
+    """In stratum ``s`` of a rule with ``scope``: a line is itself; a planar
+    stratum excludes every line stratum missing from ``scope``."""
+    if s in ("pos_real", "neg_real", "imag_axis"):
+        return {"pos_real": a.positive, "neg_real": a.negative, "imag_axis": a.imag}[s]
+    inside = {"strip": a.strip, "right_half": a.rhalf}[s]
+    return inside and all(_avoids(a, ln) for ln in _OFF_LINE if ln not in scope)
+
+
+def proves_joint(abss, scope) -> bool:
+    """Is the whole tuple ``abss`` provably in **one** stratum of ``scope``
+    (``generic``: the plane minus the scope's missing strata, per
+    ``lawlib.in_domain``)?"""
+    scope = set(scope)
+    if scope >= set(STRATA):
+        return True
+    if "generic" in scope:
+        # the claim is the plane minus the missing strata (lawlib.in_domain),
+        # not a union with the held lines: a held line inside a missing
+        # planar stratum is not in it
+        return all(_in_generic_region(a, scope) for a in abss)
+    return any(all(_member(a, s, scope) for a in abss) for s in STRATA if s in scope)
+
+
+_LEAN_COND = {
+    "real": lambda a: a.real,
+    "rhalf": lambda a: a.rhalf,
+    "lhalf": lambda a: a.negative,
+    "strip": lambda a: a.strip,
+    "offpos": lambda a: a.imag or a.negative,
+    "offneg": lambda a: a.imag or a.positive or a.rhalf,
+    "reNZ": lambda a: a.positive or a.negative or a.rhalf,
+    "imNZ": lambda a: a.imag,
+    "re0": lambda a: a.imag,
+}
+
+
+def proves_lean_region(a: "Abs", conds) -> bool:
+    """Is every value of ``a`` provably in the Lean guard region ``conds``
+    (``eml.lean_laws``; strict: a guard that excludes 0 needs a nonzero proof)?"""
+    return all(_LEAN_COND[c](a) for c in conds)
+
+
+def proves_in(a: Abs, scope) -> bool:
+    """``proves_joint`` for one value."""
+    return proves_joint([a], scope)
+
+
+ABS_DEPTH = 6
 
 
 class EGraph:
-    def __init__(self, x: np.ndarray, y: np.ndarray, z: np.ndarray | None = None):
+    def __init__(self, x: np.ndarray, y: np.ndarray, z: np.ndarray | None = None,
+                 context=()):
         self.x, self.y, self.z = x, y, z
+        self.context = tuple(context)          # strata of the inputs (abstract guard)
+        self._abs: dict = {}
+        self.unsound = False                   # an unwinding rule was applied or queued
+        self.empirical = False                 # a probe-graded rule instance was applied
         self.parent: list[int] = []
         self.memo: dict = {}                  # canonical node -> class
         self.nodes: dict[int, list] = {}      # root -> nodes
@@ -372,6 +694,59 @@ class EGraph:
     def equiv(self, a: int, b: int) -> bool:
         return self.find(a) == self.find(b)
 
+    def abstract(self, c: int, stratum: str, depth: int = ABS_DEPTH) -> Abs:
+        """Sound abstraction of class ``c`` for inputs in ``stratum``: the meet
+        over its nodes, ``depth`` levels down (any iterate is sound; merges
+        only join classes already derived equal).
+
+        The meet assumes **every union in this e-graph is valid** on the
+        context strata: one unsound union (an opt-in unwinding rule, see
+        ``EGraph.unsound``) lets a node's interval stand for a different
+        value, so guard proofs in an unsound e-graph are not sound either."""
+        c = self.find(c)
+        key = (c, stratum, depth)
+        r = self._abs.get(key)
+        if r is not None:
+            return r
+        out = TOP
+        for n in self.nodes[c]:
+            if isinstance(n, str):
+                out = meet(out, abstract_leaf(n, (stratum,), self.context))
+            elif depth > 0:
+                out = meet(out, abstract_eml(self.abstract(n[0], stratum, depth - 1),
+                                             self.abstract(n[1], stratum, depth - 1)))
+        self._abs[key] = out
+        return out
+
+    def mode(self) -> str:
+        return ("unsound: unwinding" if self.unsound else
+                "empirical" if self.empirical else "sound")
+
+    def proves_lean(self, subst: dict, regions: dict, joint=()) -> bool:
+        """For inputs of every context stratum, does each binding lie in its
+        variable's Lean guard region (``regions``: var index -> conditions),
+        and does every ``joint`` group of variables share one real sign?"""
+        if not self.context:
+            return False
+        for s in self.context:
+            for v, c in subst.items():
+                conds = regions.get(v - 1)
+                if conds and not proves_lean_region(self.abstract(c, s), conds):
+                    return False
+            for g in joint:
+                abss = [self.abstract(subst[v + 1], s) for v in g if v + 1 in subst]
+                if len(abss) != len(g) or not (all(a.positive for a in abss)
+                                               or all(a.negative for a in abss)):
+                    return False
+        return True
+
+    def proves(self, cs, scope) -> bool:
+        """For inputs of every context stratum, is the tuple of classes ``cs``
+        (or one class) in one stratum of ``scope``?"""
+        cs = [cs] if isinstance(cs, int) else list(cs)
+        return bool(self.context) and all(
+            proves_joint([self.abstract(c, s) for c in cs], scope) for s in self.context)
+
 
 MIN_EVAL = 3
 
@@ -402,6 +777,8 @@ class SatStats:
     blocked_size: int = 0
     applied: int = 0
     work: int = 0
+    derivability: str = "sound"      # the e-graph's mode: sound / empirical / unsound: unwinding
+    applied_lean: int = 0            # instances applied as Lean rules in their Lean region
 
 
 def _depth(pid: int) -> int:
@@ -410,6 +787,14 @@ def _depth(pid: int) -> int:
 
 
 def saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
+    """Apply ``rules`` until nothing changes or the budget runs out;
+    ``derivability`` is the e-graph's mode afterwards (sticky)."""
+    st = _saturate(eg, rules, budget)
+    st.derivability = eg.mode()
+    return st
+
+
+def _saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
     """Apply ``rules`` until nothing changes or the budget runs out.
 
     Incremental: if the graph is already saturated under a prefix of
@@ -419,6 +804,8 @@ def saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
     re-checked every pass (they may since have appeared and can be merged).
     """
     st = SatStats()
+    if any(r.unwinding for r in rules) or any(m[0].unwinding for m in eg.retry.values()):
+        eg.unsound = True
     t0 = time.monotonic()
     k = len(eg.clean)
     if k > len(rules) or any(p is not q for p, q in zip(eg.clean, rules)):
@@ -430,6 +817,7 @@ def saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
     dirty = None             # classes to match at (None: all)
     find = eg.find
     for it in range(budget.iterations):
+        eg._abs = {}
         st.iterations = it + 1
         matches = []
         roots = sorted(eg.nodes)
@@ -477,9 +865,10 @@ def saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
                 st.blocked_size += 1
                 eg.retry[key] = (r, b, c, bind, rd)
                 continue
-            if not r.free and not all(
-                    in_domain(eg.val[eg.find(v)][0][_good(eg.val[eg.find(v)])], r.profile).all()
-                    for v in s.values()):
+            lean_ok = r.lean_regions is not None and eg.proves_lean(s, r.lean_regions,
+                                                                    r.lean_joint)
+            if not lean_ok and (r.tier == "sound" or (
+                    not r.free and not eg.proves(list(s.values()), r.scope))):
                 st.blocked_guard += 1
                 continue
             if not _close(eg.val[target], eg.pattern_value(b, s)):
@@ -489,6 +878,10 @@ def saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
             if eg.union(target, d):
                 changed = True
                 st.applied += 1
+                if lean_ok:
+                    st.applied_lean += 1
+                else:
+                    eg.empirical = True     # a probe-graded instance: sticky
             done.add(key)
             if eg.size() > budget.nodes + eg.node_base:
                 break
@@ -517,7 +910,7 @@ def derivable(lhs: Node, rhs: Node, profile, rules: list[Rule], budget: Budget,
               points: Points | None = None) -> tuple[bool, SatStats]:
     """Can ``lhs = rhs`` be derived on ``profile`` from ``rules`` within budget?"""
     pts = points or Points.default()
-    eg = EGraph(*context_points(pts, profile))
+    eg = EGraph(*context_points(pts, profile), context=profile)
     eg.cap = max(internal_count(lhs), internal_count(rhs)) + budget.slack
     a, b = eg.add_tree(lhs), eg.add_tree(rhs)
     st = saturate(eg, rules, budget)
@@ -570,7 +963,7 @@ class Selection:
 def _chunk_job(k: int) -> list:
     chunks, rules, budget, pts, ctx, n = _JOB
     group = chunks[k]
-    eg = EGraph(*context_points(pts, ctx))
+    eg = EGraph(*context_points(pts, ctx), context=ctx)
     eg.cap = n + budget.slack
     sides = [(eg.add_tree(i.lhs), eg.add_tree(i.rhs)) for i in group]
     eg.node_base = eg.size()
@@ -598,9 +991,37 @@ def prefilter(group: list, ctx, n: int, rules: list, budget: Budget, pts: Points
     return [f for part in parts for f in part]
 
 
+def _unchecked_of(rec: dict) -> tuple | None:
+    """The record's unchecked strata, or ``None`` (unknown) unless it is a
+    well-formed ``{stratum: non-empty cause}`` mapping."""
+    u = rec.get("unchecked")
+    if isinstance(u, dict) and all(k in STRATA and isinstance(v, str) and v for k, v in u.items()):
+        return tuple(u)
+    return None
+
+
+def rule_from_record(rec: dict, name: str | None = None, unwinding: bool = False,
+                     tier: str = "empirical") -> Rule:
+    """A ``Rule`` from a rulebook record (``Identity.record``).  Sound by
+    default: the rule fires on its held strata only.  ``unwinding=True``
+    (unsound, see the module docstring) widens a ``mod2pi`` rule to the
+    strata the record shows were checked; null or malformed ``unchecked``
+    metadata never widens it.  The rule is Lean-bound if a theorem states
+    exactly its trees (``eml.lean_laws``); ``tier="sound"`` uses it only so."""
+    from eml import lean_laws
+    from eml.canonical import deserialize
+    return Rule(deserialize(bytes.fromhex(rec["lhs_hex"])),
+                deserialize(bytes.fromhex(rec["rhs_hex"])),
+                tuple(rec["holds"]), name=name if name is not None else rec.get("name", ""),
+                free=unwinding and bool(rec.get("mod2pi")), unchecked=_unchecked_of(rec),
+                lean=lean_laws.lookup_hex(rec["lhs_hex"], rec["rhs_hex"]), tier=tier)
+
+
 def select(identities: list, budget: Budget, points: Points | None = None,
            verbose: bool = False, workers: int | None = None,
-           chunk: int | None = None, unwinding: bool = True) -> Selection:
+           chunk: int | None = None, unwinding: bool = False,
+           allow_probes_only: bool = False, tier: str = "empirical",
+           lean: bool = True) -> Selection:
     """Ruler-style selection over identities sorted by size.
 
     Per size n and per context (stratum profile): put every candidate's two
@@ -608,14 +1029,35 @@ def select(identities: list, budget: Budget, points: Points | None = None,
     saturate with the rules so far, and keep the first underived candidate
     as a rule; re-saturate; repeat.  Minimisation runs in parallel.
 
-    ``unwinding``: rules from ``mod2pi`` identities fire under the per-instance
-    defect check only (see the module docstring); ``False`` gives the v1
-    behaviour, every non-global rule guarded by its strata.
+    ``unwinding`` (default ``False``): every non-global rule is guarded by
+    its held strata (sound).  ``True`` lets rules from ``mod2pi`` identities
+    fire on every checked stratum under the probe-only defect check -- this
+    is **unsound** (module docstring) and ``stats["derivability"]`` says so.
+
+    ``tier``: ``"empirical"`` (default) lets probe-graded rules fire (the
+    selection's derivations are empirical); ``"sound"`` lets only Lean-bound
+    rules fire, inside their Lean regions -- every other candidate stays in
+    the (sound) basis.  ``lean``: bind rules to Lean theorems (``eml.lean_laws``).
+
+    Only identities that hold somewhere enter; ``probes-only`` identities
+    (no random search) only with ``allow_probes_only``.  Refused ones are
+    listed in ``stats["refused"]``.
     """
     pts = points or Points.default()
     rules, derived = [], []
+    refused = [i for i in identities if not i.holds or (
+        not allow_probes_only and getattr(i, "verification", "full") == "probes-only")]
+    if refused:
+        gone = {id(i) for i in refused}
+        identities = [i for i in identities if id(i) not in gone]
     sizes = sorted({i.size for i in identities})
-    stats = {"saturations": 0, "stops": {}}
+    if tier not in ("sound", "empirical") or (tier == "sound" and unwinding):
+        raise ValueError(f"tier {tier!r} (unwinding={unwinding})")
+    if lean:
+        from eml import lean_laws
+        lean_laws.index()               # parse once, before any worker forks
+    stats = {"saturations": 0, "stops": {}, "refused": len(refused), "tier": tier,
+             "derivability": "unsound: unwinding" if unwinding else tier}
     for n in sizes:
         cands = [i for i in identities if i.size == n]
         by_ctx: dict = {}
@@ -636,7 +1078,7 @@ def select(identities: list, budget: Budget, points: Points | None = None,
                     sub, group = group[:batch_limit], group[batch_limit:]
                 else:
                     sub, group = group, []
-                eg = EGraph(*context_points(pts, ctx))
+                eg = EGraph(*context_points(pts, ctx), context=ctx)
                 eg.cap = n + budget.slack
                 sides = [(eg.add_tree(i.lhs), eg.add_tree(i.rhs)) for i in sub]
                 eg.node_base = eg.size()
@@ -657,7 +1099,10 @@ def select(identities: list, budget: Budget, points: Points | None = None,
                     j = still.pop(0)
                     idn = sub[j]
                     r = Rule(idn.lhs, idn.rhs, idn.holds, name=f"r{len(rules)}", identity=idn,
-                             free=unwinding and getattr(idn, "mod2pi", False))
+                             free=unwinding and getattr(idn, "mod2pi", False),
+                             unchecked=tuple(getattr(idn, "unchecked", ())),
+                             lean=lean_laws.lookup(idn.lhs, idn.rhs) if lean else None,
+                             tier=tier)
                     rules.append(r)
                     if verbose > 1:
                         from eml.tree import pretty

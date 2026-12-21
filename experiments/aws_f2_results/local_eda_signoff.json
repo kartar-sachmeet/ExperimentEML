@@ -1,0 +1,32 @@
+{
+  "mode": "local-eda-signoff",
+  "billed_usd": 0.0,
+  "f2_quota_required": false,
+  "all_zero_multiplier_checks_passed": true,
+  "checks": {
+    "fused_lse_lane": {
+      "top": "eml_fused_signed4_lane",
+      "zero_mul_verified": true
+    },
+    "trapfree45": {
+      "top": "ARCH_CHAMPION_V2_TRAPFREE45",
+      "zero_mul_verified": true
+    },
+    "aws_f2_v2_3slr": {
+      "top": "eml_f2_champion_axi_top",
+      "zero_mul_verified": true
+    },
+    "integrated_b1_b2": {
+      "top": "eml_hbm2_b1_b2_trainer_top",
+      "zero_mul_verified": true
+    },
+    "fused_lse_cxxrtl": {
+      "binary": "hardware/eml_training/fused_lse_unit/test_fused_lse_cxxrtl",
+      "rc": 0
+    },
+    "f2_v2_axi_cxxrtl": {
+      "binary": "hardware/eml_fpga/aws_f2_v2/test_f2_v2_axi_cxxrtl",
+      "rc": 0
+    }
+  }
+}

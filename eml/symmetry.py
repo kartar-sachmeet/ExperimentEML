@@ -333,10 +333,13 @@ class RuleRec:
     record: dict
 
 
-def load_rules(path) -> list[RuleRec]:
-    import json
+def load_rules(path, live_only: bool = True) -> list[RuleRec]:
+    """Rules of a rulebook; by default only live ones (``eml.rulebook.live``:
+    current verifier stamp, positive grade).  ``live_only=False`` returns
+    every record, refuted and stale ones included, for audits."""
+    from eml import rulebook
     out = []
-    for r in json.load(open(path)):
+    for r in (rulebook.live(path) if live_only else rulebook.load(path)):
         out.append(RuleRec(deserialize(bytes.fromhex(r["lhs_hex"])),
                            deserialize(bytes.fromhex(r["rhs_hex"])),
                            tuple(r["holds"]), r["name"], bool(r.get("mod2pi")),
@@ -387,7 +390,10 @@ def conj_action_xy(rules: list[RuleRec], n_random: int = 6) -> dict:
     from eml.lawlib import STRATA
     pts = stratum_points(STRATA, n_random)
     per_rule, theorem = [], {"equal": 0, "differ": 0, "unknown": 0}
+    no_claim = [r.name for r in rules if not r.holds]
     for r in rules:
+        if not r.holds:             # refuted: nothing claimed, nothing verified
+            continue
         ok_low = True
         detail = {}
         for s in r.holds:
@@ -395,7 +401,8 @@ def conj_action_xy(rules: list[RuleRec], n_random: int = 6) -> dict:
             st_low = law_status(r.lhs, r.rhs, pts[s], env_fn, flip=True)
             st_pr = law_status(r.lhs, r.rhs, pts[s], env_fn, flip=False)
             detail[s] = {"principal": st_pr, "low": st_low}
-            ok_low &= st_low["differ"] == 0
+            # success needs a conclusive probe, not just no difference
+            ok_low &= st_low["differ"] == 0 and st_low["equal"] > 0
             for t in (r.lhs, r.rhs):
                 for p in pts[s][:4]:
                     a = _side_values(t, {1: p[0].conjugate(), 2: p[1].conjugate()}, False)
@@ -404,10 +411,20 @@ def conj_action_xy(rules: list[RuleRec], n_random: int = 6) -> dict:
                         continue
                     theorem[verdict(a, conj(b))] += 1
         per_rule.append({"name": r.name, "holds_with_low_branch": ok_low, "strata": detail})
-    return {"rules": len(rules),
+    return {"rules": len(rules), "no_claimed_strata": no_claim,
             "hold_with_low_branch_on_all_claimed_strata": sum(p["holds_with_low_branch"] for p in per_rule),
             "eval_conj_checks": theorem,
             "failures": [p for p in per_rule if not p["holds_with_low_branch"]]}
+
+
+def lean_row(r: RuleRec) -> dict:
+    """``lean_status`` / ``lean_exp_status`` of a rule, from the exact-tree
+    binding of its own trees only (``eml.rulebook.lean_fields``), never the
+    stored statuses."""
+    from eml import rulebook
+    f = rulebook.lean_fields(dict(r.record, lhs_hex=serialize(r.lhs).hex(),
+                                  rhs_hex=serialize(r.rhs).hex()))
+    return {"lean_status": f["lean_status"], "lean_exp_status": f["lean_exp_status"]}
 
 
 def conj_action_xi(rules: list[RuleRec], n_random: int = 4) -> dict:
@@ -416,29 +433,40 @@ def conj_action_xi(rules: list[RuleRec], n_random: int = 4) -> dict:
 
     A rule that already fails with ``+i`` at some probe of a claimed stratum
     (Arb, branch-exact sites) is reported under ``unsound_with_plus_i`` and
-    left out of the invariance count."""
+    left out of the invariance count.  So is a rule with a claimed stratum
+    where no probe was conclusive (``inconclusive``): zero differences
+    among unevaluable probes are not evidence."""
+    from eml import rulebook
     from eml.lawlib import STRATA
     pts = stratum_points(STRATA, n_random)
     by_label: dict = {}
-    survivors, failures, unsound, low_fail = 0, [], [], 0
+    survivors, failures, unsound, low_fail, no_claim, inconclusive = 0, [], [], 0, [], []
     for r in rules:
-        ok, bad_strata, bad_plus = True, [], []
+        if not r.holds:             # refuted: nothing claimed, so not sound
+            no_claim.append({"name": r.name, "lhs": pretty(r.lhs), "rhs": pretty(r.rhs),
+                             "label": r.label})
+            continue
+        ok, bad_strata, bad_plus, unsure = True, [], [], []
         for s in r.holds:
             st_i = law_status(r.lhs, r.rhs, pts[s], lambda p: {1: p[0], 8: 1j})
             if st_i["differ"]:
                 bad_plus.append(s)
+            elif not st_i["equal"]:
+                unsure.append(s)
             st = law_status(r.lhs, r.rhs, pts[s], lambda p: {1: p[0], 8: -1j})
-            if st["differ"]:
+            if st["differ"] or not st["equal"]:
                 ok = False
                 bad_strata.append(s)
             # law_conj_iff: with -i and the other branch it must hold again
             st_low = law_status(r.lhs, r.rhs, pts[s], lambda p: {1: p[0], 8: -1j}, flip=True)
             low_fail += bool(st_low["differ"]) and s not in bad_plus
         rec = {"name": r.name, "lhs": pretty(r.lhs), "rhs": pretty(r.rhs), "holds": list(r.holds),
-               "lean_status": r.record.get("lean_status"),
-               "lean_exp_status": r.record.get("lean_exp_status")}
+               **lean_row(r)}
         if bad_plus:
             unsound.append(dict(rec, fails_with_plus_i=bad_plus))
+            continue
+        if unsure:
+            inconclusive.append(dict(rec, no_conclusive_probe=unsure))
             continue
         survivors += ok
         d = by_label.setdefault(r.label, [0, 0])
@@ -446,7 +474,9 @@ def conj_action_xi(rules: list[RuleRec], n_random: int = 4) -> dict:
         d[1] += 1
         if not ok:
             failures.append(dict(rec, fails_with_minus_i=bad_strata))
-    return {"rules": len(rules), "sound_at_probes": len(rules) - len(unsound),
+    return {"rules": len(rules),
+            "sound_at_probes": len(rules) - len(unsound) - len(no_claim) - len(inconclusive),
+            "no_claimed_strata": no_claim, "inconclusive": inconclusive,
             "invariant_under_i_to_minus_i": survivors,
             "by_label": {k: {"invariant": v[0], "total": v[1]} for k, v in by_label.items()},
             "unsound_with_plus_i": unsound,
@@ -504,7 +534,7 @@ def derivability(recs: list[dict], rules: list[RuleRec], budget=None, workers=No
     from eml import ruler
     from eml.lawlib import Points
     budget = budget or ruler.Budget()
-    rs = [ruler.Rule(r.lhs, r.rhs, r.holds, name=r.name, free=r.mod2pi) for r in rules]
+    rs = [ruler.rule_from_record(r.record, name=r.name) for r in rules]
     idx = [k for k, r in enumerate(recs) if r.get("image_holds")]
     jobs = [(recs[k]["lhs"], recs[k]["rhs"], tuple(recs[k]["image_holds"]), -1, None) for k in idx]
     res = ruler.derivable_all(jobs, rs, budget, Points.default(), workers)

@@ -1,0 +1,7 @@
+# Priority and scope
+
+Established ingredients include logarithmic lifting, stereography, asymptotic scales, power-series quotients, ordered extensions, oscillatory expansions, logarithmic derivatives and leading-term arithmetic. In particular [Flenner's RV construction](https://arxiv.org/pdf/0910.2682) already has the multiplicative quotient shape and highlights the difficulty of adding truncated data. [Viro](https://arxiv.org/abs/1006.3034) explicitly treats multivalued addition. [van der Hoeven](https://link.springer.com/book/10.1007/3-540-35590-1) treats oscillating transseries.
+
+The contribution here is a precise matching between one context language and the required relative accuracy for continuous complex units, with a concrete dictionary implementation and a synchronized EML application. The elementary separation and topology arguments set limits on stronger claims. The finite-sum proof combines classical mean-square estimates with Lindemann–Weierstrass. Each argument is supplied independently. None is claimed to have historical priority.
+
+A stronger priority assessment would have to compare contextual equivalence in asymptotic rings, uniform structures on germ groups, relative precision in valued arithmetic and algorithms for exponential polynomials. No comprehensive search or external peer review was performed. No evidence here warrants claims of a new number system, a universal smallest compactification, general symbolic-limit superiority or a new unconditional EML identity.

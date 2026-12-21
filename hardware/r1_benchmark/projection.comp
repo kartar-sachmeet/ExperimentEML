@@ -1,0 +1,86 @@
+#version 450
+layout(local_size_x=64) in;
+layout(binding=0,std430) buffer Data { float a[]; };
+layout(push_constant) uniform Args { uint m,n,k,mode; } p;
+shared vec4 sums[64];
+float product(float u, float v){
+    if(p.mode<9) return u*v;
+    if(u==0.0 || v==0.0) return 0.0;
+    float mag=exp2(log2(abs(u))+log2(abs(v)));
+    return (u<0)!=(v<0) ? -mag : mag;
+}
+// W, X, bias, target, Y, dY, dX, dW. Each phase has a dispatch barrier.
+void train(){
+    uint m=p.m,n=p.n,k=p.k,i=gl_GlobalInvocationID.x;
+    uint x=n*k,b=x+m*k,t=b+n,y=t+m*n,g=y+m*n,dx=g+m*n,dw=dx+m*k;
+    float sum=0.0;
+    if(p.mode==6 || p.mode==9){
+        // Read consecutive weight channels together and reuse across four tokens.
+        uint lane=gl_LocalInvocationID.x,col=gl_WorkGroupID.x%n;
+        uint row=(gl_WorkGroupID.x/n)*4;
+        vec4 acc=vec4(0);
+        for(uint j=lane;j<k;j+=64){
+            float w=a[col*k+j];
+            for(uint h=0;h<4;h++) acc[h]+=product(a[x+(row+h)*k+j],w);
+        }
+        sums[lane]=acc;
+        for(uint stride=32;stride>0;stride>>=1){
+            barrier();
+            if(lane<stride) sums[lane]+=sums[lane+stride];
+        }
+        if(lane==0) for(uint h=0;h<4;h++){
+            uint u=(row+h)*n+col;
+            float z=sums[0][h]+a[b+col];
+            a[y+u]=z;
+            a[g+u]=(z-a[t+u])/float(m);
+        }
+    } else if(p.mode==7 || p.mode==10){
+        uint row=i/k,col=i%k;
+        for(uint j=0;j<n;j++) sum+=product(a[g+row*n+j],a[j*k+col]);
+        a[dx+i]=sum;
+    } else {
+        uint row=i/k,col=i%k;
+        for(uint j=0;j<m;j++) sum+=product(a[g+j*n+row],a[x+j*k+col]);
+        a[dw+i]=sum;
+        a[i]-=0.01*sum;
+    }
+}
+void main(){
+    if(p.mode>=6){train(); return;}
+    uint j=gl_LocalInvocationID.x, r=gl_WorkGroupID.x;
+    uint sizeW=p.n*p.k, sizeX=p.m*p.k, x=2*sizeW+sizeW/2;
+    if(p.mode==5){
+        uint i=gl_GlobalInvocationID.x;
+        float v=a[x+i];
+        a[x+sizeX+i]=v==0.0 ? -1e20 : log2(abs(v));
+        return;
+    }
+    uint block=p.m==1 ? 1 : 4, t=gl_WorkGroupID.y*block;
+    vec4 acc=vec4(0);
+    for(uint i=j;i<p.k;i+=64){
+        uint u=r*p.k+i;
+        float w, l=0;
+        if(p.mode>=3){
+            uint pair=floatBitsToUint(a[2*sizeW+(u>>1)]);
+            w=uintBitsToFloat((pair << ((1-(u&1))*16)) & 0xffff0000u);
+        } else w=a[u];
+        if(p.mode==1 || p.mode==4) l=w==0.0 ? -1e20 : log2(abs(w));
+        if(p.mode==2) l=a[sizeW+u];
+        for(uint h=0;h<block;h++){
+            uint b=x+(t+h)*p.k+i;
+            float v=a[b];
+            if(p.mode==0 || p.mode==3) acc[h]+=w*v;
+            else {
+                float mag=exp2(l+a[b+sizeX]);
+                acc[h]+=(w<0)!=(v<0) ? -mag : mag;
+            }
+        }
+    }
+    sums[j]=acc;
+    for(uint s=32;s>0;s>>=1){
+        barrier();
+        if(j<s) sums[j]+=sums[j+s];
+    }
+    if(j==0) for(uint h=0;h<block;h++)
+        a[x+2*sizeX+(t+h)*p.n+r]=sums[0][h];
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pole atlas · ExperimentEML</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:3vw;background:#081824;color:#edf6f3;font:16px/1.55 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small,h2{color:#99b9c9;font:600 12px monospace;letter-spacing:.13em;text-transform:uppercase}h1{font:normal clamp(34px,5vw,64px) Georgia;margin:.2em 0}main{display:grid;grid-template-columns:1.6fr 1fr;gap:3vw;border-top:1px solid #35505d;padding-top:22px}canvas{width:100%;touch-action:none;cursor:grab}button,select{background:#153445;border:1px solid #466572;color:inherit;border-radius:7px;padding:9px 14px;font:inherit;cursor:pointer}button[aria-pressed=true],button:hover{background:#a2eed8;color:#052a2f}input{accent-color:#8ee7cf;max-width:100%}label{display:grid;grid-template-columns:90px 1fr 50px;margin:12px 0}article,aside section{border-top:1px solid #35505d;padding:14px 0}output,pre{font:14px/1.65 monospace;white-space:pre-wrap}p{color:#b2cad4;margin:.5em 0}#demo{background:#112d3e;padding:18px;border-radius:10px}b{font-weight:500} @media(max-width:740px){main{display:block}body{padding:18px}}
+</style>
+<header><div><small>ExperimentEML / 01</small><h1>Pole atlas</h1></div><div class="row"><button id="play">Play</button><button id="spin" aria-pressed="true">Rotate</button><button id="reset">Reset</button></div></header>
+<main><div>
+<canvas id="globe" width="960" height="820" aria-label="Rotatable sphere with three path histories"></canvas>
+<div class="row"><small>Drag to orbit · dotted far side</small><button id="inv">1 / z</button><button id="conj">Conjugate</button></div>
+<label>Clock t<input id="time" type="range" min="1" max="80" step=".1" value="6"><output></output></label>
+<article id="demo"><small>Cancellation microscope</small><p>Compare u = exp(t + 1/t) and v = exp(t). Both approach the north pole.</p>
+<output id="cancel"></output></article></div>
+<aside><h2>Compare trajectories</h2>
+<button id="compare" aria-pressed="false">Same pole · different rates</button>
+<label>Rate a<input id="a" type="range" min=".1" max="3" step=".1" value="1"><output></output></label>
+<label>Power p<input id="p" type="range" min=".25" max="2" step=".25" value=".5"><output></output></label>
+<label>Speed b<input id="b" type="range" min="-4" max="4" step=".25" value="1"><output></output></label>
+<label>Power q<input id="q" type="range" min=".25" max="1.5" step=".25" value="1"><output></output></label>
+<label>Offset c<input id="c" type="range" min="-3" max="3" step=".1" value="0"><output></output></label>
+<label>Phase d<input id="d" type="range" min="-3" max="3" step=".1" value="0"><output></output></label>
+<div id="stats"></div>
+<section><div class="row"><h2>Pole inspector</h2><select id="pole" aria-label="Inspect pole"><option value="1">North · ∞</option><option value="-1">South · 0</option></select></div><p id="inspect"></p></section>
+<small>Reading the sphere</small><p>Height is tanh F. Color follows a path. The endpoint drops the rate and all completed turns. The inspector reads the retained spectrum.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),canvas=$('globe'),ctx=canvas.getContext('2d'),tau=2*Math.PI;
+const colors=['#ffb67d','#a3b3ff','#69ebca'],signs=[1,0,-1],fmt=x=>x.toFixed(3);
+let compare=false,yaw=.8,tilt=.35,drag,playing=false,spin=true,inv=1,conj=1;
+function project(F,G){
+ const e=Math.exp(-Math.abs(F)),r=2*e/(1+e*e),z=Math.tanh(F);
+ return rotate(r*Math.cos(G),r*Math.sin(G),z);
+}
+function rotate(x,y,z){
+ const u=x*Math.cos(yaw)-y*Math.sin(yaw),v=x*Math.sin(yaw)+y*Math.cos(yaw);
+ return [480+346*u,410-346*(z*Math.cos(tilt)-v*Math.sin(tilt)),z*Math.sin(tilt)+v*Math.cos(tilt)];
+}
+function curve(fn,n,color,width){
+ let prev=fn(0);ctx.strokeStyle=color;ctx.lineWidth=width;
+ for(let k=1;k<=n;k++){
+  let pt=fn(k/n);
+  if(pt[2]>=0 || k%4===0){
+   ctx.globalAlpha=pt[2]<0?.4:1;ctx.beginPath();ctx.moveTo(...prev.slice(0,2));ctx.lineTo(...pt.slice(0,2));ctx.stroke();
+  }prev=pt;
+ }ctx.globalAlpha=1;
+}
+function dot([x,y,z],c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.strokeStyle='#081824';ctx.lineWidth=3;ctx.stroke()}
+function draw(){
+ const [t,a,p,b,q,c,d]=['time','a','p','b','q','c','d'].map(id=>{let el=$(id);el.nextElementSibling.value=el.value;return +el.value});
+ const B=b*inv*conj,C=c*inv,D=d*inv*conj,G=t**q*B+D;
+ const offset=x=>x>0?' + '+x:x<0?' − '+(-x):'';
+ const radial=A=>A?'F = '+A+' t^'+p+offset(C):'F = '+C;
+ const rates=compare?[1,.25,-1]:signs;
+ ctx.clearRect(0,0,960,820);
+ let fill=ctx.createRadialGradient(370,260,25,480,410,346);fill.addColorStop(0,'#28556a');fill.addColorStop(1,'#102e41');
+ dot([480,410],fill,346);
+ for(let j=-5;j<=5;j++){
+  let u=j*Math.PI/12;
+  curve(x=>rotate(Math.cos(u)*Math.cos(x*tau),Math.cos(u)*Math.sin(x*tau),Math.sin(u)),180,j?'#406072':'#7196aa',1.4)
+ }
+ for(let j=0;j<8;j++)curve(x=>rotate(Math.cos(j*Math.PI/8)*Math.cos(tau*x),Math.sin(j*Math.PI/8)*Math.cos(tau*x),Math.sin(tau*x)),160,'#406072',1.4);
+ let html='';
+ rates.forEach((s,i)=>{
+  const A=s*inv*a,F=A*t**p+C;
+  curve(x=>project(A*(x*t)**p+C,B*(x*t)**q+D),Math.max(240,Math.ceil(Math.abs(G-D)*14*Math.max(1,q))),colors[i],4);
+  dot(project(F,G),colors[i],10);
+  html+='<article><b style="color:'+colors[i]+'">● '+radial(A)+'</b><pre>ln |z|   '+fmt(F)+'    G   '+fmt(G)+'\nTurns    '+fmt((G-D)/tau)+'    '+(A>0?'→ ∞':A<0?'→ 0':B?'no limit':C||D?'→ exp('+C+' + i·'+D+')':'→ 1')+'</pre></article>';
+ });
+ ctx.font='30px Georgia';
+ for(let k of [1,-1]){let pt=rotate(0,0,k);ctx.fillStyle='#fff';ctx.fillText(k>0?'∞':'0',pt[0]+18,pt[1]+8)}
+ $('stats').innerHTML=html;
+ const selected=Number($('pole').value);
+ const paths=rates.map(s=>s*inv*a).filter(A=>Math.sign(A)===selected);
+ $('inspect').textContent=paths.map(radial).join(' and ')+', G = '+B+' t^'+q+offset(D)+'. '+(B?'The direction circles indefinitely.':'The direction is fixed.')+(paths.length===2?' Both reach this pole. Their logarithmic growth rates differ by a factor of four.':'');
+ $('cancel').value='u/v − 1       '+Math.expm1(1/t).toPrecision(6)+'\nt (u/v − 1)   '+(t*Math.expm1(1/t)).toPrecision(7)+'  → 1';
+}
+function state(){for(const [id,on] of [['compare',compare],['spin',spin],['inv',inv<0],['conj',conj<0]])$(id).setAttribute('aria-pressed',on);$('play').textContent=playing?'Pause':'Play';draw()}
+$('compare').onclick=()=>{compare=!compare;$('pole').value=String(inv);state()};
+$('spin').onclick=()=>{spin=!spin;state()};$('inv').onclick=()=>{inv*=-1;$('pole').value=String(-Number($('pole').value));state()};$('conj').onclick=()=>{conj*=-1;state()};
+$('play').onclick=()=>{playing=!playing;state()};$('reset').onclick=()=>{compare=false;yaw=.8;tilt=.35;inv=conj=1;playing=false;spin=true;document.querySelectorAll('input').forEach(el=>el.value=el.defaultValue);$('pole').selectedIndex=0;state()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];spin=false;state()};
+canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.01;tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw()}};
+canvas.onlostpointercapture=()=>drag=null;
+document.oninput=draw;state();
+let last=0;function tick(now){if(now-last>40){let dt=Math.min(.1,(now-last)/1000);last=now;if(spin)yaw+=dt*.21;if(playing){let el=$('time');el.value=+el.value>=80?1:+el.value+dt*3}if(playing||spin)draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+</script></html>

@@ -1,0 +1,76 @@
+{
+  "experiment": "exp1_and_exp1_v2_runpod_cuda",
+  "pod_id": "fmy00qt20g43qg",
+  "gpu": "NVIDIA GeForce RTX 4090 (24564 MiB, CUDA 595.112.07, compute_cap 8.9)",
+  "exp1_pure_eml_circuit": {
+    "circuit": "continuous_causal_eml_lm",
+    "dag_gates": 15380,
+    "wavefront_depth": 342,
+    "max_level_width": 448,
+    "zero_multiplications": true,
+    "grad_check_max_abs_err": 5.582e-10,
+    "steps": 520,
+    "wall_sec": 1.98,
+    "kernel_sec": 1.81,
+    "throughput_mega_eml_fwd_bwd_gates_per_sec": 424.09,
+    "train_nll_nats": [2.7495, 0.0490],
+    "train_bpc": [3.9667, 0.0708],
+    "train_acc": 1.0,
+    "val_nll_nats": [2.7181, 0.0785],
+    "val_bpc": [3.9213, 0.1132],
+    "val_perplexity": [15.15, 1.082],
+    "val_acc_fp64": 0.9881,
+    "val_acc_fp32_sfu": 0.9881,
+    "autoregressive_rollouts_exact_match": "3/3 (100.0%)"
+  },
+  "exp1_v2_compositional_cuda_scale_runpod": {
+    "device": "cuda",
+    "dtype": "torch.float32",
+    "config": {
+      "d_model": 128,
+      "n_heads": 4,
+      "n_layers": 2,
+      "n_ctx": 32,
+      "train_episodes": 60000,
+      "steps_per_head": 12000,
+      "batch": 128
+    },
+    "heads_completed_3_of_3": {
+      "signed4_eml": {
+        "multiplications_in_eml_form": 0,
+        "loss_trajectory": [[1, 3.3144], [2400, 1.1059], [4800, 1.0936], [7200, 1.0628], [9600, 1.0342], [12000, 1.0717]],
+        "iid_val": {"accuracy": 0.9984, "nll_nats": 0.0059, "ngram_lookup": 0.6235},
+        "heldout_name_digit_pairs": {"accuracy": 0.6842, "nll_nats": 1.6586, "ngram_lookup": 0.0000},
+        "more_distractors_k7": {"accuracy": 0.9991, "nll_nats": 0.0052, "ngram_lookup": 0.3723},
+        "unseen_names_j_k": {"accuracy": 0.8577, "nll_nats": 0.5607, "ngram_lookup": 0.4559},
+        "time_dilation_3x": {"accuracy": 0.9984, "nll_nats": 0.0059, "ngram_lookup": 0.6235},
+        "time_compression_1_3x": {"accuracy": 0.9985, "nll_nats": 0.0059, "ngram_lookup": 0.6235},
+        "equal_dt_0_7": {"accuracy": 0.9980, "nll_nats": 0.0056, "ngram_lookup": 0.6235}
+      },
+      "tropical2_eml": {
+        "multiplications_in_eml_form": 0,
+        "loss_trajectory": [[1, 3.2937], [2400, 1.0956], [4800, 1.0704], [7200, 1.0363], [9600, 1.0151], [12000, 1.0532]],
+        "iid_val": {"accuracy": 0.9957, "nll_nats": 0.0117, "ngram_lookup": 0.6235},
+        "heldout_name_digit_pairs": {"accuracy": 0.9024, "nll_nats": 0.4430, "ngram_lookup": 0.0000},
+        "more_distractors_k7": {"accuracy": 0.9980, "nll_nats": 0.0078, "ngram_lookup": 0.3723},
+        "unseen_names_j_k": {"accuracy": 0.8622, "nll_nats": 0.6711, "ngram_lookup": 0.4559},
+        "time_dilation_3x": {"accuracy": 0.9959, "nll_nats": 0.0117, "ngram_lookup": 0.6235},
+        "time_compression_1_3x": {"accuracy": 0.9957, "nll_nats": 0.0117, "ngram_lookup": 0.6235},
+        "equal_dt_0_7": {"accuracy": 0.9960, "nll_nats": 0.0111, "ngram_lookup": 0.6235}
+      },
+      "linear_control": {
+        "multiplications_in_eml_form": "dense_matmul_W@h",
+        "loss_trajectory": [[1, 4.1735], [2400, 1.0691], [4800, 1.0748], [7200, 1.0310], [9600, 1.0101], [12000, 1.0427]],
+        "iid_val": {"accuracy": 0.9984, "nll_nats": 0.0072, "ngram_lookup": 0.6235},
+        "heldout_name_digit_pairs": {"accuracy": 0.2132, "nll_nats": 3.7781, "ngram_lookup": 0.0000},
+        "more_distractors_k7": {"accuracy": 0.9989, "nll_nats": 0.0038, "ngram_lookup": 0.3723},
+        "unseen_names_j_k": {"accuracy": 0.8390, "nll_nats": 0.6188, "ngram_lookup": 0.4559},
+        "time_dilation_3x": {"accuracy": 0.9984, "nll_nats": 0.0072, "ngram_lookup": 0.6235},
+        "time_compression_1_3x": {"accuracy": 0.9984, "nll_nats": 0.0072, "ngram_lookup": 0.6235},
+        "equal_dt_0_7": {"accuracy": 0.9980, "nll_nats": 0.0070, "ngram_lookup": 0.6235}
+      }
+    },
+    "key_discovery_at_d128_scale": "At d_model=128, n_ctx=32 (60k episodes), multiplication-free tropical2 (90.24% acc, 0.443 nats) and signed4 (68.42% acc, 99.84% IID / 0.0059 nats, 99.91% on k=7 distractors) massively outperform the dense linear W@h control (21.32% acc, 3.778 nats) by 3.2x-4.2x on held-out compositional (name, digit) pairs never seen in training.",
+    "note": "All 3 CUDA LM heads completed 100% of training and 7-split evaluation; the subsequent CPU float64 random-linear-target micro-ablation hit the 120-min pod lease cap and triggered clean auto-termination."
+  }
+}

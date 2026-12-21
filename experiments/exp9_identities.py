@@ -46,10 +46,20 @@ def _lhs_features(lhs_list, pts):
     return R.target_features(np.stack(rows))
 
 
+def basis_pairs(path=ROOT / "laws" / "rules_n6_xy.json") -> list:
+    """Live basis rules only (``eml.rulebook.live``): refuted, stale and
+    probes-only records are not training positives.
+
+    Known gap (separate task): the pairs built from these records drop the
+    grade, so ``probes-full`` and ``probes-sampled`` train alike."""
+    from eml import rulebook
+    return rulebook.live(path)
+
+
 def _load_training_pairs(pts):
     pairs = []
     seen = set()
-    rules = json.loads((ROOT / "laws" / "rules_n6_xy.json").read_text())
+    rules = basis_pairs()
     for r in rules:
         lhs = deserialize(bytes.fromhex(r["lhs_hex"]))
         rhs = deserialize(bytes.fromhex(r["rhs_hex"]))
@@ -111,9 +121,7 @@ def main():
 
     # Load n<=6 rules for derivability check
     basis_rules = [
-        ruler.Rule(deserialize(bytes.fromhex(r["lhs_hex"])),
-                   deserialize(bytes.fromhex(r["rhs_hex"])),
-                   tuple(r["holds"]), name=r["name"], free=bool(r.get("mod2pi")))
+        ruler.rule_from_record(r)
         for r in rules_json
     ]
 
