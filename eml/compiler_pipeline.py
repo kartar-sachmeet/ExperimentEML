@@ -17,7 +17,7 @@ from eml.hardware_feedback import ProfileBatch, compare
 from eml.macros import expand
 from eml.quat_tree import PairTree
 from eml.tree import LEAF_SYMBOLS, VAR_IDS, Node, fold
-from eml.verified_rewrites import RewriteAudit, rewrite
+from eml.verified_rewrites import RewriteAudit, parse_objective, rewrite
 
 
 @dataclass(frozen=True)
@@ -196,8 +196,12 @@ def _verify(name, expr, artifact):
     return tuple(results)
 
 
-def _plan(original, profile):
-    candidate, audit = rewrite(original)
+def _plan(original, profile, objective="gates"):
+    candidate, audit = (
+        rewrite(original)
+        if objective == "gates"
+        else rewrite(original, objective=objective)
+    )
     if profile is None or not audit.steps:
         return candidate, audit
     measurement = compare(profile, original, candidate)
@@ -215,15 +219,19 @@ def compile_algebraic_program(
     verify_probes: bool = True,
     verified_rewrites: bool = False,
     profile: ProfileBatch | None = None,
+    objective: str = "gates",
 ) -> CompilationReceipt:
+    parse_objective(objective)
     if profile is not None and not verified_rewrites:
         raise ValueError("Profiling requires verified_rewrites=True")
+    if objective != "gates" and not verified_rewrites:
+        raise ValueError("Objective selection requires verified_rewrites=True")
     graph = _port_graph(expr)
     optimized = graph.optimize_2cells()
     artifact = optimized.lower()
     audit = None
     if verified_rewrites:
-        artifact, audit = _plan(artifact, profile)
+        artifact, audit = _plan(artifact, profile, objective)
     schedule = schedule_dag_wavefronts(artifact.outputs)
     probes = _verify(name, expr, artifact) if verify_probes else ()
     return CompilationReceipt(
@@ -247,6 +255,7 @@ def compile_and_mine_suite(
     verify_probes: bool = True,
     verified_rewrites: bool = False,
     profile: ProfileBatch | None = None,
+    objective: str = "gates",
 ) -> dict:
     """Screen targets, compile eligible programs, mine shared gates, and audit laws.
 
@@ -256,8 +265,11 @@ def compile_and_mine_suite(
     """
     from eml.commonalities import ModelSpec, mine_commonalities
 
+    parse_objective(objective)
     if profile is not None and not verified_rewrites:
         raise ValueError("Profiling requires verified_rewrites=True")
+    if objective != "gates" and not verified_rewrites:
+        raise ValueError("Objective selection requires verified_rewrites=True")
     gatekeeper = governance if governance is not None else AntiCirclePipeline()
     programs = tuple(named_programs)
     names = {name for name, _, _ in programs}
@@ -282,7 +294,7 @@ def compile_and_mine_suite(
         roots = tuple(t for r in receipts.values() for t in r.outputs)
         baseline = schedule_dag_wavefronts(roots)
         joint, joint_audit = _plan(
-            ir.LoweredEmlArtifact(roots, baseline.total_dag_gates), profile
+            ir.LoweredEmlArtifact(roots, baseline.total_dag_gates), profile, objective
         )
         offset = 0
     for name, domain, expr in programs:

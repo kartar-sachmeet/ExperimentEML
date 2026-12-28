@@ -11,6 +11,8 @@ from pathlib import Path
 GIB = 1 << 30
 STRIPE = 1352217344
 CONSTANTS = 8589941672
+# Canonical "image" from docs/research/R1_DIRECT32_LOG8.json, also used by v2.
+LOG8_MANIFEST = "52f4bad142fc9da3dad91d931d9bb6b3faf51ccb1a245dec136842034d0ac8e4"
 FILES = (
     (
         "channel0.bin",
@@ -65,8 +67,23 @@ def layout(files=FILES):
     }
 
 
-def verify(image, fixture):
-    plan = layout()
+def verify(image, fixture, *, log8=False):
+    if log8:
+        # Both board revisions consume the same pinned pack32_log8 data.
+        manifest = json.loads((image / "log8.json").read_text())
+        canonical = json.dumps(manifest, sort_keys=True).encode()
+        if hashlib.sha256(canonical).hexdigest() != LOG8_MANIFEST:
+            raise ValueError("Log8 manifest mismatch")
+        ports = [(f"port{i:02}.bin", "HBM", i << 29, STRIPE >> 3,
+                  manifest["ports"][f"port{i:02}.bin"]) for i in range(32)]
+        plan = layout([*ports, FILES[-1]])
+        for i, item in enumerate(plan["loads"][:32]):
+            # The digest covers the entire sparse file. DMA skips every hole.
+            item["zero_pad"] = 0
+            item["active_bytes"] = 16 * (3107636 if i < 16 else 2935156 if i < 24 else 2933616)
+        plan["weight_beats"] = sum(item["active_bytes"] for item in plan["loads"][:32]) // 16
+    else:
+        plan = layout()
     for item in plan["loads"]:
         path = (fixture if item["space"] == "DDR" else image) / item["file"]
         if path.stat().st_size != item["bytes"]:
@@ -79,4 +96,9 @@ def verify(image, fixture):
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(*map(Path, sys.argv[1:])), indent=2))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--log8", action="store_true")
+    parser.add_argument("image", type=Path)
+    parser.add_argument("fixture", type=Path)
+    print(json.dumps(verify(**vars(parser.parse_args())), indent=2))

@@ -1,0 +1,1364 @@
+{
+  "title": "Geometric Spinor Networks \u2014 Dirac/Clifford EML to Chip and Software (Wave Direction 4)",
+  "date": "2026-12-25",
+  "spend_usd": 0.0,
+  "total_runtime_s": 355.94,
+  "foundation": {
+    "pauli_cl30_witness": {
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "witness_input": {
+        "a": "2/3",
+        "b": "0",
+        "c": "1/3",
+        "d": "2/3"
+      },
+      "expected_observable": [
+        "4/9",
+        "8/9",
+        "-1/9"
+      ],
+      "clifford_values_float": [
+        0.4444444444444444,
+        0.8888888888888888,
+        -0.1111111111111111
+      ],
+      "pauli_values_float": [
+        0.4444444444444444,
+        0.8888888888888888,
+        -0.1111111111111111
+      ],
+      "pseudoscalar_e123_ub": 3.010068228001738e-72,
+      "max_err_vs_exact_target_clifford": 2.776400937699931e-72,
+      "max_err_vs_exact_target_pauli": 6.087614669850722e-72,
+      "max_diff_witness_ub": 2.4254629931423756e-71,
+      "max_diff_generic_ub": 2.5163387803825446e-71,
+      "gates_clifford_sandwich_3comp": 703,
+      "gates_clifford_sandwich_all4": 912,
+      "gates_pauli_expectations": 965,
+      "gates_combined_6out": 985,
+      "depth_combined_6out": 55,
+      "gates_diff_and_norm_cert": 1089,
+      "matches_985_gate_benchmark": true,
+      "basis_convention": "Psi = a + b*e12 + c*e13 + d*e23 (0-indexed e0,e1,e2 in eml.clifford); zero sign flips vs Pauli expectations"
+    },
+    "operator_and_involution_identities": {
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "max_err": 2.1682972777218653e-71,
+      "checks": {
+        "i_action_Psi_e12": 2.92980002448027e-75,
+        "sigma_x_action": 0.0,
+        "sigma_y_action": 2.8735788781814445e-75,
+        "sigma_z_action": 2.92980002448027e-75,
+        "reverse_antihom": 1.6554306338391304e-71,
+        "even_grade_involution": 0.0,
+        "vector_grade_involution": 2.1682972777218653e-71,
+        "clifford_conj_equals_rev_on_even": 2.92980002448027e-75,
+        "norm_sq_identity": 0.0
+      },
+      "algebra_layer_mined_total": 17,
+      "algebra_layer_representative_certified": "3/3"
+    },
+    "spin3_physical_invariants": {
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "su2_spin3_left_action_err": 1.9727731985371554e-69,
+      "observable_equivariance_err": 1.7451922447797588e-64,
+      "noncommutativity_Rx_Ry_norm": 1.0,
+      "noncommutativity_Rx_Ry_numeric_norm": 0.9999999999999998,
+      "so2_planar_commutator_norm": 0.0,
+      "spinor_2pi_sign_flip_err": 3.032818469260486e-75,
+      "spinor_4pi_return_err": 0.0,
+      "observable_2pi_invariance_err": 0.0,
+      "global_phase_observable_invariance_err": 1.7568651091791552e-68,
+      "interference_constructive_norm_sq": 4.0,
+      "interference_destructive_2pi_norm_sq_ub": 0.0
+    },
+    "dirac_cl13_invariants": {
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "clifford_anticomm_err": 0.0,
+      "gamma5_sq_err": 0.0,
+      "gamma5_anticomm_err": 0.0,
+      "parity_chiral_swap_err": 0.0,
+      "cl13_boost_minkowski_invariance_err": 1.390804933801785e-61,
+      "dirac_scalar_bilinear_boost_invariance_err": 1.8800849384305123e-64,
+      "euclidean_norm_boost_change_nonzero": 0.13476367858279448,
+      "dirac_onshell_eigenspinor_err": 3.5007720186584604e-66,
+      "dirac_boost_cert_eml_gates": 3869,
+      "dirac_onshell_eml_gates": 1134,
+      "sigma12_trace_is_zero": true
+    }
+  },
+  "software_compiler_trace": {
+    "compiler_lowering_and_fusion": {
+      "epistemic_grade": "CERTIFIED_ARB_256B",
+      "single_block_4x4": {
+        "naive_hamilton": {
+          "unique_dag_gates": 970,
+          "dag_depth": 53,
+          "max_wavefront_width": 48,
+          "mean_parallelism": 18.30188679245283,
+          "level_widths": [
+            9,
+            17,
+            9,
+            9,
+            9,
+            1,
+            20,
+            20,
+            12,
+            12,
+            24,
+            24,
+            24,
+            24,
+            24,
+            36,
+            36,
+            20,
+            20,
+            48,
+            48,
+            48,
+            48,
+            48,
+            32,
+            32,
+            32,
+            32,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            14,
+            14,
+            12,
+            12,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2,
+            2
+          ],
+          "individual_output_gate_sum": 1492,
+          "cross_output_cse_saving_ratio": 1.5381443298969073,
+          "scalar_muls": 16,
+          "scalar_adds": 12,
+          "pytorch_vs_arb_max_err": 2.7755575615628914e-17
+        },
+        "quat_8mult": {
+          "unique_dag_gates": 1083,
+          "dag_depth": 101,
+          "max_wavefront_width": 44,
+          "mean_parallelism": 10.722772277227723,
+          "level_widths": [
+            9,
+            2,
+            3,
+            3,
+            2,
+            2,
+            10,
+            13,
+            9,
+            9,
+            16,
+            16,
+            23,
+            23,
+            35,
+            32,
+            44,
+            38,
+            35,
+            28,
+            24,
+            23,
+            23,
+            22,
+            24,
+            26,
+            26,
+            27,
+            27,
+            27,
+            27,
+            24,
+            22,
+            20,
+            14,
+            14,
+            11,
+            11,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            7,
+            8,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            10,
+            10,
+            10,
+            7,
+            7,
+            7,
+            9,
+            9,
+            9,
+            8,
+            8,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scalar_muls": 8,
+          "scalar_adds": 28,
+          "div2_shifts": 4,
+          "pytorch_vs_arb_max_err": 2.7755575615628914e-17,
+          "arb_exact_diff_vs_naive_ub": 1.6529729436673584e-68
+        },
+        "quat_spinor_cayley_dickson": {
+          "unique_dag_gates": 986,
+          "dag_depth": 55,
+          "max_wavefront_width": 48,
+          "mean_parallelism": 17.927272727272726,
+          "level_widths": [
+            9,
+            17,
+            10,
+            10,
+            9,
+            1,
+            21,
+            21,
+            12,
+            12,
+            24,
+            24,
+            24,
+            24,
+            24,
+            36,
+            36,
+            20,
+            20,
+            48,
+            48,
+            48,
+            48,
+            48,
+            32,
+            32,
+            32,
+            32,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            13,
+            13,
+            10,
+            10,
+            8,
+            8,
+            6,
+            6,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            2,
+            2
+          ],
+          "pytorch_vs_arb_max_err": 2.7755575615628914e-17,
+          "arb_exact_diff_vs_naive_ub": 1.6570876615721024e-71
+        }
+      },
+      "block_2x2_8x8_real": {
+        "unique_dag_gates": 3734,
+        "dag_depth": 61,
+        "max_wavefront_width": 192,
+        "mean_parallelism": 61.21311475409836,
+        "level_widths": [
+          25,
+          49,
+          25,
+          25,
+          25,
+          1,
+          56,
+          56,
+          32,
+          32,
+          88,
+          88,
+          88,
+          88,
+          88,
+          136,
+          136,
+          72,
+          72,
+          192,
+          192,
+          192,
+          192,
+          192,
+          128,
+          128,
+          128,
+          128,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          56,
+          56,
+          48,
+          48,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          12,
+          12,
+          8,
+          8,
+          8,
+          8,
+          8,
+          4,
+          4
+        ],
+        "independent_weight_scalars": 16,
+        "expanded_real_matrix_entries": 64,
+        "individual_output_gate_sum": 5992,
+        "cross_output_cse_saving_ratio": 1.604713444027852,
+        "pytorch_vs_arb_max_err": 2.220446049250313e-16
+      },
+      "rotor_sandwich_fusion": {
+        "L=1": {
+          "unfused_gates": 1450,
+          "unfused_depth": 91,
+          "fused_gates": 1450,
+          "fused_depth": 91,
+          "gate_reduction_factor": 1.0,
+          "depth_reduction_factor": 1.0,
+          "arb_parity_err": 2.6343496132523023e-69
+        },
+        "L=2": {
+          "unfused_gates": 3328,
+          "unfused_depth": 181,
+          "fused_gates": 1450,
+          "fused_depth": 91,
+          "gate_reduction_factor": 2.2951724137931033,
+          "depth_reduction_factor": 1.989010989010989,
+          "arb_parity_err": 3.0057934230086194e-17
+        },
+        "L=4": {
+          "unfused_gates": 7084,
+          "unfused_depth": 361,
+          "fused_gates": 1450,
+          "fused_depth": 91,
+          "gate_reduction_factor": 4.88551724137931,
+          "depth_reduction_factor": 3.967032967032967,
+          "arb_parity_err": 1.0233629548006475e-16
+        }
+      },
+      "compiler_pipeline_layer3": {
+        "spinor_quat_endo": {
+          "boxes_before": 37,
+          "boxes_after": 12,
+          "dag_gates": 135,
+          "tree_internals": 1080,
+          "compression_ratio": 8.0,
+          "num_wavefronts": 76,
+          "max_parallel_width": 4,
+          "mean_parallelism": 1.7763157894736843,
+          "verified": true
+        },
+        "cl30_bivector_rotor": {
+          "boxes_before": 5,
+          "boxes_after": 5,
+          "dag_gates": 70,
+          "tree_internals": 371,
+          "compression_ratio": 5.3,
+          "num_wavefronts": 40,
+          "max_parallel_width": 4,
+          "mean_parallelism": 1.75,
+          "verified": true
+        }
+      }
+    },
+    "logmup_quat_folding": {
+      "d_in": 16,
+      "d_out": 16,
+      "train_scalars_logmup_quat": 144,
+      "folded_packed_scalars": 80,
+      "folded_dense_expanded_scalars": 272,
+      "folding_ratio_packed": 1.8,
+      "packed_bit_exact": true,
+      "dense_bit_exact": true,
+      "max_abs_diff_packed": 0.0,
+      "max_abs_diff_dense": 0.0,
+      "clamped_w_max": -0.4748602509498596
+    }
+  },
+  "quantization_audit": {
+    "epistemic_grade": "SIMULATED_BITEXACT_AND_QUANTIZED_FLOAT",
+    "single_rotor_metrics": {
+      "R2_Log8": {
+        "norm_drift_mean": 0.005225778943603683,
+        "norm_drift_p99": 0.018496177110668054,
+        "so3_ortho_err_mean": 0.03631258267085931,
+        "so3_ortho_err_p99": 0.13140416596678067,
+        "single_step_vec_rel_l2_unnorm": 0.02173766261531454,
+        "single_step_vec_rel_l2_renorm": 0.018034025958002062
+      },
+      "R2_W4_Log4_Opt_g32": {
+        "norm_drift_mean": 0.048048900881167984,
+        "norm_drift_p99": 0.12726852316254408,
+        "so3_ortho_err_mean": 0.33695034446965616,
+        "so3_ortho_err_p99": 1.013347264104711,
+        "single_step_vec_rel_l2_unnorm": 0.14854043424119312,
+        "single_step_vec_rel_l2_renorm": 0.0979183562206806
+      },
+      "INT8_row": {
+        "norm_drift_mean": 0.0008570525288978492,
+        "norm_drift_p99": 0.002428436220642538,
+        "so3_ortho_err_mean": 0.00593692823108905,
+        "so3_ortho_err_p99": 0.016810009207266767,
+        "single_step_vec_rel_l2_unnorm": 0.00487396175810898,
+        "single_step_vec_rel_l2_renorm": 0.004390464007179726
+      },
+      "INT4_g32": {
+        "norm_drift_mean": 0.029131111531198448,
+        "norm_drift_p99": 0.0827587432415424,
+        "so3_ortho_err_mean": 0.20643117187873494,
+        "so3_ortho_err_p99": 0.6386657662554712,
+        "single_step_vec_rel_l2_unnorm": 0.12201471393462521,
+        "single_step_vec_rel_l2_renorm": 0.09682731537770939
+      },
+      "FP8_E4M3": {
+        "norm_drift_mean": 0.006021623205290427,
+        "norm_drift_p99": 0.018356134348438205,
+        "so3_ortho_err_mean": 0.04172139676106816,
+        "so3_ortho_err_p99": 0.129054282061654,
+        "single_step_vec_rel_l2_unnorm": 0.024080363287020963,
+        "single_step_vec_rel_l2_renorm": 0.019711121608727233
+      },
+      "R3_CLog8_16b": {
+        "norm_drift_mean": 0.00280028859921338,
+        "norm_drift_p99": 0.008797138407587345,
+        "so3_ortho_err_mean": 0.019394523229823074,
+        "so3_ortho_err_p99": 0.060888068030471275,
+        "single_step_vec_rel_l2_unnorm": 0.014824318300433879,
+        "single_step_vec_rel_l2_renorm": 0.013055202502619392
+      }
+    },
+    "chained_rotation_drift": {
+      "R2_Log8": {
+        "unfused_unnorm_l2": {
+          "L=1": 0.012617337868555773,
+          "L=8": 0.06005352193449734,
+          "L=32": 0.12416747136347303,
+          "L=128": 0.14763516563037393
+        },
+        "unfused_renorm_l2": {
+          "L=1": 0.0033617168530545275,
+          "L=8": 0.03165038859056454,
+          "L=32": 0.09251000266103673,
+          "L=128": 0.11806510344347654
+        },
+        "fused_single_rotor_l2": {
+          "L=1": 0.012617337868555773,
+          "L=8": 0.026756124150163218,
+          "L=32": 0.006413705037775956,
+          "L=128": 0.007045930657407571
+        }
+      },
+      "R2_W4_Log4_Opt_g32": {
+        "unfused_unnorm_l2": {
+          "L=1": 0.2841338139398887,
+          "L=8": 1.1755374924456699,
+          "L=32": 0.4620172737364931,
+          "L=128": 1.5019215575630647
+        },
+        "unfused_renorm_l2": {
+          "L=1": 0.18730975731473146,
+          "L=8": 0.36646787863969355,
+          "L=32": 0.32812413605156787,
+          "L=128": 1.0855489773782818
+        },
+        "fused_single_rotor_l2": {
+          "L=1": 0.05870016704981132,
+          "L=8": 0.18940722596669543,
+          "L=32": 0.06390900357663729,
+          "L=128": 0.0632581134179911
+        }
+      },
+      "INT8_row": {
+        "unfused_unnorm_l2": {
+          "L=1": 0.005731743472598226,
+          "L=8": 0.008867293388899194,
+          "L=32": 0.030125959734506824,
+          "L=128": 0.07889411549514666
+        },
+        "unfused_renorm_l2": {
+          "L=1": 0.005568603805768533,
+          "L=8": 0.00822293264074967,
+          "L=32": 0.029057210748594357,
+          "L=128": 0.07868914268723386
+        },
+        "fused_single_rotor_l2": {
+          "L=1": 0.005731743472598226,
+          "L=8": 0.0026871680300079824,
+          "L=32": 0.004323858811075321,
+          "L=128": 0.006958533003157166
+        }
+      },
+      "INT4_g32": {
+        "unfused_unnorm_l2": {
+          "L=1": 0.12549703218659522,
+          "L=8": 0.31440607603306525,
+          "L=32": 0.7339564383681174,
+          "L=128": 0.2994290173134523
+        },
+        "unfused_renorm_l2": {
+          "L=1": 0.12049986753003623,
+          "L=8": 0.15791050743089383,
+          "L=32": 0.7009000207608239,
+          "L=128": 0.27208113991972344
+        },
+        "fused_single_rotor_l2": {
+          "L=1": 0.03654323994596996,
+          "L=8": 0.09491909568118517,
+          "L=32": 0.11838088310204664,
+          "L=128": 0.08376513661592246
+        }
+      },
+      "FP8_E4M3": {
+        "unfused_unnorm_l2": {
+          "L=1": 0.030290018396557497,
+          "L=8": 0.09176990637804042,
+          "L=32": 0.1205183975671856,
+          "L=128": 0.4248180432378742
+        },
+        "unfused_renorm_l2": {
+          "L=1": 0.028123728274822422,
+          "L=8": 0.07479919822494129,
+          "L=32": 0.08207189296420969,
+          "L=128": 0.40065765212963594
+        },
+        "fused_single_rotor_l2": {
+          "L=1": 0.030290018396557497,
+          "L=8": 0.044997033819585294,
+          "L=32": 0.017578963623284753,
+          "L=128": 0.021938957085583084
+        }
+      },
+      "R3_CLog8_16b": {
+        "unfused_unnorm_l2": {
+          "L=1": 0.015054512309248468,
+          "L=8": 0.051903433957644046,
+          "L=32": 0.03826663647405833,
+          "L=128": 0.18806032158635497
+        },
+        "unfused_renorm_l2": {
+          "L=1": 0.015032842560847276,
+          "L=8": 0.05007306452792317,
+          "L=32": 0.03687140334208629,
+          "L=128": 0.14236141983102005
+        },
+        "fused_single_rotor_l2": {
+          "L=1": 0.015054512309248468,
+          "L=8": 0.027189692209585534,
+          "L=32": 0.014619152857538759,
+          "L=128": 0.01504400458256197
+        }
+      }
+    },
+    "layer_64x64_rel_l2": {
+      "R2_Log8_W8A8_bitexact_gemm": {
+        "rel_l2_err": 0.03353721545113363,
+        "weight_format": "Log8 (8b)",
+        "act_format": "Log8 (8b)"
+      },
+      "R2_W4_Log4_Opt_g32_A8Log8": {
+        "rel_l2_err": 0.09602749782154836,
+        "weight_format": "Log4-Opt g32 (4b)",
+        "act_format": "Log8 (8b)"
+      },
+      "INT8_W8A8": {
+        "rel_l2_err": 0.008044351900130019,
+        "weight_format": "INT8 row (8b)",
+        "act_format": "INT8 row (8b)"
+      },
+      "INT4_g32_W4A8": {
+        "rel_l2_err": 0.09526497167899987,
+        "weight_format": "INT4 g32 (4b)",
+        "act_format": "INT8 row (8b)"
+      },
+      "FP8_E4M3_W8A8": {
+        "rel_l2_err": 0.036857343718162114,
+        "weight_format": "FP8-E4M3 (8b)",
+        "act_format": "FP8-E4M3 (8b)"
+      },
+      "R3_CLog8_Q14_CayleyDickson": {
+        "rel_l2_err": 0.01927645931778498,
+        "weight_format": "CLog8 16b/complex (8b/real scalar)",
+        "act_format": "CLog8 16b/complex (Q14 acc)"
+      },
+      "R3_CLog8_Q10_CayleyDickson": {
+        "rel_l2_err": 0.019397677982099664,
+        "weight_format": "CLog8 16b/complex (8b/real scalar)",
+        "act_format": "CLog8 16b/complex (Q10 acc)"
+      }
+    }
+  },
+  "chip_cost_accounting_256x256": {
+    "layer_shape": {
+      "d_in": 256,
+      "d_out": 256,
+      "quat_blocks": "64x64"
+    },
+    "apples_to_apples_zd_check_nj": {
+      "r2_log8_29b_zd_compute_nj": 95.801,
+      "r3_q14_32b_zd_compute_plus_reenc_nj": 77.06,
+      "r3_q10_24b_zd_compute_plus_reenc_nj": 60.256,
+      "caveat": "R3-1b power is zero-delay VCD only; R2 Shot 2 v2 / Item 13 also has extracted-SDF (2.39x glitch mult on R2 29b). Never compare R3 ZD directly against R2 SDF!"
+    },
+    "mappings": [
+      {
+        "mapping": "Dense Real on R2 Log8 (29b acc) [Baseline]",
+        "rtl_status": "UNCHANGED (R1/R2 verified)",
+        "evidence_grade": "MEASURED_POST_ROUTE_45NM (compute) + ANALYTIC_MODEL (SRAM)",
+        "independent_train_params": 65536,
+        "deployed_weight_bytes": 65536,
+        "scale_metadata_bytes": 512,
+        "total_deployed_bytes": 66048,
+        "byte_ratio_vs_dense_log8": 1.0,
+        "hbm_sram_bytes_read_b1": 66304,
+        "scalar_muls_or_log_adds": 65536,
+        "scalar_adds": 65536,
+        "sign_or_permute_ops": 0,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": "29b signed exact (D<=16,383)",
+        "cycles_on_16pe_tile": 4096,
+        "compute_energy_nj": 228.825,
+        "compute_energy_basis": "45nm extracted-SDF 3.4916 pJ/MAC (0 $mul)",
+        "sram_weight_read_energy_nj_analytic": 81.92,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 310.745,
+        "notes": "Verified R2 Mode 0 baseline; 0 multipliers, 0 R1 DSPs."
+      },
+      {
+        "mapping": "Dense Real W4-Log4-g32 on R2 Dual (4b mode) [Eq-Byte Control]",
+        "rtl_status": "UNCHANGED (R2 Shot 2 v2 verified)",
+        "evidence_grade": "MEASURED_POST_ROUTE_45NM (compute) + ANALYTIC_MODEL (SRAM)",
+        "independent_train_params": 65536,
+        "deployed_weight_bytes": 32768,
+        "scale_metadata_bytes": 4096,
+        "total_deployed_bytes": 36864,
+        "byte_ratio_vs_dense_log8": 0.5581395348837209,
+        "hbm_sram_bytes_read_b1": 37120,
+        "scalar_muls_or_log_adds": 65536,
+        "scalar_adds": 65536,
+        "sign_or_permute_ops": 0,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": "32b signed (29b exact applicable)",
+        "cycles_on_16pe_tile": 4096,
+        "compute_energy_nj": 213.582,
+        "compute_energy_basis": "45nm extracted-SDF 3.2590 pJ/MAC (0 $mul)",
+        "sram_weight_read_energy_nj_analytic": 40.96,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 254.542,
+        "notes": "Full dense capacity at 0.56x bytes; beats W4-INT4 Booth under real SDF (-6.0%)."
+      },
+      {
+        "mapping": "Dense Real W4-INT4-g32 Booth [Eq-Byte Incumbent]",
+        "rtl_status": "UNCHANGED (R2 Shot 2 v2 verified)",
+        "evidence_grade": "MEASURED_POST_ROUTE_45NM (compute) + ANALYTIC_MODEL (SRAM)",
+        "independent_train_params": 65536,
+        "deployed_weight_bytes": 32768,
+        "scale_metadata_bytes": 4096,
+        "total_deployed_bytes": 36864,
+        "byte_ratio_vs_dense_log8": 0.5581395348837209,
+        "hbm_sram_bytes_read_b1": 37120,
+        "scalar_muls_or_log_adds": 65536,
+        "scalar_adds": 65536,
+        "sign_or_permute_ops": 0,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": "32b signed",
+        "cycles_on_16pe_tile": 4096,
+        "compute_energy_nj": 227.181,
+        "compute_energy_basis": "45nm extracted-SDF 3.4665 pJ/MAC (16x 4x8 Booth muls)",
+        "sram_weight_read_energy_nj_analytic": 40.96,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 268.141,
+        "notes": "The equal-byte bar that defeated R3-2 Complex-Linear by 0.117 nats."
+      },
+      {
+        "mapping": "Quat-Expanded (Host-Expanded 4x4) on UNCHANGED R1/R2 Log8",
+        "rtl_status": "UNCHANGED (0 RTL changes, runs on physical F2 & R2 today)",
+        "evidence_grade": "MEASURED_POST_ROUTE_45NM (compute) + ANALYTIC_MODEL (SRAM)",
+        "independent_train_params": 16384,
+        "deployed_weight_bytes": 65536,
+        "scale_metadata_bytes": 512,
+        "total_deployed_bytes": 66048,
+        "byte_ratio_vs_dense_log8": 1.0,
+        "hbm_sram_bytes_read_b1": 66304,
+        "scalar_muls_or_log_adds": 65536,
+        "scalar_adds": 65536,
+        "sign_or_permute_ops": 0,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": "29b signed exact (D<=16,383)",
+        "cycles_on_16pe_tile": 4096,
+        "compute_energy_nj": 228.825,
+        "compute_energy_basis": "45nm extracted-SDF 3.4916 pJ/MAC (identical to Dense R2)",
+        "sram_weight_read_energy_nj_analytic": 81.92,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 310.745,
+        "notes": "WARNING: Expanding 4 scalars -> 16 entries destroys the 4x byte win! 1.0x deployed bytes, 1.0x BW, 1.0x MACs."
+      },
+      {
+        "mapping": "Quat-Packed (8b Log8) on R2 + Proposed Sign/Permute Fetch Unit",
+        "rtl_status": "NEW_RTL_NEEDED (4-way lane mux + 1-bit sign XOR per weight fetch)",
+        "evidence_grade": "ANALYTIC_MODEL (anchored to MEASURED_POST_ROUTE_45NM R2 29b PE)",
+        "independent_train_params": 16384,
+        "deployed_weight_bytes": 16384,
+        "scale_metadata_bytes": 512,
+        "total_deployed_bytes": 16896,
+        "byte_ratio_vs_dense_log8": 0.2558139534883721,
+        "hbm_sram_bytes_read_b1": 17152,
+        "scalar_muls_or_log_adds": 65536,
+        "scalar_adds": 65536,
+        "sign_or_permute_ops": 65536,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": "29b signed exact (D<=16,383)",
+        "cycles_on_16pe_tile": 4096,
+        "compute_energy_nj": 232.758,
+        "compute_energy_basis": "3.4916 pJ/MAC (45nm SDF) + 0.06 pJ/MAC analytic mux/XOR",
+        "sram_weight_read_energy_nj_analytic": 20.48,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 253.238,
+        "notes": "Saves 4x weight SRAM/HBM bytes & read energy ONLY via new fetch permute/sign RTL; 1.0x MACs (no compute speedup!)."
+      },
+      {
+        "mapping": "Quat-Packed (4b Log4-g32) on R2 Dual + Proposed Sign/Permute Fetch",
+        "rtl_status": "NEW_RTL_NEEDED (4-way lane mux + sign XOR on 4b nibbles)",
+        "evidence_grade": "ANALYTIC_MODEL (anchored to MEASURED_POST_ROUTE_45NM R2 Dual 4b PE)",
+        "independent_train_params": 16384,
+        "deployed_weight_bytes": 8192,
+        "scale_metadata_bytes": 1024,
+        "total_deployed_bytes": 9216,
+        "byte_ratio_vs_dense_log8": 0.13953488372093023,
+        "hbm_sram_bytes_read_b1": 9472,
+        "scalar_muls_or_log_adds": 65536,
+        "scalar_adds": 65536,
+        "sign_or_permute_ops": 65536,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": "32b signed",
+        "cycles_on_16pe_tile": 4096,
+        "compute_energy_nj": 217.514,
+        "compute_energy_basis": "3.2590 pJ/MAC (45nm SDF) + 0.06 pJ/MAC analytic mux/XOR",
+        "sram_weight_read_energy_nj_analytic": 10.24,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 227.754,
+        "notes": "Extreme 0.14x deployed bytes (8x weight compression), but high quantization risk on unit rotors unless renormalized."
+      },
+      {
+        "mapping": "Quat-8mult (8 mul + 28 add) on R2 [Anti-Pattern for Zero-Mul Log8]",
+        "rtl_status": "NEW_RTL_NEEDED (deep pre-adder + post-adder + div2 network)",
+        "evidence_grade": "ANALYTIC_MODEL (warned by MEASURED_POST_ROUTE_45NM Item 14 SDF)",
+        "independent_train_params": 16384,
+        "deployed_weight_bytes": 16384,
+        "scale_metadata_bytes": 512,
+        "total_deployed_bytes": 16896,
+        "byte_ratio_vs_dense_log8": 0.2558139534883721,
+        "hbm_sram_bytes_read_b1": 17152,
+        "scalar_muls_or_log_adds": 32768,
+        "scalar_adds": 114688,
+        "sign_or_permute_ops": 16384,
+        "sheet_flat_reenc_conversions": 0,
+        "accumulator_bits": ">=31b signed (pre-add bit growth + div2)",
+        "cycles_on_16pe_tile": 2048,
+        "compute_energy_nj": 165.898,
+        "compute_energy_basis": "ANALYTIC warning: pre/post adders break pure Log8 Sheet (requires Flat adds + re-encode or multiplier!)",
+        "sram_weight_read_energy_nj_analytic": 20.48,
+        "reenc_energy_nj": 0.0,
+        "total_modeled_energy_nj": 186.378,
+        "notes": "CRITICAL: quat_8mult adds inputs BEFORE multiplying -> breaks Log8 encoding (you cannot add Log8 codes without decoding to Flat & re-encoding!). Wins in ZK/R1CS/FHE/32b DSP, NOT Log8 silicon!"
+      },
+      {
+        "mapping": "Quat-CayleyDickson on R3 CLog8 Q14/32b (with flat_to_sheet_reenc)",
+        "rtl_status": "SCHEDULE_CHANGE (uses existing R3 conj_en; needs Cayley-Dickson sequencer + reenc)",
+        "evidence_grade": "MEASURED_POST_ROUTE_45NM_ZD (R3-1b zero-delay, NO SDF yet) + ANALYTIC_MODEL (SRAM)",
+        "independent_train_params": 16384,
+        "deployed_weight_bytes": 16384,
+        "scale_metadata_bytes": 256,
+        "total_deployed_bytes": 16640,
+        "byte_ratio_vs_dense_log8": 0.25193798449612403,
+        "hbm_sram_bytes_read_b1": 16896,
+        "scalar_muls_or_log_adds": 16384,
+        "scalar_adds": 32768,
+        "sign_or_permute_ops": 8192,
+        "sheet_flat_reenc_conversions": 128,
+        "accumulator_bits": "32b signed (Q14, 4.2-dec)",
+        "cycles_on_16pe_tile": 2048,
+        "compute_energy_nj": 76.636,
+        "compute_energy_basis": "45nm ZERO-DELAY 4.6775 pJ/CMAC (R3-1b; SDF not yet run \u2014 do NOT compare raw against R2 SDF!)",
+        "sram_weight_read_energy_nj_analytic": 20.48,
+        "reenc_energy_nj": 0.423,
+        "total_modeled_energy_nj": 97.54,
+        "notes": "R3-1b ZD energy: 76.64 nJ compute + 0.42 nJ reenc (amortized at K=128) + +0.0022..0.0032 nats RTL reenc drift. Compare apples-to-apples ZD vs R2 Log8 29b ZD (95.80 nJ)."
+      }
+    ],
+    "unsupported_by_target": {
+      "R1_F2_VU47P_unchanged": [
+        "Native packed 4-scalar -> 4x4 Hamilton expansion (requires host-side 4x expansion)",
+        "Native arbitrary Cl(p,q,r) multivector geometric product",
+        "On-chip Spin(3) bivector exp/sin/cos rotor synthesis or unit-norm rsqrt per block",
+        "Polar Sheet addition without Flat decode"
+      ],
+      "R2_45nm_Real_Log8_unchanged": [
+        "Packed quaternion weight fetch without 4-way sign/permute mux",
+        "Pre-multiply additions required by quat_8mult (cannot add in log-domain without Flat decode + re-encode)",
+        "Relativistic Cl(1,3) indefinite metric signature handling without explicit sign masks"
+      ],
+      "R3_45nm_CLog8_unchanged": [
+        "Full 4-component non-abelian Spin(3) state multiplication in one PE without Cayley-Dickson 2-pass scheduling",
+        "Un-converted Sheet addition (every sum forces Sheet->Flat, and next layer forces Flat->Sheet at 3.308 pJ/conv + 0.0022-0.0032 nats)",
+        "Short-dot (K=1..2) per-rotor sandwiches: 3.308 pJ/conv re-encode adds +35-45% energy penalty!",
+        "Relativistic Cl(1,3) hyperbolic boosts (cosh/sinh indefinite metric) without Mode 0/real split"
+      ]
+    }
+  },
+  "benchmarks": {
+    "benchmark_a_spin3_kinematics": {
+      "epistemic_grade": "EMPIRICAL_3SEED_CPU",
+      "elapsed_s": 23.21,
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "steps": 350,
+      "arms": {
+        "dense": {
+          "params": 5699,
+          "deployed_bytes_fp16": 11398,
+          "id_mse_mean": 0.12234192341566086,
+          "id_mse_std": 0.002796397857941236,
+          "ood_mse_mean": 0.34994829694430035,
+          "ood_mse_std": 0.012115838706420126,
+          "id_cos_mean": 0.8163326183954874,
+          "ood_cos_mean": 0.2588282724221547,
+          "per_seed": [
+            {
+              "seed": 101,
+              "id_mse": 0.11974194645881653,
+              "ood_mse": 0.3332560360431671,
+              "id_cos": 0.8176999688148499,
+              "ood_cos": 0.30436572432518005
+            },
+            {
+              "seed": 202,
+              "id_mse": 0.12622258067131042,
+              "ood_mse": 0.3549453020095825,
+              "id_cos": 0.8130184412002563,
+              "ood_cos": 0.23968642950057983
+            },
+            {
+              "seed": 303,
+              "id_mse": 0.12106124311685562,
+              "ood_mse": 0.36164355278015137,
+              "id_cos": 0.8182794451713562,
+              "ood_cos": 0.23243266344070435
+            }
+          ]
+        },
+        "lowrank": {
+          "params": 1851,
+          "deployed_bytes_fp16": 3702,
+          "id_mse_mean": 0.1231964851419131,
+          "id_mse_std": 0.001819362460782649,
+          "ood_mse_mean": 0.35402487715085346,
+          "ood_mse_std": 0.012192703746033071,
+          "id_cos_mean": 0.7987165649731954,
+          "ood_cos_mean": 0.27379001677036285,
+          "per_seed": [
+            {
+              "seed": 101,
+              "id_mse": 0.12119510024785995,
+              "ood_mse": 0.3670831620693207,
+              "id_cos": 0.7937371134757996,
+              "ood_cos": 0.2279139906167984
+            },
+            {
+              "seed": 202,
+              "id_mse": 0.12279683351516724,
+              "ood_mse": 0.35724785923957825,
+              "id_cos": 0.8044999837875366,
+              "ood_cos": 0.2881488502025604
+            },
+            {
+              "seed": 303,
+              "id_mse": 0.1255975216627121,
+              "ood_mse": 0.3377436101436615,
+              "id_cos": 0.79791259765625,
+              "ood_cos": 0.30530720949172974
+            }
+          ]
+        },
+        "complex": {
+          "params": 3011,
+          "deployed_bytes_fp16": 6022,
+          "id_mse_mean": 0.14432369669278464,
+          "id_mse_std": 0.0016974955892612002,
+          "ood_mse_mean": 0.35439489285151166,
+          "ood_mse_std": 0.009977226672453708,
+          "id_cos_mean": 0.7883788744608561,
+          "ood_cos_mean": 0.2913957436879476,
+          "per_seed": [
+            {
+              "seed": 101,
+              "id_mse": 0.14202670753002167,
+              "ood_mse": 0.3405575454235077,
+              "id_cos": 0.7878734469413757,
+              "ood_cos": 0.307522177696228
+            },
+            {
+              "seed": 202,
+              "id_mse": 0.14607644081115723,
+              "ood_mse": 0.3589232861995697,
+              "id_cos": 0.7856900691986084,
+              "ood_cos": 0.2771323323249817
+            },
+            {
+              "seed": 303,
+              "id_mse": 0.144867941737175,
+              "ood_mse": 0.3637038469314575,
+              "id_cos": 0.7915731072425842,
+              "ood_cos": 0.28953272104263306
+            }
+          ]
+        },
+        "quat": {
+          "params": 1667,
+          "deployed_bytes_fp16": 3334,
+          "id_mse_mean": 0.15385878582795462,
+          "id_mse_std": 0.003665949368128104,
+          "ood_mse_mean": 0.3407030900319417,
+          "ood_mse_std": 0.014277043098029478,
+          "id_cos_mean": 0.7694840232531229,
+          "ood_cos_mean": 0.28617772459983826,
+          "per_seed": [
+            {
+              "seed": 101,
+              "id_mse": 0.15620560944080353,
+              "ood_mse": 0.32969096302986145,
+              "id_cos": 0.7638450860977173,
+              "ood_cos": 0.2996368408203125
+            },
+            {
+              "seed": 202,
+              "id_mse": 0.1486818641424179,
+              "ood_mse": 0.3608652353286743,
+              "id_cos": 0.7733014822006226,
+              "ood_cos": 0.22625336050987244
+            },
+            {
+              "seed": 303,
+              "id_mse": 0.1566888839006424,
+              "ood_mse": 0.33155307173728943,
+              "id_cos": 0.771305501461029,
+              "ood_cos": 0.33264297246932983
+            }
+          ]
+        },
+        "spin3_equivariant": {
+          "params": 16,
+          "deployed_bytes_fp16": 32,
+          "id_mse_mean": 9.792188806412421e-12,
+          "id_mse_std": 7.371655837964712e-12,
+          "ood_mse_mean": 9.914325373765303e-12,
+          "ood_mse_std": 7.406862952422859e-12,
+          "id_cos_mean": 1.0,
+          "ood_cos_mean": 1.0,
+          "per_seed": [
+            {
+              "seed": 101,
+              "id_mse": 1.8464568415921256e-11,
+              "ood_mse": 1.8532765599932333e-11,
+              "id_cos": 1.0,
+              "ood_cos": 1.0
+            },
+            {
+              "seed": 202,
+              "id_mse": 4.455760033942463e-13,
+              "ood_mse": 4.491093098541593e-13,
+              "id_cos": 1.0,
+              "ood_cos": 1.0
+            },
+            {
+              "seed": 303,
+              "id_mse": 1.046642199992176e-11,
+              "ood_mse": 1.0761101211509416e-11,
+              "id_cos": 1.0,
+              "ood_cos": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "benchmark_b_byte_lm_100k": {
+      "epistemic_grade": "EMPIRICAL_3SEED_CPU",
+      "corpus": "experiments/eml_lm_scaling/b3_corpus_ctx128.npz",
+      "anchor_shape": {
+        "width": 60,
+        "hidden": 164,
+        "layers": 2,
+        "heads": 4
+      },
+      "quat_eq_params_shape": {
+        "width": 116,
+        "hidden": 340,
+        "layers": 2,
+        "heads": 4
+      },
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "steps": 320,
+      "batch_size": 24,
+      "tokens_per_model": 983040,
+      "test_tokens_evaluated": 8192,
+      "elapsed_s": 330.75,
+      "arms": {
+        "B0_real_dense": {
+          "train_params_total": 100064,
+          "train_params_block_linear": 69088,
+          "deployed_bytes": 200128,
+          "kv_bytes_per_tok_bf16": 480,
+          "lr": 0.01,
+          "val_nll_mean": 1.9922956029574077,
+          "val_nll_std": 0.011367737846867084,
+          "test_nll_mean": 1.76387353738149,
+          "test_nll_std": 0.00899571190096307,
+          "delta_vs_B0_mean": 0.0,
+          "delta_vs_B0_per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "delta_vs_B1_int4_mean": -0.006134629249572754,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 1.9917953610420227,
+              "test_nll": 1.764836847782135
+            },
+            {
+              "seed": 202,
+              "val_nll": 2.0064615607261658,
+              "test_nll": 1.774377703666687
+            },
+            {
+              "seed": 303,
+              "val_nll": 1.9786298871040344,
+              "test_nll": 1.7524060606956482
+            }
+          ]
+        },
+        "B2_logmup_eml": {
+          "train_params_total": 100064,
+          "train_params_block_linear": 69088,
+          "deployed_bytes": 115680,
+          "kv_bytes_per_tok_bf16": 480,
+          "lr": 0.025,
+          "val_nll_mean": 2.2688225507736206,
+          "val_nll_std": 0.05048455584717308,
+          "test_nll_mean": 2.0045434832572937,
+          "test_nll_std": 0.057217102454027974,
+          "delta_vs_B0_mean": 0.24066994587580362,
+          "delta_vs_B0_per_seed": [
+            0.29468,
+            0.15126,
+            0.27607
+          ],
+          "delta_vs_B1_int4_mean": 0.23453531662623087,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 2.3111989498138428,
+              "test_nll": 2.059515655040741
+            },
+            {
+              "seed": 202,
+              "val_nll": 2.197872757911682,
+              "test_nll": 1.9256352186203003
+            },
+            {
+              "seed": 303,
+              "val_nll": 2.297395944595337,
+              "test_nll": 2.02847957611084
+            }
+          ]
+        },
+        "B4_lowrank_eq_qbyte": {
+          "train_params_total": 49440,
+          "train_params_block_linear": 18464,
+          "deployed_bytes": 98880,
+          "kv_bytes_per_tok_bf16": 480,
+          "lr": 0.01,
+          "val_nll_mean": 2.0980233351389566,
+          "val_nll_std": 0.005059968073166295,
+          "test_nll_mean": 1.8747749129931133,
+          "test_nll_std": 0.010205025479373884,
+          "delta_vs_B0_mean": 0.11090137561162312,
+          "delta_vs_B0_per_seed": [
+            0.1212,
+            0.08695,
+            0.12455
+          ],
+          "delta_vs_B1_int4_mean": 0.10476674636205037,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 2.102223575115204,
+              "test_nll": 1.886037528514862
+            },
+            {
+              "seed": 202,
+              "val_nll": 2.100940525531769,
+              "test_nll": 1.8613283038139343
+            },
+            {
+              "seed": 303,
+              "val_nll": 2.0909059047698975,
+              "test_nll": 1.8769589066505432
+            }
+          ]
+        },
+        "C_complex_eq_width": {
+          "train_params_total": 65984,
+          "train_params_block_linear": 35008,
+          "deployed_bytes": 131968,
+          "kv_bytes_per_tok_bf16": 480,
+          "lr": 0.01,
+          "val_nll_mean": 1.970776081085205,
+          "val_nll_std": 0.01385871984968002,
+          "test_nll_mean": 1.7474527756373088,
+          "test_nll_std": 0.006337261970691219,
+          "delta_vs_B0_mean": -0.016420761744181316,
+          "delta_vs_B0_per_seed": [
+            -0.01058,
+            -0.03538,
+            -0.0033
+          ],
+          "delta_vs_B1_int4_mean": -0.02255539099375407,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 1.9571115374565125,
+              "test_nll": 1.7542550563812256
+            },
+            {
+              "seed": 202,
+              "val_nll": 1.9897761940956116,
+              "test_nll": 1.7389981150627136
+            },
+            {
+              "seed": 303,
+              "val_nll": 1.9654405117034912,
+              "test_nll": 1.749105155467987
+            }
+          ]
+        },
+        "Q_quat_eq_width": {
+          "train_params_total": 48944,
+          "train_params_block_linear": 17968,
+          "deployed_bytes": 97888,
+          "kv_bytes_per_tok_bf16": 480,
+          "lr": 0.01,
+          "val_nll_mean": 1.9925881425539653,
+          "val_nll_std": 0.013104134500738992,
+          "test_nll_mean": 1.7552409768104553,
+          "test_nll_std": 0.005745347840476251,
+          "delta_vs_B0_mean": -0.00863256057103475,
+          "delta_vs_B0_per_seed": [
+            -0.01305,
+            -0.01104,
+            -0.00181
+          ],
+          "delta_vs_B1_int4_mean": -0.014767189820607504,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 1.979931354522705,
+              "test_nll": 1.7517893314361572
+            },
+            {
+              "seed": 202,
+              "val_nll": 2.0106396675109863,
+              "test_nll": 1.7633368968963623
+            },
+            {
+              "seed": 303,
+              "val_nll": 1.9871934056282043,
+              "test_nll": 1.7505967020988464
+            }
+          ]
+        },
+        "Q_quat_eq_params": {
+          "train_params_total": 127840,
+          "train_params_block_linear": 68192,
+          "deployed_bytes": 255680,
+          "kv_bytes_per_tok_bf16": 928,
+          "lr": 0.01,
+          "val_nll_mean": 1.9048311114311218,
+          "val_nll_std": 0.01243877800725974,
+          "test_nll_mean": 1.6576157013575237,
+          "test_nll_std": 0.008659702032993696,
+          "delta_vs_B0_mean": -0.10625783602396648,
+          "delta_vs_B0_per_seed": [
+            -0.11082,
+            -0.1251,
+            -0.08285
+          ],
+          "delta_vs_B1_int4_mean": -0.11239246527353923,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 1.8873358368873596,
+              "test_nll": 1.654018759727478
+            },
+            {
+              "seed": 202,
+              "val_nll": 1.9119908809661865,
+              "test_nll": 1.6492760181427002
+            },
+            {
+              "seed": 303,
+              "val_nll": 1.9151666164398193,
+              "test_nll": 1.6695523262023926
+            }
+          ]
+        },
+        "B1_real_int4_g32": {
+          "train_params_total": 100064,
+          "train_params_block_linear": 69088,
+          "deployed_bytes": 100814,
+          "kv_bytes_per_tok_bf16": 480,
+          "lr": 0.01,
+          "val_nll_mean": 2.001331150531769,
+          "val_nll_std": 0.01113978201063746,
+          "test_nll_mean": 1.7700081666310628,
+          "test_nll_std": 0.007319503148131084,
+          "delta_vs_B0_mean": 0.006134629249572754,
+          "delta_vs_B0_per_seed": [
+            0.00696,
+            0.00357,
+            0.00788
+          ],
+          "delta_vs_B1_int4_mean": 0.0,
+          "per_seed": [
+            {
+              "seed": 101,
+              "val_nll": 2.0007829666137695,
+              "test_nll": 1.771792471408844
+            },
+            {
+              "seed": 202,
+              "val_nll": 2.0152403712272644,
+              "test_nll": 1.7779463529586792
+            },
+            {
+              "seed": 303,
+              "val_nll": 1.9879701137542725,
+              "test_nll": 1.7602856755256653
+            }
+          ]
+        }
+      }
+    }
+  }
+}

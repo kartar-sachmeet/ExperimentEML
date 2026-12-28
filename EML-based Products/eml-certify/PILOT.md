@@ -35,3 +35,74 @@ On the reported Intel Core i9-9980HK CPU, one thread, eager inference, default P
 Keep both baselines. GELU passes 0.0005 but loses on time. At −2.87109375 the error exceeds 0.00045156, ruling out 0.00045. For 0.000475 the bound straddles the threshold. Tighten refinement before deciding. Hard sigmoid is quicker but at −1.95703125 the error exceeds 0.0500394. These are substitution failures under illustrative policies. Finite grid comparisons between runtime operators give no continuum guarantee for compiled code.
 
 Reopen with a customer's kernel, target device, agreed budget and representative batch. Measure end-to-end latency and verify the actual rounding model before release. Offer a fixed-scope evaluation only if that need is confirmed. Integration effort, support costs and price remain unknown.
+
+## Target-device audit · 21 December 2026
+
+The December 19 results above remain the historical baseline. For a fresh comparison,
+start in this directory with the target PyTorch environment and enough address space
+for the runtime (omit the earlier CPU memory limit).
+
+```bash
+../../.venv/bin/python pilot.py --case gelu --budget 5e-4 --device cpu --dtype fp32 \
+  --size 65537 --warmup 2 --rounds 10 --calls 50 --rounding-model nearest \
+  --json audit.json --markdown audit.md
+```
+
+Choose `fp16`, `bf16`, `fp32` or `fp64`. Use `--device gpu` for the installed CUDA
+or ROCm backend, or require `cuda` or `rocm` explicitly. An unavailable device
+fails the run. Optional `--backend inductor` compiles both GPU operators through
+PyTorch Inductor with Triton installed. Inspect generated code separately to
+identify the instructions actually dispatched. The harness checks the pinned
+reference file hash across builds. Use `--allow-source-mismatch` to investigate
+another source version. Review the recorded digest and build before relying on it.
+
+Both operators use the same resident input cast from a CPU float64 grid. Low
+precision can repeat inputs. The alternating wall-clock measurements exclude
+initial compilation, input transfer and accuracy checks. GPU synchronization
+brackets each group of calls. JSON retains raw per-batch averages.
+
+The sampled comparison uses each operator's eager CPU float64 output at those
+rounded inputs as a proxy. **Nearest** requires zero representable steps from
+that proxy cast to target precision. **Fast-math** (`--rounding-model fast-math`)
+allows four steps as an illustrative policy. Override either with
+`--ulp-tolerance N` to model an agreed output allowance. These settings neither
+change compiler flags nor establish instruction-level bounds for `ex2.approx`
+or `rcp.approx`. Near zero inspect the absolute error alongside ULP distance.
+FP64 on CPU compares against the same implementation and provides no independent
+rounding evidence.
+
+Check the candidate against the float64 **baseline** separately from its own
+rounding tolerance. Keep the baseline if the real gate fails, sampled error
+exceeds budget, a rounding check fails or median latency increases. A favorable
+sample warrants testing the customer's compiled workload. Only the real
+formula verdict determines the CI exit code. JSON also goes to stdout.
+
+## Customer audit bundle
+
+[Outreach and fixed-scope SOW](OUTREACH_AND_SOW.md) · The standalone harness implements a finite CPU regression gate. Use separate model certificates and target measurements for any additional SOW criteria.
+
+From this directory, try a public fixture with Python 3.10+ and a C compiler on Linux.
+
+```bash
+mkdir -p demo
+printf '%s\n' 'Check the identity on [-1,1] with zero tolerance.' > demo/brief.md
+printf '%s\n' 'def kernel(x): return x' > demo/base.py
+printf '%s\n' 'double kernel(double x) { return x; }' > demo/new.c
+python audit_customer_kernel.py --brief demo/brief.md --baseline demo/base.py \
+  --candidate demo/new.c --domain -1 1 --budget 0 --out demo/bundle
+```
+
+Use trusted, deterministic, self-contained files only. Code runs with your permissions.
+Supply a nonempty UTF-8 brief. The certificate hashes it for identification. CLI arguments define the contract.
+Python takes a scalar float and C99 exports `double kernel(double)`. For Torch install torch
+and pass `--baseline-kind torch` or `--candidate-kind torch` for a Python file defining
+`kernel(x)` on a CPU float64 vector with the same output shape and dtype. Use pure functions.
+Compare timings within the same adapter for kernel performance. Mixed adapters include different wrapper costs.
+
+The maximum absolute difference on the inclusive grid (`--points 4097`) determines
+GO (0) or NO-GO (1). Invalid evidence gives UNRESOLVED (2). Block any nonzero exit,
+missing bundle or crash. Timings (`--rounds 10`) are advisory. Inspect `certificate.json`
+and `report.md`. For CI, run inside the checkout, keep the script and sanitized inputs
+in the repository and copy `kernel-audit.yml` to `.github/workflows/`. External files
+must be staged at `audit-inputs/<brief|baseline|candidate>/<filename>` in the checkout. Review artifact access
+before enabling uploads. Keep confidential briefs and kernels out of public repositories.

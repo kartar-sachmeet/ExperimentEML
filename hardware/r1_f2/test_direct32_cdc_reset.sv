@@ -14,6 +14,10 @@ module xpm_fifo_async #(
     output wire [READ_DATA_WIDTH-1:0] dout,
     output wire full,empty,wr_rst_busy,rd_rst_busy
 );
+    initial if (FIFO_MEMORY_TYPE!="distributed" || FIFO_WRITE_DEPTH!=16 ||
+        WRITE_DATA_WIDTH!=READ_DATA_WIDTH || READ_MODE!="fwft" || FIFO_READ_LATENCY!=0 ||
+        CDC_SYNC_STAGES!=2 || RELATED_CLOCKS!=0 || USE_ADV_FEATURES!="0000" || SIM_ASSERT_CHK!=1)
+        $fatal(1,"unexpected XPM FIFO configuration");
     wire ready,valid;
     model_queue #(WRITE_DATA_WIDTH) q(wr_clk,rst,rd_clk,din,wr_en,ready,dout,valid,rd_en);
     assign full=!ready;

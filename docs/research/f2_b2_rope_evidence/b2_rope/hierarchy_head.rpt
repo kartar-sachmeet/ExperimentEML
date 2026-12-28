@@ -1,0 +1,40 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Dec 25 16:16:48 2026
+| Host         : ip-172-31-14-96.ec2.internal running 64-bit Rocky Linux release 8.10 (Green Obsidian)
+| Command      : report_utilization -hierarchical -hierarchical_depth 5 -file /home/rocky/out/b2_rope/signoff/hierarchy.rpt
+| Design       : top
+| Device       : xcvu47p-fsvh2892-2-e
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------------+-------------------------------------------------------------------+----------------+--------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+|                       Instance                       |                               Module                              |  PR Attribute  | Total PPLOCs | Total LUTs | Logic LUTs | LUTRAMs | SRLs |   FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------------------------------------+-------------------------------------------------------------------+----------------+--------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+| top                                                  |                                                             (top) |              - |         3867 |     536039 |     503527 |   26242 | 6270 | 383366 |    241 |     16 |  368 |          3 |
+|   SL                                                 |                                                         static_sh |         Static |            - |          2 |          2 |       0 |    0 |     70 |      0 |      0 |    0 |          0 |
+|     SH_ICAP                                          |                                                           sh_icap |         Static |            - |          0 |          0 |       0 |    0 |     69 |      0 |      0 |    0 |          0 |
+|       AXI_HWICAP                                     |                                                      axi_hwicap_0 |         Static |            - |          0 |          0 |       0 |    0 |     69 |      0 |      0 |    0 |          0 |
+|         U0                                           |                                                        axi_hwicap |         Static |            - |          0 |          0 |       0 |    0 |     69 |      0 |      0 |    0 |          0 |
+|           ICAP_SHARED.HWICAP_CTRL_I                  |                                                     hwicap_shared |         Static |            - |          0 |          0 |       0 |    0 |     69 |      0 |      0 |    0 |          0 |
+|   WRAPPER                                            |                                                           WRAPPER |              - |            - |     536037 |     503525 |   26242 | 6270 | 383296 |    241 |     16 |  368 |          3 |
+|     CL                                               |                                                       cl_mem_perf | Reconfigurable |         3867 |     533117 |     500605 |   26242 | 6270 | 373039 |    241 |     16 |  368 |          3 |
+|       (CL)                                           |                                                       cl_mem_perf | Reconfigurable |            - |        384 |        384 |       0 |    0 |     70 |      0 |      0 |    0 |          0 |
+|       AWS_CLK_GEN                                    |                                                       aws_clk_gen | Reconfigurable |            - |       5471 |       5471 |       0 |    0 |   7740 |      0 |      0 |    0 |          0 |
+|         SLICE_AXIL_REG                               |                                       cl_axi_register_slice_light | Reconfigurable |            - |         14 |         14 |       0 |    0 |    100 |      0 |      0 |    0 |          0 |
+|           inst                                       |                  axi_register_slice_v2_1_36_axi_register_slice__6 | Reconfigurable |            - |         14 |         14 |       0 |    0 |    100 |      0 |      0 |    0 |          0 |
+|         AWS_CLK_REGS_I                               |                                                      aws_clk_regs | Reconfigurable |            - |         77 |         77 |       0 |    0 |    204 |      0 |      0 |    0 |          0 |
+|           (AWS_CLK_REGS_I)                           |                                                      aws_clk_regs | Reconfigurable |            - |         60 |         60 |       0 |    0 |    145 |      0 |      0 |    0 |          0 |
+|           AXIL_TO_CFG_CNV_I                          |                                                   axil_to_cfg_cnv | Reconfigurable |            - |         17 |         17 |       0 |    0 |     51 |      0 |      0 |    0 |          0 |
+|         AXIL_CLK_CNV_I                               |                           cl_axi_clock_converter_light__xdcDup__1 | Reconfigurable |            - |         43 |         43 |       0 |    0 |    374 |      0 |      0 |    0 |          0 |

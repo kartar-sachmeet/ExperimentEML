@@ -19,5 +19,6 @@ Modeled on strict formal-verification standards (inspired by [Monogate](https://
 ## 2. Live Axiom & Verification Audit Rules
 
 - **Lean 4 Standard Axiom Boundary:** Live verifications in `eml/lean_verify.py` enforce `ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}` and reject `sorryAx` or custom axioms.
+- **Standalone Lean CI** runs `cd lean && lake env python3 ../scripts/audit_standalone.py` after fetching Mathlib. It compares tracked standalone paths with the manifest, compiles fresh copies with warnings as errors and checks per-module theorem counts and transitive axiom dependencies with the same compiled audit. These declarations remain separate from the EML ledger totals.
 - **Branch-Cut Discipline (`mod 2πi`):** `Log(-1) = πi` obeys principal-branch semantics in both Arb (`flint.acb`) and Lean's `Complex.log`. Any equality holding only up to $2\pi i k$ is explicitly partitioned into sheet-sensitive / `mod 2πi` classes rather than global identities.
 - **No Hand-Typed Numbers:** Live dashboard telemetry (`GET /api/ledger`, `GET /api/atlas`) is emitted directly from `eml/ledger.py` scanning `lean/EML/*.lean` and persisted experiment JSONs on disk.

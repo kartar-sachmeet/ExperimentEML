@@ -2,9 +2,20 @@
 // idle, then pulse start. Reset the job after a fault and discard its outputs.
 // Each paired beat is {port1,port0}. Each group of 32 rows has two header beats
 // (signed Q18 row peaks) followed by tightly packed 448-bit column vectors.
-module hbm_bank #(parameter integer GROUPS=4) (
+// R1_LOG8_BATCH adds BATCH-1 contexts that share every weight beat. Each
+// context preloads through its own valid/ready pair and drains with context 0.
+module hbm_bank #(parameter integer GROUPS=4
+`ifdef R1_LOG8_BATCH
+ , parameter integer BATCH=2
+`endif
+) (
 `ifdef QWEN_TILE
  input wire quad, output wire [1:0] out_pos,
+`endif
+`ifdef R1_LOG8_BATCH
+ input wire [BATCH-2:0] extra_valid, output wire [BATCH-2:0] extra_ready,
+ input wire [33:0] extra_act [0:BATCH-2],
+ output wire [63:0] extra_data [0:BATCH-2],
 `endif
  input wire clk,rst,start,wide,reuse,
  input wire [31:0] act_tag,
@@ -39,7 +50,11 @@ module hbm_bank #(parameter integer GROUPS=4) (
 `endif
  localparam [COL_BITS-1:0] SHORT_LAST=COL_BITS'(SHORT_DEPTH-1), LONG_LAST=COL_BITS'(LONG_DEPTH-1);
  localparam signed [32:0] SHORT_FRAC=59-$clog2(SHORT_DEPTH), LONG_FRAC=59-$clog2(LONG_DEPTH);
+`ifdef R1_LOG8
+ wire [34:0] bytes=wide ? 35'd143424 : 35'd24640;
+`else
  wire [34:0] bytes=wide ? GROUPS*(2+LONG_DEPTH*7/8)*32 : GROUPS*(2+SHORT_DEPTH*7/8)*32;
+`endif
  reg [33:0] origin [0:1];
 `ifdef QWEN_TILE
  reg [14:0] loaded;
@@ -115,7 +130,11 @@ module hbm_bank #(parameter integer GROUPS=4) (
  reg [8:0] offset;
 `ifdef QWEN_R1
  // Constant folding keeps descriptor math independent of runtime data.
+`ifdef R1_LOG8
+ localparam integer LS=4482, SS=770;
+`else
  localparam integer LS=GROUPS*7842, SS=GROUPS*1346;
+`endif
  wire [6:0] tiles=long_row ? 7'((LS+511)/512) : 7'((SS+127)/128);
  wire [9:0] tail=long_row ? 10'(LS%512) : 10'(SS%128);
  wire [9:0] chunk=long_row ? 10'd512 : 10'd128;
@@ -171,12 +190,24 @@ module hbm_bank #(parameter integer GROUPS=4) (
  wire [511:0] word=fifo[rp];
  reg [1:0] headers,group_idx;
  reg [COL_BITS-1:0] col;
+`ifdef R1_LOG8_K2
+ localparam integer STEP=2;
+ wire last=col+1'b1==(long_row ? LONG_LAST : SHORT_LAST);
+ wire [511:0] column=word;
+`else
+ localparam integer STEP=1;
  wire last=col==(long_row ? LONG_LAST : SHORT_LAST);
+`ifdef R1_LOG8
+ // One paired word holds two complete columns.
+ wire [255:0] column=col[0] ? word[511:256] : word[255:0];
+`else
  wire [2:0] phase=col[2:0];
  reg [447:0] prior;
  wire [959:0] joined={word,prior};
  // With phase k, k*64 bits remain from the preceding 512-bit beat.
  wire [447:0] column=joined[{1'b0,(3'd7-phase),6'd0} +: 448];
+`endif
+`endif
 `ifdef QWEN_QUEUE
  // Reserve slots on issue. Only completed slots may be read.
  reg [2:0] occupancy,ready_count;
@@ -193,10 +224,20 @@ module hbm_bank #(parameter integer GROUPS=4) (
  reg in_flight;
  assign blocked=state==ACTIVE && headers==2 && last && (remaining!=0 || in_flight);
 `endif
+`ifdef R1_LOG8
+ wire need_word=1;
+`else
  wire need_word=headers!=2 || phase!=7;
+`endif
  assign starved=state==ACTIVE && !blocked && need_word && used==0;
  wire take=state==ACTIVE && !blocked && !starved;
+`ifdef R1_LOG8_K2
+ wire pop=take;
+`elsif R1_LOG8
+ wire pop=take && (headers!=2 || col[0]);
+`else
  wire pop=take && need_word && (headers!=2 || advance);
+`endif
  wire send=take && headers==2;
  always @(posedge clk) begin
     if(rst || state==IDLE) begin
@@ -238,6 +279,34 @@ module hbm_bank #(parameter integer GROUPS=4) (
  reg [33:0] x;
  wire [63:0] result [0:31];
 `endif
+`ifdef R1_LOG8
+ reg [$bits(column)-1:0] packed_col;
+ reg valid,first_q,last_q;
+ reg signed [31:0] row_peak [0:31];
+ for(genvar j=0;j<32;j++) begin : scales
+    always @(posedge clk) if(pop && headers==(j<16 ? 2'd0 : 2'd1))
+       row_peak[j]<=word[(j%16)*32 +: 32];
+ end
+ always @(posedge clk) begin
+    valid<=!rst && send;
+    if(send) begin
+       packed_col<=column;
+       first_q<=col==0;
+       last_q<=last;
+    end
+ end
+ wire complete;
+ wire overflow=0;
+ assign issue=valid;
+`ifdef R1_LOG8_K2
+ r1_log8_pair core(.clk,.rst,.valid,.first(first_q),.last(last_q),.pair_q,.xpeak,
+    .weights(packed_col),.peaks(row_peak),.complete,.result);
+`else
+ r1_log8_core core(.clk,.rst,.valid,.first(first_q),.last(last_q),.x,.xpeak,
+    .weights(packed_col),.peaks(row_peak),.complete,.result);
+`endif
+
+`else
  reg [447:0] packed_col;
  reg valid,first_q,last_q;
  reg [6:0] scale [0:31];
@@ -295,6 +364,7 @@ module hbm_bank #(parameter integer GROUPS=4) (
     .first(first_q),.last(last_q),.activation(peer_x),.weight(weights),
     .fraction(peer_scale),.accept(),.done(peer_done),.fault(peer_error),.result(peer_result));
 `endif
+`endif
  // Results retain their full precision until the single output port drains them.
 `ifdef QWEN_TILE
  // Only one word leaves per clock. Share one final shifter across all lanes.
@@ -307,9 +377,53 @@ module hbm_bank #(parameter integer GROUPS=4) (
  // acc and scale stay stable until the next command. Drain them in
  // place instead of writing four result slots per lane.
  if (GROUPS!=1) initial $fatal(1,"Direct32 requires one group per bank");
+`ifdef R1_LOG8_BATCH
+ // Every context shares the FIFO, header decode and sink handshake. Only
+ // activations, peaks, pair cores and drains are replicated.
+ if (BATCH!=2 && BATCH!=4) initial $fatal(1,"R1_LOG8_BATCH supports BATCH=2 or 4");
+ wire [BATCH-1:0] faults;
+ wire scale_fault=|faults;
+ wire [BATCH-2:0] extra_wrong;
+ wire extra_load=|(extra_valid & extra_ready);
+ for(genvar b=0;b<BATCH-1;b++) begin : contexts
+    (* ram_style="ultra" *) reg [67:0] store [0:LONG_DEPTH/2-1];
+    reg [33:0] low;
+    reg [67:0] operands;
+    reg signed [31:0] peak;
+    reg [13:0] count;
+    wire [33:0] a=extra_act[b];
+    wire signed [31:0] value=a[33] ? -32'sd100000000 : $signed(a[31:0]);
+    wire take_act=extra_valid[b] && extra_ready[b];
+    assign extra_ready[b]=state==IDLE && !bad && count<14'(LONG_DEPTH) && !start;
+    // Same acceptance rule as context 0: a fresh vector for this width, or
+    // a successful reuse with no intervening preload.
+    assign extra_wrong[b]=reuse ? count!=0 : {1'b0,count}!=expected;
+    always @(posedge clk) begin
+       if(rst || state==FINISH) count<=0;
+       else if(take_act) count<=count+1'b1;
+       if(take_act && (count==0 || value>peak)) peak<=value;
+       if(take_act && !count[0]) low<=a;
+       if(take_act && count[0]) store[count[13:1]]<={a,low};
+       if(send) operands<=store[addr];
+    end
+    wire [69:0] dots [0:31];
+    r1_log8_pair mac(.clk,.rst,.valid,.first(first_q),.last(last_q),
+       .pair_q(operands),.xpeak(peak),.weights(packed_col),.peaks(row_peak),
+       .complete(),.result(dots));
+    r1_log8_drain sink(.clk,.rst(rst || state==IDLE),.available(ready_count!=0),
+       .result(dots),.out_ready,.out_valid(),.out_data(extra_data[b]),.scale_fault(faults[b+1]));
+ end
+ r1_log8_drain drain(.clk,.rst(rst || state==IDLE),.available(ready_count!=0),
+    .result,.out_ready,.out_valid,.out_data,.scale_fault(faults[0]));
+`else
  wire scale_fault;
+`ifdef R1_LOG8
+ r1_log8_drain drain(.clk,.rst(rst || state==IDLE),.available(ready_count!=0),
+`else
  r1_row_drain drain(.clk,.rst(rst || state==IDLE),.available(ready_count!=0),
+`endif
     .result,.out_ready,.out_valid,.out_data,.scale_fault);
+`endif
 `else
  wire [69:0] selected [0:31];
  for(genvar lane=0;lane<32;lane++) begin : queue
@@ -360,7 +474,11 @@ module hbm_bank #(parameter integer GROUPS=4) (
 `endif
 `ifdef QWEN_TILE
  wire wrong_vector=reuse ? (!cached || loaded!=0 || wide!=long_row || saved_tag!=act_tag || quad!=four)
-                         : loaded!=expected || wide!=load_wide || quad!=load_four;
+                         : loaded!=expected || wide!=load_wide || quad!=load_four
+`ifdef R1_LOG8_BATCH
+                         || |extra_wrong
+`endif
+                         ;
  always @(posedge clk) begin
     if(rst || state==IDLE) pos<=0;
 `ifdef QWEN_WIDE
@@ -389,6 +507,9 @@ module hbm_bank #(parameter integer GROUPS=4) (
 `endif
     end else begin
         if(fault) bad<=1;
+`ifdef R1_LOG8_BATCH
+        if(extra_load) cached<=0;
+`endif
         if(load || start || fault) cached<=0;
         if(load) begin
             loaded<=loaded+1'b1;
@@ -437,7 +558,7 @@ module hbm_bank #(parameter integer GROUPS=4) (
               else if(last) begin
                   col<=0;headers<=0;group_idx<=group_idx+1'b1;
                   if(group_idx==2'(GROUPS-1)) state<=DRAIN;
-              end else col<=col+1'b1;
+              end else col<=col+COL_BITS'(STEP);
           end
           DRAIN: if(&flushed && !in_flight && !out_valid) state<=FINISH;
           FINISH: begin state<=IDLE;loaded<=0;cached<=!fault;end

@@ -569,6 +569,28 @@ exposed. The README already states the consequence for laws: a `mod2pi` identity
 `eml(lhs, 1) = eml(rhs, 1)`" (`eml/laws.py` docstring). In categorical language, **left-whiskering by
 `eml(−, 1)` strictifies every monodromy-decorated 2-cell** (Theorem 4.2.2).
 
+**(vi) Implemented two-sorted universal-covering semantics (`EML.Covering`, `eml/covering.py`) [thm].**
+Lifting the punctured plane `ℂ^×` onto its universal cover `C̃* ≅ ℝ_{>0} × ℝ ≅ ℂ` (log-polar `(ln r, θ)` with
+unwrapped angle `θ`) makes `exp` and `Log` global inverses, while keeping subtraction in the flat additive plane
+`ℂ`. Because addition does not lift canonically to the multiplicative group `C̃*`, the exact core algebra is
+two-sorted (`Lifted := sheet w | flat z`, formalized and compiled in `lean/EML/Covering.lean` with Python mirror
+`eml/covering.py`):
+
+- Pure exponentials `emlR a (sheet 0) = sheet a.proj` stay on the spiral staircase; `Lifted.log (sheet w) = w`
+  globally with no branch cut and no unwinding defect (`log_exp_global`, `log_mul_global`, `log_inv_global`).
+- `log_template_global` and `lift_collapse_global` prove `(R(y, x)).proj = x.log` for *every* `x, y : Lifted` on
+  *every* sheet (including `x = sheet(iπ)` projecting to `−1`, `log_template_at_neg_one`), dropping `OffCut`,
+  `InStrip`, and `real-line` guards completely.
+- Genuine additive mixtures `emlR a b` (`b ≠ sheet 0`) return `flat (exp a.proj − b.log)`; a branch cut /
+  unwinding number `K` can *only* enter when a `flat` additive value is subsequently fed into `Log` (or removed
+  along trajectories by path-lifting `eval_covering_path`).
+- **Zero-rerun transfer (`evalR_proj_eq_eval`):** whenever no staircase `Log` leaves the principal strip
+  (`NoSheetWrap`), `π(t.evalR env) = t.eval (projEnv env)` on the nose. All existing Lean proofs in `EML.Basic` /
+  `EML.Laws*` remain valid without modification, and offline reclassification of all 1,289 saved laws in
+  `corpus/laws.jsonl.gz` (`docs/research/COVERING_LAWBOOK_LIFT.md`) shows that **668 of 675** non-global laws
+  (`98.96%`) hold on every covering probe (evidence, not a proof of each law). **7** have confirmed counterexamples on
+  `C̃*`: `law_63`, `law_114`, `law_115`, `lawi_932`, `lawi_960`, `lawi_1156`, `lawi_1172`.
+
 ### 3.3 Symmetric monoidal categories, string diagrams, hypergraphs and ZX
 
 **Terms vs diagrams.** In a cartesian category a term is a tree, and a shared subterm is copied. A string diagram

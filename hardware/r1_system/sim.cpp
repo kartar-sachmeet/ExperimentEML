@@ -38,7 +38,13 @@ int main(int argc,char** argv){
     std::vector<U> layer(8*1536);
     for(U t=0;t<2000000000;t++){
         b.rom_ready=t%19!=0;b.rom_error=0;b.emit_ready=t%7!=0;
-        if(b.rom_valid) memcpy(&b.rom_data,rom.get(U(b.rom_addr)*8,8),8);
+#ifdef R1_PROMPT_WORD
+        // Reference for another one-token prompt: word 0 holds only the prompt.
+        U word=b.rom_addr==0 ? U(R1_PROMPT_WORD) : U(b.rom_addr);
+#else
+        U word=U(b.rom_addr);
+#endif
+        if(b.rom_valid) memcpy(&b.rom_data,rom.get(word*8,8),8);
         b.arready=unsigned((1ull<<ports)-1);b.rvalid=0;b.rlast=0;
         // Each physical stripe serves one 32-byte beat per clock. Hold
         // stalled responses across slots until the receiver accepts them.

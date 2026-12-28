@@ -22,6 +22,16 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     output wire [17:0] emit_token,
     output wire rom_valid, output wire [31:0] rom_addr,
     input wire rom_ready,rom_error, input wire [63:0] rom_data,
+`ifdef R1_BATCH2
+    // B=2: r1_dual owns the shared projection banks. This context waits in
+    // START_BANK until both contexts arrive, then both consume every beat.
+    input wire [31:0] prompt_base, input wire bank_go,
+    output wire bank_wait,bank_wide,bank_reuse,bank_act_valid,
+    output wire [31:0] bank_tag, output wire [33:0] bank_offset,
+    output wire [4:0] bank_groups, output wire [33:0] bank_act,
+    input wire bank_act_ready,bank_busy,bank_finished,bank_error,bank_out_valid,
+    input wire [63:0] bank_out_data, input wire [8:0] bank_out_row
+`else
     output wire [33:0] araddr [0:2*BANKS-1], output wire [7:0] arlen [0:2*BANKS-1],
     output wire [2:0] arid [0:2*BANKS-1], output wire [2:0] arsize [0:2*BANKS-1],
     output wire [1:0] arburst [0:2*BANKS-1],
@@ -29,6 +39,7 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     input wire [255:0] rdata [0:2*BANKS-1], input wire [2:0] rid [0:2*BANKS-1],
     input wire [1:0] rresp [0:2*BANKS-1], input wire [2*BANKS-1:0] rlast,rvalid,
     output wire [2*BANKS-1:0] rready
+`endif
 );
     // Command fields are held by r1_control until completion. All row
     // numbers in the working set are batch-relative except cache and RoPE.
@@ -46,6 +57,11 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
         CACHE=CAP<<15, SCORE=CACHE+(CAP<<9), LOGITS=SCORE+CAP,
 `endif
         SIZE=LOGITS+151936, AW=$clog2(SIZE);
+`ifdef R1_SCRATCH_L2
+    localparam integer SCRATCH_LATENCY=2;
+`else
+    localparam integer SCRATCH_LATENCY=1;
+`endif
     reg [63:0] ram [0:SIZE-1];
     reg [AW-1:0] rd,wr;
     reg [63:0] mem,wd;
@@ -75,6 +91,9 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
 `ifdef R1_VECTOR
         , GU_VECTOR_START, GU_VECTOR_RUN
 `endif
+`ifdef R1_LOG8_V2
+        , VECTOR_START, VECTOR_RUN
+`endif
     } state_t;
     state_t state, resume, product_return;
     reg [31:0] row, col, tile, idx, term;
@@ -99,8 +118,24 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     reg [17:0] id;
     reg [31:0] rom_index;
     reg [63:0] rom_word;
+`ifdef R1_LOG8_V2
+    wire rotate=op==ROTQ || op==ROTK;
+    wire vec_request,vec_done,vec_fault,vec_we;
+    wire [31:0] vec_addr;
+    wire [10:0] vec_rd,vec_wr;
+    wire [63:0] vec_data;
+    wire [31:0] vec_base=rotate ? 32'h20000000+(absolute_row<<8) :
+        (op==FINAL_NORM ? 32'h30038000 : layer_rom)+(op==POST ? 1536 : 0);
+    r1_log8_vector transform(.clk,.rst,.start(state==VECTOR_START),.rotate,
+        .count(elements[11:0]),.base(vec_base),.mem,.rom_data,.rom_ready,.rom_error,
+        .request(vec_request),.address(vec_addr),.rd(vec_rd),.wr(vec_wr),
+        .we(vec_we),.wd(vec_data),.done(vec_done),.fault(vec_fault));
+    assign rom_addr=state==VECTOR_RUN ? vec_addr : rom_index;
+    assign rom_valid=(state==VECTOR_RUN ? vec_request : state==ROM_WAIT) && !rst;
+`else
     assign rom_addr=rom_index;
     assign rom_valid=state==ROM_WAIT && !rst;
+`endif
     wire geometry_ok=length!=0 && 32'(length)<=CAP && batch_count!=0 &&
                      batch_count<=length && layer<28;
     assign emit_valid=valid && state==IDLE && op==EMIT && geometry_ok && !rst;
@@ -154,7 +189,7 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     wire [2:0] stream_op = cmd;
     wire [63:0] stream_a = a;
 `endif
-    // The scratch RAM has one registered read address and one read stage.
+    // The scratch RAM has a registered address followed by SCRATCH_LATENCY stages.
     // Fill the existing log pipeline at one activation per cycle, then drain
     // in issue order. During preload the banks have room for the whole vector.
 `ifdef R1_VECTOR
@@ -168,25 +203,38 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     // Local operand stage for the preload LOG path. Capture only a real
     // response so this register stays separate from the SwiGLU read stage.
     reg [63:0] preload_word;
-    reg [2:0] log_request;
+    reg [SCRATCH_LATENCY+1:0] log_request;
     reg [13:0] encoded;
     wire fetch_act=state==PRELOAD && col<depth_words;
     always @(posedge clk) begin
         if(rst || state!=PRELOAD) log_request<=0;
         else begin
-            log_request<={log_request[1:0],fetch_act};
-            if(log_request[1]) preload_word<=mem;
+            log_request<={log_request[SCRATCH_LATENCY:0],fetch_act};
+            if(log_request[SCRATCH_LATENCY]) preload_word<=mem;
         end
     end
-    wire encode_word=state==PRELOAD && log_request[2];
+    wire encode_word=state==PRELOAD && log_request[SCRATCH_LATENCY+1];
 `else
     wire encode_word=0;
     wire [63:0] preload_word=mem;
 `endif
+`ifdef R1_LOG8_V2
+    // During single-row decode the next command is DOWN. Feed rounded
+    // SwiGLU outputs to LOG while the next batch is still computing.
+    wire fuse=state==GU_VECTOR_RUN && batch_count==1;
+    reg down_loaded;
+    wire gu_encode=fuse && gu_we;
+    wire [63:0] log_operand=gu_encode ? gu_wd : preload_word;
+`else
+    wire fuse=0;
+    wire gu_encode=0;
+    wire [63:0] log_operand=preload_word;
+`endif
     wire log_sign;
+    wire encode_valid=encode_word || gu_encode;
     stream arithmetic(
-        .clk,.rst,.valid(send_stream || encode_word),.op(encode_word ? LOG : stream_op),.first,.last,.f(frac),
-        .a(encode_word ? preload_word : stream_a),.b,.shift(8'd0),.la(la),.lb(lb),.sa,.sb,.za,.zb,
+        .clk,.rst,.valid(send_stream || encode_valid),.op(encode_valid ? LOG : stream_op),.first,.last,.f(frac),
+        .a(encode_valid ? log_operand : stream_a),.b,.shift(8'd0),.la(la),.lb(lb),.sa,.sb,.za,.zb,
         .ready(s_ready),.result_op,.raw,.fault(s_fault),.logcode,.signbit(log_sign),.zero,
         .peak_a,.peak_b,.count_bits,.fraction,.distance,.argument,
         .l0(32'd0),.l1(32'd0),.l2(32'd0),.halve(1'b0),.adjusted()
@@ -201,9 +249,28 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     assign base[0]=offset;
     assign base[1]=offset;
     wire act_ready,busy,bank_done,bank_fault,out_valid;
+    wire invalid_matrix=|rom_word[63:34] || |rom_word[4:0];
     wire [63:0] out_data;
     wire [ROW_W-1:0] out_row;
     reg [ROW_W:0] received;
+`ifdef R1_BATCH2
+    if (BANKS!=16) initial $fatal(1,"B=2 requires 16 Direct32 banks");
+    assign bank_wait=state==START_BANK;
+    assign bank_wide=op==DOWN || fuse;
+    assign bank_reuse=tile!=0;
+    assign bank_tag=row;
+    assign bank_offset=offset;
+    assign bank_groups=wave_rows[9:5];
+    assign bank_act_valid=(state==PRELOAD || fuse) && s_ready && !s_fault && result_op==LOG;
+    assign bank_act={zero,log_sign,zero ? ZERO : logcode};
+    assign act_ready=bank_act_ready;
+    assign busy=bank_busy;
+    assign bank_done=bank_finished;
+    assign bank_fault=bank_error;
+    assign out_valid=bank_out_valid;
+    assign out_data=bank_out_data;
+    assign out_row=bank_out_row;
+`else
 `ifdef R1_PARALLEL
     r1_parallel #(.BANKS(BANKS)) projections(
 `ifdef R1_DIRECT32
@@ -213,10 +280,10 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     hbm_bank projections(
         .quad(1'b0),.out_pos(),.issue(),.starved(),.blocked(),
 `endif
-        .clk,.rst,.start(state==START_BANK),.wide(op==DOWN),.reuse(tile!=0),
+        .clk,.rst,.start(state==START_BANK),.wide(op==DOWN || fuse),.reuse(tile!=0),
         .act_tag(row),.base,
 `ifdef R1_VECTOR
-        .act_valid(state==PRELOAD && s_ready && !s_fault && result_op==LOG),
+        .act_valid((state==PRELOAD || fuse) && s_ready && !s_fault && result_op==LOG),
         .act({zero,log_sign,zero ? ZERO : logcode}),
 `else
         .act_valid(state==ACT_SEND),.act(activation),
@@ -226,9 +293,15 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
         .arburst,.arvalid,.arready,.rdata,.rid,.rresp,.rlast,.rvalid,.rready,
         .out_valid,.out_ready(1'b1),.out_data,.out_row
     );
+`endif
 
+    reg extra_wait;
     task automatic read_word(input [31:0] addr,input state_t dest);
-        begin rd<=addr[AW-1:0]; state<=READ_WAIT; resume<=dest; end
+        begin
+            rd<=addr[AW-1:0]; state<=READ_WAIT; resume<=dest;
+            // BIAS_ROM and ROM_WAIT already cover the registered output.
+            extra_wait<=SCRATCH_LATENCY==2 && dest!=BIAS_ROM;
+        end
     endtask
     task automatic write_word(input [31:0] addr,input [63:0] value);
         begin we<=1; wr<=addr[AW-1:0]; wd<=value; end
@@ -299,7 +372,10 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
     always @(posedge clk) begin
         we<=0;
         if(rst) begin
-            state<=IDLE;
+            state<=IDLE; extra_wait<=0;
+`ifdef R1_LOG8_V2
+            down_loaded<=0;
+`endif
             row<=0; col<=0; tile<=0; idx<=0; term<=0;
 `ifdef R1_EXEC_SHARED
             next_head<=15;
@@ -347,7 +423,10 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
             FETCH_WAIT: if(cache_valid) begin
                 write_word(fetch_address,cache_data); state<=IDLE;
             end
-            READ_WAIT: state<=resume;
+            READ_WAIT: begin
+                extra_wait<=0;
+                if(!extra_wait) state<=resume;
+            end
             ROM_WAIT: if(rom_ready) begin
                 rom_word<=rom_data;
                 state<=rom_error ? ERROR : resume;
@@ -367,14 +446,22 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
             ROW_BEGIN: begin
                 col<=0;
                 case(op)
+`ifdef R1_BATCH2
+                    EMBED: if(step==0) lookup(prompt_base+absolute_row,PROMPT_ID);
+`else
                     EMBED: if(step==0) lookup(absolute_row,PROMPT_ID);
+`endif
                            else begin id<=token; state<=EMB_READ; end
                     Q,K,V,O,GATE,UP,DOWN,VOCAB:
                         lookup(32'h40000000+(32'(layer)<<5)+32'(op),MATRIX);
+`ifdef R1_LOG8_V2
+                    NORM,POST,FINAL_NORM,ROTQ,ROTK: state<=VECTOR_START;
+`else
                     NORM,POST,FINAL_NORM: begin
                         pass<=0; peak_a<=LOG_EPS; peak_b<=0; state<=RMS_READ;
                     end
                     ROTQ,ROTK: state<=ROT_READ;
+`endif
                     ADD,RESID: state<=RES_READ;
 `ifdef R1_VECTOR
                     SWIGLU: state<=GU_VECTOR_START;
@@ -393,12 +480,27 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
                 write_word(rbase+X+col,rom_word); col<=col+1;
                 state<=col==1535 ? NEXT_ROW : EMB_READ;
             end
+`ifdef R1_LOG8_V2
+            VECTOR_START: state<=VECTOR_RUN;
+            VECTOR_RUN: begin
+                rd<=AW'((rotate ? rot_src : rbase+X)+32'(vec_rd));
+                if(vec_we) write_word(element_dst+32'(vec_wr),vec_data);
+                if(vec_fault) state<=ERROR;
+                else if(vec_done) state<=NEXT_ROW;
+            end
+`endif
             MATRIX: begin
                 offset<=rom_word[33:0]; tile<=0;
 `ifdef R1_VECTOR
                 encoded<=0;
 `endif
-                state<=|rom_word[63:34] || |rom_word[4:0] ? ERROR : PRELOAD;
+`ifdef R1_LOG8_V2
+                down_loaded<=0;
+                if(down_loaded)
+                    state<=op!=DOWN || invalid_matrix ? ERROR : START_BANK;
+                else
+`endif
+                state<=invalid_matrix ? ERROR : PRELOAD;
             end
 `ifdef R1_VECTOR
             PRELOAD: begin
@@ -412,12 +514,21 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
                     else encoded<=encoded+1'b1;
                 end
             end
-            GU_VECTOR_START: state<=GU_VECTOR_RUN;
+            GU_VECTOR_START: begin encoded<=0; state<=GU_VECTOR_RUN; end
             GU_VECTOR_RUN: begin
                 rd<=AW'(rbase+G+32'(gu_rd));
                 if(gu_fault) state<=ERROR;
                 else begin
                     if(gu_we) write_word(rbase+G+32'(gu_wr),gu_wd);
+`ifdef R1_LOG8_V2
+                    if(fuse) begin
+                        if(s_ready) begin
+                            if(s_fault || result_op!=LOG || !act_ready) state<=ERROR;
+                            else if(encoded==8959) begin down_loaded<=1; state<=NEXT_ROW; end
+                            else encoded<=encoded+1'b1;
+                        end
+                    end else
+`endif
                     if(gu_done) state<=NEXT_ROW;
                 end
             end
@@ -433,7 +544,11 @@ module r1_exec #(parameter integer CAP=8, BANKS=1) (
                 state<=col==(op==DOWN ? 8959 : 1535) ? START_BANK : PRELOAD;
             end
 `endif
+`ifdef R1_BATCH2
+            START_BANK: if(bank_go) begin received<=0; state<=RUN_BANK; end
+`else
             START_BANK: begin received<=0; state<=RUN_BANK; end
+`endif
             RUN_BANK: begin
                 if(out_valid) begin
                     write_word(proj_dst+tile+32'(out_row),out_data);

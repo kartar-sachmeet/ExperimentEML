@@ -1,0 +1,60 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Dec 25 20:34:01 2026
+| Host              : ip-172-31-10-200.ec2.internal running 64-bit Rocky Linux release 8.10 (Green Obsidian)
+| Command           : report_timing -from [get_clocks -quiet clk_hbm_ref] -to [get_clocks -quiet clk_hbm_ref] -max_paths 3 -file /home/rocky/out/b4_rope/signoff/core_timing.rpt
+| Design            : top
+| Device            : xcvu47p-fsvh2892
+| Speed File        : -2  PRODUCTION 1.30 05-01-2022
+| Design State      : Routed
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.599ns  (required time - arrival time)
+  Source:                 WRAPPER/CL/CL_HBM/HBM_PRESENT_EQ_1.ref_guard/power_reset/arststages_ff_reg[7]/C
+                            (rising edge-triggered cell FDPE clocked by clk_hbm_ref  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            <hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_hbm_ref  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_hbm_ref
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_hbm_ref rise@10.000ns - clk_hbm_ref rise@0.000ns)
+  Data Path Delay:        11.593ns  (logic 1.335ns (11.516%)  route 10.258ns (88.484%))
+  Logic Levels:           17  (CARRY8=5 LUT1=1 LUT3=1 LUT4=1 LUT5=3 LUT6=5 MUXF7=1)
+  Clock Path Skew:        0.388ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    6.866ns = ( 16.866 - 10.000 ) 
+    Source Clock Delay      (SCD):    6.232ns
+    Clock Pessimism Removal (CPR):    -0.247ns
+  Clock Uncertainty:      0.094ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.175ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.324ns  ((DCD - CCD) * PF)
+    Destination Clock Delay (DCD):    6.866ns
+    Common Clock Delay      (CCD):    4.705ns
+    Prorating Factor         (PF):    0.150
+  Clock Net Delay (Source):      2.886ns (routing 1.113ns, distribution 1.773ns)
+  Clock Net Delay (Destination): 3.171ns (routing 1.010ns, distribution 2.161ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Partition      PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------------------------------------------
+                         (clock clk_hbm_ref rise edge)
+                                                      0.000     0.000 r                                      
+    BJ4                                               0.000     0.000 r  static                              <hidden>
+                         net (fo=0)                   0.100     0.100    static                              <hidden>/<hidden>/<hidden>/<hidden>
+    HPIOBDIFFINBUF_X0Y130
+                         DIFFINBUF (Prop_DIFFINBUF_HPIOBDIFFINBUF_DIFF_IN_P_O)
+                                                      0.863     0.963 r  static                              <hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.050     1.013    static                              <hidden>/<hidden>/<hidden>/<hidden>
+    BJ4                  IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     1.013 r  static                              <hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=1, routed)           0.348     1.361    static                              <hidden>/<hidden>/<hidden>
+    BUFGCE_X0Y122        BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.389 r  static                              <hidden>/<hidden>/<hidden>
+                         net (fo=3, routed)           1.811     3.200    static                              <hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+    SLR Crossing[1->0]   
+    MMCM_X0Y2            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.127     3.073 r  static                              <hidden>/<hidden>/<hidden>/<hidden>/<hidden>
+                         net (fo=2, routed)           0.245     3.318    static                              <hidden>/<hidden>/<hidden>

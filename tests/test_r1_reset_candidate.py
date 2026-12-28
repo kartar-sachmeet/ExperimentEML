@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+from hardware.r1_f2.direct_signoff import guarded_crossing
+
 F2 = Path(__file__).resolve().parents[1] / "hardware/r1_f2"
 CANDIDATE = F2 / "reset_candidate"
 
@@ -50,12 +52,17 @@ class ResetCandidate(unittest.TestCase):
             for obs in ("kernel ARVALID", "used=1 beats=0 fault=0", "stale R", "PASS joint"):
                 self.assertIn(obs, result)
 
-            # Only expose existing local busy pins. Leave XPM and handshake logic intact.
-            channel = channel.replace("input wire pop\n", "input wire pop, output wire wbusy,rbusy\n")
-            channel = channel.replace("wire full, empty, wbusy, rbusy;", "wire full, empty;")
+            guarded_crossing(crossing)
+            channel = crossing.read_text().split("module r1_shell", 1)[0]
             (root / "channel.sv").write_text(channel)
             run(*flags, CANDIDATE / "guard.sv", CANDIDATE / "test.sv", "-s", "test_candidate")
             result = run("vvp", "sim")
             for obs in ("32 ports", "HBM reset", "request reset", "stalled single",
                         "four split", "fresh restart"):
                 self.assertIn("PASS " + obs, result)
+
+            control = crossing.read_text().split("    // One outstanding OCL", 1)[1]
+            control = control[control.index("    wire strobe"):control.index("    assign cl_axi_mstr_bus.arid")]
+            (root / "staged_control.svh").write_text(control)
+            run(*flags, CANDIDATE / "test_control.sv", "-s", "test_guarded_control")
+            self.assertIn("PASS queued status quarantine", run("vvp", "sim"))

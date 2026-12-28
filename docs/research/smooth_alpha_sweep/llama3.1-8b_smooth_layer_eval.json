@@ -1,0 +1,2781 @@
+{
+  "plan": {
+    "protocol": "docs/research/LOG8_7B_HELDOUT_PROTOCOL.md",
+    "grade": "HELDOUT_REAL",
+    "model": "meta-llama/Llama-3.1-8B",
+    "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+    "checkpoint": {
+      "config.json": "54acfad3cffe057640904ca8a1e83525e6551c70c7a04c641f5a9eda0bbf64bd",
+      "generation_config.json": "e645194d2dd27c86ed34a5a23f306c1a0fd79a42123c26551b7251c700a3379d",
+      "model-00001-of-00004.safetensors": "f8b9704ab09cdeb097aa4a0a24bca96f906eec36bad63ab495bc21475058601b",
+      "model-00002-of-00004.safetensors": "c28b25e7541751056ee126627e007f8d4288319733285e9f7b17b9ff6eb313f0",
+      "model-00003-of-00004.safetensors": "d8e9504dd4e4a146d484c52a97584ec14dac92237c46b064934af67a85e7d383",
+      "model-00004-of-00004.safetensors": "e4486f35c040f683f7d790354f66c169c109eb9fa0954a4a35d7c458a108405d",
+      "model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+      "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+      "tokenizer.json": "76e48799b099d43365bd24ccd8ecc5aedac831718da780552f03b0a6eb4412aa",
+      "tokenizer_config.json": "8004530facf809ac432114de2a4dcc65fcb632da5ec16d666091aeb6a2ee444a"
+    },
+    "architecture": "LlamaForCausalLM",
+    "bos": 128000,
+    "manifest_sha256": "9ace2507cc915574a13e09c942e0a23206ad69ceaa62b2a398406dbfb83b0c0d",
+    "documents": [
+      {
+        "id": "heldout-wiki-000",
+        "domain": "wiki",
+        "ids_sha256": "5b813ce8dddd20a8b56966a1970b2289fc05ab53bcba573fd0b4843232edb636"
+      },
+      {
+        "id": "heldout-wiki-001",
+        "domain": "wiki",
+        "ids_sha256": "4ab57c401eb2892d6447ece529d26df62c67aaed4d546f9cea0fda1343e4f72e"
+      },
+      {
+        "id": "heldout-wiki-002",
+        "domain": "wiki",
+        "ids_sha256": "da304cf7bc6533f7df56e6a2398004f61da2095270f44c06ca50581c384f4d62"
+      },
+      {
+        "id": "heldout-wiki-003",
+        "domain": "wiki",
+        "ids_sha256": "8137458502793427bd35c66859ddf3971fac81fa59be84510c15ac685b7ce8b9"
+      },
+      {
+        "id": "heldout-wiki-004",
+        "domain": "wiki",
+        "ids_sha256": "f873f1a6815281341c7d2a208635e11762d886d302e0d9e9135091a71aa7c9f2"
+      },
+      {
+        "id": "heldout-wiki-005",
+        "domain": "wiki",
+        "ids_sha256": "4fcf4fe96528a4f9a2f4780dcdb60be4ff28b4102d033d7f7a1cc25bcb287e67"
+      },
+      {
+        "id": "heldout-wiki-006",
+        "domain": "wiki",
+        "ids_sha256": "18aace874925ac30dd9080d2ea41fbd2c4cb45dfafc9eb342e07f763797864ff"
+      },
+      {
+        "id": "heldout-wiki-007",
+        "domain": "wiki",
+        "ids_sha256": "d70d1ce481896d322cbec49475e909aa88e213b6b65ed4a9532c8e3b59f93df1"
+      },
+      {
+        "id": "heldout-wiki-008",
+        "domain": "wiki",
+        "ids_sha256": "cc882f09b0fc14044cf1bf3a74439d76d928bdd5a88ffbebc1009b0706407066"
+      },
+      {
+        "id": "heldout-wiki-009",
+        "domain": "wiki",
+        "ids_sha256": "4229c1808885742ea282e6682be681ec5d05a02bbb8476a63d8eb8d9c5bb8816"
+      },
+      {
+        "id": "heldout-wiki-010",
+        "domain": "wiki",
+        "ids_sha256": "9115e41f3ed53a4fa27778d9d39c8e038256bd3fa4b56c7aa9b79a1a23c59ce3"
+      },
+      {
+        "id": "heldout-wiki-011",
+        "domain": "wiki",
+        "ids_sha256": "1ffc05bc187e3b15e4f9929797ae19b30b9708112f24aff44dae626d91fcdeee"
+      },
+      {
+        "id": "heldout-wiki-012",
+        "domain": "wiki",
+        "ids_sha256": "66167701d3162118f66b7291222657bc2be4fd3a1b61304e537d94973397c6ff"
+      },
+      {
+        "id": "heldout-wiki-013",
+        "domain": "wiki",
+        "ids_sha256": "e8718feb08921f1e0a07f427bb346ad520c9cce3804153434586115300b13f38"
+      },
+      {
+        "id": "heldout-wiki-014",
+        "domain": "wiki",
+        "ids_sha256": "076e06f49f60936f06c9c7ea4e9105ef4deb5645bd34e5b9b8a63c594025a4c3"
+      },
+      {
+        "id": "heldout-wiki-015",
+        "domain": "wiki",
+        "ids_sha256": "b5e1baf454ee3299b7ac9ca6553d069f9bed39ab340c906afb9cfddaaab26c70"
+      },
+      {
+        "id": "heldout-wiki-016",
+        "domain": "wiki",
+        "ids_sha256": "57b17332d672bf822b6f6ea790694d834f754d83bc02eb1f2edd958cf954e47c"
+      },
+      {
+        "id": "heldout-wiki-017",
+        "domain": "wiki",
+        "ids_sha256": "156b2e68c6b148e941abaad08fe42c105917742d7df3b0c55dc530a3b13928aa"
+      },
+      {
+        "id": "heldout-wiki-018",
+        "domain": "wiki",
+        "ids_sha256": "32f47f7e4da39e8c305a1ac21878a868dafd0121826e29d80e0d9e7424debbe1"
+      },
+      {
+        "id": "heldout-wiki-019",
+        "domain": "wiki",
+        "ids_sha256": "8f65c60170c8bf98057588dbeab09d128e28122e15ceecfa5116c41bae6afe70"
+      },
+      {
+        "id": "heldout-wiki-020",
+        "domain": "wiki",
+        "ids_sha256": "fa461bf2d4368f9dfb2c4d8654f61a6b763916bc87dddaeaa9cd6db42151342e"
+      },
+      {
+        "id": "heldout-wiki-021",
+        "domain": "wiki",
+        "ids_sha256": "c2b4188a86f55132395346d273ade1e78463d852195be13580b90d6a36d3f726"
+      },
+      {
+        "id": "heldout-wiki-022",
+        "domain": "wiki",
+        "ids_sha256": "a8b55c2183468ccf00f4e974180182f991d3324374f7b2122df4a3cf0e1b734f"
+      },
+      {
+        "id": "heldout-wiki-023",
+        "domain": "wiki",
+        "ids_sha256": "7443dab71bf6c3571ed401af37b19844b3033fda1c9f989000a9922fa6d56fff"
+      },
+      {
+        "id": "heldout-wiki-024",
+        "domain": "wiki",
+        "ids_sha256": "c857a5cfa29e63348f4ee3cb3a4f2014fb8324f6ef567ac6c31f76b5d50e6ec4"
+      },
+      {
+        "id": "heldout-wiki-025",
+        "domain": "wiki",
+        "ids_sha256": "748f15f57645a17e4d7cf5d9844a65fbd918f9a5a7d3427c2532f62e4bc5a73b"
+      },
+      {
+        "id": "heldout-wiki-026",
+        "domain": "wiki",
+        "ids_sha256": "03986997d3bb1e9918eefcddd0e88a44107b065f9b4c4ab63d0ac44c8281451f"
+      },
+      {
+        "id": "heldout-wiki-027",
+        "domain": "wiki",
+        "ids_sha256": "7d83d7974752bfa3690f6f5a66ea6958791e4252bbf0e49eec676508e80f5f49"
+      },
+      {
+        "id": "heldout-wiki-028",
+        "domain": "wiki",
+        "ids_sha256": "2c7acb166801f8fae512074dffcd4497cba08843f339a984f0fedc421f9f3371"
+      },
+      {
+        "id": "heldout-wiki-029",
+        "domain": "wiki",
+        "ids_sha256": "0b836028a6ce16133f9d1997b12472746b438f020226522d423fb687f72fe524"
+      },
+      {
+        "id": "heldout-wiki-030",
+        "domain": "wiki",
+        "ids_sha256": "f066826c2220ee72311261b5f7ea572f7a5763fec9fd768422776e88938d0b8a"
+      },
+      {
+        "id": "heldout-wiki-031",
+        "domain": "wiki",
+        "ids_sha256": "93a0b23556be1161bfab8f2e1e5561cde2caf3e030171de02ab80cb08ed8976c"
+      },
+      {
+        "id": "heldout-wiki-032",
+        "domain": "wiki",
+        "ids_sha256": "d52a47db1ac55f9c9d1cee9674d174075b328897024dae0ca2da8c526fd4baed"
+      },
+      {
+        "id": "heldout-wiki-033",
+        "domain": "wiki",
+        "ids_sha256": "5407f3fd58e88d8dc1d424767a0fa73c340bede344402b5b0b7a45b3176d031c"
+      },
+      {
+        "id": "heldout-wiki-034",
+        "domain": "wiki",
+        "ids_sha256": "ecb28ed9902830f5576c04504d0eaeccdb66778d9289f15f0e7ee350f9059360"
+      },
+      {
+        "id": "heldout-wiki-035",
+        "domain": "wiki",
+        "ids_sha256": "7641c451762850b49b84e4beccd83ac85b1175d77fce93a215b354c13f5fdf9b"
+      },
+      {
+        "id": "heldout-wiki-036",
+        "domain": "wiki",
+        "ids_sha256": "721cb83c1b4c469ba1ae08a48943402dc6b1dc81385f03e516ca81ad899decee"
+      },
+      {
+        "id": "heldout-wiki-037",
+        "domain": "wiki",
+        "ids_sha256": "ad72c79edb56c7f1d42a6fe03a3163f6a374bc39e59936682dce6bc7b573f4ad"
+      },
+      {
+        "id": "heldout-wiki-038",
+        "domain": "wiki",
+        "ids_sha256": "4bfd7ff92344f961460fcafec1e681bae067078afb4f62fa28eb8c028325bb93"
+      },
+      {
+        "id": "heldout-wiki-039",
+        "domain": "wiki",
+        "ids_sha256": "86123c4e2991418951aacf06bd3136b13bf89938caa852fb41b5b7fabb120290"
+      },
+      {
+        "id": "heldout-wiki-040",
+        "domain": "wiki",
+        "ids_sha256": "e4edfacce3215fe9d3f81ecadf9242ec1414e36958db4c0e6388394d1b3b2d77"
+      },
+      {
+        "id": "heldout-wiki-041",
+        "domain": "wiki",
+        "ids_sha256": "a9680bab35c8155230ad92f83c868d021cb41087781f9dd6f99af0782aaa13be"
+      },
+      {
+        "id": "heldout-wiki-042",
+        "domain": "wiki",
+        "ids_sha256": "d682608514c5557efec76810b3302053c5f6239177128fb89e28926cf7289b6e"
+      },
+      {
+        "id": "heldout-wiki-043",
+        "domain": "wiki",
+        "ids_sha256": "614132e6771131272e6fddb11fbed37343552cbbf368eb9a40e70cde494a5803"
+      },
+      {
+        "id": "heldout-wiki-044",
+        "domain": "wiki",
+        "ids_sha256": "6118490707c95be4ce5bd4b9fb4f75093481bddd21863d43301588de990d966f"
+      },
+      {
+        "id": "heldout-wiki-045",
+        "domain": "wiki",
+        "ids_sha256": "f307dcbf8575ce88ea069cc74c1abf2812094eff8870021b71d7d7e36ab1de88"
+      },
+      {
+        "id": "heldout-wiki-046",
+        "domain": "wiki",
+        "ids_sha256": "2a8f5ef5042b2a1ba05b5c87bda6796f123b880d965c04236a4dfcbe7b8a4a49"
+      },
+      {
+        "id": "heldout-wiki-047",
+        "domain": "wiki",
+        "ids_sha256": "8712729f1a6c935e6a5eb7b0a399b45bfbcb3b92aa4834a64bbdf76fc50ea714"
+      },
+      {
+        "id": "heldout-code-048",
+        "domain": "code",
+        "ids_sha256": "dd49b069c7759276c1e1f33e0d65d5d6a3d9ac9c904a7596a7872698b58af59b"
+      },
+      {
+        "id": "heldout-code-049",
+        "domain": "code",
+        "ids_sha256": "c54d4cf1e015f82f883a79888d78a701536e9bf21fd79e0615626fd2206d7069"
+      },
+      {
+        "id": "heldout-code-050",
+        "domain": "code",
+        "ids_sha256": "543cd5569c86d270f1875016654d9c4cff8546afec39193e4263870b23a9059a"
+      },
+      {
+        "id": "heldout-code-051",
+        "domain": "code",
+        "ids_sha256": "1d54b57da6fa434fa2274ab920207b9d1a48b2498ac6afb08e39d1813e90a860"
+      },
+      {
+        "id": "heldout-code-052",
+        "domain": "code",
+        "ids_sha256": "75c571612bc326c75103db1966fb3783054f12544699698ca8a40ea0784060ef"
+      },
+      {
+        "id": "heldout-code-053",
+        "domain": "code",
+        "ids_sha256": "b42df773e1fc1264087a924426a760d13814dec4d4f37d33bad986e9467fa110"
+      },
+      {
+        "id": "heldout-code-054",
+        "domain": "code",
+        "ids_sha256": "554f5f4c8a2343f02b9a406766fb4805e973094f0a64398fada1987a6b424055"
+      },
+      {
+        "id": "heldout-code-055",
+        "domain": "code",
+        "ids_sha256": "2997ee8487e1f62889e08f6f2a46ae60090113674663f53a58f2f579bfb61892"
+      },
+      {
+        "id": "heldout-code-056",
+        "domain": "code",
+        "ids_sha256": "52da62d17bf444b8c798efecc77412350482e2414fc71d21a6f0718df06624b9"
+      },
+      {
+        "id": "heldout-code-057",
+        "domain": "code",
+        "ids_sha256": "7601a1ae311995c0dacdb9232cadb41013344f06c93a5cc2a7884cfa4d5622de"
+      },
+      {
+        "id": "heldout-code-058",
+        "domain": "code",
+        "ids_sha256": "b1da9a409e96dbafb7235b443f96e0da579c101566905dca796dd5687a3736a8"
+      },
+      {
+        "id": "heldout-code-059",
+        "domain": "code",
+        "ids_sha256": "ed1a27f5530e6bde4fba82506f7b301a0d36a48f87ac55e1c61d7e1a8d512af1"
+      },
+      {
+        "id": "heldout-code-060",
+        "domain": "code",
+        "ids_sha256": "251e740028db4edb3f09cf446eabb49ea48ec6fd41df6cf4c589e3e1c9bf6d70"
+      },
+      {
+        "id": "heldout-code-061",
+        "domain": "code",
+        "ids_sha256": "c50188ffc3a984bb2471feeefafb393513f220ad5e5caa0097b742a3e0adb109"
+      },
+      {
+        "id": "heldout-code-062",
+        "domain": "code",
+        "ids_sha256": "91dfe745346e67fc8d4aeea3c718513cd3ee09f7f78cfd3f5aa5b04aefe67b66"
+      },
+      {
+        "id": "heldout-code-063",
+        "domain": "code",
+        "ids_sha256": "d5cf9ed088bfd67d4eba0b844b849fb008b00dab935c4027b44b17bf47e0c710"
+      },
+      {
+        "id": "heldout-code-064",
+        "domain": "code",
+        "ids_sha256": "7367a186e4041d5a788ad4a417edfbed25e53855646d4f3b2cda8714b89f21b1"
+      },
+      {
+        "id": "heldout-code-065",
+        "domain": "code",
+        "ids_sha256": "3100e972d0a407fd4dcdfde3aaacf7f8671b1919a3bc290f658e3f2d3b621c34"
+      },
+      {
+        "id": "heldout-code-066",
+        "domain": "code",
+        "ids_sha256": "4aad1a8ac4b0dcd9ec0671947d9c5ef57120c828628276ce723c97b059ac6b31"
+      },
+      {
+        "id": "heldout-code-067",
+        "domain": "code",
+        "ids_sha256": "546b6d464cb82280a962ae9c9ff04871216f4d662c157a3b7483a2fa0208eec9"
+      },
+      {
+        "id": "heldout-code-068",
+        "domain": "code",
+        "ids_sha256": "e6a5fab73241c373f27b6fd21dab4ac55585837c6589629c59a5121f04c21e3a"
+      },
+      {
+        "id": "heldout-code-069",
+        "domain": "code",
+        "ids_sha256": "6ef4b56622ea2b20c5ef161d57347f538a87d773600f033e5e7ffc1d44f26713"
+      },
+      {
+        "id": "heldout-code-070",
+        "domain": "code",
+        "ids_sha256": "9efd8ea0d07bd94c043fc145095ed7c4802ba44555afdc535c4c149aaffd2843"
+      },
+      {
+        "id": "heldout-code-071",
+        "domain": "code",
+        "ids_sha256": "5f52c5cae3bebec2bf319a40e9f601d33e72f5ec1b6a775cbd0e38073e5d1ccb"
+      },
+      {
+        "id": "heldout-math-072",
+        "domain": "math",
+        "ids_sha256": "9c1aa17245982494a83e7b93445d5ad4ec796619a06002d802c26bc8986832c3"
+      },
+      {
+        "id": "heldout-math-073",
+        "domain": "math",
+        "ids_sha256": "5d20f3733e6ba8a1ae03ec057fccd0866ce0a3c89dfb8e2b8c207e686dd1ac76"
+      },
+      {
+        "id": "heldout-math-074",
+        "domain": "math",
+        "ids_sha256": "e7aef4af609b1c58a91abae6b4449a36d743843d091bad2c889d177a45bfdf78"
+      },
+      {
+        "id": "heldout-math-075",
+        "domain": "math",
+        "ids_sha256": "3f5f014aa763a33d016e413b87d10080a65ec939f2e7ae51240877bad5102876"
+      },
+      {
+        "id": "heldout-math-076",
+        "domain": "math",
+        "ids_sha256": "63d4740c73aaac5e170b81c3c30a5a14bd1195ba66bef307ee0b0b62a92a93d6"
+      },
+      {
+        "id": "heldout-math-077",
+        "domain": "math",
+        "ids_sha256": "58a055876a4753c77cd9a4bb2c768beab552c83526f142bbeb9ae526faa244f6"
+      },
+      {
+        "id": "heldout-math-078",
+        "domain": "math",
+        "ids_sha256": "0514bcc6f129a51546bd06260b74363fc6ec12810de100af64ec9468ee9b90ba"
+      },
+      {
+        "id": "heldout-math-079",
+        "domain": "math",
+        "ids_sha256": "ca7d68b9a7f1770dcf0cac8fd6efecc67091b3f0770cae5fc03c803ba35607c1"
+      },
+      {
+        "id": "heldout-math-080",
+        "domain": "math",
+        "ids_sha256": "2039eaef85d5eb45850c534cf61d25582807222046ed5260d4d5b46063f119d9"
+      },
+      {
+        "id": "heldout-math-081",
+        "domain": "math",
+        "ids_sha256": "5461809a5efb1b907a0d272a68e341ab17273c95c69584044773fde0f923b7ad"
+      },
+      {
+        "id": "heldout-math-082",
+        "domain": "math",
+        "ids_sha256": "42860d6633a292f53a7f8ea6a559afbe8b67388ea0c562ad607c1c991b0260cd"
+      },
+      {
+        "id": "heldout-math-083",
+        "domain": "math",
+        "ids_sha256": "0a15ddf1ba6001eca146967ac72d458a4e4d3b810f6e930af1fffc2769246153"
+      },
+      {
+        "id": "heldout-math-084",
+        "domain": "math",
+        "ids_sha256": "581f62e66dbcfb3a70f502f666427b826e46cc471a62dc56c82ca93266bc0d93"
+      },
+      {
+        "id": "heldout-math-085",
+        "domain": "math",
+        "ids_sha256": "4d0eda418d98e09a115ffc5ecc23ce52e13433e1159c917667ab18a043f35509"
+      },
+      {
+        "id": "heldout-math-086",
+        "domain": "math",
+        "ids_sha256": "f39fb584208bc4510c97abd62cf165a4f991b24b978ec5f5fabf8000379cbc9e"
+      },
+      {
+        "id": "heldout-math-087",
+        "domain": "math",
+        "ids_sha256": "dfccc53045948263c05739d99e9a01d3772b951967d8a82268750090ff0171a9"
+      },
+      {
+        "id": "heldout-math-088",
+        "domain": "math",
+        "ids_sha256": "e4988bdd937a686c195684fa80ba1cd7b297e56782c24d6c47156304e0ed13f0"
+      },
+      {
+        "id": "heldout-math-089",
+        "domain": "math",
+        "ids_sha256": "2029a3569f76393e3bbb6d877ccb452f7629d1029229be0ef7b5571552241439"
+      },
+      {
+        "id": "heldout-math-090",
+        "domain": "math",
+        "ids_sha256": "00d19560e853c39010bf9c477caa2f1b1a5429102f36cf8919c63107e3a0e308"
+      },
+      {
+        "id": "heldout-math-091",
+        "domain": "math",
+        "ids_sha256": "3e6901cf616c04c8f174bb761785b943d5cc645049cac25545144d92de039889"
+      },
+      {
+        "id": "heldout-math-092",
+        "domain": "math",
+        "ids_sha256": "1bb823bbd23a064671b408ecdcd351f33c0a88f7826be7caf4e88c64e0d85de3"
+      },
+      {
+        "id": "heldout-math-093",
+        "domain": "math",
+        "ids_sha256": "1a077cadafd5139165f6b9b30ca25e28aa84d7d900aab842aabb437f639b4488"
+      },
+      {
+        "id": "heldout-math-094",
+        "domain": "math",
+        "ids_sha256": "3171d6794f971c75542710b0ac492181a629125ae631ece369380654651026e3"
+      },
+      {
+        "id": "heldout-math-095",
+        "domain": "math",
+        "ids_sha256": "23e30b58556daf6cbc24bf18524d8cc549011a939d520cad12fc84e65c6859c7"
+      }
+    ],
+    "domains": [
+      "wiki",
+      "code",
+      "math"
+    ],
+    "modes": [
+      "BF16",
+      "qat-center8"
+    ],
+    "batch_size": 4,
+    "seed": 20261219,
+    "draws": 20000,
+    "margin": 0.02,
+    "alpha": 0.025,
+    "selection_sha256": null,
+    "qat": {
+      "path": "/outputs/alpha/llama3.1-8b_smooth_layer.pt",
+      "sha256": "ec58bcf144ca099e80d36721e222d1c71f23f8913ebd990a748c46208875ee7a"
+    },
+    "backend": "torch",
+    "torch": "2.4.1+cu124",
+    "transformers": "4.57.3",
+    "sources": {
+      "experiments/eml_lm_scaling/r1_full_block_log8.py": "6bde9144047e1152f8d9c7a1bc92f60d4db8f2476ffae5ae3ce1c1e409565d5c",
+      "experiments/eml_lm_scaling/r1_q14_model.py": "d662cbefc06cffbcea0349ec23e9ec4eec168bc6c1c71f0320d54c6cf059e60c",
+      "experiments/eml_lm_scaling/r1_q14_kernel.cpp": "221b92fc3f0d0953b8e5e51c65403dfc9c46964b8ce63c671d021b7e3f3dc757",
+      "hardware/r1_local/pe.sv": "963a6a06084d5320b3102ccc1f6656153e29ed56b3ef3ad9398aa832266c7f11",
+      "hardware/qwen_hbm/exp36.hex": "e9a690d742c44fa2820807b996651fc202eeae64ba31c08447055ac01c88ead1",
+      "hardware/qwen_fixed/log.hex": "a28acbdcf54fdb5c16c6bbb440236fa5b5453e4e2fa7e01e542220bae6f995df",
+      "experiments/eml_lm_scaling/qwen_integer.cc": "e7fd56fa221ba9b0bf6bd1bc70c1fa4441c26c60a4769911423221137164c56c",
+      "hardware/r2_tile/system_energy.py": "459f58929265fb1a5f6123e93f577074e0500dd34de6b2076d74d6f958aac5b6",
+      "docs/research/R2_SILICON_ARCHITECTURE.json": "8884e5e18a134c62be5ca74a9666bbf463fc50819d87b517e47f1512505658a7",
+      "experiments/log8_7b_heldout/__init__.py": "ee221bad066450f242ffe4259d691d94a6b3d57b8d74ce6023ffb47f16c9cfb9",
+      "experiments/log8_7b_heldout/backend.py": "a405a5820bd5b229ff248a76412da86d7786f7f480406f262255cbf2ccec39d6",
+      "experiments/log8_7b_heldout/compare_baselines.py": "921ed8cf3fd71c1825a740c7ebc227b964a697089399b434c5cf6a8fe9625de2",
+      "experiments/log8_7b_heldout/corpus.py": "00dfdcaa6c55f5e024d0bc51617cc01f401567437035c7a5c6bc6286c3987a3a",
+      "experiments/log8_7b_heldout/eval_7b.py": "e34d21806c65c26e83347cd06834af4f4f196f762d55280ba19cb5cf5855f0d1",
+      "experiments/log8_7b_heldout/gate.py": "fdc90ba04681c9301de3859e578684ffc2b91b5911a983bd2e82dc10a8d64680",
+      "experiments/log8_7b_heldout/qat_log8.py": "d43283a7ee88e0d5db8ee2b96be6ee119eb606f41ec06f8eee1ca05fea61f0b3",
+      "experiments/log8_7b_heldout/selective_k2.py": "252a67a5645a041c470df5102033e01cc630dd9ce7778041b138554d391d0ccb",
+      "experiments/log8_7b_heldout/tiny.py": "322d88966d3bfff76987cfa64661ca004e2adce59ae74ce47be51587c95e9958",
+      "experiments/log8_7b_heldout/run_7b_gpu.sh": "3de44f255bbdbfb31193fbbdc4b479245ffe8a63672b4727ee5d4a90929e8a94"
+    }
+  },
+  "modes": [
+    "BF16",
+    "qat-center8"
+  ],
+  "documents": [
+    {
+      "id": "heldout-wiki-000",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "5b813ce8dddd20a8b56966a1970b2289fc05ab53bcba573fd0b4843232edb636",
+      "scores": {
+        "BF16": {
+          "loss": 300.88873255030194,
+          "agree": 128,
+          "correct": 65
+        },
+        "qat-center8": {
+          "loss": 301.994991839063,
+          "agree": 123,
+          "correct": 65
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-001",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "4ab57c401eb2892d6447ece529d26df62c67aaed4d546f9cea0fda1343e4f72e",
+      "scores": {
+        "BF16": {
+          "loss": 296.04157541977474,
+          "agree": 128,
+          "correct": 58
+        },
+        "qat-center8": {
+          "loss": 305.56681445434515,
+          "agree": 113,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-002",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "da304cf7bc6533f7df56e6a2398004f61da2095270f44c06ca50581c384f4d62",
+      "scores": {
+        "BF16": {
+          "loss": 276.0964432028122,
+          "agree": 128,
+          "correct": 67
+        },
+        "qat-center8": {
+          "loss": 279.1376103523653,
+          "agree": 120,
+          "correct": 65
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-003",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "8137458502793427bd35c66859ddf3971fac81fa59be84510c15ac685b7ce8b9",
+      "scores": {
+        "BF16": {
+          "loss": 291.44647395284846,
+          "agree": 128,
+          "correct": 68
+        },
+        "qat-center8": {
+          "loss": 294.2762209737557,
+          "agree": 114,
+          "correct": 65
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-004",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "f873f1a6815281341c7d2a208635e11762d886d302e0d9e9135091a71aa7c9f2",
+      "scores": {
+        "BF16": {
+          "loss": 142.46952613470648,
+          "agree": 128,
+          "correct": 99
+        },
+        "qat-center8": {
+          "loss": 155.51163376898512,
+          "agree": 116,
+          "correct": 96
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-005",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "4fcf4fe96528a4f9a2f4780dcdb60be4ff28b4102d033d7f7a1cc25bcb287e67",
+      "scores": {
+        "BF16": {
+          "loss": 299.6660308809951,
+          "agree": 128,
+          "correct": 58
+        },
+        "qat-center8": {
+          "loss": 301.0507184739399,
+          "agree": 121,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-006",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "18aace874925ac30dd9080d2ea41fbd2c4cb45dfafc9eb342e07f763797864ff",
+      "scores": {
+        "BF16": {
+          "loss": 217.4899991894781,
+          "agree": 128,
+          "correct": 81
+        },
+        "qat-center8": {
+          "loss": 221.73982683589566,
+          "agree": 121,
+          "correct": 80
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-007",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "d70d1ce481896d322cbec49475e909aa88e213b6b65ed4a9532c8e3b59f93df1",
+      "scores": {
+        "BF16": {
+          "loss": 268.5807290468365,
+          "agree": 128,
+          "correct": 68
+        },
+        "qat-center8": {
+          "loss": 271.5586342155293,
+          "agree": 119,
+          "correct": 68
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-008",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "cc882f09b0fc14044cf1bf3a74439d76d928bdd5a88ffbebc1009b0706407066",
+      "scores": {
+        "BF16": {
+          "loss": 98.41714426612634,
+          "agree": 128,
+          "correct": 110
+        },
+        "qat-center8": {
+          "loss": 106.58440931391851,
+          "agree": 123,
+          "correct": 107
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-009",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "4229c1808885742ea282e6682be681ec5d05a02bbb8476a63d8eb8d9c5bb8816",
+      "scores": {
+        "BF16": {
+          "loss": 242.8319869933548,
+          "agree": 128,
+          "correct": 77
+        },
+        "qat-center8": {
+          "loss": 245.35220548419602,
+          "agree": 119,
+          "correct": 76
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-010",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "9115e41f3ed53a4fa27778d9d39c8e038256bd3fa4b56c7aa9b79a1a23c59ce3",
+      "scores": {
+        "BF16": {
+          "loss": 149.07173105509173,
+          "agree": 128,
+          "correct": 96
+        },
+        "qat-center8": {
+          "loss": 162.20309136962078,
+          "agree": 113,
+          "correct": 90
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-011",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "1ffc05bc187e3b15e4f9929797ae19b30b9708112f24aff44dae626d91fcdeee",
+      "scores": {
+        "BF16": {
+          "loss": 221.14414099462738,
+          "agree": 128,
+          "correct": 69
+        },
+        "qat-center8": {
+          "loss": 223.58958105357124,
+          "agree": 112,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-012",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "66167701d3162118f66b7291222657bc2be4fd3a1b61304e537d94973397c6ff",
+      "scores": {
+        "BF16": {
+          "loss": 313.96044970094226,
+          "agree": 128,
+          "correct": 60
+        },
+        "qat-center8": {
+          "loss": 312.9880019053817,
+          "agree": 118,
+          "correct": 62
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-013",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "e8718feb08921f1e0a07f427bb346ad520c9cce3804153434586115300b13f38",
+      "scores": {
+        "BF16": {
+          "loss": 135.22677304176614,
+          "agree": 128,
+          "correct": 96
+        },
+        "qat-center8": {
+          "loss": 134.4396081510231,
+          "agree": 124,
+          "correct": 98
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-014",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "076e06f49f60936f06c9c7ea4e9105ef4deb5645bd34e5b9b8a63c594025a4c3",
+      "scores": {
+        "BF16": {
+          "loss": 104.66860263925628,
+          "agree": 128,
+          "correct": 105
+        },
+        "qat-center8": {
+          "loss": 119.81186730570334,
+          "agree": 115,
+          "correct": 98
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-015",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "b5e1baf454ee3299b7ac9ca6553d069f9bed39ab340c906afb9cfddaaab26c70",
+      "scores": {
+        "BF16": {
+          "loss": 277.9872429544921,
+          "agree": 128,
+          "correct": 65
+        },
+        "qat-center8": {
+          "loss": 277.6918506793445,
+          "agree": 121,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-016",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "57b17332d672bf822b6f6ea790694d834f754d83bc02eb1f2edd958cf954e47c",
+      "scores": {
+        "BF16": {
+          "loss": 224.72610368498135,
+          "agree": 128,
+          "correct": 77
+        },
+        "qat-center8": {
+          "loss": 229.63265037862584,
+          "agree": 114,
+          "correct": 78
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-017",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "156b2e68c6b148e941abaad08fe42c105917742d7df3b0c55dc530a3b13928aa",
+      "scores": {
+        "BF16": {
+          "loss": 289.81702675228007,
+          "agree": 128,
+          "correct": 59
+        },
+        "qat-center8": {
+          "loss": 287.99603362876223,
+          "agree": 120,
+          "correct": 61
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-018",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "32f47f7e4da39e8c305a1ac21878a868dafd0121826e29d80e0d9e7424debbe1",
+      "scores": {
+        "BF16": {
+          "loss": 226.2286852978723,
+          "agree": 128,
+          "correct": 75
+        },
+        "qat-center8": {
+          "loss": 228.15643078986614,
+          "agree": 112,
+          "correct": 70
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-019",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "8f65c60170c8bf98057588dbeab09d128e28122e15ceecfa5116c41bae6afe70",
+      "scores": {
+        "BF16": {
+          "loss": 263.64810263308755,
+          "agree": 128,
+          "correct": 70
+        },
+        "qat-center8": {
+          "loss": 270.5247839838121,
+          "agree": 118,
+          "correct": 68
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-020",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "fa461bf2d4368f9dfb2c4d8654f61a6b763916bc87dddaeaa9cd6db42151342e",
+      "scores": {
+        "BF16": {
+          "loss": 213.36191897701065,
+          "agree": 128,
+          "correct": 77
+        },
+        "qat-center8": {
+          "loss": 214.77913370911847,
+          "agree": 123,
+          "correct": 81
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-021",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "c2b4188a86f55132395346d273ade1e78463d852195be13580b90d6a36d3f726",
+      "scores": {
+        "BF16": {
+          "loss": 249.51192529993932,
+          "agree": 128,
+          "correct": 79
+        },
+        "qat-center8": {
+          "loss": 254.66752025874302,
+          "agree": 123,
+          "correct": 77
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-022",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "a8b55c2183468ccf00f4e974180182f991d3324374f7b2122df4a3cf0e1b734f",
+      "scores": {
+        "BF16": {
+          "loss": 252.9983417260446,
+          "agree": 128,
+          "correct": 70
+        },
+        "qat-center8": {
+          "loss": 260.14006910316493,
+          "agree": 115,
+          "correct": 70
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-023",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "7443dab71bf6c3571ed401af37b19844b3033fda1c9f989000a9922fa6d56fff",
+      "scores": {
+        "BF16": {
+          "loss": 295.6638668087544,
+          "agree": 128,
+          "correct": 76
+        },
+        "qat-center8": {
+          "loss": 300.682951724506,
+          "agree": 118,
+          "correct": 76
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-024",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "c857a5cfa29e63348f4ee3cb3a4f2014fb8324f6ef567ac6c31f76b5d50e6ec4",
+      "scores": {
+        "BF16": {
+          "loss": 253.1708870343864,
+          "agree": 128,
+          "correct": 77
+        },
+        "qat-center8": {
+          "loss": 250.0214492728701,
+          "agree": 116,
+          "correct": 77
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-025",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "748f15f57645a17e4d7cf5d9844a65fbd918f9a5a7d3427c2532f62e4bc5a73b",
+      "scores": {
+        "BF16": {
+          "loss": 262.6153312223032,
+          "agree": 128,
+          "correct": 58
+        },
+        "qat-center8": {
+          "loss": 257.988291077083,
+          "agree": 122,
+          "correct": 59
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-026",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "03986997d3bb1e9918eefcddd0e88a44107b065f9b4c4ab63d0ac44c8281451f",
+      "scores": {
+        "BF16": {
+          "loss": 220.01267028630537,
+          "agree": 128,
+          "correct": 85
+        },
+        "qat-center8": {
+          "loss": 220.9658870305575,
+          "agree": 120,
+          "correct": 86
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-027",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "7d83d7974752bfa3690f6f5a66ea6958791e4252bbf0e49eec676508e80f5f49",
+      "scores": {
+        "BF16": {
+          "loss": 188.0254166811933,
+          "agree": 128,
+          "correct": 88
+        },
+        "qat-center8": {
+          "loss": 193.20225725217915,
+          "agree": 121,
+          "correct": 84
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-028",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "2c7acb166801f8fae512074dffcd4497cba08843f339a984f0fedc421f9f3371",
+      "scores": {
+        "BF16": {
+          "loss": 82.04243610423327,
+          "agree": 128,
+          "correct": 107
+        },
+        "qat-center8": {
+          "loss": 92.46055291632274,
+          "agree": 121,
+          "correct": 106
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-029",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "0b836028a6ce16133f9d1997b12472746b438f020226522d423fb687f72fe524",
+      "scores": {
+        "BF16": {
+          "loss": 227.14349375579332,
+          "agree": 128,
+          "correct": 81
+        },
+        "qat-center8": {
+          "loss": 230.59254637759295,
+          "agree": 122,
+          "correct": 81
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-030",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "f066826c2220ee72311261b5f7ea572f7a5763fec9fd768422776e88938d0b8a",
+      "scores": {
+        "BF16": {
+          "loss": 249.6865761809686,
+          "agree": 128,
+          "correct": 73
+        },
+        "qat-center8": {
+          "loss": 249.53668848889902,
+          "agree": 116,
+          "correct": 73
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-031",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "93a0b23556be1161bfab8f2e1e5561cde2caf3e030171de02ab80cb08ed8976c",
+      "scores": {
+        "BF16": {
+          "loss": 152.48027142485626,
+          "agree": 128,
+          "correct": 93
+        },
+        "qat-center8": {
+          "loss": 158.45612548978056,
+          "agree": 118,
+          "correct": 93
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-032",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "d52a47db1ac55f9c9d1cee9674d174075b328897024dae0ca2da8c526fd4baed",
+      "scores": {
+        "BF16": {
+          "loss": 170.25483979955789,
+          "agree": 128,
+          "correct": 81
+        },
+        "qat-center8": {
+          "loss": 172.99047314496238,
+          "agree": 116,
+          "correct": 81
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-033",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "5407f3fd58e88d8dc1d424767a0fa73c340bede344402b5b0b7a45b3176d031c",
+      "scores": {
+        "BF16": {
+          "loss": 202.015801691261,
+          "agree": 128,
+          "correct": 83
+        },
+        "qat-center8": {
+          "loss": 205.40360484927078,
+          "agree": 117,
+          "correct": 82
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-034",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "ecb28ed9902830f5576c04504d0eaeccdb66778d9289f15f0e7ee350f9059360",
+      "scores": {
+        "BF16": {
+          "loss": 214.37697417894378,
+          "agree": 128,
+          "correct": 87
+        },
+        "qat-center8": {
+          "loss": 213.72737864498777,
+          "agree": 121,
+          "correct": 88
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-035",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "7641c451762850b49b84e4beccd83ac85b1175d77fce93a215b354c13f5fdf9b",
+      "scores": {
+        "BF16": {
+          "loss": 293.8690923735012,
+          "agree": 128,
+          "correct": 70
+        },
+        "qat-center8": {
+          "loss": 301.6243134909746,
+          "agree": 117,
+          "correct": 71
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-036",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "721cb83c1b4c469ba1ae08a48943402dc6b1dc81385f03e516ca81ad899decee",
+      "scores": {
+        "BF16": {
+          "loss": 208.05893811662827,
+          "agree": 128,
+          "correct": 76
+        },
+        "qat-center8": {
+          "loss": 208.72376364577576,
+          "agree": 119,
+          "correct": 78
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-037",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "ad72c79edb56c7f1d42a6fe03a3163f6a374bc39e59936682dce6bc7b573f4ad",
+      "scores": {
+        "BF16": {
+          "loss": 147.77573200234838,
+          "agree": 128,
+          "correct": 93
+        },
+        "qat-center8": {
+          "loss": 163.46101890838327,
+          "agree": 116,
+          "correct": 91
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-038",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "4bfd7ff92344f961460fcafec1e681bae067078afb4f62fa28eb8c028325bb93",
+      "scores": {
+        "BF16": {
+          "loss": 310.1313069991156,
+          "agree": 128,
+          "correct": 69
+        },
+        "qat-center8": {
+          "loss": 311.17927684362803,
+          "agree": 127,
+          "correct": 69
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-039",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "86123c4e2991418951aacf06bd3136b13bf89938caa852fb41b5b7fabb120290",
+      "scores": {
+        "BF16": {
+          "loss": 234.5037709633907,
+          "agree": 128,
+          "correct": 76
+        },
+        "qat-center8": {
+          "loss": 236.637126822985,
+          "agree": 119,
+          "correct": 77
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-040",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "e4edfacce3215fe9d3f81ecadf9242ec1414e36958db4c0e6388394d1b3b2d77",
+      "scores": {
+        "BF16": {
+          "loss": 196.70227320849972,
+          "agree": 128,
+          "correct": 89
+        },
+        "qat-center8": {
+          "loss": 198.34808467990388,
+          "agree": 121,
+          "correct": 87
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-041",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "a9680bab35c8155230ad92f83c868d021cb41087781f9dd6f99af0782aaa13be",
+      "scores": {
+        "BF16": {
+          "loss": 253.9028839396924,
+          "agree": 128,
+          "correct": 66
+        },
+        "qat-center8": {
+          "loss": 255.28514313443156,
+          "agree": 120,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-042",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "d682608514c5557efec76810b3302053c5f6239177128fb89e28926cf7289b6e",
+      "scores": {
+        "BF16": {
+          "loss": 314.1073837788135,
+          "agree": 128,
+          "correct": 65
+        },
+        "qat-center8": {
+          "loss": 322.89108430001943,
+          "agree": 119,
+          "correct": 65
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-043",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "614132e6771131272e6fddb11fbed37343552cbbf368eb9a40e70cde494a5803",
+      "scores": {
+        "BF16": {
+          "loss": 221.62617667368613,
+          "agree": 128,
+          "correct": 69
+        },
+        "qat-center8": {
+          "loss": 222.0337899846636,
+          "agree": 118,
+          "correct": 71
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-044",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "6118490707c95be4ce5bd4b9fb4f75093481bddd21863d43301588de990d966f",
+      "scores": {
+        "BF16": {
+          "loss": 284.39962306378584,
+          "agree": 128,
+          "correct": 70
+        },
+        "qat-center8": {
+          "loss": 289.73179780039936,
+          "agree": 117,
+          "correct": 70
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-045",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "f307dcbf8575ce88ea069cc74c1abf2812094eff8870021b71d7d7e36ab1de88",
+      "scores": {
+        "BF16": {
+          "loss": 291.5382276070013,
+          "agree": 128,
+          "correct": 62
+        },
+        "qat-center8": {
+          "loss": 289.93373172379506,
+          "agree": 119,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-046",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "2a8f5ef5042b2a1ba05b5c87bda6796f123b880d965c04236a4dfcbe7b8a4a49",
+      "scores": {
+        "BF16": {
+          "loss": 238.92411841354988,
+          "agree": 128,
+          "correct": 78
+        },
+        "qat-center8": {
+          "loss": 239.37093748002462,
+          "agree": 120,
+          "correct": 75
+        }
+      }
+    },
+    {
+      "id": "heldout-wiki-047",
+      "domain": "wiki",
+      "tokens": 128,
+      "ids_sha256": "8712729f1a6c935e6a5eb7b0a399b45bfbcb3b92aa4834a64bbdf76fc50ea714",
+      "scores": {
+        "BF16": {
+          "loss": 267.28057551771053,
+          "agree": 128,
+          "correct": 62
+        },
+        "qat-center8": {
+          "loss": 267.49562331280686,
+          "agree": 119,
+          "correct": 61
+        }
+      }
+    },
+    {
+      "id": "heldout-code-048",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "dd49b069c7759276c1e1f33e0d65d5d6a3d9ac9c904a7596a7872698b58af59b",
+      "scores": {
+        "BF16": {
+          "loss": 314.73767858281326,
+          "agree": 128,
+          "correct": 70
+        },
+        "qat-center8": {
+          "loss": 311.99572109897963,
+          "agree": 118,
+          "correct": 69
+        }
+      }
+    },
+    {
+      "id": "heldout-code-049",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "c54d4cf1e015f82f883a79888d78a701536e9bf21fd79e0615626fd2206d7069",
+      "scores": {
+        "BF16": {
+          "loss": 451.71935016803855,
+          "agree": 128,
+          "correct": 55
+        },
+        "qat-center8": {
+          "loss": 454.95378949193764,
+          "agree": 118,
+          "correct": 55
+        }
+      }
+    },
+    {
+      "id": "heldout-code-050",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "543cd5569c86d270f1875016654d9c4cff8546afec39193e4263870b23a9059a",
+      "scores": {
+        "BF16": {
+          "loss": 447.6876848892148,
+          "agree": 128,
+          "correct": 44
+        },
+        "qat-center8": {
+          "loss": 454.9628030089402,
+          "agree": 115,
+          "correct": 46
+        }
+      }
+    },
+    {
+      "id": "heldout-code-051",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "1d54b57da6fa434fa2274ab920207b9d1a48b2498ac6afb08e39d1813e90a860",
+      "scores": {
+        "BF16": {
+          "loss": 485.029001057148,
+          "agree": 128,
+          "correct": 49
+        },
+        "qat-center8": {
+          "loss": 491.07297979760915,
+          "agree": 116,
+          "correct": 49
+        }
+      }
+    },
+    {
+      "id": "heldout-code-052",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "75c571612bc326c75103db1966fb3783054f12544699698ca8a40ea0784060ef",
+      "scores": {
+        "BF16": {
+          "loss": 422.3977197591048,
+          "agree": 128,
+          "correct": 50
+        },
+        "qat-center8": {
+          "loss": 424.9209514533459,
+          "agree": 117,
+          "correct": 51
+        }
+      }
+    },
+    {
+      "id": "heldout-code-053",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "b42df773e1fc1264087a924426a760d13814dec4d4f37d33bad986e9467fa110",
+      "scores": {
+        "BF16": {
+          "loss": 291.7940710715193,
+          "agree": 128,
+          "correct": 75
+        },
+        "qat-center8": {
+          "loss": 296.2297761744412,
+          "agree": 114,
+          "correct": 74
+        }
+      }
+    },
+    {
+      "id": "heldout-code-054",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "554f5f4c8a2343f02b9a406766fb4805e973094f0a64398fada1987a6b424055",
+      "scores": {
+        "BF16": {
+          "loss": 357.3795319451892,
+          "agree": 128,
+          "correct": 65
+        },
+        "qat-center8": {
+          "loss": 361.48075939682894,
+          "agree": 116,
+          "correct": 64
+        }
+      }
+    },
+    {
+      "id": "heldout-code-055",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "2997ee8487e1f62889e08f6f2a46ae60090113674663f53a58f2f579bfb61892",
+      "scores": {
+        "BF16": {
+          "loss": 381.5126780958526,
+          "agree": 128,
+          "correct": 61
+        },
+        "qat-center8": {
+          "loss": 387.1820187276171,
+          "agree": 120,
+          "correct": 63
+        }
+      }
+    },
+    {
+      "id": "heldout-code-056",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "52da62d17bf444b8c798efecc77412350482e2414fc71d21a6f0718df06624b9",
+      "scores": {
+        "BF16": {
+          "loss": 385.74180355737917,
+          "agree": 128,
+          "correct": 64
+        },
+        "qat-center8": {
+          "loss": 386.6615337667754,
+          "agree": 117,
+          "correct": 61
+        }
+      }
+    },
+    {
+      "id": "heldout-code-057",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "7601a1ae311995c0dacdb9232cadb41013344f06c93a5cc2a7884cfa4d5622de",
+      "scores": {
+        "BF16": {
+          "loss": 311.33214545587543,
+          "agree": 128,
+          "correct": 65
+        },
+        "qat-center8": {
+          "loss": 315.5742189842276,
+          "agree": 116,
+          "correct": 62
+        }
+      }
+    },
+    {
+      "id": "heldout-code-058",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "b1da9a409e96dbafb7235b443f96e0da579c101566905dca796dd5687a3736a8",
+      "scores": {
+        "BF16": {
+          "loss": 505.2129592105048,
+          "agree": 128,
+          "correct": 48
+        },
+        "qat-center8": {
+          "loss": 508.91609889490064,
+          "agree": 113,
+          "correct": 46
+        }
+      }
+    },
+    {
+      "id": "heldout-code-059",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "ed1a27f5530e6bde4fba82506f7b301a0d36a48f87ac55e1c61d7e1a8d512af1",
+      "scores": {
+        "BF16": {
+          "loss": 364.6201052464894,
+          "agree": 128,
+          "correct": 58
+        },
+        "qat-center8": {
+          "loss": 370.31168707850156,
+          "agree": 118,
+          "correct": 61
+        }
+      }
+    },
+    {
+      "id": "heldout-code-060",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "251e740028db4edb3f09cf446eabb49ea48ec6fd41df6cf4c589e3e1c9bf6d70",
+      "scores": {
+        "BF16": {
+          "loss": 441.2493519909913,
+          "agree": 128,
+          "correct": 51
+        },
+        "qat-center8": {
+          "loss": 444.50274521362735,
+          "agree": 122,
+          "correct": 49
+        }
+      }
+    },
+    {
+      "id": "heldout-code-061",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "c50188ffc3a984bb2471feeefafb393513f220ad5e5caa0097b742a3e0adb109",
+      "scores": {
+        "BF16": {
+          "loss": 522.2645059213974,
+          "agree": 128,
+          "correct": 41
+        },
+        "qat-center8": {
+          "loss": 529.6679581229109,
+          "agree": 109,
+          "correct": 39
+        }
+      }
+    },
+    {
+      "id": "heldout-code-062",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "91dfe745346e67fc8d4aeea3c718513cd3ee09f7f78cfd3f5aa5b04aefe67b66",
+      "scores": {
+        "BF16": {
+          "loss": 335.58744618023775,
+          "agree": 128,
+          "correct": 65
+        },
+        "qat-center8": {
+          "loss": 333.09551457442285,
+          "agree": 116,
+          "correct": 64
+        }
+      }
+    },
+    {
+      "id": "heldout-code-063",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "d5cf9ed088bfd67d4eba0b844b849fb008b00dab935c4027b44b17bf47e0c710",
+      "scores": {
+        "BF16": {
+          "loss": 556.7051978958771,
+          "agree": 128,
+          "correct": 33
+        },
+        "qat-center8": {
+          "loss": 557.293180024717,
+          "agree": 110,
+          "correct": 30
+        }
+      }
+    },
+    {
+      "id": "heldout-code-064",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "7367a186e4041d5a788ad4a417edfbed25e53855646d4f3b2cda8714b89f21b1",
+      "scores": {
+        "BF16": {
+          "loss": 357.3455279091413,
+          "agree": 128,
+          "correct": 73
+        },
+        "qat-center8": {
+          "loss": 357.0683718891669,
+          "agree": 123,
+          "correct": 73
+        }
+      }
+    },
+    {
+      "id": "heldout-code-065",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "3100e972d0a407fd4dcdfde3aaacf7f8671b1919a3bc290f658e3f2d3b621c34",
+      "scores": {
+        "BF16": {
+          "loss": 361.7952561226439,
+          "agree": 128,
+          "correct": 60
+        },
+        "qat-center8": {
+          "loss": 362.4274509369134,
+          "agree": 123,
+          "correct": 60
+        }
+      }
+    },
+    {
+      "id": "heldout-code-066",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "4aad1a8ac4b0dcd9ec0671947d9c5ef57120c828628276ce723c97b059ac6b31",
+      "scores": {
+        "BF16": {
+          "loss": 347.90493954293197,
+          "agree": 128,
+          "correct": 64
+        },
+        "qat-center8": {
+          "loss": 349.0648214665416,
+          "agree": 112,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "id": "heldout-code-067",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "546b6d464cb82280a962ae9c9ff04871216f4d662c157a3b7483a2fa0208eec9",
+      "scores": {
+        "BF16": {
+          "loss": 579.2613775724822,
+          "agree": 128,
+          "correct": 40
+        },
+        "qat-center8": {
+          "loss": 581.9955645909286,
+          "agree": 120,
+          "correct": 38
+        }
+      }
+    },
+    {
+      "id": "heldout-code-068",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "e6a5fab73241c373f27b6fd21dab4ac55585837c6589629c59a5121f04c21e3a",
+      "scores": {
+        "BF16": {
+          "loss": 485.16615827335045,
+          "agree": 128,
+          "correct": 45
+        },
+        "qat-center8": {
+          "loss": 489.20179967116565,
+          "agree": 113,
+          "correct": 44
+        }
+      }
+    },
+    {
+      "id": "heldout-code-069",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "6ef4b56622ea2b20c5ef161d57347f538a87d773600f033e5e7ffc1d44f26713",
+      "scores": {
+        "BF16": {
+          "loss": 242.33789236354642,
+          "agree": 128,
+          "correct": 73
+        },
+        "qat-center8": {
+          "loss": 243.00606501226866,
+          "agree": 123,
+          "correct": 74
+        }
+      }
+    },
+    {
+      "id": "heldout-code-070",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "9efd8ea0d07bd94c043fc145095ed7c4802ba44555afdc535c4c149aaffd2843",
+      "scores": {
+        "BF16": {
+          "loss": 362.6128769470379,
+          "agree": 128,
+          "correct": 60
+        },
+        "qat-center8": {
+          "loss": 363.2500792808132,
+          "agree": 118,
+          "correct": 58
+        }
+      }
+    },
+    {
+      "id": "heldout-code-071",
+      "domain": "code",
+      "tokens": 128,
+      "ids_sha256": "5f52c5cae3bebec2bf319a40e9f601d33e72f5ec1b6a775cbd0e38073e5d1ccb",
+      "scores": {
+        "BF16": {
+          "loss": 378.8499214776566,
+          "agree": 128,
+          "correct": 55
+        },
+        "qat-center8": {
+          "loss": 383.1412884913898,
+          "agree": 116,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "id": "heldout-math-072",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "9c1aa17245982494a83e7b93445d5ad4ec796619a06002d802c26bc8986832c3",
+      "scores": {
+        "BF16": {
+          "loss": 310.56207452947274,
+          "agree": 128,
+          "correct": 58
+        },
+        "qat-center8": {
+          "loss": 316.8429730597418,
+          "agree": 117,
+          "correct": 57
+        }
+      }
+    },
+    {
+      "id": "heldout-math-073",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "5d20f3733e6ba8a1ae03ec057fccd0866ce0a3c89dfb8e2b8c207e686dd1ac76",
+      "scores": {
+        "BF16": {
+          "loss": 259.9602678013034,
+          "agree": 128,
+          "correct": 64
+        },
+        "qat-center8": {
+          "loss": 260.8182409705187,
+          "agree": 117,
+          "correct": 65
+        }
+      }
+    },
+    {
+      "id": "heldout-math-074",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "e7aef4af609b1c58a91abae6b4449a36d743843d091bad2c889d177a45bfdf78",
+      "scores": {
+        "BF16": {
+          "loss": 274.02972807735205,
+          "agree": 128,
+          "correct": 60
+        },
+        "qat-center8": {
+          "loss": 278.72034793300554,
+          "agree": 119,
+          "correct": 59
+        }
+      }
+    },
+    {
+      "id": "heldout-math-075",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "3f5f014aa763a33d016e413b87d10080a65ec939f2e7ae51240877bad5102876",
+      "scores": {
+        "BF16": {
+          "loss": 211.605671095851,
+          "agree": 128,
+          "correct": 87
+        },
+        "qat-center8": {
+          "loss": 212.44472616864368,
+          "agree": 120,
+          "correct": 88
+        }
+      }
+    },
+    {
+      "id": "heldout-math-076",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "63d4740c73aaac5e170b81c3c30a5a14bd1195ba66bef307ee0b0b62a92a93d6",
+      "scores": {
+        "BF16": {
+          "loss": 187.81013114587404,
+          "agree": 128,
+          "correct": 90
+        },
+        "qat-center8": {
+          "loss": 187.19134225981543,
+          "agree": 121,
+          "correct": 89
+        }
+      }
+    },
+    {
+      "id": "heldout-math-077",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "58a055876a4753c77cd9a4bb2c768beab552c83526f142bbeb9ae526faa244f6",
+      "scores": {
+        "BF16": {
+          "loss": 201.6187661908334,
+          "agree": 128,
+          "correct": 82
+        },
+        "qat-center8": {
+          "loss": 204.69125853443984,
+          "agree": 120,
+          "correct": 85
+        }
+      }
+    },
+    {
+      "id": "heldout-math-078",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "0514bcc6f129a51546bd06260b74363fc6ec12810de100af64ec9468ee9b90ba",
+      "scores": {
+        "BF16": {
+          "loss": 252.26183288291213,
+          "agree": 128,
+          "correct": 71
+        },
+        "qat-center8": {
+          "loss": 252.5503556013573,
+          "agree": 124,
+          "correct": 72
+        }
+      }
+    },
+    {
+      "id": "heldout-math-079",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "ca7d68b9a7f1770dcf0cac8fd6efecc67091b3f0770cae5fc03c803ba35607c1",
+      "scores": {
+        "BF16": {
+          "loss": 258.1337029891438,
+          "agree": 128,
+          "correct": 77
+        },
+        "qat-center8": {
+          "loss": 258.97581928176805,
+          "agree": 121,
+          "correct": 79
+        }
+      }
+    },
+    {
+      "id": "heldout-math-080",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "2039eaef85d5eb45850c534cf61d25582807222046ed5260d4d5b46063f119d9",
+      "scores": {
+        "BF16": {
+          "loss": 283.1801343690604,
+          "agree": 128,
+          "correct": 69
+        },
+        "qat-center8": {
+          "loss": 283.3793644029647,
+          "agree": 121,
+          "correct": 69
+        }
+      }
+    },
+    {
+      "id": "heldout-math-081",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "5461809a5efb1b907a0d272a68e341ab17273c95c69584044773fde0f923b7ad",
+      "scores": {
+        "BF16": {
+          "loss": 255.11548202228732,
+          "agree": 128,
+          "correct": 73
+        },
+        "qat-center8": {
+          "loss": 256.7495049056597,
+          "agree": 119,
+          "correct": 73
+        }
+      }
+    },
+    {
+      "id": "heldout-math-082",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "42860d6633a292f53a7f8ea6a559afbe8b67388ea0c562ad607c1c991b0260cd",
+      "scores": {
+        "BF16": {
+          "loss": 240.9634509892203,
+          "agree": 128,
+          "correct": 76
+        },
+        "qat-center8": {
+          "loss": 243.5980102084577,
+          "agree": 118,
+          "correct": 75
+        }
+      }
+    },
+    {
+      "id": "heldout-math-083",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "0a15ddf1ba6001eca146967ac72d458a4e4d3b810f6e930af1fffc2769246153",
+      "scores": {
+        "BF16": {
+          "loss": 339.8751826432999,
+          "agree": 128,
+          "correct": 67
+        },
+        "qat-center8": {
+          "loss": 341.81120418777573,
+          "agree": 112,
+          "correct": 70
+        }
+      }
+    },
+    {
+      "id": "heldout-math-084",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "581f62e66dbcfb3a70f502f666427b826e46cc471a62dc56c82ca93266bc0d93",
+      "scores": {
+        "BF16": {
+          "loss": 215.24208562716376,
+          "agree": 128,
+          "correct": 75
+        },
+        "qat-center8": {
+          "loss": 218.13348024600418,
+          "agree": 120,
+          "correct": 74
+        }
+      }
+    },
+    {
+      "id": "heldout-math-085",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "4d0eda418d98e09a115ffc5ecc23ce52e13433e1159c917667ab18a043f35509",
+      "scores": {
+        "BF16": {
+          "loss": 257.11721186945215,
+          "agree": 128,
+          "correct": 66
+        },
+        "qat-center8": {
+          "loss": 264.9291615206748,
+          "agree": 120,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "id": "heldout-math-086",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "f39fb584208bc4510c97abd62cf165a4f991b24b978ec5f5fabf8000379cbc9e",
+      "scores": {
+        "BF16": {
+          "loss": 190.6733283692738,
+          "agree": 128,
+          "correct": 89
+        },
+        "qat-center8": {
+          "loss": 192.69438456941862,
+          "agree": 123,
+          "correct": 88
+        }
+      }
+    },
+    {
+      "id": "heldout-math-087",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "dfccc53045948263c05739d99e9a01d3772b951967d8a82268750090ff0171a9",
+      "scores": {
+        "BF16": {
+          "loss": 223.77854484552518,
+          "agree": 128,
+          "correct": 83
+        },
+        "qat-center8": {
+          "loss": 224.39189312700182,
+          "agree": 119,
+          "correct": 82
+        }
+      }
+    },
+    {
+      "id": "heldout-math-088",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "e4988bdd937a686c195684fa80ba1cd7b297e56782c24d6c47156304e0ed13f0",
+      "scores": {
+        "BF16": {
+          "loss": 261.67072818946326,
+          "agree": 128,
+          "correct": 76
+        },
+        "qat-center8": {
+          "loss": 264.94864330097334,
+          "agree": 112,
+          "correct": 77
+        }
+      }
+    },
+    {
+      "id": "heldout-math-089",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "2029a3569f76393e3bbb6d877ccb452f7629d1029229be0ef7b5571552241439",
+      "scores": {
+        "BF16": {
+          "loss": 257.83346563205123,
+          "agree": 128,
+          "correct": 68
+        },
+        "qat-center8": {
+          "loss": 259.62536330567673,
+          "agree": 121,
+          "correct": 67
+        }
+      }
+    },
+    {
+      "id": "heldout-math-090",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "00d19560e853c39010bf9c477caa2f1b1a5429102f36cf8919c63107e3a0e308",
+      "scores": {
+        "BF16": {
+          "loss": 275.6950329099782,
+          "agree": 128,
+          "correct": 66
+        },
+        "qat-center8": {
+          "loss": 281.0567628312856,
+          "agree": 118,
+          "correct": 68
+        }
+      }
+    },
+    {
+      "id": "heldout-math-091",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "3e6901cf616c04c8f174bb761785b943d5cc645049cac25545144d92de039889",
+      "scores": {
+        "BF16": {
+          "loss": 223.90213166060857,
+          "agree": 128,
+          "correct": 74
+        },
+        "qat-center8": {
+          "loss": 226.59245232178364,
+          "agree": 119,
+          "correct": 77
+        }
+      }
+    },
+    {
+      "id": "heldout-math-092",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "1bb823bbd23a064671b408ecdcd351f33c0a88f7826be7caf4e88c64e0d85de3",
+      "scores": {
+        "BF16": {
+          "loss": 192.3061345196329,
+          "agree": 128,
+          "correct": 90
+        },
+        "qat-center8": {
+          "loss": 194.8461341590155,
+          "agree": 121,
+          "correct": 88
+        }
+      }
+    },
+    {
+      "id": "heldout-math-093",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "1a077cadafd5139165f6b9b30ca25e28aa84d7d900aab842aabb437f639b4488",
+      "scores": {
+        "BF16": {
+          "loss": 229.93540664712782,
+          "agree": 128,
+          "correct": 76
+        },
+        "qat-center8": {
+          "loss": 227.59101874189219,
+          "agree": 120,
+          "correct": 77
+        }
+      }
+    },
+    {
+      "id": "heldout-math-094",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "3171d6794f971c75542710b0ac492181a629125ae631ece369380654651026e3",
+      "scores": {
+        "BF16": {
+          "loss": 229.4458668064326,
+          "agree": 128,
+          "correct": 83
+        },
+        "qat-center8": {
+          "loss": 235.3784437525901,
+          "agree": 123,
+          "correct": 81
+        }
+      }
+    },
+    {
+      "id": "heldout-math-095",
+      "domain": "math",
+      "tokens": 128,
+      "ids_sha256": "23e30b58556daf6cbc24bf18524d8cc549011a939d520cad12fc84e65c6859c7",
+      "scores": {
+        "BF16": {
+          "loss": 212.21667937020413,
+          "agree": 128,
+          "correct": 88
+        },
+        "qat-center8": {
+          "loss": 215.6034004679491,
+          "agree": 121,
+          "correct": 88
+        }
+      }
+    }
+  ],
+  "summary": {
+    "BF16": {
+      "nll": 2.1705539206250695,
+      "agreement": 1.0,
+      "accuracy": 0.557861328125,
+      "ppl": 8.763136778802988,
+      "ci95": {
+        "nll": [
+          2.0737953352194314,
+          2.2664217998391236
+        ],
+        "agreement": [
+          1.0,
+          1.0
+        ],
+        "accuracy": [
+          0.5397135416666666,
+          0.5764973958333334
+        ],
+        "ppl": [
+          7.9549576275332905,
+          9.644827871871211
+        ]
+      }
+    },
+    "qat-center8": {
+      "nll": 2.195123620559319,
+      "agreement": 0.9248860677083334,
+      "accuracy": 0.5548502604166666,
+      "ppl": 8.98111123819191,
+      "ci95": {
+        "nll": [
+          2.0989483646273706,
+          2.290404978689227
+        ],
+        "agreement": [
+          0.9197591145833334,
+          0.9300130208333334
+        ],
+        "accuracy": [
+          0.5371907552083334,
+          0.5729166666666666
+        ],
+        "ppl": [
+          8.157586593575179,
+          9.878937630442408
+        ]
+      },
+      "minus_BF16": {
+        "nll": {
+          "delta": 0.024569699934249734,
+          "ci95": [
+            0.018948344878156165,
+            0.030371021509172508
+          ]
+        },
+        "agreement": {
+          "delta": -0.07511393229166663,
+          "ci95": [
+            -0.08024088541666663,
+            -0.06998697916666663
+          ]
+        },
+        "accuracy": {
+          "delta": -0.0030110677083333703,
+          "ci95": [
+            -0.006103515625,
+            2.0345052081538474e-06
+          ]
+        },
+        "ppl": {
+          "delta": 0.21797445938892146,
+          "ci95": [
+            0.16711312116379812,
+            0.27098656960319123
+          ]
+        }
+      }
+    }
+  },
+  "domains": {
+    "wiki": {
+      "BF16": {
+        "nll": 1.812595760778142,
+        "agreement": 1.0,
+        "accuracy": 0.5994466145833334,
+        "ppl": 6.1263292958538,
+        "ci95": {
+          "nll": [
+            1.6769847114266523,
+            1.9389950422964546
+          ],
+          "agreement": [
+            1.0,
+            1.0
+          ],
+          "accuracy": [
+            0.5711263020833334,
+            0.62939453125
+          ],
+          "ppl": [
+            5.3494016387497245,
+            6.951761233150414
+          ]
+        }
+      },
+      "qat-center8": {
+        "nll": 1.8411682269572804,
+        "agreement": 0.9270833333333334,
+        "accuracy": 0.5944010416666666,
+        "ppl": 6.3038983450479575,
+        "ci95": {
+          "nll": [
+            1.7103338967737223,
+            1.963375632809501
+          ],
+          "agreement": [
+            0.9197591145833334,
+            0.9344075520833334
+          ],
+          "accuracy": [
+            0.5675455729166666,
+            0.6227213541666666
+          ],
+          "ppl": [
+            5.530807889555225,
+            7.123332283404081
+          ]
+        },
+        "minus_BF16": {
+          "nll": {
+            "delta": 0.028572466179138445,
+            "ci95": [
+              0.0188852780077233,
+              0.038895695035788685
+            ]
+          },
+          "agreement": {
+            "delta": -0.07291666666666663,
+            "ci95": [
+              -0.08024088541666663,
+              -0.06559244791666663
+            ]
+          },
+          "accuracy": {
+            "delta": -0.005045572916666741,
+            "ci95": [
+              -0.01009114583333337,
+              -0.00016276041666662966
+            ]
+          },
+          "ppl": {
+            "delta": 0.17756904919415728,
+            "ci95": [
+              0.12132089965406809,
+              0.23402705732039333
+            ]
+          }
+        }
+      }
+    },
+    "code": {
+      "BF16": {
+        "nll": 3.1543766866003984,
+        "agreement": 1.0,
+        "accuracy": 0.4440104166666667,
+        "ppl": 23.438423054186348,
+        "ci95": {
+          "nll": [
+            2.8964467718591616,
+            3.4274439681379536
+          ],
+          "agreement": [
+            1.0,
+            1.0
+          ],
+          "accuracy": [
+            0.4078776041666667,
+            0.4788411458333333
+          ],
+          "ppl": [
+            18.109683077304695,
+            30.797821859664335
+          ]
+        }
+      },
+      "qat-center8": {
+        "nll": 3.1764248623531803,
+        "agreement": 0.9124348958333334,
+        "accuracy": 0.4401041666666667,
+        "ppl": 23.960936593283304,
+        "ci95": {
+          "nll": [
+            2.914898033978646,
+            3.4542228527216436
+          ],
+          "agreement": [
+            0.900390625,
+            0.9241536458333334
+          ],
+          "accuracy": [
+            0.4020182291666667,
+            0.4759114583333333
+          ],
+          "ppl": [
+            18.446931352491035,
+            31.6336950876437
+          ]
+        },
+        "minus_BF16": {
+          "nll": {
+            "delta": 0.02204817575278195,
+            "ci95": [
+              0.013648620159223846,
+              0.030307297920619602
+            ]
+          },
+          "agreement": {
+            "delta": -0.08756510416666663,
+            "ci95": [
+              -0.099609375,
+              -0.07584635416666663
+            ]
+          },
+          "accuracy": {
+            "delta": -0.00390625,
+            "ci95": [
+              -0.009114583333333315,
+              0.0016276041666666297
+            ]
+          },
+          "ppl": {
+            "delta": 0.5225135390969555,
+            "ci95": [
+              0.27849054449328936,
+              0.8555510802296021
+            ]
+          }
+        }
+      }
+    },
+    "math": {
+      "BF16": {
+        "nll": 1.9026474743435953,
+        "agreement": 1.0,
+        "accuracy": 0.5885416666666666,
+        "ppl": 6.70361862809021,
+        "ci95": {
+          "nll": [
+            1.7891268091548558,
+            2.0228524300086472
+          ],
+          "agreement": [
+            1.0,
+            1.0
+          ],
+          "accuracy": [
+            0.5589192708333334,
+            0.6184895833333334
+          ],
+          "ppl": [
+            5.984224814023294,
+            7.559858174370713
+          ]
+        }
+      },
+      "qat-center8": {
+        "nll": 1.9217331659695358,
+        "agreement": 0.9329427083333334,
+        "accuracy": 0.5904947916666666,
+        "ppl": 6.832790572927191,
+        "ci95": {
+          "nll": [
+            1.806414407798519,
+            2.0439192608081944
+          ],
+          "agreement": [
+            0.9235026041666666,
+            0.9410807291666666
+          ],
+          "accuracy": [
+            0.5608723958333334,
+            0.619140625
+          ],
+          "ppl": [
+            6.088577095664301,
+            7.720809845941735
+          ]
+        },
+        "minus_BF16": {
+          "nll": {
+            "delta": 0.019085691625940537,
+            "ci95": [
+              0.012115626279934223,
+              0.026453354165196268
+            ]
+          },
+          "agreement": {
+            "delta": -0.06705729166666663,
+            "ci95": [
+              -0.07649739583333337,
+              -0.05891927083333337
+            ]
+          },
+          "accuracy": {
+            "delta": 0.001953125,
+            "ci95": [
+              -0.0026041666666667407,
+              0.0068359375
+            ]
+          },
+          "ppl": {
+            "delta": 0.12917194483698147,
+            "ci95": [
+              0.07833063427572166,
+              0.1884844486032752
+            ]
+          }
+        }
+      }
+    }
+  },
+  "holm_within_model": {
+    "meta-llama/Llama-3.1-8B|center8-k2": {
+      "run": false,
+      "p": 1.0,
+      "rank": 1,
+      "level": 0.005,
+      "holm_p": 1.0,
+      "pass": false
+    },
+    "meta-llama/Llama-3.1-8B|center8-k2@10": {
+      "run": false,
+      "p": 1.0,
+      "rank": 2,
+      "level": 0.00625,
+      "holm_p": 1.0,
+      "pass": false
+    },
+    "meta-llama/Llama-3.1-8B|selective-k2:0.125": {
+      "run": false,
+      "p": 1.0,
+      "rank": 3,
+      "level": 0.008333333333333333,
+      "holm_p": 1.0,
+      "pass": false
+    },
+    "meta-llama/Llama-3.1-8B|selective-k2:0.25": {
+      "run": false,
+      "p": 1.0,
+      "rank": 4,
+      "level": 0.0125,
+      "holm_p": 1.0,
+      "pass": false
+    },
+    "meta-llama/Llama-3.1-8B|selective-k2:0.5": {
+      "run": false,
+      "p": 1.0,
+      "rank": 5,
+      "level": 0.025,
+      "holm_p": 1.0,
+      "pass": false
+    },
+    "meta-llama/Llama-3.1-8B|qat-center8": {
+      "run": true,
+      "delta": 0.024553668233829068,
+      "p": 0.9422528873556322,
+      "upper95": 0.030371021509172508,
+      "bonferroni_upper": 0.032712276351105685,
+      "rank": 0,
+      "level": 0.004166666666666667,
+      "holm_p": 1.0,
+      "holm_upper": 0.032712276351105685,
+      "pass": false
+    }
+  },
+  "registers": {
+    "qat-center8": {
+      "minimum": -296242615,
+      "maximum": 323502085,
+      "signed_bits": 30
+    }
+  },
+  "selection": null,
+  "energy": {
+    "source": "hardware/r2_tile/system_energy.py --v2 (unchanged)",
+    "dram": "HBM2",
+    "sram": "45nm",
+    "context": 2048,
+    "workload_pairs": 56,
+    "batches": {
+      "1": {
+        "int8_mJ": 65.62841499084746,
+        "bf16_mJ": 122.76100020699839,
+        "center8_mJ": 63.7138180536922,
+        "center8_k2_mJ": 64.44587432364021,
+        "crossover_int8": 2.615368538939269,
+        "crossover_bf16": 80.65934898351409,
+        "beats_both_below": 2.615368538939269,
+        "max_pairs_beating_both": 56,
+        "rows": [
+          {
+            "k2_fraction": 0.0,
+            "mJ_token": 63.7138180536922,
+            "vs_int8_pct": -2.917329235244015,
+            "vs_bf16_pct": -48.09930031014851,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 0.125,
+            "mJ_token": 63.8053250874357,
+            "vs_int8_pct": -2.777897201488122,
+            "vs_bf16_pct": -48.02475950843689,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 0.25,
+            "mJ_token": 63.8968321211792,
+            "vs_int8_pct": -2.638465167732218,
+            "vs_bf16_pct": -47.950218706725266,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 0.5,
+            "mJ_token": 64.0798461886662,
+            "vs_int8_pct": -2.359601100220432,
+            "vs_bf16_pct": -47.80113710330204,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 1.0,
+            "mJ_token": 64.44587432364021,
+            "vs_int8_pct": -1.8018729651968046,
+            "vs_bf16_pct": -47.502973896455536,
+            "beats_int8": true,
+            "beats_bf16": true
+          }
+        ]
+      },
+      "4": {
+        "int8_mJ": 17.9175221029129,
+        "bf16_mJ": 33.13058071691206,
+        "center8_mJ": 17.338213912366264,
+        "center8_k2_mJ": 18.070270182314253,
+        "crossover_int8": 0.7913438000985847,
+        "crossover_bf16": 21.57261327147406,
+        "beats_both_below": 0.7913438000985847,
+        "max_pairs_beating_both": 44,
+        "rows": [
+          {
+            "k2_fraction": 0.0,
+            "mJ_token": 17.338213912366264,
+            "vs_int8_pct": -3.2331936705268904,
+            "vs_bf16_pct": -47.667038919376125,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 0.125,
+            "mJ_token": 17.429720946109764,
+            "vs_int8_pct": -2.72248112211807,
+            "vs_bf16_pct": -47.39083780317659,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 0.25,
+            "mJ_token": 17.521227979853265,
+            "vs_int8_pct": -2.2117685737092496,
+            "vs_bf16_pct": -47.11463668697705,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 0.5,
+            "mJ_token": 17.70424204734026,
+            "vs_int8_pct": -1.190343476891642,
+            "vs_bf16_pct": -46.56223445457799,
+            "beats_int8": true,
+            "beats_bf16": true
+          },
+          {
+            "k2_fraction": 1.0,
+            "mJ_token": 18.070270182314253,
+            "vs_int8_pct": 0.8525067167435951,
+            "vs_bf16_pct": -45.457429989779854,
+            "beats_int8": false,
+            "beats_bf16": true
+          }
+        ]
+      }
+    }
+  },
+  "seconds": 337.9381276140921,
+  "peak_rss_gib": 8.876079559326172
+}

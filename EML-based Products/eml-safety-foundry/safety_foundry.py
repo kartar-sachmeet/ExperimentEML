@@ -5,7 +5,12 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
 from pathlib import Path
+import argparse
+import ast
+import json
 import math
+import operator
+import re
 import sys
 
 from flint import arb, ctx
@@ -318,8 +323,12 @@ def audit_dag(spec):
 
 C_PRELUDE="""/* Generated for the certified boxes and binary64 contract in README.md.
  * Status: 0 in-box, -1 null/nonfinite/rounding-mode (outputs untouched), 1 out of box.
- * Default: status 1 writes outputs evaluated at the box-clamped input (NOT the true input).
- * Define SF_STRICT_BOX to make status 1 leave the outputs untouched (fail closed). */
+ * Status 1 leaves outputs untouched unless built with -DSF_STRICT_BOX=0. */
+#ifndef SF_STRICT_BOX
+#define SF_STRICT_BOX 1
+#endif
+#include <stdint.h>
+#include <string.h>
 #ifndef EML_SAFETY_KERNELS_H
 #define EML_SAFETY_KERNELS_H
 #include <math.h>
@@ -331,6 +340,15 @@ C_PRELUDE="""/* Generated for the certified boxes and binary64 contract in READM
 #ifdef __FAST_MATH__
 #error Unsafe fast-math mode
 #endif
+/* Compare IEEE binary64 encodings without consuming subnormals as FP operands.
+ * Reverse negative magnitudes and give both signed zeros the same key. */
+typedef char sf_binary64_size[sizeof(double)==sizeof(uint64_t) ? 1 : -1];
+static inline uint64_t sf_key(const double *p) {
+    uint64_t bits;
+    memcpy(&bits, p, sizeof bits);
+    const uint64_t sign=UINT64_C(1)<<63;
+    return bits & sign ? sign-(bits^sign) : sign+bits;
+}
 static inline double sf_exp(double x) {
     double y=1.0;
     for (int k=20;k>0;--k) y=1.0+(x*y)/(double)k;
@@ -348,8 +366,7 @@ def emit_header(specs):
     lines=[C_PRELUDE]
     reports={}
     for spec in specs:
-        import re
-        if not re.fullmatch('[a-z][a-z0-9_]*', spec.name) or spec.name in reports:
+        if not re.fullmatch('[a-z][a-z0-9_]*', spec.name) or spec.name in reports or spec.name in ('key','log','exp','binary64_size'):
             raise ValueError('expected distinct C identifiers')
         report=scan_domain_hazards(spec)
         if report['status']!='CERTIFIED_ARB_256B': raise Hazard(str(report))
@@ -357,14 +374,21 @@ def emit_header(specs):
         lines += [f'static inline int sf_{spec.name}(const double *in, double *out) {{',
                   '    if (!in || !out || fegetround()!=FE_TONEAREST) return -1;',
                   '    int clamped=0;']
+        for i in range(len(spec.box)):
+            lines.append(f'    if (!isfinite(in[{i}])) return -1;')
         for i,(lo,hi) in enumerate(spec.box):
-            lines += [f'    if (!isfinite(in[{i}])) return -1;',
-                      f'    double x{i}=in[{i}];',
-                      '#ifdef SF_STRICT_BOX',
-                      f'    if (x{i} < {float(lo).hex()} || x{i} > {float(hi).hex()}) return 1; /* outputs untouched */',
+            lines += [f'    double x{i}=in[{i}];',
+                      f'    const double lo{i}={float(lo).hex()}, hi{i}={float(hi).hex()};',
+                      f'    const uint64_t k{i}=sf_key(&in[{i}]);',
+                      f'    if (k{i}<sf_key(&lo{i}) || k{i}>sf_key(&hi{i})) {{',
+                      '#if SF_STRICT_BOX',
+                      '        return 1;',
+                      '#else',
+                      f'        x{i}=k{i}<sf_key(&lo{i}) ? lo{i} : hi{i};',
+                      '        clamped=1;',
                       '#endif',
-                      f'    if (x{i} < {float(lo).hex()}) {{ x{i}={float(lo).hex()}; clamped=1; }}',
-                      f'    if (x{i} > {float(hi).hex()}) {{ x{i}={float(hi).hex()}; clamped=1; }}']
+                      '    }',
+                      f'    (void)x{i};']
         names={}
         for i,n in enumerate(graph(spec).nodes):
             args=[names[a] for a in n.args]
@@ -386,3 +410,72 @@ def scan_domain_hazards(spec,max_depth=24,max_boxes=32768):
     preliminary=_scan(spec,max_depth,max_boxes,True)
     if preliminary['status']!='CERTIFIED_ARB_256B': return preliminary
     return _scan(spec,max_depth,max_boxes,False)
+
+
+def parse_formula(source, variables):
+    """Translate only the supported expression grammar, preserving every division."""
+    binary = {ast.Add: operator.add, ast.Sub: operator.sub,
+              ast.Mult: operator.mul, ast.Div: operator.truediv}
+    unary = {'exp': ir.exp, 'log': ir.log_l, 'sqrt': ir.sqrt, 'sqr': ir.sqr}
+
+    def build(node):
+        if isinstance(node, ast.Name) and node.id in variables:
+            return variables[node.id]
+        if isinstance(node, ast.Constant) and type(node.value) is int and node.value <= 2**53:
+            return ir.const_int(node.value)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -build(node.operand)
+        if isinstance(node, ast.BinOp) and type(node.op) in binary:
+            return binary[type(node.op)](build(node.left), build(node.right))
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id in unary and len(node.args) == 1 and not node.keywords):
+            return unary[node.func.id](build(node.args[0]))
+        raise ValueError(f'unsupported formula: {source}')
+
+    if not isinstance(source, str) or len(source) > 512:
+        raise ValueError('expected a formula string up to 512 characters')
+    return build(ast.parse(source, mode='eval').body)
+
+
+def load_spec(path):
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError('duplicate JSON field')
+        return result
+
+    data = json.loads(path.read_text(), object_pairs_hook=unique)
+    if not isinstance(data, dict) or set(data) != {'name', 'box', 'outputs'}:
+        raise ValueError('expected name, box and outputs')
+    box, outputs = data['box'], data['outputs']
+    if (not isinstance(box, list) or not 1 <= len(box) <= 3
+            or any(not isinstance(p, list) or len(p) != 2 or
+                   any(type(v) not in (int, float) or not math.isfinite(v) for v in p)
+                   for p in box)):
+        raise ValueError('expected one to three finite interval pairs')
+    if (not isinstance(data['name'], str) or not isinstance(outputs, dict)
+            or not outputs or not all(outputs)):
+        raise ValueError('expected kernel name and nonempty labeled outputs')
+    variables = dict(zip('xyz'[:len(box)], (X, Y, Z)))
+    formulas = tuple(parse_formula(expr, variables) for expr in outputs.values())
+    return Spec(data['name'], tuple(map(tuple, box)), formulas, tuple(outputs))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--spec', type=Path, help='JSON formula file (default: three demos)')
+    parser.add_argument('--output', type=Path, required=True, help='destination C99 header')
+    args = parser.parse_args(argv)
+    try:
+        specs = [load_spec(args.spec)] if args.spec else specifications()
+        header, reports = emit_header(specs)
+        for spec in specs:
+            reports[spec.name].update(box=spec.box, outputs=spec.labels)
+        args.output.write_text(header)
+    except (ValueError, SyntaxError, OSError, OverflowError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(reports, indent=2, allow_nan=False))
+
+
+if __name__ == '__main__':
+    main()

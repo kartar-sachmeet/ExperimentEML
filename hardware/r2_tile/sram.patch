@@ -1,0 +1,284 @@
+--- a/hardware/r2_tile/cluster.sv
++++ b/hardware/r2_tile/cluster.sv
+@@ -17,7 +17,7 @@
+ // Two consecutive rows per clock. The tile's 4x64 saved registers are
+ // independent of its accumulators. Scratch accepts every valid output.
+ // scale is aligned to take, base to take delayed four clocks.
+-module r2_cluster_v2 #(parameter FORMAT=0,localparam W=FORMAT==2?16:8)(
++module r2_cluster_v2 #(parameter FORMAT=0,SRAM=0,localparam W=FORMAT==2?16:8)(
+     input clk,rst,load_valid,x_valid,reuse,scale_valid,
+     input [13:0] depth_minus_one, output load_ready,x_ready,
+     output [1:0] we,re, output [13:0] wa,ra,
+@@ -28,7 +28,7 @@
+     wire [2047:0] results;
+     wire take=out_valid && scale_valid;
+     wire out_ready=take && &pair;
+-    r2_tile #(FORMAT,1) array(.*);
++    r2_tile #(FORMAT,1,1,SRAM) array(.*);
+     always @(posedge clk)
+         if(rst) pair<=0;
+         else if(take) pair<=pair+1'b1;
+--- a/hardware/r2_tile/lut.py
++++ b/hardware/r2_tile/lut.py
+@@ -6,10 +6,7 @@
+
+ cells = Path("cells.v").read_text()
+ used = set(re.findall(r"^ (\w+_X\d+) ", Path("gates.v").read_text(), re.MULTILINE))
+-used.remove("DFF_X1")
+-used.discard(
+-    "CLKGATE_X1"
+-)  # latch replayed in C++, independent of the Liberty logic models
++used = {name for name in used if not name.startswith(("DFF_X", "CLKGATE_X"))}
+ with open("truth.sv", "w") as f:
+     print("module tb; reg [5:0] x; integer i;", file=f)
+     for name in sorted(used):
+@@ -17,9 +14,9 @@
+         inputs = sorted(re.findall(r"input (\w+);", body))
+         (out,) = re.findall(r"output (\w+);", body)
+         assert len(inputs) <= 6
+-        ports = [f".{pin}(x[{i}])" for i, pin in enumerate(inputs)]
++        ports = [f".{pin}(x[{i}])" for i, pin in enumerate(inputs)] + [f".{out}(y{name})"]
+         print(
+-            f"wire y{name}; {name} u{name}({','.join(ports)}, .{out}(y{name}));", file=f
++            f"wire y{name}; {name} u{name}({','.join(ports)});", file=f
+         )
+     print("initial begin for(i=0;i<64;i=i+1) begin x=i; #1;", file=f)
+     for name in sorted(used):
+--- a/hardware/r2_tile/replay.cpp
++++ b/hardware/r2_tile/replay.cpp
+@@ -57,6 +57,35 @@
+   return p;
+ }
+
++// OpenROAD emits each memory bus as an MSB-first concatenation.
++// Keep a separate VCD pin per bit, including masks tied high.
++struct Ram {
++  map<string, int> pins;
++  uint64_t data[512]{};
++  int bit(const string &name, int i) const {
++    return pins.at(name + "[" + to_string(i) + "]");
++  }
++  uint64_t read(const string &name, int width) const {
++    uint64_t word = 0;
++    for (int i = 0; i < width; ++i)
++      word |= uint64_t(v[bit(name, i)]) << i;
++    return word;
++  }
++  void edge() {
++    assert(v[pins.at("clk")]);
++    if (!v[pins.at("ce_in")]) return;
++    auto &word = data[read("addr_in", 9)];
++    if (v[pins.at("we_in")]) {
++      assert(read("w_mask_in", 64) == UINT64_MAX);
++      word = read("wd_in", 64);
++    } else {
++      for (int i = 0; i < 64; ++i)
++        v[bit("rd_out", i)] = (word >> i) & 1;
++    }
++  }
++};
++vector<Ram> memories;
++
+ void parse() {
+   ifstream table("truth.txt"), file("gates.v");
+   map<string, uint64_t> lut;
+@@ -72,7 +101,8 @@
+     if (line.rfind(" assign ", 0) == 0) {
+       istringstream ss(line);
+       string a, b;
+-      ss >> type >> a >> type >> b;
++      ss >> type >> a >> type;
++      getline(ss, b);
+       b.pop_back();
+       pending.push_back({2, net(a), {net(b)}});
+       continue;
+@@ -89,7 +119,25 @@
+       // The first pin follows " (." and subsequent pins start a line.
+       auto pos = (pins.empty() ? line.find(" (.") + 2 : line.find('.')) + 1;
+       auto start = line.find('(', pos), end = line.find(')', start);
+-      assert(pos > 1 && end != string::npos);
++      assert(pos > 1);
++      if (end == string::npos) {
++        assert(type == "fakeram45_512x64" && line[start + 1] == '{');
++        string bus = line.substr(pos, start - pos);
++        int i = bus == "addr_in" ? 9 : 64;
++        string value = line.substr(start + 2);
++        do {
++          if (value.empty()) getline(file, value);
++          string key = bus + "[" + to_string(--i) + "]";
++          pins[key] = net(value.substr(0, value.find_first_of(",}")));
++          pin(key, pins[key]);
++          if (value.find('}') != string::npos) break;
++          value.clear();
++        } while (i);
++        assert(i == 0);
++        line = value;
++        if (line.back() == ';') break;
++        continue;
++      }
+       string p = line.substr(pos, start - pos);
+       int n = net(line.substr(start + 1, end - start - 1));
+       pins[p] = n;
+@@ -97,11 +145,21 @@
+       if (line.back() == ';')
+         break;
+     } while (getline(file, line));
++    // CTS inserts dummy inverters and buffers with open output pins.
++    if (inst.rfind("clkload", 0) == 0 && pins.size() == 1) {
++      bool inv = type.rfind("INV_X", 0) == 0;
++      assert(inv || type.rfind("CLKBUF_X", 0) == 0);
++      string out = inv ? "ZN" : "Z";
++      pins[out] = net(inst + "/open");
++      pin(out, pins[out]);
++    }
+     trace << "$upscope $end\n";
+-    if (type == "CLKGATE_X1") {
+-      assert(pins.at("CK") == net("clk"));
++    if (type == "fakeram45_512x64") {
++      assert(pins.size() == 204);
++      memories.push_back({pins});
++    } else if (type.find("CLKGATE_X") == 0) {
+       enables[pins.at("GCK")] = pins.at("E");
+-    } else if (type == "DFF_X1") {
++    } else if (type.find("DFF_X") == 0) {
+       assert(pins.size() == 4);
+       regs.push_back(
+           {pins.at("D"), pins.at("Q"), pins.at("QN"), pins.at("CK")});
+@@ -177,7 +235,7 @@
+ }
+
+ int main(int argc, char **argv) {
+-  assert(argc == 2);
++  assert(argc == 2 || argc == 3);
+   int width = stoi(argv[1]);
+   trace.open("normalized.vcd");
+   trace
+@@ -215,11 +273,13 @@
+     outputs = {port("y", 32)};
+   }
+   parse();
++  bool routed = argc == 3;
++  if (routed) assert(memories.size() == 16 && enables.size() == 138);
+   for (auto r : regs) {
+-    assert(r.ck == clk || enables.count(r.ck));
++    assert(routed || r.ck == clk || enables.count(r.ck));
+     v[r.qn] = 1;
+   }
+-  ifstream f("real.txt");
++  ifstream f(routed ? argv[2] : "real.txt");
+   int active, check, cycles = 0, beats = 0;
+   while (f >> active >> check) {
+     if (active && !cycles)
+@@ -240,10 +300,12 @@
+     v[clk] = 1;
+     for (auto [ck, en] : enables)
+       v[ck] = v[en];
++    if (routed) settle();  // propagate the edge through CTS buffers
+     vector<unsigned char> next;
+     next.reserve(regs.size());
+     for (auto r : regs)
+       next.push_back(v[v[r.ck] ? r.d : r.q]);
++    for (auto &ram : memories) ram.edge();
+     int i = 0;
+     for (auto r : regs) {
+       v[r.q] = next[i++];
+@@ -255,6 +317,7 @@
+     v[clk] = 0;
+     for (auto [ck, en] : enables)
+       v[ck] = 0;
++    if (routed) settle();
+     if (active) {
+       dump(++cycles * 10000);
+       beats += check;
+--- a/hardware/r2_tile/tile.sv
++++ b/hardware/r2_tile/tile.sv
+@@ -34,7 +34,7 @@
+ // Loader data goes directly to SRAM. Read data settles before issue edge.
+ // depth_minus_one stable across both banks. reuse repeats the current
+ // matrix for another quartet, sampled on its final activation.
+-module r2_tile #(parameter FORMAT=0,GATED=1,EARLY_RELOAD=1,
++module r2_tile #(parameter FORMAT=0,GATED=1,EARLY_RELOAD=1,SRAM=0,
+                  localparam W=FORMAT==2?16:8)(
+     input clk,rst,load_valid,x_valid,out_ready,reuse,
+     input [13:0] depth_minus_one,
+@@ -47,8 +47,14 @@
+     wire take=out_valid && out_ready;
+     wire release_slot=take && ctx==3;
+     wire capture=pending && (!occupied || release_slot);
+-    assign load_ready=!rst && !full[wr] && (EARLY_RELOAD || !(|full));
+-    assign x_ready=!rst && full[rd] && (!pending || capture);
++    wire advance=!pending || capture;
++    wire execute,clear,finish;
++    wire [64*W-1:0] operand;
++    wire [4*W-1:0] activation;
++    wire available;
++    wire legal_depth=!SRAM || depth_minus_one<512;
++    assign load_ready=legal_depth && !rst && !full[wr] && (EARLY_RELOAD || !(|full));
++    assign x_ready=legal_depth && !rst && full[rd] && available;
+     assign out_valid=!rst && occupied;
+     wire write=load_ready && load_valid;
+     wire issue=x_ready && x_valid;
+@@ -58,6 +64,45 @@
+     assign we=write ? (2'b01 << wr) : 0;
+     assign re=issue ? (2'b01 << rd) : 0;
+
++    // The synchronous output register is a one-entry queue. While
++    // blocked, writes to a released bank must leave rd_out unchanged.
++    if(SRAM) begin: memory
++        reg valid,start,tail,bank;
++        reg [31:0] data;
++        wire [511:0] q [0:1];
++        assign available=!valid || advance;
++        always @(posedge clk) begin
++            if(rst) valid<=0;
++            else if(available) valid<=issue;
++            if(issue) begin
++                data<=x;
++                bank<=rd;
++                start<=first;
++                tail<=last;
++            end
++        end
++        assign execute=valid && advance && !rst;
++        assign clear=execute && start;
++        assign finish=execute && tail;
++        assign operand=q[bank];
++        assign activation=data;
++        for(genvar b=0;b<2;b=b+1) begin: banks
++            for(genvar i=0;i<8;i=i+1) begin: slices
++                fakeram45_512x64 ram(.clk(clk),.ce_in(we[b] || re[b]),
++                    .we_in(we[b]),.addr_in(we[b] ? wa[8:0] : ra[8:0]),
++                    .wd_in(weights[i*64+:64]),.w_mask_in({64{1'b1}}),
++                    .rd_out(q[b][i*64+:64]));
++            end
++        end
++    end else begin
++        assign available=advance;
++        assign execute=issue;
++        assign clear=first;
++        assign finish=last;
++        assign operand=weights;
++        assign activation=x;
++    end
++
+     wire wc,rc;
+     r2_icg #(GATED) loader(clk,rst||write,wc);
+     r2_icg #(GATED) reader(clk,rst||issue,rc);
+@@ -69,14 +114,14 @@
+         end else begin
+             if(filled) begin full[wr]<=1; wr<=~wr; end
+             if(last && !reuse) begin full[rd]<=0; rd<=~rd; end
+-            if(last) pending<=1;
++            if(finish) pending<=1;
+             else if(capture) pending<=0;
+             if(capture) begin occupied<=1; ctx<=0; end
+             else if(take) begin ctx<=ctx+1'b1; if(release_slot) occupied<=0; end
+         end
+     end
+     for(genvar r=0;r<64;r=r+1) begin: row
+-        r2_row #(FORMAT,GATED) u(clk,issue,first,capture,ctx,
+-            weights[r*W+:W],x,results[r*32+:32]);
++        r2_row #(FORMAT,GATED) u(clk,execute,clear,capture,ctx,
++            operand[r*W+:W],activation,results[r*32+:32]);
+     end
+ endmodule

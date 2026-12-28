@@ -1,7 +1,11 @@
 /* Generated for the certified boxes and binary64 contract in README.md.
  * Status: 0 in-box, -1 null/nonfinite/rounding-mode (outputs untouched), 1 out of box.
- * Default: status 1 writes outputs evaluated at the box-clamped input (NOT the true input).
- * Define SF_STRICT_BOX to make status 1 leave the outputs untouched (fail closed). */
+ * Status 1 leaves outputs untouched unless built with -DSF_STRICT_BOX=0. */
+#ifndef SF_STRICT_BOX
+#define SF_STRICT_BOX 1
+#endif
+#include <stdint.h>
+#include <string.h>
 #ifndef EML_SAFETY_KERNELS_H
 #define EML_SAFETY_KERNELS_H
 #include <math.h>
@@ -13,6 +17,15 @@
 #ifdef __FAST_MATH__
 #error Unsafe fast-math mode
 #endif
+/* Compare IEEE binary64 encodings without consuming subnormals as FP operands.
+ * Reverse negative magnitudes and give both signed zeros the same key. */
+typedef char sf_binary64_size[sizeof(double)==sizeof(uint64_t) ? 1 : -1];
+static inline uint64_t sf_key(const double *p) {
+    uint64_t bits;
+    memcpy(&bits, p, sizeof bits);
+    const uint64_t sign=UINT64_C(1)<<63;
+    return bits & sign ? sign-(bits^sign) : sign+bits;
+}
 static inline double sf_exp(double x) {
     double y=1.0;
     for (int k=20;k>0;--k) y=1.0+(x*y)/(double)k;
@@ -28,26 +41,44 @@ static inline int sf_oncology(const double *in, double *out) {
     if (!in || !out || fegetround()!=FE_TONEAREST) return -1;
     int clamped=0;
     if (!isfinite(in[0])) return -1;
-    double x0=in[0];
-#ifdef SF_STRICT_BOX
-    if (x0 < 0x1.0000000000000p-3 || x0 > 0x1.0000000000000p-2) return 1; /* outputs untouched */
-#endif
-    if (x0 < 0x1.0000000000000p-3) { x0=0x1.0000000000000p-3; clamped=1; }
-    if (x0 > 0x1.0000000000000p-2) { x0=0x1.0000000000000p-2; clamped=1; }
     if (!isfinite(in[1])) return -1;
-    double x1=in[1];
-#ifdef SF_STRICT_BOX
-    if (x1 < 0x1.0000000000000p-1 || x1 > 0x1.0000000000000p+0) return 1; /* outputs untouched */
-#endif
-    if (x1 < 0x1.0000000000000p-1) { x1=0x1.0000000000000p-1; clamped=1; }
-    if (x1 > 0x1.0000000000000p+0) { x1=0x1.0000000000000p+0; clamped=1; }
     if (!isfinite(in[2])) return -1;
-    double x2=in[2];
-#ifdef SF_STRICT_BOX
-    if (x2 < 0x1.0000000000000p+0 || x2 > 0x1.0000000000000p+1) return 1; /* outputs untouched */
+    double x0=in[0];
+    const double lo0=0x1.0000000000000p-3, hi0=0x1.0000000000000p-2;
+    const uint64_t k0=sf_key(&in[0]);
+    if (k0<sf_key(&lo0) || k0>sf_key(&hi0)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x0=k0<sf_key(&lo0) ? lo0 : hi0;
+        clamped=1;
 #endif
-    if (x2 < 0x1.0000000000000p+0) { x2=0x1.0000000000000p+0; clamped=1; }
-    if (x2 > 0x1.0000000000000p+1) { x2=0x1.0000000000000p+1; clamped=1; }
+    }
+    (void)x0;
+    double x1=in[1];
+    const double lo1=0x1.0000000000000p-1, hi1=0x1.0000000000000p+0;
+    const uint64_t k1=sf_key(&in[1]);
+    if (k1<sf_key(&lo1) || k1>sf_key(&hi1)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x1=k1<sf_key(&lo1) ? lo1 : hi1;
+        clamped=1;
+#endif
+    }
+    (void)x1;
+    double x2=in[2];
+    const double lo2=0x1.0000000000000p+0, hi2=0x1.0000000000000p+1;
+    const uint64_t k2=sf_key(&in[2]);
+    if (k2<sf_key(&lo2) || k2>sf_key(&hi2)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x2=k2<sf_key(&lo2) ? lo2 : hi2;
+        clamped=1;
+#endif
+    }
+    (void)x2;
     const double w0=x1;
     const double w1=1.0;
     const double w2=x0;
@@ -79,19 +110,31 @@ static inline int sf_vde(const double *in, double *out) {
     if (!in || !out || fegetround()!=FE_TONEAREST) return -1;
     int clamped=0;
     if (!isfinite(in[0])) return -1;
-    double x0=in[0];
-#ifdef SF_STRICT_BOX
-    if (x0 < -0x1.0000000000000p-2 || x0 > 0x1.0000000000000p-2) return 1; /* outputs untouched */
-#endif
-    if (x0 < -0x1.0000000000000p-2) { x0=-0x1.0000000000000p-2; clamped=1; }
-    if (x0 > 0x1.0000000000000p-2) { x0=0x1.0000000000000p-2; clamped=1; }
     if (!isfinite(in[1])) return -1;
-    double x1=in[1];
-#ifdef SF_STRICT_BOX
-    if (x1 < -0x1.0000000000000p-2 || x1 > 0x1.0000000000000p-2) return 1; /* outputs untouched */
+    double x0=in[0];
+    const double lo0=-0x1.0000000000000p-2, hi0=0x1.0000000000000p-2;
+    const uint64_t k0=sf_key(&in[0]);
+    if (k0<sf_key(&lo0) || k0>sf_key(&hi0)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x0=k0<sf_key(&lo0) ? lo0 : hi0;
+        clamped=1;
 #endif
-    if (x1 < -0x1.0000000000000p-2) { x1=-0x1.0000000000000p-2; clamped=1; }
-    if (x1 > 0x1.0000000000000p-2) { x1=0x1.0000000000000p-2; clamped=1; }
+    }
+    (void)x0;
+    double x1=in[1];
+    const double lo1=-0x1.0000000000000p-2, hi1=0x1.0000000000000p-2;
+    const uint64_t k1=sf_key(&in[1]);
+    if (k1<sf_key(&lo1) || k1>sf_key(&hi1)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x1=k1<sf_key(&lo1) ? lo1 : hi1;
+        clamped=1;
+#endif
+    }
+    (void)x1;
     const double w0=x0;
     const double w1=1.0;
     const double w2=w0*w0;
@@ -110,26 +153,44 @@ static inline int sf_descent(const double *in, double *out) {
     if (!in || !out || fegetround()!=FE_TONEAREST) return -1;
     int clamped=0;
     if (!isfinite(in[0])) return -1;
-    double x0=in[0];
-#ifdef SF_STRICT_BOX
-    if (x0 < 0x1.0000000000000p-1 || x0 > 0x1.0000000000000p+0) return 1; /* outputs untouched */
-#endif
-    if (x0 < 0x1.0000000000000p-1) { x0=0x1.0000000000000p-1; clamped=1; }
-    if (x0 > 0x1.0000000000000p+0) { x0=0x1.0000000000000p+0; clamped=1; }
     if (!isfinite(in[1])) return -1;
-    double x1=in[1];
-#ifdef SF_STRICT_BOX
-    if (x1 < -0x1.0000000000000p-2 || x1 > 0x0.0p+0) return 1; /* outputs untouched */
-#endif
-    if (x1 < -0x1.0000000000000p-2) { x1=-0x1.0000000000000p-2; clamped=1; }
-    if (x1 > 0x0.0p+0) { x1=0x0.0p+0; clamped=1; }
     if (!isfinite(in[2])) return -1;
-    double x2=in[2];
-#ifdef SF_STRICT_BOX
-    if (x2 < 0x1.0000000000000p+0 || x2 > 0x1.4000000000000p+0) return 1; /* outputs untouched */
+    double x0=in[0];
+    const double lo0=0x1.0000000000000p-1, hi0=0x1.0000000000000p+0;
+    const uint64_t k0=sf_key(&in[0]);
+    if (k0<sf_key(&lo0) || k0>sf_key(&hi0)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x0=k0<sf_key(&lo0) ? lo0 : hi0;
+        clamped=1;
 #endif
-    if (x2 < 0x1.0000000000000p+0) { x2=0x1.0000000000000p+0; clamped=1; }
-    if (x2 > 0x1.4000000000000p+0) { x2=0x1.4000000000000p+0; clamped=1; }
+    }
+    (void)x0;
+    double x1=in[1];
+    const double lo1=-0x1.0000000000000p-2, hi1=0x0.0p+0;
+    const uint64_t k1=sf_key(&in[1]);
+    if (k1<sf_key(&lo1) || k1>sf_key(&hi1)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x1=k1<sf_key(&lo1) ? lo1 : hi1;
+        clamped=1;
+#endif
+    }
+    (void)x1;
+    double x2=in[2];
+    const double lo2=0x1.0000000000000p+0, hi2=0x1.4000000000000p+0;
+    const uint64_t k2=sf_key(&in[2]);
+    if (k2<sf_key(&lo2) || k2>sf_key(&hi2)) {
+#if SF_STRICT_BOX
+        return 1;
+#else
+        x2=k2<sf_key(&lo2) ? lo2 : hi2;
+        clamped=1;
+#endif
+    }
+    (void)x2;
     const double w0=x2;
     const double w1=1.0;
     const double w2=0x1.0000000000000p+4;

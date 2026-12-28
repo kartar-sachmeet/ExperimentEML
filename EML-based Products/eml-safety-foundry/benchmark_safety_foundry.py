@@ -89,9 +89,9 @@ def differential(header):
             err=np.max(np.abs(y-expected),axis=0)
             if not np.all(err<1e-13): raise AssertionError(err)
             for row in (lo-1,hi+1):
-                out=np.zeros(y.shape[1])
+                out=np.full(y.shape[1],17.)
                 assert call(row,out)==1
-                np.testing.assert_allclose(out,reference(q.name,np.clip(row,lo,hi)[None,:])[0],rtol=0,atol=1e-14)
+                assert np.all(out==17.)
             for value in (np.inf,-np.inf,np.nan):
                 bad=lo.copy()
                 bad[-1]=value
@@ -182,7 +182,7 @@ def certificate_audit(header,certs,n_random=4000,seed=8128):
                         y=np.full(len(q.outputs),17.)
                         s=lib.execute(i,x.ctypes.data_as(PTR),y.ctypes.data_as(PTR))
                         counts[s]=counts.get(s,0)+1
-                        if s==1 and tag=='strict_box' and not np.all(y==17.):
+                        if s==1 and not np.all(y==17.):
                             raise AssertionError('strict box wrote outputs')
                         if s!=0:
                             continue

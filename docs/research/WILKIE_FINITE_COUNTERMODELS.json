@@ -1,0 +1,553 @@
+{
+  "date": "2026-12-25",
+  "source_rules": "laws/rules_n6_xy.json",
+  "source_summary": "experiments/exp8_laws_n6_xy_summary.json",
+  "max_k": 6,
+  "total_wilkie_candidates": 29,
+  "proved_not_derivable_from_smaller_unguarded": 2,
+  "proved_not_derivable_from_all_smaller_unconditional": 2,
+  "undecided_up_to_k6_unguarded": 27,
+  "elapsed_s": 372.63,
+  "note": "A verified finite counter-model proves non-derivability from the stated axiom set under equational logic. Finding none up to k=6 proves nothing.",
+  "results": [
+    {
+      "rule": "law_7",
+      "size": 5,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(y, eml(1, 1)), 1)), x)",
+      "rhs": "eml(1, x)",
+      "n_smaller_unguarded": 5,
+      "n_smaller_all": 7,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_8",
+      "size": 5,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(y, eml(x, 1)), 1)), x)",
+      "rhs": "eml(x, x)",
+      "n_smaller_unguarded": 5,
+      "n_smaller_all": 7,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_9",
+      "size": 5,
+      "label": "global",
+      "lhs": "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), y)",
+      "rhs": "eml(x, y)",
+      "n_smaller_unguarded": 5,
+      "n_smaller_all": 7,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_12",
+      "size": 5,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(x, eml(eml(1, 1), 1)), 1))",
+      "rhs": "eml(1, eml(eml(x, eml(eml(y, 1), 1)), 1))",
+      "n_smaller_unguarded": 5,
+      "n_smaller_all": 7,
+      "vs_unguarded_smaller": {
+        "status": "COUNTERMODEL_FOUND",
+        "k": 3,
+        "c1": 0,
+        "table": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "witness": [
+          1,
+          2
+        ],
+        "lhs_val": 2,
+        "rhs_val": 0,
+        "independent_check": "verified k=3, 5 axioms hold on all 9 pairs, target fails at (1,2): 2!=0"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "COUNTERMODEL_FOUND",
+        "k": 3,
+        "c1": 0,
+        "table": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "witness": [
+          1,
+          2
+        ],
+        "lhs_val": 2,
+        "rhs_val": 0,
+        "independent_check": "verified k=3, 7 axioms hold on all 9 pairs, target fails at (1,2): 2!=0"
+      }
+    },
+    {
+      "rule": "law_13",
+      "size": 5,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(1, eml(eml(x, 1), 1)), 1))",
+      "rhs": "eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1))",
+      "n_smaller_unguarded": 5,
+      "n_smaller_all": 7,
+      "vs_unguarded_smaller": {
+        "status": "COUNTERMODEL_FOUND",
+        "k": 3,
+        "c1": 0,
+        "table": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "witness": [
+          1,
+          2
+        ],
+        "lhs_val": 0,
+        "rhs_val": 2,
+        "independent_check": "verified k=3, 5 axioms hold on all 9 pairs, target fails at (1,2): 0!=2"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "COUNTERMODEL_FOUND",
+        "k": 3,
+        "c1": 0,
+        "table": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "witness": [
+          1,
+          2
+        ],
+        "lhs_val": 0,
+        "rhs_val": 2,
+        "independent_check": "verified k=3, 7 axioms hold on all 9 pairs, target fails at (1,2): 0!=2"
+      }
+    },
+    {
+      "rule": "law_32",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, 1), 1)), 1)), 1)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, 1), 1)), 1)), 1)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_33",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, 1), 1)), 1)), x)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, 1), 1)), 1)), x)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_34",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, 1), 1)), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, 1), 1)), 1)), y)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_35",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, x), 1)), 1)), 1)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, x), 1)), 1)), 1)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_36",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, x), 1)), 1)), x)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, x), 1)), 1)), x)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_37",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, x), 1)), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, x), 1)), 1)), y)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_38",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, y), 1)), 1)), 1)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, y), 1)), 1)), 1)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_39",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, y), 1)), 1)), x)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, y), 1)), 1)), x)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_40",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(x, eml(eml(1, y), 1)), 1)), y)",
+      "rhs": "eml(eml(1, eml(eml(x, eml(eml(y, y), 1)), 1)), y)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_41",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(1, eml(eml(x, 1), 1)), 1)), 1)",
+      "rhs": "eml(eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1)), 1)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_42",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(1, eml(eml(x, 1), 1)), 1)), x)",
+      "rhs": "eml(eml(x, eml(eml(1, eml(eml(y, 1), 1)), 1)), x)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_43",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(1, eml(eml(x, x), 1)), 1)), 1)",
+      "rhs": "eml(eml(x, eml(eml(1, eml(eml(y, x), 1)), 1)), 1)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_44",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(1, eml(eml(x, x), 1)), 1)), x)",
+      "rhs": "eml(eml(x, eml(eml(1, eml(eml(y, x), 1)), 1)), x)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_45",
+      "size": 6,
+      "label": "global",
+      "lhs": "eml(eml(y, eml(eml(1, eml(eml(x, x), 1)), 1)), y)",
+      "rhs": "eml(eml(x, eml(eml(1, eml(eml(y, x), 1)), 1)), y)",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_48",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(x, eml(eml(eml(1, 1), 1), 1)), 1))",
+      "rhs": "eml(eml(1, 1), eml(eml(x, eml(eml(y, 1), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_53",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(eml(1, 1), eml(eml(x, 1), 1)), 1))",
+      "rhs": "eml(x, eml(eml(eml(1, 1), eml(eml(y, 1), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_55",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(x, eml(eml(1, eml(1, 1)), 1)), 1))",
+      "rhs": "eml(1, eml(eml(x, eml(eml(y, eml(1, 1)), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_58",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(x, eml(eml(eml(x, 1), 1), 1)), 1))",
+      "rhs": "eml(eml(x, 1), eml(eml(x, eml(eml(y, 1), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_59",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(x, eml(eml(y, eml(eml(eml(x, 1), 1), 1)), 1))",
+      "rhs": "eml(eml(x, 1), eml(eml(y, eml(eml(x, 1), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_60",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(eml(x, 1), eml(eml(x, 1), 1)), 1))",
+      "rhs": "eml(x, eml(eml(eml(x, 1), eml(eml(y, 1), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_61",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(1, eml(eml(x, eml(1, 1)), 1)), 1))",
+      "rhs": "eml(x, eml(eml(1, eml(eml(y, eml(1, 1)), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_77",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(x, eml(eml(1, eml(x, 1)), 1)), 1))",
+      "rhs": "eml(1, eml(eml(x, eml(eml(y, eml(x, 1)), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_80",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(x, eml(eml(1, eml(y, 1)), 1)), 1))",
+      "rhs": "eml(1, eml(eml(x, eml(eml(y, eml(y, 1)), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    },
+    {
+      "rule": "law_111",
+      "size": 6,
+      "label": "real-line",
+      "lhs": "eml(y, eml(eml(1, eml(eml(x, eml(x, 1)), 1)), 1))",
+      "rhs": "eml(x, eml(eml(1, eml(eml(y, eml(x, 1)), 1)), 1))",
+      "n_smaller_unguarded": 10,
+      "n_smaller_all": 17,
+      "vs_unguarded_smaller": {
+        "status": "NO_MODEL_UP_TO_K6"
+      },
+      "vs_all_smaller_unconditional": {
+        "status": "NO_MODEL_UP_TO_K6"
+      }
+    }
+  ]
+}

@@ -11,6 +11,8 @@ if [[ ${R1_DIRECT32:-0} == 1 ]]; then
     export R1_SHORT=1 R1_BUFFERED=0
     banks=16
     extra=(-DR1_HBM32 -CFLAGS "-DR1_DIRECT32 -DR1_HBM32" hardware/r1_f2/direct32.sv)
+    if [[ ${R1_LOG8:-0} == 1 ]]; then extra+=(-CFLAGS -DR1_LOG8); fi
+    if [[ ${R1_LOG8_V2:-0} == 1 ]]; then extra+=(-CFLAGS -DR1_LOG8_V2); fi
 elif [[ ${R1_HBM32:-0} == 1 ]]; then
     export R1_SHORT=1 R1_BUFFERED=0
     extra=(-DR1_HBM32 -CFLAGS -DR1_HBM32 hardware/r1_f2/hbm32.sv)

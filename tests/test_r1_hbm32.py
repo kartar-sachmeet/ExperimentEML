@@ -33,7 +33,7 @@ def test_all_ports(tmp_path):
     assert "PASS windows=8256 readers=4 peak_in_flight=32 faults=6" in output
 
 
-@pytest.mark.parametrize("variant", ["hbm32", "direct32"])
+@pytest.mark.parametrize("variant", ["hbm32", "direct32", "guarded"])
 def test_native_overlay(tmp_path, variant):
     if not os.getenv("R1_TEST_HDK") or not shutil.which("verilator"):
         pytest.skip("set R1_TEST_HDK to pinned HDK and install Verilator")
@@ -45,12 +45,13 @@ def test_native_overlay(tmp_path, variant):
     (examples / "cl_dram_hbm_dma").symlink_to(
         source / "cl/examples/cl_dram_hbm_dma", target_is_directory=True)
     shutil.copytree(source / "cl/examples/cl_mem_perf", examples / "cl_mem_perf", symlinks=True)
-    out = command(sys.executable, "-m", "hardware.r1_cloud.prepare", hdk, variant)
+    flags = ["direct32", "--guarded", "--wide-scratch"] if variant == "guarded" else [variant]
+    out = command(sys.executable, "-m", "hardware.r1_cloud.prepare", hdk, *flags)
     assert "HBM clock recipe H0" in out
     build = hdk / "cl/r1stage/cl_mem_perf"
     synth = (build / "build/scripts/synth_cl_mem_perf.tcl").read_text()
     assert "R1_HBM32" in synth and "R1_SHORT" in synth and "R1_BUFFERED" not in synth
-    direct = variant == "direct32"
+    direct = variant != "hbm32"
     assert ("R1_DIRECT32" in synth) == direct
     assert f"R1_BANKS={16 if direct else 2}" in synth
     assert ".slow(gen_clk_hbm_ref)" in (build / "design/cl_mem_perf.sv").read_text()
@@ -58,6 +59,10 @@ def test_native_overlay(tmp_path, variant):
     control = command("bash", "hardware/r1_f2/check_overlay.sh", hdk, tmp_path / "control")
     assert f"R1 OCL accepted writes=1 reads={4 if direct else 3}" in control and "R1 CONTROL PASS" in control
     result = command("bash", "hardware/r1_f2/check_native.sh", hdk, tmp_path / "native")
+    if variant == "guarded":
+        assert "PASS mux quarantine" in result
+        assert "R1_GUARDED" in synth
+        assert "r1_scratch_candidate #(.LATENCY(SCRATCH_LATENCY)) scratch" in (build / "design/r1/r1_r1_exec_r1_exec.sv").read_text()
     assert "PASS mux=15 ports=32 bursts=256 beats=4096" in result
 
 

@@ -18,7 +18,15 @@ module xpm_cdc_async_rst #(parameter DEST_SYNC_FF=8,RST_ACTIVE_HIGH=1)(
 endmodule
 module r1_channel #(parameter W=32)(
     input wire src,rst,dst,input wire [W-1:0] din,input wire push,output wire ready,
-    output wire [W-1:0] dout,output wire valid,input wire pop);
+    output wire [W-1:0] dout,output wire valid,input wire pop
+`ifdef R1_GUARDED
+    ,output wire wbusy,rbusy
+`endif
+);
+`ifdef R1_GUARDED
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(5)) wb(rst,src,wbusy);
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(7)) rb(rst,dst,rbusy);
+`endif
     logic [W-1:0] memory [0:15];
     logic [4:0] head=0,tail=0;
     assign ready=!rst && (tail-head)!=5'd16;
@@ -45,6 +53,10 @@ module test_native;
     wire [31:0] hv,hr,hack,hvdata,hend;
     wire [255:0] hd [0:31];
     wire [1:0] he [0:31];
+`ifdef R1_GUARDED
+    wire core_reset=!rst_n;
+    wire r1_ready_ref,r1_stop,r1_trip_main,r1_online,r1_flush_main,r1_flush_ref;
+`endif
     `include "native_extract.svh"
 
     bit initialized=1;
@@ -152,6 +164,21 @@ module test_native;
         wait(&done);
         if(axi3_256b_bus.arready!==0 || axi3_256b_bus.rvalid!==0)
             $fatal(1,"DMA isolation");
+`ifdef R1_GUARDED
+        // No warm restart even after converter ready returns.
+        @(negedge clk);
+        rst_n=0;
+        h_owner=0;
+        repeat(8) @(negedge clk);
+        rst_n=1;
+        repeat(128) @(negedge clk_hbm_ref);
+        if (!r1_trip_main || r1_online || !r1_stop || !hbm_kern_enable ||
+            (|hack) || (|hvdata))
+            $fatal(1,"split reset escaped quarantine");
+        for (int port=0;port<32;port++)
+            if (hbm_kern_rready[port]!==0) $fatal(1,"return during quarantine");
+        $display("PASS mux quarantine");
+`endif
         $display("PASS mux=%0d ports=32 bursts=256 beats=4096",MAP_PORT);
         $finish;
     end

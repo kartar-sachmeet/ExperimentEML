@@ -1,0 +1,605 @@
+{
+ "experiment": "CertiMath-HW KT-2: flatten, then certify",
+ "prereg_sha256": "3f494b1e32fccffe934352113a702e8f52579e6259d706bc78fe87c2c922569d",
+ "formal_gate": {
+  "subject_hashes_match": true,
+  "axioms_standard_only": true,
+  "controls_3_of_3": {
+   "exp16": true,
+   "rsqrt16": true,
+   "exp24": true
+  },
+  "parser_controls_compile": true,
+  "verdict": "PASS"
+ },
+ "commercial_ppa_gate": {
+  "verdict": "PASS",
+  "benchmarks_meeting_gate": 3,
+  "of": 3,
+  "blind": false,
+  "basis": "global route, KT-1 script through report_power"
+ },
+ "scope": [
+  "Unconstrained maximum combinational arrival with sg13g2_buf_4 and 0.05 pF load. Power is vectorless.",
+  "Placement density requested at 0.60, automatically adjusted to 0.73 or 0.74.",
+  "Zero final router violations excludes unsupported LEF58_ENCLOSURE rules (DRT-0349)."
+ ],
+ "proofs": {
+  "exp16": {
+   "tag": "Exp16Flat",
+   "spec": "exp16",
+   "aag_sha256": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+   "ands": 3215,
+   "inputs": 16,
+   "statement": "|(circuit aag x : ℝ) / 2 ^ 16 - Real.exp (-(x : ℝ) / 2 ^ 12)| ≤ 49 / 2 ^ 22",
+   "proof_cpu_s": 124.7,
+   "strict_parse_cpu_s": 68.7,
+   "term_link_cpu_s": 42.8,
+   "exhaustive_check_cpu_s": 4.4,
+   "est_wall_s": 164.8,
+   "peak_rss_gb": 5.75,
+   "workers": 12,
+   "axioms": [
+    "'Exp16Flat.real_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  "rsqrt16": {
+   "tag": "Rsqrt16Flat",
+   "spec": "rsqrt16",
+   "aag_sha256": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+   "ands": 2088,
+   "inputs": 16,
+   "statement": "|(circuit aag x : ℝ) / 2 ^ 16 - 1 / Real.sqrt (rsqrtInput x)| ≤ 1 / 2 ^ 16",
+   "proof_cpu_s": 110.8,
+   "strict_parse_cpu_s": 39.2,
+   "term_link_cpu_s": 26.9,
+   "exhaustive_check_cpu_s": 36.1,
+   "est_wall_s": 168.0,
+   "peak_rss_gb": 4.64,
+   "workers": 12,
+   "axioms": [
+    "'Rsqrt16Flat.real_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  "exp24": {
+   "tag": "Exp24Flat",
+   "spec": "exp24",
+   "aag_sha256": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+   "ands": 7004,
+   "inputs": 24,
+   "statement": "|(circuit aag x : ℝ) / 2 ^ 24 - Real.exp (-(x : ℝ) / 2 ^ 20)| ≤ 1 / 2 ^ 23",
+   "proof_cpu_s": 526.2,
+   "strict_parse_cpu_s": 147.5,
+   "term_link_cpu_s": 93.7,
+   "exhaustive_check_cpu_s": 264.8,
+   "est_wall_s": 369.4,
+   "peak_rss_gb": 9.56,
+   "workers": 8,
+   "axioms": [
+    "'Exp24Flat.real_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "controls": {
+  "exp16": {
+   "gate": {
+    "caught_by": "specification check, chunk 0",
+    "changed_outputs": 5325,
+    "inputs_out_of_spec": 4009,
+    "max_error_ulp": 8188.0,
+    "cpu_s": 110.9,
+    "axioms": "'Exp16Flat_Badgate.rejected' depends on axioms: [propext]\n'Exp16Flat_Badgate.parsed' depends on axioms: [propext]\n'Exp16Flat_Badgate.dag_eq' depends on axioms: [propext]"
+   },
+   "port": {
+    "caught_by": "port symbols",
+    "cpu_s": 63.7,
+    "axioms": "'Exp16Flat_Badport.rejected' depends on axioms: [propext]"
+   },
+   "out": {
+    "caught_by": "specification check, chunk 0",
+    "changed_outputs": 65536,
+    "inputs_out_of_spec": 65536,
+    "max_error_ulp": 256.718,
+    "cpu_s": 123.5,
+    "axioms": "'Exp16Flat_Badout.rejected' depends on axioms: [propext]\n'Exp16Flat_Badout.parsed' depends on axioms: [propext]\n'Exp16Flat_Badout.dag_eq' depends on axioms: [propext]"
+   }
+  },
+  "rsqrt16": {
+   "gate": {
+    "caught_by": "specification check, chunk 0",
+    "changed_outputs": 59872,
+    "inputs_out_of_spec": 31202,
+    "max_error_ulp": 1.914,
+    "cpu_s": 79.7,
+    "axioms": "'Rsqrt16Flat_Badgate.rejected' depends on axioms: [propext]\n'Rsqrt16Flat_Badgate.parsed' depends on axioms: [propext]\n'Rsqrt16Flat_Badgate.dag_eq' depends on axioms: [propext]"
+   },
+   "port": {
+    "caught_by": "port symbols",
+    "cpu_s": 40.8,
+    "axioms": "'Rsqrt16Flat_Badport.rejected' depends on axioms: [propext]"
+   },
+   "out": {
+    "caught_by": "specification check, chunk 0",
+    "changed_outputs": 65536,
+    "inputs_out_of_spec": 65536,
+    "max_error_ulp": 256.93,
+    "cpu_s": 78.9,
+    "axioms": "'Rsqrt16Flat_Badout.rejected' depends on axioms: [propext]\n'Rsqrt16Flat_Badout.parsed' depends on axioms: [propext]\n'Rsqrt16Flat_Badout.dag_eq' depends on axioms: [propext]"
+   }
+  },
+  "exp24": {
+   "gate": {
+    "caught_by": "specification check, chunk 1",
+    "changed_outputs": 4039424,
+    "inputs_out_of_spec": 4039424,
+    "max_error_ulp": 17.316,
+    "cpu_s": 263.1,
+    "axioms": "'Exp24Flat_Badgate.rejected' depends on axioms: [propext]\n'Exp24Flat_Badgate.parsed' depends on axioms: [propext]\n'Exp24Flat_Badgate.dag_eq' depends on axioms: [propext]"
+   },
+   "port": {
+    "caught_by": "port symbols",
+    "cpu_s": 116.6,
+    "axioms": "'Exp24Flat_Badport.rejected' depends on axioms: [propext]"
+   },
+   "out": {
+    "caught_by": "specification check, chunk 0",
+    "changed_outputs": 16777216,
+    "inputs_out_of_spec": 16777216,
+    "max_error_ulp": 4097.5,
+    "cpu_s": 161.4,
+    "axioms": "'Exp24Flat_Badout.rejected' depends on axioms: [propext]\n'Exp24Flat_Badout.parsed' depends on axioms: [propext]\n'Exp24Flat_Badout.dag_eq' depends on axioms: [propext]"
+   }
+  }
+ },
+ "unpruned_proofs": {
+  "exp16": {
+   "tag": "Exp16Unpruned",
+   "spec": "exp16",
+   "aag_sha256": "7b57994d740e8b646d7e1f2fb5e3d6e28edf277da75d990c727f8f779fb6c8be",
+   "ands": 3449,
+   "inputs": 16,
+   "statement": "|(circuit aag x : ℝ) / 2 ^ 16 - Real.exp (-(x : ℝ) / 2 ^ 12)| ≤ 49 / 2 ^ 22",
+   "proof_cpu_s": 126.8,
+   "strict_parse_cpu_s": 67.6,
+   "term_link_cpu_s": 45.7,
+   "exhaustive_check_cpu_s": 4.3,
+   "est_wall_s": 87.7,
+   "peak_rss_gb": 5.97,
+   "workers": 2,
+   "axioms": [
+    "'Exp16Unpruned.real_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  "rsqrt16": {
+   "tag": "Rsqrt16Unpruned",
+   "spec": "rsqrt16",
+   "aag_sha256": "c21f35681583f5a2c701858166323a0fb9c9cfc4860c1db33100318e42957dee",
+   "ands": 2234,
+   "inputs": 16,
+   "statement": "|(circuit aag x : ℝ) / 2 ^ 16 - 1 / Real.sqrt (rsqrtInput x)| ≤ 1 / 2 ^ 16",
+   "proof_cpu_s": 95.3,
+   "strict_parse_cpu_s": 31.9,
+   "term_link_cpu_s": 18.6,
+   "exhaustive_check_cpu_s": 37.4,
+   "est_wall_s": 82.7,
+   "peak_rss_gb": 4.75,
+   "workers": 2,
+   "axioms": [
+    "'Rsqrt16Unpruned.real_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  "exp24": {
+   "tag": "Exp24Unpruned",
+   "spec": "exp24",
+   "aag_sha256": "8d8ec8dd5ec89413c24b78b3060e7f33135774739cc85e8068d1b997c01d73bc",
+   "ands": 7976,
+   "inputs": 24,
+   "statement": "|(circuit aag x : ℝ) / 2 ^ 24 - Real.exp (-(x : ℝ) / 2 ^ 20)| ≤ 1 / 2 ^ 23",
+   "proof_cpu_s": 563.0,
+   "strict_parse_cpu_s": 194.6,
+   "term_link_cpu_s": 115.8,
+   "exhaustive_check_cpu_s": 233.0,
+   "est_wall_s": 365.4,
+   "peak_rss_gb": 10.6,
+   "workers": 2,
+   "axioms": [
+    "'Exp24Unpruned.real_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "artifacts": {
+  "exp16_r3_pruned_flat.aag": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+  "exp16_unpruned_flat.aag": "7b57994d740e8b646d7e1f2fb5e3d6e28edf277da75d990c727f8f779fb6c8be",
+  "exp24_csa_flat.aag": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+  "exp24_unpruned_flat.aag": "8d8ec8dd5ec89413c24b78b3060e7f33135774739cc85e8068d1b997c01d73bc",
+  "mul19.aag": "b2279fdf5b67237ceff7c62043fd27fd41ace32b6237cd06a5f8a0a8980d4be5",
+  "recip20.aag": "5b38ceef5edd6ea2af44cf40f2e31719e5a2d725875aefe15379fb83a861db5a",
+  "rsqrt16_pruned_flat.aag": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+  "rsqrt16_unpruned_flat.aag": "c21f35681583f5a2c701858166323a0fb9c9cfc4860c1db33100318e42957dee"
+ },
+ "global_route": {
+  "exp16": {
+   "flat_proved": {
+    "bench": "exp16",
+    "arm": "flat_proved",
+    "top": "exp16_r3_pruned_flat",
+    "mapped": "/dev/shm/vmh_kt1_exp16_r3/exp16_r3_pruned_flat.mapped.v",
+    "mapped_sha256": "30375413788160abe1c59f961413aaefae5b7e8278ec97113bb05c105f9f6e04",
+    "pre_layout": {
+     "delay_ns": 11.8822,
+     "vectorless_power_mw": 124.29
+    },
+    "global_route": {
+     "area_um2": 20938.0,
+     "util_pct": 53.0,
+     "delay_ns": 13.401,
+     "vectorless_power_mw": 143.1
+    }
+   },
+   "unpruned_flat": {
+    "bench": "exp16",
+    "arm": "unpruned_flat",
+    "top": "exp16_rangered_conv",
+    "mapped": "/dev/shm/vmh_discover/exp_r3/exp16_rangered_conv.mapped.v",
+    "mapped_sha256": "e645e9b04f507935d516f2d840684766d7d804d4f10a83c75cf7e365442d1b0f",
+    "pre_layout": {
+     "delay_ns": 13.5683,
+     "vectorless_power_mw": 157.83
+    },
+    "global_route": {
+     "area_um2": 22711.0,
+     "util_pct": 54.0,
+     "delay_ns": 14.1975,
+     "vectorless_power_mw": 182.49
+    }
+   }
+  },
+  "rsqrt16": {
+   "flat_proved": {
+    "bench": "rsqrt16",
+    "arm": "flat_proved",
+    "top": "rsqrt16_pruned_flat",
+    "mapped": "/dev/shm/vmh_kt1_rsqrt16/rsqrt16_pruned_flat.mapped.v",
+    "mapped_sha256": "5d549deaffc9a8abcb407e223c2a5185f572fe7ce4f2a05c9d9f447dfcdc8a07",
+    "pre_layout": {
+     "delay_ns": 5.5553,
+     "vectorless_power_mw": 7.1549
+    },
+    "global_route": {
+     "area_um2": 13321.0,
+     "util_pct": 55.0,
+     "delay_ns": 6.7011,
+     "vectorless_power_mw": 8.6682
+    }
+   },
+   "unpruned_flat": {
+    "bench": "rsqrt16",
+    "arm": "unpruned_flat",
+    "top": "rsqrt16_unpruned_flat",
+    "mapped": "/dev/shm/vmh_kt1_rsqrt16/rsqrt16_unpruned_flat.mapped.v",
+    "mapped_sha256": "708cca111d46848e691d704ed7af1c356bd2b165dd5f6158b96ff4b51cb89003",
+    "pre_layout": {
+     "delay_ns": 5.9107,
+     "vectorless_power_mw": 8.9402
+    },
+    "global_route": {
+     "area_um2": 14401.0,
+     "util_pct": 56.0,
+     "delay_ns": 7.0376,
+     "vectorless_power_mw": 10.706
+    }
+   }
+  },
+  "exp24": {
+   "flat_proved": {
+    "bench": "exp24",
+    "arm": "flat_proved",
+    "top": "exp24_csa_flat",
+    "mapped": "/dev/shm/vmh_kt1_exp24_csa/exp24_csa_flat.mapped.v",
+    "mapped_sha256": "d425f9e0a6ae995d1b1928207a59c0cecbbe7a273a83798edcd736ffb748bfa8",
+    "pre_layout": {
+     "delay_ns": 12.2123,
+     "vectorless_power_mw": 82.397
+    },
+    "global_route": {
+     "area_um2": 45619.0,
+     "util_pct": 54.0,
+     "delay_ns": 14.6765,
+     "vectorless_power_mw": 87.423
+    }
+   },
+   "unpruned_flat": {
+    "bench": "exp24",
+    "arm": "unpruned_flat",
+    "top": "exp24_flat",
+    "mapped": "/dev/shm/vmh_exp24/exp24_flat.mapped.v",
+    "mapped_sha256": "a20ff97b432e0d46ff180551c908131cb40da27e156d0c06c5a5f3486ff8a00f",
+    "pre_layout": {
+     "delay_ns": 12.5573,
+     "vectorless_power_mw": 101.49
+    },
+    "global_route": {
+     "area_um2": 52589.0,
+     "util_pct": 54.0,
+     "delay_ns": 15.4271,
+     "vectorless_power_mw": 107.69
+    }
+   }
+  }
+ },
+ "ppa_ratio_global_route": {
+  "exp16": {
+   "area_um2": 0.9219,
+   "delay_ns": 0.9439,
+   "vectorless_power_mw": 0.7842,
+   "meets_gate": true
+  },
+  "rsqrt16": {
+   "area_um2": 0.925,
+   "delay_ns": 0.9522,
+   "vectorless_power_mw": 0.8097,
+   "meets_gate": true
+  },
+  "exp24": {
+   "area_um2": 0.8675,
+   "delay_ns": 0.9513,
+   "vectorless_power_mw": 0.8118,
+   "meets_gate": true
+  }
+ },
+ "detailed_route": {
+  "exp16": {
+   "flat_proved": {
+    "bench": "exp16",
+    "arm": "flat_proved",
+    "top": "exp16_r3_pruned_flat",
+    "global_route_aligned_tracks": {
+     "area_um2": 20909.0,
+     "util_pct": 53.0,
+     "delay_ns": 13.3711,
+     "vectorless_power_mw": 142.55
+    },
+    "detailed_route": {
+     "area_um2": 20909.0,
+     "util_pct": 53.0,
+     "delay_ns": 14.1143,
+     "vectorless_power_mw": 143.13
+    },
+    "violations_per_iteration": [
+     1468,
+     693,
+     525,
+     37,
+     4,
+     3,
+     3,
+     0
+    ],
+    "drc_report_entries": 0,
+    "wirelength_um": 62667,
+    "vias": 14629
+   },
+   "unpruned_flat": {
+    "bench": "exp16",
+    "arm": "unpruned_flat",
+    "top": "exp16_rangered_conv",
+    "global_route_aligned_tracks": {
+     "area_um2": 22696.0,
+     "util_pct": 54.0,
+     "delay_ns": 14.45,
+     "vectorless_power_mw": 181.93
+    },
+    "detailed_route": {
+     "area_um2": 22696.0,
+     "util_pct": 54.0,
+     "delay_ns": 15.1581,
+     "vectorless_power_mw": 178.08
+    },
+    "violations_per_iteration": [
+     1316,
+     841,
+     914,
+     42,
+     0
+    ],
+    "drc_report_entries": 0,
+    "wirelength_um": 69367,
+    "vias": 15885
+   }
+  },
+  "rsqrt16": {
+   "flat_proved": {
+    "bench": "rsqrt16",
+    "arm": "flat_proved",
+    "top": "rsqrt16_pruned_flat",
+    "global_route_aligned_tracks": {
+     "area_um2": 13321.0,
+     "util_pct": 55.0,
+     "delay_ns": 6.6368,
+     "vectorless_power_mw": 8.6303
+    },
+    "detailed_route": {
+     "area_um2": 13321.0,
+     "util_pct": 55.0,
+     "delay_ns": 7.1998,
+     "vectorless_power_mw": 8.9451
+    },
+    "violations_per_iteration": [
+     1930,
+     1360,
+     1108,
+     58,
+     0
+    ],
+    "drc_report_entries": 0,
+    "wirelength_um": 62113,
+    "vias": 11884
+   },
+   "unpruned_flat": {
+    "bench": "rsqrt16",
+    "arm": "unpruned_flat",
+    "top": "rsqrt16_unpruned_flat",
+    "global_route_aligned_tracks": {
+     "area_um2": 14386.0,
+     "util_pct": 56.0,
+     "delay_ns": 7.2613,
+     "vectorless_power_mw": 10.807
+    },
+    "detailed_route": {
+     "area_um2": 14386.0,
+     "util_pct": 56.0,
+     "delay_ns": 8.1077,
+     "vectorless_power_mw": 11.21
+    },
+    "violations_per_iteration": [
+     2207,
+     1184,
+     1100,
+     106,
+     0
+    ],
+    "drc_report_entries": 0,
+    "wirelength_um": 65240,
+    "vias": 12673
+   }
+  },
+  "exp24": {
+   "flat_proved": {
+    "bench": "exp24",
+    "arm": "flat_proved",
+    "top": "exp24_csa_flat",
+    "global_route_aligned_tracks": {
+     "area_um2": 45612.0,
+     "util_pct": 54.0,
+     "delay_ns": 14.6556,
+     "vectorless_power_mw": 88.897
+    },
+    "detailed_route": {
+     "area_um2": 45612.0,
+     "util_pct": 54.0,
+     "delay_ns": 16.1096,
+     "vectorless_power_mw": 88.763
+    },
+    "violations_per_iteration": [
+     3578,
+     2477,
+     2301,
+     100,
+     0
+    ],
+    "drc_report_entries": 0,
+    "wirelength_um": 172778,
+    "vias": 34604
+   },
+   "unpruned_flat": {
+    "bench": "exp24",
+    "arm": "unpruned_flat",
+    "top": "exp24_flat",
+    "global_route_aligned_tracks": {
+     "area_um2": 52639.0,
+     "util_pct": 54.0,
+     "delay_ns": 15.5008,
+     "vectorless_power_mw": 106.03
+    },
+    "detailed_route": {
+     "area_um2": 52639.0,
+     "util_pct": 54.0,
+     "delay_ns": 17.1145,
+     "vectorless_power_mw": 106.03
+    },
+    "violations_per_iteration": [
+     3703,
+     2556,
+     2402,
+     78,
+     0
+    ],
+    "drc_report_entries": 0,
+    "wirelength_um": 198876,
+    "vias": 38733
+   }
+  }
+ },
+ "ppa_ratio_detailed_route": {
+  "exp16": {
+   "area_um2": 0.9213,
+   "delay_ns": 0.9311,
+   "vectorless_power_mw": 0.8037,
+   "meets_gate": true
+  },
+  "rsqrt16": {
+   "area_um2": 0.926,
+   "delay_ns": 0.888,
+   "vectorless_power_mw": 0.798,
+   "meets_gate": true
+  },
+  "exp24": {
+   "area_um2": 0.8665,
+   "delay_ns": 0.9413,
+   "vectorless_power_mw": 0.8371,
+   "meets_gate": true
+  }
+ },
+ "post_layout_reimport": {
+  "exp16": {
+   "gr": {
+    "verilog_sha256": "cff006006a92c3f3661364133b32ae35a51d465446b4b36af042dcfb4a8dcb68",
+    "aag_sha256": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+    "byte_identical_to_proved_aag": true,
+    "same_outputs_on_all_inputs": true
+   },
+   "routed": {
+    "verilog_sha256": "0f80b8fb36833d9b83a497243d4a356b2ec7031b750ab9f7576b320e62918231",
+    "aag_sha256": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+    "byte_identical_to_proved_aag": true,
+    "same_outputs_on_all_inputs": true
+   }
+  },
+  "rsqrt16": {
+   "gr": {
+    "verilog_sha256": "82d9943456d7a63c3baaa13a63ff0f075bafd32c941a503cfdd7941012a16d20",
+    "aag_sha256": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+    "byte_identical_to_proved_aag": true,
+    "same_outputs_on_all_inputs": true
+   },
+   "routed": {
+    "verilog_sha256": "f5bc865c22963afa73f82df8b7e994dbc28414b0aefd29ddf35cbf2e52180e2f",
+    "aag_sha256": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+    "byte_identical_to_proved_aag": true,
+    "same_outputs_on_all_inputs": true
+   }
+  },
+  "exp24": {
+   "gr": {
+    "verilog_sha256": "1e3e9d58846e0e9014773faa788c9277ba7ddc590aabb0e4000f71b40f8d3f58",
+    "aag_sha256": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+    "byte_identical_to_proved_aag": true,
+    "same_outputs_on_all_inputs": true
+   },
+   "routed": {
+    "verilog_sha256": "77dbe76dc499c96d3ac3ff790dcb523ae47b3ab83ab0c684a2df084cf568ae17",
+    "aag_sha256": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+    "byte_identical_to_proved_aag": true,
+    "same_outputs_on_all_inputs": true
+   }
+  }
+ },
+ "softmax8": {
+  "recip20_ands": 5380,
+  "recip20_cells": 3351,
+  "recip20_area_um2": 33608.7738,
+  "proof_cpu_s": 1823.7,
+  "peak_rss_gb": 12.29,
+  "statement": "|out s i / 2^16 - exp(s_i/2^12) / sum_j exp(s_j/2^12)| <= 33 / 2^18",
+  "axioms": [
+   "'Recip20.spec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'VerifiedMathHW.Mul19.mul19_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'CertiFlat.Softmax8.softmax8_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+ },
+ "not_done": [],
+ "deviations": [
+  "detailed route uses tracks at offset 0 (the LEF grid) instead of KT-1's 0.24/0.21, both arms; decided after KT-1's tracks gave 3,564 violations after iteration 0 on exp16 unpruned_flat (runs aborted) and before any routed area or delay had been seen",
+  "detailed route is reported beside the gate, which is scored on global route as in KT-1"
+ ]
+}

@@ -1,0 +1,198 @@
+{
+  "grade": "ANALYTICAL_DECOMPOSITION_FROM_MEASURED_F2_COUNTERS",
+  "measured_anchors": {
+    "system_b1_cycles": 13465465,
+    "system_b2_cycles": 13467348,
+    "system_b2_minus_b1_cycles": 1883,
+    "atg_b1_cycles": 15322210,
+    "atg_b2_cycles": 15792775,
+    "atg_b2_minus_b1_cycles": 470565,
+    "phys_b1_cycles": 24419262,
+    "phys_b1_ms": 244.411,
+    "phys_b2_cycles": 33507980,
+    "phys_b2_ms": 335.676,
+    "phys_per_user_cycles": 9088718,
+    "phys_per_user_ms": 91.265,
+    "phys_shared_cycles": 15330544,
+    "phys_shared_ms": 153.146,
+    "atg_b1_vs_phys_shared_gap_pct": 0.054,
+    "rom_lines_per_user": 237651,
+    "kv_stores_per_user": 3584,
+    "kv_written_beats_per_user": 7168,
+    "kv_read_beats_per_user": 10752
+  },
+  "v2_local_opcode_cycles_b1": {
+    "IDLE": 1,
+    "EMBED": 9734,
+    "NORM": 265179,
+    "Q": 944301,
+    "K": 256164,
+    "V": 256165,
+    "ROTQ": 269116,
+    "ROTK": 46108,
+    "STORE": 86016,
+    "FETCH": 72613,
+    "ATTN": 461328,
+    "O": 331469,
+    "ADD": 602336,
+    "POST": 265177,
+    "GATE": 1540168,
+    "UP": 1540168,
+    "SWIGLU": 2509920,
+    "DOWN": 934080,
+    "RESID": 602336,
+    "FINAL_NORM": 9472,
+    "VOCAB": 867710,
+    "MAXIMUM": 911616,
+    "EMIT": 2
+  },
+  "ddr_tx_model": {
+    "total_serialized_tx_per_user": 241571,
+    "implied_cycles_per_tx": 37.62,
+    "implied_cycles_per_rom_only": 38.24,
+    "rope_thrash_lines_per_user": 200704,
+    "rope_thrash_share_of_rom_pct": 84.45,
+    "breakdown": [
+      {
+        "name": "ROTQ (RoPE Q \u2014 1-line ROM cache thrash)",
+        "category": "ROM_ROPE_THRASH",
+        "ddr_transactions_per_user": 172032,
+        "share_of_ddr_tx_pct": 71.21,
+        "est_cycles_per_user": 6472426,
+        "est_ms_per_user": 64.724
+      },
+      {
+        "name": "ROTK (RoPE K \u2014 1-line ROM cache thrash)",
+        "category": "ROM_ROPE_THRASH",
+        "ddr_transactions_per_user": 28672,
+        "share_of_ddr_tx_pct": 11.87,
+        "est_cycles_per_user": 1078738,
+        "est_ms_per_user": 10.787
+      },
+      {
+        "name": "NORM + POST + FINAL_NORM (RMSNorm weights)",
+        "category": "ROM_SEQ",
+        "ddr_transactions_per_user": 21888,
+        "share_of_ddr_tx_pct": 9.06,
+        "est_cycles_per_user": 823501,
+        "est_ms_per_user": 8.235
+      },
+      {
+        "name": "Q/K/V biases (sequential ROM)",
+        "category": "ROM_SEQ",
+        "ddr_transactions_per_user": 14336,
+        "share_of_ddr_tx_pct": 5.93,
+        "est_cycles_per_user": 539369,
+        "est_ms_per_user": 5.394
+      },
+      {
+        "name": "KV stores (DDR0 write bursts, 2 steps)",
+        "category": "KV_DDR",
+        "ddr_transactions_per_user": 3584,
+        "share_of_ddr_tx_pct": 1.48,
+        "est_cycles_per_user": 134842,
+        "est_ms_per_user": 1.348
+      },
+      {
+        "name": "EMBED + misc ROM headers",
+        "category": "ROM_SEQ",
+        "ddr_transactions_per_user": 723,
+        "share_of_ddr_tx_pct": 0.3,
+        "est_cycles_per_user": 27202,
+        "est_ms_per_user": 0.272
+      },
+      {
+        "name": "KV reads (DDR0 read bursts, 2 steps)",
+        "category": "KV_DDR",
+        "ddr_transactions_per_user": 336,
+        "share_of_ddr_tx_pct": 0.14,
+        "est_cycles_per_user": 12641,
+        "est_ms_per_user": 0.126
+      }
+    ]
+  },
+  "b4_linear_fit_test": {
+    "predicted_b4_cycles_linear": 51685416,
+    "predicted_b4_ms_linear": 518.21,
+    "predicted_b4_ms_per_decision": 64.78,
+    "b4_top_level_atg_sim_status": "NOT_YET_IMPLEMENTED_IN_REPO (atg.cpp supports B=1/B=2 only; R1_F2_B4_PREP.md lists full B=4 sim as open blocker)"
+  },
+  "fix_projections": {
+    "baseline_unfixed": {
+      "per_user_ms": 91.26,
+      "B=1": {
+        "total_ms": 244.4,
+        "ms_per_decision": 122.21,
+        "decisions_per_s": 8.18
+      },
+      "B=2": {
+        "total_ms": 335.7,
+        "ms_per_decision": 83.92,
+        "decisions_per_s": 11.92
+      },
+      "B=4": {
+        "total_ms": 518.2,
+        "ms_per_decision": 64.78,
+        "decisions_per_s": 15.44
+      },
+      "asymptotic_dec_per_s": 21.9
+    },
+    "fix_A_2line_rom_cache": {
+      "per_user_ms": 24.81,
+      "B=1": {
+        "total_ms": 178.0,
+        "ms_per_decision": 88.98,
+        "decisions_per_s": 11.24
+      },
+      "B=2": {
+        "total_ms": 202.8,
+        "ms_per_decision": 50.69,
+        "decisions_per_s": 19.73
+      },
+      "B=4": {
+        "total_ms": 252.4,
+        "ms_per_decision": 31.55,
+        "decisions_per_s": 31.7
+      },
+      "asymptotic_dec_per_s": 80.6
+    },
+    "fix_B_2KiB_rope_cache": {
+      "per_user_ms": 15.4,
+      "B=1": {
+        "total_ms": 168.5,
+        "ms_per_decision": 84.27,
+        "decisions_per_s": 11.87
+      },
+      "B=2": {
+        "total_ms": 183.9,
+        "ms_per_decision": 45.99,
+        "decisions_per_s": 21.75
+      },
+      "B=4": {
+        "total_ms": 214.7,
+        "ms_per_decision": 26.84,
+        "decisions_per_s": 37.25
+      },
+      "asymptotic_dec_per_s": 129.9
+    },
+    "fix_C_2KiB_rope_plus_shared_rom": {
+      "per_user_ms": 1.62,
+      "B=1": {
+        "total_ms": 154.8,
+        "ms_per_decision": 77.38,
+        "decisions_per_s": 12.92
+      },
+      "B=2": {
+        "total_ms": 156.4,
+        "ms_per_decision": 39.1,
+        "decisions_per_s": 25.58
+      },
+      "B=4": {
+        "total_ms": 159.6,
+        "ms_per_decision": 19.95,
+        "decisions_per_s": 50.12
+      },
+      "asymptotic_dec_per_s": 1234.8
+    }
+  }
+}

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExperimentEML · Kartar AI Labs · Investor Deck</title>
+<style>
+:root{
+  --bg:#0b0f17; --panel:#121826; --panel2:#182033; --ink:#e8edf6; --muted:#9aa6bc; --line:#2a3550;
+  --accent:#7dd3fc; --good:#3ddc97; --warn:#fbbf24; --bad:#f87171;
+  --phys:#3ddc97; --lean:#a78bfa; --cpu:#60a5fa; --vcd:#fbbf24; --model:#fb923c; --pnr:#2dd4bf;
+  --routed:#a3e635; --rtl:#38bdf8; --bitexact:#f472b6; --plan:#94a3b8; --arb:#e879f9;
+  --sans: "Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+}
+body.light{
+  --bg:#f6f7fb; --panel:#ffffff; --panel2:#eef1f7; --ink:#111827; --muted:#4b5563; --line:#d5dbe7;
+  --accent:#0369a1; --good:#047857; --warn:#b45309; --bad:#b91c1c;
+  --phys:#047857; --lean:#6d28d9; --cpu:#1d4ed8; --vcd:#b45309; --model:#c2410c; --pnr:#0f766e;
+  --routed:#4d7c0f; --rtl:#0369a1; --bitexact:#be185d; --plan:#475569; --arb:#a21caf;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body{overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;width:1600px;height:900px;padding:54px 72px 64px;background:var(--bg);
+  display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(1200px 500px at 100% 0%,rgba(125,211,252,.07),transparent 60%)}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.top .num{font-family:var(--mono)}
+h1{font-size:56px;line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:38px;line-height:1.1;margin:14px 0 8px;letter-spacing:-.015em}
+.headline{font-size:22px;line-height:1.35;color:var(--accent);margin:0 0 20px;max-width:1420px;font-weight:600}
+.grid{display:grid;gap:28px;flex:1;min-height:0;align-items:start}
+.g2{grid-template-columns:1fr 1fr}.g32{grid-template-columns:1.25fr 1fr}.g23{grid-template-columns:1fr 1.25fr}
+ul{margin:0;padding-left:22px}
+li{font-size:18px;line-height:1.38;margin:0 0 8px}
+li b,td b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.dense table{font-size:16.5px}.dense th,.dense td{padding:9px 9px}.dense li{font-size:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin:0 0 10px;font-size:16.5px;letter-spacing:.02em;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.big{font-size:44px;font-weight:700;font-family:var(--mono);letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .v{font-family:var(--mono);font-size:30px;font-weight:700}
+.kpi .l{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.chip{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em;
+  padding:3px 8px;border-radius:999px;border:1.5px solid currentColor;margin:0 4px 4px 0;white-space:nowrap}
+.c-phys{color:var(--phys)}.c-lean{color:var(--lean)}.c-cpu{color:var(--cpu)}.c-vcd{color:var(--vcd)}
+.c-model{color:var(--model)}.c-pnr{color:var(--pnr)}.c-routed{color:var(--routed)}.c-rtl{color:var(--rtl)}
+.c-bitexact{color:var(--bitexact)}.c-plan{color:var(--plan)}.c-arb{color:var(--arb)}
+.warnbox{border-left:4px solid var(--warn);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.38}
+.badbox{border-left:4px solid var(--bad);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.38}
+.goodbox{border-left:4px solid var(--good);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.38}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .m{fill:var(--muted)} svg .mono{font-family:var(--mono)}
+.notes{display:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:var(--panel);border-top:1px solid var(--line);
+  padding:14px 24px 18px;font-size:17px;line-height:1.5;display:none;z-index:5}
+#notes.show{display:block}
+#notes b{color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+#hud{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:13px;color:var(--muted);z-index:6}
+#hud button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
+.cover{justify-content:center}
+.cover .sub{font-size:26px;color:var(--muted);max-width:1100px;line-height:1.4}
+.tl-legend .chip{font-size:12px}
+.diamond{width:28px;height:28px;transform:rotate(45deg);border:2px solid var(--accent);margin:0 auto}
+.lane{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lane .card{padding:14px 14px}
+.lane .card h3{color:var(--accent)}
+.lane .card p{margin:0 0 8px;font-size:15px;line-height:1.35}
+.lane .gate{font-size:14px;line-height:1.35;border-top:1px dashed var(--line);padding-top:8px;color:var(--muted)}
+.dot{font-size:16px;text-align:center}
+.appendix{padding-top:34px}.appendix th,.appendix td{padding:3px 6px}.appendix .nums{font-size:12.5px!important;line-height:1.3}.appendix .badbox{padding:8px 12px}
+.appendix .grid{align-items:start}.matrix td:first-child{white-space:nowrap}.matrix th.dot{font-size:11.5px;padding:4px 3px}.matrix td.dot{padding:4px 3px}
+.nums a{color:var(--accent);text-decoration:none;white-space:nowrap}.nums a:hover{text-decoration:underline}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{height:auto;overflow:visible;background:var(--bg)}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #stage{position:static;transform:none!important;width:1600px;height:auto}
+  .slide{display:flex!important;position:relative;page-break-after:always;break-after:page}
+  #hud,#notes{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 COVER -->
+<section class="slide cover" data-title="Cover">
+  <div class="top"><span>Kartar AI Labs · 24 December 2026</span><span class="num">01 / 13</span></div>
+  <div class="grid g32" style="align-items:center;flex:1">
+    <div>
+      <div class="muted" style="font-size:20px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px">ExperimentEML / Kartar AI Labs</div>
+      <h1>Zero-Multiplier Logarithmic AI Silicon &amp; Formal Kernel Verification</h1>
+      <p class="headline" style="font-size:25px">We are building a one-byte, multiplier-free arithmetic for LLM inference, and we fund the road to it by certifying that inference teams can cut precision without breaking release targets.</p>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:22px">
+        <div class="kpi"><div class="v c-phys">3/3 · B=2</div><div class="l">AWS F2 physical B=1 &amp; <b>B=2</b> (83.9 ms/dec, 1.46×, 9 W, 0 DSPs <span class="chip c-phys">PHYS</span>) + <b>IHP 27a 50 MHz submitted</b> (10/10 DRC)</div></div>
+        <div class="kpi"><div class="v" style="color:var(--good)">7B/8B PASS</div><div class="l">1-byte <b>Log8-LoRA</b> beats FP8-E4M3 (2.84×) &amp; SmoothQuant-INT8 (25.1×) on fresh untouched docs · Launching <b>EML Certify</b></div></div>
+        <div class="kpi"><div class="v" style="color:var(--warn)">The raise</div><div class="l">funds <b>commercial silicon</b>: paired Log8/INT8 die, sustained F2 J/token, 70B scale &amp; R2/R3 MPW w/ LP SRAM <span class="chip c-plan">PLAN</span></div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:22px 26px">
+      <h3>The Log8 Q14 processing element · no multiplier</h3>
+      <svg viewBox="0 0 520 380" width="100%" role="img" aria-label="Log8 PE: activation and weight codes feed an adder, coefficient table, barrel shifter, sign XOR and accumulator, with a zero bypass. No multiplier.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker>
+          <marker id="arz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--warn)"/></marker></defs>
+        <g font-size="15">
+          <rect x="10" y="30" width="130" height="50" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="75" y="61" text-anchor="middle">activation code</text>
+          <rect x="10" y="110" width="130" height="50" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="75" y="141" text-anchor="middle">weight code</text>
+          <rect x="190" y="65" width="130" height="60" rx="8" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="255" y="92" text-anchor="middle" font-weight="700">8-bit adder</text><text x="255" y="112" text-anchor="middle" class="m" font-size="13">k = mx + mw − 2</text>
+          <path d="M140,55 L188,85" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M140,135 L188,105" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="370" y="20" width="140" height="56" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="440" y="44" text-anchor="middle">8-entry table</text><text x="440" y="64" text-anchor="middle" class="m" font-size="13">C[k mod 8]</text>
+          <rect x="370" y="110" width="140" height="56" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="440" y="134" text-anchor="middle">barrel shifter</text><text x="440" y="154" text-anchor="middle" class="m" font-size="13">» floor(k/8)</text>
+          <path d="M320,85 L368,50" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M440,76 L440,108" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="300" y="210" width="210" height="56" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="405" y="234" text-anchor="middle">sign XOR + negate</text><text x="405" y="254" text-anchor="middle" class="m" font-size="13">term ≤ 16,384</text>
+          <path d="M440,166 L420,208" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="300" y="300" width="210" height="56" rx="8" fill="none" stroke="var(--good)" stroke-width="2"/><text x="405" y="333" text-anchor="middle" font-weight="700">signed 32-bit accumulator</text>
+          <path d="M405,266 L405,298" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="4" y="200" width="200" height="52" rx="8" fill="none" stroke="var(--warn)" stroke-dasharray="6 5" stroke-width="2"/>
+          <text x="104" y="222" text-anchor="middle" font-size="14" style="fill:var(--warn)" font-weight="700">zero code on either input?</text><text x="104" y="241" text-anchor="middle" class="m" font-size="13">bypass the term</text>
+          <path d="M75,160 L75,198" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arz)"/>
+          <path d="M95,252 L95,328 L298,328" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arz)"/>
+          <text x="196" y="318" text-anchor="middle" class="m" font-size="13">contributes 0</text>
+        </g>
+      </svg>
+      <div class="mono" style="font-size:17px;margin-top:6px;line-height:1.45">For nonzero magnitudes, log₂ of the product equals the sum of the logs:<br><b>log₂|w·x| = log₂|w| + log₂|x|</b></div>
+    </div>
+  </div>
+  <div class="tl-legend" style="margin-top:6px">
+    <span class="chip c-phys">PHYS · Physical Measurement</span><span class="chip c-lean">LEAN · PROVED_LEAN4</span><span class="chip c-cpu">CPU · 24,576-Token Eval</span><span class="chip c-vcd">VCD · Synthesized Pre-Layout Gate VCD</span><span class="chip c-model">MODEL · Analytic Multi-Chip Model</span><span class="chip c-pnr">PNR · Local SKY130 P&amp;R</span>
+    <span class="chip c-routed">ROUTED · Vendor Routed Report</span><span class="chip c-rtl">RTL · RTL Simulation</span><span class="chip c-bitexact">BITEXACT · Software Bit-Exact Check</span><span class="chip c-plan">PLAN · Proposed / Hypothesis</span>
+  </div>
+  <aside class="notes">We're building a one-byte log format where multiplying an activation and a weight becomes adding two small codes. It has already run a real DeepSeek fixture on a physical FPGA with zero DSP blocks. Our first product, launching now, is a fixed-scope precision audit at a proposed USD 4,000, and it puts us in the room with the kernel teams who make these decisions. This round funds the path to real silicon, and I'll show you exactly where each piece stands.</aside>
+</section>
+
+<!-- 2 THE WALL -->
+<section class="slide" data-title="The Wall">
+  <div class="top"><span>The Wall <span class="chip c-model">MODEL</span><span class="chip c-vcd">VCD</span><span class="chip c-cpu">CPU</span></span><span class="num">02 / 13</span></div>
+  <h2>AI Inference Is Memory-Bandwidth &amp; Energy Bound</h2>
+  <p class="headline">At B=1, dense decode streams every active weight once per token, and batching amortizes those reads. Bytes and multipliers set the bill, and full INT8 costs quality. Log8 attacks all three.</p>
+  <div class="grid g2">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card">
+        <h3>Off-chip bytes per token · R2 v2 model, B=4, T=2,048, HBM2 <span class="chip c-model">MODEL</span></h3>
+        <svg viewBox="0 0 700 170" width="100%" role="img" aria-label="Off-chip bytes per token bars, drawn to scale">
+          <g font-size="15">
+            <text x="0" y="34">BF16-input Q14</text><rect x="130" y="16" width="560" height="28" rx="4" fill="var(--bad)" opacity=".85"/><text x="680" y="35" text-anchor="end" class="mono" font-size="14" style="fill:#0b0f17">832,370,688</text>
+            <text x="0" y="89">INT8</text><rect x="130" y="71" width="280.6" height="28" rx="4" fill="var(--plan)"/><text x="420" y="90" class="mono" font-size="14">417,118,208</text>
+            <text x="0" y="144">Log8 c8+k2</text><rect x="130" y="126" width="290.8" height="28" rx="4" fill="var(--good)"/><text x="430" y="145" class="mono" font-size="14">432,285,696</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>v2 integrated cluster (tile + two lanes), Nangate45 <span class="chip c-vcd">VCD</span></h3>
+        <table><tr><th></th><th class="n">Area mm²</th><th class="n">Issue mW</th></tr>
+          <tr><td>BF16-input Q14</td><td class="n">0.369537</td><td class="n">54.8783</td></tr>
+          <tr><td>INT8</td><td class="n">0.320741</td><td class="n">42.9437</td></tr>
+          <tr><td><b>Log8 center8+k2</b></td><td class="n"><b>0.267190</b></td><td class="n"><b>35.5850</b></td></tr></table>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <ul>
+        <li><b>Bytes.</b> One-byte weights halve the <i>weight</i> bytes against BF16. With KV, scales and metadata included, center8+k2 moves <b>1.93× fewer</b> off-chip bytes than BF16, and slightly more than INT8 because of its second key byte.</li>
+        <li><b>Multipliers.</b> The Log8 PE is one 8-bit adder, an eight-entry table, a barrel shifter, a conditional negation and a 32-bit accumulator. Yosys rejected inferred multiplier and MACC cells. That is why the Log8 cluster is <b>1.20× smaller</b> and draws <b>1.21× less issue power</b> than INT8 here.</li>
+        <li><b>INT8 quality.</b> Full INT8 Q20 blocks added <b class="mono">+0.137449</b>, <b class="mono">+0.136272</b> and <b class="mono">+0.159764</b> nats/token over BF16 on DeepSeek, SmolLM2 and Pythia <span class="chip c-cpu">CPU</span></li>
+      </ul>
+      <div class="warnbox"><b>Interpretation, not separately measured.</b> For codes inside the representable range, log rounding error is bounded <i>relative</i> to each component, about ±4.4% at half a 1/8-octave step. A uniform INT8 grid has a fixed absolute step from zero to the row peak.</div>
+      <p class="muted" style="font-size:15px;margin:0">DRAM energy per bit (HBM2 3.97 pJ/bit) is a literature anchor, not our measurement.</p>
+    </div>
+  </div>
+  <aside class="notes">At batch one, dense decode streams every active weight once per token. Batching spreads those reads, but the bill is still bytes and joules. BF16 moves almost twice the bytes of our combined mode. Multipliers cost area and power, and with none, our cluster comes out 1.20 times smaller than INT8's in pre-layout synthesis. INT8 fixes bytes, but full INT8 blocks lose more than a tenth of a nat per token on all three models.</aside>
+</section>
+
+<!-- 3 STORY ARC -->
+<section class="slide" data-title="Story Arc">
+  <div class="top"><span>The Story Arc · EML math → current chip</span><span class="num">03 / 13</span></div>
+  <h2>From <span class="mono" style="font-size:34px">eml(a,b) = exp(a) − Log(b)</span> to the R2 chip we are pursuing</h2>
+  <p class="headline">One operator gave us a multiplier-free arithmetic. Lean proves the selected identities, RTL tests check the fixed-point hardware, board counters check one fixture, and R2 and the fabric are what we now want to build.</p>
+  <svg viewBox="0 0 1456 500" width="100%" role="img" aria-label="Seven-stage timeline from EML math to the multi-chip fabric, with the SKY130 shuttle as a side branch from the PE">
+    <line x1="60" y1="120" x2="1400" y2="120" stroke="var(--line)" stroke-width="4"/>
+    <line x1="408" y1="30" x2="408" y2="470" stroke="var(--bad)" stroke-dasharray="8 6" stroke-width="2"/>
+    <text x="400" y="492" font-size="15" text-anchor="end" style="fill:var(--lean)">Lean proves selected identities</text>
+    <text x="416" y="492" font-size="15" style="fill:var(--bad)">Hardware is tested, not proved</text>
+    <g font-size="15" text-anchor="middle">
+      <g transform="translate(104,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--lean)" stroke-width="4"/><text y="127" font-weight="700">1</text>
+        <text y="60" font-weight="700" font-size="17">EML operator</text>
+        <foreignObject x="-95" y="165" width="190" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:16.5px;line-height:1.4;color:var(--ink);text-align:center">eml(a,b) with the constant 1 generates the elementary functions. In log space a product becomes a sum.</div></foreignObject></g>
+      <g transform="translate(305,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--lean)" stroke-width="4"/><text y="127" font-weight="700">2</text>
+        <text y="60" font-weight="700" font-size="17">Lean 4 library</text>
+        <foreignObject x="-100" y="165" width="200" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:16.5px;line-height:1.4;color:var(--ink);text-align:center"><b>167</b> modules · <b>5,262</b> declarations · <b>0</b> axiom violations · <b>13/13</b> bilinear kernels (335 → 197 products)<br/><span class="chip c-lean">LEAN</span></div></foreignObject></g>
+      <g transform="translate(510,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--rtl)" stroke-width="4"/><text y="127" font-weight="700">3</text>
+        <text y="60" font-weight="700" font-size="17">Log8 Q14 PE</text>
+        <foreignObject x="-100" y="165" width="200" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:16.5px;line-height:1.4;color:var(--ink);text-align:center">Sign + 7-bit code. Adder, 8-entry table, shift. Each term at most 16,384. <b>No multiplier</b><br/><span class="chip c-rtl">RTL</span></div></foreignObject></g>
+      <g transform="translate(715,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--cpu)" stroke-width="4"/><text y="127" font-weight="700">4</text>
+        <text y="60" font-weight="700" font-size="17">1.5B + 7B/8B eval</text>
+        <foreignObject x="-100" y="165" width="200" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:15.5px;line-height:1.35;color:var(--ink);text-align:center"><b>24,576</b> CPU targets + <b>7B/8B</b> Gate T1-2 <b>PASS</b> (+0.003061) &amp; fresh-48 (2.84× &lt; FP8, 25.1× &lt; SmoothQuant)<br/><span class="chip c-cpu">CPU</span></div></foreignObject></g>
+      <g transform="translate(920,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--phys)" stroke-width="4"/><text y="127" font-weight="700">5</text>
+        <text y="60" font-weight="700" font-size="17">AWS F2 B=1 &amp; B=2</text>
+        <foreignObject x="-100" y="165" width="200" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:15.5px;line-height:1.35;color:var(--ink);text-align:center"><b>3/3</b> reloads at B=1 (244.411 ms) &amp; <b>B=2</b> (<b>83.9 ms/dec</b>, <b>1.46×</b>, 9 W, <b>0 DSPs</b>)<br/><span class="chip c-phys">PHYS</span><span class="chip c-routed">ROUTED</span></div></foreignObject></g>
+      <g transform="translate(1125,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--vcd)" stroke-width="4"/><text y="127" font-weight="700">6</text>
+        <text y="60" font-weight="700" font-size="17">R2 + R3 45 nm ASIC</text>
+        <foreignObject x="-100" y="165" width="200" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:15.5px;line-height:1.35;color:var(--ink);text-align:center">R2+SRAM <b>159.19 MHz</b> (0 DRC; 17.3382 mJ 1B c8) · R3 Complex PE <b>370.76 MHz</b> (1.487× smaller)<br/><span class="chip c-pnr">PNR</span><span class="chip c-model">MODEL</span></div></foreignObject></g>
+      <g transform="translate(1330,0)"><circle cx="0" cy="120" r="30" fill="var(--panel)" stroke="var(--model)" stroke-width="4"/><text y="127" font-weight="700">7</text>
+        <text y="60" font-weight="700" font-size="17">Multi-chip fabric</text>
+        <foreignObject x="-100" y="165" width="200" height="210"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:16.5px;line-height:1.4;color:var(--ink);text-align:center">Llama 3 70B on 8 chips at <b>844.50</b> mJ/token · DeepSeek-V3 671B in ≥ <b>10</b> chips<br/><span class="chip c-model">MODEL</span></div></foreignObject></g>
+    </g>
+    <path d="M510,330 L510,392" stroke="var(--pnr)" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <rect x="400" y="394" width="440" height="66" rx="10" fill="var(--panel)" stroke="var(--good)" stroke-width="2"/>
+    <text x="620" y="420" text-anchor="middle" font-size="16" font-weight="700">Side branch · Submitted on Tiny Tapeout IHP 27a</text>
+    <text x="620" y="444" text-anchor="middle" font-size="14" class="m">50 MHz (+5.121 ns) · 0.460 mW · 10/10 DRC · SKY130 19/19 CI green</text>
+  </svg>
+  <p class="muted" style="font-size:15.5px;margin:0">About 72% of the Lean declarations are machine-generated rewrite identities. Lean does not cover the PE, the FPGA image or the ASIC tile.</p>
+  <aside class="notes">We started with mathematics: one operator, exp minus log, that builds the elementary functions. Lean proves selected identities in that library. The hardware consequence is simple and powerful: in log space, products become sums. That gave us a PE with no multiplier. RTL simulation checks the fixed-point hardware, board counters check one real fixture, and R2 and the fabric are what we want to build next. The shuttle package is our first step onto real CMOS.</aside>
+</section>
+
+<!-- 4 WHY LOG8 WORKS -->
+<section class="slide" data-title="Why Log8 Works">
+  <div class="top"><span>Why Log8 Works <span class="chip c-cpu">CPU · 24,576-Token Eval</span></span><span class="num">04 / 13</span></div>
+  <h2>Near-BF16 Next-Token Accuracy Where Full INT8 Breaks</h2>
+  <p class="headline" style="font-size:20px;margin-bottom:12px">On DeepSeek, Log8 attention gets as many next tokens right as BF16 while full INT8 loses over a hundred. At 7B/8B scale (H100), 1-byte Log8-LoRA cleared Gate T1-2 (PASS) and beat FP8-E4M3 (2.84×) and SmoothQuant-INT8 (25.1×) on brand-new untouched documents.</p>
+  <div class="grid g32" style="gap:22px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="padding:10px 16px">
+        <h3>Accuracy in plain English · correct next tokens out of 8,192 per model</h3>
+        <table style="font-size:15px">
+          <tr><th>Model</th><th class="n">BF16</th><th class="n">Log8 center8+k2</th><th class="n">Full INT8</th><th class="n">Perplexity vs BF16</th></tr>
+          <tr><td>DeepSeek-R1 1.5B</td><td class="n">2,556</td><td class="n c-phys"><b>2,556</b> (Q20) · <b>2,561</b> (8 bits)</td><td class="n">2,443</td><td class="n"><b class="c-phys">+2.0% / +1.1%</b> · INT8 +14.7%</td></tr>
+          <tr><td>Pythia-410m</td><td class="n">3,216</td><td class="n c-phys"><b>3,227</b> (10 bits)</td><td class="n">3,068</td><td class="n"><b class="c-phys">+3.0%</b> · INT8 +17.3%</td></tr>
+          <tr><td>SmolLM2-360M</td><td class="n">3,607</td><td class="n"><b>3,562</b> (10 bits), 0.55 pts behind</td><td class="n">3,486</td><td class="n"><b>+7.2%</b> · INT8 +14.6%</td></tr>
+        </table>
+        <div style="font-size:13.5px;margin-top:6px" class="muted">A 45% modeled energy saving is <b>not</b> a 45% accuracy loss: these counts are for the center8+k2 mode slide 6 models. Residual-bit settings were picked from a sweep on the same 64 documents. Point counts.</div>
+      </div>
+      <div class="card" style="padding:10px 16px">
+        <h3>Q20 full blocks · no 95% upper endpoint is under +0.02 yet · Δ NLL vs BF16, nats/token</h3>
+        <svg viewBox="0 0 860 250" width="100%" style="max-height:200px" role="img" aria-label="Dot and whisker chart of center8+k2 versus INT8-full excess loss against BF16">
+          <line x1="150" y1="20" x2="150" y2="215" stroke="var(--line)"/>
+          <line x1="225.6" y1="14" x2="225.6" y2="215" stroke="var(--warn)" stroke-dasharray="6 5" stroke-width="2"/>
+          <text x="231" y="30" font-size="13" style="fill:var(--warn)">+0.02 budget</text>
+          <text x="150" y="238" font-size="13" text-anchor="middle" class="m">0</text>
+          <text x="855" y="238" font-size="13" text-anchor="end" class="m">→ more loss</text>
+          <g font-size="15">
+            <text x="0" y="69">DeepSeek</text>
+            <line x1="184.2" y1="64" x2="261.3" y2="64" stroke="var(--good)" stroke-width="3"/><circle cx="223.6" cy="64" r="8" fill="var(--good)"/>
+            <line x1="585.6" y1="64" x2="754.8" y2="64" stroke="var(--plan)" stroke-width="3"/><circle cx="669.3" cy="64" r="8" fill="var(--plan)"/>
+            <text x="272" y="69" font-size="13" class="mono">+0.019492 [0.009066, 0.029474]</text><text x="669.3" y="94" font-size="13" text-anchor="middle" class="mono m">+0.137449</text>
+            <text x="0" y="134">SmolLM2</text>
+            <line x1="404.9" y1="129" x2="473.3" y2="129" stroke="var(--good)" stroke-width="3"/><circle cx="439" cy="129" r="8" fill="var(--good)"/>
+            <line x1="617" y1="129" x2="710.7" y2="129" stroke="var(--plan)" stroke-width="3"/><circle cx="664.8" cy="129" r="8" fill="var(--plan)"/>
+            <text x="439" y="159" font-size="13" text-anchor="middle" class="mono">+0.076487 [0.067482, 0.085581]</text><text x="664.8" y="159" font-size="13" text-anchor="middle" class="mono m">+0.136272</text>
+            <text x="0" y="199">Pythia</text>
+            <line x1="234.9" y1="194" x2="298.5" y2="194" stroke="var(--good)" stroke-width="3"/><circle cx="266.8" cy="194" r="8" fill="var(--good)"/>
+            <line x1="700.2" y1="194" x2="804.5" y2="194" stroke="var(--plan)" stroke-width="3"/><circle cx="753.6" cy="194" r="8" fill="var(--plan)"/>
+            <text x="309" y="199" font-size="13" class="mono">+0.030920 [0.022467, 0.039305]</text><text x="753.6" y="224" font-size="13" text-anchor="middle" class="mono m">+0.159764</text>
+          </g>
+        </svg>
+        <div style="font-size:14px" class="muted"><span style="color:var(--good)">●</span> center8+k2 &nbsp; <span style="color:var(--plan)">●</span> full INT8 &nbsp;·&nbsp; closer to BF16 than INT8: DeepSeek <b class="mono">7.05×</b> (<b class="mono">12.2×</b> with 8 residual bits), SmolLM2 <b class="mono">1.78×</b>, Pythia <b class="mono">5.17×</b> · projections alone, Log8 − INT8: −0.05370 / −0.04875 / −0.02374</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div class="card" style="padding:10px 16px">
+        <h3>The cliff · four-opening pilot, 512 targets, Δ NLL vs BF16</h3>
+        <svg viewBox="0 0 640 104" width="100%" role="img" aria-label="Pilot bars: full one-byte Log8, extra byte on Q only, extra byte on K only, all versus BF16">
+          <line x1="170" y1="2" x2="170" y2="100" stroke="var(--line)"/>
+          <g font-size="14">
+            <text x="0" y="22">Full one-byte Log8</text><rect x="170" y="8" width="230" height="20" rx="3" fill="var(--bad)" opacity=".8"/><text x="408" y="23" class="mono" font-size="13">+0.46265</text>
+            <text x="0" y="56">Extra byte on Q only</text><rect x="170" y="42" width="216.1" height="20" rx="3" fill="var(--bad)" opacity=".55"/><text x="394" y="57" class="mono" font-size="13">+0.43467</text>
+            <text x="0" y="90">Extra byte on K only</text><rect x="166.4" y="76" width="3.6" height="20" rx="2" fill="var(--good)"/><text x="180" y="91" class="mono" font-size="13">−0.00728 [−0.02171, +0.00716]</text>
+          </g>
+        </svg>
+        <div style="font-size:14.5px;line-height:1.35">The loss sits in post-RoPE keys. <b>center8</b> subtracts a per-sequence reference key after RoPE (exact under softmax shift invariance). <b>k2</b> adds a second Log8 key byte. 25-bit signed Q10 register replays all three Q10 traces.</div>
+      </div>
+      <div class="goodbox" style="font-size:14px;padding:8px 12px"><b>7B/8B Held-Out &amp; Fresh-48 (H100, 23–24 Dec):</b> On frozen <code>heldout_96</code> (12,288 targets), 1-byte <b>Log8-LoRA</b> (<code>k2=0%</code>) cleared Gate T1-2 <b>PASS</b> (<code>Qwen2.5-7B</code> <b>+0.003061</b>, Holm +0.017386, 37.0× &lt; INT8). On brand-new <code>fresh_untouched_48</code>: Qwen <b>+0.003265</b> (25.1× &lt; SmoothQuant), Llama <b>+0.004738</b> (2.84× &lt; FP8-E4M3, 10.47× &lt; INT8). Llama GSM8K: <b>SmoothLog8 34/50 (68.0%)</b> vs BF16 33/50 &amp; FP8 27/50.</div>
+      <div class="warnbox" style="font-size:14px;padding:8px 12px"><b>SmolLM2 (360M) &amp; disclosure:</b> SmolLM2 (+0.076487 vs +0.052541 proj-only, still 1.78× &lt; INT8) validated our scale hypothesis at 7B/8B. Qwen uncentered BF16 eager gen degraded BF16/FP8-E4M3, so Log8 vs FP8 claims rest strictly on Llama-3.1-8B.</div>
+      <div class="goodbox" style="font-size:14px;padding:8px 12px"><b>Why INT8 runs faster on CPU:</b> x86 has native INT8 SIMD and no Log8 ISA. In native silicon the Log8 cluster is <b>1.20× smaller</b> with <b>1.21× less</b> issue power than INT8 <span class="chip c-vcd">VCD</span></div>
+    </div>
+  </div>
+  <aside class="notes">Here's accuracy in plain English. On DeepSeek, Log8 gets the same 2,556 next tokens right as BF16, while full INT8 drops to 2,443. On Pythia it gets 3,227 against BF16's 3,216. Even tiny SmolLM2 is within half a point. In the pilot, one-byte attention fell off a cliff. We traced it to post-RoPE keys and fixed it with centering and a second key byte. DeepSeek ends 7 to 12 times closer to BF16 than INT8. The gate we haven't cleared yet is a 95% bound under our budget on held-out data, and that's what the 7B+ run measures.</aside>
+</section>
+
+<!-- 5 F2 -->
+<section class="slide" data-title="Physical Proof">
+  <div class="top"><span>Physical Proof · AWS F2 VU47P <span class="chip c-phys">PHYS</span><span class="chip c-routed">ROUTED</span><span class="chip c-rtl">RTL</span></span><span class="num">05 / 13</span></div>
+  <h2>Physical Proof on an AWS F2 VU47P</h2>
+  <p class="headline" style="font-size:20px">A 100 MHz FPGA running our zero-multiplier datapath matched two DeepSeek decisions in 3/3 reloads, using 18.18% of the chip and no DSPs. Our own R1 logic is fully clean. The global verdict reads FAIL only because our script also audits Amazon's locked shell.</p>
+  <div class="grid g2 dense">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <table>
+        <tr><th>Run</th><th>Status</th><th>Tokens</th><th class="n">Weight beats</th><th class="n">HW cycles (100 MHz)</th><th class="n">launch→done ms</th></tr>
+        <tr><td>1</td><td class="mono">0x2f</td><td class="mono">692 151649</td><td class="n">96,672,352</td><td class="n">24,417,501</td><td class="n">244.314</td></tr>
+        <tr><td>2</td><td class="mono">0x2f</td><td class="mono">692 151649</td><td class="n">96,672,352</td><td class="n">24,419,262</td><td class="n">244.502</td></tr>
+        <tr><td>3</td><td class="mono">0x2f</td><td class="mono">692 151649</td><td class="n">96,672,352</td><td class="n">24,419,891</td><td class="n"><b>244.411</b></td></tr>
+      </table>
+      <p class="muted" style="font-size:15px;margin:0">Observed on the board: status, tokens and exact beats on all <b>32</b> HBM2 ports. Image <span class="mono">agfi-0d3124de1dfde29ed</span> (22 Dec, Combo 1 clean-CDC), DeepSeek-R1-Distill-Qwen-1.5B two-decision fixture. The 56 layer hashes and both 151,936-logit hashes were checked in RTL simulation <span class="chip c-rtl">RTL</span>, not on the board.</p>
+      <div class="card" style="padding:12px 16px">
+        <h3>Latency at B=1, launch to done, excluding staging · ms, to scale</h3>
+        <svg viewBox="0 0 700 92" width="100%" role="img" aria-label="Latency bars drawn to scale">
+          <g font-size="14">
+            <text x="0" y="27">F2 Log8 v2 (median)</text><rect x="190" y="12" width="420" height="22" rx="3" fill="var(--plan)"/><text x="618" y="29" class="mono">244.411</text>
+            <text x="0" y="72">RTX 4090, BF16</text><rect x="190" y="57" width="89.8" height="22" rx="3" fill="var(--good)"/><text x="288" y="74" class="mono">52.277</text>
+          </g>
+        </svg>
+        <div style="font-size:15px">The F2 run takes <b class="mono" style="color:var(--warn)">4.68× the time</b> of the RTX 4090 on the same two-decision fixture (+2.70% vs our 21 Dec Baseline 1, 237.985 ms).</div>
+        <div style="font-size:14px;line-height:1.38;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px"><b>Why the gap exists.</b> A <b>100 MHz, 16 nm</b> FPGA using <b>18.18%</b> of its LUTs, <b>0 DSPs</b> and <b>10 W</b> on Vccint, against a GPU at about <b>2.5 GHz</b> on a <b>4 nm-class</b> process with <b>450 W</b> rated board power <span class="muted">(vendor spec)</span>: about a <b>25× clock gap</b>. Context, not a normalized result.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><div class="v c-routed">0 DSPs</div><div class="l">236,992 LUTs (18.18%), 638 RAMB36, 170 URAM <span class="chip c-routed">ROUTED</span></div></div>
+        <div class="kpi"><div class="v c-phys">10 W</div><div class="l">Vccint average, 12 W max. Separate from latency. Not board J/token <span class="chip c-phys">PHYS</span></div></div>
+        <div class="kpi"><div class="v c-routed">+0.848</div><div class="l">ns 100 MHz core setup (was +0.017) · WNS +0.042, WHS +0.010 ns <span class="chip c-routed">ROUTED</span></div></div>
+      </div>
+      <div class="goodbox" style="font-size:15px"><b>R1 core is 100% clean.</b> All four design blockers cleared: 0 overridden DPOs · 10,785/10,785 FIFO payload endpoints positive (worst +0.504 ns) · 0 REQP-1773 · 0 R1 DSPs. <span class="mono">r1_scope</span>: <b>0 critical CDC</b>, 0 <span class="mono">no_clock</span>, 0 constant clocks, 0 unconstrained endpoints.</div>
+      <div class="warnbox" style="font-size:15px"><b>Why the global verdict still reads FAIL.</b> Our fail-closed script audits Amazon's encrypted F2 shell too, and never auto-waives vendor IP. Every remaining finding is in <span class="mono">aws_shell_scope</span>: 26 critical CDC, 35 <span class="mono">no_clock</span> pins, 883 unconstrained (constant-clock) endpoints. None is ours: the 8 R1 <span class="mono">CDC-11</span> warnings from Baseline 1 are gone. No waiver applied.</div>
+      <div class="card" style="padding:10px 14px;border-color:var(--good);font-size:14.5px;line-height:1.38"><h3 style="color:var(--good);margin-bottom:6px">Physical B=2 Verified on F2 (24 Dec, <span class="mono">agfi-047528b7765ee181a</span>) <span class="chip c-phys">PHYS</span></h3><b>3/3 fresh reloads PASS:</b> URAM288 scratch (241 RAMB36 = 11.95%, WNS +0.038 ns, <b>0 R1 DSPs</b>, 0 R1 CDCs) ran Ctx 0 (<span class="mono">692 151649</span>) + Ctx 1 (<span class="mono">92 609</span>) = <b>4 decisions</b> on the same 96,672,352 beats in <b>335.676 ms</b> median (<b>83.9 ms/dec</b>, <b>11.92 dec/s</b>, <b>1.46×</b> vs B=1, cutting RTX 4090 gap <b>4.68× → 3.21×</b>) at <b>9 W avg / 13 W max Vccint</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">On a physical F2 board, three fresh reloads gave the same two decisions and the same beat counts on all 32 HBM ports, with zero DSPs. Yes, a 4090 is 4.68 times faster, but that's a 100 megahertz FPGA using under a fifth of its LUTs against a 450-watt GPU clocked about 25 times higher. Batching on this same board is next. Our R1 core is completely clean: every design blocker cleared, zero CDC findings and zero clock findings in our own logic, and our 100 megahertz core now has 0.848 nanoseconds of setup margin. The global verdict says FAIL only because our script audits Amazon's encrypted shell too, and it never waives vendor IP. On our own silicon there is no AWS shell at all.</aside>
+</section>
+
+<!-- 6 R2 -->
+<section class="slide" data-title="R2 Tile">
+  <div class="top"><span>The Chip We Are Pursuing <span class="chip c-vcd">VCD</span><span class="chip c-model">MODEL</span><span class="chip c-rtl">RTL</span></span><span class="num">06 / 13</span></div>
+  <h2>The R2 64×4 Log-Native ASIC Tile</h2>
+  <p class="headline" style="font-size:20px">Close-to-BF16 quality at INT8's energy and byte envelope. In the model, the combined mode uses 1.83× less energy than BF16 at batch 4 (0.85% above INT8) and beats both at batch 1. Pipelining the drain cut k2 idle leakage by 86.51%.</p>
+  <div class="grid g2 dense">
+    <div class="card" style="padding:12px 14px">
+      <h3>Tile dataflow (v2)</h3>
+      <svg viewBox="0 0 700 470" width="100%" style="font-size:15px" role="img" aria-label="R2 tile dataflow: SRAM banks to broadcast bus to 64 by 4 PE grid to quartet capture to pipelined drain to exp2 ROM scalers to scratch">
+        <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+        <g font-size="14">
+          <rect x="10" y="20" width="150" height="50" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="85" y="42" text-anchor="middle">SRAM bank A</text><text x="85" y="60" text-anchor="middle" class="m" font-size="12">loads while B issues</text>
+          <rect x="10" y="86" width="150" height="50" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="85" y="108" text-anchor="middle">SRAM bank B</text><text x="85" y="126" text-anchor="middle" class="m" font-size="12">64 × 8,960 weights</text>
+          <path d="M160,78 L200,78" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar6)"/>
+          <rect x="204" y="20" width="22" height="300" rx="4" fill="var(--accent)" opacity=".25" stroke="var(--accent)"/>
+          <text x="0" y="0" transform="translate(220,170) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700">64-weight broadcast</text>
+          <g transform="translate(244,20)">
+            <rect width="250" height="300" rx="8" fill="none" stroke="var(--vcd)" stroke-width="2"/>
+            <text x="125" y="-6" text-anchor="middle" font-weight="700" font-size="14">256 PEs · 64 rows × 4 contexts</text>
+            <g fill="var(--panel2)" stroke="var(--line)">
+              <rect x="14" y="14" width="50" height="272" rx="4"/><rect x="72" y="14" width="50" height="272" rx="4"/><rect x="130" y="14" width="50" height="272" rx="4"/><rect x="188" y="14" width="50" height="272" rx="4"/>
+            </g>
+            <text x="39" y="155" text-anchor="middle" font-size="13">ctx 0</text><text x="97" y="155" text-anchor="middle" font-size="13">ctx 1</text><text x="155" y="155" text-anchor="middle" font-size="13">ctx 2</text><text x="213" y="155" text-anchor="middle" font-size="13">ctx 3</text>
+          </g>
+          <path d="M226,170 L242,170" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar6)"/>
+          <path d="M494,170 L520,170" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar6)"/>
+          <rect x="524" y="130" width="166" height="80" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="607" y="160" text-anchor="middle">quartet capture</text><text x="607" y="180" text-anchor="middle" class="m" font-size="12">only final sums leave</text><text x="607" y="196" text-anchor="middle" class="m" font-size="12">the tile</text>
+          <path d="M607,210 L607,246" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar6)"/>
+          <rect x="510" y="250" width="185" height="64" rx="8" fill="none" stroke="var(--good)" stroke-width="2"/><text x="602" y="276" text-anchor="middle" font-weight="700" font-size="14">pipelined dual-row drain</text><text x="602" y="298" text-anchor="middle" class="m" font-size="12">overlaps next quartet</text>
+          <path d="M602,314 L602,350" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar6)"/>
+          <rect x="400" y="354" width="290" height="50" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="545" y="376" text-anchor="middle">scalers · one shared 9-bit exp2 ROM</text><text x="545" y="394" text-anchor="middle" class="m" font-size="12">shift-add, no multiplier</text>
+          <path d="M400,379 L330,379" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ar6)"/>
+          <rect x="10" y="354" width="316" height="50" rx="8" fill="var(--panel2)" stroke="var(--line)"/><text x="168" y="376" text-anchor="middle">Q16 scratch · signed 25-bit Q10 residual</text><text x="168" y="394" text-anchor="middle" class="m" font-size="12">138 ICGs across the cluster</text>
+          <text x="10" y="436" font-size="13" class="m">At fixed width, weight reads per token fall to one quarter of B=1.</text>
+          <text x="10" y="456" font-size="13" class="m">Energy uses a 45 nm SRAM proxy, not a placed SRAM macro.</text>
+        </g>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <table>
+        <tr><th>v2 mJ/token, T=2,048, HBM2, 45 nm SRAM proxy</th><th class="n">center8+k2</th><th class="n">INT8</th><th class="n">BF16-in</th><th class="n">vs INT8</th><th class="n">vs BF16-in</th></tr>
+        <tr><td>B=1</td><td class="n"><b>64.4459</b></td><td class="n">65.6284</td><td class="n">122.7610</td><td class="n c-phys"><b>−1.80%</b></td><td class="n c-phys"><b>−47.50%</b></td></tr>
+        <tr><td>B=4</td><td class="n"><b>18.0703</b></td><td class="n">17.9175</td><td class="n">33.1306</td><td class="n" style="color:var(--bad)"><b>+0.85%</b></td><td class="n c-phys"><b>−45.46%</b></td></tr>
+      </table>
+      <div class="card" style="padding:12px 16px">
+        <h3>v1 serial drain → v2 pipelined drain · <b>k2 only</b>, B=4</h3>
+        <svg viewBox="0 0 640 104" width="100%" role="img" aria-label="k2 idle leakage and throughput before and after, drawn to scale">
+          <g font-size="14">
+            <text x="0" y="22" class="m">idle leakage, mJ/token</text>
+            <rect x="0" y="30" width="300" height="20" rx="3" fill="var(--bad)" opacity=".75"/><text x="308" y="46" class="mono">2.411222</text>
+            <rect x="0" y="54" width="40.5" height="20" rx="3" fill="var(--good)"/><text x="48" y="70" class="mono">0.325366 (−86.51%)</text>
+            <text x="400" y="22" class="m">tokens/s</text>
+            <rect x="400" y="30" width="36.19" height="20" rx="3" fill="var(--plan)"/><text x="442" y="46" class="mono">1.763</text>
+            <rect x="400" y="54" width="160" height="20" rx="3" fill="var(--good)"/><text x="566" y="70" class="mono">7.794</text>
+            <text x="0" y="98" class="mono" font-size="13">k2 4.42× · combined c8+k2: 7.790 tokens/s</text>
+          </g>
+        </svg>
+        <div style="font-size:14.5px" class="muted">The revision changed scaling, mapped cells and the issue schedule together. Overlap alone accounts for 0.081015 mJ/token.</div>
+      </div>
+      <div class="goodbox" style="font-size:14px;padding:7px 12px;line-height:1.33"><b>The value proposition.</b> DeepSeek loss <b>7.05×–12.2×</b> closer to BF16 than full INT8 (slide 4), at <b>1.83×–1.90×</b> less modeled energy and <b>1.93×</b> fewer off-chip bytes than BF16. At B=1, c8+k2 beats BF16 <b>1.90×</b> and INT8 <b>1.02×</b>. One-byte center8 at B=4 (17.3382 mJ) beats BF16 <b>1.91×</b> and INT8 <b>1.03×</b>, at +0.033999 nats vs INT8's +0.137449.</div>
+      <ul style="font-size:15px">
+        <li style="font-size:15px;margin-bottom:5px"><b>Why the B=4 gap to INT8:</b> about 0.15 mJ/token, from the second key byte (0.481 mJ/token more DRAM).</li>
+        <li style="font-size:14.5px;margin-bottom:4px"><b>45 nm SRAM P&amp;R closed (24 Dec):</b> <span class="mono">r2_cluster_v2</span> + 16×4 KiB SRAM routed at <b>159.19 MHz</b>, <b>0 DRC</b>, 19.078 mJ/tok w/ LP SRAM (59.377 mJ raw un-sleeped proxy → LP foundry SRAM mandatory).</li>
+        <li style="font-size:14.5px;margin-bottom:0"><b>R3 Complex PE routed (24 Dec):</b> <b>370.76 MHz</b>, 0 muls, 0 DRC (<b>1.487×</b> smaller / <b>1.404×</b> lower Complex-MAC energy vs 4-mul INT8×2) — extends to SSMs, FNO, radar &amp; 3DGS wave-optics.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">R2 is the chip we want to build. Four contexts share every weight read. Pipelining the drain cut k2 idle leakage 86.51 percent. The result: DeepSeek quality 7 to 12 times closer to BF16 than INT8, at 1.83 times less modeled energy than BF16 and within 0.85 percent of INT8 at batch 4. At batch 1 we beat both, and one-byte center8 beats both at batch 4. Per-layer k2 and Log8-aware fine-tuning are the next levers. This is pre-layout and zero-delay, and routing with real SRAM macros is the next test.</aside>
+</section>
+
+<!-- 7 FABRIC -->
+<section class="slide" data-title="Multi-Chip Fabric">
+  <div class="top"><span>Scaling to 70B &amp; 671B <span class="chip c-model">MODEL</span><span class="chip c-bitexact">BITEXACT</span></span><span class="num">07 / 13</span></div>
+  <h2>The Multi-Chip R2 Fabric (NVLink / UCIe, modeled)</h2>
+  <p class="headline">In the fabric model, 70B on eight chips costs 45.29% less energy than BF16 and 1.60% less than the INT8/FP8 proxy. Throughput trails both, and the model shows where to fix it. Software Q10 sharding matched 18,432 DeepSeek-1.5B layer-14 outputs at each of TP 2, 4 and 8.</p>
+  <div class="grid g32 dense">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="warnbox" style="font-size:15.5px"><b>Separate serial-drain model</b> (v1 activity, 18 clocks per drain, not the slide 6 pipelined schedule) · ideal NVLink4 ring · aggregate throughput · B=4, T=2,048, center8+k2</div>
+      <table>
+        <tr><th>Scenario</th><th class="n">Chips</th><th class="n">tokens/s</th><th class="n">mJ/token</th><th class="n">vs INT8/FP8</th><th class="n">vs BF16</th></tr>
+        <tr><td>Llama 3 70B, ring TP</td><td class="n">8</td><td class="n"><b>27.45</b></td><td class="n"><b>844.50</b></td><td class="n c-phys"><b>−1.60%</b></td><td class="n c-phys"><b>−45.29%</b></td></tr>
+        <tr><td>Llama 3 8B, TP</td><td class="n">8</td><td class="n">96.36</td><td class="n">116.37</td><td class="n" style="color:var(--bad)">+0.40%</td><td class="n c-phys">−40.43%</td></tr>
+        <tr><td>DeepSeek-R1 1.5B, TP</td><td class="n">8</td><td class="n">170.90</td><td class="n">41.75</td><td class="n" style="color:var(--bad)">+2.45%</td><td class="n c-phys">−33.68%</td></tr>
+      </table>
+      <div class="grid g2" style="gap:10px">
+        <div class="card" style="padding:10px 14px">
+          <h3>Llama 3 70B · 8 chips · mJ/token</h3>
+          <svg viewBox="0 0 400 96" width="100%" role="img" aria-label="70B energy per token bars">
+            <g font-size="13">
+              <text x="0" y="18">c8+k2</text><rect x="62" y="6" width="109.4" height="16" rx="3" fill="var(--good)"/><text x="178" y="19" class="mono">844.50 · 27.45 tok/s</text>
+              <text x="0" y="50">INT8/FP8</text><rect x="62" y="38" width="111.2" height="16" rx="3" fill="var(--plan)"/><text x="180" y="51" class="mono">858.19 · 30.70 tok/s</text>
+              <text x="0" y="82">BF16</text><rect x="62" y="70" width="200" height="16" rx="3" fill="var(--bad)" opacity=".75"/><text x="268" y="83" class="mono">1543.62 · 29.20</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card" style="padding:10px 14px">
+          <h3>DeepSeek-V3 671B · 64 chips (where BF16 fits)</h3>
+          <svg viewBox="0 0 400 96" width="100%" role="img" aria-label="671B energy per token bars at 64 chips">
+            <g font-size="13">
+              <text x="0" y="18">c8+k2</text><rect x="62" y="6" width="140.5" height="16" rx="3" fill="var(--good)"/><text x="208" y="19" class="mono">6720.43 · 5.07 tok/s</text>
+              <text x="0" y="50">INT8/FP8</text><rect x="62" y="38" width="158.6" height="16" rx="3" fill="var(--plan)"/><text x="226" y="51" class="mono">7586.04 · 5.10</text>
+              <text x="0" y="82">BF16</text><rect x="62" y="70" width="200" height="16" rx="3" fill="var(--bad)" opacity=".75"/><text x="268" y="83" class="mono">9566.04 · 5.93</text>
+            </g>
+          </svg>
+          <div style="font-size:13.5px" class="muted">−11.41% vs INT8/FP8, −29.75% vs BF16, at 64 chips only</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <svg viewBox="0 0 520 230" width="100%" style="max-height:220px" role="img" aria-label="Modeled eight-chip ring">
+        <g transform="translate(0,-10)">
+          <circle cx="260" cy="125" r="92" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 6"/>
+          <g fill="var(--panel2)" stroke="var(--model)" stroke-width="2" stroke-dasharray="3 3">
+            <rect x="240" y="13" width="40" height="40" rx="6"/><rect x="305" y="40" width="40" height="40" rx="6"/><rect x="332" y="105" width="40" height="40" rx="6"/><rect x="305" y="170" width="40" height="40" rx="6"/>
+            <rect x="240" y="197" width="40" height="40" rx="6"/><rect x="175" y="170" width="40" height="40" rx="6"/><rect x="148" y="105" width="40" height="40" rx="6"/><rect x="175" y="40" width="40" height="40" rx="6"/>
+          </g>
+          <text x="260" y="122" text-anchor="middle" font-size="16" font-weight="700">modeled ring</text>
+          <text x="260" y="142" text-anchor="middle" font-size="13" class="m">8 chips · TP</text>
+        </g>
+      </svg>
+      <div class="card" style="padding:10px 14px;border-color:var(--bitexact)"><h3 style="color:var(--bitexact)">Software check, not the ring <span class="chip c-bitexact">BITEXACT</span></h3><div style="font-size:15px;line-height:1.38">Software Q10 sharding matched 18,432 DeepSeek-1.5B layer-14 outputs at each of TP 2, 4 and 8, with <b>0 differing bits</b>. Covers the proposed Q10 arithmetic, not the existing Q14 RTL. <b>No quality result for Q10 products.</b></div></div>
+      <ul>
+        <li><b>Throughput.</b> At 70B on 8 chips INT8 reaches 30.70 tokens/s and BF16 29.20, so this serial-drain model has us slower. The v2 pipelined drain (slide 6, k2 4.42× faster per tile) is not yet carried into the fabric model.</li>
+        <li><b>671B capacity, separate result.</b> At least <b>10</b> chips at 80 GB each (INT8 9, BF16 18), assuming expanded attention heads and no HBM workspace. At 16 chips, balanced EP gives 13.90 tokens/s vs 5.90 for TP.</li>
+        <li>Modeled links: UCIe 500 GB/s at 0.5 pJ/bit · NVLink4 450 / NVLink5 900 GB/s at 3 pJ/bit · NDR 50 GB/s. FP8 = INT8-layout proxy.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">This is a separate analytic model, and it still uses the serial-drain activity, not slide 6's pipelined schedule. In it, 70B on eight chips uses 45.29 percent less energy than BF16 and slightly less than the INT8 proxy. It's slower than both today, and carrying the pipelined drain into the fabric is the obvious next step. 671B fits in ten chips if heads are expanded and no workspace is reserved. And sharding is exact: 18,432 real outputs at each TP size, with zero differing bits.</aside>
+</section>
+
+<!-- 8 TINY TAPEOUT -->
+<section class="slide" data-title="First Fabricated Silicon">
+  <div class="top"><span>First Fabricated Silicon <span class="chip c-phys">SUBMITTED · IHP 27a</span><span class="chip c-pnr">OFFICIAL CI</span><span class="chip c-rtl">RTL</span></span><span class="num">08 / 13</span></div>
+  <h2>Submitted on Tiny Tapeout IHP 27a (<span style="color:var(--good)">50 MHz, 0 $mul</span>) + Green SKY130 CI</h2>
+  <p class="headline">Our exact multiplier-free <span class="mono">pe.sv</span> passed 100% green official shuttle CI on both IHP SG13CMOS5L (50 MHz, 10/10 KLayout DRC, 0.460 mW) and SKY130 (25 MHz, 19/19 precheck) and is <b>submitted on Tiny Tapeout IHP 27a</b>, with an RP2040 bring-up kit ready.</p>
+  <div class="grid g32 dense">
+    <table>
+      <tr><th>Check</th><th>IHP 27a (Submitted)</th><th>SKY 27a (CI Verified)</th></tr>
+      <tr><td>Top / Process</td><td class="mono">tt_um_kartar_r1_log8 · 130 nm (202×155 µm)</td><td class="mono">tt_um_r1_log8_reuse · sky130A (161×111.52 µm)</td></tr>
+      <tr><td>Clock / Worst setup &amp; hold</td><td class="mono"><b>50 MHz</b> (20 ns) · <b>+5.121 ns</b> (67.2 MHz) / +0.142 ns</td><td class="mono"><b>25 MHz</b> (40 ns) · +6.973 ns / +0.120 ns</td></tr>
+      <tr><td>Cells / Util / Multipliers</td><td class="mono">3,169 cells (77.83%) · <b>0 $mul</b></td><td class="mono">2,490 cells (16,493.3 µm²) · <b>0 $mul</b></td></tr>
+      <tr><td>Power / Precheck / GL sim</td><td class="mono"><b>0.460 mW</b> (~217 GOPS/W) · <b>10/10 DRC</b> · PASS</td><td class="mono">0.264 mW · <b>19/19 precheck</b> · PASS</td></tr>
+      <tr><td>Pin-level tiny LLM &amp; DeepSeek</td><td class="mono">All <b>64</b> logits (6, 4, 1, 2) · 2,084 clks, <b>0</b> bit diff</td><td class="mono">Same RTL · RP2040 bring-up script ready</td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="padding:10px 16px">
+        <h3><span class="mono">tt_um_kartar_r1_log8</span> · Log8-only · 202 × 155 µm (IHP 27a)</h3>
+        <svg viewBox="0 0 460 180" width="100%" style="max-height:140px" role="img" aria-label="Die outline with two Log8 lanes and four weight registers">
+          <rect x="10" y="10" width="440" height="160" rx="4" fill="none" stroke="var(--good)" stroke-width="2.5"/>
+          <g fill="var(--panel2)" stroke="var(--line)">
+            <rect x="34" y="28" width="180" height="56"/><rect x="34" y="96" width="180" height="56"/>
+            <rect x="240" y="28" width="44" height="124"/><rect x="292" y="28" width="44" height="124"/><rect x="344" y="28" width="44" height="124"/><rect x="396" y="28" width="44" height="124"/>
+          </g>
+          <g font-size="14"><text x="124" y="61" text-anchor="middle">Log8 lane 0</text><text x="124" y="129" text-anchor="middle">Log8 lane 1</text>
+            <text x="340" y="166" text-anchor="middle" class="m" font-size="12">4 resident weights</text></g>
+        </svg>
+      </div>
+      <div class="card" style="padding:10px 16px">
+        <h3>Pre-layout energy estimates · neither is a same-die measurement <span class="chip c-pnr">PNR</span></h3>
+        <table style="font-size:15px">
+          <tr><td>64-dot reuse vs Log8-only replay</td><td class="n">347.99367 vs 245.11549 pJ/dot</td></tr>
+          <tr><td>128-dot paired replay, Log8 vs INT8</td><td class="n">417.57 vs 408.67 pJ/dot (+2.18%)</td></tr>
+        </table>
+      </div>
+      <div class="goodbox" style="font-size:14.5px;padding:8px 12px"><b>Stepping stones:</b> IHP 27a <b>submitted</b> (retires "local PnR only") → <b>paired Log8/INT8 die</b> (same supply &amp; clock, bench pJ/dot) → <b>R2/R3 MPW</b>.</div>
+      <div class="warnbox" style="font-size:14.5px"><b>Remaining steps:</b> foundry fabrication, packaging, and RP2040 bench bring-up after shuttle return (host RMSNorm, RoPE, attention &amp; SwiGLU run in Python on this 1×1 tile).</div>
+    </div>
+  </div>
+  <aside class="notes">Our zero-multiplier PE passed 100% green official CI on both IHP SG13CMOS5L at 50 megahertz and SKY130 at 25 megahertz, and is submitted on Tiny Tapeout IHP 27a with an RP2040 bring-up kit ready. Next comes the paired Log8-versus-INT8 die for same-die bench power, then the R2 MPW.</aside>
+</section>
+
+<!-- 9 WHAT WE LEARNED -->
+<section class="slide" data-title="What We Learned">
+  <div class="top"><span>Judgment under reversal <span class="chip c-vcd">VCD</span><span class="chip c-cpu">CPU</span></span><span class="num">09 / 13</span></div>
+  <h2>What We Learned When Real Data Reversed the Result</h2>
+  <p class="headline">The Log8 v2 cutoff PE looked better on uniform data and worse on real DeepSeek data, so R2 keeps the direct v1 PE. We close every line with a recorded verdict, so capital follows evidence.</p>
+  <div class="grid dense" style="grid-template-columns:1fr 1.25fr">
+    <div class="card" style="padding:18px 20px">
+      <h3>The reversal · Log8 v2 cutoff / octave-bucket PE</h3>
+      <svg viewBox="0 0 560 210" width="100%" role="img" aria-label="Cutoff PE energy versus INT8: uniform data saving, real DeepSeek data loss">
+        <line x1="280" y1="10" x2="280" y2="150" stroke="var(--line)" stroke-width="2"/>
+        <text x="280" y="170" text-anchor="middle" font-size="13" class="m">INT8 = 0</text>
+        <g font-size="15">
+          <text x="0" y="48">uniform data</text><rect x="171" y="30" width="109" height="28" rx="3" fill="var(--good)"/><text x="165" y="76" text-anchor="end" class="mono" font-size="14">−3.143%</text>
+          <text x="0" y="118">real DeepSeek tile</text><rect x="280" y="100" width="57.4" height="28" rx="3" fill="var(--bad)"/><text x="345" y="120" class="mono" font-size="14">+1.653% (estimated)</text>
+        </g>
+        <text x="0" y="200" font-size="15" font-weight="700" style="fill:var(--accent)">→ R2 instantiates 256 direct v1 PEs that keep every Q14 term</text>
+      </svg>
+      <ul style="margin-top:8px">
+        <li>The target was 20–30% area and at least 25% energy against INT8. It saved 7.168% area.</li>
+        <li>Cutoff 80 raised projection loss on all three checkpoints.</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <table>
+        <tr><th>Line</th><th>Verdict</th><th>Evidence that decided it</th></tr>
+        <tr><td>Log8 v2 cutoff PE</td><td><span class="chip" style="color:var(--bad)">STOPPED</span></td><td>+1.653% vs INT8 on real data, higher loss on all three models</td></tr>
+        <tr><td>Graphics renderer</td><td><span class="chip" style="color:var(--bad)">STOPPED</span></td><td>An independent direct FP32 shader had lower p95 latency in every trajectory (380 frame pairs)</td></tr>
+        <tr><td>Translinear analog</td><td><span class="chip" style="color:var(--warn)">PAUSED</span></td><td>A direct one-cell-per-gate design lost to digital on all four comparisons</td></tr>
+        <tr><td>Phase 0 bug-finding study</td><td><span class="chip c-plan">INCONCLUSIVE</span></td><td>3 of 35 bug/fix pairs admitted where 10 were required. No recall claim</td></tr>
+        <tr><td>EML-4S &amp; Covering lift / R3-1 gate</td><td><span class="chip c-lean">CORRECTED</span></td><td>Errata E-001 to E-007 public (E-007: 600-probe audit trimmed covering lift 671 → 668/675 = 98.96%). Triangle rasterization (85.97% cracks) &amp; R3-1 strict 2.0× gate (1.487× real silicon) recorded honestly</td></tr>
+      </table>
+      <div class="goodbox"><b>Next: independent replication.</b> Every result so far was produced under my direction. This round funds a second operator who reproduces a pinned build from our runbooks, so results count as independently replicated.</div>
+    </div>
+  </div>
+  <aside class="notes">This is the slide on judgment. The cutoff PE saved area and looked fine on uniform data. On real DeepSeek data it cost energy and raised loss on every model, so R2 keeps the plain v1 PE. Every line we open ends with a verdict: stopped, paused, inconclusive or withdrawn. That's how we'll spend your money. The next step for credibility is replication: a second engineer rebuilding a pinned result from our runbooks.</aside>
+</section>
+
+<!-- 10 COMMERCIAL -->
+<section class="slide" data-title="Commercial Wedge">
+  <div class="top"><span>Commercial Wedge <span class="chip c-plan">PROPOSED / TARGET</span><span class="chip c-arb">ARB</span></span><span class="num">10 / 13</span></div>
+  <h2>Commercial Wedge: EML Certify, Distribution Built by Hand</h2>
+  <p class="headline">One buyer, one kernel pair, five business days, USD 4,000 proposed. A self-funding wedge that earns early revenue and warm introductions to the silicon design partners R2 needs.</p>
+  <svg viewBox="0 0 1456 110" width="100%" role="img" aria-label="30-day funnel targets ending at three deposited scopes">
+    <g font-size="16" text-anchor="middle">
+      <polygon points="0,8 270,8 292,55 270,102 0,102" fill="var(--panel2)" stroke="var(--line)"/><text x="140" y="48" font-weight="700">Contacts</text><text x="140" y="80" class="mono" font-size="24">30</text>
+      <polygon points="280,8 560,8 582,55 560,102 280,102 302,55" fill="var(--panel2)" stroke="var(--line)"/><text x="430" y="48" font-weight="700">Replies</text><text x="430" y="80" class="mono" font-size="24">12</text>
+      <polygon points="570,8 850,8 872,55 850,102 570,102 592,55" fill="var(--panel2)" stroke="var(--line)"/><text x="720" y="48" font-weight="700">Teardowns</text><text x="720" y="80" class="mono" font-size="24">10</text>
+      <polygon points="860,8 1140,8 1162,55 1140,102 860,102 882,55" fill="var(--panel2)" stroke="var(--line)"/><text x="1010" y="48" font-weight="700">Discovery calls</text><text x="1010" y="80" class="mono" font-size="24">6</text>
+      <polygon points="1150,8 1456,8 1456,102 1150,102 1172,55" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/><text x="1310" y="48" font-weight="700">Deposited scopes</text><text x="1310" y="80" class="mono" font-size="24">3</text>
+    </g>
+  </svg>
+  <p class="muted" style="font-size:15px;margin:4px 0 12px">30-day <b>targets</b>, not results. If achieved: USD 12,000 contracted and USD 6,000 in kickoff cash. <b style="color:var(--accent)">Status: pre-revenue, first audits launching now.</b> Kill signal: fewer than 2 discovery calls from 20 teardown-first contacts by day 21.</p>
+  <div class="grid dense" style="grid-template-columns:1.45fr 1fr">
+    <table>
+      <tr><th colspan="2">EML Certify</th></tr>
+      <tr><td><b>Buyer</b></td><td>The release owner for one kernel change (activation, softmax, normalization or quantized GEMM)</td></tr>
+      <tr><td><b>Scope</b></td><td>One kernel pair, five business days. GO / NO-GO with a reproducible counterexample / UNRESOLVED, plus a CI gate</td></tr>
+      <tr><td><b>Price</b></td><td>USD 4,000, 50% at kickoff and 50% at acceptance · <b>proposed</b>, to be validated by the first deposits</td></tr>
+      <tr><td><b>Why pre-revenue</b></td><td>We built the physical FPGA run and the formal proofs first, because they make a precision audit credible. Next: hand-built audits → CI gates → silicon design partners</td></tr>
+      <tr><td><b>Evidence</b></td><td>Arb GELU bound [0.00047323, 0.00048027] on [−6, 6] <span class="chip c-arb">ARB</span> · hard sigmoid NO-GO at −1.95703125 · saved pilot timings are CPU-only</td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card"><h3>Parallel goal 1 · tracked separately</h3><div style="font-size:15.5px">One CI-gate request from a delivered audit.</div></div>
+      <div class="card"><h3>Parallel goal 2 · tracked separately</h3><div style="font-size:15.5px">One silicon-architect NDA conversation. It counts only if the architect supplies a <b>workload</b>, a <b>power envelope</b> and a <b>decision date</b>.</div></div>
+      <div class="card"><h3>The hook and the source</h3><div style="font-size:15.5px">A free 15-minute teardown of one public kernel, sent privately to its maintainers first. Prospects come from public kernel changes in vLLM, SGLang, TensorRT-LLM, FlashInfer, PyTorch Inductor, Triton and llama.cpp.</div></div>
+    </div>
+  </div>
+  <aside class="notes">One product, one buyer. A kernel release owner gets a five-day audit of one change, proposed at USD 4,000. We're pre-revenue because we shipped the board run and the proofs first, and that's what makes the audit credible. I source prospects from public kernel changes and open with a private teardown. The 30-day target is three deposited scopes, USD 12,000 contracted. Every audit puts us in front of a team with a live precision decision, and some of those teams build silicon.</aside>
+</section>
+
+<!-- 11 MARKET -->
+<section class="slide" data-title="Market & Exits">
+  <div class="top"><span>Market Potential &amp; Strategic Exits <span class="chip c-model">MODEL</span><span class="chip c-plan">UNKNOWN / ASSUMPTION</span></span><span class="num">11 / 13</span></div>
+  <h2>Market Potential &amp; Strategic Exits</h2>
+  <p class="headline">The silicon case rests on bytes and joules per token: 1.93× fewer bytes than BF16, and today the combined mode beats INT8 at batch 1. We size the market by the programs we can reach, not by industry joules.</p>
+  <div class="grid dense" style="grid-template-columns:0.95fr 1.25fr 0.8fr">
+    <div class="card"><h3>What the structure shows · B=4, T=2,048, HBM2 <span class="chip c-model">MODEL</span></h3>
+      <ul>
+        <li><b>Bytes/token:</b> 432,285,696 (center8+k2) vs 832,370,688 (BF16). Half the <i>weight</i> bytes is not half the total traffic.</li>
+        <li><b>mJ/token:</b> 18.0703 vs 33.1306 (BF16-input Q14) and 17.9175 (INT8).</li>
+        <li>7B/8B held-out quality verified (Gate T1-2 PASS + fresh-48); 70B scale &amp; MPW silicon are the next gates (slide 12).</li>
+      </ul></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card" style="text-align:center;padding:16px"><div class="mono" style="font-size:20px;line-height:1.5"><b>Revenue</b> = reachable programs × expected wins × integration fee<br>+ shipped licensed units × royalty</div></div>
+      <table>
+        <tr><th>Input</th><th>Value</th><th>Status</th></tr>
+        <tr><td>Reachable inference-silicon and FPGA programs</td><td class="muted">Unknown</td><td>Measured through design-partner conversations</td></tr>
+        <tr><td>Expected win rate</td><td class="muted">Unknown</td><td>Needs held-out equal-quality data first</td></tr>
+        <tr><td>Integration fee per win</td><td class="muted">Unknown</td><td>No priced evaluation kit exists</td></tr>
+        <tr><td>Licensed units × royalty</td><td class="muted">Unknown</td><td>Needs MPW data and a licence term</td></tr>
+      </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card"><h3>Year 1 · assumption</h3><div class="big" style="font-size:34px">USD 40,000</div><div style="font-size:15px">assumed audit billings: 10 × USD 4,000 proposed. No CI licences or silicon fees assumed in Year 1.</div></div>
+      <div class="card"><h3>Exit logic</h3><div style="font-size:15.5px">A strategic buyer pays for lower energy per token at equal quality, or for verified numerical correctness in its release flow.</div></div>
+    </div>
+  </div>
+  <aside class="notes">We won't size this from industry joules. The structure is almost half the bytes of BF16 and, at batch 4, 45.46 percent fewer modeled joules, close to INT8. So our market model is the programs we can reach, times wins, times an integration fee, plus licensed units times a royalty. Each input gets measured through design-partner conversations. Year one is audit billings: ten audits would bring in USD 40,000. That is an assumption.</aside>
+</section>
+
+<!-- 12 ROADMAP + ASK -->
+<section class="slide" data-title="Roadmap & Path to Real Silicon">
+  <div class="top"><span>Execution Roadmap · Path to Real Silicon <span class="chip c-plan">PLAN</span></span><span class="num">12 / 13</span></div>
+  <h2>Execution Roadmap &amp; Path to Real Silicon</h2>
+  <p class="headline">This round funds the path to real silicon. EML Certify runs alongside as our self-funding commercial wedge. Each stage has an exit test, and we stop any use case that fails it.</p>
+  <div class="muted" style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:var(--accent)">Funded by this ask · the path to real silicon</div>
+  <div class="lane" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card" style="border-color:var(--good)"><h3>1 · Fabricated CMOS (Submitted)</h3><p>IHP 27a <b>50 MHz submitted</b> (10/10 DRC) + RP2040 bring-up; next: <b>paired Log8/INT8 die</b> for bench pJ/dot.</p><div class="gate"><b>Gate:</b> returned IHP 27a bring-up (0 bit errors); same-die Log8 vs INT8 bench pJ/dot.</div></div>
+    <div class="card" style="border-color:var(--good)"><h3>2 · 70B Scale (7B/8B Passed)</h3><p>Extend Gate T1-2 PASS 1-byte <b>Log8-LoRA</b> (fresh-48 &amp; GSM8K verified) to 70B &amp; full-block RTL.</p><div class="gate"><b>Gate:</b> pre-registered 70B under partner NLL &amp; reasoning budget.</div></div>
+    <div class="card" style="border-color:var(--good)"><h3>3 · F2 Board J/token &amp; B=4</h3><p>Physical <b>B=2</b> verified (3/3 PASS, <b>83.9 ms/dec</b>, 1.46×, 9 W); next: sustained board J/token &amp; B=4.</p><div class="gate"><b>Gate:</b> sustained board J/token measurement, B=4 build, vendor reset review.</div></div>
+    <div class="card" style="border-color:var(--accent)"><h3>4 · R2/R3 MPW Test Chip</h3><p>R2 64×4 (159.19 MHz P&amp;R closed) + R3 Complex PE (370.76 MHz) with commercial LP foundry SRAM.</p><div class="gate"><b>Gate:</b> measured block energy/dot with sleep-gated LP SRAM.</div></div>
+  </div>
+  <table style="font-size:14px;margin:10px 0 8px">
+    <tr><th>Completed (22–24 Dec)</th><th>0–6 months</th><th>6–12 months</th><th>12–24 months</th><th>24–36 months</th></tr>
+    <tr><td>F2 B=1 &amp; B=2 (3/3 PHYS) · IHP 27a submitted · 7B/8B PASS · R2 159.19 MHz &amp; R3 370.76 MHz P&amp;R</td><td>Sustained F2 J/tok · IHP 27a bring-up · Paired die submit · 70B validation</td><td>Same-die Log8 vs INT8 bench · F2 B=4 · R2+R3 MPW prep w/ LP SRAM</td><td>MPW test chip: R2 64×4, LP foundry SRAM &amp; R3 complex mode</td><td>IP licence or fabless product, decided by MPW data</td></tr>
+  </table>
+  <div class="card" style="padding:8px 14px;margin-bottom:10px;font-size:14.5px;line-height:1.35;border-style:dashed"><b class="muted">Parallel · self-funding · not what this ask funds.</b> EML Certify: 3 deposited scopes → 10 audits → CI gates. Gate: a paid repeat or CI renewal from at least 2 buyers. It earns early revenue and brings warm design-partner introductions for tracks 2 and 4.</div>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:18px">
+    <table style="font-size:14.5px">
+      <tr><th>The ask</th><th>Status</th></tr>
+      <tr><td>Amount, runway, hires &amp; quotes</td><td>Costed against vendor quotes in VENDOR_QUOTES_AND_ASK_BUDGET.md (IHP 27a submitted; adds replication engineer)</td></tr>
+      <tr><td>Stop triggers</td><td>Fixed stops: same-die Log8/INT8 energy parity; 70B partner budget; Certify day-21 kill signal</td></tr>
+    </table>
+    <div class="card" style="border:2px solid var(--accent);display:flex;flex-direction:column;justify-content:center;padding:12px 18px">
+      <h3 style="color:var(--accent)">Decision we ask for</h3>
+      <div style="font-size:22px;line-height:1.3;font-weight:700">Fund the path to real silicon, released tranche by tranche as each gate passes.</div>
+    </div>
+  </div>
+  <aside class="notes">Here's what your money does. It funds the path to real silicon: first fabricated CMOS on a Tiny Tapeout shuttle, then a paired Log8-versus-INT8 die with real bench measurements. In parallel, held-out 7B-plus validation and Log8-aware fine-tuning to retire the quality risk, and board joules per token plus batching on F2. Then an R2 MPW test chip with real SRAM. Certify runs alongside as a self-funding wedge. We release each tranche only when its gate passes, and I'll bring the costed amount and runway to the next meeting.</aside>
+</section>
+
+<!-- 13 APPENDIX -->
+<section class="slide appendix" data-title="Appendix · Verified Metrics &amp; Source Ledger">
+  <div class="top"><span><span class="chip" style="color:var(--accent)">APPENDIX</span> Verified metrics &amp; source ledger</span><span class="num">13 / 13</span></div>
+  <h2 style="font-size:30px;margin-top:4px">Appendix · Verified Metrics &amp; Source Ledger</h2>
+  <p class="headline" style="font-size:18px;margin-bottom:10px">Every number, its conditions, its grade and the report it comes from.</p>
+  <div class="grid" style="grid-template-columns:1.42fr 1fr;gap:20px">
+    <table class="nums" style="font-size:13.5px">
+      <tr><th>Area</th><th>Number and conditions</th><th>Grade</th><th>Report</th></tr>
+      <tr><td>F2 board</td><td class="mono">3/3 · 0x2f · 692 151649 · 96,672,352 beats</td><td>PHYS</td><td><a href="../research/R1_DIRECT32_LOG8_V2.md">R1_DIRECT32_LOG8_V2</a></td></tr>
+      <tr><td>F2 latency</td><td class="mono">244.411 vs 52.277 ms BF16 RTX 4090, B=1, excl. staging: 4.68× the time</td><td>PHYS</td><td><a href="../research/R1_CLOUD.md">R1_CLOUD</a></td></tr>
+      <tr><td>F2 resources</td><td class="mono">0 DSPs · 236,992 LUTs (18.18%) · 10 W avg / 12 W max Vccint</td><td>ROUTED, PHYS</td><td><a href="../research/R1_DIRECT32_LOG8_V2.md">R1_DIRECT32_LOG8_V2</a></td></tr>
+      <tr><td>F2 signoff</td><td class="mono">WNS +0.042 / WHS +0.010 ns · core +0.848 ns · r1_scope CDC 0, clock 0/0/0 · Global FAIL: shell only (26 CDC, 35 + 883 clock)</td><td>ROUTED</td><td><a href="../research/R1_F2_MORNING_RUNBOOK.md">R1_F2_MORNING_RUNBOOK</a></td></tr>
+      <tr><td>Lean</td><td class="mono">167 modules · 5,262 decl. · 4,793 thm · 0 violations · 13/13 (335 → 197)</td><td>LEAN</td><td><a href="../paper/ZERO_MULTIPLIER_LOG8_TRANSFORMERS.md">paper §2.3</a></td></tr>
+      <tr><td>Projections</td><td class="mono">Log8−INT8, DeepSeek / SmolLM2 / Pythia: −0.05370 / −0.04875 / −0.02374</td><td>CPU</td><td><a href="../research/R1_Q14_MULTI_MODEL.md">R1_Q14_MULTI_MODEL</a></td></tr>
+      <tr><td>Q20 full block</td><td class="mono">c8+k2−BF16, same order: +0.019492 / +0.076487 / +0.030920 nats/token</td><td>CPU</td><td><a href="../research/R1_FULL_BLOCK_LOG8_64DOC.md">R1_FULL_BLOCK_LOG8_64DOC</a></td></tr>
+      <tr><td>Correct tokens</td><td class="mono">of 8,192, BF16 / Log8 / INT8 · DeepSeek 2,556 / 2,556–2,561 / 2,443 · Pythia 3,216 / 3,227 / 3,068 · SmolLM2 3,607 / 3,562 / 3,486</td><td>CPU</td><td><a href="../research/R1_FULL_BLOCK_LOG8_64DOC.md">R1_FULL_BLOCK_LOG8_64DOC</a></td></tr>
+      <tr><td>Pilot</td><td class="mono">full one-byte +0.46265 vs BF16 · 7.05× / 12.2× closer than INT8</td><td>CPU</td><td><a href="../research/R1_FULL_BLOCK_LOG8.md">R1_FULL_BLOCK_LOG8</a></td></tr>
+      <tr><td>R2 v2 energy</td><td class="mono">B=4: 18.0703 mJ, −45.46% vs BF16-in, +0.85% vs INT8 · B=1: −1.80% vs INT8, −47.50% vs BF16-in</td><td>VCD → MODEL</td><td><a href="../research/R2_SILICON_ARCHITECTURE.md">R2_SILICON_ARCHITECTURE</a></td></tr>
+      <tr><td>R2 ratios</td><td class="mono">c8+k2 vs BF16 1.83× (B=4) / 1.90× (B=1) · bytes 1.93× · center8 1.91× BF16, 1.03× INT8 · cluster 1.20× area, 1.21× power vs INT8</td><td>VCD → MODEL</td><td><a href="../research/R2_SILICON_ARCHITECTURE.md">R2_SILICON_ARCHITECTURE</a></td></tr>
+      <tr><td>R2 drain, k2 only</td><td class="mono">2.411222 → 0.325366 mJ (−86.51%) · 1.763 → 7.794 tok/s · c8+k2 7.790</td><td>VCD → MODEL</td><td><a href="../research/R2_SILICON_ARCHITECTURE.md">R2_SILICON_ARCHITECTURE</a></td></tr>
+      <tr><td>R2 quality</td><td class="mono">+0.005357 (software mirror, 4 openings) · 28,672 QK passes</td><td>CPU mirror, RTL</td><td><a href="../research/R2_SILICON_ARCHITECTURE.md">R2_SILICON_ARCHITECTURE</a></td></tr>
+      <tr><td>Fabric</td><td class="mono">serial-drain model · 70B 27.45 tok/s · 844.50 mJ · −45.29% BF16 / −1.60% FP8 proxy (= INT8 layout)</td><td>MODEL</td><td><a href="../research/R2_MULTI_CHIP_FABRIC.md">R2_MULTI_CHIP_FABRIC</a></td></tr>
+      <tr><td>Sharding</td><td class="mono">18,432 outputs at each TP 2/4/8 · 0 differing bits · Q10 software</td><td>BITEXACT</td><td><a href="../research/R2_MULTI_CHIP_FABRIC.md">R2_MULTI_CHIP_FABRIC</a></td></tr>
+      <tr><td>F2 B=2 physical</td><td class="mono">3/3 PASS (agfi-047528b7765ee181a): 335.676 ms (4 dec = 83.9 ms/dec, 1.46×, 3.21× vs 4090), 9 W avg</td><td>PHYS, ROUTED</td><td><a href="../research/R1_DIRECT32_LOG8_V2_B2.md">R1_DIRECT32_LOG8_V2_B2</a></td></tr>
+      <tr><td>7B/8B fresh-48</td><td class="mono">Gate T1-2 PASS (+0.003061) · fresh-48 Qwen +0.003265, Llama +0.004738 (2.84× &lt; FP8) · GSM8K 34/50</td><td>HELDOUT</td><td><a href="../research/LOG8_7B_BASELINES_AND_FRESH_EVAL.md">LOG8_7B_BASELINES</a></td></tr>
+      <tr><td>R2/R3 45 nm P&amp;R</td><td class="mono">R2+SRAM 159.19 MHz (0 DRC, 19.078 mJ LP) · R3 PE 370.76 MHz (1.487× area, 1.404× E)</td><td>PNR</td><td><a href="../research/R2_SRAM_PHYSICAL_PNR.md">R2_SRAM_PNR</a></td></tr>
+      <tr><td>IHP 27a + SKY130</td><td class="mono">IHP 27a submitted 50 MHz (+5.121 ns, 0.460 mW, 10/10 DRC) · SKY130 19/19 CI</td><td>CI, RTL</td><td><a href="../research/TT_IHP27A_SUBMISSION.md">TT_IHP27A_SUBMISSION</a></td></tr>
+      <tr><td>Commercial</td><td class="mono">USD 4,000 proposed · pre-revenue · first audits launching</td><td>PROPOSED</td><td><a href="../../EML-based%20Products/eml-certify/OUTREACH_AND_SOW.md">OUTREACH_AND_SOW</a></td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <table class="matrix" style="font-size:13px">
+        <tr><th>Claim</th><th class="dot c-phys">PHYS</th><th class="dot c-routed">ROUTED</th><th class="dot c-lean">LEAN</th><th class="dot c-cpu">CPU</th><th class="dot c-rtl">RTL</th><th class="dot c-vcd">VCD</th><th class="dot c-model">MODEL</th><th class="dot c-bitexact">BITEXACT</th><th class="dot c-pnr">PNR</th></tr>
+        <tr><td>F2 tokens, beats, latency, Vccint</td><td class="dot c-phys">●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>F2 timing, LUTs, DSPs, signoff</td><td></td><td class="dot c-routed">●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>EML library, bilinear kernels</td><td></td><td></td><td class="dot c-lean">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Log8 PE, layer and logit hashes</td><td></td><td></td><td></td><td></td><td class="dot c-rtl">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Projection, full-block NLL, counts</td><td></td><td></td><td></td><td class="dot c-cpu">●</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>R2 cluster area, mW</td><td></td><td></td><td></td><td></td><td></td><td class="dot c-vcd">●</td><td></td><td></td><td></td></tr>
+        <tr><td>R2 mJ/token, tokens/s</td><td></td><td></td><td></td><td></td><td></td><td class="dot c-vcd">●</td><td class="dot c-model">●</td><td></td><td></td></tr>
+        <tr><td>70B / 671B energy, capacity</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dot c-model">●</td><td></td><td></td></tr>
+        <tr><td>Q10 sharding</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dot c-bitexact">●</td><td></td></tr>
+        <tr><td>SKY130 layout, DRC, LVS, slack</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dot c-pnr">●</td></tr>
+        <tr><td>TT pin-level LLM and slice</td><td></td><td></td><td></td><td></td><td class="dot c-rtl">●</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <div class="card" style="padding:8px 12px;font-size:13.5px;line-height:1.35"><b>Other products, not part of this raise.</b> <i>Safety Foundry</i>: proof-carrying C99 headers, 18 Lean theorems in its demo kernels, fail-closed <span class="mono">SF_STRICT_BOX</span>. <i>Integrators</i>: one measured 1.47× wall-clock win at one tolerance.</div>
+      <div class="badbox" style="font-size:13.5px"><b>Never claimed:</b> returned fabricated chip (IHP 27a submitted, awaiting fab) · board energy per token · 70B+ model tested · measured multi-chip system · revenue · bug-detection recall · novelty of key centering (literature check pending).</div>
+    </div>
+  </div>
+  <aside class="notes">If you want to check any number, the report is in the right-hand column. The grade is next to it, and so is the condition: batch size, model order, Q20, the INT8 proxy for FP8, and k2 alone for the drain. And here is what we've never claimed: no fabricated chip yet, no board energy per token yet, nothing above 1.5 billion parameters yet. Those are exactly the gates this round funds.</aside>
+</section>
+
+</div>
+
+<div id="notes" aria-live="polite"></div>
+<div id="hud">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="count">1 / 13</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="btn-notes" title="Speaker notes (N)">Notes</button>
+  <button id="btn-theme" title="Light / dark (T)">Theme</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var count = document.getElementById('count');
+  var notes = document.getElementById('notes');
+  var i = 0;
+  function fit(){
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(el, k){ el.classList.toggle('active', k === i); });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    var a = slides[i].querySelector('.notes');
+    notes.innerHTML = '<b>Speaker notes · ' + slides[i].dataset.title + '</b><br>' + (a ? a.innerHTML : '');
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' ) { e.preventDefault(); show(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(slides.length - 1);
+    else if (k === 'n' || k === 'N') notes.classList.toggle('show');
+    else if (k === 't' || k === 'T') document.body.classList.toggle('light');
+  });
+  document.getElementById('prev').onclick = function(){ show(i - 1); };
+  document.getElementById('next').onclick = function(){ show(i + 1); };
+  document.getElementById('btn-notes').onclick = function(){ notes.classList.toggle('show'); };
+  document.getElementById('btn-theme').onclick = function(){ document.body.classList.toggle('light'); };
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function(){ var n = parseInt(location.hash.slice(1), 10); if (n) show(n - 1); });
+  fit();
+  var h = parseInt(location.hash.slice(1), 10);
+  show(h ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>

@@ -32,6 +32,9 @@ the JSON directly.
 
 Lean status is never taken from the record's stored ``lean_status``:
 ``lean_fields`` derives it from the exact-tree binding (``lean_binding``).
+Stored theorem names, guard descriptions (``lean_domain``) and display
+fields (``display_fields``) are never trusted either: exporters regenerate
+them from the binding and the hex trees.
 A record says ``proved`` only if a kernel-checked theorem states exactly its
 trees, and then carries that theorem's hypotheses (``lean_hypotheses``,
 verbatim) and their per-variable region (``lean_region``) -- what the proof
@@ -130,7 +133,21 @@ def lean_fields(rec: dict) -> dict:
             region["one sign"] = [VAR_NAMES[v] for v in g]
         out.update(lean_theorem=law.theorem, lean_file=law.file,
                    lean_hypotheses=list(law.hyps), lean_region=region)
+    # the guard description, from the bound theorem (never the stored one)
+    out["lean_domain"] = (None if law is None else
+                          " ∧ ".join(law.hyps) if law.hyps else "all complex (where both sides are defined)")
     return out
+
+
+def display_fields(rec: dict) -> dict:
+    """``lhs`` / ``rhs`` (pretty), tokens and sizes, regenerated from the
+    record's hex trees: stored display fields are never trusted."""
+    from eml.canonical import deserialize
+    from eml.laws import _token
+    from eml.tree import internal_count, pretty
+    lt, rt = deserialize(bytes.fromhex(rec["lhs_hex"])), deserialize(bytes.fromhex(rec["rhs_hex"]))
+    return {"lhs": pretty(lt), "rhs": pretty(rt), "lhs_token": _token(lt), "rhs_token": _token(rt),
+            "size": internal_count(lt), "rhs_size": internal_count(rt)}
 
 
 def is_live(rec: dict) -> bool:

@@ -1268,7 +1268,10 @@ class CorpusLeanStatusTests(unittest.TestCase):
         self.assertIsNone(row["lean_hypotheses"])
 
     def test_proved_row_states_its_hypotheses(self):
-        row = self._rows([_xi_record("lawi_1")])["lawi_1"]
+        rec = dict(_xi_record("lawi_1"), size=0, lean_domain="all complex")
+        row = self._rows([rec])["lawi_1"]
+        self.assertEqual(row["size"], bytes.fromhex(rec["lhs_hex"]).count(255))
+        self.assertEqual(row["lean_domain"], "(env 0).im = 0")
         self.assertEqual(row["lean_status"], "proved")
         self.assertEqual(row["lean_hypotheses"], ["(env 0).im = 0"])
         self.assertEqual(row["lean_region"], {"x": ["real"]})
@@ -1399,18 +1402,21 @@ class StrictTreeParserTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("EML_LEAN_TESTS"), "set EML_LEAN_TESTS=1 (needs lake)")
 class LeanDeclarationCrossCheckTests(unittest.TestCase):
-    """B2: every indexed theorem exists in the compiled environment, and
-    Lean's own statement has the parser's trees and guard count."""
+    """B2 (round 9) / B1, B3 (round 10): Lean's own listing of every compiled
+    law theorem -- trees, hl/hr, canonical guards, transitive axioms --
+    agrees with the parser and with the committed manifest."""
 
     def test_index_matches_compiled_statements(self):
         from eml import lean_laws
         report = lean_laws.cross_check()
-        self.assertEqual(report["missing"], [], report["missing"][:5])
         self.assertEqual(report["mismatched"], [], report["mismatched"][:5])
+        self.assertEqual(report["unparsed"], [], report["unparsed"][:5])
         # every theorem line of the committed law files parses, and Lean
         # compiles exactly those (858 direct, 1,439 exp-lifted)
         self.assertEqual(report["checked"], 2297)
         self.assertEqual(report["compiled"], report["checked"])
+        self.assertEqual(report["summary"]["not_allowed"], [])
+        self.assertTrue(report["manifest_current"], "laws/lean_manifest.json is stale")
 
 
 class LiftedStatusTests(unittest.TestCase):
@@ -1454,6 +1460,131 @@ class LiftedStatusTests(unittest.TestCase):
         rr = symmetry.RuleRec(x, ONE, ("pos_real",), "fake", False, "real-line", rec)
         row = symmetry.lean_row(rr)
         self.assertEqual((row["lean_status"], row["lean_exp_status"]), ("unbound", "unbound"))
+
+
+# ---------------------------------------------------------------- round 10
+
+def _lean_txt(t):
+    from eml.lean_verify import lean_tree
+    return f"({lean_tree(t)})"
+
+
+class ManifestGatingTests(unittest.TestCase):
+    """B1 / B3: a parsed theorem binds only if Lean's manifest entry agrees on
+    file, kind, trees, every canonical guard and hl/hr, and its transitive
+    axioms are allowed."""
+
+    def _lawi_1(self):
+        from eml import lean_laws
+        law = next(l for l in lean_laws._all() if l.theorem == "EML.Laws.lawi_1")
+        return law, lean_laws.manifest()["EML.Laws.lawi_1"]
+
+    def test_committed_index_agrees_with_the_manifest(self):
+        from eml import lean_laws
+        m = lean_laws.manifest()
+        self.assertEqual(len(m), 2297)
+        self.assertEqual(len(lean_laws._all()), len(m))
+        for law in lean_laws._all():
+            self.assertIsNone(lean_laws.disagreement(law, m.get(law.theorem)), law.theorem)
+
+    def test_edited_source_guard_disagrees(self):
+        from eml import lean_laws
+        law, entry = self._lawi_1()
+        src = (lean_laws.ROOT / "LawsI" / Path(law.file).name).read_text()
+        start = src.index("\ntheorem lawi_1 ")
+        chunk = src[start:src.index("\ntheorem ", start + 1)]
+        edited = chunk.replace("(g0 : (env 0).im = 0)", "(g0 : 0 < (env 0).re)")
+        self.assertNotEqual(chunk, edited)
+        forged = lean_laws.parse_source(edited, law.file)[0]
+        self.assertEqual(dict(forged.regions), {0: frozenset({"rhalf"})})
+        self.assertIn("guards", lean_laws.disagreement(forged, entry))
+        self.assertIsNone(lean_laws.disagreement(law, entry))
+
+    def test_transitive_sorry_disagrees(self):
+        from eml import lean_laws
+        law, entry = self._lawi_1()
+        tainted = dict(entry, axioms=tuple(entry["axioms"]) + ("sorryAx",))
+        self.assertIn("sorryAx", lean_laws.disagreement(law, tainted))
+        self.assertIn("not in the compiled", lean_laws.disagreement(law, None))
+
+    def test_manifest_records_allowed_axioms_only(self):
+        from eml import lean_laws
+        bad = [n for n, e in lean_laws.manifest().items()
+               if not set(e["axioms"]) <= lean_laws.ALLOWED_AXIOMS]
+        self.assertEqual(bad, [])
+
+
+class UncheckableGuardTests(unittest.TestCase):
+    """B2: guards no substitution can be checked against, or that cannot
+    hold, bind nothing; the sound guard needs a binding for every guard."""
+
+    F = staticmethod(DerivabilityTierTests.F)
+
+    def test_guard_on_an_absent_variable_binds_nothing(self):
+        from eml import lean_laws
+        a, b = _lean_txt(self.F(y)), _lean_txt(self.F(ONE))
+        self.assertEqual(lean_laws.parse_source(_thm(a, b, ["(env 2).im = 0", "(env 2).im ≠ 0"]),
+                                                "f"), [])
+        self.assertEqual(lean_laws.parse_source(_thm(a, b, ["(env 2).im = 0"]), "f"), [])
+
+    def test_contradictory_guards_bind_nothing(self):
+        from eml import lean_laws
+        self.assertEqual(lean_laws.parse_source(
+            _thm(EXPX, EXPX, ["(env 0).im = 0", "(env 0).im ≠ 0"]), "f"), [])
+        self.assertEqual(lean_laws.parse_source(
+            _thm(EXPX, EXPX, ["0 < (env 0).re", "(env 0).re < 0"]), "f"), [])
+        two = "((Tree.eml (Tree.var 0) (Tree.var 1)))"
+        joint = "((0 < (env 0).re ∧ 0 < (env 1).re) ∨ ((env 0).re < 0 ∧ (env 1).re < 0))"
+        self.assertEqual(lean_laws.parse_source(_thm(two, two, [
+            "(env 0).im = 0", "(env 1).im = 0", "0 < (env 0).re", "(env 1).re < 0", joint]), "f"), [])
+        self.assertEqual(len(lean_laws.parse_source(_thm(EXPX, EXPX, ["(env 0).im = 0"]), "f")), 1)
+
+    def test_overlapping_joint_guards_require_a_common_sign(self):
+        from eml import lean_laws
+        tree = _lean_txt(EML(x, EML(y, z)))
+        guards = [f"(env {i}).im = 0" for i in range(3)] + [
+            "((0 < (env 0).re ∧ 0 < (env 1).re) ∨ ((env 0).re < 0 ∧ (env 1).re < 0))",
+            "((0 < (env 1).re ∧ 0 < (env 2).re) ∨ ((env 1).re < 0 ∧ (env 2).re < 0))",
+            "0 < (env 0).re"]
+        law, = lean_laws.parse_source(_thm(tree, tree, guards), "f")
+        self.assertEqual(law.joint, ((0, 1, 2),))
+        guards.append("(env 2).re < 0")
+        self.assertEqual(lean_laws.parse_source(_thm(tree, tree, guards), "f"), [])
+
+    def test_sound_guard_needs_a_binding_for_every_guard(self):
+        eg = ruler.EGraph(*ruler.context_points(Points.default(), ("pos_real",)),
+                          context=("pos_real",))
+        c = eg.add_tree(x)
+        self.assertTrue(eg.proves_lean({1: c}, {0: frozenset({"real"})}))
+        self.assertFalse(eg.proves_lean({1: c}, {0: frozenset({"real"}), 2: frozenset({"real"})}))
+
+
+class StoredDisplayFieldTests(unittest.TestCase):
+    """B4 / NB: exporters rebuild display fields, the guard description and
+    theorem names from the hex trees and the binding."""
+
+    def test_rejudge_overwrites_stale_display_fields(self):
+        from eml import rulebook
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from experiments import exp8_rejudge_rulebook as rj
+        rec = dict(_xi_record("lawi_1"), lhs="x", rhs="1", lean_domain="all complex",
+                   size=0, lean_theorem="EML.Laws.law_0")
+        out = rj.rejudge(rec)
+        disp = rulebook.display_fields(rec)
+        self.assertEqual((out["lhs"], out["rhs"], out["size"]), (disp["lhs"], disp["rhs"], disp["size"]))
+        self.assertNotEqual(out["lhs"], "x")
+        self.assertEqual(out["lean_domain"], "(env 0).im = 0")
+        self.assertEqual(out["lean_theorem"], "EML.Laws.lawi_1")
+
+    def test_stored_theorem_names_are_ignored(self):
+        import json
+        from eml import lean_laws, rulebook
+        rows = json.loads((Path(__file__).resolve().parent.parent / "laws" / "rules.json").read_text())
+        names = {law.theorem for law in lean_laws.index().values()}
+        for r in rows:
+            f = rulebook.lean_fields(r)
+            if f["lean_status"] == "proved":
+                self.assertIn(f["lean_theorem"], names)
 
 
 if __name__ == "__main__":

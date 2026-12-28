@@ -1,0 +1,143 @@
+{
+ "audit_round": 2,
+ "auditor": "Gemini (Cross-Family Adversarial Auditor)",
+ "track": "Track 2 (eml-certify vLLM Audit)",
+ "upstream": {
+  "repo": "https://github.com/vllm-project/vllm",
+  "sha": "f07d2493da770a787c8caae8b927cd43bc2d03b6",
+  "checkout_verified": "/tmp/vllm_audit",
+  "vendored_files_verified": 31,
+  "vendored_blob_mismatches": 0
+ },
+ "overall_verdict": "PASS_WITH_SURGICAL_CORRECTIONS",
+ "classification_counts": {
+  "CONFIRMED_PR_WORTHY": 5,
+  "CONFIRMED_REAL_LOW_SEVERITY": 2,
+  "DOWNGRADED_NOT_A_BUG": 1,
+  "FALSIFIED_TRANSCRIPTION_BUG": 0
+ },
+ "repros_executed": {
+  "total": 8,
+  "passed": 8
+ },
+ "pytest_environment_note": ".venv/bin/python does not have pytest installed; executed offline with uv cache (`uv run --offline --python .venv/bin/python --with pytest pytest -q tests/test_eml_certify_vllm.py`).",
+ "baselines_audit": {
+  "baseline1_random_20seed_fair": true,
+  "baseline1_summary": "Genuinely misses F1, F2, F4, F5, F6, F8 (0/20); honestly reports 20/20 detection on F3 vs float64 (0/20 vs native) and F7 under mixed-dtype sequence (0/20 single-dtype).",
+  "baseline2_float64_fair": true,
+  "baseline2_arb_unique_findings": 0,
+  "arb_verified_unique_value": [
+   "Resolves genuine 1-ULP double-rounding ties where float64 rounds to the wrong bit (e.g., silu_and_mul bf16 at x=2^-133: Arb=2^-133 vs float64=0.0 across 128 subnormals; never crosses vLLM tolerances).",
+   "Proves continuum L_inf rounding error bounds over real intervals (continuum.py: SiLU and QuickGELU fp32 <= 2.39e-6 on [-20,20], tanh-GELU fp32 <= 1.05e-6 on [-5,5])."
+  ]
+ },
+ "cuda_host_harness_audit": {
+  "faithful_to_upstream_csrc": true,
+  "nv_cvt_fp8_checked_against": ".venv/lib/python3.13/site-packages/nvidia/cu13/include/cuda_fp8.hpp:118-288",
+  "notes": [
+   "__nv_cvt_float_to_fp8 matches CUDA 13 cuda_fp8.hpp for all finite values, +/-Inf (saturates to +/-448 under __NV_SATFINITE), and NaN (minor sign-of-NaN difference 0xff vs 0x7f does not affect isnan).",
+   "Added absmax_reduction_flat (common.cu:172) to build.py so both contiguous and strided F4 reduction paths are directly tested."
+  ]
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "classification": "CONFIRMED_PR_WORTHY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py:69-80",
+    "vllm/model_executor/layers/quantization/utils/quant_utils.py:499-551"
+   ],
+   "caller_and_test_audit": "Full-tree git grep confirms input_to_float8 is called only in tests/kernels/moe/test_flashinfer.py; scaled_quantize's sole in-tree model caller (mimo_v2.py:531) passes compute_dtype=torch.float32. Latent utility bug with unambiguous fp16 underflow of clamp(min=1e-12) and overflow of 448/amax.",
+   "r2_notes": "7,936 positive fp16 maxima (amax <= 0.0068359375) overflow even under exact fp16 division; 0.006839752197265625 additionally overflows via CPU PyTorch's 448.0 * amax.reciprocal() (7,937 total on CPU), plus all-zero tensor."
+  },
+  {
+   "id": "F2",
+   "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "csrc/layernorm_kernels.cu:138",
+    "csrc/layernorm_kernels.cu:194",
+    "vllm/ir/ops/layernorm.py:54-55"
+   ],
+   "caller_and_test_audit": "CUDA adds x + residual in fp16 before fp32 variance reduction, producing NaN at the overflowing position and 0 elsewhere, while native IR adds in fp32. However, residual itself overflows to +inf on both backends (layernorm.py:55), and packed __half2 add is an intentional performance optimization.",
+   "r2_notes": "Real B1/B5 discrepancy; not high-priority PR-worthy."
+  },
+  {
+   "id": "F3",
+   "classification": "DOWNGRADED_NOT_A_BUG",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "csrc/activation_kernels.cu:1372-1384",
+    "vllm/model_executor/layers/activation.py:568-571",
+    "vllm/model_executor/layers/activation.py:601-603",
+    "tests/kernels/core/test_activation.py:461-494"
+   ],
+   "caller_and_test_audit": "Both forward_native and CUDA intentionally mirror Hugging Face transformers' native-dtype NewGELU/FastGELU formulas (0 CUDA-vs-native violations in bf16). Upgrading CUDA alone to fp32 would break test_activation.py:492, and fp32-computed gelu_tanh_kernel already exists at csrc/activation_kernels.cu:204.",
+   "r2_notes": "Not a transcription bug; real error vs exact tanh-GELU (52/51 vs single-rounded bf16, 54/52 vs unrounded exact). Updated repro to print both counts and downgraded framing in report."
+  },
+  {
+   "id": "F4",
+   "classification": "CONFIRMED_PR_WORTHY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "csrc/quantization/w8a8/fp8/common.cu:172",
+    "csrc/quantization/w8a8/fp8/common.cu:199",
+    "csrc/quantization/w8a8/fp8/common.cu:204",
+    "csrc/quantization/w8a8/fp8/common.cuh:43-47"
+   ],
+   "caller_and_test_audit": "Directly breaks vLLM's own invariant in common.cuh:43-45 and test_fp8_quant.py:147-152 for tiny nonzero subnormal tensors (0 < amax < 1.32e-36), unlike per-token (common.cu:249-250) and QuantFP8.forward_native (input_quant_fp8.py:218).",
+   "r2_notes": "R2 identified that absmax_reduction_flat (common.cu:172, the fast contiguous aligned path) has the identical missing floor; added citation and regression test."
+  },
+  {
+   "id": "F5",
+   "classification": "CONFIRMED_PR_WORTHY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "csrc/quantization/w8a8/fp8/common.cu:104",
+    "csrc/quantization/w8a8/fp8/common.cu:111",
+    "csrc/quantization/w8a8/fp8/common.cuh:43-47",
+    "csrc/cpu/fp8_quant.cpp:135-139"
+   ],
+   "caller_and_test_audit": "get_inv_scale_cached (:111) uses raw 1.0f / scale[...] 7 lines below get_inv_scale (:104) which uses fp8_reciprocal_scale. Unmistakable oversight from the fp8_reciprocal_scale refactor.",
+   "r2_notes": "R2 compiled and executed the CPU scalar path expression (csrc/cpu/fp8_quant.cpp:17-21,135-139) and proved std::min(std::max(NaN, -448), 448) propagates NaN (0xff/0x7f), which dequantization (NaN * 0) does NOT hide."
+  },
+  {
+   "id": "F6",
+   "classification": "CONFIRMED_PR_WORTHY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "csrc/quantization/w8a8/int8/scaled_quant.cu:171",
+    "csrc/quantization/w8a8/int8/scaled_quant.cu:243-260",
+    "vllm/model_executor/kernels/linear/int8/cutlass.py:67"
+   ],
+   "caller_and_test_audit": "Called in production dynamic asymmetric W8A8 INT8 (cutlass.py:67). Constant nonzero row divides by 0, sets scale=0 and azp=INT32_MIN/INT32_MAX, overflows int32 add, and silently erases the row to 0.0. Symmetric sibling (:171) explicitly guards zero range.",
+   "r2_notes": "Genuine division-by-zero / silent data erasure bug; low trigger frequency in typical hidden states."
+  },
+  {
+   "id": "F7",
+   "classification": "CONFIRMED_PR_WORTHY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "vllm/model_executor/layers/rotary_embedding/base.py:106-132",
+    "vllm/model_executor/layers/rotary_embedding/base.py:253-257",
+    "vllm/model_executor/models/cohere_dspark.py:39-41",
+    "tests/kernels/core/test_pos_encoding.py:226-252"
+   ],
+   "caller_and_test_audit": "Strongest real-world finding. _match_cos_sin_cache_dtype permanently mutates self.cos_sin_cache to a downcast dtype; moreover, forward_cuda (:256-257) calls it on device mismatch, contradicting its own comment (:253-254) and explaining why cohere_dspark.py:39-41 had to override _match_cos_sin_cache_dtype.",
+   "r2_notes": "Added base.py:256-257 citation and regression check."
+  },
+  {
+   "id": "F8",
+   "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+   "verbatim_upstream_verified": true,
+   "upstream_witness": [
+    "vllm/ir/ops/rotary_embedding.py:16-32",
+    "csrc/pos_encoding_kernels.cu:9-32",
+    "vllm/model_executor/layers/rotary_embedding/yarn_scaling_rope.py:76-85"
+   ],
+   "caller_and_test_audit": "Native _rotate multiplies in fp16, overflowing x1 * cos to inf under YaRN (mscale > 1) when |x1| > 65504 / mscale even when the exact rotated output is finite; CUDA computes in fp32. Low impact (extreme fp16 outliers > ~57,500 on native fallback).",
+   "r2_notes": "Fixed inaccurate citation in report/JSON from yarn_scaling_rope.py:51-74 (_compute_inv_freq) to yarn_scaling_rope.py:76-85 (_compute_cos_sin_cache)."
+  }
+ ]
+}

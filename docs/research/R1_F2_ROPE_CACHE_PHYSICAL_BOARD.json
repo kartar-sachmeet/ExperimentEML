@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-25",
+  "scope": "AWS F2 Option B physical VU47P silicon verification of b2_rope (R1_ROM_ROPE_CACHE=1) + full VU47P routed characterization of b4_rope (direct32_log8_v2_b4) + live AWS F2 guest power-telemetry boundary",
+  "aws_cleanup_verified": {
+    "region": "us-east-1",
+    "active_ec2_instances": 0,
+    "temp_s3_bucket_deleted": "eml-r1-f2-rope-20261225104844-777772035765",
+    "preserved_private_afi": {
+      "name": "r1-b2-rope",
+      "afi_id": "afi-0d085408f58572ef7",
+      "agfi_id": "agfi-0d50b21ce49eafbc0",
+      "state": "available"
+    }
+  },
+  "b2_rope": {
+    "variant": "direct32_log8_v2_b2",
+    "rope_cache_enabled": true,
+    "hdk_commit": "c0671419010779e0ebcc136987ba2c8fd167b063",
+    "clock_recipes": {
+      "a": "A1",
+      "b": "B2",
+      "c": "C0",
+      "hbm": "H0"
+    },
+    "builder": {
+      "instance_type": "r7i.4xlarge",
+      "instance_id": "i-0299b4f9094f36c96",
+      "build_tag": "2026_12_25-134744",
+      "pass_used": 1,
+      "elapsed_s": 11188.7,
+      "checkpoint_sha256": "60ab7c08c001c78f7f608eabede8575062e3a8fda2b9654c1b722e5526f60fea",
+      "terminated": true
+    },
+    "routed_signoff": {
+      "global_script_verdict": "FAIL",
+      "global_script_verdict_note": "global script returns FAIL solely on aws_shell_scope critical_cdc/clock",
+      "global_script_errors": ["critical_cdc", "clock"],
+      "r1_scoped_all_clean": true,
+      "physical": true,
+      "WNS_ns": 0.006,
+      "TNS_ns": 0.0,
+      "setup_failing": 0,
+      "setup_total": 978824,
+      "WHS_ns": 0.002,
+      "THS_ns": 0.0,
+      "hold_failing": 0,
+      "hold_total": 977342,
+      "WPWS_ns": 0.0,
+      "TPWS_ns": 0.0,
+      "pulse_failing": 0,
+      "pulse_total": 439246,
+      "core_setup_ns": 0.006,
+      "core_hold_ns": 0.002,
+      "overridden_dpo": 0,
+      "REQP_1773": 0,
+      "payload": {
+        "endpoints": 10785,
+        "negative": 0,
+        "worst_ns": 0.342
+      },
+      "scratch": {
+        "ultra": [78, 78]
+      },
+      "log8_v2": {
+        "pairs": 32,
+        "vectors": 2,
+        "R1_DSPs": 0
+      },
+      "r1_scope": {
+        "critical_cdc": 0,
+        "clock": {
+          "no_clock": 0,
+          "constant_clock": 0,
+          "unconstrained_internal_endpoints": 0
+        }
+      },
+      "aws_shell_scope": {
+        "critical_cdc": 26,
+        "clock": {
+          "no_clock": 35,
+          "constant_clock": 0,
+          "unconstrained_internal_endpoints": 883
+        }
+      }
+    },
+    "utilization": {
+      "routable_nets": 887212,
+      "fully_routed_nets": 887212,
+      "routing_errors": 0,
+      "LUTs": 536039,
+      "LUT_pct": 41.12,
+      "LUT_delta_vs_uncached_b2": 761,
+      "LUT_delta_pct_vs_uncached_b2": 0.1422,
+      "LUT_delta_pct_of_vu47p": 0.0584,
+      "LUTRAMs": 26242,
+      "FFs": 383366,
+      "FF_pct": 14.70,
+      "FF_delta_vs_uncached_b2": -290,
+      "RAMB36": 241,
+      "RAMB36_pct": 11.95,
+      "RAMB18": 16,
+      "URAM": 368,
+      "URAM_pct": 38.33,
+      "total_DSPs": 3,
+      "R1_DSPs": 0
+    },
+    "physical_board_run": {
+      "date": "2026-12-25",
+      "instance_type": "f2.6xlarge",
+      "instance_id": "i-0ef2fddf32bdc17a5",
+      "terminated": true,
+      "afi_id": "afi-0d085408f58572ef7",
+      "agfi_id": "agfi-0d50b21ce49eafbc0",
+      "reloads_passed": "3/3",
+      "status": "0x2f",
+      "ctx0_tokens": [692, 151649],
+      "ctx1_tokens": [92, 609],
+      "decisions": 4,
+      "weight_beats": 96672352,
+      "pcie_dma_axi_errors": 0,
+      "reloads": [
+        {
+          "reload": 1,
+          "rc": 0,
+          "cycles": 16342626,
+          "upload_ms": 4392.850813,
+          "verify_ms": 4001.247469,
+          "launch_to_done_ms": 163.995281,
+          "ddr0_write_count_post": 134225007,
+          "ddr0_read_count_post": 134306197,
+          "vccint_post_w": {"last": 9, "avg": 9, "max": 11}
+        },
+        {
+          "reload": 2,
+          "rc": 0,
+          "cycles": 16341861,
+          "upload_ms": 3815.620776,
+          "verify_ms": 4280.709536,
+          "launch_to_done_ms": 163.506499,
+          "ddr0_write_count_post": 134225007,
+          "ddr0_read_count_post": 134306197,
+          "vccint_post_w": {"last": 11, "avg": 11, "max": 12}
+        },
+        {
+          "reload": 3,
+          "rc": 0,
+          "cycles": 16343257,
+          "upload_ms": 4175.854256,
+          "verify_ms": 4151.140798,
+          "launch_to_done_ms": 163.958731,
+          "ddr0_write_count_post": 134225007,
+          "ddr0_read_count_post": 134306197,
+          "vccint_post_w": {"last": 10, "avg": 10, "max": 12}
+        }
+      ],
+      "median_cycles": 16342626,
+      "median_launch_to_done_ms": 163.958731,
+      "ms_per_decision": 40.989683,
+      "decisions_per_s": 24.3964,
+      "vccint_avg_w_range": [9, 11],
+      "vccint_max_w_range": [11, 12],
+      "ddr0_beat_accounting": {
+        "host_constants_bin_beats": 134217839,
+        "net_r1_ddr0_writes": 7168,
+        "verilator_expected_kv_stores": 7168,
+        "net_r1_ddr0_reads": 88358,
+        "attribution_note": "Hardware DDR0 counters report aggregate reads/writes only (cannot separate constant vs KV reads on their own); Verilator ATG attributes the 88,358 net R1 reads to 74,022 cached constant lines + 14,336 KV reads (-84.4263% vs 475,302 simulated uncached constant lines).",
+        "verilator_expected_cached_constant_lines": 74022,
+        "verilator_inferred_kv_reads": 14336,
+        "verilator_uncached_b2_constant_lines": 475302,
+        "verilator_constant_line_reduction_pct": -84.4263
+      },
+      "speedup_vs_uncached_b2": {
+        "uncached_b2_median_ms": 335.676,
+        "uncached_b2_median_cycles": 33507980,
+        "wall_clock_speedup_x": 2.0473,
+        "cycle_speedup_x": 2.0503,
+        "wall_clock_reduction_pct": -51.1557
+      },
+      "speedup_vs_b1_combo1": {
+        "b1_median_ms": 244.411,
+        "b1_ms_per_decision": 122.2055,
+        "wall_clock_speedup_x": 1.4907,
+        "decision_throughput_speedup_x": 2.9814
+      }
+    },
+    "guest_power_telemetry_boundary": {
+      "inspected_interfaces": ["/sys/class/hwmon", "sudo fpga-describe-local-image -S 0 -H -M"],
+      "hwmon_devices": ["amd_energy (host CPU only)"],
+      "fpga_describe_metrics": "Vccint rail only (integer watts: last/avg/max, read post-run after ~164 ms single-shot decode); excludes HBM, DDR4, VRM, fan, and host power",
+      "item7_implication": "Under the inspected F2 guest interfaces and current single-shot AFI workload, whole-board J/token is not exposed and post-run Vccint readings do not measure active-decode or whole-board power and must not be compared directly against nvidia-smi whole-board GPU power."
+    }
+  },
+  "b4_rope": {
+    "variant": "direct32_log8_v2_b4",
+    "rope_cache_enabled": true,
+    "status": "ROUTED_ZERO_OVERLAPS_FAILED_100MHZ_SETUP_TIMING",
+    "pass2_skipped_reason": "WNS = -1.599 ns / TNS = -17,898.908 ns (43,100 failing setup endpoints) across 72.56% LUT occupancy was judged unlikely to close 100 MHz via directive swap alone within the 7h total builder budget; skipped Pass 2 to avoid ~5h of speculative cloud spend.",
+    "builder": {
+      "instance_type": "r7i.4xlarge",
+      "instance_id": "i-00e3a05d6cdb177fd",
+      "build_tag": "2026_12_25-134839",
+      "impl_wall_time": "6:01:57",
+      "checkpoint_sha256": "177d851ec1848986b530ba21903ffd1ece01d3fed449ae8631217909d47eed0c",
+      "terminated": true
+    },
+    "routed_signoff": {
+      "physical": false,
+      "WNS_ns": -1.599,
+      "TNS_ns": -17898.908,
+      "setup_failing": 43100,
+      "setup_total": 1260391,
+      "WHS_ns": 0.004,
+      "THS_ns": 0.0,
+      "hold_failing": 0,
+      "hold_total": 1258909,
+      "WPWS_ns": 0.0,
+      "TPWS_ns": 0.0,
+      "pulse_failing": 0,
+      "pulse_total": 595929,
+      "estimated_fmax_mhz": 86.21,
+      "overridden_dpo": 0,
+      "REQP_1773": 0,
+      "payload": {
+        "endpoints": 10785,
+        "negative": 0,
+        "worst_ns": 0.327
+      },
+      "scratch": {
+        "ultra": [78, 78, 78, 78]
+      },
+      "log8_v2": {
+        "pairs": 64,
+        "vectors": 4,
+        "R1_DSPs": 0
+      },
+      "r1_scope": {
+        "critical_cdc": 0,
+        "clock": {
+          "no_clock": 0,
+          "constant_clock": 0,
+          "unconstrained_internal_endpoints": 0
+        }
+      },
+      "worst_path_breakdown": {
+        "source": "WRAPPER/CL/CL_HBM/HBM_PRESENT_EQ_1.ref_guard/power_reset/arststages_ff_reg[7]/C",
+        "path_group": "clk_hbm_ref",
+        "data_path_delay_ns": 11.593,
+        "logic_delay_ns": 1.335,
+        "route_delay_ns": 10.258,
+        "route_share_pct": 88.48,
+        "logic_levels": 17
+      }
+    },
+    "utilization": {
+      "routable_nets": 1407873,
+      "fully_routed_nets": 1407873,
+      "routing_errors": 0,
+      "LUTs": 945895,
+      "LUT_pct": 72.56,
+      "LUTRAMs": 30620,
+      "FFs": 533516,
+      "FF_pct": 20.46,
+      "RAMB36": 281,
+      "RAMB36_pct": 13.94,
+      "RAMB18": 16,
+      "URAM": 608,
+      "URAM_pct": 63.33,
+      "total_DSPs": 3,
+      "R1_DSPs": 0
+    },
+    "next_engineering_path": [
+      "Investigate replicating/pipelining the ref_guard/power_reset/arststages_ff_reg fanout across SLRs (observed source on the top failing paths, ~88.5% route delay) alongside Level-5/6 congestion clusters, OR",
+      "Test an 80-85 MHz HBM/CL clock recipe in Vivado (11.59 ns estimated data path suggests ~86.2 MHz ceiling, unverified until re-routed)."
+    ]
+  }
+}

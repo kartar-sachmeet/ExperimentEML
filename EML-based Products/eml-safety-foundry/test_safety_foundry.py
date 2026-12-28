@@ -145,18 +145,18 @@ class TestCrossModelAdversarialAudit:
     def test_header_pedantic_and_strict_box_macro(self, built, tmp_path):
         import subprocess
         header = built[0]
-        assert '#ifdef SF_STRICT_BOX' in header
+        assert '#if SF_STRICT_BOX' in header
         (tmp_path/'eml_safety_kernels.h').write_text(header)
         (tmp_path/'t.c').write_text(
             '#include "eml_safety_kernels.h"\n'
             'int main(void){double x[2]={10.0,0.0},y[1]={17.0};int s=sf_vde(x,y);'
             'return !(s==1 && y[0]==17.0);}\n')
-        for extra in ([], ['-DSF_STRICT_BOX']):
+        for extra in ([], ['-DSF_STRICT_BOX'], ['-DSF_STRICT_BOX=0']):
             exe = tmp_path/('t' + ''.join(extra))
             subprocess.run(['gcc', '-O2', '-std=c99', '-Wall', '-Wextra', '-Werror', '-Wpedantic', *extra,
                             str(tmp_path/'t.c'), '-lm', '-o', str(exe)], cwd=tmp_path, check=True)
             rc = subprocess.run([str(exe)]).returncode
-            assert rc == (0 if extra else 1)      # default clamps and writes; strict mode leaves outputs untouched
+            assert rc == int(extra == ['-DSF_STRICT_BOX=0'])
 
     def test_lean_definitions_match_python_specs(self):
         """Parse the Lean defs and compare them numerically with the Python MathIR outputs."""
@@ -197,3 +197,57 @@ class TestCrossModelAdversarialAudit:
         lean = json.loads((sf.HERE/'safety_foundry_report.json').read_text())['lean']
         for name in ('ntcp_strict_mono', 'sat_restoring', 'impulse_le'):
             assert name in lean and 'sorryAx' not in lean[name]
+
+
+def test_daz_boundary(built, tmp_path):
+    import subprocess
+    (tmp_path/'kernels.h').write_text(built[0])
+    (tmp_path/'check.c').write_text(r"""
+#include "kernels.h"
+#ifdef __SSE2__
+#include <xmmintrin.h>
+#endif
+int main(void) {
+    volatile uint64_t tiny=1;
+    uint64_t bits=tiny;
+    double in[]={0.75,0,1.125}, out[]={17,17,17,17};
+#ifdef __SSE2__
+    _mm_setcsr(_mm_getcsr() | 0x8040u);
+#endif
+    memcpy(&in[1],&bits,sizeof bits);
+    if(sf_descent(in,out)!=1 || out[0]!=17 || out[3]!=17) return 1;
+    bits |= UINT64_C(1)<<63;
+    memcpy(&in[1],&bits,sizeof bits);
+    if(sf_descent(in,out)!=0) return 2;
+    in[1]=-0.0;
+    return sf_descent(in,out);
+}
+""")
+    subprocess.run(['gcc','-std=c99','-O2','check.c','-lm','-o','check'],cwd=tmp_path,check=True)
+    subprocess.run([tmp_path/'check'],check=True)
+
+
+def test_customer_header(tmp_path, capsys):
+    import subprocess
+    spec = tmp_path/'model.json'
+    spec.write_text(json.dumps(dict(name='gain', box=[[0, 1]],
+                                    outputs={'gain':'1/(1+sqr(x))', 'input':'x'})))
+    sf.main(['--spec', str(spec), '--output', str(tmp_path/'gain.h')])
+    report = json.loads(capsys.readouterr().out)['gain']
+    assert report['status'] == 'CERTIFIED_ARB_256B'
+    assert report['outputs'] == ['gain', 'input']
+    (tmp_path/'test.c').write_text(
+        '#include "gain.h"\nint main(void){double x=1,y[2];'
+        'return sf_gain(&x,y) || y[0]!=0.5 || y[1]!=1;}')
+    subprocess.run(['gcc','-std=c99','-Wall','-Werror','test.c','-lm','-o','test'],
+                   cwd=tmp_path,check=True)
+    subprocess.run([tmp_path/'test'],check=True)
+
+
+@pytest.mark.parametrize('formula', ['y', 'x.__class__', '__import__("os")', '1/(x-x)'])
+def test_bad_customer_spec(tmp_path, formula):
+    spec, header = tmp_path/'bad.json', tmp_path/'bad.h'
+    spec.write_text(json.dumps(dict(name='bad', box=[[0, 1]], outputs={'out':formula})))
+    with pytest.raises(SystemExit) as err:
+        sf.main(['--spec', str(spec), '--output', str(header)])
+    assert err.value.code == 2 and not header.exists()

@@ -1,0 +1,728 @@
+{
+  "milestone": "R3-1",
+  "title": "Factored Octant LogTrig33 + Dual 1D Exp2_64 Unified R3 PE vs Matched 4-Multiplier Cartesian INT8x2 PE \u2014 Post-Route Nangate45 Physical P&R & SPEF+VCD Power Report",
+  "date": "2026-12-24",
+  "epistemic_tag": "MEASURED_POST_ROUTE_NANGATE45",
+  "toolchain": {
+    "docker_image": "ghcr.io/librelane/librelane:3.0.17",
+    "yosys": "0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+    "openroad": "dcf36133a369abc8f3c5e5738cd4d82e4903c0e0",
+    "pdk": "NangateOpenCellLibrary 45nm typical (1.1 V, 25 C)",
+    "platform_sha256": {
+      "cells.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "NangateOpenCellLibrary.tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "NangateOpenCellLibrary.macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "setRC.tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+      "rcx_patterns.rules": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9"
+    },
+    "rtl_and_flow_sha256": {
+      "pe_r3_unified.sv": "7615656b15211133bf3c870f3d537eb62b9d1ee2fc8884bc71dc73ffbf6e33f3",
+      "pe_int8_complex.sv": "2f35d3e14b7b0c0fd2acb21554c50fc23a2973355e93951d22f47e2c4eb31aea",
+      "tb_r3_pe.sv": "b37927becf4ad6f487f652638df555ada45fdc60c946a8af9da5a71e46509241",
+      "gen_vectors.py": "a2a4e63220858ce5d7ed4fd22f4d00181c6ede3fe73917139e1a98f85dd23f14",
+      "pnr.tcl": "2cf48c81a5cb9ec6415f2c19e6904ceb3b78231838f8203892c18144af47f7db",
+      "run_pnr.sh": "44339412530c4b0e057ee5d87838e76bcc5fa9dad7322e455ac8fe4ff925a4e1",
+      "collect_report.py": "8afccc152523e3eda1d6109e0ad292948f744aea92402b1852fe8d2532005d9c"
+    }
+  },
+  "designs": {
+    "pe_r3_unified": {
+      "module": "pe_r3_unified",
+      "inferred_mul_macc_cells": 0,
+      "yosys_mapped_area_um2": 2063.894,
+      "yosys_mapped_cells": 1586,
+      "die_bbox_um": [
+        0.0,
+        0.0,
+        80.0,
+        80.0
+      ],
+      "die_area_um2": 6400.0,
+      "routed_component_count": 1598,
+      "routed_cell_area_um2": 2080.918,
+      "dff_count": 86,
+      "dff_area_um2": 388.892,
+      "combinational_and_clock_area_um2": 1692.026,
+      "cts_clock_buffers": 9,
+      "cts_dummy_loads": 7,
+      "hold_repair_buffers": 38,
+      "place_repair_buffers": 33,
+      "tie_cells": 2,
+      "core_area_um2": 5127.948,
+      "core_utilization_pct": 40.58,
+      "wirelength_um": 18566,
+      "wirelength_by_layer_um": {
+        "metal1": 0,
+        "metal2": 7585,
+        "metal3": 7707,
+        "metal4": 1754,
+        "metal5": 804,
+        "metal6": 640,
+        "metal7": 74,
+        "metal8": 0,
+        "metal9": 0,
+        "metal10": 0
+      },
+      "vias": 11065,
+      "drc_violations": 0,
+      "antenna_violations": {
+        "net": 0,
+        "pin": 0
+      },
+      "electrical_limit_violations": [],
+      "power_grid_connected": [
+        "VDD",
+        "VSS"
+      ],
+      "rcx_extraction": "Extract 1719 nets, 8269 rsegs, 8269 caps, 15628 ccs",
+      "spef_partially_unannotated_drivers": 0,
+      "timing": {
+        "target_clock_period_ns": 5.0,
+        "target_clock_freq_MHz": 200.0,
+        "min_period_reg2reg_ns": 2.7,
+        "fmax_reg2reg_MHz": 370.76,
+        "min_period_incl_ports_ns": 2.7,
+        "fmax_incl_ports_MHz": 370.76,
+        "wns_setup_ns": 2.3028,
+        "whs_hold_ns": 0.0748,
+        "tns_setup_ns": 0.0,
+        "tns_hold_ns": 0.0,
+        "clock_skew_setup_ns": 0.1033,
+        "clock_skew_hold_ns": -0.0335,
+        "critical_path_lines": [
+          "Startpoint: clear (input port clocked by core)",
+          "Endpoint: _3082_ (rising edge-triggered flip-flop clocked by core)",
+          "Path Group: core",
+          "Path Type: min",
+          "",
+          "Fanout       Cap      Slew     Delay      Time   Description",
+          "-------------------------------------------------------------------------------------",
+          "                              0.0000    0.0000   clock core (rise edge)",
+          "                              0.0000    0.0000   clock network delay (propagated)",
+          "                              0.1500    0.1500 ^ input external delay",
+          "     1    1.1981    0.0400    0.0000    0.1500 ^ clear (in)",
+          "     1    1.1976    0.0082    0.0387    0.1887 ^ hold61/Z (CLKBUF_X1)",
+          "     1    1.3336    0.0077    0.0298    0.2185 ^ _2779_/ZN (AND2_X1)",
+          "                    0.0077    0.0000    0.2185 ^ _3082_/D (DFF_X1)",
+          "                                        0.2185   data arrival time",
+          "",
+          "                              0.0000    0.0000   clock core (rise edge)",
+          "                              0.1035    0.1035   clock network delay (propagated)",
+          "                              0.0300    0.1335   clock uncertainty",
+          "                              0.0000    0.1335   clock reconvergence pessimism",
+          "                                        0.1335 ^ _3082_/CK (DFF_X1)",
+          "                              0.0102    0.1437   library hold time",
+          "                                        0.1437   data required time",
+          "-------------------------------------------------------------------------------------",
+          "                                        0.1437   data required time",
+          "                                       -0.2185   data arrival time",
+          "-------------------------------------------------------------------------------------",
+          "                                        0.0748   slack (MET)",
+          "",
+          "",
+          "Startpoint: _3115_ (rising edge-triggered flip-flop clocked by core)",
+          "Endpoint: _3080_ (rising edge-triggered flip-flop clocked by core)",
+          "Path Group: core",
+          "Path Type: max",
+          "",
+          "Fanout       Cap      Slew     Delay      Time   Description",
+          "-------------------------------------------------------------------------------------",
+          "                              0.0000    0.0000   clock core (rise edge)",
+          "                              0.1017    0.1017   clock network delay (propagated)",
+          "                    0.0161    0.0000    0.1017 ^ _3115_/CK (DFF_X1)",
+          "    18   34.9790    0.0790    0.1669    0.2685 ^ _3115_/Q (DFF_X1)",
+          "    10   21.8437    0.0357    0.0611    0.3296 v _1584_/ZN (INV_X1)",
+          "     2    2.8204    0.0257    0.0448    0.3744 ^ _1587_/ZN (OAI21_X1)",
+          "     2    3.6932    0.0144    0.0541    0.4284 ^ _1589_/ZN (AND3_X1)",
+          "     1    2.4851    0.0089    0.0111    0.4395 v _1742_/ZN (NOR2_X1)",
+          "     5   10.7553    0.0588    0.0779    0.5174 ^ _1743_/ZN (XNOR2_X1)",
+          "     4    7.9044    0.0263    0.0424    0.5598 v _1747_/ZN (AOI21_X1)",
+          "     4    6.1957    0.0677    0.1092    0.6690 ^ _1751_/ZN (AOI211_X1)",
+          "     6   10.5749    0.0283    0.0534    0.7224 v _1753_/ZN (OAI21_X1)",
+          "     2    4.2245    0.0215    0.0396    0.7620 ^ _1763_/ZN (NAND4_X1)",
+          "    11   20.0888    0.0271    0.0924    0.8544 v _1764_/Z (MUX2_X1)",
+          "     1    1.9124    0.0284    0.0541    0.9086 ^ _1860_/ZN (NOR3_X1)",
+          "     1    1.7318    0.0097    0.0142    0.9227 v _1862_/ZN (NOR3_X1)",
+          "     2    2.9415    0.0454    0.0775    1.0002 ^ _1866_/ZN (AOI211_X1)",
+          "     4    8.0851    0.0223    0.0624    1.0626 ^ _2310_/Z (MUX2_X1)",
+          "     3    5.3637    0.0380    0.0670    1.1296 ^ _2352_/Z (XOR2_X1)",
+          "     1    1.6957    0.0189    0.0235    1.1531 v _2389_/ZN (OAI21_X1)",
+          "     1    1.2252    0.0272    0.0394    1.1925 ^ _2391_/ZN (OAI22_X1)",
+          "    13   25.1721    0.0579    0.0831    1.2756 ^ place36/Z (BUF_X1)",
+          "     1    1.0190    0.0092    0.0634    1.3389 v _2510_/Z (MUX2_X1)",
+          "     1    1.0120    0.0092    0.0562    1.3951 v _2511_/Z (MUX2_X1)",
+          "     2    3.3500    0.0118    0.0622    1.4573 v _2513_/Z (MUX2_X1)",
+          "     2    2.1302    0.0105    0.0604    1.5177 v _2530_/Z (MUX2_X1)",
+          "     2    2.6060    0.0074    0.0335    1.5511 v _2531_/ZN (AND2_X1)",
+          "     1    1.7771    0.0174    0.1116    1.6627 v _2535_/ZN (OR4_X1)",
+          "     2    3.1679    0.0252    0.0279    1.6907 ^ _2546_/ZN (OAI21_X1)",
+          "     3    4.7017    0.0276    0.0256    1.7163 v _2549_/ZN (AOI21_X1)",
+          "     1    1.8332    0.0281    0.0566    1.7729 ^ _2558_/ZN (NOR3_X1)",
+          "     2    4.1938    0.0133    0.0218    1.7947 v _2560_/ZN (AOI21_X1)",
+          "     2    4.2024    0.0293    0.0462    1.8409 ^ _2574_/ZN (OAI21_X1)",
+          "     3    5.6218    0.0151    0.0286    1.8695 v _2591_/ZN (AOI21_X1)",
+          "     2    3.6841    0.0294    0.0468    1.9163 ^ _2622_/ZN (OAI211_X1)",
+          "     3    4.7157    0.0183    0.0335    1.9498 v _2627_/ZN (NAND3_X1)",
+          "     2    3.6059    0.0500    0.0637    2.0135 ^ _2653_/ZN (AOI211_X1)",
+          "     3    5.2505    0.0225    0.0467    2.0603 v _2671_/ZN (OAI33_X1)",
+          "     2    2.9158    0.0411    0.0622    2.1225 ^ _2687_/ZN (OAI221_X1)",
+          "     1    1.7061    0.0182    0.0359    2.1584 v _2701_/ZN (NAND4_X1)",
+          "     2    4.2816    0.0328    0.0343    2.1927 ^ _2703_/ZN (OAI211_X1)",
+          "     3    5.4062    0.0170    0.0290    2.2216 v _2710_/ZN (AOI21_X1)",
+          "     2    3.5770    0.0498    0.0552    2.2768 ^ _2723_/ZN (AOI211_X1)",
+          "     2    3.5414    0.0153    0.0205    2.2972 v _2734_/ZN (NOR3_X1)",
+          "     4    6.3009    0.0916    0.1203    2.4175 ^ _2742_/ZN (OAI33_X1)",
+          "     2    3.4814    0.0311    0.0412    2.4587 v _2759_/ZN (OAI211_X1)",
+          "     2    5.0990    0.0361    0.0601    2.5189 ^ _2768_/ZN (OAI211_X1)",
+          "     2    3.0800    0.0115    0.0658    2.5846 v _2771_/Z (MUX2_X1)",
+          "     1    1.6825    0.0073    0.0384    2.6230 v _2773_/ZN (AND4_X1)",
+          "     1    1.4490    0.0254    0.0422    2.6652 ^ _2775_/ZN (NOR3_X1)",
+          "                    0.0254    0.0000    2.6652 ^ _3080_/D (DFF_X1)",
+          "                                        2.6652   data arrival time",
+          "",
+          "                              5.0000    5.0000   clock core (rise edge)",
+          "                              0.1019    5.1019   clock network delay (propagated)",
+          "                             -0.1000    5.0019   clock uncertainty",
+          "                              0.0000    5.0019   clock reconvergence pessimism",
+          "                                        5.0019 ^ _3080_/CK (DFF_X1)",
+          "                             -0.0339    4.9680   library setup time",
+          "                                        4.9680   data required time",
+          "-------------------------------------------------------------------------------------",
+          "                                        4.9680   data required time",
+          "                                       -2.6652   data arrival time",
+          "-------------------------------------------------------------------------------------",
+          "                                        2.3028   slack (MET)",
+          "",
+          ""
+        ]
+      },
+      "verification": {
+        "rtl_sim": [
+          "PASS vec=/work/vec_q10/r3_verify.vec total_cycles=1884 vcd_cycles=0",
+          "PASS vec=/work/vec_q10/r3_mode1.vec total_cycles=517 vcd_cycles=512",
+          "PASS vec=/work/vec_q10/r3_mode0.vec total_cycles=517 vcd_cycles=512"
+        ],
+        "post_route_gate_level_sim": [
+          "PASS vec=/work/vec_q10/r3_verify.vec total_cycles=1884 vcd_cycles=0",
+          "PASS vec=/work/vec_q10/r3_mode1.vec total_cycles=517 vcd_cycles=512",
+          "PASS vec=/work/vec_q10/r3_mode0.vec total_cycles=517 vcd_cycles=512"
+        ]
+      },
+      "power": {
+        "mode1_complex_mac": {
+          "annotated_pins": 5669,
+          "unannotated_pins": 0,
+          "vcd_active_cycles": 512,
+          "ops_per_cycle": 1,
+          "clock_period_ns": 5.0,
+          "groups_mW": {
+            "Sequential": {
+              "internal_mW": 0.10497,
+              "switching_mW": 0.030833,
+              "dynamic_mW": 0.135803,
+              "leakage_mW": 0.006783,
+              "total_mW": 0.142586
+            },
+            "Combinational": {
+              "internal_mW": 0.21906,
+              "switching_mW": 0.261779,
+              "dynamic_mW": 0.480839,
+              "leakage_mW": 0.040047,
+              "total_mW": 0.520886
+            },
+            "Clock": {
+              "internal_mW": 0.02339,
+              "switching_mW": 0.037254,
+              "dynamic_mW": 0.060644,
+              "leakage_mW": 0.000427,
+              "total_mW": 0.061071
+            },
+            "Macro": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Pad": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Total": {
+              "internal_mW": 0.34742,
+              "switching_mW": 0.329866,
+              "dynamic_mW": 0.677286,
+              "leakage_mW": 0.047257,
+              "total_mW": 0.724543
+            }
+          },
+          "energy_pJ_per_op": {
+            "dynamic_pJ": 3.3864,
+            "leakage_pJ": 0.2363,
+            "total_pJ": 3.6227,
+            "combinational_total_pJ": 2.6044,
+            "combinational_dynamic_pJ": 2.4042,
+            "sequential_plus_clock_total_pJ": 1.0183
+          }
+        },
+        "mode0_dual_real_mac": {
+          "annotated_pins": 5669,
+          "unannotated_pins": 0,
+          "vcd_active_cycles": 512,
+          "ops_per_cycle": 2,
+          "clock_period_ns": 5.0,
+          "groups_mW": {
+            "Sequential": {
+              "internal_mW": 0.115001,
+              "switching_mW": 0.03572,
+              "dynamic_mW": 0.150721,
+              "leakage_mW": 0.006774,
+              "total_mW": 0.157495
+            },
+            "Combinational": {
+              "internal_mW": 0.176009,
+              "switching_mW": 0.189523,
+              "dynamic_mW": 0.365532,
+              "leakage_mW": 0.039807,
+              "total_mW": 0.405339
+            },
+            "Clock": {
+              "internal_mW": 0.02339,
+              "switching_mW": 0.037254,
+              "dynamic_mW": 0.060644,
+              "leakage_mW": 0.000427,
+              "total_mW": 0.061071
+            },
+            "Macro": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Pad": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Total": {
+              "internal_mW": 0.314399,
+              "switching_mW": 0.262498,
+              "dynamic_mW": 0.576896,
+              "leakage_mW": 0.047008,
+              "total_mW": 0.623905
+            }
+          },
+          "energy_pJ_per_op": {
+            "dynamic_pJ": 1.4422,
+            "leakage_pJ": 0.1175,
+            "total_pJ": 1.5598,
+            "combinational_total_pJ": 1.0133,
+            "combinational_dynamic_pJ": 0.9138,
+            "sequential_plus_clock_total_pJ": 0.5464
+          }
+        }
+      },
+      "artifact_sha256": {
+        "map.log": "c2e82d8ce6f35a1d3b8d6c04925a4af7cd63cb0f546614fd637766d09d775ef6",
+        "mapped.v": "76be20629e00829be23b74d917816a4d9e88b987e5fae2df38b80bd55054ec20",
+        "pnr.log": "8861e4593afc562fa8f2798f51b99e77ba507fc807fcfcd8bedbc992a0f79f35",
+        "route.def": "7d3cc27a91e16c1b906f4643f14898c48de47f8f92983677546eae41b0d34f8d",
+        "route.spef": "9523b131a9def787f3ad321f49b3ad6db810f0e0ce997983b444441fbcbb66cf",
+        "gates.v": "ee5e4bc038b6a7a67541bfa420b034378f6a5b7021eb5aca37f9c5e6a72678cc",
+        "drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "antenna.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "annotation.rpt": "20157909a8e64fbb1ae12a5f3e49594e3bce231639e1fcf1010cb20e122c4d81",
+        "extract.limits": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "extract.timing": "008aff73a0fc8debf93075a6f41a5181959986dac5e6b7ad8880f3cfcfe43553",
+        "rtl_verify.log": "8ffd8082160d71a222a99012fe27ac821d0a53b45f43918838820eaa204975e6",
+        "gl_verify.log": "540d776f0a96fa3205d2d2872ab6ab7f77817b2e258f1c5b9eb2da107eaddec1",
+        "power_mode1.log": "3339056ae12973262579a0cecfe642e76a0ad2927cb13af26020655b4a5b36cf",
+        "power_mode0.log": "923e2903d1cde6b55309a68e62326de39c116f1d5d2df7ea897d39cbb5ddb26d"
+      }
+    },
+    "pe_int8_complex": {
+      "module": "pe_int8_complex",
+      "inferred_mul_macc_cells": 4,
+      "yosys_mapped_area_um2": 3102.358,
+      "yosys_mapped_cells": 2481,
+      "die_bbox_um": [
+        0.0,
+        0.0,
+        96.0,
+        96.0
+      ],
+      "die_area_um2": 9216.0,
+      "routed_component_count": 2458,
+      "routed_cell_area_um2": 3094.378,
+      "dff_count": 85,
+      "dff_area_um2": 384.37,
+      "combinational_and_clock_area_um2": 2710.008,
+      "cts_clock_buffers": 9,
+      "cts_dummy_loads": 7,
+      "hold_repair_buffers": 37,
+      "place_repair_buffers": 33,
+      "tie_cells": 0,
+      "core_area_um2": 7619.304,
+      "core_utilization_pct": 40.61,
+      "wirelength_um": 23270,
+      "wirelength_by_layer_um": {
+        "metal1": 0,
+        "metal2": 9711,
+        "metal3": 10691,
+        "metal4": 1747,
+        "metal5": 1069,
+        "metal6": 51,
+        "metal7": 0,
+        "metal8": 0,
+        "metal9": 0,
+        "metal10": 0
+      },
+      "vias": 15630,
+      "drc_violations": 0,
+      "antenna_violations": {
+        "net": 0,
+        "pin": 0
+      },
+      "electrical_limit_violations": [],
+      "power_grid_connected": [
+        "VDD",
+        "VSS"
+      ],
+      "rcx_extraction": "Extract 2610 nets, 11740 rsegs, 11740 caps, 20656 ccs",
+      "spef_partially_unannotated_drivers": 0,
+      "timing": {
+        "target_clock_period_ns": 5.0,
+        "target_clock_freq_MHz": 200.0,
+        "min_period_reg2reg_ns": 2.29,
+        "fmax_reg2reg_MHz": 436.29,
+        "min_period_incl_ports_ns": 2.29,
+        "fmax_incl_ports_MHz": 436.29,
+        "wns_setup_ns": 2.7079,
+        "whs_hold_ns": 0.0727,
+        "tns_setup_ns": 0.0,
+        "tns_hold_ns": 0.0,
+        "clock_skew_setup_ns": 0.1029,
+        "clock_skew_hold_ns": -0.0328,
+        "critical_path_lines": [
+          "Startpoint: b[1] (input port clocked by core)",
+          "Endpoint: _4877_ (rising edge-triggered flip-flop clocked by core)",
+          "Path Group: core",
+          "Path Type: min",
+          "",
+          "Fanout       Cap      Slew     Delay      Time   Description",
+          "-------------------------------------------------------------------------------------",
+          "                              0.0000    0.0000   clock core (rise edge)",
+          "                              0.0000    0.0000   clock network delay (propagated)",
+          "                              0.1500    0.1500 ^ input external delay",
+          "     1    1.6161    0.0400    0.0000    0.1500 ^ b[1] (in)",
+          "     1    1.0775    0.0080    0.0383    0.1883 ^ hold51/Z (CLKBUF_X1)",
+          "     1    1.2757    0.0076    0.0295    0.2178 ^ _2485_/ZN (AND2_X1)",
+          "                    0.0076    0.0000    0.2178 ^ _4877_/D (DFF_X1)",
+          "                                        0.2178   data arrival time",
+          "",
+          "                              0.0000    0.0000   clock core (rise edge)",
+          "                              0.1047    0.1047   clock network delay (propagated)",
+          "                              0.0300    0.1347   clock uncertainty",
+          "                              0.0000    0.1347   clock reconvergence pessimism",
+          "                                        0.1347 ^ _4877_/CK (DFF_X1)",
+          "                              0.0105    0.1452   library hold time",
+          "                                        0.1452   data required time",
+          "-------------------------------------------------------------------------------------",
+          "                                        0.1452   data required time",
+          "                                       -0.2178   data arrival time",
+          "-------------------------------------------------------------------------------------",
+          "                                        0.0727   slack (MET)",
+          "",
+          "",
+          "Startpoint: _4910_ (rising edge-triggered flip-flop clocked by core)",
+          "Endpoint: _4936_ (rising edge-triggered flip-flop clocked by core)",
+          "Path Group: core",
+          "Path Type: max",
+          "",
+          "Fanout       Cap      Slew     Delay      Time   Description",
+          "-------------------------------------------------------------------------------------",
+          "                              0.0000    0.0000   clock core (rise edge)",
+          "                              0.1025    0.1025   clock network delay (propagated)",
+          "                    0.0166    0.0000    0.1025 ^ _4910_/CK (DFF_X1)",
+          "     6   14.4819    0.0175    0.1032    0.2057 v _4910_/Q (DFF_X1)",
+          "     6   14.6266    0.0728    0.0977    0.3034 ^ _2525_/ZN (NOR2_X1)",
+          "    42   73.2415    0.0828    0.1147    0.4181 ^ place26/Z (BUF_X2)",
+          "     8   18.8369    0.0445    0.0886    0.5067 ^ _2580_/ZN (AND2_X1)",
+          "     3    5.6773    0.0234    0.0325    0.5393 v _2855_/ZN (NAND2_X1)",
+          "     2    4.4412    0.0142    0.0616    0.6008 v _2859_/Z (XOR2_X1)",
+          "     2    4.2359    0.0169    0.0621    0.6629 v _2860_/Z (XOR2_X1)",
+          "     2    4.1483    0.0149    0.0629    0.7258 v _2861_/Z (XOR2_X1)",
+          "     2    4.2417    0.0173    0.0470    0.7728 v _2862_/ZN (XNOR2_X1)",
+          "     2    4.1266    0.0138    0.0631    0.8359 v _2863_/Z (XOR2_X1)",
+          "     3    4.6482    0.0179    0.0473    0.8832 v _2864_/ZN (XNOR2_X1)",
+          "     2    3.4700    0.0195    0.1249    1.0081 v _2991_/ZN (OR4_X1)",
+          "     2    3.7056    0.0304    0.0407    1.0488 ^ _3136_/ZN (AOI21_X1)",
+          "     2    3.5094    0.0141    0.0239    1.0727 v _3288_/ZN (OAI21_X1)",
+          "     2    3.9288    0.0314    0.0395    1.1122 ^ _3432_/ZN (AOI21_X1)",
+          "     2    3.4350    0.0143    0.0239    1.1361 v _3565_/ZN (OAI21_X1)",
+          "     1    2.4189    0.0113    0.0213    1.1574 ^ _3566_/ZN (NAND2_X1)",
+          "     1    2.4767    0.0250    0.0510    1.2084 ^ _3601_/Z (XOR2_X1)",
+          "     2    4.3266    0.0333    0.0622    1.2706 ^ _3602_/Z (XOR2_X1)",
+          "     2    4.5612    0.0348    0.0654    1.3360 ^ _3603_/Z (XOR2_X1)",
+          "     2    4.1990    0.0160    0.0268    1.3628 v _3654_/ZN (AOI21_X1)",
+          "     5   15.2663    0.0783    0.1027    1.4655 ^ _3775_/ZN (OAI21_X1)",
+          "     1    1.2146    0.0207    0.0224    1.4879 v _4007_/ZN (AOI211_X1)",
+          "     2    4.2668    0.0117    0.0602    1.5481 v _4008_/ZN (OR2_X1)",
+          "     2    3.1219    0.0247    0.0400    1.5881 ^ _4067_/ZN (OAI21_X1)",
+          "     2    3.7049    0.0115    0.0327    1.6209 ^ _4094_/ZN (OR2_X1)",
+          "     2   11.3639    0.0314    0.0346    1.6555 v _4107_/ZN (AOI21_X1)",
+          "     1    1.1693    0.0150    0.0356    1.6911 ^ _4108_/ZN (NOR2_X1)",
+          "    15   30.3476    0.0693    0.0927    1.7838 ^ place18/Z (BUF_X1)",
+          "     3    6.1176    0.0414    0.0800    1.8638 ^ _4109_/Z (XOR2_X1)",
+          "     3    4.4949    0.0185    0.0309    1.8947 v _4124_/ZN (AOI211_X1)",
+          "     3    6.1255    0.0903    0.1158    2.0105 ^ _4131_/ZN (OAI33_X1)",
+          "     3    4.3856    0.0342    0.0519    2.0624 v _4148_/ZN (OAI211_X1)",
+          "     1    1.7222    0.0093    0.0568    2.1192 v _4162_/ZN (OR2_X1)",
+          "     2    4.5887    0.0614    0.0766    2.1958 ^ _4163_/ZN (AOI221_X1)",
+          "     1    1.6630    0.0189    0.0259    2.2217 v _4164_/ZN (OAI21_X1)",
+          "     1    1.3338    0.0198    0.0417    2.2633 ^ _4165_/ZN (AOI21_X1)",
+          "                    0.0198    0.0000    2.2633 ^ _4936_/D (DFF_X1)",
+          "                                        2.2633   data arrival time",
+          "",
+          "                              5.0000    5.0000   clock core (rise edge)",
+          "                              0.1035    5.1035   clock network delay (propagated)",
+          "                             -0.1000    5.0035   clock uncertainty",
+          "                              0.0000    5.0035   clock reconvergence pessimism",
+          "                                        5.0035 ^ _4936_/CK (DFF_X1)",
+          "                             -0.0323    4.9713   library setup time",
+          "                                        4.9713   data required time",
+          "-------------------------------------------------------------------------------------",
+          "                                        4.9713   data required time",
+          "                                       -2.2633   data arrival time",
+          "-------------------------------------------------------------------------------------",
+          "                                        2.7079   slack (MET)",
+          "",
+          ""
+        ]
+      },
+      "verification": {
+        "rtl_sim": [
+          "PASS vec=/work/vec_q10/int8_verify.vec total_cycles=541 vcd_cycles=0",
+          "PASS vec=/work/vec_q10/int8_mode1.vec total_cycles=517 vcd_cycles=512",
+          "PASS vec=/work/vec_q10/int8_mode0.vec total_cycles=517 vcd_cycles=512"
+        ],
+        "post_route_gate_level_sim": [
+          "PASS vec=/work/vec_q10/int8_verify.vec total_cycles=541 vcd_cycles=0",
+          "PASS vec=/work/vec_q10/int8_mode1.vec total_cycles=517 vcd_cycles=512",
+          "PASS vec=/work/vec_q10/int8_mode0.vec total_cycles=517 vcd_cycles=512"
+        ]
+      },
+      "power": {
+        "mode1_complex_mac": {
+          "annotated_pins": 8258,
+          "unannotated_pins": 0,
+          "vcd_active_cycles": 512,
+          "ops_per_cycle": 1,
+          "clock_period_ns": 5.0,
+          "groups_mW": {
+            "Sequential": {
+              "internal_mW": 0.109268,
+              "switching_mW": 0.057922,
+              "dynamic_mW": 0.167189,
+              "leakage_mW": 0.006713,
+              "total_mW": 0.173902
+            },
+            "Combinational": {
+              "internal_mW": 0.333478,
+              "switching_mW": 0.37929,
+              "dynamic_mW": 0.712768,
+              "leakage_mW": 0.063825,
+              "total_mW": 0.776593
+            },
+            "Clock": {
+              "internal_mW": 0.025947,
+              "switching_mW": 0.040396,
+              "dynamic_mW": 0.066343,
+              "leakage_mW": 0.000545,
+              "total_mW": 0.066888
+            },
+            "Macro": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Pad": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Total": {
+              "internal_mW": 0.468692,
+              "switching_mW": 0.477607,
+              "dynamic_mW": 0.9463,
+              "leakage_mW": 0.071082,
+              "total_mW": 1.017382
+            }
+          },
+          "energy_pJ_per_op": {
+            "dynamic_pJ": 4.7315,
+            "leakage_pJ": 0.3554,
+            "total_pJ": 5.0869,
+            "combinational_total_pJ": 3.883,
+            "combinational_dynamic_pJ": 3.5638,
+            "sequential_plus_clock_total_pJ": 1.204
+          }
+        },
+        "mode0_dual_real_mac": {
+          "annotated_pins": 8258,
+          "unannotated_pins": 0,
+          "vcd_active_cycles": 512,
+          "ops_per_cycle": 2,
+          "clock_period_ns": 5.0,
+          "groups_mW": {
+            "Sequential": {
+              "internal_mW": 0.119548,
+              "switching_mW": 0.065785,
+              "dynamic_mW": 0.185333,
+              "leakage_mW": 0.006713,
+              "total_mW": 0.192047
+            },
+            "Combinational": {
+              "internal_mW": 0.238492,
+              "switching_mW": 0.266125,
+              "dynamic_mW": 0.504617,
+              "leakage_mW": 0.06247,
+              "total_mW": 0.567087
+            },
+            "Clock": {
+              "internal_mW": 0.025947,
+              "switching_mW": 0.040396,
+              "dynamic_mW": 0.066343,
+              "leakage_mW": 0.000545,
+              "total_mW": 0.066888
+            },
+            "Macro": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Pad": {
+              "internal_mW": 0.0,
+              "switching_mW": 0.0,
+              "dynamic_mW": 0.0,
+              "leakage_mW": 0.0,
+              "total_mW": 0.0
+            },
+            "Total": {
+              "internal_mW": 0.383988,
+              "switching_mW": 0.372306,
+              "dynamic_mW": 0.756294,
+              "leakage_mW": 0.069728,
+              "total_mW": 0.826022
+            }
+          },
+          "energy_pJ_per_op": {
+            "dynamic_pJ": 1.8907,
+            "leakage_pJ": 0.1743,
+            "total_pJ": 2.0651,
+            "combinational_total_pJ": 1.4177,
+            "combinational_dynamic_pJ": 1.2615,
+            "sequential_plus_clock_total_pJ": 0.6473
+          }
+        }
+      },
+      "artifact_sha256": {
+        "map.log": "eb388cf86a04eb00745669916a1295616ed485cc97a7048c3bf226bdb778711a",
+        "mapped.v": "03ee48e2553209da96740ecf0a2425774862713416c4557e7862889338d94368",
+        "pnr.log": "e8168ef227cf1680861d8377c61683a3aac272bd319b324992169eef942171de",
+        "route.def": "2dd3290946a5b10bc67aa5980ed3bc5a807d8743f03c91961da2142e69745fff",
+        "route.spef": "389caada4a1a96ccf7f69368f9975dabcd6b5f60b165aa5c7b047ef32c13b596",
+        "gates.v": "12a57151dc8fa3dc65d52bc088a93bb79ccf5d750d467b20325f2a184c291055",
+        "drc.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "antenna.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "annotation.rpt": "afdda88f4b3a0c1c01c8e7f3655a9ede5a084282999fec5aa194e4a7ff6e935a",
+        "extract.limits": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "extract.timing": "7bd8ca23f6656bcf2ef0e5f34b72069607a9a77069c66854ab3ba9c520c81744",
+        "rtl_verify.log": "fec8c1871440eae629f1fe5ae9b1af50d2ee46f6f440ee4b4042d0124022b575",
+        "gl_verify.log": "52d15604e48398ed1db00114c563ee72f5ccd3172787c3f6909d6a46c670ada2",
+        "power_mode1.log": "e65394916734d850eddc682a979235d42ee7bc99e2298441a02bcdb0d81d2ac6",
+        "power_mode0.log": "4ab3b86e6d85397ec015817f3e122072a83dce3c62f5ffd00ae13c4fbcacbcdc"
+      }
+    }
+  },
+  "synthesis_ablations_d5000ps": {
+    "pe_r3_unified_q10_24b_reg_inputs_1_um2": 2063.894,
+    "pe_r3_unified_q10_24b_leaf_reg_inputs_0_um2": 1848.434,
+    "pe_r3_unified_q14_32b_reg_inputs_1_um2": 2585.254,
+    "pe_int8_complex_24b_reg_inputs_1_um2": 3102.358,
+    "pe_int8_complex_24b_leaf_reg_inputs_0_um2": 2929.458,
+    "leaf_pe_area_ratio_int8_over_r3_q10": 1.5848
+  },
+  "head_to_head_comparison": {
+    "routed_cell_area_ratio_int8_over_r3": 1.487,
+    "routed_cell_area_reduction_pct": 32.75,
+    "yosys_mapped_area_ratio_int8_over_r3": 1.5032,
+    "leaf_pe_no_input_reg_area_ratio_int8_over_r3": 1.5848,
+    "die_area_ratio_at_matched_41pct_util": 1.44,
+    "routed_instance_count_ratio": 1.5382,
+    "wirelength_ratio_int8_over_r3": 1.2534,
+    "via_count_ratio_int8_over_r3": 1.4126,
+    "fmax_reg2reg_MHz_r3": 370.76,
+    "fmax_reg2reg_MHz_int8": 436.29,
+    "fmax_ratio_r3_over_int8": 0.8498,
+    "mode1_complex_mac_total_energy_ratio_int8_over_r3": 1.4042,
+    "mode1_complex_mac_total_energy_reduction_pct": 28.78,
+    "mode1_complex_mac_dynamic_energy_ratio_int8_over_r3": 1.3972,
+    "mode1_complex_mac_combinational_energy_ratio_int8_over_r3": 1.4909,
+    "leakage_power_ratio_int8_over_r3": 1.504,
+    "mode0_real_mac_total_energy_ratio_int8_over_r3": 1.324,
+    "mode0_real_mac_dynamic_energy_ratio_int8_over_r3": 1.311,
+    "r3_mode0_logtrig33_isolation_comb_power_reduction_pct": 22.18
+  },
+  "r3_0_projection_audit": {
+    "projected_r3_q10_area_um2": 1363.18,
+    "projected_area_ratio_vs_int8x2_24b": 2.39,
+    "projected_pe_energy_ratio_vs_int8x2": 2.34,
+    "projected_r3_q10_pe_energy_pJ": 2.071,
+    "measured_routed_r3_q10_area_um2": 2080.918,
+    "measured_routed_int8x2_24b_area_um2": 3094.378,
+    "measured_routed_area_ratio": 1.487,
+    "measured_mode1_total_energy_ratio": 1.4042,
+    "measured_mode1_dynamic_energy_ratio": 1.3972,
+    "projection_2x_falsified": true,
+    "root_causes_of_gap": [
+      "1. R3-0 8x8 Multiplier Area Overestimation: R3-0 deduced 651.97 um^2 per 8x8 signed multiplier (4x = 2,607.86 um^2) from 1 GHz (-D 1000) r1_local/asic.json by assuming 4.256 um^2 multi-output FA_X1 accumulator cells. In actual -D 5000 ABC single-output mapping, 1 signed 8x8 multiplier synthesizes to 466.03 um^2 (4x = 1,864.13 um^2, 743.7 um^2 smaller than R3-0 projected).",
+      "2. Amdahl's Law of Shared Sequential & Dual 24b Accumulator Floor: Both PEs share 85-86 DFF_X1 flip-flops (~389 um^2, 0.204-0.241 mW sequential+clock power) and dual 24-bit Brent-Kung accumulator carry chains (~483 um^2 combinational). Although the factored ROM tables themselves (LogTrig33 = 88.84 um^2 + 2x Exp2_64 = 223.97 um^2 = 312.81 um^2) are 5.96x smaller than the 4 multipliers (1,864.13 um^2), the ~1,088 um^2 fixed sequential + accumulator floor compresses full-PE routed area advantage to 1.487x (1.585x leaf PE without Stage-0 input flops).",
+      "3. Per-PE Mode 2 Transcendental Unit (+211.47 um^2 + 24 output pins): Embedding Polar RoPE and Riemann-sheet inv/sqrt/rsqrt inside every PE adds +211.47 um^2 to pe_r3_unified (vs 0 um^2 in pe_int8_complex); moving Mode 2 to a row-shared vector unit raises leaf-PE density advantage to ~1.79x.",
+      "4. Multi-Stage Combinational Cascade Switching: The 5-stage Sheet->Flat cascade (u/theta add -> octant fold -> LogTrig33 -> 11b atten add -> Exp2_64 -> barrel shift -> 24b acc add, 2.70 ns critical path) incurs intermediate net transitions across 18,566 um of routed wire, yielding 1.491x lower combinational energy and 1.404x lower total PE energy/Complex-MAC (3.623 pJ vs 5.087 pJ)."
+    ]
+  },
+  "r3_1_kill_test_gate": {
+    "criteria": {
+      "min_routed_area_advantage_for_pass": 2.0,
+      "min_routed_complex_mac_energy_advantage_for_pass": 2.0,
+      "min_fmax_MHz": 150.0,
+      "max_drc_violations": 0,
+      "max_inferred_mul_macc": 0,
+      "max_unannotated_vcd_pins": 0
+    },
+    "checks": {
+      "zero_inferred_mul_macc": true,
+      "zero_drc_and_antenna_and_electrical_limits": true,
+      "zero_unannotated_vcd_pins": true,
+      "fmax_ge_150_MHz": true,
+      "routed_area_ge_2_0x": false,
+      "routed_energy_ge_2_0x": false
+    },
+    "strict_2x_hard_gate_verdict": "STOP",
+    "verdict": "CONDITIONAL",
+    "architectural_decision": "CONDITIONAL (Strict >=2.0x Hard Gate: STOP): Post-route Nangate45 silicon confirms 0 multipliers, 0 DRC, 0 unannotated pins, 370.76 MHz Fmax (2.47x above 150 MHz), 1.487x smaller routed PE cell area (2,080.92 vs 3,094.38 um^2; 1.585x leaf PE), 1.404x lower energy per Complex MAC (3.623 vs 5.087 pJ), and 1.324x lower energy per Real MAC in Mode 0 (1.560 vs 2.065 pJ), BUT falsifies R3-0's 2.39x area / 2.34x energy projection (< 2.0x threshold). Per R3-0 Section 6 pre-registered discipline: (1) do NOT pitch R3 as >=2x smaller/lower-power than INT8x2 on uniform top-octave workloads; (2) for real-valued LLM tiles, keep R2 and add only the row-shared zero-multiplier Polar RoPE + Mode 2 LSE unit; (3) deploy the Unified R3 PE specifically on wide-dynamic-range Complex SSM/LRU, 2D/3D FNO spectral PDEs, and -62 dB phased-array DSP where linear INT8x2 fails functionally (42 dB floor) and 32-bit BF16x2 (~2x bandwidth, ~3.9k um^2) is the smallest working linear alternative."
+  }
+}

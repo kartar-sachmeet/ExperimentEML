@@ -72,6 +72,8 @@ def rejudge(rec: dict, idn=None, lost=()) -> dict:
     # Lean status / theorem / hypotheses / region from the exact-tree binding,
     # never the stored status (a stored "proved" with no bound theorem -> "unbound")
     out.update(rulebook.lean_fields(rec))
+    # display fields from the hex trees, never the stored ones
+    out.update(rulebook.display_fields(rec))
     prev = rec.get("rejudge") or {}
     out["rejudge"] = {"previous_label": rec.get("label"), "previous_holds": rec.get("holds"),
                       "previous_verifier": rec.get("verifier"),

@@ -66,7 +66,18 @@ if {[lindex $argv 2] eq "hbm32"} {
     foreach {domain clock} [list core $coreclock main $main hbm $hbm] {
         report_timing -delay_type max -from $clock -to $clock -nworst 1 \
             -max_paths 128 -file $out/${domain}_setup.rpt
+        # Include incoming inter-clock paths as well. Increase the limit
+        # until every failing endpoint fits, even on a badly failing route.
+        set limit 2000
+        while {[llength [get_timing_paths -delay_type max -to $clock \
+                -slack_lesser_than 0.0 -nworst 1 -max_paths $limit]] >= $limit} {
+            set limit [expr {2 * $limit}]
+        }
+        report_timing -delay_type max -to $clock \
+            -slack_lesser_than 0.0 -nworst 1 -max_paths $limit \
+            -file $out/${domain}_neg_setup.rpt
     }
+    if {[lindex $argv 3] eq "direct32"} {direct32_reports $out}
     foreach check {setup hold} {
         if {[get_property SLACK [get_timing_paths -$check -max_paths 1]] < 0} {
             error "negative $check slack"

@@ -1,0 +1,723 @@
+{
+  "audit": "Round 2 Track 1 Codex",
+  "date": "2026-12-28",
+  "verdict": "PASS_WITH_SCOPE_LIMITS",
+  "formal": "PASS",
+  "commercial_ppa": "PASS 3/3 at both stages, nonblind",
+  "prereg_sha256": "3f494b1e32fccffe934352113a702e8f52579e6259d706bc78fe87c2c922569d",
+  "lean_version": "4.19.0",
+  "lean": {
+    "modules": 147,
+    "theorems": 2449,
+    "axiom_counts": {
+      "depends on axioms: [propext, Quot.sound]": 358,
+      "does not depend on any axioms": 250,
+      "depends on axioms: [propext]": 1745,
+      "depends on axioms: [propext, Classical.choice, Quot.sound]": 96
+    },
+    "unsafe_compiler_specializations": 28,
+    "transcript_sha256": "06ba205dd03a0e785be41a9691545a84396144f2fec9b1d03a16deadb7e71b0d",
+    "theorem_count_by_module": {
+      "AigCore": 231,
+      "Bulk": 112,
+      "Exp16Flat": 4,
+      "Exp16Flat_Badgate": 1,
+      "Exp16Flat_Badgate_Dag": 1,
+      "Exp16Flat_Badgate_Def": 0,
+      "Exp16Flat_Badgate_Net": 1,
+      "Exp16Flat_Badout": 1,
+      "Exp16Flat_Badout_Dag": 1,
+      "Exp16Flat_Badout_Def": 0,
+      "Exp16Flat_Badout_Net": 1,
+      "Exp16Flat_Badport": 1,
+      "Exp16Flat_C00": 1,
+      "Exp16Flat_Dag": 1,
+      "Exp16Flat_Def": 0,
+      "Exp16Flat_Net": 1,
+      "Exp16Unpruned": 4,
+      "Exp16Unpruned_C00": 1,
+      "Exp16Unpruned_Dag": 1,
+      "Exp16Unpruned_Def": 0,
+      "Exp16Unpruned_Net": 1,
+      "Exp24Flat": 514,
+      "Exp24Flat_Badgate": 1,
+      "Exp24Flat_Badgate_Dag": 1,
+      "Exp24Flat_Badgate_Def": 0,
+      "Exp24Flat_Badgate_Net": 1,
+      "Exp24Flat_Badout": 1,
+      "Exp24Flat_Badout_Dag": 1,
+      "Exp24Flat_Badout_Def": 0,
+      "Exp24Flat_Badout_Net": 1,
+      "Exp24Flat_Badport": 1,
+      "Exp24Flat_C00": 8,
+      "Exp24Flat_C01": 8,
+      "Exp24Flat_C02": 8,
+      "Exp24Flat_C03": 8,
+      "Exp24Flat_C04": 8,
+      "Exp24Flat_C05": 8,
+      "Exp24Flat_C06": 8,
+      "Exp24Flat_C07": 8,
+      "Exp24Flat_C08": 8,
+      "Exp24Flat_C09": 8,
+      "Exp24Flat_C10": 8,
+      "Exp24Flat_C11": 8,
+      "Exp24Flat_C12": 8,
+      "Exp24Flat_C13": 8,
+      "Exp24Flat_C14": 8,
+      "Exp24Flat_C15": 8,
+      "Exp24Flat_C16": 8,
+      "Exp24Flat_C17": 8,
+      "Exp24Flat_C18": 8,
+      "Exp24Flat_C19": 8,
+      "Exp24Flat_C20": 8,
+      "Exp24Flat_C21": 8,
+      "Exp24Flat_C22": 8,
+      "Exp24Flat_C23": 8,
+      "Exp24Flat_C24": 8,
+      "Exp24Flat_C25": 8,
+      "Exp24Flat_C26": 8,
+      "Exp24Flat_C27": 8,
+      "Exp24Flat_C28": 8,
+      "Exp24Flat_C29": 8,
+      "Exp24Flat_C30": 8,
+      "Exp24Flat_C31": 8,
+      "Exp24Flat_Dag": 1,
+      "Exp24Flat_Def": 0,
+      "Exp24Flat_Net": 1,
+      "Exp24Unpruned": 514,
+      "Exp24Unpruned_C00": 8,
+      "Exp24Unpruned_C01": 8,
+      "Exp24Unpruned_C02": 8,
+      "Exp24Unpruned_C03": 8,
+      "Exp24Unpruned_C04": 8,
+      "Exp24Unpruned_C05": 8,
+      "Exp24Unpruned_C06": 8,
+      "Exp24Unpruned_C07": 8,
+      "Exp24Unpruned_C08": 8,
+      "Exp24Unpruned_C09": 8,
+      "Exp24Unpruned_C10": 8,
+      "Exp24Unpruned_C11": 8,
+      "Exp24Unpruned_C12": 8,
+      "Exp24Unpruned_C13": 8,
+      "Exp24Unpruned_C14": 8,
+      "Exp24Unpruned_C15": 8,
+      "Exp24Unpruned_C16": 8,
+      "Exp24Unpruned_C17": 8,
+      "Exp24Unpruned_C18": 8,
+      "Exp24Unpruned_C19": 8,
+      "Exp24Unpruned_C20": 8,
+      "Exp24Unpruned_C21": 8,
+      "Exp24Unpruned_C22": 8,
+      "Exp24Unpruned_C23": 8,
+      "Exp24Unpruned_C24": 8,
+      "Exp24Unpruned_C25": 8,
+      "Exp24Unpruned_C26": 8,
+      "Exp24Unpruned_C27": 8,
+      "Exp24Unpruned_C28": 8,
+      "Exp24Unpruned_C29": 8,
+      "Exp24Unpruned_C30": 8,
+      "Exp24Unpruned_C31": 8,
+      "Exp24Unpruned_Dag": 1,
+      "Exp24Unpruned_Def": 0,
+      "Exp24Unpruned_Net": 1,
+      "FlatCert": 83,
+      "Mul19Proof": 256,
+      "ParserTests": 46,
+      "Recip20": 34,
+      "Recip20_C00": 1,
+      "Recip20_C01": 1,
+      "Recip20_C02": 1,
+      "Recip20_C03": 1,
+      "Recip20_C04": 1,
+      "Recip20_C05": 1,
+      "Recip20_C06": 1,
+      "Recip20_C07": 1,
+      "Recip20_C08": 1,
+      "Recip20_C09": 1,
+      "Recip20_C10": 1,
+      "Recip20_C11": 1,
+      "Recip20_C12": 1,
+      "Recip20_C13": 1,
+      "Recip20_C14": 1,
+      "Recip20_C15": 1,
+      "Recip20_Dag": 1,
+      "Recip20_Def": 0,
+      "Recip20_Net": 1,
+      "RecipSpec": 4,
+      "Rsqrt16Flat": 4,
+      "Rsqrt16Flat_Badgate": 1,
+      "Rsqrt16Flat_Badgate_Dag": 1,
+      "Rsqrt16Flat_Badgate_Def": 0,
+      "Rsqrt16Flat_Badgate_Net": 1,
+      "Rsqrt16Flat_Badout": 1,
+      "Rsqrt16Flat_Badout_Dag": 1,
+      "Rsqrt16Flat_Badout_Def": 0,
+      "Rsqrt16Flat_Badout_Net": 1,
+      "Rsqrt16Flat_Badport": 1,
+      "Rsqrt16Flat_C00": 1,
+      "Rsqrt16Flat_Dag": 1,
+      "Rsqrt16Flat_Def": 0,
+      "Rsqrt16Flat_Net": 1,
+      "Rsqrt16Unpruned": 4,
+      "Rsqrt16Unpruned_C00": 1,
+      "Rsqrt16Unpruned_Dag": 1,
+      "Rsqrt16Unpruned_Def": 0,
+      "Rsqrt16Unpruned_Net": 1,
+      "Softmax8": 13,
+      "Specs": 59
+    },
+    "claims": {
+      "Exp16Flat.real_error": "∀ x < 2 ^ 16, |↑(VerifiedMathHW.circuit Exp16Flat.aag x) / 2 ^ 16 - Real.exp (-↑x / 2 ^ 12)| ≤ 49 / 2 ^ 22",
+      "Exp16Flat_Badgate.rejected": "CertiFlat.exp16Chunk Exp16Flat_Badgate.dag 0 = false",
+      "Exp16Flat_Badout.rejected": "CertiFlat.exp16Chunk Exp16Flat_Badout.dag 0 = false",
+      "Exp16Flat_Badport.rejected": "CertiFlat.isNet Exp16Flat_Badport.aag Exp16Flat.net Exp16Flat.want = false",
+      "Exp16Unpruned.real_error": "∀ x < 2 ^ 16, |↑(VerifiedMathHW.circuit Exp16Unpruned.aag x) / 2 ^ 16 - Real.exp (-↑x / 2 ^ 12)| ≤ 49 / 2 ^ 22",
+      "Exp24Flat.real_error": "∀ x < 2 ^ 24, |↑(VerifiedMathHW.circuit Exp24Flat.aag x) / 2 ^ 24 - Real.exp (-↑x / 2 ^ 20)| ≤ 1 / 2 ^ 23",
+      "Exp24Flat_Badgate.rejected": "CertiFlat.exp24Chunk Exp24Flat_Badgate.dag 1 = false",
+      "Exp24Flat_Badout.rejected": "CertiFlat.exp24Chunk Exp24Flat_Badout.dag 0 = false",
+      "Exp24Flat_Badport.rejected": "CertiFlat.isNet Exp24Flat_Badport.aag Exp24Flat.net Exp24Flat.want = false",
+      "Exp24Unpruned.real_error": "∀ x < 2 ^ 24, |↑(VerifiedMathHW.circuit Exp24Unpruned.aag x) / 2 ^ 24 - Real.exp (-↑x / 2 ^ 20)| ≤ 1 / 2 ^ 23",
+      "VerifiedMathHW.Mul19.mul19_sound": "∀ (a b : ℕ), a < 2 ^ 19 → b < 2 ^ 19 → VerifiedMathHW.circuit VerifiedMathHW.Mul19.aagMul19 (a + b * 2 ^ 19) = a * b",
+      "Recip20.spec": "∀ (x : ℕ), 2 ^ 16 ≤ x → x ≤ 2 ^ 19 → VerifiedMathHW.circuit Recip20.aag x * x ≤ 2 ^ 34 ∧ 2 ^ 34 < (VerifiedMathHW.circuit Recip20.aag x + 1) * x",
+      "Rsqrt16Flat.real_error": "∀ x < 2 ^ 16, |↑(VerifiedMathHW.circuit Rsqrt16Flat.aag x) / 2 ^ 16 - 1 / √(CertiFlat.rsqrtInput x)| ≤ 1 / 2 ^ 16",
+      "Rsqrt16Flat_Badgate.rejected": "CertiFlat.rsqrt16Chunk Rsqrt16Flat_Badgate.dag 0 = false",
+      "Rsqrt16Flat_Badout.rejected": "CertiFlat.rsqrt16Chunk Rsqrt16Flat_Badout.dag 0 = false",
+      "Rsqrt16Flat_Badport.rejected": "CertiFlat.isNet Rsqrt16Flat_Badport.aag Rsqrt16Flat.net Rsqrt16Flat.want = false",
+      "Rsqrt16Unpruned.real_error": "∀ x < 2 ^ 16, |↑(VerifiedMathHW.circuit Rsqrt16Unpruned.aag x) / 2 ^ 16 - 1 / √(CertiFlat.rsqrtInput x)| ≤ 1 / 2 ^ 16",
+      "CertiFlat.Softmax8.softmax8_error": "∀ (s : Fin 8 → ℕ), (∀ (i : Fin 8), s i < 2 ^ 16) → ∀ (i : Fin 8), |↑(CertiFlat.Softmax8.out s i) / 2 ^ 16 - Real.exp (↑(s i) / 2 ^ 12) / ∑ j, Real.exp (↑(s j) / 2 ^ 12)| ≤ 33 / 2 ^ 18"
+    }
+  },
+  "controls": {
+    "planted": 9,
+    "malformed_original": 21,
+    "additional_malformed": 7,
+    "swapped_names": "parse succeeds, isNet rejects",
+    "bulk_cases": 4
+  },
+  "yosys_version": "0.69 9f75ca1f9834a39a863915b5dae0c7b1e33533bc",
+  "synthesis": {
+    "exp16_r3_pruned_flat": {
+      "rtl": "/dev/shm/vmh_kt1_exp16_r3/exp16_r3_pruned_flat.v",
+      "rtl_sha256": "1e62d2dfbab1e98a202a80bc7d3c093d9375f5b2cf6e60cf3dc2f4acf80f8523",
+      "mapped_sha256": "30375413788160abe1c59f961413aaefae5b7e8278ec97113bb05c105f9f6e04",
+      "artifact": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+      "mapped_equal": true,
+      "synth": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+      "gr": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486",
+      "routed": "37dda77c492ea39dc0898860d20c05917163ed6c1832b3ad6f2dab4b23dc6486"
+    },
+    "exp16_unpruned_flat": {
+      "rtl": "/dev/shm/vmh_discover/exp_r3/exp16_rangered_conv.v",
+      "rtl_sha256": "8c383cdf04b257a1f4ed7117a395f8b863b734b075ae0adf065e05026075faaf",
+      "mapped_sha256": "e645e9b04f507935d516f2d840684766d7d804d4f10a83c75cf7e365442d1b0f",
+      "artifact": "7b57994d740e8b646d7e1f2fb5e3d6e28edf277da75d990c727f8f779fb6c8be",
+      "mapped_equal": true,
+      "synth": "7b57994d740e8b646d7e1f2fb5e3d6e28edf277da75d990c727f8f779fb6c8be",
+      "gr": "7b57994d740e8b646d7e1f2fb5e3d6e28edf277da75d990c727f8f779fb6c8be",
+      "routed": "7b57994d740e8b646d7e1f2fb5e3d6e28edf277da75d990c727f8f779fb6c8be"
+    },
+    "rsqrt16_pruned_flat": {
+      "rtl": "/dev/shm/vmh_kt1_rsqrt16/rsqrt16_pruned_flat.v",
+      "rtl_sha256": "29c473f37a4dde28a0368a0436c385078e08099578aad9de2f52ae0d7cba01b9",
+      "mapped_sha256": "5d549deaffc9a8abcb407e223c2a5185f572fe7ce4f2a05c9d9f447dfcdc8a07",
+      "artifact": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+      "mapped_equal": true,
+      "synth": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+      "gr": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007",
+      "routed": "6f1b343750225f90aea2365015de29395c7da5e96c5d3b72fce84d79118b5007"
+    },
+    "rsqrt16_unpruned_flat": {
+      "rtl": "/dev/shm/vmh_kt1_rsqrt16/rsqrt16_unpruned_flat.v",
+      "rtl_sha256": "358569875bcc8d1e8eb465dadbb89761d0d60b92c8d13f540748da5bf08a75f2",
+      "mapped_sha256": "708cca111d46848e691d704ed7af1c356bd2b165dd5f6158b96ff4b51cb89003",
+      "artifact": "c21f35681583f5a2c701858166323a0fb9c9cfc4860c1db33100318e42957dee",
+      "mapped_equal": true,
+      "synth": "c21f35681583f5a2c701858166323a0fb9c9cfc4860c1db33100318e42957dee",
+      "gr": "c21f35681583f5a2c701858166323a0fb9c9cfc4860c1db33100318e42957dee",
+      "routed": "c21f35681583f5a2c701858166323a0fb9c9cfc4860c1db33100318e42957dee"
+    },
+    "exp24_csa_flat": {
+      "rtl": "/dev/shm/vmh_kt1_exp24_csa/exp24_csa_flat.v",
+      "rtl_sha256": "d423435ca813665d8c87ad1d7db1da0b7ded3a3d36f5d4f18e5c6d54336f9f4d",
+      "mapped_sha256": "d425f9e0a6ae995d1b1928207a59c0cecbbe7a273a83798edcd736ffb748bfa8",
+      "artifact": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+      "mapped_equal": true,
+      "synth": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+      "gr": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de",
+      "routed": "ae54a37456c7fd97b10cdffe3ca86ec3efd6262b01c9aec88745929ba3cc03de"
+    },
+    "exp24_unpruned_flat": {
+      "rtl": "/dev/shm/vmh_exp24/exp24_flat.v",
+      "rtl_sha256": "2657fbfe719230238aa213a6483bf2d023e5de11be4c76b5c9912ecf4da915a5",
+      "mapped_sha256": "a20ff97b432e0d46ff180551c908131cb40da27e156d0c06c5a5f3486ff8a00f",
+      "artifact": "8d8ec8dd5ec89413c24b78b3060e7f33135774739cc85e8068d1b997c01d73bc",
+      "mapped_equal": true,
+      "synth": "8d8ec8dd5ec89413c24b78b3060e7f33135774739cc85e8068d1b997c01d73bc",
+      "gr": "8d8ec8dd5ec89413c24b78b3060e7f33135774739cc85e8068d1b997c01d73bc",
+      "routed": "8d8ec8dd5ec89413c24b78b3060e7f33135774739cc85e8068d1b997c01d73bc"
+    },
+    "recip20": {
+      "rtl": "/home/sachmeet/Documents/Kartar/Kartar2/ExperimentEML/experiments/certimath_flatten/recip20.v",
+      "rtl_sha256": "ce635d9598d960ee80e2d2771f18a9ab0c61b3503698a9188426ada532ceb41c",
+      "mapped_sha256": "9cd37910a4ddc736e7d36cb3c82b7b10c0ed99e429d236168d36e8aba1c63ed7",
+      "artifact": "5b38ceef5edd6ea2af44cf40f2e31719e5a2d725875aefe15379fb83a861db5a",
+      "synth": "5b38ceef5edd6ea2af44cf40f2e31719e5a2d725875aefe15379fb83a861db5a"
+    },
+    "mul19": {
+      "rtl": "/dev/shm/vmh_m1_mul19_4x4/mul19.v",
+      "rtl_sha256": "1ccd309f42702a6c57902c643349fbf7664f3fafd56196ea4b0ce6e431864433",
+      "mapped_sha256": "6866835dc831204ffa69fc2baa37a132303c38e4cc177c1aa4cd8e5899e3adbd",
+      "artifact": "b2279fdf5b67237ceff7c62043fd27fd41ace32b6237cd06a5f8a0a8980d4be5",
+      "synth": "b2279fdf5b67237ceff7c62043fd27fd41ace32b6237cd06a5f8a0a8980d4be5"
+    }
+  },
+  "arithmetic": {
+    "decimal80": {
+      "Exp16Flat": {
+        "x": 2715,
+        "y": 33777,
+        "max_error_ulp": "0.752691356928318330912130806629712759625060877614367618211987768556608745470"
+      },
+      "Exp16Unpruned": {
+        "x": 34,
+        "y": 64995,
+        "max_error_ulp": "0.748421759882679400310314364048632276446045906438555905443774519720264389561"
+      },
+      "Rsqrt16Flat": {
+        "x": 1903,
+        "y": 63713,
+        "max_error_ulp": "0.930205184948017592597593504515677268678855035071397319152369374679182002496"
+      },
+      "Rsqrt16Unpruned": {
+        "x": 1396,
+        "y": 64184,
+        "max_error_ulp": "0.921855835348677462334628981902123949420398887954184248302427524888812328282"
+      },
+      "Exp24Flat": {
+        "x": 62203,
+        "y": 15810911,
+        "max_error_ulp": "1.591388884621118554515004305026346486493489891404463142623449030097190157"
+      },
+      "Exp24Unpruned": {
+        "x": 35316,
+        "y": 16221568,
+        "max_error_ulp": "1.598221030876350024896283113354214702398884276368621629211576779176311640"
+      },
+      "softmax8": {
+        "vectors": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            65535,
+            65535,
+            65535,
+            65535,
+            65535,
+            65535,
+            65535,
+            65535
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            65535
+          ],
+          [
+            65535,
+            65535,
+            65535,
+            65535,
+            65535,
+            65535,
+            65535,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            32767,
+            32768,
+            65534,
+            65535
+          ],
+          [
+            0,
+            65535,
+            0,
+            65535,
+            0,
+            65535,
+            0,
+            65535
+          ],
+          [
+            65535,
+            65534,
+            65533,
+            65532,
+            65531,
+            65530,
+            65529,
+            65528
+          ]
+        ],
+        "max_sample_error_ulp": "1.0017092276163074946380116284964822189149357618959223861851297160746055718339"
+      }
+    },
+    "method": "Python integer bit planes and NumPy longdouble (63 fraction bits), exhaustive for both arms and numerical faults",
+    "results": {
+      "Exp16Flat": {
+        "max_ulp": 0.7526913569283167,
+        "witness": 2715,
+        "violations": 0
+      },
+      "Exp16Unpruned": {
+        "max_ulp": 0.7484217598826781,
+        "witness": 34,
+        "violations": 0
+      },
+      "Exp16Flat_Badgate": {
+        "max_ulp": 8188.0,
+        "witness": 0,
+        "violations": 4009
+      },
+      "Exp16Flat_Badout": {
+        "max_ulp": 256.7178442733871,
+        "witness": 1850,
+        "violations": 65536
+      },
+      "Rsqrt16Flat": {
+        "max_ulp": 0.9302051849480151,
+        "witness": 1903,
+        "violations": 0
+      },
+      "Rsqrt16Unpruned": {
+        "max_ulp": 0.9218558353486763,
+        "witness": 1396,
+        "violations": 0
+      },
+      "Rsqrt16Flat_Badgate": {
+        "max_ulp": 1.914335017025369,
+        "witness": 43150,
+        "violations": 31202
+      },
+      "Rsqrt16Flat_Badout": {
+        "max_ulp": 256.930205184948,
+        "witness": 1903,
+        "violations": 65536
+      },
+      "Exp24Flat": {
+        "max_ulp": 1.5913888846207556,
+        "witness": 62203,
+        "violations": 0
+      },
+      "Exp24Unpruned": {
+        "max_ulp": 1.5982210308766298,
+        "witness": 35316,
+        "violations": 0
+      },
+      "Exp24Flat_Badgate": {
+        "max_ulp": 17.315925269144827,
+        "witness": 231917,
+        "violations": 4039424
+      },
+      "Exp24Flat_Badout": {
+        "max_ulp": 4097.500285888164,
+        "witness": 62452,
+        "violations": 16777216
+      }
+    },
+    "recip20_exact_inclusive": [
+      65536,
+      524288
+    ],
+    "mul19_vectors": 65536,
+    "mul19_seed": 42
+  },
+  "physical": {
+    "stage_ratios": {
+      "exp16": {
+        "gr": {
+          "area_um2": 0.9219321033860244,
+          "delay_ns": 0.9438985736925515
+        },
+        "dr": {
+          "area_um2": 0.9212636587945012,
+          "delay_ns": 0.9311391269354339
+        }
+      },
+      "rsqrt16": {
+        "gr": {
+          "area_um2": 0.9250052079716686,
+          "delay_ns": 0.9521854041150393
+        },
+        "dr": {
+          "area_um2": 0.9259696927568469,
+          "delay_ns": 0.8880200303415272
+        }
+      },
+      "exp24": {
+        "gr": {
+          "area_um2": 0.867462777386906,
+          "delay_ns": 0.951345359788943
+        },
+        "dr": {
+          "area_um2": 0.8665058226790022,
+          "delay_ns": 0.941283706798329
+        }
+      }
+    },
+    "logs": {
+      "exp16_flat_proved.log": {
+        "aborted": true,
+        "violations": []
+      },
+      "exp16_unpruned_flat.log": {
+        "aborted": true,
+        "violations": [
+          "3564"
+        ]
+      },
+      "rsqrt16_flat_proved.log": {
+        "aborted": true,
+        "violations": []
+      },
+      "rsqrt16_unpruned_flat.log": {
+        "aborted": true,
+        "violations": []
+      },
+      "exp16_flat_proved.dr.log": {
+        "buffers": 141,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 14.1143,
+        "vectorless_power_mw": 143.13,
+        "area_um2": 20909,
+        "util_pct": 53,
+        "violations": [
+          1468,
+          693,
+          525,
+          37,
+          4,
+          3,
+          3,
+          0
+        ],
+        "skipped_enclosures": 10
+      },
+      "exp16_flat_proved.gr.log": {
+        "buffers": 145,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 13.401,
+        "vectorless_power_mw": 143.1,
+        "area_um2": 20938,
+        "util_pct": 53
+      },
+      "exp16_flat_proved.sta.log": {
+        "delay_ns": 11.8822,
+        "vectorless_power_mw": 124.28999999999999
+      },
+      "exp16_unpruned_flat.dr.log": {
+        "buffers": 168,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 15.1581,
+        "vectorless_power_mw": 178.07999999999998,
+        "area_um2": 22696,
+        "util_pct": 54,
+        "violations": [
+          1316,
+          841,
+          914,
+          42,
+          0
+        ],
+        "skipped_enclosures": 10
+      },
+      "exp16_unpruned_flat.gr.log": {
+        "buffers": 170,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 14.1975,
+        "vectorless_power_mw": 182.49,
+        "area_um2": 22711,
+        "util_pct": 54
+      },
+      "exp16_unpruned_flat.sta.log": {
+        "delay_ns": 13.5683,
+        "vectorless_power_mw": 157.82999999999998
+      },
+      "exp24_flat_proved.dr.log": {
+        "buffers": 392,
+        "resized": 0,
+        "density": 0.73,
+        "delay_ns": 16.1096,
+        "vectorless_power_mw": 88.76299999999999,
+        "area_um2": 45612,
+        "util_pct": 54,
+        "violations": [
+          3578,
+          2477,
+          2301,
+          100,
+          0
+        ],
+        "skipped_enclosures": 10
+      },
+      "exp24_flat_proved.gr.log": {
+        "buffers": 393,
+        "resized": 0,
+        "density": 0.73,
+        "delay_ns": 14.6765,
+        "vectorless_power_mw": 87.423,
+        "area_um2": 45619,
+        "util_pct": 54
+      },
+      "exp24_flat_proved.sta.log": {
+        "delay_ns": 12.2123,
+        "vectorless_power_mw": 82.39699999999999
+      },
+      "exp24_unpruned_flat.dr.log": {
+        "buffers": 479,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 17.1145,
+        "vectorless_power_mw": 106.03,
+        "area_um2": 52639,
+        "util_pct": 54,
+        "violations": [
+          3703,
+          2556,
+          2402,
+          78,
+          0
+        ],
+        "skipped_enclosures": 10
+      },
+      "exp24_unpruned_flat.gr.log": {
+        "buffers": 472,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 15.4271,
+        "vectorless_power_mw": 107.69,
+        "area_um2": 52589,
+        "util_pct": 54
+      },
+      "exp24_unpruned_flat.sta.log": {
+        "delay_ns": 12.5573,
+        "vectorless_power_mw": 101.49
+      },
+      "rsqrt16_flat_proved.dr.log": {
+        "buffers": 150,
+        "resized": 0,
+        "density": 0.73,
+        "delay_ns": 7.1998,
+        "vectorless_power_mw": 8.9451,
+        "area_um2": 13321,
+        "util_pct": 55,
+        "violations": [
+          1930,
+          1360,
+          1108,
+          58,
+          0
+        ],
+        "skipped_enclosures": 10
+      },
+      "rsqrt16_flat_proved.gr.log": {
+        "buffers": 150,
+        "resized": 0,
+        "density": 0.73,
+        "delay_ns": 6.7011,
+        "vectorless_power_mw": 8.668199999999999,
+        "area_um2": 13321,
+        "util_pct": 55
+      },
+      "rsqrt16_flat_proved.sta.log": {
+        "delay_ns": 5.5553,
+        "vectorless_power_mw": 7.1549
+      },
+      "rsqrt16_unpruned_flat.dr.log": {
+        "buffers": 173,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 8.1077,
+        "vectorless_power_mw": 11.209999999999999,
+        "area_um2": 14386,
+        "util_pct": 56,
+        "violations": [
+          2207,
+          1184,
+          1100,
+          106,
+          0
+        ],
+        "skipped_enclosures": 10
+      },
+      "rsqrt16_unpruned_flat.gr.log": {
+        "buffers": 175,
+        "resized": 0,
+        "density": 0.74,
+        "delay_ns": 7.0376,
+        "vectorless_power_mw": 10.706,
+        "area_um2": 14401,
+        "util_pct": 56
+      },
+      "rsqrt16_unpruned_flat.sta.log": {
+        "delay_ns": 5.9107,
+        "vectorless_power_mw": 8.9402
+      }
+    },
+    "summary_logs_cross_checked": 4,
+    "io": "sg13g2_buf_4, 0.05 pF, zero I/O delay, unconstrained maximum arrival",
+    "density_requested": 0.6,
+    "power": "vectorless",
+    "drc": "router only, 10 DRT-0349 warnings per run",
+    "rerouted": false
+  },
+  "corrections": [
+    "Reject missing, duplicate, misnamed or malformed axiom reports",
+    "Bind formal gate to preregistered subject hashes",
+    "Compare raw metrics before rounding",
+    "Correct exp24 area rounding and qualify physical claims"
+  ],
+  "tests": {
+    "track1_passed": 16,
+    "skipped": 0,
+    "tool_index_tests_passed": 10,
+    "tool_index_check": "stale, outside write scope"
+  },
+  "limits": [
+    "Imported compiled proofs, no full source rebuild",
+    "Softmax uses Nat glue, no complete chip",
+    "Trusted RTL and Liberty translation",
+    "No independent timestamp or signoff"
+  ]
+}

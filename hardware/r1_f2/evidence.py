@@ -22,11 +22,14 @@ def report(folder=ARCHIVE):
     inputs = json.loads(read("inputs.json"))
     for name, expected in inputs.items():
         path = folder / name if name == "sources.txt" else Path(name)
-        # These three sources have since gained optional datapaths.
+        # These sources have changed since the historical timing run.
         # Keep validating the exact bytes used for this historical run.
         if name in ("hardware/r1_exec/r1_exec.sv", "hardware/r1_parallel/bank.sv",
                     "hardware/r1_f2/smoke.sv"):
             path = folder / (Path(name).name + ".snapshot")
+        elif name in ("hardware/qwen_fixed/qf_pe.v", "hardware/qwen_stream/bank.sv",
+                      "hardware/qwen_hbm/hbm_bank.sv"):
+            path = folder / (name.removeprefix("hardware/").replace("/", "_") + ".snapshot")
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"changed build input {name}")
     if "r1_f2_smoke" not in timing or "Design State      : Routed" not in timing:

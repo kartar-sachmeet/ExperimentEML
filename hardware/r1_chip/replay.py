@@ -40,14 +40,19 @@ def workload(mode, dots):
 
 def replay(paired=True, dots=128, gates=None, cells=None, trace=None):
     model = ReferenceChip(with_int8=paired)
+    stream = stimulus(paired, dots) if trace is None else workload(trace, dots)
+    pairs = ((c, model.step(c).uo_out) for c in stream)
+    params = '' if gates else f'#(.WITH_INT8({int(paired)}))'
+    simulate(pairs, gates, cells, trace is not None, params=params)
+
+
+def simulate(pairs, gates, cells, dump, *, top="tt_um_r1_dot", params=""):
+    """Compare all three output buses after every command, optionally tracing gates."""
     with TemporaryDirectory() as temp:
         folder = Path(temp)
         with (folder/'vectors').open('w') as f:
-            stream = stimulus(paired, dots) if trace is None else workload(trace, dots)
-            for count, c in enumerate(stream, 1):
-                expected = model.step(c)
-                print(c.ui_in, c.uio_in, c.ena, c.rst_n, expected.uo_out, file=f)
-        params = '' if gates else f'#(.WITH_INT8({int(paired)}))'
+            for count, (c, expected) in enumerate(pairs, 1):
+                print(c.ui_in, c.uio_in, c.ena, c.rst_n, expected, file=f)
         (folder/'replay.sv').write_text("""
 `timescale 1ns/1ps
 module replay;
@@ -57,7 +62,7 @@ module replay;
   reg [7:0] ui_in, uio_in, expected;
   wire [7:0] uo_out, uio_out, uio_oe;
   integer file_id, n=0;
-  tt_um_r1_dot PARAMS dut(.*);
+  TOP PARAMS dut(.*);
   initial begin
     TRACE
     file_id=$fopen("vectors","r");
@@ -72,14 +77,14 @@ module replay;
     $finish;
   end
 endmodule
-""".replace('TRACE', '$dumpfile("gate.vcd"); $dumpvars(0,dut);' if trace is not None else '')
-             .replace('PARAMS', params).replace('COUNT', str(count)))
+""".replace('TRACE', '$dumpfile("gate.vcd"); $dumpvars(0,dut);' if dump else '')
+             .replace('TOP', top).replace('PARAMS', params).replace('COUNT', str(count)))
         sources = ([Path(gates).resolve(), Path(cells).resolve()] if gates else
                    [HERE.parent/'r1_local/pe.sv', HERE/'tt_um_r1_dot.sv'])
         subprocess.run(['iverilog','-g2012','-s','replay','-o','sim','replay.sv',*sources],
                        cwd=folder, check=True)
         subprocess.run(['vvp','sim'], cwd=folder, check=True)
-        if trace is not None:
+        if dump:
             with (folder/'gate.vcd').open('rb') as source, Path("gate.vcd").open('xb') as out:
                 shutil.copyfileobj(source, out)
 

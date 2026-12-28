@@ -1,0 +1,149 @@
+{
+  "audit_round": 2,
+  "track": 5,
+  "auditor": "Gemini",
+  "target_author": "Codex",
+  "date": "2026-12-28",
+  "overall_verdict": "SCOPE_NARROWED",
+  "sub_verdicts": {
+    "wave_direction_2": {
+      "original_verdict": "STOP_WAVE_DIRECTION2",
+      "audit_verdict": "CONFIRMED",
+      "audited_gate": "STOP_WAVE_DIRECTION2"
+    },
+    "wave_direction_3": {
+      "original_verdict": "PASS_D3",
+      "audit_verdict": "SCOPE_NARROWED",
+      "audited_gate": "CONDITIONAL_SOFTWARE_ONLY"
+    },
+    "bilinear_gate_1_and_2": {
+      "original_verdict": "PARK_REFERENCE_LIBRARY",
+      "audit_verdict": "CONFIRMED",
+      "audited_gate": "PARK_REFERENCE_LIBRARY"
+    }
+  },
+  "integrity_checks": {
+    "ledger_cold_repro_diffs": 0,
+    "checkpoints_checked": 60,
+    "nonfinite_checkpoints": 0,
+    "payload_sha256_mismatches": 0,
+    "payload_byte_mismatches": 0,
+    "data_leakage_detected": false,
+    "md_vs_json_table_mismatches": 0,
+    "unit_tests_before": "9/9 PASS",
+    "unit_tests_after": "12/12 PASS"
+  },
+  "part_a_witnesses": {
+    "signed_real_seed101_lr006": {
+      "Real": 1.831723928451538,
+      "SignedReal": 1.6928,
+      "W3": 1.677753210067749,
+      "W3_gap_closed_by_sign_pct": 90.2,
+      "W3_residual_vs_SignedReal": -0.0150,
+      "Real4": 1.7283930778503418,
+      "SignedReal4": 1.6080,
+      "W4": 1.5669832229614258,
+      "W4_gap_closed_by_sign_pct": 74.6,
+      "W4_residual_vs_SignedReal4": -0.0410,
+      "RealHybrid": 1.7030998468399048,
+      "SignedRealHybrid": 1.6415,
+      "Hybrid": 1.5795152187347412,
+      "Hybrid_gap_closed_by_sign_pct": 49.8,
+      "Hybrid_residual_vs_SignedRealHybrid": -0.0620
+    },
+    "lr_ceiling_check_seed101_lr012": {
+      "B0_lr006_nll": 1.8622238996311893,
+      "B0_lr012_pilot_val": 2.8072,
+      "B0_lr012_nll": 2.0286,
+      "Real4_lr006_nll": 1.7283930778503418,
+      "Real4_lr012_pilot_val": 2.6759,
+      "Real4_lr012_nll": 1.8301,
+      "W4_lr006_nll": 1.5669832229614258,
+      "W4_lr012_pilot_val": 2.5705,
+      "W4_lr012_nll": 1.6685,
+      "baseline_starvation_ruled_out": true
+    },
+    "scope_reversal_and_multihop": {
+      "B0_direct_pairs": "559/768 (72.79%)",
+      "B0_multihop_pairs": "13/1536 (0.85%)",
+      "Real4_direct_pairs": "693/768 (90.23%)",
+      "Real4_multihop_pairs": "8/1536 (0.52%)",
+      "W4_direct_pairs": "715/768 (93.10%)",
+      "W4_multihop_pairs": "0/1536 (0.00%)",
+      "RealHybrid_direct_pairs": "671/768 (87.37%)",
+      "RealHybrid_multihop_pairs": "5/1536 (0.33%)",
+      "Hybrid_direct_pairs": "602/768 (78.39%)",
+      "Hybrid_multihop_pairs": "1/1536 (0.07%)",
+      "Hybrid_minus_RealHybrid_direct_pp": -8.984375,
+      "W4_minus_Real4_direct_pp": 2.864583,
+      "real_controls_already_clear_b0_competitive_gates": true
+    },
+    "scan_max_logit_diff_root_cause_seed101": {
+      "W3_pure_fp32_max_diff": 1.34e-05,
+      "W4_pure_fp32_max_diff": 9.54e-06,
+      "Hybrid_pure_fp32_max_diff": 1.24e-05,
+      "deployed_bf16_hook_nll_diff_64frames_max": 1.0e-05
+    },
+    "deploy_bf16_hook_bug": {
+      "affected_arms": ["B2", "Native"],
+      "b2_64frame_nll_delta": 0.000078,
+      "native_64frame_nll_delta": 0.000014,
+      "verdict_impact": "none",
+      "fixed_in": "experiments/wave_killtest/run.py"
+    }
+  },
+  "part_b_witnesses": {
+    "gate1_literature_audit": {
+      "kernels_checked": 13,
+      "total_naive_products": 335,
+      "total_catalog_products": 197,
+      "genuinely_new_ranks": 0,
+      "suboptimal_separated_bilinear": ["sym4_matmul_44mult"],
+      "suboptimal_commutative": ["sym4_matmul_44mult", "mat333_23mult"],
+      "bn254_p_mod_4": 1,
+      "bn254_7mult_quat_trials_passed": 50,
+      "bn254_14mult_cmat2_trials_passed": 50
+    },
+    "ubsan_overflow_witness": {
+      "old_commit_reproduced": "3954548^",
+      "old_exit_code": 1,
+      "old_stderr": "<stdin>:7:13: runtime error: signed integer overflow: 4611686018427387904 * 4 cannot be represented in type 'long long int'",
+      "working_all_13_extremes_ubsan_o3_exit_code": 0,
+      "ubsan_log_provenance_note": "ubsan.log records pytest output; raw UBSan stderr witness is in overflow.json"
+    },
+    "gate2_c99_and_prover": {
+      "c99_dce_detected": false,
+      "c99_asm_imul_count_4kernel_probe": 234,
+      "c99_all_39_medians_slower_than_ref": true,
+      "prover_live_rerun_constraints": {
+        "reference": 4736,
+        "fast": 4480
+      },
+      "prover_qap_fft_domain_size": {
+        "reference": 8192,
+        "fast": 8192
+      },
+      "prover_constraint_fraction": 0.10810810810810811,
+      "prover_amdahl_ceiling": 1.0571428571428572,
+      "prover_ratio_of_medians": 1.0384289294993483,
+      "prover_median_of_paired_ratios": 1.0337,
+      "prover_pairs_slower_for_fast": "3/8",
+      "prover_checked_speedup": 1.0179980509462565,
+      "prover_fast_overhead_pct": {
+        "witness_ms": 12.53,
+        "synthesis_ms": 16.71,
+        "inline_ms": 31.87
+      }
+    }
+  },
+  "files_modified_or_created": [
+    "experiments/wave_killtest/run.py",
+    "experiments/wave_killtest/ledger.py",
+    "experiments/fast_bilinear_gate/audit.py",
+    "docs/research/WAVE_AND_BILINEAR_KILLTEST.json",
+    "docs/research/WAVE_AND_BILINEAR_KILLTEST.md",
+    "tests/test_wave_and_bilinear_killtest.py",
+    "docs/research/AUDIT_R2_TRACK5_GEMINI.md",
+    "docs/research/AUDIT_R2_TRACK5_GEMINI.json"
+  ]
+}

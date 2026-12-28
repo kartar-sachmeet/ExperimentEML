@@ -1,18 +1,18 @@
 // Single outstanding read for initial bring-up on the CL_MEM_PERF ATG port.
 // Four weight channels, KV and the constant reader share the same 512-bit bus.
 // Requests are INCR, 32-byte aligned and contained in one 4 KiB page.
-module r1_f2_read (
+module r1_f2_read #(parameter integer LANES=6) (
     input logic clk, rst,
-    input logic [5:0] req,
-    input logic [36:0] addr [0:5],
-    input logic [7:0] len [0:5],
-    input logic [2:0] id [0:5],
+    input logic [LANES-1:0] req,
+    input logic [36:0] addr [0:LANES-1],
+    input logic [7:0] len [0:LANES-1],
+    input logic [2:0] id [0:LANES-1],
 `ifdef R1_BUFFERED
     output wire pair_line,
 `endif
-    output logic [5:0] grant,
-    output logic [5:0] valid,
-    input logic [5:0] ready,
+    output logic [LANES-1:0] grant,
+    output logic [LANES-1:0] valid,
+    input logic [LANES-1:0] ready,
     output logic [511:0] data,
     output logic [2:0] tag,
     output logic last, protocol_fault,
@@ -24,10 +24,18 @@ module r1_f2_read (
 );
     typedef enum logic [1:0] {PICK, ADDRESS, DATA, DRAIN} phase_t;
     phase_t phase;
-    logic [2:0] index;
+    logic [3:0] index;
     logic [7:0] left;
     logic upper;
-    wire full = index==5;
+`ifdef R1_BATCH4
+    // B=4: odd lanes (1,3,5,7) carry 512-bit ROM constants; even lanes (0,2,4,6) carry 256-bit KV reads.
+    wire full = index[0];
+`elsif R1_BATCH2
+    // Context 1's constants take lane 3. Like lane 5 they return whole 512-bit lines.
+    wire full = index==4'd5 || index==4'd3;
+`else
+    wire full = index==4'd5;
+`endif
 `ifdef R1_BUFFERED
     // On weight channels enqueue a whole aligned pair. A leading upper
     // or trailing lower beat occupies one queue entry by itself.
@@ -38,9 +46,9 @@ module r1_f2_read (
     wire consumed = upper || left==0 || full || pair_line;
     wire expected_last = left==0 || (!upper && left==1);
     wire malformed = m_rlast != expected_last;
-    assign grant = phase==PICK && !rst && req[index] ? 6'b1<<index : 0;
+    assign grant = phase==PICK && !rst && req[index] ? ({{(LANES-1){1'b0}}, 1'b1}<<index) : '0;
     assign m_arvalid = phase==ADDRESS && !rst;
-    assign valid = phase==DATA && m_rvalid && !rst ? 6'b1<<index : 0;
+    assign valid = phase==DATA && m_rvalid && !rst ? ({{(LANES-1){1'b0}}, 1'b1}<<index) : '0;
     assign m_rready = !rst && (phase==DRAIN || (phase==DATA && consumed && ready[index]));
     assign data = upper ? {256'b0,m_rdata[511:256]} : m_rdata;
     assign response = malformed ? 2'b10 : m_rresp;
@@ -56,13 +64,13 @@ module r1_f2_read (
                 left<=len[index];
                 tag<=id[index];
                 phase<=ADDRESS;
-            end else index<=index==5 ? 0 : index+1'b1;
+            end else index<=index==4'(LANES-1) ? 4'd0 : index+4'd1;
             ADDRESS: if(m_arready) phase<=DATA;
             DATA: if(m_rvalid && ready[index]) begin
                 if(malformed) protocol_fault<=1;
                 if(last) begin
-                    phase<=m_rlast ? PICK : DRAIN;
-                    index<=index==5 ? 0 : index+1'b1;
+                    if (m_rlast) phase<=PICK; else phase<=DRAIN;
+                    index<=index==4'(LANES-1) ? 4'd0 : index+4'd1;
                 end else begin
                     left<=left-(pair_line ? 8'd2 : 8'd1);
                     upper<=!upper && !pair_line;

@@ -22,14 +22,14 @@ def bench():
 
 TB = r"""
 `timescale 1ns/1ps
-module tb;
+module tb #(parameter LATENCY=1);
     localparam integer CAP=131072, BANKS=16;
     reg clk=0, rst=1, issue=0;
     reg [31:0] addr;
     reg [63:0] value;
     /*PORT*/
     wire [63:0] got;
-    r1_scratch_candidate dut(.clk,.rst,.rd,.wr,.wd,.we,.mem(got));
+    r1_scratch_candidate #(.LATENCY(LATENCY)) dut(.clk,.rst,.rd,.wr,.wd,.we,.mem(got));
     always @(posedge clk) begin
         we <= 0;
         if (issue && !rst) write_word(addr,value);
@@ -37,12 +37,20 @@ module tb;
     function automatic [63:0] pattern(input [31:0] a);
         pattern=64'h9e3779b97f4a7c15*(a+1);
     endfunction
+    // Delay the independent flat RAM response and its check tag together.
+    // Reset cancels writes, but an in-flight read still reaches the output.
+    reg check_d=0;
+    reg [18:0] rd_d;
+    reg [63:0] expected_d;
     task tick(input [18:0] r, input check);
         begin
             rd=r;
             #5 clk=1; #4;
-            if (check && (^mem===1'bx || got!==mem))
+            if (LATENCY==1 && check && (^mem===1'bx || got!==mem))
                 $fatal(1,"mismatch rd=%0d ref=%h got=%h",rd,mem,got);
+            if (LATENCY==2 && check_d && (^expected_d===1'bx || got!==expected_d))
+                $fatal(1,"mismatch rd=%0d ref=%h got=%h",rd_d,expected_d,got);
+            check_d=check; rd_d=r; expected_d=mem;
             clk=0; #1;
         end
     endtask
@@ -81,6 +89,10 @@ module tb;
             tick(i,1);
             if (mem!==~pattern(i)) $fatal(1,"readback");
         end
+        // Drain the final read while switching banks. The padded tail must
+        // reject writes without aliasing the first or last logical word.
+        issue=1; addr=SIZE; value=0; tick(SIZE-1,1);
+        issue=0; tick(0,1); tick(SIZE-1,1); tick(0,1);
         $display("PASS 316288");
         $finish;
     end
@@ -90,17 +102,28 @@ endmodule
 
 @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"), "Icarus required")
 class ScratchCandidate(unittest.TestCase):
-    def simulate(self, source):
+    def simulate(self, source, latency=1, extra_defines=()):
         with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
             Path(tmp, "tb.sv").write_text(bench())
             Path(tmp, "dut.sv").write_text(source)
-            subprocess.run(["iverilog", "-g2012", "-DR1_PAGED", "-s", "tb", "-o", "sim",
+            subprocess.run(["iverilog", "-g2012", "-DR1_PAGED", *extra_defines, "-s", "tb",
+                            f"-Ptb.LATENCY={latency}", "-o", "sim",
                             HERE / "model.sv", "dut.sv", "tb.sv"], cwd=tmp, check=True)
             return subprocess.run(["vvp", "sim"], cwd=tmp, capture_output=True,
                                   text=True, timeout=600)
 
     def test_match(self):
         run = self.simulate(RTL.read_text())
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("PASS 316288", run.stdout)
+
+    def test_ultra_registered_output(self):
+        run = self.simulate(RTL.read_text(), latency=2, extra_defines=("-DR1_ULTRA_SCRATCH",))
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("PASS 316288", run.stdout)
+
+    def test_registered_output(self):
+        run = self.simulate(RTL.read_text(), latency=2)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertIn("PASS 316288", run.stdout)
 

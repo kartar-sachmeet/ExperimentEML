@@ -41,14 +41,18 @@ def main() -> None:
         _run(["gcc", "-O2", "-std=c99", str(src), "-lm", "-o", str(exe)], "Product 1: eml-integrators C99 compile")
         _run([str(exe)], "Product 1: eml-integrators C99 run")
 
-    # 2. eml-fast-bilinear (11 kernels: Python FHE/block + RTL area + pytest + C99 90k checks)
-    _run([py, str(PROD_DIR / "eml-fast-bilinear" / "benchmark_fhe_and_block.py")], "Product 2: eml-fast-bilinear (11 Kernels FHE/Block)")
-    _run([py, str(PROD_DIR / "eml-fast-bilinear" / "rtl_area_report.py")], "Product 2: RTL DSP48/R1CS Area Report")
-    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-fast-bilinear" / "test_eml_fast_bilinear.py")], "Product 2: pytest suite")
+    # Width models always run. Only live simulation needs iverilog and vvp.
+    bilinear = PROD_DIR / "eml-fast-bilinear"
+    _run([py, str(bilinear / "benchmark_fhe_and_block.py")], "Product 2: eml-fast-bilinear (13 Kernels FHE/Block)")
+    _run([py, str(bilinear / "rtl_area_report.py")], "Product 2: RTL DSP48/R1CS Area Report")
+    _run([py, "-m", "pytest", "-q", "-rs", str(bilinear / "test_eml_fast_bilinear.py"),
+          str(bilinear / "test_rtl_widths.py")], "Product 2: pytest suite including RTL widths")
 
     # 3. eml-certify (256-bit Arb DualArb continuum verifier + synthesizer + adversarial pytest)
     _run([py, str(PROD_DIR / "eml-certify" / "eml_certify.py"), "builtin"], "Product 3: eml-certify (8 Kernels Arb 256b)")
     _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-certify" / "test_eml_certify.py")], "Product 3: pytest adversarial suite")
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-certify" / "test_pilot.py")], "Product 3: activation pilot")
+    _run([py, "-m", "pytest", "-q", str(PROD_DIR / "eml-certify" / "test_audit_customer_kernel.py")], "Product 3: customer audit bundle")
     rep3 = json.loads((PROD_DIR / "eml-certify" / "certification_report.json").read_text())
     assert rep3["all_passed"], "Not all eml-certify kernels passed!"
 

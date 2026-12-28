@@ -1,0 +1,77 @@
+{
+  "mode": "dots_micro_probe",
+  "device": "cuda",
+  "gpu_name": "NVIDIA A40",
+  "compiled_requested": true,
+  "parity": {
+    "eager_equals_cpp": true,
+    "compiled_equals_cpp": true,
+    "compiled_equals_eager": true
+  },
+  "benchmarks": [
+    {
+      "shape": "q_o_proj_3584x3584",
+      "m_tokens": 508,
+      "k_in": 3584,
+      "n_out": 3584,
+      "lookups": 6525288448,
+      "eager_s": 0.5551,
+      "compiled_warmup_s": 1.3237,
+      "compiled_steady_s": 0.0245,
+      "speedup_x": 22.7,
+      "sec_per_1e12_lookups_eager": 85.0664,
+      "sec_per_1e12_lookups_compiled": 3.7479,
+      "projected_32doc_dot_only_eager_s": 2632.6,
+      "projected_32doc_dot_only_compiled_s": 116.0
+    },
+    {
+      "shape": "gate_up_3584x18944_1blk",
+      "m_tokens": 508,
+      "k_in": 3584,
+      "n_out": 1024,
+      "lookups": 1864368128,
+      "eager_s": 0.1585,
+      "compiled_warmup_s": 0.0071,
+      "compiled_steady_s": 0.007,
+      "speedup_x": 22.72,
+      "sec_per_1e12_lookups_eager": 84.997,
+      "sec_per_1e12_lookups_compiled": 3.7415,
+      "projected_32doc_dot_only_eager_s": 2630.4,
+      "projected_32doc_dot_only_compiled_s": 115.8
+    },
+    {
+      "shape": "down_18944x3584_1blk",
+      "m_tokens": 508,
+      "k_in": 18944,
+      "n_out": 1024,
+      "lookups": 9854517248,
+      "eager_s": 0.8415,
+      "compiled_warmup_s": 1.8595,
+      "compiled_steady_s": 0.0407,
+      "speedup_x": 20.69,
+      "sec_per_1e12_lookups_eager": 85.3921,
+      "sec_per_1e12_lookups_compiled": 4.1275,
+      "projected_32doc_dot_only_eager_s": 2642.7,
+      "projected_32doc_dot_only_compiled_s": 127.7
+    },
+    {
+      "shape": "lm_head_3584x152064_4blks",
+      "m_tokens": 508,
+      "k_in": 3584,
+      "n_out": 4096,
+      "lookups": 7457472512,
+      "eager_s": 0.6338,
+      "compiled_warmup_s": 0.028,
+      "compiled_steady_s": 0.0279,
+      "speedup_x": 22.71,
+      "sec_per_1e12_lookups_eager": 84.9903,
+      "sec_per_1e12_lookups_compiled": 3.7428,
+      "projected_32doc_dot_only_eager_s": 2630.2,
+      "projected_32doc_dot_only_compiled_s": 115.8
+    }
+  ],
+  "worst_projected_32doc_dot_only_compiled_s": 127.7,
+  "projected_32doc_with_30pct_overhead_s": 166.0,
+  "fits_3min_per_arm_threshold": true,
+  "elapsed_s": 12.86
+}

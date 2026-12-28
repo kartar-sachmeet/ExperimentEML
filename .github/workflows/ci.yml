@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-and-products:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system tools (gcc, iverilog)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc iverilog
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e . pytest mpmath "python-flint>=0.9" numpy stim pymatching
+      - name: Run core Python & RTL test suites
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -m pytest -q tests/test_next_plays.py tests/test_monogate_inspirations.py \
+            tests/test_unnamed_quantum_discovery.py tests/test_all_four_bets.py \
+            tests/test_experiment5.py tests/test_gpu_search.py tests/test_exact_eval.py \
+            tests/test_laws.py tests/test_exp9*.py tests/test_ledger.py tests/test_standalone_audit.py
+      - name: Run live Icarus Verilog RTL simulation on all 11 kernels
+        run: |
+          iverilog -g2001 -o /tmp/tb_all_kernels.vvp \
+            generated_hw/cl20_7mult.v generated_hw/sym2_matmul_6mult.v \
+            generated_hw/so3_cross_5mult.v generated_hw/winograd_f23_4mult.v \
+            generated_hw/winograd_f33_5mult.v generated_hw/rect232_matmul_11mult.v \
+            generated_hw/sym3_matmul_18mult.v generated_hw/cl30_21mult.v \
+            generated_hw/dual_quat_24mult.v generated_hw/sym4_matmul_44mult.v \
+            generated_hw/mat333_23mult.v generated_hw/tb_all_kernels.v
+          vvp /tmp/tb_all_kernels.vvp
+      - name: Verify all 12 EML-based Products end-to-end
+        run: python "EML-based Products/verify_all_products.py"
+
+  lean4-proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (Lean 4.19.0)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache and build the EML aggregate
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build EML
+      - name: Compile and audit standalone Lean proofs
+        working-directory: lean
+        run: lake env python3 ../scripts/audit_standalone.py
+      - name: Confirm the audit rejects forbidden dependencies
+        working-directory: lean
+        run: |
+          lake env lean -o .lake/build/lib/lean/AxiomAuditFixture.olean scripts/AxiomAuditFixture.lean
+          status=0
+          lake env lean --run scripts/AxiomAudit.lean AxiomAuditFixture > fixture.json || status=$?
+          test "$status" -eq 1
+          jq -e '
+            .user_facing == {theorems: 5, definitions: 1, total: 6} and
+            .user_facing_by_module.AxiomAuditFixture == .user_facing and
+            .gated == 8 and
+            any(.excluded.by_reason.internal_detail.declarations[]; startswith("fixtureThroughHelper."))
+          ' fixture.json
+          jq -e '
+            [.violations[] | [.declaration, .axioms[]]] |
+            any(.[]; . == ["fixtureUnfinished", "sorryAx"]) and
+            any(.[]; . == ["fixtureThroughHelper", "sorryAx"]) and
+            any(.[]; . == ["fixtureIndirect", "fixtureAssumption"]) and
+            any(.[]; . == ["fixtureNative", "Lean.ofReduceBool"]) and
+            any(.[]; . == ["Fixture.proof_1", "fixtureAssumption"]) and
+            any(.[]; (.[0] | endswith(".fixturePrivate")) and .[1] == "fixtureAssumption")
+          ' fixture.json
+      - name: Audit compiled declarations and verify module coverage
+        working-directory: lean
+        run: |
+          status=0
+          lake env lean --run scripts/AxiomAudit.lean > axiom-audit.json || status=$?
+          jq '{total, gated, user_facing, excluded: (.excluded.by_reason | map_values(.count)), violations}' axiom-audit.json
+          jq -e '.gated >= 4000 and .user_facing.total >= 4000' axiom-audit.json
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          modules = set(json.loads(Path("axiom-audit.json").read_text())["modules"])
+          expected = {".".join(p.with_suffix("").parts) for p in Path("EML").rglob("*.lean")}
+          missing = expected - modules
+          if missing:
+              raise SystemExit(f"Missing from the compiled EML aggregate: {sorted(missing)}")
+          PYTHON
+          exit "$status"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axiom-audit
+          path: lean/axiom-audit.json

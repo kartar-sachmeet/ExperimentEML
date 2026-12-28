@@ -42,6 +42,12 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+from eml.covering import (
+    SEMANTICS_FLAT,
+    SEMANTICS_STAIRCASE,
+    classify_log_sites,
+    summarize_law_log_sites,
+)
 from eml.lean_verify import ALLOWED_AXIOMS, LEAN_PROJECT, lean_tree
 from eml.macros import has_macro
 from eml.tree import EML, Leaf, Node, is_var
@@ -415,9 +421,13 @@ def certify(rules: list[tuple[str, Node, Node, tuple]], timeout: int = 3600,
                     errors.setdefault(name, m.group(2).strip()[:2000])
     outcome = {}
     for name, lhs, rhs, _ in rules:
+        sites = summarize_law_log_sites(lhs, rhs)
         outcome[name] = {"status": "conjecture" if name in errors else "proved",
+                         "semantics": SEMANTICS_FLAT,
                          "domain": desc[name], "diagnostics": errors.get(name, ""),
-                         "hypotheses": None}
+                         "hypotheses": None,
+                         "sheet_log_sites": sites["sheet_log_sites"],
+                         "flat_log_sites": sites["flat_log_sites"]}
         if name in errors:
             continue
         # The status a record may carry comes from the exact-tree binding:
@@ -475,3 +485,507 @@ def write_lean(out_path: Path, theorems: list, shard: int = 40) -> None:
         (d / f"Part{k:02d}.lean").write_text(PART_HEADER + "\n".join(part) + "\nend EML.Laws\n")
         imports.append(f"import {mod}.Part{k:02d}")
     out_path.write_text("\n".join(imports) + "\n\n" + INDEX_DOC)
+
+
+# ------------------------------------------------------------------ Staircase (Tree.evalR) certification
+
+COVERING_BASIC = """import EML.Covering
+import EML.Compact
+
+/-! Universal-covering ("spiral staircase") helpers for `EML.CoveringLaws`.
+
+Staircase theorems are stated under `EML.Covering.Tree.evalR` and kept strictly
+separate from flat `EML.Laws` (`Tree.eval`), because a law on the universal
+covering `C̃*` is about a different function from the flat principal-branch law.
+
+Key structural note on the imaginary constant `i`:
+* Under flat `Tree.eval`, `EML.Compact.negPiITree = L(-1)` wraps across the
+  principal branch cut to `-πi`, so `EML.Compact.iCompactTree = exp(L(-1) / -2)`
+  evaluates to `+i`.
+* Under staircase `Tree.evalR`, `L(-1)` is cut-free (`+πi`), so
+  `EML.Compact.negITree = exp(L(-1) / 2)` (29 ops) evaluates to
+  `Lifted.sheet (π / 2 * I)` (with `.proj = +i`, matching `eml/covering.py`),
+  whereas `EML.Compact.iCompactTree` evaluates to `Lifted.sheet (-π / 2 * I)`
+  (`.proj = -i`). Both are proved below.
+-/
+
+namespace EML.CoveringLaws
+
+open EML EML.Covering Complex
+
+/-- Pure EML tree (29 ops) representing `+i` on floor `0` under `Tree.evalR`. -/
+def iStaircaseTree : Tree := EML.Compact.negITree
+
+/-- When `w ≠ 0`, `emlR a (.sheet w)` takes the additive `flat` branch. -/
+theorem emlR_sheet_ne_zero (a : Lifted) {w : ℂ} (hw : w ≠ 0) :
+    emlR a (.sheet w) = .flat (Complex.exp a.proj - w) := by
+  simp [emlR, hw]
+
+private theorem exp_one_ne_one' : Complex.exp (1 : ℂ) ≠ 1 :=
+  EML.Compact.exp_one_ne_one
+
+private theorem exp_one_ne_zero' : Complex.exp (1 : ℂ) ≠ 0 :=
+  Complex.exp_ne_zero 1
+
+private theorem exp_one_sub_one_ne_zero : Complex.exp (1 : ℂ) - 1 ≠ 0 :=
+  sub_ne_zero.mpr exp_one_ne_one'
+
+private theorem exp_one_sub_two_ne_zero : Complex.exp (1 : ℂ) - 2 ≠ 0 := by
+  rw [← Complex.ofReal_one, ← Complex.ofReal_exp, show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num,
+    ← Complex.ofReal_sub, Complex.ofReal_ne_zero, sub_ne_zero]
+  have h := Real.exp_one_gt_d9
+  linarith
+
+private theorem log_two_eq' : Complex.log (2 : ℂ) = ((Real.log 2 : ℝ) : ℂ) := by
+  rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num]
+  exact (Complex.ofReal_log (by norm_num)).symm
+
+private theorem exp_one_sub_log_two_ne_zero : Complex.exp (1 : ℂ) - Complex.log 2 ≠ 0 := by
+  rw [log_two_eq', ← Complex.ofReal_one, ← Complex.ofReal_exp, ← Complex.ofReal_sub,
+    Complex.ofReal_ne_zero, sub_ne_zero]
+  have h1 : Real.log 2 < 2 - 1 := Real.log_lt_sub_one_of_pos (by norm_num) (by norm_num)
+  have h2 : 1 < Real.exp 1 := Real.one_lt_exp_iff.mpr one_pos
+  exact ne_of_gt (by linarith)
+
+private theorem eTree_evalR (env : LiftedEnv) :
+    Tree.evalR EML.Compact.eTree env = .sheet 1 := by
+  simp [EML.Compact.eTree, Tree.evalR, emlR_one, Lifted.proj]
+
+private theorem eeTree_evalR (env : LiftedEnv) :
+    Tree.evalR EML.Compact.eeTree env = .sheet (Complex.exp 1) := by
+  simp [EML.Compact.eeTree, Tree.evalR, emlR_one, Lifted.proj]
+
+private theorem eml_one_eTree_evalR (env : LiftedEnv) :
+    Tree.evalR (.eml .one EML.Compact.eTree) env = .flat (Complex.exp 1 - 1) := by
+  rw [Tree.evalR, Tree.evalR, eTree_evalR]
+  simp [emlR, Lifted.proj]
+
+private theorem negOneTree_evalR (env : LiftedEnv) :
+    Tree.evalR EML.Compact.negOneTree env = .flat (-1) := by
+  unfold EML.Compact.negOneTree EML.Compact.negLogTree logTree
+  rw [Tree.evalR, eeTree_evalR]
+  rw [emlR_sheet_ne_zero _ exp_one_ne_zero']
+  have hl : (Tree.evalR (.eml .one (.eml (.eml .one (.eml .one EML.Compact.eTree)) .one)) env).proj =
+      Complex.log (Complex.exp 1 - 1) := by
+    rw [Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, eml_one_eTree_evalR]
+    simp only [emlR_one, proj_emlR, Lifted.log_sheet, Lifted.log_flat]
+    ring
+  rw [hl, Complex.exp_log exp_one_sub_one_ne_zero]
+  congr 1
+  ring
+
+private theorem negPiITree_evalR (env : LiftedEnv) :
+    Tree.evalR EML.Compact.negPiITree env = .flat ((Real.pi : ℂ) * Complex.I) := by
+  unfold EML.Compact.negPiITree logTree
+  have hnz : Complex.exp (1 : ℂ) - Complex.log (-1 : ℂ) ≠ 0 := by
+    rw [Complex.log_neg_one]
+    intro h
+    have him := congrArg Complex.im h
+    have he : (Complex.exp (1 : ℂ)).im = 0 := by
+      rw [← Complex.ofReal_one, ← Complex.ofReal_exp]; exact Complex.ofReal_im _
+    simp [Complex.sub_im, he] at him
+    exact Real.pi_ne_zero him
+  rw [Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, negOneTree_evalR]
+  simp only [Tree.evalR, emlR_one, proj_emlR, Lifted.proj_sheet, Lifted.log_flat, Complex.exp_zero]
+  rw [emlR_sheet_ne_zero _ hnz]
+  rw [Lifted.proj_sheet, Complex.exp_zero, Complex.log_neg_one]
+  congr 1
+  ring
+
+private theorem twoNineTree_evalR (env : LiftedEnv) :
+    Tree.evalR EML.Compact.twoNineTree env = .flat 2 := by
+  unfold EML.Compact.twoNineTree logTree
+  have h1 : (Tree.evalR (.eml .one (.eml (.eml .one (.eml .one EML.Compact.eTree)) .one)) env).proj =
+      Complex.log (Complex.exp 1 - 1) := by
+    rw [Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, eml_one_eTree_evalR]
+    simp only [emlR_one, proj_emlR, Lifted.log_sheet, Lifted.log_flat]
+    ring
+  have hinner : (Tree.evalR (.eml (.eml .one (.eml (.eml .one (.eml .one EML.Compact.eTree)) .one))
+      EML.Compact.eTree) env).proj = Complex.exp 1 - 2 := by
+    rw [Tree.evalR, proj_emlR, h1, eTree_evalR, Lifted.log_sheet,
+      Complex.exp_log exp_one_sub_one_ne_zero]
+    ring
+  rw [Tree.evalR, Tree.evalR, Tree.evalR, Tree.evalR, emlR_one, hinner]
+  rw [emlR_sheet_ne_zero _ exp_one_sub_two_ne_zero]
+  simp only [Lifted.proj_sheet, Complex.exp_zero]
+  congr 1
+  ring
+
+private theorem divTree_evalR_proj (a b : Tree) (env : LiftedEnv)
+    (ha : (Tree.evalR a env).proj ≠ 0) (hb : (Tree.evalR b env).proj ≠ 0)
+    (he : Complex.exp 1 - (Tree.evalR b env).log ≠ 0) :
+    (Tree.evalR (EML.Compact.divTree a b) env).proj =
+      (Tree.evalR a env).proj / (Tree.evalR b env).proj := by
+  unfold EML.Compact.divTree logTree
+  have hbm : Complex.exp (emlR (.sheet 0) (Tree.evalR b env)).log =
+      Complex.exp 1 - (Tree.evalR b env).log := by
+    have hp : (emlR (.sheet 0) (Tree.evalR b env)).proj = Complex.exp 1 - (Tree.evalR b env).log := by
+      simp [proj_emlR]
+    have hnz : (emlR (.sheet 0) (Tree.evalR b env)).proj ≠ 0 := by rw [hp]; exact he
+    have := Lifted.proj_exp_log (emlR (.sheet 0) (Tree.evalR b env)) hnz
+    simpa [Lifted.exp, Lifted.proj_sheet, hp] using this
+  have hea : Complex.exp (Tree.evalR a env).log = (Tree.evalR a env).proj := by
+    simpa [Lifted.exp, Lifted.proj_sheet] using Lifted.proj_exp_log (Tree.evalR a env) ha
+  have heb : Complex.exp (Tree.evalR b env).log = (Tree.evalR b env).proj := by
+    simpa [Lifted.exp, Lifted.proj_sheet] using Lifted.proj_exp_log (Tree.evalR b env) hb
+  simp only [Tree.evalR, emlR_one, proj_emlR, Lifted.log_sheet, Lifted.proj_sheet, Complex.exp_zero]
+  have hsub : Complex.exp (Complex.exp 1 - (Complex.exp 1 - (emlR (.sheet 0) (Tree.evalR b env)).log)) =
+      Complex.exp 1 - (Tree.evalR b env).log := by
+    rw [show Complex.exp 1 - (Complex.exp 1 - (emlR (.sheet 0) (Tree.evalR b env)).log) =
+      (emlR (.sheet 0) (Tree.evalR b env)).log by ring]
+    exact hbm
+  rw [hsub]
+  rw [show Complex.exp 1 - (Tree.evalR b env).log - (Complex.exp 1 - (Tree.evalR a env).log) =
+      (Tree.evalR a env).log - (Tree.evalR b env).log by ring]
+  rw [Complex.exp_sub, hea, heb]
+
+/-- Under `Tree.evalR`, `iStaircaseTree` (`EML.Compact.negITree`, 29 ops) evaluates
+to `Lifted.sheet (π / 2 * I)`, matching `eml/covering.py`'s `i` leaf on the nose. -/
+theorem iStaircaseTree_evalR (env : LiftedEnv) :
+    Tree.evalR iStaircaseTree env = .sheet ((Real.pi : ℂ) / 2 * Complex.I) := by
+  unfold iStaircaseTree EML.Compact.negITree
+  rw [Tree.evalR, Tree.evalR, emlR_one]
+  congr 1
+  have hpi : (Tree.evalR EML.Compact.negPiITree env).proj = (Real.pi : ℂ) * Complex.I := by
+    rw [negPiITree_evalR]; rfl
+  have hpi0 : (Tree.evalR EML.Compact.negPiITree env).proj ≠ 0 := by
+    rw [hpi]
+    exact mul_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_pos.ne') Complex.I_ne_zero
+  have h2 : (Tree.evalR EML.Compact.twoNineTree env).proj = 2 := by
+    rw [twoNineTree_evalR]; rfl
+  have h20 : (Tree.evalR EML.Compact.twoNineTree env).proj ≠ 0 := by
+    rw [h2]; norm_num
+  have h2e : Complex.exp 1 - (Tree.evalR EML.Compact.twoNineTree env).log ≠ 0 := by
+    rw [twoNineTree_evalR, Lifted.log_flat]; exact exp_one_sub_log_two_ne_zero
+  rw [divTree_evalR_proj _ _ env hpi0 h20 h2e, hpi, h2]
+  ring
+
+/-- `lawi_86` (`E 1 (E x (E (E x (E i 1)) 1)) = E 1 i`) is unconditionally FALSE
+under `Tree.evalR`: at `x = flat (5πi/2)`, `exp(x) - i = 0` triggers `emlR`'s
+`sheet 0` branch on the LHS, creating a `-2πi` defect relative to the RHS. -/
+theorem lawi_86_unconditional_false :
+    ¬ (∀ env : LiftedEnv,
+      (Tree.evalR (.eml .one (.eml (.var 0) (.eml (.eml (.var 0) (.eml iStaircaseTree .one)) .one))) env).proj =
+      (Tree.evalR (.eml .one iStaircaseTree) env).proj) := by
+  intro hall
+  let env : LiftedEnv := fun _ => .flat (5 * (Real.pi : ℂ) / 2 * Complex.I)
+  have h := hall env
+  have hexp5 : Complex.exp (5 * (Real.pi : ℂ) / 2 * Complex.I) = Complex.I := by
+    rw [show 5 * (Real.pi : ℂ) / 2 * Complex.I =
+      (Real.pi : ℂ) / 2 * Complex.I + ((1 : ℤ) : ℂ) * (2 * Real.pi * Complex.I) by push_cast; ring]
+    rw [Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one, Complex.exp_pi_div_two_mul_I]
+  simp only [Tree.evalR, emlR_one, proj_emlR, Lifted.log_sheet, Lifted.proj_sheet,
+    Lifted.proj_flat, iStaircaseTree_evalR, Complex.exp_pi_div_two_mul_I, env, hexp5,
+    sub_self] at h
+  have hpi : (2 : ℂ) * (Real.pi : ℂ) * Complex.I = 0 := by
+    linear_combination -h
+  have h2 : (2 : ℂ) ≠ 0 := by norm_num
+  have hpi0 : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_pos.ne'
+  exact absurd hpi (mul_ne_zero (mul_ne_zero h2 hpi0) Complex.I_ne_zero)
+
+end EML.CoveringLaws
+"""
+
+COVERING_PART_HEADER = """import EML.CoveringLaws.Basic
+
+/-! Staircase (`Tree.evalR`) law proofs, generated by `eml/certify_laws.py`.
+Every theorem here is about `EML.Covering.Tree.evalR` (strictly separate from
+flat `EML.Laws` / `Tree.eval`). -/
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 400000
+set_option linter.unusedVariables false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+
+namespace EML.CoveringLaws
+
+open EML EML.Covering
+
+"""
+
+COVERING_INDEX_DOC = """/-! Universal-covering ("spiral staircase") laws proved under `EML.Covering.Tree.evalR`.
+
+Generated by `eml/certify_laws.py` (`certify_staircase`). Kept strictly separate
+from flat `EML.Laws` (`Tree.eval`) because a staircase identity is about a
+different function from the flat principal-branch law. -/
+"""
+
+
+def lean_tree_staircase(tree: Node) -> str:
+    """Render ``tree`` as a Lean ``EML.Tree`` term for staircase ``Tree.evalR`` theorems.
+
+    Leaf ``i`` (id 8) maps to ``iStaircaseTree`` (``EML.Compact.negITree``),
+    which evaluates under ``Tree.evalR`` to ``.sheet (π / 2 * I)``, matching
+    ``eml/covering.py`` on the nose.
+    """
+    if isinstance(tree, Leaf):
+        if tree.id == 0:
+            return "Tree.one"
+        if tree.id in (1, 2, 3):
+            return f"(Tree.var {tree.id - 1})"
+        if tree.id == 8:
+            return "iStaircaseTree"
+        raise ValueError("Structural markers have no mathematical semantics")
+    if not isinstance(tree, EML):
+        raise TypeError("Expected a Leaf or EML tree")
+    return f"(Tree.eml {lean_tree_staircase(tree.left)} {lean_tree_staircase(tree.right)})"
+
+
+def staircase_flat_guards(
+    lhs: Node,
+    rhs: Node,
+    *,
+    allow_flat_zero_guards: bool = False,
+) -> tuple[list[str], str, dict[str, object]]:
+    """Classify every Log site as Sheet or Flat and emit guards ONLY at Flat sites.
+
+    * Sheet Log sites (``E _ 1``, ``i``) never require guards under ``Tree.evalR``.
+    * Matched Flat additive sites cancel syntactically and require no guards.
+    * Unmatched Flat additive sites that can hit ``emlR``'s ``sheet 0`` branch
+      receive accidental-zero guards ``(Tree.evalR v env).proj ≠ 0`` when
+      ``allow_flat_zero_guards=True``.
+    """
+    summary = summarize_law_log_sites(lhs, rhs)
+    unmatched = summary["unmatched_flat_additive_sites"]
+    if not unmatched:
+        return (
+            [],
+            "staircase (Tree.evalR), all LiftedEnv (0 guards; Sheet / cancelled-Flat Log sites only)",
+            summary,
+        )
+    if not allow_flat_zero_guards:
+        return (
+            [],
+            "staircase (Tree.evalR), all LiftedEnv (unconditional; unmatched Flat Log sites present)",
+            summary,
+        )
+    hyps: list[str] = []
+    seen: set[str] = set()
+    for site in unmatched:
+        if site.may_hit_sheet_zero:
+            br = site.node.right
+            if isinstance(br, EML) and isinstance(br.right, Leaf) and br.right.id == 0:
+                expr = f"(Tree.evalR ({lean_tree_staircase(br.left)}) env).proj ≠ 0"
+                if expr not in seen:
+                    seen.add(expr)
+                    hyps.append(expr)
+    desc = (
+        f"staircase (Tree.evalR), Flat-site non-zero guarded ({len(hyps)} Flat-site guard(s), 0 Sheet guards)"
+        if hyps
+        else "staircase (Tree.evalR), unmatched Flat Log sites (unguardable by sheet-zero alone)"
+    )
+    return hyps, desc, summary
+
+
+def theorem_staircase(
+    name: str,
+    lhs: Node,
+    rhs: Node,
+    *,
+    allow_flat_zero_guards: bool = False,
+) -> tuple[str, str, dict[str, object]]:
+    """Generate one Lean theorem under ``EML.Covering.Tree.evalR`` (namespace ``EML.CoveringLaws``).
+
+    Returns ``(lean_source, domain_description, log_site_summary)``.
+    """
+    hyps, desc, summary = staircase_flat_guards(
+        lhs, rhs, allow_flat_zero_guards=allow_flat_zero_guards
+    )
+    L, R = lean_tree_staircase(lhs), lean_tree_staircase(rhs)
+    lines = [f"theorem {name} (env : LiftedEnv)"]
+    for i, h in enumerate(hyps):
+        lines.append(f"    (g{i} : {h})")
+    lines.append(f"    : (Tree.evalR ({L}) env).proj = (Tree.evalR ({R}) env).proj := by")
+    base_simp = (
+        "Tree.evalR, emlR_one, proj_emlR, Lifted.log_sheet, Lifted.proj_sheet, iStaircaseTree_evalR"
+    )
+    if not hyps:
+        lines.append(f"  simp only [{base_simp}]")
+        lines.append("  ring")
+    else:
+        lines.append(f"  simp only [{base_simp}] at *")
+        guard_rws = ", ".join(f"emlR_sheet_ne_zero _ g{i}" for i in range(len(hyps)))
+        lines.append(f"  simp only [{guard_rws}]")
+        lines.append(
+            "  simp only [proj_emlR, Lifted.log_flat, Lifted.log_sheet, Lifted.proj_flat, Lifted.proj_sheet, "
+            "Complex.exp_pi_div_two_mul_I, Complex.log_I, sub_sub_cancel, add_sub_cancel_left]"
+        )
+        lines.append("  all_goals first | (rfl; done) | (ring1; done) | (congr 1; ring1)")
+    return "\n".join(lines) + "\n", desc, summary
+
+
+def _run_staircase(source: str, timeout: int) -> str:
+    with tempfile.TemporaryDirectory(prefix="GeneratedCoveringLaws-", dir=LEAN_PROJECT) as td:
+        path = Path(td) / "CoveringLaws.lean"
+        path.write_text(source)
+        proc = subprocess.run(
+            [LAKE, "env", "lean", str(path)],
+            cwd=LEAN_PROJECT,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        return proc.stdout + proc.stderr
+
+
+def _run_many_staircase(sources: list[str], timeout: int, workers: int) -> list[str]:
+    if len(sources) <= 1 or workers <= 1:
+        return [_run_staircase(src, timeout) for src in sources]
+    with ThreadPoolExecutor(min(workers, len(sources))) as ex:
+        return list(ex.map(lambda src: _run_staircase(src, timeout), sources))
+
+
+def ensure_covering_basic(out_path: Path | None = None) -> Path:
+    """Write ``lean/EML/CoveringLaws/Basic.lean`` and compile it with ``lake build``."""
+    base_dir = (Path(out_path).with_suffix("") if out_path is not None
+                else LEAN_PROJECT / "EML" / "CoveringLaws")
+    base_dir.mkdir(parents=True, exist_ok=True)
+    basic_path = base_dir / "Basic.lean"
+    basic_path.write_text(COVERING_BASIC)
+    proc = subprocess.run(
+        [LAKE, "build", "EML.CoveringLaws.Basic"],
+        cwd=LEAN_PROJECT,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"Failed to build EML.CoveringLaws.Basic:\n{proc.stdout}\n{proc.stderr}")
+    return basic_path
+
+
+def certify_staircase(
+    rules: list[tuple[str, Node, Node]],
+    *,
+    timeout: int = 1800,
+    out_path: Path | None = None,
+    workers: int = 8,
+    shard: int = 80,
+    allow_flat_zero_guards: bool = False,
+) -> dict[str, dict[str, object]]:
+    """Prove a batch of candidate laws in Lean under ``EML.Covering.Tree.evalR``.
+
+    ``rules``: list of ``(name, lhs, rhs)``.
+    Each outcome carries ``semantics="staircase"`` and a staircase-specific label
+    (``staircase_unconditional``, ``staircase_flat_guarded``, or
+    ``staircase_failed``), strictly separate from flat ``Tree.eval`` labels.
+    Every proved theorem passes a Pass-2 ``#print axioms`` audit verifying
+    axioms <= ``ALLOWED_AXIOMS`` (no ``sorryAx``).
+    """
+    ensure_covering_basic(out_path)
+    src: dict[str, str] = {}
+    desc: dict[str, str] = {}
+    summaries: dict[str, dict[str, object]] = {}
+    guard_counts: dict[str, int] = {}
+    for name, lhs, rhs in rules:
+        s, d, summ = theorem_staircase(
+            name, lhs, rhs, allow_flat_zero_guards=allow_flat_zero_guards
+        )
+        src[name] = s
+        desc[name] = d
+        summaries[name] = summ
+        hyps, _, _ = staircase_flat_guards(
+            lhs, rhs, allow_flat_zero_guards=allow_flat_zero_guards
+        )
+        guard_counts[name] = len(hyps)
+
+    # Pass 1: proof check in parallel shards.
+    sources, spans = [], []
+    for part in _shards(rules, shard):
+        line = COVERING_PART_HEADER.count("\n") + 1
+        sp = {}
+        blocks = []
+        for name, *_ in part:
+            n = src[name].count("\n") + 1
+            sp[name] = (line, line + n)
+            blocks.append(src[name])
+            line += n
+        sources.append(COVERING_PART_HEADER + "\n".join(blocks) + "\nend EML.CoveringLaws\n")
+        spans.append(sp)
+
+    errors: dict[str, str] = {}
+    for output, sp in zip(_run_many_staircase(sources, timeout, workers), spans):
+        for m in re.finditer(
+            r"CoveringLaws\.lean:(\d+):\d+: error: (.*?)(?=\n\S+\.lean:\d+:\d+:|\Z)",
+            output,
+            re.S,
+        ):
+            ln = int(m.group(1))
+            for name, (a, b) in sp.items():
+                if a <= ln < b:
+                    errors.setdefault(name, m.group(2).strip()[:2000])
+
+    outcome: dict[str, dict[str, object]] = {}
+    for name, lhs, rhs in rules:
+        summ = summaries[name]
+        if name in errors:
+            st_label = "staircase_failed"
+            status = "failed"
+        elif guard_counts[name] == 0:
+            st_label = "staircase_unconditional"
+            status = "proved"
+        else:
+            st_label = "staircase_flat_guarded"
+            status = "proved"
+        outcome[name] = {
+            "status": status,
+            "semantics": SEMANTICS_STAIRCASE,
+            "staircase_label": st_label,
+            "domain": desc[name],
+            "diagnostics": errors.get(name, ""),
+            "flat_guard_count": guard_counts[name],
+            "sheet_log_sites": summ["sheet_log_sites"],
+            "flat_log_sites": summ["flat_log_sites"],
+            "unmatched_flat_additive_sites": len(summ["unmatched_flat_additive_sites"]),
+            "axioms": None,
+        }
+
+    # Pass 2: re-check proved theorems only + full #print axioms audit.
+    proved = [r for r in rules if r[0] not in errors]
+    parts = _shards(proved, shard)
+    audit_sources = [
+        COVERING_PART_HEADER
+        + "\n".join(src[n] for n, *_ in part)
+        + "\n"
+        + "\n".join(f"#print axioms {n}" for n, *_ in part)
+        + "\nend EML.CoveringLaws\n"
+        for part in parts
+    ]
+    for output, part in zip(_run_many_staircase(audit_sources, timeout, workers), parts):
+        for name, *_ in part:
+            m = re.search(rf"'EML\.CoveringLaws\.{name}' depends on axioms: \[([^\]]*)\]", output)
+            axioms = sorted(a.strip() for a in m.group(1).split(",") if a.strip()) if m else []
+            no_ax = f"'EML.CoveringLaws.{name}' does not depend on any axioms" in output
+            if (not m and not no_ax) or not set(axioms) <= ALLOWED_AXIOMS or "error:" in output:
+                outcome[name]["status"] = "error"
+                outcome[name]["staircase_label"] = "staircase_error"
+                outcome[name]["diagnostics"] = output[-2000:]
+            else:
+                outcome[name]["axioms"] = axioms
+
+    if out_path is not None:
+        write_staircase_lean(
+            out_path,
+            [src[r[0]] for r in proved if outcome[r[0]]["status"] == "proved"],
+            shard=shard,
+        )
+    return outcome
+
+
+def write_staircase_lean(out_path: Path, theorems: list[str], shard: int = 80) -> None:
+    """Write ``lean/EML/CoveringLaws.lean`` importing ``Basic`` + ``PartNN`` shards."""
+    out_path = Path(out_path)
+    d = out_path.with_suffix("")
+    d.mkdir(parents=True, exist_ok=True)
+    for old in d.glob("Part*.lean"):
+        old.unlink()
+    mod = ".".join(out_path.with_suffix("").parts[-2:])  # EML.CoveringLaws
+    (d / "Basic.lean").write_text(COVERING_BASIC)
+    imports = [f"import {mod}.Basic"]
+    for k, part in enumerate(_shards(theorems, shard)):
+        (d / f"Part{k:02d}.lean").write_text(
+            COVERING_PART_HEADER + "\n".join(part) + "\nend EML.CoveringLaws\n"
+        )
+        imports.append(f"import {mod}.Part{k:02d}")
+    out_path.write_text("\n".join(imports) + "\n\n" + COVERING_INDEX_DOC)

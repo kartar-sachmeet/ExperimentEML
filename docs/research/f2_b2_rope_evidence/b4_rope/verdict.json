@@ -1,0 +1,64 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "overridden_dpo": 0,
+    "payload": {
+      "endpoints": 10785,
+      "negative": 0,
+      "worst_ns": 0.327
+    },
+    "critical_cdc": 26,
+    "clock": {
+      "no_clock": 35,
+      "constant_clock": 0,
+      "unconstrained_internal_endpoints": 883,
+      "constant_exclusions": 883
+    },
+    "REQP-1773": 0,
+    "scratch": {
+      "ultra": [
+        78,
+        78,
+        78,
+        78
+      ]
+    },
+    "log8_v2": {
+      "pairs": 64,
+      "vectors": 4,
+      "R1_DSPs": 0
+    }
+  },
+  "errors": [
+    "critical_cdc",
+    "clock",
+    "physical: setup, hold or pulse width failure",
+    "Command '['vivado', '-mode', 'batch', '-source', PosixPath('/home/rocky/repo/hardware/r1_cloud/signoff.tcl'), '-tclargs', PosixPath('/home/rocky/aws-fpga/hdk/cl/r1stage/cl_mem_perf/build/checkpoints/cl_mem_perf.2026_12_25-134839.post_route.VIOLATED.dcp'), PosixPath('/home/rocky/out/b4_rope/signoff'), 'hbm32', 'direct32', 'direct32_log8_v2_b4']' returned non-zero exit status 1."
+  ],
+  "r1_scope": {
+    "clock": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "unconstrained_internal_endpoints": 0
+    },
+    "critical_cdc": 0
+  },
+  "aws_shell_scope": {
+    "clock": {
+      "no_clock": 35,
+      "constant_clock": 0,
+      "unconstrained_internal_endpoints": 883
+    },
+    "critical_cdc": 26
+  },
+  "fully_hidden_in_shell": {
+    "clock": {
+      "no_clock": 35,
+      "constant_clock": 0,
+      "unconstrained_internal_endpoints": 779
+    },
+    "critical_cdc": 4
+  },
+  "variant": "direct32_log8_v2_b4",
+  "checkpoint_sha256": "177d851ec1848986b530ba21903ffd1ece01d3fed449ae8631217909d47eed0c"
+}

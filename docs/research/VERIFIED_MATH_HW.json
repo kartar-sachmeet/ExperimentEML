@@ -1,0 +1,288 @@
+{
+  "project": "CertiMath-HW",
+  "question": "Can we build a system that takes a mathematical computation, discovers efficient equivalent representations, generates hardware for them, and formally verifies their numerical error?",
+  "cost_usd": 0.0,
+  "stdcell_library": "IHP SG13G2 130nm typical (1.20V, 25C)",
+  "lean_toolchain": "v4.19.0",
+  "trusted_axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "discovery_shootout": {
+    "liberty": "/tmp/ihp-sg13g2-pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib",
+    "elapsed_s": 114.83,
+    "exp16_shootout": [
+      {
+        "target": "exp16_u4_12",
+        "rep_id": "R1_Split2_Flat",
+        "family": "multiplicative_split2",
+        "description": "exp(-hi)*exp(-lo) 2x256 ROMs (F=18) + flat 19x19 mult",
+        "params": {
+          "f_tab": 18,
+          "rom_entries": 512,
+          "structural": false
+        },
+        "max_err_ulp": 0.696063,
+        "worst_x": 481,
+        "meets_spec": true,
+        "iverilog_exact_match": true,
+        "num_cells": 2594,
+        "chip_area_um2": 26178.81,
+        "longest_path_ns": null,
+        "aig_ands": 4226,
+        "verifiability": "flat 2^16 truth table (~200s, fails >18b)",
+        "verilog_path": "/dev/shm/vmh_discover/exp_r1/exp16_split2_flat.v",
+        "aag_path": "/dev/shm/vmh_discover/exp_r1/exp16_split2_flat.aag"
+      },
+      {
+        "target": "exp16_u4_12",
+        "rep_id": "R2_Split2_Struct",
+        "family": "multiplicative_split2",
+        "description": "exp(-hi)*exp(-lo) 2x256 ROMs (F=18) + cone-verifiable 3x3 limb 19x19 mult",
+        "params": {
+          "f_tab": 18,
+          "rom_entries": 512,
+          "structural": true
+        },
+        "max_err_ulp": 0.696063,
+        "worst_x": 481,
+        "meets_spec": true,
+        "iverilog_exact_match": true,
+        "num_cells": 3122,
+        "chip_area_um2": 31414.67,
+        "longest_path_ns": null,
+        "aig_ands": 4924,
+        "verifiability": "cone-cut (<5s, scales to 24b+)",
+        "verilog_path": "/dev/shm/vmh_discover/exp_r2/exp16_split2_struct.v",
+        "aag_path": "/dev/shm/vmh_discover/exp_r2/exp16_split2_struct.aag"
+      },
+      {
+        "target": "exp16_u4_12",
+        "rep_id": "R3_RangeRed_LinInterp_Conv",
+        "family": "range_reduction_pwl",
+        "description": "Conventional exp(-x)=2^(-k)*2^(-f): const-mul log2(e) + 128-seg PWL + barrel shift",
+        "params": {
+          "seg_bits": 7,
+          "n_segments": 128,
+          "dx_bits": 11,
+          "log2e_frac": 17,
+          "g_bits": 3,
+          "c0_w": 19,
+          "c1_w": 12
+        },
+        "max_err_ulp": 0.748422,
+        "worst_x": 34,
+        "meets_spec": true,
+        "iverilog_exact_match": true,
+        "num_cells": 2095,
+        "chip_area_um2": 21474.48,
+        "longest_path_ns": null,
+        "aig_ands": 3449,
+        "verifiability": "flat 2^16 truth table (or cone-cut with structural const-mul/PWL)",
+        "verilog_path": "/dev/shm/vmh_discover/exp_r3/exp16_rangered_conv.v",
+        "aag_path": "/dev/shm/vmh_discover/exp_r3/exp16_rangered_conv.aag"
+      },
+      {
+        "target": "exp16_u4_12",
+        "rep_id": "R4_Direct_Taylor2",
+        "family": "single_rom_taylor2",
+        "description": "1x256 ROM exp(-hi) * (1 - lo + lo^2/2) (half ROM of Split2, adds 8x8 squarer)",
+        "params": {
+          "f_tab": 18,
+          "rom_entries": 256
+        },
+        "max_err_ulp": 2.83696,
+        "worst_x": 242,
+        "meets_spec": false,
+        "iverilog_exact_match": true,
+        "num_cells": 2409,
+        "chip_area_um2": 23994.99,
+        "longest_path_ns": null,
+        "aig_ands": 3878,
+        "verifiability": "flat 2^16 truth table (or cone-cut)",
+        "verilog_path": "/dev/shm/vmh_discover/exp_r4/exp16_taylor2.v",
+        "aag_path": "/dev/shm/vmh_discover/exp_r4/exp16_taylor2.aag"
+      },
+      {
+        "target": "exp16_u4_12",
+        "rep_id": "R5_Multipartite_AddOnly",
+        "family": "multipartite_nomul",
+        "description": "ZERO multipliers! Split (9, 4, 3, 0) (12288 total ROM entries) + subtractor",
+        "params": {
+          "split": [
+            9,
+            4,
+            3,
+            0
+          ],
+          "total_entries": 12288,
+          "guard_bits": 3
+        },
+        "max_err_ulp": 1.26314,
+        "worst_x": 248,
+        "meets_spec": false,
+        "iverilog_exact_match": true,
+        "num_cells": 5261,
+        "chip_area_um2": 48960.07,
+        "longest_path_ns": null,
+        "aig_ands": 9172,
+        "verifiability": "flat 2^16 truth table (or tiny cone-cut: 0 multipliers!)",
+        "verilog_path": "/dev/shm/vmh_discover/exp_r5/exp16_multipartite_nomul.v",
+        "aag_path": "/dev/shm/vmh_discover/exp_r5/exp16_multipartite_nomul.aag"
+      }
+    ],
+    "sigmoid16_shootout": [
+      {
+        "target": "sigmoid16_u3_13",
+        "rep_id": "S1_PWL_Flat",
+        "family": "pwl_chord",
+        "description": "256-seg midpoint-shifted PWL + flat 12x8 mult",
+        "params": {
+          "seg_bits": 8,
+          "g_bits": 2,
+          "c0_w": 18,
+          "c1_w": 12,
+          "structural": false
+        },
+        "max_err_ulp": 1.086032,
+        "worst_x": 9474,
+        "meets_spec": true,
+        "iverilog_exact_match": true,
+        "num_cells": 1282,
+        "chip_area_um2": 12367.37,
+        "longest_path_ns": null,
+        "aig_ands": 2099,
+        "verifiability": "flat 2^16 truth table",
+        "verilog_path": "/dev/shm/vmh_discover/sig_s1/sigmoid16_pwl_flat.v",
+        "aag_path": "/dev/shm/vmh_discover/sig_s1/sigmoid16_pwl_flat.aag"
+      },
+      {
+        "target": "sigmoid16_u3_13",
+        "rep_id": "S2_PWL_Struct",
+        "family": "pwl_chord",
+        "description": "256-seg midpoint-shifted PWL + cone-verifiable 6x4 limb 12x8 mult",
+        "params": {
+          "seg_bits": 8,
+          "g_bits": 2,
+          "c0_w": 18,
+          "c1_w": 12,
+          "structural": true
+        },
+        "max_err_ulp": 1.086032,
+        "worst_x": 9474,
+        "meets_spec": true,
+        "iverilog_exact_match": true,
+        "num_cells": 1505,
+        "chip_area_um2": 14598.21,
+        "longest_path_ns": null,
+        "aig_ands": 2387,
+        "verifiability": "cone-cut (<3s in Lean, proved vs 1/(1+Real.exp(-x)))",
+        "verilog_path": "/dev/shm/vmh_discover/sig_s2/sigmoid16_pwl_struct.v",
+        "aag_path": "/dev/shm/vmh_discover/sig_s2/sigmoid16_pwl_struct.aag"
+      },
+      {
+        "target": "sigmoid16_u3_13",
+        "rep_id": "S3_Multipartite_AddOnly",
+        "family": "multipartite_nomul",
+        "description": "ZERO multipliers! Split (6, 4, 3, 3) (2048 entries) + adder",
+        "params": {
+          "split": [
+            6,
+            4,
+            3,
+            3
+          ],
+          "total_entries": 2048,
+          "guard_bits": 3
+        },
+        "max_err_ulp": 1.917931,
+        "worst_x": 8191,
+        "meets_spec": true,
+        "iverilog_exact_match": true,
+        "num_cells": 2363,
+        "chip_area_um2": 21892.78,
+        "longest_path_ns": null,
+        "aig_ands": 4053,
+        "verifiability": "flat 2^16 truth table (or tiny cone-cut: 0 multipliers!)",
+        "verilog_path": "/dev/shm/vmh_discover/sig_s3/sigmoid16_multipartite_nomul.v",
+        "aag_path": "/dev/shm/vmh_discover/sig_s3/sigmoid16_multipartite_nomul.aag"
+      }
+    ]
+  },
+  "formal_proofs": {
+    "mul19": {
+      "status": "PASS",
+      "lean_toolchain": "v4.19.0",
+      "operand_space": "2^38 = 274,877,906,944",
+      "num_cones": 63,
+      "max_cone_inputs": 10,
+      "total_cone_gates": 3776,
+      "mul19_struct": {
+        "cells": 2320,
+        "area_um2": 23975.14,
+        "delay_ns": null,
+        "aig_ands": 3767
+      },
+      "mul19_flat": {
+        "cells": 2036,
+        "area_um2": 20837.21,
+        "delay_ns": null,
+        "aig_ands": 3202
+      },
+      "area_ratio_struct_vs_flat": 1.1506,
+      "lean_mul19_seconds": 272.32,
+      "lean_neg_3faults_seconds": 77.16,
+      "mul19_axioms": "'VerifiedMathHW.Mul19.mul19_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "neg_axioms": "'VerifiedMathHW.Mul19.Neg.bad_gate_rejected' depends on axioms: [propext]\n'VerifiedMathHW.Mul19.Neg.bad_port_rejected' depends on axioms: [propext]\n'VerifiedMathHW.Mul19.Neg.bad_out_rejected' depends on axioms: [propext]",
+      "total_elapsed_s": 354.56,
+      "axioms": "'VerifiedMathHW.Mul19.mul19_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "sigmoid16": {
+      "status": "PASS",
+      "lean_toolchain": "v4.19.0",
+      "target": "sigmoid(x) = 1/(1+exp(-x)), U3.13 -> U0.16",
+      "proved_bound_ulp": 2.0,
+      "empirical_max_err_ulp": 1.086032,
+      "num_cones": 22,
+      "max_cone_inputs": 10,
+      "cells": 1505,
+      "area_um2": 14598.21,
+      "delay_ns": null,
+      "aig_ands": 2387,
+      "lean_proof_seconds": 168.67,
+      "lean_neg_3faults_seconds": 59.49,
+      "axioms": "'VerifiedMathHW.Sigmoid16.sigmoid16_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "neg_axioms": "'VerifiedMathHW.Sigmoid16.Neg.bad_gate_rejected' depends on axioms: [propext]\n'VerifiedMathHW.Sigmoid16.Neg.bad_port_rejected' depends on axioms: [propext]\n'VerifiedMathHW.Sigmoid16.Neg.bad_out_rejected' depends on axioms: [propext]",
+      "total_elapsed_s": 237.29
+    },
+    "exp24": {
+      "status": "PASS",
+      "lean_toolchain": "v4.19.0",
+      "target": "exp(-x), U4.20 -> U1.24 (2^24 = 16,777,216 inputs)",
+      "proved_bound_ulp": 2.0,
+      "empirical_max_err_ulp": 1.192992,
+      "num_cones": 101,
+      "max_cone_inputs": 10,
+      "total_cone_gates": 7415,
+      "exp24_struct": {
+        "cells": 4506,
+        "area_um2": 44884.48,
+        "delay_ns": null,
+        "aig_ands": 7404
+      },
+      "exp24_flat": {
+        "cells": 4860,
+        "area_um2": 49158.22,
+        "delay_ns": null,
+        "aig_ands": 7976
+      },
+      "area_ratio_struct_vs_flat": 0.9131,
+      "lean_proof_seconds": 513.45,
+      "lean_neg_3faults_seconds": 169.03,
+      "axioms": "'VerifiedMathHW.Exp24.exp24_error' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "neg_axioms": "'VerifiedMathHW.Exp24.Neg.bad_gate_rejected' depends on axioms: [propext]\n'VerifiedMathHW.Exp24.Neg.bad_port_rejected' depends on axioms: [propext]\n'VerifiedMathHW.Exp24.Neg.bad_out_rejected' depends on axioms: [propext]",
+      "total_elapsed_s": 684.21
+    }
+  }
+}

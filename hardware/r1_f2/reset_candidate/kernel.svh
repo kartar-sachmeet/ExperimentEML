@@ -1,13 +1,26 @@
 // Demonstrator boundary. Extra inputs cold and core_reset are independent
 // of the native request and physical reset roots. See reset_candidate.md.
     wire cold_ref,cold_axi,cold_main,trip_ref,trip_axi,trip_main;
-    wire flush_ref,flush_axi,unused_flush;
-    r1_guard ref_guard(clk_hbm_ref,cold,core_reset,!rst_n,!hbm_axi_rst_n,
+    wire flush_ref,flush_axi,flush_main;
+    // One asynchronous assertion / synchronous release per root and clock.
+    // The converter already captures both HBM resets on main and AXI.
+    wire core_ref,core_axi,core_main,req_ref,phy_ref;
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(4),.RST_ACTIVE_HIGH(1)) sync_core_ref(
+        .src_arst(core_reset),.dest_clk(clk_hbm_ref),.dest_arst(core_ref));
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(4),.RST_ACTIVE_HIGH(1)) sync_core_axi(
+        .src_arst(core_reset),.dest_clk(clk_hbm_axi),.dest_arst(core_axi));
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(4),.RST_ACTIVE_HIGH(1)) sync_core_main(
+        .src_arst(core_reset),.dest_clk(clk),.dest_arst(core_main));
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(4),.RST_ACTIVE_HIGH(1)) sync_req_ref(
+        .src_arst(!rst_n),.dest_clk(clk_hbm_ref),.dest_arst(req_ref));
+    xpm_cdc_async_rst #(.DEST_SYNC_FF(4),.RST_ACTIVE_HIGH(1)) sync_phy_ref(
+        .src_arst(!hbm_axi_rst_n),.dest_clk(clk_hbm_ref),.dest_arst(phy_ref));
+    r1_guard ref_guard(clk_hbm_ref,cold,core_ref,req_ref,phy_ref,
                        cold_ref,trip_ref,flush_ref);
-    r1_guard axi_guard(clk_hbm_axi,cold,core_reset,!rst_n,!hbm_axi_rst_n,
+    r1_guard axi_guard(clk_hbm_axi,cold,core_axi,hbm_peer,hbm_local,
                        cold_axi,trip_axi,flush_axi);
-    r1_guard main_guard(clk,cold,core_reset,!rst_n,!hbm_axi_rst_n,
-                        cold_main,trip_main,unused_flush);
+    r1_guard main_guard(clk,cold,core_main,main_local,main_peer,
+                        cold_main,trip_main,flush_main);
 
     wire [31:0] ar_wbusy,ar_rbusy,r_wbusy,r_rbusy;
     logic ref_ok,axi_ok;
@@ -41,11 +54,20 @@
 
     wire rst=cold_ref || trip_ref || !ref_go; // also reset the reader's client
     wire run_axi=axi_go && hbm_kern_enable && !trip_axi && !cold_axi;
+    wire online=joined && ref_ack && axi_ack && !cold_main && !trip_main;
+`ifdef R1_GUARDED
+    assign r1_stop=rst;
+    assign r1_trip_main=trip_main && !cold_main;
+    assign r1_online=online;
+    assign r1_flush_main=flush_main;
+    assign r1_flush_ref=flush_ref;
+`else
     wire reset_fault=trip_main;
     // At the main-domain status reply boundary, even a queued PASS loses.
     wire [31:0] safe_status=(cold_main || trip_main) ? 32'h40 :
                             (!(joined && ref_ack && axi_ack) ? 32'b0 : raw_status);
     wire h_fault=trip_ref || reader_fault;
+`endif
 
     // Only a reset shared with the AXI slave can cancel a stalled AR.
     // hbm_local is the archived physical reset synchronizer, NOT reset_hbm.

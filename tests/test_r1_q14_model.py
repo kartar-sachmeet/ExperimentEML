@@ -1,4 +1,5 @@
 """Exhaustive PE comparisons and checkpoint-free projection checks."""
+import ctypes
 import json
 import runpy
 import shutil
@@ -18,6 +19,65 @@ reference = runpy.run_path(str(ROOT/"tests/test_r1_tile.py"))["reference"]
 @pytest.fixture(scope="module")
 def dots():
     return q.kernel()
+
+
+# These are the exact sources from the 19 December report, before acceleration.
+FROZEN = ROOT/"tests/fixtures/q14"
+
+
+@pytest.fixture(scope="module")
+def original():
+    fn = q.compile_kernel(FROZEN/"r1_q14_kernel.cpp").project_bytes
+    fn.argtypes = [ctypes.c_void_p]*3 + [ctypes.c_int]*4
+    fn.restype = None
+
+    def run(x, w, mode):
+        out = torch.empty(len(x), len(w), dtype=torch.int32)
+        fn(x.data_ptr(), w.data_ptr(), out.data_ptr(), len(x), len(w), x.size(1), mode == "Log8")
+        return out
+
+    return run
+
+
+@pytest.mark.parametrize("mode,op", [("Log8", 0), ("INT8", 1)])
+def test_matrix_exact(dots, original, mode, op):
+    # Independent tile oracle even on hosts without Icarus.
+    table = np.array([[reference(op, [(a, b)], 0) for b in range(256)]
+                      for a in range(256)], dtype=np.int32)
+
+    def check(x, w, expected):
+        expected = torch.from_numpy(expected)
+        assert torch.equal(original(x, w, mode), expected)
+        assert torch.equal(dots(x, w, mode), expected)
+        packed = q.pack_weights(w, mode)
+        assert torch.equal(dots(x, packed, mode), expected)
+
+    for width in (1, 32, 65):
+        codes = torch.arange(256).byte()[:, None].repeat(1, width)
+        check(codes, codes, table*width)
+
+    rng = np.random.default_rng(903)
+    edges = np.array([0, 128, 1, 129, 127, 255, 113, 114, 241, 242], dtype=np.uint8)
+    for k in [2, 7, 15, 16, 17, 31, 32, 33, 63, 95, 1536, 4097, 8960, 8961]:
+        m, n = map(int, rng.integers([1, 2], [10, 39]))
+        x, w = [rng.integers(256, size=(r, k), dtype=np.uint8) for r in (m, n)]
+        x[0] = np.resize(edges, k)
+        w[-1] = np.resize(edges[::-1], k)
+        expected = table[x[:, None], w[None]].sum(-1, dtype=np.int32)
+        check(torch.from_numpy(x), torch.from_numpy(w), expected)
+
+
+@pytest.mark.parametrize("mode,code", [("Log8", 129), ("INT8", 128)])
+def test_boundaries(dots, mode, code):
+    for m, n, k in ((0, 3, 5), (2, 0, 7), (3, 4, 0), (1, 4097, 1), (5, 2, 131073)):
+        x, w = [torch.full((r, k), code, dtype=torch.uint8) for r in (m, n)]
+        packed = q.pack_weights(w, mode)
+        expected = torch.full((m, n), k*16384, dtype=torch.int64).int()
+        assert torch.equal(dots(x, w, mode), expected)
+        w.zero_()
+        assert torch.equal(dots(x, packed, mode), expected)
+        with pytest.raises(ValueError, match="format mismatch"):
+            dots(x, packed, "INT8" if mode == "Log8" else "Log8")
 
 
 def test_rtl(dots, tmp_path):
@@ -62,8 +122,9 @@ endmodule
     for col, mode in enumerate(("Log8", "INT8")):
         for width in (1, 33):
             matrix = raw[:, None].repeat(1, width)
-            actual = dots(matrix, matrix, mode).flatten().numpy()
-            np.testing.assert_array_equal(actual, rtl[:65536, col]*width)
+            for weights in (matrix, q.pack_weights(matrix, mode)):
+                actual = dots(matrix, weights, mode).flatten().numpy()
+                np.testing.assert_array_equal(actual, rtl[:65536, col]*width)
         for j in range(8):
             k = torch.arange(1536 if j < 4 else 8960)
             x = [k*0+128, k*0+129, k*17+j, k*17+j][j%4]
@@ -83,6 +144,11 @@ def test_full_projection(dots, mode, op):
         layer.weight[1].zero_()
         layer.bias.normal_(generator=gen)
         y = q.project(layer, x, mode+"-Q14", dots)
+        cache = {}
+        for inputs in (x, -x):
+            result = q.project(layer, inputs, mode+"-Q14", dots, cache)
+            assert torch.equal(result, q.project(layer, inputs, mode+"-Q14", dots))
+        assert len(cache) == 2
         proxy = q.project(layer, x, mode, dots)
         expected = torch.nn.functional.linear(q.study.decode(x, mode),
             q.study.decode(layer.weight.float(), mode), layer.bias.float())
@@ -137,7 +203,9 @@ def test_evidence():
     assert report["plan"]["checkpoint"] == expanded["checkpoint"] == q.pilot.r1.SHA
     for path in (Path(q.__file__), q.CPP, q.RTL, Path(q.study.__file__),
                  Path(q.pilot.__file__), Path(q.pilot.r1.__file__)):
-        assert report["plan"]["sources"][path.name] == q.study.digest(path.read_bytes())
+        source = {q.CPP: FROZEN/q.CPP.name,
+                  Path(q.__file__): FROZEN/"r1_q14_model.py.txt"}.get(path, path)
+        assert report["plan"]["sources"][path.name] == q.study.digest(source.read_bytes())
     for i, batch in enumerate(report["batches"].values()):
         for doc, j in zip(batch["docs"], (i, 48+i), strict=True):
             assert doc == {k: v for k, v in expanded["documents"][j].items() if k != "scores"}

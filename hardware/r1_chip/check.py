@@ -15,13 +15,13 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def physical(d):
+def physical(d, *, postfill=False):
     log = (d/'physical.log').read_text()
     for item in ('routed=1', 'All shapes on net VDD are connected.',
                  'All shapes on net VSS are connected.', 'Found 0 net violations.',
                  'Found 0 pin violations.'):
         require(item in log, item)
-    for report in ('limits.rpt','drc.rpt'):
+    for report in (("limits.rpt",) if postfill else ("limits.rpt", "drc.rpt")):
         require(not (d/report).read_bytes(), report)
     require('[ERROR' not in log, 'tool error')
     annotation = (d/'annotation.rpt').read_text().splitlines()
@@ -38,7 +38,7 @@ def physical(d):
                 sha256={f:digest(d/f) for f in ['route.def','routed.v','route.odb','route.spef','physical.log']})
 
 
-def activity(d):
+def activity(d, cycles=4865, dots=128):
     log = (d/'power.log').read_text()
     annotated = int(re.search(r'Annotated (\d+) pin activities',log)[1])
     coverage = (d/'coverage.rpt').read_text().split()
@@ -58,11 +58,11 @@ def activity(d):
                 tick = int(line[1:])
             elif line.rstrip()=='1'+clock:
                 edges.append(tick)
-    require(edges==list(range(10000,194600000,40000)) and tick==194600000,'clock cycles')
+    require(edges==list(range(10000,cycles*40000,40000)) and tick==cycles*40000,'clock cycles')
     watts = float(re.search(r'^Total\s+(.+)$',log,re.M)[1].split()[3])
     require(0<watts<1,'power')
-    return dict(pins=annotated, cycles=len(edges), dots=128, microwatts=watts*1e6,
-                pJ_per_dot=round(watts*tick/128,5),
+    return dict(pins=annotated, cycles=len(edges), dots=dots, microwatts=watts*1e6,
+                pJ_per_dot=round(watts*tick/dots,5),
                 sha256={f:digest(d/f) for f in ['gate.vcd','power.log','coverage.rpt','cells.v']})
 
 

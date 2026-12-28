@@ -1,0 +1,1042 @@
+{
+  "milestone": "R3_GRAPHICS_WAVE_OPTICS_KILLTEST",
+  "date": "2026-12-24",
+  "epistemic_tags": {
+    "wave_optics_and_shading_numerics": "SIMULATED_BITEXACT",
+    "prior_2dgs_gpu_killtest": "MEASURED_LOCAL_RADEON_NAVI14 (docs/research/GRAPHICS_KILLTEST.md)",
+    "r3_pe_area_and_energy": "ANALYTIC_PROJECTION_ANCHORED_TO_NANGATE45"
+  },
+  "hardware_pe_reference_nangate45": {
+    "r3_unified_factored_q10_24b": {
+      "area_um2": 1363.18,
+      "hardware_multipliers": 0,
+      "rom_bits": 1936,
+      "pe_core_energy_pJ_per_complex_mac": 2.071,
+      "tile_level_energy_pJ_per_complex_mac": 3.337,
+      "area_advantage_vs_int8x2_24b": 2.39,
+      "area_advantage_vs_int8x2_32b": 2.52,
+      "pe_energy_advantage_vs_int8x2": 2.34
+    },
+    "r3_unified_factored_q14_32b": {
+      "area_um2": 1726.69,
+      "hardware_multipliers": 0,
+      "rom_bits": 2448,
+      "pe_core_energy_pJ_per_complex_mac": 2.623,
+      "tile_level_energy_pJ_per_complex_mac": 3.889,
+      "area_advantage_vs_int8x2_32b": 1.99,
+      "pe_energy_advantage_vs_int8x2": 1.85,
+      "mode0_overhead_vs_two_r2_real_log8_pes_pct": 19.46
+    },
+    "r3_naive_2d_lut_q14_32b_rejected": {
+      "area_um2": 2960.35,
+      "hardware_multipliers": 0,
+      "rom_bits": 15840,
+      "area_advantage_vs_int8x2_32b": 1.16
+    },
+    "cartesian_int8x2_4mul_32b": {
+      "area_um2": 3433.53,
+      "hardware_multipliers": 4,
+      "rom_bits": 0,
+      "pe_core_energy_pJ_per_complex_mac": 4.852,
+      "tile_level_energy_pJ_per_complex_mac": 6.118
+    },
+    "cartesian_fp8_e4m3x2_4mul_fp32acc": {
+      "area_um2": 3140.0,
+      "area_fixed_acc_lower_bound_um2": 2387.2,
+      "hardware_multipliers": 4,
+      "rom_bits": 0
+    },
+    "cartesian_bf16x2_4mul_q14": {
+      "area_um2": 3889.98,
+      "hardware_multipliers": 4,
+      "rom_bits": 0,
+      "tile_level_energy_pJ_per_complex_mac": 9.402
+    }
+  },
+  "gates": {
+    "kernel_1_thin_film_interference": {
+      "verdict": "PASS",
+      "r3_deep_5000lambda_coherence": 0.999974409322967,
+      "fp16_deep_5000lambda_coherence": 0.3897657735600013,
+      "bf16_deep_5000lambda_coherence": 0.03209579676677577,
+      "r3_clog8_reflectance_rel_l2": 0.010169999888431966,
+      "int8x2_reflectance_rel_l2": 0.010452439194532688,
+      "fp8x2_reflectance_rel_l2": 0.015567392891707188,
+      "fp16x2_32bit_reflectance_rel_l2": 0.0003948344615469623,
+      "r3_tail_fringe_advantage_vs_int8x": 1.9125356700809149,
+      "disclosed_caveat": "32-bit FP16x2 (2x bits + 4 muls) achieves lower pre-wrapped L2 (0.0004 vs 0.0102), and on pure 2-beam destructive AR nulls INT8x2 has lower null RMSE (0.00002 vs 0.00003) due to finer top-octave step spacing."
+    },
+    "kernel_2_cgh_fresnel_diffraction": {
+      "verdict": "CONDITIONAL",
+      "r3_1step_psnr_db": 56.57860412549895,
+      "int8x2_1step_psnr_db": 41.239205761954736,
+      "fp8x2_1step_psnr_db": 46.86934279817818,
+      "r3_16plane_parseval_drift_pct": 1.4147180185475183e-14,
+      "int8x2_16plane_parseval_drift_pct": 5.7395785961013965,
+      "fp8x2_16plane_parseval_drift_pct": 68.31619727739383,
+      "r3_e2e_0mul_intensity_rel_l2": 0.02763308829971914,
+      "int8x2_e2e_intensity_rel_l2": 0.026806900801443455,
+      "fp8x2_e2e_intensity_rel_l2": 0.0786596521166598,
+      "fp16x2_32bit_e2e_intensity_rel_l2": 0.0008255730186202072
+    },
+    "kernel_3_hdr_pbr_shading": {
+      "verdict": "CONDITIONAL",
+      "r3_log8_wide_pu_jnd_rmse": 1.9234675726612196,
+      "int8_pu_jnd_rmse": 88.91588428153273,
+      "fp8_e4m3_pu_jnd_rmse": 15.913467926104934,
+      "fp16_16bit_pu_jnd_rmse": 0.12080498018086937,
+      "bf16_16bit_pu_jnd_rmse": 0.6702648412948644,
+      "r3_log8_wide_aces_psnr_db": 38.77361844161176,
+      "fp8_e4m3_aces_psnr_db": 16.006681453553306,
+      "r3_hdr10_q12_aces_psnr_db": 52.39998803487942,
+      "fp16_16bit_aces_psnr_db": 65.11335651223489,
+      "honest_reason": "8-bit R3 Log8-Wide (0 muls, 0 SFU) beats 8-bit INT8 and 8-bit FP8-E4M3 on 6-decade perceptual JND & ACES tone-mapped PSNR with 100% shadow survival, but loses to 16-bit FP16/BF16 and exhibits specular lobe quantization at n=128 with unmodified Q6 LogTrig33 (resolved by 10-bit u10 + shared 0.5 KiB Q12 LogTrig257 ROM)."
+    },
+    "kernel_4_volumetric_beer_lambert": {
+      "verdict": "PASS",
+      "r3_1024step_radiance_rel_l2": 0.024725006351436565,
+      "int8_linear_mul_rel_l2": 0.38362702285863143,
+      "fp8_linear_mul_rel_l2": 2.2211981528953797,
+      "bf16_16bit_linear_mul_rel_l2": 0.3846607371118167,
+      "fp16_16bit_linear_mul_rel_l2": 0.05358602504755921,
+      "fp8_logsum_fp32_sfu_rel_l2": 0.003276978167953826,
+      "fp16_logsum_sfu_rel_l2": 0.015842874083505695,
+      "disclosed_caveat": "8-bit R3 Sheet-Log8 (0 muls, 0 SFU, 0.0247 L2) beats EVERY linear multiplicative alpha-compositing pipeline up to 16-bit \u2014 including 8-bit INT8 (0.3836), 8-bit FP8-E4M3 (2.2212), 16-bit BF16 (0.3847), AND 16-bit IEEE FP16 (0.0536). Hybrid pipelines that invoke 2 hardware SFU exp() calls + 4 float multiplies per step reach 0.0158 (FP16-SFU) and 0.0033 (FP8+FP32-SFU) at the cost of 2,048 transcendental SFU evaluations + 4,096 muls per ray."
+    },
+    "kernel_5_negative_control_raster_zbuffer": {
+      "verdict": "STOP_CONFIRMED_NEGATIVE_CONTROL",
+      "fp32_watertight_seam_violations": 0,
+      "r3_log8_screen_seam_violations": 54133,
+      "r3_log8_local_offset_seam_violations": 1304,
+      "r3_clog8_16b_local_offset_seam_violations": 664,
+      "fp32_reverse_z_failure_pct": 0.0,
+      "r3_log8_ndc_z_failure_pct": 99.38,
+      "r3_u8_16oct_eye_z_failure_pct": 89.38000000000001,
+      "architectural_conclusion": "Triangle edge equations (x - x0)*dy - (y - y0)*dx >= 0 and Z-buffer sorting MUST stay on 24.8 fixed-point / IEEE FP32 Reverse-Z hardware; R3 Sheet|Flat belongs strictly on coherent wave-optics, CGH diffraction, volumetric Beer-Lambert transmittance, and 8-bit perceptual HDR shading co-processors."
+    }
+  },
+  "benchmarks": {
+    "benchmark_1": {
+      "benchmark": "1_thin_film_wave_interference",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "config": {
+        "n_configs": 64,
+        "n_wavelengths": 41,
+        "wavelength_range_nm": [
+          380.0,
+          780.0
+        ],
+        "n_bounces": 16,
+        "opd_waves_range_at_550nm": [
+          0.25,
+          5000.0
+        ],
+        "max_oracle_reflectance": 0.8763443669862234,
+        "energy_conserved_R_le_1": true
+      },
+      "part_1a_unwrapped_5000_lambda_phase": {
+        "r3_sheet_q16_8": {
+          "format": "R3 Sheet (floor_K16 + theta8, u8 1/16-oct)",
+          "phase_bits": 24,
+          "real_muls_per_bounce": 0,
+          "deep_opd_phase_coherence": 0.999974409322967,
+          "deep_opd_reflectance_rel_l2": 0.009719997533613498,
+          "all_opd_reflectance_rel_l2": 0.009756540004619394
+        },
+        "fp8_e4m3": {
+          "format": "FP8-E4M3 Direct OPD",
+          "phase_bits": 8,
+          "real_muls_per_bounce": 2,
+          "deep_opd_phase_coherence": 0.010814941128988509,
+          "deep_opd_reflectance_rel_l2": 0.5188178466132338,
+          "all_opd_reflectance_rel_l2": 0.5321736955626216
+        },
+        "bf16": {
+          "format": "BF16 Direct Phase",
+          "phase_bits": 16,
+          "real_muls_per_bounce": 2,
+          "deep_opd_phase_coherence": 0.03209579676677577,
+          "deep_opd_reflectance_rel_l2": 0.6214826903143338,
+          "all_opd_reflectance_rel_l2": 0.5948820377965058
+        },
+        "fp16": {
+          "format": "FP16 Cycle-Wrap Phase",
+          "phase_bits": 16,
+          "real_muls_per_bounce": 2,
+          "deep_opd_phase_coherence": 0.3897657735600013,
+          "deep_opd_reflectance_rel_l2": 0.518205024808999,
+          "all_opd_reflectance_rel_l2": 0.4100946565888406
+        },
+        "fp32": {
+          "format": "FP32 Direct Phase",
+          "phase_bits": 32,
+          "real_muls_per_bounce": 2,
+          "deep_opd_phase_coherence": 0.9999998630248046,
+          "deep_opd_reflectance_rel_l2": 0.0004095433016461663,
+          "all_opd_reflectance_rel_l2": 0.000320777862372229
+        }
+      },
+      "part_1b_prewrapped_phasor_superposition": {
+        "clog8_16b": {
+          "format": "R3 CLog8 (u8, theta8, 1/16-oct)",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 0,
+          "field_rel_l2": 0.008459442848312142,
+          "spectral_reflectance_rel_l2": 0.010169999888431966,
+          "spectral_reflectance_psnr_db": 45.888042604918844,
+          "srgb_iridescence_rel_l2": 0.006824141647765924,
+          "srgb_iridescence_psnr_db": 49.87273829156861,
+          "multi_bounce_tail_k2plus_rel_l2": 0.015577699429498486,
+          "high_order_bounce_k6plus_survival": 0.4817073170731707,
+          "ar_destructive_null_rmse": 3.3287912828570126e-05
+        },
+        "clog8_12b": {
+          "format": "R3 CLog8-12b (u7, theta5, 1/8-oct)",
+          "bits_per_complex": 12,
+          "real_muls_per_mac": 0,
+          "field_rel_l2": 0.03157024943825649,
+          "spectral_reflectance_rel_l2": 0.043816275013676395,
+          "spectral_reflectance_psnr_db": 33.201752492351076,
+          "srgb_iridescence_rel_l2": 0.02002684159382752,
+          "srgb_iridescence_psnr_db": 40.52144969450099,
+          "multi_bounce_tail_k2plus_rel_l2": 0.06375222528275265,
+          "high_order_bounce_k6plus_survival": 0.474390243902439,
+          "ar_destructive_null_rmse": 0.00025588163073743115
+        },
+        "int8x2": {
+          "format": "Cartesian INT8x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "field_rel_l2": 0.0077253274214612285,
+          "spectral_reflectance_rel_l2": 0.010452439194532688,
+          "spectral_reflectance_psnr_db": 45.65010857232613,
+          "srgb_iridescence_rel_l2": 0.004813941380250352,
+          "srgb_iridescence_psnr_db": 52.903682997790426,
+          "multi_bounce_tail_k2plus_rel_l2": 0.02979290581671497,
+          "high_order_bounce_k6plus_survival": 0.1,
+          "ar_destructive_null_rmse": 1.6524938432591204e-05
+        },
+        "fp8_e4m3x2": {
+          "format": "Cartesian FP8-E4M3x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "field_rel_l2": 0.012545760040873905,
+          "spectral_reflectance_rel_l2": 0.015567392891707188,
+          "spectral_reflectance_psnr_db": 42.1901438415164,
+          "srgb_iridescence_rel_l2": 0.007254263291339054,
+          "srgb_iridescence_psnr_db": 49.341832666037995,
+          "multi_bounce_tail_k2plus_rel_l2": 0.02338671385747369,
+          "high_order_bounce_k6plus_survival": 0.5015625,
+          "ar_destructive_null_rmse": 6.227177810962614e-05
+        },
+        "fp16x2": {
+          "format": "Cartesian FP16x2",
+          "bits_per_complex": 32,
+          "real_muls_per_mac": 4,
+          "field_rel_l2": 0.00024252372159536513,
+          "spectral_reflectance_rel_l2": 0.0003948344615469623,
+          "spectral_reflectance_psnr_db": 74.10616054190788,
+          "srgb_iridescence_rel_l2": 0.0003716349518289133,
+          "srgb_iridescence_psnr_db": 75.15136790591606,
+          "multi_bounce_tail_k2plus_rel_l2": 0.0002067179998123008,
+          "high_order_bounce_k6plus_survival": 1.0,
+          "ar_destructive_null_rmse": 9.841350790331562e-07
+        },
+        "bf16x2": {
+          "format": "Cartesian BF16x2",
+          "bits_per_complex": 32,
+          "real_muls_per_mac": 4,
+          "field_rel_l2": 0.0010865641148220095,
+          "spectral_reflectance_rel_l2": 0.001348447560863551,
+          "spectral_reflectance_psnr_db": 63.437780327175744,
+          "srgb_iridescence_rel_l2": 0.0007902186576989209,
+          "srgb_iridescence_psnr_db": 68.59875335826172,
+          "multi_bounce_tail_k2plus_rel_l2": 0.0016899287648561164,
+          "high_order_bounce_k6plus_survival": 1.0,
+          "ar_destructive_null_rmse": 6.36690126472756e-06
+        },
+        "fp32x2": {
+          "format": "Cartesian FP32x2",
+          "bits_per_complex": 64,
+          "real_muls_per_mac": 4,
+          "field_rel_l2": 5.783025444570824e-08,
+          "spectral_reflectance_rel_l2": 9.866182378528e-08,
+          "spectral_reflectance_psnr_db": 146.1514787835205,
+          "srgb_iridescence_rel_l2": 4.019838896952135e-08,
+          "srgb_iridescence_psnr_db": 154.4695259840984,
+          "multi_bounce_tail_k2plus_rel_l2": 7.000146869526134e-08,
+          "high_order_bounce_k6plus_survival": 1.0,
+          "ar_destructive_null_rmse": 2.8715604342625505e-10
+        }
+      }
+    },
+    "benchmark_2": {
+      "benchmark": "2_cgh_fresnel_diffraction",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "config": {
+        "grid_shape": [
+          128,
+          128
+        ],
+        "wavelength_nm": 532.0,
+        "pixel_pitch_um": 8.0,
+        "propagation_z_mm": 9.6,
+        "propagation_waves": 18045.112781954886,
+        "cascade_planes": 16,
+        "spectrum_dynamic_range_p99_decades": 3.546588306681028,
+        "spectrum_dynamic_range_full_decades": 5.009178899920803,
+        "oracle_parseval_conservation_ratio": 1.0000000000000002
+      },
+      "part_2a_fourier_plane_propagation": {
+        "clog8_16b_fine": {
+          "format": "R3 CLog8 (u8, theta8, 1/16-oct)",
+          "bits_per_complex": 16,
+          "propagator_muls_per_pixel": 0,
+          "single_step_field_rel_l2": 0.01515226926606531,
+          "single_step_intensity_rel_l2": 0.009812624390274156,
+          "single_step_intensity_psnr_db": 56.57860412549895,
+          "single_step_ssim": 0.9997949667501536,
+          "single_step_edge_grad_rel_l2": 0.013071275003195474,
+          "cascade_16plane_intensity_rel_l2": 0.11384528126005922,
+          "cascade_16plane_intensity_psnr_db": 35.28800694085031,
+          "cascade_16plane_ssim": 0.9812627835673995,
+          "cascade_16plane_parseval_drift_pct": 1.4147180185475183e-14
+        },
+        "clog8_16b_wide": {
+          "format": "R3 CLog8-Wide (u8, theta8, 1/8-oct)",
+          "bits_per_complex": 16,
+          "propagator_muls_per_pixel": 0,
+          "single_step_field_rel_l2": 0.024092870682424886,
+          "single_step_intensity_rel_l2": 0.016444156515332802,
+          "single_step_intensity_psnr_db": 52.09407559364337,
+          "single_step_ssim": 0.9993919508692418,
+          "single_step_edge_grad_rel_l2": 0.022533798358936714,
+          "cascade_16plane_intensity_rel_l2": 0.11406169358790284,
+          "cascade_16plane_intensity_psnr_db": 35.27151131440282,
+          "cascade_16plane_ssim": 0.9804619985652728,
+          "cascade_16plane_parseval_drift_pct": 0.0
+        },
+        "int8x2": {
+          "format": "Cartesian INT8x2",
+          "bits_per_complex": 16,
+          "propagator_muls_per_pixel": 4,
+          "single_step_field_rel_l2": 0.07411728567084448,
+          "single_step_intensity_rel_l2": 0.057379279860300794,
+          "single_step_intensity_psnr_db": 41.239205761954736,
+          "single_step_ssim": 0.991541174890566,
+          "single_step_edge_grad_rel_l2": 0.13394532586664737,
+          "cascade_16plane_intensity_rel_l2": 0.236037532693981,
+          "cascade_16plane_intensity_psnr_db": 28.954686302421962,
+          "cascade_16plane_ssim": 0.8493975818400523,
+          "cascade_16plane_parseval_drift_pct": 5.7395785961013965
+        },
+        "fp8_e4m3x2": {
+          "format": "Cartesian FP8-E4M3x2",
+          "bits_per_complex": 16,
+          "propagator_muls_per_pixel": 4,
+          "single_step_field_rel_l2": 0.042834295045653746,
+          "single_step_intensity_rel_l2": 0.030008773219437335,
+          "single_step_intensity_psnr_db": 46.86934279817818,
+          "single_step_ssim": 0.997951309556999,
+          "single_step_edge_grad_rel_l2": 0.04045651261421576,
+          "cascade_16plane_intensity_rel_l2": 0.661704477358228,
+          "cascade_16plane_intensity_psnr_db": 20.001026163133755,
+          "cascade_16plane_ssim": 0.7646427987629013,
+          "cascade_16plane_parseval_drift_pct": 68.31619727739383
+        },
+        "fp16x2": {
+          "format": "Cartesian FP16x2",
+          "bits_per_complex": 32,
+          "propagator_muls_per_pixel": 4,
+          "single_step_field_rel_l2": 0.0003221946566728846,
+          "single_step_intensity_rel_l2": 0.0002455479118755145,
+          "single_step_intensity_psnr_db": 88.61158272303184,
+          "single_step_ssim": 0.9999998859203763,
+          "single_step_edge_grad_rel_l2": 0.00029034344764279646,
+          "cascade_16plane_intensity_rel_l2": 0.0016949625510402889,
+          "cascade_16plane_intensity_psnr_db": 71.83110548390806,
+          "cascade_16plane_ssim": 0.9999937815129487,
+          "cascade_16plane_parseval_drift_pct": 0.03797591860992433
+        },
+        "bf16x2": {
+          "format": "Cartesian BF16x2",
+          "bits_per_complex": 32,
+          "propagator_muls_per_pixel": 4,
+          "single_step_field_rel_l2": 0.0031539257775254244,
+          "single_step_intensity_rel_l2": 0.002144431011700844,
+          "single_step_intensity_psnr_db": 69.78806604540765,
+          "single_step_ssim": 0.9999889651741066,
+          "single_step_edge_grad_rel_l2": 0.0028568321009840264,
+          "cascade_16plane_intensity_rel_l2": 0.014039010908763342,
+          "cascade_16plane_intensity_psnr_db": 53.46757739846878,
+          "cascade_16plane_ssim": 0.9995794180606925,
+          "cascade_16plane_parseval_drift_pct": 0.008067603450790908
+        },
+        "fp32x2": {
+          "format": "Cartesian FP32x2",
+          "bits_per_complex": 64,
+          "propagator_muls_per_pixel": 4,
+          "single_step_field_rel_l2": 4.528910354136988e-08,
+          "single_step_intensity_rel_l2": 3.550812287901457e-08,
+          "single_step_intensity_psnr_db": 165.40775334591186,
+          "single_step_ssim": 0.999999999999998,
+          "single_step_edge_grad_rel_l2": 4.444804112285153e-08,
+          "cascade_16plane_intensity_rel_l2": 3.4884312684239904e-07,
+          "cascade_16plane_intensity_psnr_db": 145.5617042160631,
+          "cascade_16plane_ssim": 0.9999999999998739,
+          "cascade_16plane_parseval_drift_pct": 2.238153012014324e-05
+        }
+      },
+      "part_2b_end_to_end_dft_prop_idft": {
+        "clog8_16b": {
+          "format": "R3 CLog8 End-to-End (DFT+Prop+IDFT)",
+          "bits_per_complex": 16,
+          "total_hardware_multipliers_invoked": 0,
+          "field_rel_l2": 0.029578604443693864,
+          "intensity_rel_l2": 0.02763308829971914,
+          "intensity_psnr_db": 47.58571913271566,
+          "ssim": 0.9987823169444217,
+          "edge_grad_rel_l2": 0.04386846544072911
+        },
+        "int8x2": {
+          "format": "Cartesian INT8x2 End-to-End",
+          "bits_per_complex": 16,
+          "total_hardware_multipliers_invoked": 33619968,
+          "field_rel_l2": 0.030882327208815893,
+          "intensity_rel_l2": 0.026806900801443455,
+          "intensity_psnr_db": 47.84937548351503,
+          "ssim": 0.9983426041176519,
+          "edge_grad_rel_l2": 0.05450033921339445
+        },
+        "fp8_e4m3x2": {
+          "format": "Cartesian FP8-E4M3x2 End-to-End",
+          "bits_per_complex": 16,
+          "total_hardware_multipliers_invoked": 33619968,
+          "field_rel_l2": 0.073589009094315,
+          "intensity_rel_l2": 0.0786596521166598,
+          "intensity_psnr_db": 38.499267201427216,
+          "ssim": 0.9908748106489763,
+          "edge_grad_rel_l2": 0.12187677579521594
+        },
+        "fp16x2": {
+          "format": "Cartesian FP16x2 End-to-End",
+          "bits_per_complex": 32,
+          "total_hardware_multipliers_invoked": 33619968,
+          "field_rel_l2": 0.0006704788539511085,
+          "intensity_rel_l2": 0.0008255730186202072,
+          "intensity_psnr_db": 78.07919781039097,
+          "ssim": 0.9999993175889845,
+          "edge_grad_rel_l2": 0.0010794735301606546
+        },
+        "bf16x2": {
+          "format": "Cartesian BF16x2 End-to-End",
+          "bits_per_complex": 32,
+          "total_hardware_multipliers_invoked": 33619968,
+          "field_rel_l2": 0.004755328237543353,
+          "intensity_rel_l2": 0.0042626777754879155,
+          "intensity_psnr_db": 63.82065753478773,
+          "ssim": 0.9999641284464542,
+          "edge_grad_rel_l2": 0.007293261849109718
+        }
+      }
+    },
+    "benchmark_3": {
+      "benchmark": "3_hdr_pbr_logtrig_shading",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "config": {
+        "n_pixels": 2048,
+        "n_lights": 4,
+        "hdr_zone_range": [
+          0.01,
+          10000.0
+        ],
+        "oracle_luminance_min_max": [
+          0.0015700903625441751,
+          79193.49346936631
+        ],
+        "oracle_dynamic_range_decades": 6.835258658748432,
+        "fp16_specular_overflow_channels_clamped": 11
+      },
+      "formats": {
+        "r3_log8_wide": {
+          "format": "R3 Log8-Wide + LogTrig33 (8-bit, 1/8-oct, Q6 trig)",
+          "radiance_bits_per_channel": 8,
+          "muls_per_light_rgb": 0,
+          "sfu_pow_per_light": 0,
+          "linear_hdr_rel_l2": 0.20939707918330822,
+          "shadow_region_rel_l2": 0.18484709579391057,
+          "shadow_nonzero_survival": 1.0,
+          "pu_perceptual_jnd_rmse": 1.9234675726612196,
+          "aces_multi_ev_psnr_db": 38.77361844161176,
+          "aces_multi_ev_rel_l2": 0.013579687849826133,
+          "low_med_gloss_n_le_32_aces_psnr_db": 43.700168781957125,
+          "high_gloss_n128_aces_psnr_db": 30.924183908002448
+        },
+        "r3_log8_fine": {
+          "format": "R3 Log8-Fine + LogTrig33 (8-bit, 1/16-oct, 4.8-dec clip)",
+          "radiance_bits_per_channel": 8,
+          "muls_per_light_rgb": 0,
+          "sfu_pow_per_light": 0,
+          "linear_hdr_rel_l2": 0.20508438221386907,
+          "shadow_region_rel_l2": 0.753799757652384,
+          "shadow_nonzero_survival": 0.20512820512820512,
+          "pu_perceptual_jnd_rmse": 32.040381381640536,
+          "aces_multi_ev_psnr_db": 10.74227568065275,
+          "aces_multi_ev_rel_l2": 0.3423394315369421,
+          "low_med_gloss_n_le_32_aces_psnr_db": 14.89299622739268,
+          "high_gloss_n128_aces_psnr_db": 11.294864831693918
+        },
+        "r3_hdr10_logtrig_q12": {
+          "format": "R3 HDR-10b + LogTrig257-Q12 (10-bit, 1/16-oct)",
+          "radiance_bits_per_channel": 10,
+          "muls_per_light_rgb": 0,
+          "sfu_pow_per_light": 0,
+          "linear_hdr_rel_l2": 0.024604917538589753,
+          "shadow_region_rel_l2": 0.021120354734063814,
+          "shadow_nonzero_survival": 1.0,
+          "pu_perceptual_jnd_rmse": 0.32785842843944274,
+          "aces_multi_ev_psnr_db": 52.39998803487942,
+          "aces_multi_ev_rel_l2": 0.0028285985047633807,
+          "low_med_gloss_n_le_32_aces_psnr_db": 52.504213364469756,
+          "high_gloss_n128_aces_psnr_db": 49.567215562343506
+        },
+        "int8_linear": {
+          "format": "Linear INT8 (8-bit global HDR)",
+          "radiance_bits_per_channel": 8,
+          "muls_per_light_rgb": 9,
+          "sfu_pow_per_light": 1,
+          "linear_hdr_rel_l2": 0.013119663755966272,
+          "shadow_region_rel_l2": 1.0,
+          "shadow_nonzero_survival": 0.0,
+          "pu_perceptual_jnd_rmse": 88.91588428153273,
+          "aces_multi_ev_psnr_db": 4.5790966684945875,
+          "aces_multi_ev_rel_l2": 0.6960106352064587,
+          "low_med_gloss_n_le_32_aces_psnr_db": 4.1599640113350675,
+          "high_gloss_n128_aces_psnr_db": 4.014148046629803
+        },
+        "fp8_e4m3": {
+          "format": "FP8-E4M3 (8-bit float + SFU pow)",
+          "radiance_bits_per_channel": 8,
+          "muls_per_light_rgb": 9,
+          "sfu_pow_per_light": 1,
+          "linear_hdr_rel_l2": 0.7880077623418132,
+          "shadow_region_rel_l2": 1.0224546495778073,
+          "shadow_nonzero_survival": 0.7238658777120316,
+          "pu_perceptual_jnd_rmse": 15.913467926104934,
+          "aces_multi_ev_psnr_db": 16.006681453553306,
+          "aces_multi_ev_rel_l2": 0.18673969129678622,
+          "low_med_gloss_n_le_32_aces_psnr_db": 24.75978127303423,
+          "high_gloss_n128_aces_psnr_db": 17.770624068486086
+        },
+        "fp16": {
+          "format": "IEEE FP16 (16-bit float + SFU pow)",
+          "radiance_bits_per_channel": 16,
+          "muls_per_light_rgb": 9,
+          "sfu_pow_per_light": 1,
+          "linear_hdr_rel_l2": 0.15707138359624437,
+          "shadow_region_rel_l2": 0.005706951129413376,
+          "shadow_nonzero_survival": 1.0,
+          "pu_perceptual_jnd_rmse": 0.12080498018086937,
+          "aces_multi_ev_psnr_db": 65.11335651223489,
+          "aces_multi_ev_rel_l2": 0.0006544898014887714,
+          "low_med_gloss_n_le_32_aces_psnr_db": 74.81047902627796,
+          "high_gloss_n128_aces_psnr_db": 57.386814633589445
+        },
+        "bf16": {
+          "format": "BF16 (16-bit bfloat + SFU pow)",
+          "radiance_bits_per_channel": 16,
+          "muls_per_light_rgb": 9,
+          "sfu_pow_per_light": 1,
+          "linear_hdr_rel_l2": 0.06919859558499204,
+          "shadow_region_rel_l2": 0.039908122385742054,
+          "shadow_nonzero_survival": 1.0,
+          "pu_perceptual_jnd_rmse": 0.6702648412948644,
+          "aces_multi_ev_psnr_db": 48.17016478442616,
+          "aces_multi_ev_rel_l2": 0.004603227827808956,
+          "low_med_gloss_n_le_32_aces_psnr_db": 56.33157220204296,
+          "high_gloss_n128_aces_psnr_db": 41.02073506602326
+        },
+        "fp32": {
+          "format": "IEEE FP32 (32-bit float + SFU pow)",
+          "radiance_bits_per_channel": 32,
+          "muls_per_light_rgb": 9,
+          "sfu_pow_per_light": 1,
+          "linear_hdr_rel_l2": 5.352665286434166e-08,
+          "shadow_region_rel_l2": 4.848651833937571e-08,
+          "shadow_nonzero_survival": 1.0,
+          "pu_perceptual_jnd_rmse": 6.102722079983513e-07,
+          "aces_multi_ev_psnr_db": 166.24250903518686,
+          "aces_multi_ev_rel_l2": 5.747053730222241e-09,
+          "low_med_gloss_n_le_32_aces_psnr_db": 164.45857270079694,
+          "high_gloss_n128_aces_psnr_db": 164.6292752721628
+        }
+      }
+    },
+    "benchmark_4": {
+      "benchmark": "4_volumetric_beer_lambert_transmittance",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "config": {
+        "n_rays": 256,
+        "step_counts": [
+          256,
+          1024
+        ]
+      },
+      "suites": {
+        "steps_256": {
+          "n_steps": 256,
+          "oracle_tau_min_median_max": [
+            0.36970625710570026,
+            4.571665344087419,
+            27.918972976250103
+          ],
+          "formats": {
+            "r3_sheet_log8": {
+              "format": "R3 Sheet-Log8 (8-bit, additive log-tau + Exp2_64)",
+              "voxel_field_bits": 8,
+              "muls_per_step": 0,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.010049447211414403,
+              "radiance_psnr_db": 45.450339632861585,
+              "transmittance_rmse": 0.001737535050071589,
+              "mist_regime_transmittance_rmse": 0.002948706134547714,
+              "mist_regime_radiance_rel_l2": 0.0126434799398201,
+              "optical_depth_tau_rmse": 0.030445387577843548,
+              "mist_vanished_fraction": 0.0
+            },
+            "int8_linear_mul": {
+              "format": "Linear INT8 Multiplicative (U8 T*(1-a))",
+              "voxel_field_bits": 8,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.08711522750541713,
+              "radiance_psnr_db": 26.691301594766983,
+              "transmittance_rmse": 0.03968612913973145,
+              "mist_regime_transmittance_rmse": 0.06617442149228198,
+              "mist_regime_radiance_rel_l2": 0.09399211221840209,
+              "optical_depth_tau_rmse": 6.070857398688746,
+              "mist_vanished_fraction": 0.0
+            },
+            "fp8_e4m3_linear_mul": {
+              "format": "Linear FP8-E4M3 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 8,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.9960954553397521,
+              "radiance_psnr_db": 5.527163924663563,
+              "transmittance_rmse": 0.4260040517282378,
+              "mist_regime_transmittance_rmse": 0.7388020131513903,
+              "mist_regime_radiance_rel_l2": 1.6786295148739123,
+              "optical_depth_tau_rmse": 6.106721038824344,
+              "mist_vanished_fraction": 1.0
+            },
+            "fp16_linear_mul": {
+              "format": "Linear FP16 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 16,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.010048231081314838,
+              "radiance_psnr_db": 45.45139081615644,
+              "transmittance_rmse": 0.0017735987239845354,
+              "mist_regime_transmittance_rmse": 0.0030000285046892367,
+              "mist_regime_radiance_rel_l2": 0.005272111100099966,
+              "optical_depth_tau_rmse": 1.2428522188402826,
+              "mist_vanished_fraction": 0.0
+            },
+            "bf16_linear_mul": {
+              "format": "Linear BF16 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 16,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.1276739681318087,
+              "radiance_psnr_db": 23.37113596658699,
+              "transmittance_rmse": 0.04150729439337421,
+              "mist_regime_transmittance_rmse": 0.07145141182213241,
+              "mist_regime_radiance_rel_l2": 0.15823027348911584,
+              "optical_depth_tau_rmse": 0.2699083965687858,
+              "mist_vanished_fraction": 0.0
+            },
+            "fp32_linear_mul": {
+              "format": "Linear FP32 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 32,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 9.986874264270672e-07,
+              "radiance_psnr_db": 125.50459145556357,
+              "transmittance_rmse": 1.234297218435394e-07,
+              "mist_regime_transmittance_rmse": 1.805101308392047e-07,
+              "mist_regime_radiance_rel_l2": 3.341054018953467e-07,
+              "optical_depth_tau_rmse": 2.0980884507060254e-06,
+              "mist_vanished_fraction": 0.0
+            },
+            "fp8_logsum_fp32_sfu": {
+              "format": "FP8-E4M3 + FP32 Log-Sum + SFU exp()",
+              "voxel_field_bits": 8,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 2,
+              "radiance_rel_l2": 0.004780529852911541,
+              "radiance_psnr_db": 51.903662406155874,
+              "transmittance_rmse": 0.0006713656349151632,
+              "mist_regime_transmittance_rmse": 0.0009509511355449326,
+              "mist_regime_radiance_rel_l2": 0.0017614630507035408,
+              "optical_depth_tau_rmse": 0.0351963037024618,
+              "mist_vanished_fraction": 0.0
+            },
+            "fp16_logsum_sfu": {
+              "format": "FP16 Log-Sum + FP16 SFU exp()",
+              "voxel_field_bits": 16,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 2,
+              "radiance_rel_l2": 0.005751917716099815,
+              "radiance_psnr_db": 50.29692980494292,
+              "transmittance_rmse": 0.0008639063987570766,
+              "mist_regime_transmittance_rmse": 0.0005573777016201685,
+              "mist_regime_radiance_rel_l2": 0.0023061671155355638,
+              "optical_depth_tau_rmse": 3.4060245637240385,
+              "mist_vanished_fraction": 0.0
+            }
+          }
+        },
+        "steps_1024": {
+          "n_steps": 1024,
+          "oracle_tau_min_median_max": [
+            0.3523710305103497,
+            5.5116673632019175,
+            25.379879586174468
+          ],
+          "formats": {
+            "r3_sheet_log8": {
+              "format": "R3 Sheet-Log8 (8-bit, additive log-tau + Exp2_64)",
+              "voxel_field_bits": 8,
+              "muls_per_step": 0,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.024725006351436565,
+              "radiance_psnr_db": 37.566583715774314,
+              "transmittance_rmse": 0.002460454138289271,
+              "mist_regime_transmittance_rmse": 0.004258126242541925,
+              "mist_regime_radiance_rel_l2": 0.033176970810174455,
+              "optical_depth_tau_rmse": 0.023245557965078417,
+              "mist_vanished_fraction": 0.0
+            },
+            "int8_linear_mul": {
+              "format": "Linear INT8 Multiplicative (U8 T*(1-a))",
+              "voxel_field_bits": 8,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.38362702285863143,
+              "radiance_psnr_db": 13.751128122953698,
+              "transmittance_rmse": 0.27375815245379037,
+              "mist_regime_transmittance_rmse": 0.4725164958484129,
+              "mist_regime_radiance_rel_l2": 0.4908101325617003,
+              "optical_depth_tau_rmse": 6.414736290453097,
+              "mist_vanished_fraction": 0.5529411764705883
+            },
+            "fp8_e4m3_linear_mul": {
+              "format": "Linear FP8-E4M3 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 8,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 2.2211981528953797,
+              "radiance_psnr_db": -1.5024341205816003,
+              "transmittance_rmse": 0.445152131363825,
+              "mist_regime_transmittance_rmse": 0.7034007040692563,
+              "mist_regime_radiance_rel_l2": 1.596891260701994,
+              "optical_depth_tau_rmse": 6.041772910417368,
+              "mist_vanished_fraction": 1.0
+            },
+            "fp16_linear_mul": {
+              "format": "Linear FP16 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 16,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.05358602504755921,
+              "radiance_psnr_db": 30.848281097395702,
+              "transmittance_rmse": 0.027331534284624644,
+              "mist_regime_transmittance_rmse": 0.04740739070812984,
+              "mist_regime_radiance_rel_l2": 0.07027331393680135,
+              "optical_depth_tau_rmse": 1.6089773984337585,
+              "mist_vanished_fraction": 0.0
+            },
+            "bf16_linear_mul": {
+              "format": "Linear BF16 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 16,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 0.3846607371118167,
+              "radiance_psnr_db": 13.72775476258958,
+              "transmittance_rmse": 0.23733093970048036,
+              "mist_regime_transmittance_rmse": 0.411597608280643,
+              "mist_regime_radiance_rel_l2": 0.5565678942506685,
+              "optical_depth_tau_rmse": 0.667016865490656,
+              "mist_vanished_fraction": 0.5529411764705883
+            },
+            "fp32_linear_mul": {
+              "format": "Linear FP32 Multiplicative (T*(1-a))",
+              "voxel_field_bits": 32,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 0,
+              "radiance_rel_l2": 4.6086587146471065e-06,
+              "radiance_psnr_db": 112.15782098295527,
+              "transmittance_rmse": 2.1842102571065437e-07,
+              "mist_regime_transmittance_rmse": 3.2048922294332886e-07,
+              "mist_regime_radiance_rel_l2": 6.725004738515984e-07,
+              "optical_depth_tau_rmse": 9.177842876284041e-06,
+              "mist_vanished_fraction": 0.0
+            },
+            "fp8_logsum_fp32_sfu": {
+              "format": "FP8-E4M3 + FP32 Log-Sum + SFU exp()",
+              "voxel_field_bits": 8,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 2,
+              "radiance_rel_l2": 0.003276978167953826,
+              "radiance_psnr_db": 55.11984099214095,
+              "transmittance_rmse": 0.0006464875774128512,
+              "mist_regime_transmittance_rmse": 0.0010895221265795419,
+              "mist_regime_radiance_rel_l2": 0.0011600741409682727,
+              "optical_depth_tau_rmse": 0.023095250944486615,
+              "mist_vanished_fraction": 0.0
+            },
+            "fp16_logsum_sfu": {
+              "format": "FP16 Log-Sum + FP16 SFU exp()",
+              "voxel_field_bits": 16,
+              "muls_per_step": 4,
+              "sfu_exp_per_step": 2,
+              "radiance_rel_l2": 0.015842874083505695,
+              "radiance_psnr_db": 41.43263254196743,
+              "transmittance_rmse": 0.0036298317787415765,
+              "mist_regime_transmittance_rmse": 0.005198565045516413,
+              "mist_regime_radiance_rel_l2": 0.018343849624072737,
+              "optical_depth_tau_rmse": 2.7946341504071146,
+              "mist_vanished_fraction": 0.0
+            }
+          }
+        }
+      }
+    },
+    "benchmark_5": {
+      "benchmark": "5_negative_control_raster_and_zbuffer",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "config": {
+        "screen_resolution": [
+          1920,
+          1080
+        ],
+        "n_mesh_seams": 64,
+        "tile_px": 32,
+        "n_depth_pairs": 10000,
+        "z_near": 0.1,
+        "z_far": 1000.0
+      },
+      "part_5a_triangle_edge_rasterization": {
+        "fp32_screen": {
+          "format": "IEEE FP32 (Screen-Coord 1920x1080)",
+          "coord_bits": 32,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 0,
+          "double_covered_overlap_pixels": 0,
+          "watertight_seam_violations": 0,
+          "misclassified_pixel_rate_pct": 0.0,
+          "max_edge_displacement_px": 0.0,
+          "near_seam_jitter_proxy_px": 0.0,
+          "watertight_pass": true
+        },
+        "r3_log8_screen": {
+          "format": "R3 Real Log8 (8-bit Screen-Coord 1920x1080)",
+          "coord_bits": 8,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 54133,
+          "double_covered_overlap_pixels": 0,
+          "watertight_seam_violations": 54133,
+          "misclassified_pixel_rate_pct": 85.96649169921875,
+          "max_edge_displacement_px": 23.090670361247348,
+          "near_seam_jitter_proxy_px": 1.329393925068041,
+          "watertight_pass": false
+        },
+        "r3_log8_local_offset": {
+          "format": "R3 Real Log8 (8-bit Charitable Local-Offset)",
+          "coord_bits": 8,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 888,
+          "double_covered_overlap_pixels": 416,
+          "watertight_seam_violations": 1304,
+          "misclassified_pixel_rate_pct": 2.87933349609375,
+          "max_edge_displacement_px": 20.844813240945857,
+          "near_seam_jitter_proxy_px": 0.4128261317298876,
+          "watertight_pass": false
+        },
+        "r3_clog8_16b_local_offset": {
+          "format": "R3 CLog8 (16-bit 1/16-oct Charitable Local-Offset)",
+          "coord_bits": 16,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 435,
+          "double_covered_overlap_pixels": 229,
+          "watertight_seam_violations": 664,
+          "misclassified_pixel_rate_pct": 1.46636962890625,
+          "max_edge_displacement_px": 20.844813240945857,
+          "near_seam_jitter_proxy_px": 0.2906155492414979,
+          "watertight_pass": false
+        },
+        "fp8_e4m3_local_offset": {
+          "format": "FP8-E4M3 (8-bit Local-Offset)",
+          "coord_bits": 8,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 974,
+          "double_covered_overlap_pixels": 562,
+          "watertight_seam_violations": 1536,
+          "misclassified_pixel_rate_pct": 3.04107666015625,
+          "max_edge_displacement_px": 20.844813240945857,
+          "near_seam_jitter_proxy_px": 0.42430938258355483,
+          "watertight_pass": false
+        },
+        "int8_local_offset": {
+          "format": "Linear INT8 (8-bit Local-Offset)",
+          "coord_bits": 8,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 185,
+          "double_covered_overlap_pixels": 88,
+          "watertight_seam_violations": 273,
+          "misclassified_pixel_rate_pct": 0.59814453125,
+          "max_edge_displacement_px": 21.7481873071218,
+          "near_seam_jitter_proxy_px": 0.18968453972154664,
+          "watertight_pass": false
+        },
+        "fp16_screen": {
+          "format": "IEEE FP16 (16-bit Screen-Coord 1920x1080)",
+          "coord_bits": 16,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 272,
+          "double_covered_overlap_pixels": 0,
+          "watertight_seam_violations": 272,
+          "misclassified_pixel_rate_pct": 1.47247314453125,
+          "max_edge_displacement_px": 20.286689344365545,
+          "near_seam_jitter_proxy_px": 0.25567294018677456,
+          "watertight_pass": false
+        },
+        "bf16_screen": {
+          "format": "BF16 (16-bit Screen-Coord 1920x1080)",
+          "coord_bits": 16,
+          "total_quad_interior_pixels": 59548,
+          "cracked_hole_pixels": 2420,
+          "double_covered_overlap_pixels": 0,
+          "watertight_seam_violations": 2420,
+          "misclassified_pixel_rate_pct": 10.15167236328125,
+          "max_edge_displacement_px": 21.921145507750534,
+          "near_seam_jitter_proxy_px": 0.6432515705443809,
+          "watertight_pass": false
+        }
+      },
+      "part_5b_perspective_z_buffer": {
+        "fp32_reverse_z": {
+          "format": "IEEE FP32 Reverse-Z",
+          "z_bits": 32,
+          "z_fighting_tie_rate_pct": 0.0,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 0.0,
+          "min_resolvable_dz_at_10m_meters": 1e-05,
+          "min_resolvable_dz_at_100m_meters": 1e-05,
+          "depth_buffer_pass": true
+        },
+        "fp32_standard_ndc": {
+          "format": "IEEE FP32 Standard NDC Z",
+          "z_bits": 32,
+          "z_fighting_tie_rate_pct": 1.01,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 1.01,
+          "min_resolvable_dz_at_10m_meters": 5.076983808918533e-05,
+          "min_resolvable_dz_at_100m_meters": 0.005654762314675987,
+          "depth_buffer_pass": false
+        },
+        "uint24_fixed_ndc": {
+          "format": "24-bit Fixed-Point Z-Buffer",
+          "z_bits": 24,
+          "z_fighting_tie_rate_pct": 1.01,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 1.01,
+          "min_resolvable_dz_at_10m_meters": 5.0243437493454204e-05,
+          "min_resolvable_dz_at_100m_meters": 0.005654762314675987,
+          "depth_buffer_pass": false
+        },
+        "r3_log8_ndc": {
+          "format": "R3 Real Log8 on Standard NDC Z (8-bit, 1/8-oct)",
+          "z_bits": 8,
+          "z_fighting_tie_rate_pct": 99.38,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 99.38,
+          "min_resolvable_dz_at_10m_meters": null,
+          "min_resolvable_dz_at_100m_meters": null,
+          "depth_buffer_pass": false
+        },
+        "r3_log8_eye_z": {
+          "format": "R3 Real Log8 Eye-Space Log-Z (8-bit, 1/8-oct)",
+          "z_bits": 8,
+          "z_fighting_tie_rate_pct": 94.83,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 94.83,
+          "min_resolvable_dz_at_10m_meters": 0.8580408733267018,
+          "min_resolvable_dz_at_100m_meters": 8.029649908883783,
+          "depth_buffer_pass": false
+        },
+        "r3_u8_16oct_eye_z": {
+          "format": "R3 u8 Eye-Space Log-Z (8-bit, 1/16-oct)",
+          "z_bits": 8,
+          "z_fighting_tie_rate_pct": 89.38000000000001,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 89.38000000000001,
+          "min_resolvable_dz_at_10m_meters": 0.41268958968809905,
+          "min_resolvable_dz_at_100m_meters": 4.24083488508847,
+          "depth_buffer_pass": false
+        },
+        "int8_ndc": {
+          "format": "8-bit Fixed Z-Buffer (U8 NDC)",
+          "z_bits": 8,
+          "z_fighting_tie_rate_pct": 92.97999999999999,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 92.97999999999999,
+          "min_resolvable_dz_at_10m_meters": 6.5489883549678,
+          "min_resolvable_dz_at_100m_meters": null,
+          "depth_buffer_pass": false
+        },
+        "fp8_e4m3_eye_z": {
+          "format": "FP8-E4M3 Eye-Space Z (8-bit)",
+          "z_bits": 8,
+          "z_fighting_tie_rate_pct": 94.87,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 94.87,
+          "min_resolvable_dz_at_10m_meters": 1.0393658316776173,
+          "min_resolvable_dz_at_100m_meters": 8.625202953765505,
+          "depth_buffer_pass": false
+        },
+        "fp16_standard_ndc": {
+          "format": "IEEE FP16 Standard NDC Z (16-bit)",
+          "z_bits": 16,
+          "z_fighting_tie_rate_pct": 77.3,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 77.3,
+          "min_resolvable_dz_at_10m_meters": 0.5093573086128517,
+          "min_resolvable_dz_at_100m_meters": 27.434152171430803,
+          "depth_buffer_pass": false
+        },
+        "fp16_reverse_z": {
+          "format": "IEEE FP16 Reverse-Z (16-bit)",
+          "z_bits": 16,
+          "z_fighting_tie_rate_pct": 17.87,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 17.87,
+          "min_resolvable_dz_at_10m_meters": 0.006998817116533511,
+          "min_resolvable_dz_at_100m_meters": 0.045946925498057775,
+          "depth_buffer_pass": false
+        },
+        "bf16_standard_ndc": {
+          "format": "BF16 Standard NDC Z (16-bit)",
+          "z_bits": 16,
+          "z_fighting_tie_rate_pct": 92.5,
+          "depth_inversion_rate_pct": 0.0,
+          "total_depth_sort_failure_pct": 92.5,
+          "min_resolvable_dz_at_10m_meters": 6.537536843968499,
+          "min_resolvable_dz_at_100m_meters": null,
+          "depth_buffer_pass": false
+        }
+      }
+    }
+  }
+}

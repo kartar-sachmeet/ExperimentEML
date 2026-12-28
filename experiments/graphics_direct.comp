@@ -1,0 +1,58 @@
+#version 430
+// One invocation per ray. Store every visible hit, in depth then input order.
+layout(local_size_x=8, local_size_y=8) in;
+struct Sphere { vec4 centerSharp; vec4 densityColor; };
+layout(std430, binding=0) readonly buffer Scene { Sphere spheres[]; };
+layout(std430, binding=1) writeonly buffer Image { vec4 pixels[]; };
+uniform ivec2 size;
+uniform vec3 camera;
+uniform vec3 light;
+uniform float fov;
+uniform int firstRow;
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy) + ivec2(0, firstRow);
+    if (any(greaterThanEqual(p, size))) return;
+    int pixel = (p.y - firstRow) * size.x + p.x;
+    vec2 uv = (2.0 * (vec2(p)+0.5) / vec2(size) - 1.0) * vec2(fov,-fov);
+    vec3 d = normalize(vec3(uv,1));
+    int ids[256];
+    float depths[256];
+    int count = 0;
+    for (int i=0; i<spheres.length(); ++i) {
+        vec4 s = spheres[i].centerSharp;
+        vec3 m = s.xyz - camera;
+        float t = dot(m,d);
+        vec3 n = t*d - m;
+        if (t <= -2.0 || dot(n,n)*exp(s.w) > 28.0) continue;
+        if (count == 256) {
+            pixels[pixel] = vec4(uintBitsToFloat(0x7fc00000u));
+            return;
+        }
+        int j = count++;
+        while (j > 0 && depths[j-1] > t) {
+            depths[j] = depths[j-1];
+            ids[j] = ids[j-1];
+            --j;
+        }
+        depths[j] = t;
+        ids[j] = i;
+    }
+    float trans = 1.0;
+    vec3 rgb = vec3(0);
+    for (int j=0; j<count; ++j) {
+        Sphere s = spheres[ids[j]];
+        vec3 n = depths[j]*d - (s.centerSharp.xyz - camera);
+        float b2 = dot(n,n);
+        float a = s.centerSharp.w;
+        float tau = exp(s.densityColor.x + 0.9189385332 - 0.5*(a + exp(a)*b2));
+        float nl = dot(n,light) * inversesqrt(b2 + 0.25);
+        float diffuse = 0.18 + 0.5*log(1.0 + exp(nl));
+        float spec = 0.45 * pow(1.0/(1.0+exp(-nl)),4.0);
+        vec3 shade = diffuse * log(1.0 + exp(s.densityColor.yzw)) + spec;
+        float nextT = trans * exp(-tau);
+        rgb += (trans-nextT)*shade;
+        trans = nextT;
+    }
+    pixels[pixel] = vec4(1.0-exp(-rgb),trans);
+}

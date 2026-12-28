@@ -1,0 +1,858 @@
+{
+  "milestone": "R3-0",
+  "title": "Generalized Sheet | Flat Zero-Multiplier Chip Architecture & Kill-Test Report",
+  "date": "2026-12-24",
+  "verified_nangate45_anchors": {
+    "epistemic_tag": "MEASURED_POST_ROUTE_NANGATE45",
+    "sources": {
+      "r2_sram_pnr": "docs/research/R2_SRAM_PHYSICAL_PNR.json",
+      "r1_single_pe_asic": "docs/research/r1_local/asic.json",
+      "r2_cluster_arch": "docs/research/R2_SILICON_ARCHITECTURE.json"
+    },
+    "r1_single_pe_um2": {
+      "real_log8_direct": 698.782,
+      "real_log8_pipelined": 722.722,
+      "real_int8_direct": 992.446,
+      "real_int8_pipelined": 937.65,
+      "real_bf16_q14_direct": 1104.432,
+      "real_bf16_q14_pipelined": 1135.022
+    },
+    "r2_post_route_tile": {
+      "pe_count_real_log8": 256,
+      "die_mm2": 1.5376,
+      "summed_cell_plus_macro_um2": 568481.8999999999,
+      "logic_plus_cts_um2": 291658.89199999993,
+      "sram_16_macros_um2": 276823.008,
+      "single_macro_512x64_um2": 17301.438,
+      "fmax_MHz": 159.19,
+      "clock_period_power_ns": 10,
+      "drc_violations": 0,
+      "inferred_mul_macc": 0,
+      "components": 191195,
+      "flops": 17184,
+      "cts_buffers": 2328,
+      "icg_count": 138,
+      "issue_logic_clock_total_mW_100MHz": 44.31210000000001,
+      "overlap_logic_clock_total_mW_100MHz": 44.821290000000005,
+      "issue_total_with_fakeram_mW_100MHz": 76.90801,
+      "overlap_total_with_fakeram_mW_100MHz": 75.12836,
+      "post_route_logic_pJ_per_real_mac": 1.7309414062500004
+    },
+    "r2_v2_prelayout_256pe_clusters": {
+      "log8_area_mm2": 0.26719034999999997,
+      "log8_issue_mW": 35.5850197,
+      "int8_area_mm2": 0.32074147,
+      "int8_issue_mW": 42.9436751,
+      "bf16_area_mm2": 0.36953704200000004,
+      "bf16_issue_mW": 54.8783392
+    }
+  },
+  "pe_lut_vs_multiplier_analysis": {
+    "epistemic_tag": "ANALYTIC_PROJECTION_ANCHORED_TO_NANGATE45",
+    "nangate45_deduced_building_blocks_um2": {
+      "flat_acc_32b_q14": 340.48,
+      "flat_acc_24b_q10": 255.36,
+      "one_real_int8_8x8_multiplier": 651.966,
+      "four_real_int8_multipliers_per_complex_mac": 2607.864,
+      "one_real_log8_frontend_no_acc": 358.302
+    },
+    "lut_vs_multiplier_tradeoff": {
+      "eliminated_4x_int8_multipliers_plus_cross_add_um2": 2752.57,
+      "naive_2d_joint_lut_15840b_um2": 1560.66,
+      "factored_logtrig_plus_dual_1d_exp2_q14_2448b_um2": 327.0,
+      "factored_logtrig_plus_dual_1d_exp2_q10_1936b_um2": 291.2,
+      "net_core_area_reduction_factored_q10_vs_4mul_ratio": 9.45,
+      "architectural_finding": "CRITICAL R3-1 RTL FINDING: A naive unfactored 2D (16x33x30b = 15,840-bit) joint LUT per PE costs ~1,561 um^2 and yields only 1.16x PE area savings vs INT8x2 (FAILING the >=2.0x R3-1 gate). Factoring on Sheet via log2(2^{-k/16} cos theta) = -(4k + atten_cos64[m])/64 collapses ROM size by 6.5x-8.2x to 1,936-2,448 bits (~291-327 um^2), achieving 2.39x-2.52x smaller Complex PE area (Q10) and 1.99x (Q14) while reusing both 1D Exp2 tables at 100% utilization in Mode 0 Real Log8."
+    },
+    "single_complex_pe_comparison_nangate45": {
+      "r3_unified_factored_q10_24b": {
+        "area_um2": 1363.18,
+        "hardware_multipliers": 0,
+        "rom_bits": 1936,
+        "pe_core_energy_pJ_per_complex_mac": 2.071,
+        "tile_level_energy_pJ_per_complex_mac": 3.337,
+        "area_advantage_vs_int8x2_24b": 2.39,
+        "area_advantage_vs_int8x2_32b": 2.52,
+        "pe_energy_advantage_vs_int8x2": 2.34
+      },
+      "r3_unified_factored_q14_32b": {
+        "area_um2": 1726.69,
+        "hardware_multipliers": 0,
+        "rom_bits": 2448,
+        "pe_core_energy_pJ_per_complex_mac": 2.623,
+        "tile_level_energy_pJ_per_complex_mac": 3.889,
+        "area_advantage_vs_int8x2_32b": 1.99,
+        "pe_energy_advantage_vs_int8x2": 1.85,
+        "mode0_overhead_vs_two_r2_real_log8_pes_pct": 19.46
+      },
+      "r3_naive_2d_lut_q14_32b_rejected": {
+        "area_um2": 2960.35,
+        "hardware_multipliers": 0,
+        "rom_bits": 15840,
+        "area_advantage_vs_int8x2_32b": 1.16
+      },
+      "cartesian_int8x2_4mul_32b": {
+        "area_um2": 3433.53,
+        "hardware_multipliers": 4,
+        "rom_bits": 0,
+        "pe_core_energy_pJ_per_complex_mac": 4.852,
+        "tile_level_energy_pJ_per_complex_mac": 6.118
+      },
+      "cartesian_fp8_e4m3x2_4mul_fp32acc": {
+        "area_um2": 3140.0,
+        "area_fixed_acc_lower_bound_um2": 2387.2,
+        "hardware_multipliers": 4,
+        "rom_bits": 0
+      },
+      "cartesian_bf16x2_4mul_q14": {
+        "area_um2": 3889.98,
+        "hardware_multipliers": 4,
+        "rom_bits": 0,
+        "tile_level_energy_pJ_per_complex_mac": 9.402
+      }
+    }
+  },
+  "lut_decomposition_accuracy_check": {
+    "epistemic_tag": "SIMULATED_BITEXACT",
+    "test_matrix": "32x32 heavy-tailed complex GEMM (3.5 decades)",
+    "joint_2d_lut_q14_rel_l2": 0.017167589589716037,
+    "factored_logtrig_lut_q14_rel_l2": 0.01719942173925635,
+    "factored_logtrig_lut_q10_rel_l2": 0.017335670649610717,
+    "delta_q14_factored_vs_2d": 3.183214954031316e-05,
+    "delta_q10_vs_q14_factored": 0.00013624891035436681
+  },
+  "cross_platform_comparison": {
+    "epistemic_tag": "ANALYTIC_PROJECTION_WITH_PUBLISHED_VENDOR_BASELINES",
+    "note_on_process_nodes": "R2, R3, and the matched 4-mul Cartesian DSP/NPU baseline are compared at identical 45 nm Nangate45 TT 1.1 V physical rules (true apples-to-apples circuit comparison). Commercial CPUs and GPUs operate on 4 nm-5 nm TSMC FinFET (roughly ~8x-12x lower switching energy and ~15x-25x higher transistor density than planar 45 nm) and are listed with explicit process tags to show architectural op/byte/instruction efficiency without conflating process node with circuit topology.",
+    "platforms": {
+      "r2_real_log8_post_route_45nm": {
+        "tag": "MEASURED_POST_ROUTE_NANGATE45",
+        "process_node": "45 nm Nangate45 (1.1 V)",
+        "hardware_multipliers": 0,
+        "summed_cell_macro_mm2": 0.5685,
+        "die_outline_mm2": 1.5376,
+        "fmax_MHz": 159.19,
+        "real_macs_per_cycle": 256,
+        "complex_macs_per_cycle_emulated_4pass": 64,
+        "native_polar_rope": false,
+        "native_log_lse_hmm": true,
+        "logic_energy_pJ_per_real_mac": 1.731,
+        "logic_energy_pJ_per_emulated_complex_mac": 6.924
+      },
+      "r3_unified_sheet_flat_q10_45nm": {
+        "tag": "ANALYTIC_PROJECTION_ANCHORED_TO_NANGATE45",
+        "process_node": "45 nm Nangate45 (1.1 V)",
+        "hardware_multipliers": 0,
+        "summed_cell_macro_mm2": 0.5725,
+        "fmax_target_MHz": 159.19,
+        "mode0_real_log8_macs_per_cycle": 256,
+        "mode1_complex_clog8_macs_per_cycle": 128,
+        "mode2_polar_rope_pairs_per_cycle": 128,
+        "peak_complex_GMAC_s_at_159MHz": 20.376,
+        "peak_real_GMAC_s_at_159MHz": 40.753,
+        "pe_core_energy_pJ_per_complex_mac": 2.071,
+        "tile_logic_energy_pJ_per_complex_mac": 3.337,
+        "complex_bytes_per_element": 2.0,
+        "compact_12b_bytes_per_element": 1.5
+      },
+      "r3_unified_sheet_flat_q14_45nm": {
+        "tag": "ANALYTIC_PROJECTION_ANCHORED_TO_NANGATE45",
+        "process_node": "45 nm Nangate45 (1.1 V)",
+        "hardware_multipliers": 0,
+        "summed_cell_macro_mm2": 0.619,
+        "cell_macro_delta_vs_r2_pct": 8.88,
+        "fmax_target_MHz": 159.19,
+        "mode0_real_log8_macs_per_cycle": 256,
+        "mode1_complex_clog8_macs_per_cycle": 128,
+        "mode2_polar_rope_pairs_per_cycle": 128,
+        "pe_core_energy_pJ_per_complex_mac": 2.623,
+        "tile_logic_energy_pJ_per_complex_mac": 3.889
+      },
+      "dsp_npu_cartesian_int8x2_45nm_matched": {
+        "tag": "ANALYTIC_PROJECTION_ANCHORED_TO_NANGATE45",
+        "process_node": "45 nm Nangate45 (1.1 V)",
+        "hardware_multipliers": 512,
+        "summed_cell_macro_mm2": 0.823,
+        "complex_macs_per_cycle": 128,
+        "pe_core_energy_pJ_per_complex_mac": 4.852,
+        "tile_logic_energy_pJ_per_complex_mac": 6.118,
+        "dynamic_range_db": 42.1,
+        "weakness": "42 dB linear dynamic range wipes out high-k FFT modes, -62 dB radar targets, and T>=2048 SSM tails; 512 hardware multipliers."
+      },
+      "cpu_x86_avx512_arm_sve2": {
+        "tag": "PUBLISHED_VENDOR_SPEC",
+        "process_node": "4 nm-5 nm FinFET (AMD Zen 4 / Intel Sapphire Rapids / ARM Neoverse V2)",
+        "complex_datapath": "2x512b FMA (vfmaddsubps / FCMLA): 16 FP32 complex MACs/cycle/core (64 real FP32 muls/cycle)",
+        "rope_and_transcendentals": "4 muls + 2 adds per RoPE pair; vectorized log/exp/sin/cos requires 8-24 SIMD polynomial cycles",
+        "estimated_energy_pJ_per_complex_mac": "25-80 pJ (instruction fetch/decode/register-file dominated even at 5 nm)",
+        "where_cpu_wins": "Irregular branching control code, scalar OS/database logic, exact IEEE FP64 sparse/stiff linear solvers (LAPACK LU/Cholesky)."
+      },
+      "gpu_rtx4090_h100_tensor_and_cuda": {
+        "tag": "PUBLISHED_VENDOR_SPEC",
+        "process_node": "4 nm TSMC 4N (RTX 4090 450 W GDDR6X 1.01 TB/s; H100 SXM 700 W HBM3 3.35 TB/s)",
+        "complex_datapath": "No native complex Tensor Core: complex GEMM requires 4x real GEMM decomposition (or 2x2 block matrix expansion, 2x register/shared-mem traffic) on FP8/BF16 Tensor Cores, or falls back to scalar FP32 CUDA cores; SFU transcendentals (sin/cos/exp2/log2) run at 1/4 to 1/8 Tensor Core throughput.",
+        "estimated_board_energy_pJ_per_complex_mac": "1.8-6.5 pJ (4 nm Tensor Core decomposed) / 12-35 pJ (FP32 CUDA / SFU bound)",
+        "memory_footprint_vs_r3_clog8": "2.0x higher HBM bandwidth than CLog8 when running BF16x2 (32b vs 16b); 1.0x vs FP8x2 but FP8x2 explodes on iterated complex recurrences.",
+        "where_gpu_wins": "Massive dense BF16/FP8 LLM pre-training, 3D raster/raytracing graphics (dedicated RT/raster silicon; see GRAPHICS_KILLTEST.md), large-batch dense GEMMs resident in 3.35 TB/s HBM3."
+      }
+    }
+  },
+  "benchmarks": {
+    "w1_complex_ssm": {
+      "workload": "1_complex_ssm_lru_recurrence",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "parameters": {
+        "t_horizon": 16384,
+        "n_modes": 32,
+        "kernel_dynamic_range_decades": 6.055224723426092
+      },
+      "eigenvalue_powering": {
+        "r3_sheet_nco_24b": {
+          "format": "R3 Sheet-NCO (du8, dtheta16)",
+          "bits_per_complex": 24,
+          "real_muls_per_step": 0,
+          "finite": true,
+          "trajectory_rel_l2": 0.05489971139778917,
+          "terminal_amp_drift_db": 0.6892820199435977,
+          "terminal_phase_rms_rad": 0.10472736308252494,
+          "modes_exploded_of_32": 0,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "r3_sheet_lru_16b": {
+          "format": "R3 Sheet-LRU (du8, dtheta8)",
+          "bits_per_complex": 16,
+          "real_muls_per_step": 0,
+          "finite": true,
+          "trajectory_rel_l2": 1.3440810142544262,
+          "terminal_amp_drift_db": 0.6860315802426964,
+          "terminal_phase_rms_rad": 1.7080958495778198,
+          "modes_exploded_of_32": 0,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "r3_sheet_lru_12b": {
+          "format": "R3 Sheet-LRU-12b (du7, dtheta5)",
+          "bits_per_complex": 12,
+          "real_muls_per_step": 0,
+          "finite": true,
+          "trajectory_rel_l2": 1.4233681653789152,
+          "terminal_amp_drift_db": 1.6403493530893716,
+          "terminal_phase_rms_rad": 1.7080958495778198,
+          "modes_exploded_of_32": 0,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "clog8_naive_raw_lambda": {
+          "format": "CLog8 Naive Raw-Lambda (u8, theta8)",
+          "bits_per_complex": 16,
+          "real_muls_per_step": 0,
+          "finite": true,
+          "trajectory_rel_l2": 2.1768061539568615,
+          "terminal_amp_drift_db": 137.3143262423398,
+          "terminal_phase_rms_rad": 1.7080958495778198,
+          "modes_exploded_of_32": 0,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "int8x2_iter_state": {
+          "format": "Cartesian INT8x2 (step-quantized)",
+          "bits_per_complex": 16,
+          "real_muls_per_step": 4,
+          "finite": true,
+          "trajectory_rel_l2": 2.057488228034414,
+          "terminal_amp_drift_db": 137.35238646905216,
+          "terminal_phase_rms_rad": 1.9422121493316236,
+          "modes_exploded_of_32": 0,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "int8x2_eig_only": {
+          "format": "Cartesian INT8x2 (eigenvalue-only)",
+          "bits_per_complex": 16,
+          "real_muls_per_step": 4,
+          "finite": true,
+          "trajectory_rel_l2": 1414388.386376766,
+          "terminal_amp_drift_db": 253.92414537440465,
+          "terminal_phase_rms_rad": 1.9543044714795803,
+          "modes_exploded_of_32": 9,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "fp8_e4m3x2_eig_only": {
+          "format": "Cartesian FP8-E4M3x2 (eigenvalue-only)",
+          "bits_per_complex": 16,
+          "real_muls_per_step": 4,
+          "finite": true,
+          "trajectory_rel_l2": 2656343.4357685163,
+          "terminal_amp_drift_db": 2867.9554772494007,
+          "terminal_phase_rms_rad": 1.9887990813305025,
+          "modes_exploded_of_32": 17,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "bf16x2_iter_state": {
+          "format": "Cartesian BF16x2 (step-quantized)",
+          "bits_per_complex": 32,
+          "real_muls_per_step": 4,
+          "finite": true,
+          "trajectory_rel_l2": 672090.9067034937,
+          "terminal_amp_drift_db": 131.1266742654954,
+          "terminal_phase_rms_rad": 1.7634877765631607,
+          "modes_exploded_of_32": 5,
+          "modes_zero_collapsed_of_32": 0
+        },
+        "fp32x2_iter_state": {
+          "format": "Cartesian FP32x2 (step-quantized)",
+          "bits_per_complex": 64,
+          "real_muls_per_step": 4,
+          "finite": true,
+          "trajectory_rel_l2": 0.00012903692335073348,
+          "terminal_amp_drift_db": 0.002159475290623658,
+          "terminal_phase_rms_rad": 0.00022270506907102897,
+          "modes_exploded_of_32": 0,
+          "modes_zero_collapsed_of_32": 0
+        }
+      },
+      "impulse_convolution": {
+        "clog8_16b": {
+          "format": "CLog8 (u8, theta8)",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 0,
+          "full_horizon_rel_l2": 0.016470819360241987,
+          "long_horizon_lag_ge_2048_rel_l2": 0.01602421157921723,
+          "long_horizon_snr_db": 35.90446658746997
+        },
+        "clog8_12b": {
+          "format": "CLog8-12b (u7, theta5)",
+          "bits_per_complex": 12,
+          "real_muls_per_mac": 0,
+          "full_horizon_rel_l2": 0.0666384223503363,
+          "long_horizon_lag_ge_2048_rel_l2": 0.08247542618006165,
+          "long_horizon_snr_db": 21.673508632434213
+        },
+        "int8x2": {
+          "format": "Cartesian INT8x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "full_horizon_rel_l2": 0.07307471580953033,
+          "long_horizon_lag_ge_2048_rel_l2": 0.6968011359708997,
+          "long_horizon_snr_db": 3.137822999689519
+        },
+        "fp8_e4m3x2": {
+          "format": "Cartesian FP8-E4M3x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "full_horizon_rel_l2": 0.03821968867817318,
+          "long_horizon_lag_ge_2048_rel_l2": 0.03172876667723933,
+          "long_horizon_snr_db": 29.97093617896832
+        },
+        "bf16x2": {
+          "format": "Cartesian BF16x2",
+          "bits_per_complex": 32,
+          "real_muls_per_mac": 4,
+          "full_horizon_rel_l2": 0.0013809907570200945,
+          "long_horizon_lag_ge_2048_rel_l2": 0.00201361926183439,
+          "long_horizon_snr_db": 53.92045286150639
+        },
+        "fp32x2": {
+          "format": "Cartesian FP32x2",
+          "bits_per_complex": 64,
+          "real_muls_per_mac": 4,
+          "full_horizon_rel_l2": 5.9196329312940146e-08,
+          "long_horizon_lag_ge_2048_rel_l2": 9.282235834632186e-08,
+          "long_horizon_snr_db": 140.64694803232757
+        }
+      }
+    },
+    "w2_fno_spectral": {
+      "workload": "2_2d_fft_fno_spectral_convolution",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "parameters": {
+        "grid_n": 64,
+        "retained_modes_2d": "20x20",
+        "channels": "8->8",
+        "power_law_alpha": 3.4,
+        "spectrum_dynamic_range_decades": 5.213003240185862
+      },
+      "formats": {
+        "clog8_16b_fine": {
+          "format": "CLog8 (u8, theta8, 1/16-oct)",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 0,
+          "spatial_rel_l2": 0.013170826231169271,
+          "spatial_snr_db": 37.60773960117073,
+          "gradient_vorticity_rel_l2": 0.019240078677346534,
+          "high_k_ge_8_rel_l2": 0.02616767430975508,
+          "high_k_nonzero_fraction": 0.9912790697674418
+        },
+        "clog8_16b_wide": {
+          "format": "CLog8-Wide (u8, theta8, 1/8-oct)",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 0,
+          "spatial_rel_l2": 0.025364112162318233,
+          "spatial_snr_db": 31.91560669985435,
+          "gradient_vorticity_rel_l2": 0.04178283022742422,
+          "high_k_ge_8_rel_l2": 0.03370296601599819,
+          "high_k_nonzero_fraction": 1.0
+        },
+        "clog8_12b": {
+          "format": "CLog8-12b (u7, theta5)",
+          "bits_per_complex": 12,
+          "real_muls_per_mac": 0,
+          "spatial_rel_l2": 0.07939441610884818,
+          "spatial_snr_db": 22.00420081755153,
+          "gradient_vorticity_rel_l2": 0.0970394181576398,
+          "high_k_ge_8_rel_l2": 0.08661730144683351,
+          "high_k_nonzero_fraction": 0.9883720930232558
+        },
+        "int8x2": {
+          "format": "Cartesian INT8x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "spatial_rel_l2": 0.018857532537971348,
+          "spatial_snr_db": 34.49030268504777,
+          "gradient_vorticity_rel_l2": 0.21480552485657678,
+          "high_k_ge_8_rel_l2": 1.0,
+          "high_k_nonzero_fraction": 0.0
+        },
+        "fp8_e4m3x2": {
+          "format": "Cartesian FP8-E4M3x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "spatial_rel_l2": 0.025344765376964933,
+          "spatial_snr_db": 31.92223449596179,
+          "gradient_vorticity_rel_l2": 0.03597862119378534,
+          "high_k_ge_8_rel_l2": 0.03841223520154087,
+          "high_k_nonzero_fraction": 1.0
+        },
+        "bf16x2": {
+          "format": "Cartesian BF16x2",
+          "bits_per_complex": 32,
+          "real_muls_per_mac": 4,
+          "spatial_rel_l2": 0.002399280971046885,
+          "spatial_snr_db": 52.39837780821275,
+          "gradient_vorticity_rel_l2": 0.003257025703041037,
+          "high_k_ge_8_rel_l2": 0.002407768999735997,
+          "high_k_nonzero_fraction": 1.0
+        },
+        "fp32x2": {
+          "format": "Cartesian FP32x2",
+          "bits_per_complex": 64,
+          "real_muls_per_mac": 4,
+          "spatial_rel_l2": 6.076530722114734e-08,
+          "spatial_snr_db": 144.32688604042428,
+          "gradient_vorticity_rel_l2": 7.57387027034162e-08,
+          "high_k_ge_8_rel_l2": 7.556664027977879e-08,
+          "high_k_nonzero_fraction": 1.0
+        }
+      }
+    },
+    "w3_phased_array": {
+      "workload": "3_phased_array_rf_beamforming_gemm",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "parameters": {
+        "n_antennas": 64,
+        "n_beams": 64,
+        "n_range_bins": 128,
+        "targets_db": {
+          "clutter": 0.0,
+          "medium_target": -34.0,
+          "weak_target": -62.0,
+          "thermal_noise": -82.0
+        }
+      },
+      "formats": {
+        "clog8_16b_fine": {
+          "format": "CLog8 (u8, theta8, 1/16-oct)",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 0,
+          "full_map_rel_l2": 0.019770662419955624,
+          "medium_target_m34db_rel_l2": 0.022827008998415447,
+          "weak_target_m62db_rel_l2": 0.01695132515719482,
+          "weak_target_detected_correctly": true,
+          "weak_target_post_beam_sinr_db": 36.62990910217207,
+          "clutter_peak_sidelobe_level_db": -39.94447836736923
+        },
+        "clog8_16b_wide": {
+          "format": "CLog8-Wide (u8, theta8, 1/8-oct)",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 0,
+          "full_map_rel_l2": 0.03545542759430146,
+          "medium_target_m34db_rel_l2": 0.03476185522026443,
+          "weak_target_m62db_rel_l2": 0.032364796238578734,
+          "weak_target_detected_correctly": true,
+          "weak_target_post_beam_sinr_db": 36.26257886625805,
+          "clutter_peak_sidelobe_level_db": -38.79490469913152
+        },
+        "clog8_12b": {
+          "format": "CLog8-12b (u7, theta5)",
+          "bits_per_complex": 12,
+          "real_muls_per_mac": 0,
+          "full_map_rel_l2": 0.08426151768462171,
+          "medium_target_m34db_rel_l2": 0.07227597960329968,
+          "weak_target_m62db_rel_l2": 0.08364452253000491,
+          "weak_target_detected_correctly": true,
+          "weak_target_post_beam_sinr_db": 34.00088588308457,
+          "clutter_peak_sidelobe_level_db": -29.742202626309513
+        },
+        "int8x2": {
+          "format": "Cartesian INT8x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "full_map_rel_l2": 0.006516856806318167,
+          "medium_target_m34db_rel_l2": 0.19237378024731183,
+          "weak_target_m62db_rel_l2": 1.0,
+          "weak_target_detected_correctly": false,
+          "weak_target_post_beam_sinr_db": -100.0,
+          "clutter_peak_sidelobe_level_db": -42.71215672726116
+        },
+        "fp8_e4m3x2": {
+          "format": "Cartesian FP8-E4M3x2",
+          "bits_per_complex": 16,
+          "real_muls_per_mac": 4,
+          "full_map_rel_l2": 0.03653725329672328,
+          "medium_target_m34db_rel_l2": 0.03601318748855182,
+          "weak_target_m62db_rel_l2": 0.03613501162785554,
+          "weak_target_detected_correctly": true,
+          "weak_target_post_beam_sinr_db": 36.07747580183721,
+          "clutter_peak_sidelobe_level_db": -35.54650757501728
+        },
+        "bf16x2": {
+          "format": "Cartesian BF16x2",
+          "bits_per_complex": 32,
+          "real_muls_per_mac": 4,
+          "full_map_rel_l2": 0.0023654131830384366,
+          "medium_target_m34db_rel_l2": 0.0026184545526992575,
+          "weak_target_m62db_rel_l2": 0.002094512440796406,
+          "weak_target_detected_correctly": true,
+          "weak_target_post_beam_sinr_db": 36.604896799941315,
+          "clutter_peak_sidelobe_level_db": -42.57448741219751
+        },
+        "fp32x2": {
+          "format": "Cartesian FP32x2",
+          "bits_per_complex": 64,
+          "real_muls_per_mac": 4,
+          "full_map_rel_l2": 2.1552273574248995e-07,
+          "medium_target_m34db_rel_l2": 2.3452260100953732e-07,
+          "weak_target_m62db_rel_l2": 2.4201805768176923e-07,
+          "weak_target_detected_correctly": true,
+          "weak_target_post_beam_sinr_db": 36.596819758914826,
+          "clutter_peak_sidelobe_level_db": -42.97568764876444
+        }
+      }
+    },
+    "w4_polar_rope": {
+      "workload": "4_polar_rope_rotation_fidelity",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "parameters": {
+        "head_dim": 128,
+        "positions": [
+          1024,
+          4096,
+          16384
+        ],
+        "outlier_channel_ratio": 25.0
+      },
+      "streaming_rollout": {
+        "1024": {
+          "polar_clog8_16b": {
+            "rel_l2": 0.014849683476972584,
+            "norm_drift_rel": 8.689966558057104e-17,
+            "rope_muls": 0
+          },
+          "polar_clog8_16b_narrow_16b_nco": {
+            "rel_l2": 0.02931758079099381,
+            "norm_drift_rel": 8.532025407468638e-17,
+            "rope_muls": 0
+          },
+          "cartesian_int8x2": {
+            "rel_l2": 1.1938680891262172,
+            "norm_drift_rel": 0.215629641403612,
+            "rope_muls": 4
+          },
+          "cartesian_fp8_e4m3x2": {
+            "rel_l2": 87707687808.6576,
+            "norm_drift_rel": 24127037928.806316,
+            "rope_muls": 4
+          },
+          "cartesian_bf16x2": {
+            "rel_l2": 2.7028240183714436,
+            "norm_drift_rel": 0.5418543654245627,
+            "rope_muls": 4
+          }
+        },
+        "4096": {
+          "polar_clog8_16b": {
+            "rel_l2": 0.012478537702476181,
+            "norm_drift_rel": 8.377220901675276e-17,
+            "rope_muls": 0
+          },
+          "polar_clog8_16b_narrow_16b_nco": {
+            "rel_l2": 0.106219143987812,
+            "norm_drift_rel": 7.457644511408019e-17,
+            "rope_muls": 0
+          },
+          "cartesian_int8x2": {
+            "rel_l2": 1.440231536678543,
+            "norm_drift_rel": 0.2334289627600798,
+            "rope_muls": 4
+          },
+          "cartesian_fp8_e4m3x2": {
+            "rel_l2": 2.172892072983946e+50,
+            "norm_drift_rel": 5.974090010238127e+49,
+            "rope_muls": 4
+          },
+          "cartesian_bf16x2": {
+            "rel_l2": 397.59552829270626,
+            "norm_drift_rel": 61.454364602757934,
+            "rope_muls": 4
+          }
+        },
+        "16384": {
+          "polar_clog8_16b": {
+            "rel_l2": 0.01182570577321872,
+            "norm_drift_rel": 7.955990939479925e-17,
+            "rope_muls": 0
+          },
+          "polar_clog8_16b_narrow_16b_nco": {
+            "rel_l2": 0.41441495107154624,
+            "norm_drift_rel": 3.7215036106187376e-17,
+            "rope_muls": 0
+          },
+          "cartesian_int8x2": {
+            "rel_l2": 0.9779201720547802,
+            "norm_drift_rel": 0.23482846257676476,
+            "rope_muls": 4
+          },
+          "cartesian_fp8_e4m3x2": {
+            "rel_l2": Infinity,
+            "norm_drift_rel": 2.2643891477430482e+207,
+            "rope_muls": 4
+          },
+          "cartesian_bf16x2": {
+            "rel_l2": 622437429141.0677,
+            "norm_drift_rel": 493667951245.83154,
+            "rope_muls": 4
+          }
+        }
+      },
+      "direct_attention_qk_p16384": {
+        "polar_clog8_16b": {
+          "format": "R3 Polar RoPE + CLog8 (u8, theta8)",
+          "bits_per_rotary_pair": 16,
+          "rope_muls_per_pair": 0,
+          "qk_muls_per_pair": 0,
+          "score_rel_l2": 0.018301419779477055,
+          "softmax_kl_div": 0.003028044738578201,
+          "top1_key_agreement": 1.0
+        },
+        "polar_clog8_12b": {
+          "format": "R3 Polar RoPE + CLog8-12b (u7, theta5)",
+          "bits_per_rotary_pair": 12,
+          "rope_muls_per_pair": 0,
+          "qk_muls_per_pair": 0,
+          "score_rel_l2": 0.11285859164489652,
+          "softmax_kl_div": 6.343021469167519,
+          "top1_key_agreement": 0.75
+        },
+        "cartesian_int8x2": {
+          "format": "Cartesian RoPE + INT8x2 KV",
+          "bits_per_rotary_pair": 16,
+          "rope_muls_per_pair": 4,
+          "qk_muls_per_pair": 2,
+          "score_rel_l2": 0.005296057972194242,
+          "softmax_kl_div": 0.0006066361865321106,
+          "top1_key_agreement": 1.0
+        },
+        "cartesian_fp8_e4m3x2": {
+          "format": "Cartesian RoPE + FP8-E4M3x2 KV",
+          "bits_per_rotary_pair": 16,
+          "rope_muls_per_pair": 4,
+          "qk_muls_per_pair": 2,
+          "score_rel_l2": 0.02827365495379773,
+          "softmax_kl_div": 0.006652669431663545,
+          "top1_key_agreement": 1.0
+        },
+        "cartesian_bf16x2": {
+          "format": "Cartesian RoPE + BF16x2 KV",
+          "bits_per_rotary_pair": 32,
+          "rope_muls_per_pair": 4,
+          "qk_muls_per_pair": 2,
+          "score_rel_l2": 0.002205308828060206,
+          "softmax_kl_div": 0.0004250652543632605,
+          "top1_key_agreement": 1.0
+        }
+      }
+    },
+    "w5_log_hmm": {
+      "workload": "5_log_domain_bayesian_hmm_forward",
+      "epistemic_tag": "SIMULATED_BITEXACT",
+      "parameters": {
+        "t_steps": 2048,
+        "n_states": 32,
+        "n_obs": 64,
+        "oracle_log_likelihood_nats": -4772.181415455332,
+        "oracle_equivalent_base10_exponent": -2072.5320553735
+      },
+      "viterbi_zero_mul_check": {
+        "r3_viterbi_best_path_ll_nats": -4817.54619168676,
+        "oracle_viterbi_best_path_ll_nats": -4817.996694202194,
+        "path_exact_state_agreement": 0.99853515625
+      },
+      "formats": {
+        "r3_mode2_log8_fine": {
+          "format": "R3 Mode 2 Log8 (1/16-oct, 0 muls)",
+          "param_bits": 8,
+          "muls_per_transition": 0,
+          "rescaling_divs_per_step": 0,
+          "survived_all_2048_steps": true,
+          "underflow_step": null,
+          "log_likelihood_nats": -4773.704632516343,
+          "abs_ll_error_nats": 1.523217061010655,
+          "rel_ll_error": 0.000319186746773188,
+          "filtering_map_state_agreement": 1.0
+        },
+        "r3_mode2_log8_wide": {
+          "format": "R3 Mode 2 Log8-Wide (1/8-oct, 0 muls)",
+          "param_bits": 8,
+          "muls_per_transition": 0,
+          "rescaling_divs_per_step": 0,
+          "survived_all_2048_steps": true,
+          "underflow_step": null,
+          "log_likelihood_nats": -4784.447060011936,
+          "abs_ll_error_nats": 12.265644556603547,
+          "rel_ll_error": 0.0025702385321898402,
+          "filtering_map_state_agreement": 1.0
+        },
+        "linear_fp16_unscaled": {
+          "format": "Linear FP16 (unscaled)",
+          "param_bits": 16,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 0,
+          "survived_all_2048_steps": false,
+          "underflow_step": 7,
+          "log_likelihood_nats": null,
+          "abs_ll_error_nats": null,
+          "rel_ll_error": null,
+          "filtering_map_state_agreement": null
+        },
+        "linear_bf16_unscaled": {
+          "format": "Linear BF16 (unscaled)",
+          "param_bits": 16,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 0,
+          "survived_all_2048_steps": false,
+          "underflow_step": 38,
+          "log_likelihood_nats": null,
+          "abs_ll_error_nats": null,
+          "rel_ll_error": null,
+          "filtering_map_state_agreement": null
+        },
+        "linear_fp32_unscaled": {
+          "format": "Linear FP32 (unscaled)",
+          "param_bits": 32,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 0,
+          "survived_all_2048_steps": false,
+          "underflow_step": 42,
+          "log_likelihood_nats": null,
+          "abs_ll_error_nats": null,
+          "rel_ll_error": null,
+          "filtering_map_state_agreement": null
+        },
+        "linear_fp64_unscaled": {
+          "format": "Linear FP64 (unscaled)",
+          "param_bits": 64,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 0,
+          "survived_all_2048_steps": false,
+          "underflow_step": 326,
+          "log_likelihood_nats": null,
+          "abs_ll_error_nats": null,
+          "rel_ll_error": null,
+          "filtering_map_state_agreement": null
+        },
+        "linear_int8_rescaled": {
+          "format": "Linear INT8 (per-step div rescaled)",
+          "param_bits": 8,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 1,
+          "survived_all_2048_steps": false,
+          "underflow_step": 78,
+          "log_likelihood_nats": null,
+          "abs_ll_error_nats": null,
+          "rel_ll_error": null,
+          "filtering_map_state_agreement": 0.9615384615384616
+        },
+        "linear_fp8_e4m3_rescaled": {
+          "format": "Linear FP8-E4M3 (per-step div rescaled)",
+          "param_bits": 8,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 1,
+          "survived_all_2048_steps": true,
+          "underflow_step": null,
+          "log_likelihood_nats": -4784.844779569532,
+          "abs_ll_error_nats": 12.663364114199794,
+          "rel_ll_error": 0.0026535797807660535,
+          "filtering_map_state_agreement": 1.0
+        },
+        "linear_bf16_rescaled": {
+          "format": "Linear BF16 (per-step div rescaled)",
+          "param_bits": 16,
+          "muls_per_transition": 1,
+          "rescaling_divs_per_step": 1,
+          "survived_all_2048_steps": true,
+          "underflow_step": null,
+          "log_likelihood_nats": -4771.812337816777,
+          "abs_ll_error_nats": 0.36907763855560916,
+          "rel_ll_error": 7.733939815454271e-05,
+          "filtering_map_state_agreement": 1.0
+        }
+      }
+    }
+  },
+  "r3_0_kill_test_gate": {
+    "epistemic_tag": "SIMULATED_BITEXACT_PLUS_ANALYTIC_GATE_EVAL",
+    "workload_verdicts": {
+      "w1_complex_ssm_lru": {
+        "verdict": "PASS",
+        "clog8_long_horizon_rel_l2": 0.01602421157921723,
+        "improvement_vs_int8x2": 43.48,
+        "improvement_vs_fp8_e4m3x2": 1.98,
+        "summary": "PASS: CLog8 (16b, 0 muls) achieves 0.0160 long-horizon (lag>=2048) error (43.5x better than INT8x2, 1.98x better than FP8-E4M3x2). On T=16,384 iterated eigenvalue powering, R3 Sheet log-increments explode 0/32 modes (0.69 dB amp drift) whereas Cartesian INT8x2 explodes 9/32 modes, FP8-E4M3x2 explodes 17/32 modes, and BF16x2 explodes 5/32 modes. HONEST CAVEAT: eigenvalues near |lambda|->1 MUST be stored as Sheet log-increments (du, dtheta) with >=16b phase NCO; naive raw-magnitude 1/16-octave CLog8 snaps |lambda|>=0.98 to 1.0 (137.3 dB drift)."
+      },
+      "w2_2d_fft_fno_spectral": {
+        "verdict": "PASS",
+        "clog8_spatial_rel_l2": 0.013170826231169271,
+        "clog8_vorticity_rel_l2": 0.019240078677346534,
+        "vorticity_improvement_vs_int8x2": 11.16,
+        "vorticity_improvement_vs_fp8_e4m3x2": 1.87,
+        "spatial_improvement_vs_fp8_e4m3x2": 1.92,
+        "summary": "PASS: Across a 5.21-decade 2D turbulence spectrum, CLog8 (16b, 0 muls) beats BOTH INT8x2 and FP8-E4M3x2 on spatial L2 (0.0132 vs INT8x2 0.0189 and FP8 0.0253) and crushes both on fine-scale vorticity/gradient L2 (11.2x better than INT8x2, which erases 100% of |k|>=8 modes, and 1.87x better than FP8-E4M3x2)."
+      },
+      "w3_phased_array_beamforming": {
+        "verdict": "PASS",
+        "weak_target_m62db_rel_l2": 0.01695132515719482,
+        "weak_target_improvement_vs_int8x2": 58.99,
+        "weak_target_improvement_vs_fp8_e4m3x2": 2.13,
+        "clutter_l2_int8_over_clog8_loss_disclosed": 3.03,
+        "summary": "PASS (with clutter-top-octave caveat disclosed): CLog8 detects the -62 dB weak target in 0 dB clutter with 0.0170 error (36.62 dB SINR, matching BF16x2 36.60 dB and beating FP8-E4M3x2 by 2.13x with 4.25 dB lower clutter sidelobes), while INT8x2 completely misses the -62 dB target (100% error, blind below -42 dB). HONEST LOSS DISCLOSED: on strong 0 dB top-octave clutter bins alone, linear INT8x2 has 3.03x lower L2 error (0.65% vs 1.94%). Compact 12b (u7, theta5) detects the target (34.0 dB SINR) but 5-bit phase degrades clutter sidelobes by 10.0 dB (-29.8 dB)."
+      },
+      "w4_polar_rope_attention": {
+        "verdict": "CONDITIONAL",
+        "streaming_norm_drift_at_16384": 7.955990939479925e-17,
+        "direct_qk_improvement_vs_fp8_e4m3x2": 1.54,
+        "direct_qk_loss_vs_int8x2_on_outliers": 3.46,
+        "summary": "CONDITIONAL (PASS for zero-mul Polar RoPE unit & streaming cache; STOP for replacing R2 centered/k2 real KV with raw CLog8 KV): In streaming rotation up to p=16,384, Polar RoPE (1 phase add, 0 muls) preserves norm to machine precision (0.00% drift, 1.2% L2) while Cartesian INT8x2 (119% error), FP8-E4M3x2 (diverges to Inf), and BF16x2 (diverges to 6.2e11) fail catastrophically. On static p=16,384 heavy-tailed (25x outlier) QK^T scores, Polar CLog8 (1.83% L2, 100% top-1) beats FP8-E4M3x2 (2.83% L2) by 1.54x, BUT loses to Cartesian INT8x2 (0.53% L2) by 3.46x because top-octave outliers dominate the inner product. Compact 12-bit (u7, theta5) FAILS attention (KL=6.34, 75% top-1 -> STOP 5-bit phase for KV)."
+      },
+      "w5_log_domain_bayesian_hmm": {
+        "verdict": "PASS",
+        "r3_rel_ll_error": 0.000319186746773188,
+        "improvement_vs_rescaled_fp8": 8.31,
+        "summary": "PASS: At T=2,048 (true likelihood 10^-2072.5), unscaled linear FP16/BF16/FP32/FP64 all underflow to zero by steps 7/38/42/326, and even per-step division-rescaled INT8 crashes at step 78 on rare tail observations. R3 Mode 2 Log8 (0 muls, 0 divs, reusing the tile's 2^-dk LUT + Q14 Flat accumulator + log2 re-encoder) survives 2,048/2,048 steps with 100.0% filtering state agreement, 99.85% Viterbi agreement, and 0.032% log-likelihood error (8.31x more accurate than division-rescaled FP8-E4M3)."
+      }
+    },
+    "format_decisions": {
+      "mode0_real_log8_8b": "KEEP (100% R1/R2 backward-compatible LLM projection engine; 2 real MACs per R3 PE).",
+      "mode1_clog8_16b_u8_theta8": "ADVANCE TO R3-1 RTL (4 PASS + 1 CONDITIONAL; beats both INT8x2 and FP8-E4M3x2 across SSM, 2D FNO, and weak-target radar).",
+      "mode1_clog8_12b_u7_theta5": "CONDITIONAL / NICHE STORAGE ONLY (usable for coarse SSM/FNO compression, STOP for LLM attention KV and low-sidelobe beamforming).",
+      "mode2_polar_rope_and_log_lse": "ADVANCE TO R3-1 RTL (0-mul Polar RoPE + underflow-free Bayesian/HMM/SSM recurrence on shared datapath).",
+      "lut_microarchitecture_for_r3_1": "MANDATORY FACTORED LOG-TRIG + DUAL 1D EXP2 ROM (Q10: 2.39x area / 2.34x PE energy advantage vs INT8x2; Q14: 1.99x area). STOP naive unfactored 2D 15.8-Kbit per-PE LUT (1.16x area)."
+    },
+    "overall_r3_0_gate_verdict": "PASS_TO_R3_1_WITH_FACTORED_LOGTRIG_PE"
+  }
+}

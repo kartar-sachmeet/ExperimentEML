@@ -18,6 +18,23 @@ case ${R1_BANKS:-1} in
     16) sources+=(-DR1_BANKS=16 -DR1_PARALLEL -DR1_DIRECT32 hardware/r1_parallel/bank.sv) ;;
     *) echo "R1_BANKS must be 1, 2, 4 or 16" >&2; exit 2 ;;
 esac
+if [[ ${R1_LOG8:-0} == 1 ]]; then
+    [[ ${R1_BANKS:-1} == 16 && ${R1_VECTOR:-0} == 1 ]] || {
+        echo 'Log8 requires 16 Direct32 banks and vector preload' >&2; exit 2; }
+    sources+=(-DR1_LOG8 hardware/r1_local/pe.sv hardware/r1_f2/log8/core.sv)
+fi
+if [[ ${R1_LOG8_V2:-0} == 1 ]]; then
+    [[ ${R1_LOG8:-0} == 1 ]] || { echo "v2 requires Log8" >&2; exit 2; }
+    sources+=(-DR1_LOG8_K2 -DR1_LOG8_V2 hardware/r1_f2/log8/vector.sv)
+fi
+case ${R1_BATCH:-1} in
+    1) ;;
+    2) [[ ${R1_LOG8_V2:-0} == 1 ]] || { echo "B=2 requires Log8 v2" >&2; exit 2; }
+       sources+=(-DR1_BATCH2 -DR1_LOG8_BATCH hardware/r1_system/dual.sv) ;;
+    4) [[ ${R1_LOG8_V2:-0} == 1 ]] || { echo "B=4 requires Log8 v2" >&2; exit 2; }
+       sources+=(-DR1_BATCH2 -DR1_BATCH4 -DR1_LOG8_BATCH hardware/r1_system/quad.sv) ;;
+    *) echo "R1_BATCH must be 1, 2, or 4" >&2; exit 2 ;;
+esac
 if [[ ${R1_SHARED:-0} == 1 ]]; then
     [[ ${R1_PAGED:-0} == 1 ]] || { echo "shared attention needs paged mode" >&2; exit 2; }
     sources+=(-DR1_SHARED hardware/r1_attention/shared.sv)

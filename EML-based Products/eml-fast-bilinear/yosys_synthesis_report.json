@@ -1,37 +1,75 @@
 {
   "epistemic_grade": "YOSYS_XILINX_SYNTHESIS",
   "family": "xc7",
-  "attempt_errors": [
-    "error: cannot connect to socket at '/nix/var/nix/daemon-socket/socket': Operation not permitted"
-  ],
-  "yosys_version": "Yosys 0.69 (git sha1 9f75ca1f9834a39a863915b5dae0c7b1e33533bc, Release, Clang /nix/store/874j5xydsj6nr6i1zdrjvhln5gmxvvrr-clang-wrapper-21.1.8/bin/clang++ 21.1.8)",
+  "attempt_errors": [],
+  "yosys_version": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "pre_fix_revision": "c41bd016deab8833761656c1426380485a382e01",
   "kernels": [
     {
-      "kernel": "cl30_21mult",
-      "fast": {
-        "DSP48E1": 96,
-        "LUTs": 11969,
-        "total_cells": 14572,
+      "kernel": "cl20_7mult",
+      "reference": {
+        "DSP48E1": 64,
+        "LUTs": 1856,
+        "total_cells": 2946,
         "cell_types": {
           "BUFG": 1,
-          "CARRY4": 856,
-          "DSP48E1": 96,
-          "FDRE": 504,
-          "IBUF": 513,
-          "INV": 120,
-          "LUT2": 2893,
-          "LUT3": 3387,
-          "LUT4": 1675,
-          "LUT5": 3231,
-          "LUT6": 783,
-          "MUXF7": 1,
-          "OBUF": 512
+          "CARRY4": 256,
+          "DSP48E1": 64,
+          "FDRE": 256,
+          "IBUF": 257,
+          "LUT2": 1080,
+          "LUT3": 264,
+          "LUT4": 24,
+          "LUT5": 140,
+          "LUT6": 348,
+          "OBUF": 256
         }
       },
+      "pre_fix_fast": {
+        "DSP48E1": 30,
+        "LUTs": 2055,
+        "total_cells": 3142,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 291,
+          "DSP48E1": 30,
+          "FDRE": 252,
+          "IBUF": 257,
+          "LUT2": 716,
+          "LUT3": 432,
+          "LUT4": 238,
+          "LUT5": 305,
+          "LUT6": 364,
+          "OBUF": 256
+        },
+        "rtl_sha256": "858dc20450804169ca61cb9b41d12837e53daa18d585cadaeff8fa3f0f2e9f5b"
+      },
+      "fast": {
+        "DSP48E1": 30,
+        "LUTs": 2043,
+        "total_cells": 3139,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 296,
+          "DSP48E1": 30,
+          "FDRE": 256,
+          "IBUF": 257,
+          "LUT2": 700,
+          "LUT3": 450,
+          "LUT4": 370,
+          "LUT5": 339,
+          "LUT6": 184,
+          "OBUF": 256
+        },
+        "rtl_sha256": "ad7ea1eb67ac1b34e0b9d7320ec85b6820bd9e415e6429a863e9d88a5d10db1f"
+      }
+    },
+    {
+      "kernel": "cl30_21mult",
       "reference": {
         "DSP48E1": 256,
-        "LUTs": 8032,
-        "total_cells": 10722,
+        "LUTs": 8033,
+        "total_cells": 10723,
         "cell_types": {
           "BUFG": 1,
           "CARRY4": 896,
@@ -39,132 +77,293 @@
           "FDRE": 512,
           "IBUF": 513,
           "LUT2": 3264,
-          "LUT3": 1824,
-          "LUT4": 596,
-          "LUT5": 1780,
-          "LUT6": 568,
+          "LUT3": 1826,
+          "LUT4": 580,
+          "LUT5": 1779,
+          "LUT6": 584,
           "OBUF": 512
         }
-      }
-    },
-    {
-      "kernel": "sym3_matmul_18mult",
-      "fast": {
-        "DSP48E1": 108,
-        "LUTs": 10228,
-        "total_cells": 13111,
-        "cell_types": {
-          "BUFG": 1,
-          "CARRY4": 742,
-          "DSP48E1": 108,
-          "FDRE": 576,
-          "IBUF": 385,
-          "INV": 495,
-          "LUT2": 1691,
-          "LUT3": 4489,
-          "LUT4": 807,
-          "LUT5": 2738,
-          "LUT6": 503,
-          "OBUF": 576
-        }
       },
-      "reference": {
+      "pre_fix_fast": {
         "DSP48E1": 96,
-        "LUTs": 2271,
-        "total_cells": 4337,
+        "LUTs": 11890,
+        "total_cells": 14497,
         "cell_types": {
           "BUFG": 1,
-          "CARRY4": 432,
+          "CARRY4": 856,
           "DSP48E1": 96,
-          "FDRE": 576,
-          "IBUF": 385,
-          "LUT2": 1128,
-          "LUT3": 576,
-          "LUT4": 189,
-          "LUT6": 378,
-          "OBUF": 576
-        }
+          "FDRE": 504,
+          "IBUF": 513,
+          "INV": 121,
+          "LUT2": 2671,
+          "LUT3": 3466,
+          "LUT4": 1723,
+          "LUT5": 3349,
+          "LUT6": 681,
+          "MUXF7": 3,
+          "MUXF8": 1,
+          "OBUF": 512
+        },
+        "rtl_sha256": "c15a5b54a1cdedb629d5c9724a2673d2246c0f1109b28defcec22b27de48854c"
+      },
+      "fast": {
+        "DSP48E1": 96,
+        "LUTs": 12021,
+        "total_cells": 14646,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 868,
+          "DSP48E1": 96,
+          "FDRE": 512,
+          "IBUF": 513,
+          "INV": 123,
+          "LUT2": 2704,
+          "LUT3": 3652,
+          "LUT4": 1740,
+          "LUT5": 3326,
+          "LUT6": 599,
+          "OBUF": 512
+        },
+        "rtl_sha256": "62d0e75c85990987f3f8364a5351002e3562ff0d90c25c555be64fd2a0c50a3e"
       }
     },
     {
-      "kernel": "sym4_matmul_44mult",
-      "fast": {
-        "DSP48E1": 184,
-        "LUTs": 18903,
-        "total_cells": 23821,
+      "kernel": "dual_quat_24mult",
+      "reference": {
+        "DSP48E1": 192,
+        "LUTs": 5529,
+        "total_cells": 7964,
         "cell_types": {
           "BUFG": 1,
-          "CARRY4": 1641,
-          "DSP48E1": 184,
-          "FDRE": 1024,
-          "IBUF": 641,
-          "INV": 403,
-          "LUT2": 4977,
-          "LUT3": 5311,
-          "LUT4": 2176,
-          "LUT5": 5274,
-          "LUT6": 1165,
-          "OBUF": 1024
+          "CARRY4": 704,
+          "DSP48E1": 192,
+          "FDRE": 512,
+          "IBUF": 513,
+          "INV": 1,
+          "LUT2": 2388,
+          "LUT3": 1156,
+          "LUT4": 315,
+          "LUT5": 1141,
+          "LUT6": 529,
+          "OBUF": 512
         }
       },
-      "reference": {
-        "DSP48E1": 232,
-        "LUTs": 6486,
-        "total_cells": 10360,
+      "pre_fix_fast": {
+        "DSP48E1": 102,
+        "LUTs": 14246,
+        "total_cells": 16951,
         "cell_types": {
           "BUFG": 1,
-          "CARRY4": 952,
-          "DSP48E1": 232,
-          "FDRE": 1024,
-          "IBUF": 641,
-          "LUT2": 4038,
-          "LUT3": 400,
-          "LUT4": 80,
-          "LUT5": 560,
-          "LUT6": 1408,
-          "OBUF": 1024
-        }
+          "CARRY4": 946,
+          "DSP48E1": 102,
+          "FDRE": 504,
+          "IBUF": 513,
+          "INV": 127,
+          "LUT2": 3618,
+          "LUT3": 4410,
+          "LUT4": 1805,
+          "LUT5": 3699,
+          "LUT6": 714,
+          "OBUF": 512
+        },
+        "rtl_sha256": "e6a548630b72e726c5fb502f5f9f5365084afc7917a3634df94d72c9600dd00b"
+      },
+      "fast": {
+        "DSP48E1": 102,
+        "LUTs": 14452,
+        "total_cells": 17179,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 959,
+          "DSP48E1": 102,
+          "FDRE": 512,
+          "IBUF": 513,
+          "INV": 128,
+          "LUT2": 3662,
+          "LUT3": 4464,
+          "LUT4": 1829,
+          "LUT5": 3770,
+          "LUT6": 727,
+          "OBUF": 512
+        },
+        "rtl_sha256": "2449ec48d27c0546b9a8af4105a9aa59581065fd36efa00c6f53a10e264f2307"
       }
     },
     {
-      "kernel": "mat333_23mult",
-      "fast": {
-        "DSP48E1": 94,
-        "LUTs": 6084,
-        "total_cells": 8801,
+      "kernel": "sym2_matmul_6mult",
+      "reference": {
+        "DSP48E1": 28,
+        "LUTs": 585,
+        "total_cells": 1467,
         "cell_types": {
           "BUFG": 1,
-          "CARRY4": 749,
-          "DSP48E1": 94,
-          "FDRE": 576,
-          "IBUF": 577,
-          "INV": 124,
-          "LUT2": 2364,
-          "LUT3": 1205,
-          "LUT4": 814,
-          "LUT5": 1336,
-          "LUT6": 365,
-          "MUXF7": 15,
-          "MUXF8": 5,
-          "OBUF": 576
+          "CARRY4": 148,
+          "DSP48E1": 28,
+          "FDRE": 256,
+          "IBUF": 193,
+          "LUT2": 585,
+          "OBUF": 256
         }
       },
-      "reference": {
-        "DSP48E1": 108,
-        "LUTs": 2412,
-        "total_cells": 4718,
+      "pre_fix_fast": {
+        "DSP48E1": 26,
+        "LUTs": 1222,
+        "total_cells": 2226,
         "cell_types": {
           "BUFG": 1,
-          "CARRY4": 468,
-          "DSP48E1": 108,
-          "FDRE": 576,
-          "IBUF": 577,
-          "LUT2": 1269,
-          "LUT3": 576,
-          "LUT4": 189,
-          "LUT6": 378,
-          "OBUF": 576
+          "CARRY4": 244,
+          "DSP48E1": 26,
+          "FDRE": 252,
+          "IBUF": 193,
+          "INV": 32,
+          "LUT2": 780,
+          "LUT3": 187,
+          "LUT4": 7,
+          "LUT5": 101,
+          "LUT6": 147,
+          "OBUF": 256
+        },
+        "rtl_sha256": "969064fca147b38612e97784e49c24e8920be6435553bf8acb498361d257572e"
+      },
+      "fast": {
+        "DSP48E1": 26,
+        "LUTs": 1241,
+        "total_cells": 2253,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 248,
+          "DSP48E1": 26,
+          "FDRE": 256,
+          "IBUF": 193,
+          "INV": 32,
+          "LUT2": 793,
+          "LUT3": 189,
+          "LUT4": 7,
+          "LUT5": 102,
+          "LUT6": 150,
+          "OBUF": 256
+        },
+        "rtl_sha256": "f45d6b6509012e58f0da8391bc0a3f7075cf4564b75f67047fd2b1ef0357105a"
+      }
+    },
+    {
+      "kernel": "winograd_f23_4mult",
+      "reference": {
+        "DSP48E1": 24,
+        "LUTs": 536,
+        "total_cells": 1146,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 104,
+          "DSP48E1": 24,
+          "FDRE": 128,
+          "IBUF": 225,
+          "LUT2": 282,
+          "LUT3": 128,
+          "LUT4": 42,
+          "LUT6": 84,
+          "OBUF": 128
         }
+      },
+      "pre_fix_fast": {
+        "DSP48E1": 18,
+        "LUTs": 744,
+        "total_cells": 1458,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 152,
+          "DSP48E1": 18,
+          "FDRE": 126,
+          "IBUF": 225,
+          "INV": 64,
+          "LUT2": 375,
+          "LUT3": 115,
+          "LUT4": 134,
+          "LUT5": 57,
+          "LUT6": 63,
+          "OBUF": 128
+        },
+        "rtl_sha256": "f18bf01aa21cd2f09b644f9e746ee43525227c77a0af788a5890c047f8f82a21"
+      },
+      "fast": {
+        "DSP48E1": 18,
+        "LUTs": 753,
+        "total_cells": 1471,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 154,
+          "DSP48E1": 18,
+          "FDRE": 128,
+          "IBUF": 225,
+          "INV": 64,
+          "LUT2": 377,
+          "LUT3": 119,
+          "LUT4": 136,
+          "LUT5": 55,
+          "LUT6": 66,
+          "OBUF": 128
+        },
+        "rtl_sha256": "1bf97cd8a36c83366d7ac0e2ce5d2cf6fb29d18b29a6f876123649ddc9941978"
+      }
+    },
+    {
+      "kernel": "winograd_f33_5mult",
+      "reference": {
+        "DSP48E1": 36,
+        "LUTs": 804,
+        "total_cells": 1638,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 156,
+          "DSP48E1": 36,
+          "FDRE": 192,
+          "IBUF": 257,
+          "LUT2": 423,
+          "LUT3": 192,
+          "LUT4": 63,
+          "LUT6": 126,
+          "OBUF": 192
+        }
+      },
+      "pre_fix_fast": {
+        "DSP48E1": 40,
+        "LUTs": 2563,
+        "total_cells": 5375,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 1911,
+          "DSP48E1": 40,
+          "FDRE": 192,
+          "IBUF": 257,
+          "INV": 219,
+          "LUT2": 625,
+          "LUT3": 1315,
+          "LUT4": 286,
+          "LUT5": 193,
+          "LUT6": 144,
+          "OBUF": 192
+        },
+        "rtl_sha256": "79a7637202d438411a5f1cf25b7db70ccaf661ebf88c895c5010081faaf5cc58"
+      },
+      "fast": {
+        "DSP48E1": 42,
+        "LUTs": 2707,
+        "total_cells": 5750,
+        "cell_types": {
+          "BUFG": 1,
+          "CARRY4": 2128,
+          "DSP48E1": 42,
+          "FDRE": 192,
+          "IBUF": 257,
+          "INV": 231,
+          "LUT2": 662,
+          "LUT3": 1401,
+          "LUT4": 266,
+          "LUT5": 198,
+          "LUT6": 180,
+          "OBUF": 192
+        },
+        "rtl_sha256": "95492949f07bbf17126dce880072b696a3b64af9034e97629a8823a9e26c2590"
       }
     }
   ]

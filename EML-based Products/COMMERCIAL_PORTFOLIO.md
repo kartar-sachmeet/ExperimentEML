@@ -4,7 +4,7 @@
 
 **Kartar AI Labs · Research and product review · 19 December 2026**
 
-**Recommendation** — Start with a paid numerical audit for teams shipping optimized math kernels. Use the integrators as a second pilot if a simulation partner supplies a real workload. Keep arithmetic IP as the longer-term hardware bet. Give the graphics renderer a short, independent benchmark before committing a product team.
+**Recommendation** — Start with a paid numerical audit for teams shipping optimized math kernels. Use the integrators as a second pilot if a simulation partner supplies a real workload. Keep arithmetic IP as the longer-term hardware bet. Stop standalone graphics development after the [Radeon comparison](../docs/research/GRAPHICS_KILLTEST.md).
 
 The project has something useful to sell before fabricating a chip. We can take a customer's proposed optimization, specify where it must work, check its numerical behavior, and return a reproducible comparison. Even a rejected optimization can save engineering time if the report shows precisely why it fails.
 
@@ -17,7 +17,7 @@ This assessment uses saved ExperimentEML results and the hardware campaign recor
 | 1 · Numerical verification | ML compiler, inference runtime or math library lead | One kernel audit with explicit error budget, counterexamples or bounds, and a CI regression test | An external team uses the report to accept or reject a real change and pays for another audit |
 | 2 · Scientific integration | Simulation software team or computational science lab | A drop-in solver comparison on one expensive workload | Lower wall time at equal accuracy, including all derivative evaluations and setup |
 | 3 · Hardware IP | FPGA team short of DSP blocks or an ASIC design group | Synthesizable arithmetic block, testbench, conversion tools and matched resource report | A customer fits a previously blocked design or improves energy per useful result at matched quality |
-| 4 · Graphics | Gaussian visualization or scientific imaging team | A preview renderer with adjustable error tolerance and a reproducible benchmark | Faster end-to-end rendering than the partner's current engine at equal quality and memory limits |
+| 4 · Graphics (on hold) | Gaussian visualization or scientific imaging team | A preview renderer with adjustable error tolerance and a reproducible benchmark | Faster end-to-end rendering than the partner's current engine at equal quality and memory limits |
 
 ## 2. The verifier and compiler
 
@@ -49,7 +49,7 @@ The tiled renderer casts rays through a scene of 32 Gaussian primitives. It can 
 
 A separate small run took 411.91 ms with five candidates versus 258.17 ms for the full scene. Candidate selection and packing can erase the savings. The 8.21× result does not establish a lead over another renderer, dedicated ray tracing hardware or a production Gaussian splatting pipeline.
 
-**Product test.** Start with a quality-controlled preview plug-in. Choose a reference that renders the same primitive model. Test multiple unseen scenes, increasing primitive counts beyond 32, moving cameras and 1080p output. Measure total frame time including setup and transfer, p95 latency, peak memory, image error and temporal flicker. Stop the standalone engine effort if the advantage disappears at comparable quality. The adaptive selection method could still be useful as an optimization inside another renderer.
+**21 December 2026 · STOP.** The [independent comparison](../docs/research/GRAPHICS_KILLTEST.md) found higher p95 latency than direct FP32 ray casting on both moving Radeon scenes, even where adaptive worst-channel error stayed below 0.01. Adaptive supports only 32 primitives. Fixed caps lost fidelity at larger counts with narrower Gaussians. Reopen only if a matched end-to-end test shows a benefit at comparable quality. A standalone pruning pass remains unproven.
 
 Evidence — `docs/EML_BENCHMARKS.md`, `experiments/runpod_results/rtx-1080p/exp3_continuous_rtx_tiled_summary.json`, `experiments/graphics_results/radeon_adaptive.jsonl` and the paired Radeon JSON reports.
 
@@ -149,7 +149,7 @@ Evidence — `docs/research/R1_LOCAL.md`, `R1_TILE.md`, `R1_ARRAY.md` and the co
 
 ### Proposed next 90 days
 
-1. **Days 1–30.** Obtain three outside kernels and one real simulation workload. Run an independent graphics comparison. Finish timing and CDC review, resolve the array capacitance issues and specify an equal-quality silicon benchmark.
+1. **Days 1–30.** Obtain three outside kernels and one real simulation workload. Keep graphics on hold. Finish timing and CDC review, resolve the array capacitance issues and specify an equal-quality silicon benchmark.
 2. **Days 31–60.** Deliver one customer-owned kernel audit. Compare time to target accuracy for integrators. Test Log8 on pretrained workloads and compare Log8, EML, INT8 and BF16 using matched memory, conversion and physical constraints.
 3. **Days 61–90.** Ask for a paid renewal or second kernel. Package the strongest verified optimization as an evaluation kit. Decide which projects to publish, license, pursue with a research partner or pause.
 

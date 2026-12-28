@@ -39,7 +39,18 @@ def simulation_list(text, simulator, defines, modules):
     return "".join(option + x + "\n" for x in defines) + text.replace(old, "\n".join(files))
 
 
-def prepare(hdk, *, native=False, direct=False):
+def prepare(hdk, *, native=False, direct=False, guarded=False, wide=False, log8=False, log8_v2=False,
+            batch=1, rope_cache=False):
+    if batch not in (1, 2, 4):
+        raise ValueError("batch must be 1, 2, or 4")
+    if batch in (2, 4) and not log8_v2:
+        raise ValueError("B=2/B=4 requires Log8 v2")
+    if log8_v2 and not log8:
+        raise ValueError("Log8 v2 requires Log8")
+    if log8 and not (direct and guarded and wide):
+        raise ValueError("Log8 requires guarded Direct32 and wide scratch")
+    if (guarded or wide) and not direct:
+        raise ValueError("guarded reset and wide scratch require Direct32")
     if direct and not native:
         raise ValueError("direct32 requires native HBM")
     template = hdk / "cl/examples/cl_mem_perf"
@@ -52,10 +63,15 @@ def prepare(hdk, *, native=False, direct=False):
     with TemporaryDirectory(dir=template.parent) as work:
         tmp = Path(work) / "overlay"
         shutil.copytree(template, tmp, symlinks=True)
+        env = dict(os.environ, R1_SHARED="1", R1_LOG8=str(int(log8)), R1_LOG8_V2=str(int(log8_v2)),
+                   R1_VECTOR="1" if log8 else os.environ.get("R1_VECTOR", "0"),
+                   R1_BANKS="16" if direct else "2", R1_PAGED="1")
+        # B=1 lists never see R1_BATCH. B=2 adds dual.sv; B=4 adds quad.sv.
+        env.pop("R1_BATCH", None)
+        if batch in (2, 4):
+            env["R1_BATCH"] = str(batch)
         flags = subprocess.check_output(
-            ["hardware/r1_system/build.sh", work, "f2-list"],
-            env=dict(os.environ, R1_SHARED="1", R1_BANKS="16" if direct else "2", R1_PAGED="1"),
-            text=True,
+            ["hardware/r1_system/build.sh", work, "f2-list"], env=env, text=True,
         ).splitlines()
         defines = [x[2:] for x in flags if x.startswith("-D")]
         modules = [Path(x) for x in flags if not x.startswith("-D")]
@@ -65,6 +81,19 @@ def prepare(hdk, *, native=False, direct=False):
         if native:
             defines.append("R1_HBM32")
             modules.append(Path("hardware/r1_f2") / ("direct32.sv" if direct else "hbm32.sv"))
+        if guarded:
+            defines.append("R1_GUARDED")
+            modules.append(Path("hardware/r1_f2/reset_candidate/guard.sv"))
+        if log8_v2:
+            defines.extend(("R1_WIDE_SCRATCH", "R1_SCRATCH_L2"))
+        if batch in (2, 4):
+            # Map each context's 316,288x64 scratch onto 78 URAM288s (B=2: 156/960, B=4: 312/960)
+            # instead of 618 RAMB36E2s to keep RAMB36E2 at ~12% while leaving B=1 unchanged.
+            defines.append("R1_ULTRA_SCRATCH")
+        if rope_cache:
+            defines.append("R1_ROM_ROPE_CACHE")
+        if wide:
+            modules.append(Path("hardware/r1_f2/scratch_candidate/r1_scratch_candidate.sv"))
         (tmp / TOP).write_text(
             (tmp / TOP)
             .read_text()
@@ -120,7 +149,12 @@ def prepare(hdk, *, native=False, direct=False):
         )
         if native:
             from hardware.r1_f2.native import connect
-            connect(tmp)
+            connect(tmp, guarded=guarded)
+        if direct:
+            from .direct_signoff import constraints, scratch
+            constraints(tmp / "build/constraints")
+            if wide:
+                scratch(design / "r1_r1_exec_r1_exec.sv")
         tmp.rename(out)
     return out
 

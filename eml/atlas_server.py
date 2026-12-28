@@ -808,13 +808,24 @@ def make_handler(atlas_cache: dict[str, Any]):
         def do_GET(self) -> None:
             url = urlsplit(self.path)
             path = url.path
-            if path in ("/", "/index.html"):
-                html_path = DASHBOARD_DIR / "atlas.html"
-                body = html_path.read_text(encoding="utf-8").replace(
-                    "</header>", "</header>" + POINCARE_PANEL, 1
-                ).encode("utf-8")
+            # Older public servers already serve the tools at the root.
+            if path == "/" and parse_qs(url.query).get("workbench") == ["1"]:
+                path = "/workbench"
+            if path in ("/", "/index.html", "/workbench", "/r2_sram_layout.png", "/tt_ihp27a_layout.png"):
+                mime = "text/html; charset=utf-8"
+                if path in ("/r2_sram_layout.png", "/tt_ihp27a_layout.png"):
+                    mime = "image/png"
+                    body = (DASHBOARD_DIR.parent / "docs/research" / path[1:]).read_bytes()
+                elif path == "/workbench":
+                    body = (DASHBOARD_DIR / "workbench.html").read_text(encoding="utf-8").replace(
+                        "</header>", "</header>" + POINCARE_PANEL, 1
+                    ).encode("utf-8")
+                else:
+                    body = (DASHBOARD_DIR / "atlas.html").read_text(encoding="utf-8").replace(
+                        'href="https://eml-atlas.exe.xyz/?workbench=1"', 'href="/workbench"'
+                    ).replace("/labs/", "https://kartar.ai/labs/").encode("utf-8")
                 self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Type", mime)
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)

@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 module test_candidate;
     bit clk, clk_hbm_axi, clk_hbm_ref, rst_n, hbm_axi_rst_n, h_owner;
-    bit cold,core_reset,paused;
+    bit cold=1,core_reset=1,paused;
     bit [7:0] length;
     bit [255:0] word_in;
     bit last;

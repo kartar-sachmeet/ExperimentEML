@@ -21,10 +21,19 @@ int main(int argc,char** argv){
     auto tick=[&](){b.clk=1;b.eval();b.clk=0;b.eval();};
     b.rst=1;b.start=b.act_valid=b.arready=b.rvalid=0;
     tick();tick();b.rst=0;tick();
+#ifdef R1_FULL_PROJECTIONS
+    for(auto job:{Job{0,1536,1536},Job{4824064,1536,8960},Job{28944384,8960,1536}}){
+#else
     // Q (two waves), K, last vocabulary wave, down projection.
     for(auto job:{Job{0,1536,1024},Job{2067456,1536,256},
                   Job{1147711488ull+296*16*43072,1536,384},Job{28944384,8960,512}}){
-        const U group=32*(2+7*job.depth/8);
+#endif
+        const U stride=32*(2+7*job.depth/8);
+#ifdef R1_LOG8
+        const U group=32*(2+job.depth/2);
+#else
+        const U group=stride;
+#endif
         for(unsigned stall:{0u,1u}){
             b.wide=job.depth==8960;
             b.act_tag=job.rows;
@@ -38,7 +47,7 @@ int main(int argc,char** argv){
             unsigned peak=0;
             for(unsigned first=0;first<job.rows;first+=direct?512:128){
                 unsigned rows=std::min(job.rows-first,direct?512u:128u);
-                U base=job.base+first/32*group;
+                U base=job.base+first/32*stride;
                 b.base[0]=b.base[1]=base;b.start=1;b.reuse=first!=0;
 #ifdef R1_DIRECT32
                 b.groups=rows/32;

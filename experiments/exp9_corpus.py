@@ -72,7 +72,8 @@ def law_records(books=RULEBOOKS) -> tuple:
             lt, rt = from_hex(r["lhs_hex"]), from_hex(r["rhs_hex"])
             from_tokens(lt), from_tokens(rt)            # well-formed
             out.append({"leaves": leaves, "lhs": " ".join(lt), "rhs": " ".join(rt),
-                        "size": r["size"], "holds": r["holds"], "label": r["label"],
+                        "size": lt.count("E"),  # one token per internal node
+                        "holds": r["holds"], "label": r["label"],
                         "name": r.get("name"), "verifier": r.get("verifier"), "grade": g,
                         "evidence": rulebook.evidence(r),
                         # from the exact-tree binding, never the stored status;

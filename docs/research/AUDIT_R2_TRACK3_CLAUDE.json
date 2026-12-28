@@ -1,0 +1,255 @@
+{
+  "track": "R2 Track 3",
+  "auditor": "Claude",
+  "builder": "Gemini",
+  "date": "2026-12-28",
+  "spend_usd": 0.0,
+  "verdict": "DOWNGRADED_AND_FIXED",
+  "gate_verdict": {
+    "before": "CONDITIONAL_PASS_NEEDS_ACC_ECC",
+    "after": "PARTIAL_AREA_AND_SPARSE_WEIGHT_SEU_ONLY"
+  },
+  "part_b_verdict": "KIT_WAS_NON_FUNCTIONAL_NOW_FIXED_SIMULATION_ONLY",
+  "bugs_fixed": [
+    {
+      "id": "import_on_micropython",
+      "where": "pio_bringup/tt_ihp27a_pio_dma.py",
+      "witness": "MicroPython 1.29 ImportError __future__; then AttributeError int.bit_length",
+      "fix": "removed both"
+    },
+    {
+      "id": "selftest_put_order",
+      "where": "pio_bringup/tt_ihp27a_pio_dma.py",
+      "witness": "real RTL readout (0, 0) vs (38001, 38976)",
+      "fix": "feed SM0 last"
+    },
+    {
+      "id": "wrong_demo_board",
+      "where": "pio_bringup/tt_ihp27a_pio_dma.py",
+      "witness": "0 ASIC clock edges on RP2350B map; GPIO0 = mux enable driven",
+      "fix": "tt_dbv3_rp2350 preset + auto-detect"
+    },
+    {
+      "id": "rp2040_only_dma_registers",
+      "where": "pio_bringup/tt_ihp27a_pio_dma.py",
+      "witness": "RP2350 MULTI_CHAN_TRIGGER 0x450, CHAN_ABORT 0x464, CTRL fields moved",
+      "fix": "rp2.DMA"
+    },
+    {
+      "id": "simulator_could_not_fail",
+      "where": "pio_bringup/pio_sim_verify.py",
+      "witness": "infinite DMA bandwidth, simultaneous FIFO loads",
+      "fix": "one transfer per clock, datasheet autopull, sequential put"
+    },
+    {
+      "id": "dbu_scale_propagated",
+      "where": "hamming22_16_secded.v",
+      "witness": "sparse weights_and_scale BER 1e-2 NRMSE 455.07 -> 0.33796",
+      "fix": "scale forced to 0 when uncorrectable"
+    },
+    {
+      "id": "invalid_syndrome_reported_corrected",
+      "where": "hamming22_16_secded.v",
+      "witness": "488/1540 triple upsets",
+      "fix": "double_err on syndrome > 21"
+    },
+    {
+      "id": "reset_loads_full_scale",
+      "where": "radhard_tiles.v",
+      "witness": "unloaded MAC after reset: acc=786432",
+      "fix": "reset to zero code"
+    },
+    {
+      "id": "test_overwrites_ledger_input",
+      "where": "pio_bringup/pio_sim_verify.py",
+      "witness": "80-window test replaced 200-window summary",
+      "fix": "only main writes it"
+    }
+  ],
+  "claims": {
+    "zero_mul": "CONFIRMED",
+    "hamming_22_231": "CONFIRMED",
+    "ppa_reproduced_exactly": "CONFIRMED",
+    "ppa_is_detailed_route": false,
+    "power_is_vectorless": true,
+    "r2_area_lt_int8": "CONFIRMED",
+    "r2_power_lt_int8_sparse90": "REFUTED",
+    "r2_beats_int8_every_metric": "REFUTED",
+    "sparse_seu_1p57x": "OVERSTATED",
+    "r2_faster_than_fp8": "NOISE",
+    "r2_ties_fp8_sparse_seu": "CONFIRMED",
+    "full_state_is_full": "PARTIAL_310_OF_441_FFS",
+    "acc_ecc_under_1pct_area": "REFUTED"
+  },
+  "evidence": {
+    "gate": {
+      "weights_only_nrmse_ratio_and_ci95": {
+        "fp8_sat_over_r2_nrmse": [
+          1.0038,
+          0.9987,
+          1.0092
+        ],
+        "int8_sm_over_r2_nrmse": [
+          1.3195,
+          1.2772,
+          1.3616
+        ]
+      },
+      "sparse_90_vcd_power_mw": {
+        "r2_log8_z127": 1.946,
+        "r2_log4_z7": 1.5752,
+        "int8_sm": 1.7439,
+        "fp8_sat": 1.744
+      },
+      "r2_vs_int8_sparse90_vcd_power_pct": 11.59,
+      "r2_vs_fp8_sparse90_vcd_power_pct": 11.58,
+      "weights_only_resilience_per_vcd_mw": {
+        "r2_log8_z127": 0.4084,
+        "r2_log4_z7": 0.4862,
+        "int8_sm": 0.4277,
+        "fp8_sat": 0.4553
+      }
+    },
+    "synthesis_variants": {
+      "int8_base": {
+        "cells": 7690,
+        "ffs": 441,
+        "pre_area_um2": 95854.9,
+        "pnr_area_um2": 100583.0,
+        "power_mw": 2.68726,
+        "crit_ns": 10.5988
+      },
+      "int8_tight": {
+        "cells": 7679,
+        "ffs": 441,
+        "pre_area_um2": 95733.57,
+        "pnr_area_um2": 100316.0,
+        "power_mw": 2.68165,
+        "crit_ns": 10.1669
+      },
+      "int8_booth": {
+        "cells": 7275,
+        "ffs": 441,
+        "pre_area_um2": 93286.58,
+        "pnr_area_um2": 98077.0,
+        "power_mw": 2.64307,
+        "crit_ns": 10.8665
+      },
+      "int8_tight_booth": {
+        "cells": 7259,
+        "ffs": 441,
+        "pre_area_um2": 93096.3,
+        "pnr_area_um2": 97872.0,
+        "power_mw": 2.65035,
+        "crit_ns": 11.0841
+      },
+      "r2_base": {
+        "cells": 5950,
+        "ffs": 441,
+        "pre_area_um2": 81412.32,
+        "pnr_area_um2": 86389.0,
+        "power_mw": 2.51773,
+        "crit_ns": 11.789
+      },
+      "r2_tight": {
+        "cells": 5903,
+        "ffs": 441,
+        "pre_area_um2": 80817.0,
+        "pnr_area_um2": 85808.0,
+        "power_mw": 2.50814,
+        "crit_ns": 11.9029
+      },
+      "r2_accecc": {
+        "cells": 6222,
+        "ffs": 448,
+        "pre_area_um2": 84797.23,
+        "pnr_area_um2": 89766.0,
+        "power_mw": 2.5706,
+        "crit_ns": 12.04
+      },
+      "fp8_base": {
+        "cells": 6387,
+        "ffs": 441,
+        "pre_area_um2": 82169.68,
+        "pnr_area_um2": 86676.0,
+        "power_mw": 2.49021,
+        "crit_ns": 11.8003
+      },
+      "fp8_booth": {
+        "cells": 6650,
+        "ffs": 441,
+        "pre_area_um2": 85623.39,
+        "pnr_area_um2": 90450.0,
+        "power_mw": 2.55846,
+        "crit_ns": 12.8012
+      }
+    },
+    "zero_code_flips": {
+      "r2_log8_z127": {
+        "1": 0.00421,
+        "2": 0.06812,
+        "3": 0.27258
+      },
+      "r2_log4_z7": {
+        "1": 0.42041,
+        "2": 0.70709,
+        "3": 1.0
+      },
+      "int8_sm": {
+        "1": 0.50394,
+        "2": 0.75591,
+        "3": 0.88189
+      },
+      "fp8_sat": {
+        "1": 0.00446,
+        "2": 0.07143,
+        "3": 0.28571
+      }
+    },
+    "dense_seu": {
+      "fp8_sat_over_r2_nrmse": [
+        1.0113,
+        1.0082,
+        1.0147
+      ],
+      "int8_sm_over_r2_nrmse": [
+        0.8809,
+        0.871,
+        0.8908
+      ]
+    },
+    "dense_vcd_mw": {
+      "r2_log8_z127": 2.4289,
+      "r2_log4_z7": 1.9869,
+      "int8_sm": 2.4491,
+      "fp8_sat": 2.1505
+    },
+    "reset_and_triples": {
+      "unloaded_mac_acc": {
+        "tile_r2_log8_z127": 0,
+        "tile_r2_log4_z7": 0,
+        "tile_int8_sm_ecc": 0,
+        "tile_fp8_sat_ecc": 0,
+        "tile_r2_log8_z127_noecc": 0,
+        "tile_r2_log8_z0_ecc": 0
+      },
+      "triple_total": 1540,
+      "triple_flagged_uncorrectable": 488,
+      "triple_silently_miscorrected": 1052,
+      "triple_flag_errors": 0,
+      "passed": true
+    }
+  },
+  "open": [
+    "no physical board run",
+    "IHP 27a board type inferred from TT09+ rule",
+    "VCD power omits glitches and clock tree",
+    "1052/1540 triple upsets miscorrect silently"
+  ],
+  "tests": {
+    "file": "tests/test_r2_radhard_rtl.py",
+    "before": 5,
+    "after": 11,
+    "passed": 11
+  }
+}

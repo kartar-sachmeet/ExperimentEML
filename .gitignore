@@ -2,7 +2,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
-.venv/
+.venv
 venv/
 build/
 dist/
@@ -57,3 +57,12 @@ hardware/**/stress_out.txt
 experiments/eml_lm_scaling/results_campaign2_rest/
 experiments/eml_lm_scaling/results_campaign2_small/
 /experiments/eml_lm_scaling/local_runs/
+/runs/
+
+# Regenerable Rust targets, compiled asm, pytest temp dirs, and cached datasets
+experiments/fast_bilinear_gate/target/
+experiments/fast_bilinear_gate/pytest-of-*/
+experiments/fast_bilinear_gate/*.s
+experiments/eml_math_frontier/rust_egraph/target/
+experiments/wave_killtest/*.npz
+experiments/wave_killtest/torchinductor_*/

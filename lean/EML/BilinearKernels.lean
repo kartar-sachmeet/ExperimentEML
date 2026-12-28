@@ -1,9 +1,9 @@
 import Mathlib.Tactic.Ring
 
 /-!
-# Universal Algebraic Proofs for All 11 Fast Bilinear Kernels
+# Universal Algebraic Proofs for All 13 Fast Bilinear Kernels
 
-Proves all 11 depth-1 bilinear multiplication schemes in `generated_hw/` and
+Proves all 13 depth-1 bilinear multiplication schemes in
 `EML-based Products/eml-fast-bilinear/` universally over any commutative ring `R`
 (clearing denominators via `div * ref_k = sum_r W_{r,k} * m_r`).
 Zero unproven placeholders, zero custom axioms; checked purely by Lean 4's kernel via `ring`.
@@ -195,6 +195,55 @@ theorem dual_quat_24mult_exact (a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 
     (2 * (a0 * b7 + a1 * b6 - a2 * b5 + a3 * b4 + a4 * b3 + a5 * b2 - a6 * b1 + a7 * b0) = - m0 + m1 - m2 + m3 - m4 + m5 + m6 + m7 + m8 - m9 + m10 - m11 + m12 - m13 - m14 - m15 - m16 + m17 - m18 + m19 - m20 + m21 + m22 + m23) := by
   dsimp only; refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
 
+/-- Universal commutative-ring identity for `cmat2_21mult` (21 mults, div=1). -/
+theorem cmat2_21mult_exact (a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 : R) :
+    let m0 : R := (a0 + a6) * (b0 + b6)
+    let m1 : R := (a1 + a7) * (b1 + b7)
+    let m2 : R := (a0 + a1 + a6 + a7) * (b0 + b1 + b6 + b7)
+    let m3 : R := (a4 + a6) * (b0)
+    let m4 : R := (a5 + a7) * (b1)
+    let m5 : R := (a4 + a5 + a6 + a7) * (b0 + b1)
+    let m6 : R := (a0) * (b2 - b6)
+    let m7 : R := (a1) * (b3 - b7)
+    let m8 : R := (a0 + a1) * (b2 + b3 - b6 - b7)
+    let m9 : R := (a6) * (- b0 + b4)
+    let m10 : R := (a7) * (- b1 + b5)
+    let m11 : R := (a6 + a7) * (- b0 - b1 + b4 + b5)
+    let m12 : R := (a0 + a2) * (b6)
+    let m13 : R := (a1 + a3) * (b7)
+    let m14 : R := (a0 + a1 + a2 + a3) * (b6 + b7)
+    let m15 : R := (- a0 + a4) * (b0 + b2)
+    let m16 : R := (- a1 + a5) * (b1 + b3)
+    let m17 : R := (- a0 - a1 + a4 + a5) * (b0 + b1 + b2 + b3)
+    let m18 : R := (a2 - a6) * (b4 + b6)
+    let m19 : R := (a3 - a7) * (b5 + b7)
+    let m20 : R := (a2 + a3 - a6 - a7) * (b4 + b5 + b6 + b7)
+    (a0 * b0 - a1 * b1 + a2 * b4 - a3 * b5 = m0 - m1 + m9 - m10 - m12 + m13 + m18 - m19) ∧
+    (a0 * b1 + a1 * b0 + a2 * b5 + a3 * b4 = - m0 - m1 + m2 - m9 - m10 + m11 + m12 + m13 - m14 - m18 - m19 + m20) ∧
+    (a0 * b2 - a1 * b3 + a2 * b6 - a3 * b7 = m6 - m7 + m12 - m13) ∧
+    (a0 * b3 + a1 * b2 + a2 * b7 + a3 * b6 = - m6 - m7 + m8 - m12 - m13 + m14) ∧
+    (a4 * b0 - a5 * b1 + a6 * b4 - a7 * b5 = m3 - m4 + m9 - m10) ∧
+    (a4 * b1 + a5 * b0 + a6 * b5 + a7 * b4 = - m3 - m4 + m5 - m9 - m10 + m11) ∧
+    (a4 * b2 - a5 * b3 + a6 * b6 - a7 * b7 = m0 - m1 - m3 + m4 + m6 - m7 + m15 - m16) ∧
+    (a4 * b3 + a5 * b2 + a6 * b7 + a7 * b6 = - m0 - m1 + m2 + m3 + m4 - m5 - m6 - m7 + m8 - m15 - m16 + m17) := by
+  dsimp only; refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- Universal commutative-ring identity for `quat_8mult` (8 mults, div=2). -/
+theorem quat_8mult_exact (a0 a1 a2 a3 b0 b1 b2 b3 : R) :
+    let m0 : R := (- a0 + a1) * (- b1 + b2)
+    let m1 : R := (a0 + a1) * (b0 - b3)
+    let m2 : R := (- a2 + a3) * (b1 + b2)
+    let m3 : R := (- a1 + a2) * (b0 + b1)
+    let m4 : R := (a2 + a3) * (b0 + b3)
+    let m5 : R := (- a1 - a2) * (b2 - b3)
+    let m6 : R := (a0 - a3) * (- b2 - b3)
+    let m7 : R := (a0 + a3) * (- b0 + b1)
+    (2 * (a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3) = m0 + m1 + m2 + m3 - m4 + m5 - m6 - m7) ∧
+    (2 * (a0 * b1 + a1 * b0 + a2 * b3 - a3 * b2) = m0 + m1 - m2 - m3 + m4 + m5 - m6 + m7) ∧
+    (2 * (a0 * b2 - a1 * b3 + a2 * b0 + a3 * b1) = - m0 + m1 + m2 + m3 + m4 - m5 - m6 + m7) ∧
+    (2 * (a0 * b3 + a1 * b2 - a2 * b1 + a3 * b0) = m0 - m1 + m2 - m3 + m4 - m5 - m6 - m7) := by
+  dsimp only; refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+
 /-- Universal commutative-ring identity for `sym4_matmul_44mult` (44 mults, div=1). -/
 theorem sym4_matmul_44mult_exact (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 : R) :
     let m0 : R := (a0 - 2 * a1 + a4 + a7 - 2 * a8 + a9) * (b1 + b8)
@@ -306,5 +355,7 @@ end EML.BilinearKernels
 #print axioms EML.BilinearKernels.sym3_matmul_18mult_exact
 #print axioms EML.BilinearKernels.cl30_21mult_exact
 #print axioms EML.BilinearKernels.dual_quat_24mult_exact
+#print axioms EML.BilinearKernels.cmat2_21mult_exact
+#print axioms EML.BilinearKernels.quat_8mult_exact
 #print axioms EML.BilinearKernels.sym4_matmul_44mult_exact
 #print axioms EML.BilinearKernels.mat333_23mult_exact

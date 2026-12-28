@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-25",
+  "spend_usd": 0.0,
+  "scope": "Local Verilator 5.046, Icarus Verilog 13.0, and Yosys 0.69 RTL simulation and standalone mapping only. Zero AWS EC2/F2 spend, no Vivado routed timing, no AFI or physical board measurement.",
+  "fixtures": {
+    "ports_dir": "/tmp/d32l/ports",
+    "ports_checkpoint_sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+    "constants_bin": "/tmp/r1-timing.DRR1XM/fixture/constants.bin",
+    "prompt_words_0_to_3": [151646, 17, 10, 18]
+  },
+  "independent_b1_references": {
+    "ctx0_word0_prompt151646": {
+      "tokens": [692, 151649],
+      "cycles": 13465465,
+      "trace_sha256": "40d777c4037bbb4bbdde28c6e884883aca1277a82bf32ef2855626e06671f85e",
+      "source": "docs/research/R1_DIRECT32_LOG8_V2_B2.json"
+    },
+    "ctx1_word1_prompt17": {
+      "tokens": [92, 609],
+      "source": "docs/research/R1_DIRECT32_LOG8_V2_B2.json"
+    },
+    "ctx2_word2_prompt10": {
+      "tokens": [16, 8],
+      "cycles": 13465465,
+      "weight_beats": 96672352,
+      "kv_written": 7168,
+      "kv_read": 10752,
+      "trace_sha256": "f8d06bee21f6428e162b799809c5d1954d6647306f5031a90620cd9b3f3e091d"
+    },
+    "ctx3_word3_prompt18": {
+      "tokens": [13, 16],
+      "cycles": 13465465,
+      "weight_beats": 96672352,
+      "kv_written": 7168,
+      "kv_read": 10752,
+      "trace_sha256": "d5782ffd74412e42402dee7c21d8eb7269abc76135b1f98f20bc91db7f323fb3"
+    }
+  },
+  "rope_cache_design": {
+    "define": "R1_ROM_ROPE_CACHE",
+    "file": "hardware/r1_f2/rom.sv",
+    "overlay_kwarg": "rope_cache=False",
+    "rope_region_match": "!rom_addr[31] && (rom_addr[30:28] == 3'b010)",
+    "index_slice": "rom_addr[7:3]",
+    "tag_slice": "rom_addr[27:8]",
+    "cos_sets": "0..15",
+    "sin_sets": "16..31",
+    "lines": 32,
+    "capacity_bytes": 2048,
+    "non_rope_cache": "1-line 512-bit sequential cache preserved so non-RoPE streams never evict RoPE lines",
+    "hit_latency_cycles": 0,
+    "default_behavior_when_undefined": "Bit-for-bit identical to original 1-line r1_f2_rom"
+  },
+  "rope_cache_unit": {
+    "ddr_latency_cycles": 38,
+    "baseline_1line": {
+      "trace_words": 493963,
+      "trace_misses": 237651,
+      "rope_words": 200704,
+      "rope_misses": 200704,
+      "wait_cycles": 9268389,
+      "diff_bits": 0
+    },
+    "rope_cache_32line": {
+      "trace_words": 493963,
+      "trace_misses": 37011,
+      "rope_words": 200704,
+      "rope_misses": 64,
+      "wait_cycles": 1443429,
+      "diff_bits": 0
+    },
+    "reduction": {
+      "constant_lines_saved": 200640,
+      "constant_lines_reduction_pct": 84.4263,
+      "rope_miss_reduction_factor": 3136.0,
+      "wait_cycles_saved_at_38cyc": 7824960,
+      "wait_cycles_reduction_pct": 84.4263
+    }
+  },
+  "yosys_xcup_rom_area": {
+    "baseline_1line": {
+      "LUT": 231,
+      "FF": 546,
+      "RAM_prims": 0,
+      "DSP": 0,
+      "cells": {
+        "BUFG": 1,
+        "FDRE": 546,
+        "LUT2": 12,
+        "LUT3": 67,
+        "LUT4": 7,
+        "LUT5": 7,
+        "LUT6": 138
+      }
+    },
+    "rope_cache_32line": {
+      "LUT": 527,
+      "FF": 584,
+      "RAM32M16_unpacked_yosys": 532,
+      "DSP": 0,
+      "BRAM": 0,
+      "URAM": 0,
+      "abc_logic_levels": 6,
+      "note": "Yosys synth_xilinx emits 1 RAM32M16 per bit (512 data + 20 tag = 532); Vivado UltraScale+ packs 532 bits of 32-deep distributed RAM into ~306 LUTRAMs (~38 RAM32M16 / SLICEMs), ~+602 LUTs per context (~+2,408 LUTs or +0.18% of VU47P for B=4).",
+      "cells": {
+        "BUFG": 1,
+        "CARRY4": 4,
+        "FDRE": 584,
+        "INV": 10,
+        "LUT2": 18,
+        "LUT3": 56,
+        "LUT4": 34,
+        "LUT5": 137,
+        "LUT6": 282,
+        "RAM32M16": 532
+      }
+    }
+  },
+  "atg_runs": {
+    "b1_baseline_archived_combo1": {
+      "batch": 1,
+      "decisions": 2,
+      "signature": "0x4c384432",
+      "rope_cache": false,
+      "ddr_latency_extra": 0,
+      "cycles": 15322210,
+      "constant_lines": 237651,
+      "kv_stores": 3584,
+      "weight_beats": 96672352,
+      "tokens": [[692, 151649]],
+      "fault_cycles": {"rom": 11, "weight": 13639},
+      "source": "docs/research/R1_DIRECT32_LOG8_V2_B2.json"
+    },
+    "b1_rope_cache": {
+      "batch": 1,
+      "decisions": 2,
+      "signature": "0x4c384432",
+      "rope_cache": true,
+      "ddr_latency_extra": 0,
+      "cycles": 13863096,
+      "cycles_vs_baseline_pct": -9.5229,
+      "constant_lines": 37011,
+      "constant_lines_vs_baseline_pct": -84.4263,
+      "kv_stores": 3584,
+      "weight_beats": 96672352,
+      "parallel_clocks": 3107636,
+      "weight_peak": 32,
+      "all_32_ports_exact": true,
+      "tokens": [[692, 151649]],
+      "fault_cycles": {"rom": 11, "weight": 13639}
+    },
+    "b2_baseline": {
+      "batch": 2,
+      "decisions": 4,
+      "signature": "0x4c384433",
+      "rope_cache": false,
+      "ddr_latency_extra": 0,
+      "cycles": 15792775,
+      "constant_lines": 475302,
+      "kv_stores": 7168,
+      "weight_beats": 96672352,
+      "parallel_clocks": 3107636,
+      "weight_peak": 32,
+      "all_32_ports_exact": true,
+      "tokens": [[692, 151649], [92, 609]],
+      "fault_cycles": {"rom": 8, "weight": 12880}
+    },
+    "b2_rope_cache": {
+      "batch": 2,
+      "decisions": 4,
+      "signature": "0x4c384433",
+      "rope_cache": true,
+      "ddr_latency_extra": 0,
+      "cycles": 13888043,
+      "cycles_vs_baseline_pct": -12.0608,
+      "constant_lines": 74022,
+      "constant_lines_vs_baseline_pct": -84.4263,
+      "kv_stores": 7168,
+      "weight_beats": 96672352,
+      "parallel_clocks": 3107636,
+      "weight_peak": 32,
+      "all_32_ports_exact": true,
+      "tokens": [[692, 151649], [92, 609]],
+      "fault_cycles": {"rom": 8, "weight": 12880}
+    },
+    "b4_baseline": {
+      "batch": 4,
+      "decisions": 8,
+      "signature": "0x4c384434",
+      "rope_cache": false,
+      "ddr_latency_extra": 0,
+      "cycles": 17274841,
+      "constant_lines": 950604,
+      "kv_stores": 14336,
+      "weight_beats": 96672352,
+      "parallel_clocks": 3107636,
+      "weight_peak": 32,
+      "all_32_ports_exact": true,
+      "tokens": [[692, 151649], [92, 609], [16, 8], [13, 16]],
+      "fault_cycles": {"rom": 8, "weight": 14389}
+    },
+    "b4_rope_cache": {
+      "batch": 4,
+      "decisions": 8,
+      "signature": "0x4c384434",
+      "rope_cache": true,
+      "ddr_latency_extra": 0,
+      "cycles": 13998914,
+      "cycles_vs_baseline_pct": -18.9636,
+      "constant_lines": 148044,
+      "constant_lines_vs_baseline_pct": -84.4263,
+      "kv_stores": 14336,
+      "weight_beats": 96672352,
+      "parallel_clocks": 3107636,
+      "weight_peak": 32,
+      "all_32_ports_exact": true,
+      "tokens": [[692, 151649], [92, 609], [16, 8], [13, 16]],
+      "fault_cycles": {"rom": 8, "weight": 14389}
+    },
+    "b4_rope_cache_ddr37": {
+      "batch": 4,
+      "decisions": 8,
+      "signature": "0x4c384434",
+      "rope_cache": true,
+      "ddr_latency_extra": 37,
+      "cycles": 19255489,
+      "simulated_ms_at_100mhz": 192.5549,
+      "simulated_ms_per_decision": 24.0694,
+      "simulated_decisions_per_sec": 41.5466,
+      "constant_lines": 148044,
+      "kv_stores": 14336,
+      "weight_beats": 96672352,
+      "parallel_clocks": 3107636,
+      "weight_peak": 32,
+      "all_32_ports_exact": true,
+      "tokens": [[692, 151649], [92, 609], [16, 8], [13, 16]]
+    },
+    "b4_baseline_ddr37_partial_checkpoint": {
+      "batch": 4,
+      "rope_cache": false,
+      "ddr_latency_extra": 37,
+      "status": "stopped_after_20M_checkpoint_for_walltime",
+      "checkpoint_10m": {"cycle": 10000000, "constant_lines": 189660, "kv_stores": 2816, "progress_pct": 19.64},
+      "checkpoint_20m": {"cycle": 20000000, "constant_lines": 379705, "kv_stores": 5632, "progress_pct": 39.29},
+      "linear_extrapolated_cycles": 50909091,
+      "linear_extrapolated_ms_at_100mhz": 509.09
+    }
+  },
+  "verification_gates": {
+    "verify_b4_prep_7_gates": "PASS",
+    "bridge_b4_128beat_and_drain": "PASS (288 bursts incl. 128-beat 4 KiB KV pages + DRAIN & early-RLAST faults)",
+    "b4_host_4ctx_self_test": "PASS (rejects image, c0, c1, c2_first, c2_second, c3_first, c3_second faults)",
+    "control_svh_b4_guard_bug_fixed": "Fixed missing `ifdef R1_BATCH4 before `elsif R1_BATCH2 in hardware/r1_f2/reset_candidate/control.svh (would have returned 0x4c384433 instead of 0x4c384434 before clock release)"
+  },
+  "remaining_caveats_before_aws_build": [
+    "No Vivado 2025.2 synthesis/place-and-route yet: VU47P LUT pressure (~74%+ estimated for B=4 vs B=2's +0.038 ns WNS margin) and ~588/960 (61%) URAM288 routing remain unverified until a real AWS HDK build runs.",
+    "b4_rope_cache_ddr37 uses a fixed 37-cycle DDR4 read latency model matching measured f2.6xlarge DDR4 round-trip time (37.62 cycles/tx), not a full AXI DRAM controller timing model (refresh/page-miss/HBM-shell CDC overhead).",
+    "On the 2-decision fixture, KV traffic is small (1.6% of baseline DDR4 tx, ~10% of post-RoPE-cache DDR4 tx); at long context lengths T >> 100, KV FETCH bursts will grow linearly with T.",
+    "Any future physical F2 B=4 GPU comparison must benchmark RTX 4090 at matched B=4."
+  ]
+}

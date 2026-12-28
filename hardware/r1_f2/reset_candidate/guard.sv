@@ -1,15 +1,15 @@
+`timescale 1ns/1ps
 // cold is a separate, supervised reset shared with the physical peer.
 // Keep cold asserted with clocks running through release of all other
 // requests. A request still active at the end of cold inhibits startup.
-module r1_trip(input wire clk, cold_local, request, output logic fault);
-    wire asserted;
-    xpm_cdc_async_rst #(.DEST_SYNC_FF(4),.RST_ACTIVE_HIGH(1)) capture(
-        .src_arst(request),.dest_clk(clk),.dest_arst(asserted));
+module r1_trip(input wire clk, cold_local, asserted, output logic fault);
     always_ff @(posedge clk or posedge asserted)
         if(asserted) fault<=1;
         else if(cold_local) fault<=0;
 endmodule
 
+// Inputs are already captured in this clock domain. Share converter
+// captures, never combine independent requests before synchronization.
 module r1_guard(input wire clk,cold,core_reset,request_reset,physical_reset,
                 output wire cold_local,fault,output logic fifo_reset);
     xpm_cdc_async_rst #(.DEST_SYNC_FF(8),.RST_ACTIVE_HIGH(1)) power_reset(
@@ -38,4 +38,18 @@ module r1_peer(input wire src,level,dst,cold_local,output logic seen);
     always_ff @(posedge dst or posedge cold_local)
         if(cold_local) begin age<=0; seen<=0; end
         else begin age<={age[2:0],1'b1}; seen<=age[3] && synced; end
+endmodule
+
+// Configuration initializes the supervisor exactly once. No local request,
+// including simultaneous requests, can re-arm it. External supervision must
+// reset the peer and isolate DMA before loading a fresh configuration.
+module r1_startup(input wire refclk, main_clk, ready, output logic cold=1,
+                  output wire ready_ref);
+    xpm_cdc_single #(.DEST_SYNC_FF(4),.SRC_INPUT_REG(0)) sync_ready(
+        .src_clk(main_clk),.src_in(ready),.dest_clk(refclk),.dest_out(ready_ref));
+    logic [5:0] age=0;
+    always_ff @(posedge refclk)
+        if (!ready_ref) age<=0;
+        else if (&age) cold<=0;
+        else age<=age+1'b1;
 endmodule

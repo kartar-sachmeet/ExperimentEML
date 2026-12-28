@@ -7,6 +7,30 @@ Python with optional NumPy (`eml_integrators.py`) and header-only C99/C++ (`eml_
 - **N-Body Orbital Mechanics & Molecular Dynamics**
 - **Quantum Hamiltonian Simulation** (2D TFIM / Hubbard Trotterization)
 
+## CPU wall time and accuracy
+
+Run `python benchmark_wall_clock.py` with NumPy, SciPy and CPU Torch to regenerate [the measurements](wall_clock.json). Each configuration gets one untimed run and four timed runs in alternating forward and reverse order. Results use median wall seconds on a shared Intel Core i9-9980HK, with one numerical thread and float64 or complex128 arithmetic. The JSON retains all trials. Timing varies with contention.
+
+- The 16 independent quartic oscillators use potential $q^2/2 + q^4/4$ per coordinate. Error is relative Euclidean error in final position and momentum at time 3 against DOP853. Every force, endpoint and autodiff HVP runs inside the timer. FG-4A reuses endpoint forces. HVPs are listed separately and cost real time even on the force-count frontier.
+- The six-qubit Heisenberg chain uses spectral error at time 1 against the dense exponential. Timing includes both block eigendecompositions and all merged layers. Schedule construction, references and error scoring are outside the timer. FG-4A requires a force gradient and has no generic two-block schedule here.
+- Gaussian HMC uses 16 diagonal precisions from 1 to 100, trajectory length 0.8 and a 31-force ceiling. Timing includes random draws, 64 burn-in transitions, 512 retained states and both endpoint energy evaluations per transition. Endpoint energies need no additional gradients. The minimum coordinate Geyer ESS includes repeats after rejection. ESS estimation is outside the timer. Timing repeats replay one seed, so they give no independent chain uncertainty estimate.
+
+Each method fits as many whole steps as possible under each shared ceiling. Compare actual counts in the rows. Velocity Verlet and [OMF4 (4MN5FV)](https://arxiv.org/abs/hep-lat/0505020) merge adjacent kicks. [BM4](https://doi.org/10.1016/S0377-0427(01)00492-7) uses six kicks. Quantum Strang uses the existing ABA split. Each Pareto flag compares error against one cost across the whole workload. Target times are the fastest measured medians meeting each tolerance, with `null` for misses and no interpolation.
+
+| Scheme | Oscillator ≤ 1e-6 (ms) | Heisenberg ≤ 1e-4 (ms) | Gaussian ESS/s |
+| --- | ---: | ---: | ---: |
+| Velocity Verlet | missed | — | 4.78 |
+| Strang | — | 86.98 | — |
+| PEFRL | 101.30 | 22.62 | 4.58 |
+| OMF4 | 54.12 | 22.66 | 4.95 |
+| BM4 | 101.15 | 22.89 | 4.96 |
+| Suzuki-4 | — | 22.41 | — |
+| EML-5S | 103.77 | 15.25 | 4.85 |
+| EML-RKN-4S | 113.43 | 22.35 | 4.63 |
+| FG-4A | 41.42 | — | 3.17 |
+
+Dashes indicate untested combinations. FG-4A reached the oscillator target with 61 forces and 30 HVPs. EML-5S reached the quantum target with 81 layers. The quantum sweep was extended from 121 to 481 layers after all schemes missed 1e-5 at 121. Minimum ESS ranged from 20.74 to 21.23. Small throughput differences are inconclusive given the short chain and timing spread.
+
 ## Legacy benchmark results
 Run `python benchmark_real_world.py` to reproduce [the legacy results](benchmark_results.json). HMC uses 18 gradient stages for Yoshida-4 and 20 for the other listed HMC schemes, excluding endpoint evaluations.
 

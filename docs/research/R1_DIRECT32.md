@@ -2,6 +2,45 @@
 
 The December 18 [HBM32](R1_HBM32.md) checkpoint uses four logical readers and remains on hold. **Direct32 vector board verdict — HOLD.** The local replay passed. The first Direct32 run stopped during physical optimization. The subsequent drain revision routed and failed setup. Its board signature at 0x520 is 0x44333231. A striped HBM32 host or image will reject this layout.
 
+## Local signoff preparation · 21 December 2026
+
+**HOLD.** The archived route still fails the gate. No new Vivado result, integrated two-token replay, packaging or board run is claimed. The scripts add no waivers. Pre-existing vendor exceptions, including XPM pointer waivers, still need review.
+
+### Build and audit
+
+For offline staging in a fresh copy of HDK revision `c0671419010779e0ebcc136987ba2c8fd167b063`, use
+
+```bash
+R1_VECTOR=1 python3 -m hardware.r1_cloud.prepare "$hdk" direct32 --guarded --wide-scratch
+```
+
+The [build driver](../../hardware/r1_cloud/build_hbm32.sh) takes a **separate fresh checkout** and selects both options for `direct32`. Set `R1_WIDE_SCRATCH=0` to inspect the original inference. The driver runs native XSim, split resets and control simulation before implementation. It then calls the [audit](../../hardware/r1_cloud/direct32_signoff.py). To audit an existing candidate checkpoint on a licensed Vivado 2025.2 workstation, use a new output directory.
+
+```bash
+python3 -m hardware.r1_cloud.direct32_signoff "$routed_dcp" "$new_directory"
+```
+
+Archive the directory with the build inputs. Require exit 0 and `verdict.json` with `"verdict": "PASS"` and the expected checkpoint SHA-256. The [Tcl collector](../../hardware/r1_cloud/signoff.tcl) reopens the design read-only and reuses the existing global timing, clock and DSP checks. Missing measurements, unexpected geometry, unrecognized report formats and incomplete runs fail closed. A passing audit covers these routed checks only. Review physical placement, exceptions outside R1, reset reachability, clock modes and workload evidence independently.
+
+| Area | Local evidence | Required from Vivado and integration |
+|---|---|---|
+| FIFO timing | The [stager](../../hardware/r1_f2/direct_signoff.py) verifies the pinned XDC digest and excludes R1 master and native FIFO launches from the broad false path. Four soft child Pblocks under `pblock_CL_SLR0` target native R FIFOs 28–31 in X4Y0 through X7Y0. The archived reports reproduce 71 overrides. | Confirm placement and unaffected shell exceptions. Require all 71 original DPOs, zero ignored positions and 10,785 distinct in-scope paths with matching CDC-15 DPO pairs, 4, 10 or 2.222 ns as applicable, finite nonnegative slack and passing bus skew. The [uniform stress experiment](r1_direct32/routed_fifo.md) had 306 of 340 misses on these four ports. No stress constraints are installed. |
+| Reset and CDC | The guarded mux model passed 256 bursts and 4,096 beats on 32 ports. Icarus checked FWFT parameters, busy gating, stalled AR, partial R, split resets, fresh cold restart and replacement of a queued PASS by fault 0x40. | Require zero critical CDCs across the design, including the shell. The archive has 26. Run with vendor XPM, check reset pulse widths and recovery/removal, stopped clocks, DMA isolation, outstanding AW/W/B and OCL traffic. |
+| Scratch | The local model compared 316,288 addresses and detected a corrupted write. The [RAM probe](../../hardware/r1_cloud/ram_probe.tcl) reads INIT and falls back to an engine functional netlist. Its parser extracted all 130 LUT5 masks in the archived **isolated candidate** netlist. These are separate from the 270 missing masks in the integrated narrow design. | Require zero REQP-1773 in the enabled rule and full DRC. The narrow probe compares ordered inputs and every truth-table bit on each WEA driver. Empty, ambiguous or unequal functions and remaining splits fail. For wide scratch verify the expected 618 width-36 blocks, timing of the 309-bank mux and full bit-exact system and ATG replay. |
+| Clock coverage | The parser reproduces 35 unclocked pins, zero ordinary constant clocks and 883 constant-clock exclusions from the archived check. | Require zero no-clock pins, constant clocks and unconstrained internal endpoints including exclusions. Resolve protected PCIe and debug paths with full-shell evidence. Never add an invented clock to silence the report. |
+
+### Cold restart contract
+
+The [guard](../../hardware/r1_f2/reset_candidate/guard.sv) uses a configuration-initialized, one-shot cold interval. It waits for synchronized converter readiness before release. A trip freezes native handshakes except an already offered physical AR, retains ownership, resets the reader and client, and masks replies. The host rechecks status after result reads. Local resets cannot re-arm the supervisor. The [fixture](r1_direct32/reset_candidate.md) can exercise multiple explicit cold pulses. The staged design requires external supervision to discard the run, stop DMA, reset or isolate peers and all outstanding traffic, reload the configuration, then reload and verify memory. The shell has no demonstrated independent warm-restart guarantee. A lost reply invalidates the run.
+
+### Repeat the local checks
+
+Use Icarus and Verilator on PATH. Set `R1_TEST_HDK` to the pinned source tree for overlay tests and `R1_RAM_BUILD` to the archived 20261219-timing directory for the original inventory.
+
+```bash
+R1_VECTOR=1 .venv/bin/python -m pytest -q tests/test_r1_{direct32,direct32_signoff,hbm32,reset_candidate,ram_mapping,scratch_candidate,coverage}.py
+```
+
 ## Routed timing met · 19 December 2026
 
 Vivado 2025.2 build `2026_12_19-101811` routed all 1,054,921 routable nets with no routing errors. The archived post-route checkpoint SHA-256 matched `e223fcd6600f6588f4c8cd8dd20c147fe5bd1fba5721d7d37c7de95ef42b1fe9`. Control simulation passed. The core used zero DSPs.

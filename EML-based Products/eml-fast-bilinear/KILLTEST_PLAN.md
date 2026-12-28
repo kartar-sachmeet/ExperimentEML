@@ -1,6 +1,8 @@
 # `eml-fast-bilinear` Pre-Porting Kill-Test Plan
 
-**Rule:** Do **NOT** spend engineering time finishing the 2 remaining Lean proofs (`cmat2_21mult`, `quat_8mult`) or porting kernels to Plonky3 / Halo2 / Verilog-CSE until BOTH gates below pass.
+**21 December 2026 update.** P1 completed both Lean identities as reference-library work. The original rule below records the pre-porting decision. Both commercial gates remain open. The local Cargo cache lacked Arkworks dependencies, so this run produced no prover timing.
+
+**Original rule:** Do **NOT** spend engineering time finishing the 2 remaining Lean proofs (`cmat2_21mult`, `quat_8mult`) or porting kernels to Plonky3 / Halo2 / Verilog-CSE until BOTH gates below pass.
 
 ---
 

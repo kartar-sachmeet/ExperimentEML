@@ -1,0 +1,718 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\newcommand{\gradep}{\textnormal{\textsc{Physical Measurement}}}
+\newcommand{\grader}{\textnormal{\textsc{Vendor Routed Report}}}
+\newcommand{\gradel}{\texttt{PROVED\_LEAN4}}
+\newcommand{\gradec}{\textnormal{\textsc{CPU 24,576-Token Eval}}}
+\newcommand{\grades}{\textnormal{\textsc{RTL Simulation}}}
+\newcommand{\gradev}{\textnormal{\textsc{Synthesized Pre-Layout Gate VCD}}}
+\newcommand{\gradea}{\textnormal{\textsc{Analytic Multi-Chip Model}}}
+\newcommand{\gradeb}{\textnormal{\textsc{Software Bit-Exact Check}}}
+\newcommand{\gradek}{\textnormal{\textsc{Local SKY130 P\&R}}}
+\newcommand{\gradeh}{\texttt{HELDOUT\_REAL}}
+\newcommand{\gradef}{\textnormal{\textsc{Post-Route Extracted P\&R (FakeRAM45)}}}
+\newcommand{\gradeo}{\textnormal{\textsc{Official Shuttle CI}}}
+\newcommand{\cks}{center8+k2}
+\newcommand{\Cks}{Center8+k2}
+
+\title{Zero-Multiplier Log8 Transformers: From Lean~4 Proofs and Multi-Family Validation to 10\,W Physical FPGA Silicon and Multi-Chip R2 ASIC Scaling}
+\author{Sachmeet Singh Bhatia\\Kartar AI Labs Pvt Ltd}
+\date{Preprint draft, 23 December 2026. Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Decoding with a large language model spends most of its energy moving weights and multiplying them. In a signed logarithmic number system, the product of two nonzero magnitudes becomes an integer addition followed by an eight-entry table lookup and a shift. We follow one such format, a one-byte signed logarithm with 1/8-octave steps (Log8), from formal mathematics to physical hardware. Every number carries the grade of evidence it actually has.
+
+\textbf{Formal methods} (\gradel). The surrounding mathematics library compiles 167 Lean~4 modules with 5,262 user-facing declarations and zero axiom violations, including all 13 bilinear kernel identities. The Log8 processing element is verified by simulation against an independent integer reference, not by Lean.
+
+\textbf{Model quality} (\gradec{} \& \gradeh). We first scored 8,192 teacher-forced targets on each of DeepSeek-R1-Distill-Qwen-1.5B, SmolLM2-360M and Pythia-410m. Log8-Q14 projections had lower loss than INT8-Q14 on all three, by $-0.05370$, $-0.04875$ and $-0.02374$ nats/token. Moving attention into one-byte Log8 cost a DeepSeek pilot $+0.50774$ nats/token; centering post-RoPE keys and adding a second key byte (\cks) recovered most of that loss, leaving $+0.019492$ nats/token over BF16 on DeepSeek against $+0.137449$ for full INT8. In a pre-registered held-out GPU study on 96 disjoint documents (12,288 targets per model across Wiki, Code and GSM8K Math), zero-shot 1-byte \texttt{center8} ($k_2=0\%$, zero multipliers) beat matched \texttt{INT8-full} on both Llama-3.1-8B ($+0.017718$ vs $+0.064821$ nats/token, 3.66$\times$ smaller gap, $-0.39$\,pp top-1 accuracy, 99.30\% of BF16) and Qwen2.5-7B ($+0.052741$ vs $+0.113295$, 2.15$\times$), while initial \texttt{k\_proj}-only QAT returned Gate T1-2 \texttt{STOP} (0/12). In a follow-up on the identical frozen corpus, pure offline diagonal channel smoothing (0 grad steps, 0 HW ops) cut Qwen2.5-7B 2.58$\times$ to $+0.020471$, and adding Cosine Rank-16 LoRA QAT pushed Qwen2.5-7B \texttt{qat-center8} (1-byte $k_2=0\%$) to \textbf{$+0.003061$} nats/token ($[-0.006572, +0.012744]$, $+0.31\%$ PPL, \textbf{37.0$\times$} better than \texttt{INT8-full}), clearing the joint $m=12$ Holm bar at \textbf{$+0.017386$} ($p=0.00040$, Gate T1-2 \textbf{\texttt{PASS}}); Llama-3.1-8B pure Cosine Rank-16 LoRA reached \textbf{$+0.014970$} (4.33$\times$ better than \texttt{INT8-full}, Holm upper $+0.024245$).
+
+\textbf{Physical measurement \& routed B=2 FPGA.} A decoder with no DSP blocks ran on an AWS F2 VU47P. It decoded a two-decision DeepSeek fixture correctly in 3/3 fresh-reload runs, with exact tokens 692~151649. The median launch-to-done time was 244.411\,ms at an average of 10\,W on the Vccint rail (4.68$\times$ slower than an RTX~4090 baseline). The routed B=1 image closes every user timing constraint with zero CDC and zero clock findings in our R1 logic; every remaining finding is in the vendor's encrypted shell. A dual-context B=2 variant (\texttt{direct32\_log8\_v2\_b2}) achieves 1.9997$\times$ decisions/clock in system RTL (1.940$\times$ ATG) on identical weight beats and routed on VU47P at 545,066 total LUTs (41.81\%) with 0 R1 DSPs, clean R1 core ($+0.038$\,ns) and CDC (\texttt{r1\_scope.critical\_cdc}${}=0$). Both \texttt{SSI\_SpreadLogic\_high} ($-0.027$\,ns, cut to $-0.012$\,ns via post-route \texttt{phys\_opt\_design}) and \texttt{--place SSI\_ExtraTimingOpt} ($-0.027$\,ns, 0 logic levels, 3.584\,ns pure route delay into unused \texttt{CL\_ILA} trace BRAM) confirm that 73.26\% BRAM congestion (while 748/960 URAM288s sit unused) is the sole AWS shell bottleneck before B=2 AFI packaging.
+
+\textbf{Pre-layout, physical SRAM P\&R and analytic models.} Synthesized pre-layout gate-VCD activity feeds a scenario model of a $64\times4$ R2 ASIC tile. Pipelining its vector drain cuts modeled idle leakage from 2.411222 to 0.325366\,mJ/token ($-86.51\%$). At batch 4 on HBM2, \cks{} costs 18.0703\,mJ/token (45.46\% below BF16-input, 0.85\% above INT8), while 1-byte \texttt{center8} ($k_2=0\%$, validated at 8B) drops to 17.3382\,mJ/token ($-3.23\%$ below INT8, $-47.67\%$ below BF16). Physical OpenROAD P\&R of the R2 $64\times4$ tile with 16 synchronous \texttt{fakeram45\_512x64} macros (64\,KiB) on $1{,}240\times1{,}240$\,$\mu$m (1.5376\,mm$^2$) closes with 0 DRC, 0 antenna, $+3.7181$\,ns setup / $+0.0541$\,ns hold at 10\,ns (159.19\,MHz extracted $F_{\max}$, 1 residual internal max-cap violation down from 28 pre-ECO), and 19.078\,mJ/token under 45\,nm low-power foundry SRAM leakage ($+5.58\%$ vs analytic proxy, $-42.4\%$ vs BF16), while raw un-sleeped \texttt{fakeram45} leakage (59.377\,mJ/token) confirms low-leakage or sleep-gated foundry SRAM is mandatory. An analytic multi-chip model puts Llama~3 70B on eight chips at 27.45 tokens/s and 844.50\,mJ/token ($-45.29\%$ vs BF16, $-1.60\%$ vs an INT8/FP8 proxy, at lower throughput). Sharded Q10 arithmetic is bit-exact on 18,432 real-weight outputs at TP${}=2, 4, 8$.
+
+\textbf{Official Tiny Tapeout shuttle CI \& IHP 27a submission.} The $2\times4$ zero-multiplier (0~\texttt{\$mul}) tile passed official Tiny Tapeout GitHub Actions hardening, gate-level simulation (\texttt{gl\_test}) and foundry precheck on both IHP 27a (\texttt{tt\_um\_kartar\_r1\_log8}, \texttt{ihp-sg13cmos5l}, 50\,MHz, $+5.121$\,ns setup, $+0.142$\,ns hold, 0 slew/cap/lint, 3,169 cells, 77.83\% util, 0.460\,mW, 10/10 KLayout SG13CMOS5L DRC) and SKY130 (\texttt{tt\_um\_r1\_log8\_reuse}, 25\,MHz, $+6.973$\,ns setup, $+0.120$\,ns hold, 2,490 cells, 0.264\,mW, 19/19 precheck). Tile space is assigned and the revision is submitted on Tiny Tapeout IHP 27a; fabrication and RP2040 bring-up await shuttle delivery.
+
+\textbf{Negative results.} A graphics kill-test, a cutoff-PE kill-test, translinear analog, an inconclusive bug-finding study and six errata are reported alongside the results.
+\end{abstract}
+
+%% ---------------------------------------------------------------------------
+\section{Introduction}
+
+\paragraph{The energy and bandwidth wall.}
+In autoregressive decoding at small batch, every weight is read once per generated token. Reads from off-chip DRAM cost orders of magnitude more energy than an integer addition~\cite{horowitz2014}. Arithmetic still matters on chip, where a multiplier array occupies area, leaks and switches. There are two levers: send fewer bytes per weight, and make each product cheaper. One-byte formats take the first. Logarithmic formats take both, because multiplying two log-coded magnitudes reduces to adding their codes~\cite{mitchell1962,swartzlander1975}.
+
+Three practical difficulties follow:
+\begin{enumerate}
+\item \emph{Accumulation.} The sum of products must return to linear form, so a log format needs an exponentiation table or approximation after the add. This is the origin of LNS conversion cost~\cite{lns,johnson2018}.
+\item \emph{Dynamic range.} One byte holds about 16 octaves at 1/8-octave resolution. Activations with large shared components can waste that range.
+\item \emph{Verification.} A new number format must give the same bits in every implementation: Python mirror, C++ checker, RTL, FPGA image and ASIC netlist. Otherwise quality measured in one place does not transfer to another.
+\end{enumerate}
+
+\paragraph{What this paper reports.}
+We report one evidence chain across six layers:
+\begin{enumerate}
+\item Lean~4 proofs for the mathematics library and bilinear kernels (Section~\ref{sec:formal}).
+\item A matched three-model CPU evaluation and a pre-registered held-out 7B/8B GPU validation (Section~\ref{sec:llm}).
+\item A bit-exact RTL decoder, a routed and physically run AWS F2 B=1 image, and a routed dual-context B=2 image (Section~\ref{sec:fpga}).
+\item A pre-layout ASIC tile with a scenario system model and physical Nangate45 + synchronous SRAM macro P\&R (Section~\ref{sec:r2}).
+\item A multi-chip analytic model (Section~\ref{sec:fabric}).
+\item A $2\times4$ zero-multiplier tile hardened through official Tiny Tapeout shuttle CI on SKY130 and IHP 27a, with revision submitted on IHP 27a (Section~\ref{sec:sky}).
+\end{enumerate}
+Negative results are part of the record (Section~\ref{sec:neg}).
+
+\paragraph{Trust-boundary discipline.}
+Each result is tagged with exactly one grade (Table~\ref{tab:grades}), following the repository's \texttt{TRUST\_BOUNDARY.md}. We add three auxiliary grades, \grader, \grades{} and \gradeb. Without them those results would have to be filed under a stronger grade. No grade is inferred from a weaker one: an RTL simulation is not a board measurement, a pre-layout gate VCD is not a silicon measurement, and an analytic model is not a run.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Evidence grades used in this paper.}\label{tab:grades}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
+\toprule
+Grade & What is trusted & What is not claimed\\
+\midrule
+\gradep & AWS F2 \texttt{f2.6xlarge} board runs: status registers, tokens, beat counters, host times, Vccint rail power & Board energy per token; sustained decode\\
+\grader & Vivado 2025.2 post-route reports and the \texttt{direct32\_signoff.py} audit & Silicon behavior beyond static timing\\
+\gradel & Lean 4.19.0 kernel, pinned Mathlib, axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} & Anything outside the stated theorem; the Log8 PE is not Lean-proved\\
+\gradec & Teacher-forced NLL, $3\times8{,}192$ targets, paired document bootstrap & Independent holdout; multiplicity correction; generation quality\\
+\gradeh & Pre-registered GPU eval, 96 disjoint docs (12,288 targets/model), bit-exact CUDA 8/8, $m=12$ Holm & Generation quality; SmoothQuant/AWQ/FP8 parity\\
+\grades & Verilator, Icarus and cocotb, bit-exact against independent references & Timing, power, board behavior\\
+\gradev & Yosys/Nangate45 mapped netlists, OpenROAD zero-delay power & Placement, CTS, parasitics, glitches, SRAM macros\\
+\gradef & OpenROAD Nangate45 routed layout, SPEF, CTS, gate VCD, 16 \texttt{fakeram45} macros & Commercial foundry SRAM compiler; multi-corner; silicon\\
+\gradea & Stated equations and constants & Measured rates, contention, switches, thermals\\
+\gradeb & Integer arithmetic on real checkpoint weights & Equivalence to existing Q14 RTL\\
+\gradeo & Official Tiny Tapeout CI hardening, multi-corner STA, \texttt{gl\_test}, foundry precheck & Physical fabrication and board bring-up (pending delivery)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Mathematical foundation and formal verification}\label{sec:formal}
+
+\subsection{The EML operator}
+The project began with the single binary operator~\cite{odrzywolek2026}
+\begin{equation}
+\mathrm{eml}(a,b) = \exp(a) - \operatorname{Log}(b),
+\end{equation}
+which, together with the constant 1, generates the elementary functions. For hardware, the useful consequence is narrow. In log space, a product becomes a sum, and $\exp$ and $\operatorname{Log}$ become table lookups at the boundaries of a linear accumulation.
+
+\subsection{The Log8 Q14 processing element}
+The PE (\path{hardware/r1_local/pe.sv}) uses a signed logarithmic byte. Bit 7 is the sign and bits 6:0 are a magnitude code $m$. Code $m=0$ means zero. Otherwise
+\begin{equation}
+v(s,m) = (-1)^{s}\,2^{(1-m)/8},\qquad m\in\{1,\dots,127\}.
+\end{equation}
+For nonzero codes $(s_x,m_x)$ and $(s_w,m_w)$, set $k=m_x+m_w-2$. Then $|v_xv_w| = 2^{-k/8} = 2^{-(k\bmod 8)/8}\,2^{-\lfloor k/8\rfloor}$, and the PE emits the Q14 term
+\begin{equation}\label{eq:pe}
+t = (-1)^{s_x\oplus s_w}\big(C[k\bmod 8]\gg\lfloor k/8\rfloor\big),\qquad
+C=[16384, 15024, 13777, 12634, 11585, 10624, 9742, 8933],
+\end{equation}
+where $C[j]=\operatorname{round}(2^{14}\cdot2^{-j/8})$. The PE consists of one 8-bit adder, an eight-entry table, a shifter, a conditional negation and a signed 32-bit accumulator. It has \textbf{no multiplier}. Each term is at most $2^{14}=16{,}384$ in magnitude, so a depth-8,960 dot is bounded by 146,800,640.
+
+Activation and weight rows are encoded relative to their absolute-maximum peaks, and the peaks are applied once per output. Addition modulo $2^{32}$ is associative, so splitting a dot across lanes, cores, tiles or chips preserves every bit, provided each final sum is scaled and rounded exactly once. Sections~\ref{sec:fpga}--\ref{sec:fabric} depend on this property.
+
+\subsection{What Lean~4 proves (\gradel)}
+\paragraph{Library audit.}
+All 167 modules imported by \path{lean/EML.lean} compile. The compiled audit \path{lean/scripts/AxiomAudit.lean}, also run in CI, counts \textbf{5,262 user-facing declarations} (4,793 theorems, 469 definitions) with \textbf{0 violations}. No declaration depends on \texttt{sorryAx}, on \texttt{native\_decide} (\texttt{Lean.ofReduceBool}), or on any axiom outside the standard three. About 72\% of the user-facing declarations are machine-generated rewrite identities. We report that share rather than presenting the total as hand-written mathematics.
+
+\paragraph{Bilinear kernels.}
+\path{lean/EML/BilinearKernels.lean} proves all \textbf{13/13} depth-1 bilinear schemes (commit \texttt{3954548}) over any commutative ring by clearing denominators and closing with \texttt{ring}. Together they use 197 products where the schoolbook methods use 335 ($-41.19\%$). Examples include Clifford Cl(3,0) with 21 multiplies, the quaternion product with 8, Sym$_4$ matrix products with 44 and the $3\times3\times3$ matrix product with 23. Most schemes are classical~\cite{strassen1969,winograd1980,laderman1976}. The contribution is proof and code generation, not new algorithms.
+
+\subsection{Formal boundaries}
+The Lean results do \textbf{not} cover the Log8 PE, the transformer datapaths, the FPGA image or the ASIC tile. Those are checked by RTL simulation against independent references. A Lean model of the PE and its associativity argument is open work.
+
+%% ---------------------------------------------------------------------------
+\section{Multi-family LLM evaluation and attention co-design}\label{sec:llm}
+Sections~\ref{sec:llm}.1--\ref{sec:llm}.6 are \gradec; Section~\ref{sec:heldout} is \gradeh.
+
+\subsection{Protocol}
+Each checkpoint scores 48 WikiText test articles and 16 Python files. Every opening resets context and scores 128 next tokens, giving 8,192 targets per model and 24,576 in total. Parameters are rounded once to BF16 and computed in FP32. Both Q14 modes encode activations and weight rows with absolute-maximum scales. They compute signed integer dots with an AVX2 kernel that matches \texttt{pe.sv}.
+
+Intervals come from 10,000 paired bootstrap draws of whole documents within each domain (NumPy seed 20261219). They are pointwise 95\% percentile intervals with no multiplicity correction. The models are DeepSeek-R1-Distill-Qwen-1.5B (197 projections)~\cite{deepseekr1,qwen2}, SmolLM2-360M (225)~\cite{smollm2} and Pythia-410m (97)~\cite{pythia}.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Projection arithmetic only. NLL in nats/token over 8,192 targets per model.}\label{tab:q14}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & BF16 & INT8-Q14 & Log8-Q14 & Log8 $-$ INT8 [95\% CI] & Log8 $-$ BF16 [95\% CI]\\
+\midrule
+DeepSeek-1.5B & 4.568220 & 4.622694 & 4.568994 & $-$0.05370 [$-$0.06920, $-$0.03745] & +0.00077 [$-$0.00684, +0.00844]\\
+SmolLM2-360M & 2.933903 & 3.035197 & 2.986444 & $-$0.04875 [$-$0.05890, $-$0.03883] & +0.05254 [+0.04549, +0.05974]\\
+Pythia-410m & 3.287741 & 3.322895 & 3.299153 & $-$0.02374 [$-$0.03157, $-$0.01627] & +0.01141 [+0.00648, +0.01628]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Projection-only fidelity}
+Log8-Q14 beat INT8-Q14 on pooled loss for all three checkpoints (Table~\ref{tab:q14}). DeepSeek's near-match to BF16 did not repeat: SmolLM2 and Pythia show a measurable Log8 penalty. Pythia's advantage over INT8 came from WikiText. On Python the difference is +0.00168 [$-$0.01335, +0.01635], an interval that spans zero. INT8 scored more than twice as many targets per second on the CPU in all three runs.
+
+\subsection{The attention cliff and its diagnosis}
+Projection fidelity did not predict full-block quality. In the four-opening DeepSeek pilot (512 targets), moving attention into one-byte Log8 cost \textbf{+0.50774} [+0.32734, +0.68815] nats/token relative to the previous ladder rung. Pythia lost +0.87290 [+0.81219, +0.93361] at the same step.
+
+The ablation located the loss in the encoding of post-RoPE keys in $QK^\top$:
+\begin{itemize}
+\item One extra Log8 byte for $Q$ alone left +0.43467.
+\item One extra byte for $K$ alone gave $-$0.00728 [$-$0.02171, +0.00716].
+\item Centering the keys with a single byte gave +0.02135.
+\end{itemize}
+
+\paragraph{Interpretation, not separately measured.}
+Log coding has bounded \emph{relative} error per component, about $\pm4.4\%$ at half a 1/8-octave step. If post-RoPE keys share a large component across positions, that component carries a large absolute error into every score. Yet in exact arithmetic it cannot change the attention weights. For a fixed query $q$ and reference key $k_0$,
+\begin{equation}\label{eq:shift}
+\operatorname{softmax}_t\big(q\cdot k_t\big)=\operatorname{softmax}_t\big(q\cdot(k_t-k_0)\big),
+\end{equation}
+because $q\cdot k_0$ shifts every score by the same constant. Subtracting a reference key therefore costs nothing in exact arithmetic. It removes the shared component before quantization.
+
+\subsection{center8, k2 and \cks}
+Two corrections follow from the diagnosis:
+\begin{itemize}
+\item \textbf{center8.} Retain the first post-RoPE Q20 key $k_0$ per sequence and KV head, and encode $k_t-k_0$ in one byte.
+\item \textbf{k2.} Encode the primary byte $\hat k=D(E(k))$. Then encode the residual with its own peak and sum two separately drained dots: $q\cdot k\approx q\cdot\hat k+q\cdot D(E(k-\hat k))$.
+\end{itemize}
+\textbf{\cks} applies both. PV and all projections stay single-pass.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Full Log8 blocks at Q20 residuals. $\Delta$NLL versus BF16 in nats/token over 8,192 targets, with 95\% CI.}\label{tab:block}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Log8-Q14 (proj.) & center8 & k2 & \cks & INT8-full\\
+\midrule
+DeepSeek & +0.000773 & +0.033999 & +0.021277 & \textbf{+0.019492} [+0.009066, +0.029474] & +0.137449 [+0.115313, +0.160092]\\
+SmolLM2 & +0.052541 & +0.078783 & +0.076980 & \textbf{+0.076487} [+0.067482, +0.085581] & +0.136272 [+0.123608, +0.148421]\\
+Pythia & +0.011414 & +0.057571 & +0.090078 & \textbf{+0.030920} [+0.022467, +0.039305] & +0.159764 [+0.145644, +0.173254]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\Cks{} had the lowest Q20 NLL of the three fixes on every checkpoint (Table~\ref{tab:block}). Its excess loss over BF16 is smaller than full INT8's by a factor of \textbf{7.05$\times$} on DeepSeek, \textbf{1.78$\times$} on SmolLM2 and \textbf{5.17$\times$} on Pythia. With 8-bit residuals, the DeepSeek factor is \textbf{12.2$\times$} (+0.011251 [+0.001069, +0.021009]).
+
+\paragraph{Correction to an internal summary.}
+The repository handoff describes this range as ``2$\times$--12$\times$''. The SmolLM2 ratio is 1.78$\times$, so the measured range is \textbf{1.78$\times$--12.2$\times$}. The 12.2$\times$ point was selected on the same corpus it is evaluated on.
+
+For SmolLM2 the combined fix is \emph{worse} than projections alone (+0.076487 versus +0.052541). On all three checkpoints, the paired loss increase was larger on Python than on WikiText.
+
+\subsection{Residual precision: the 25-bit signed Q10 register}
+Residual writes store, for a Q20 integer $x$ and $b$ fractional bits, the code
+\begin{equation}
+c=\left\lfloor\frac{x+2^{19-b}}{2^{20-b}}\right\rfloor\quad(b<20),\qquad
+\text{width}_{\min}=1+\operatorname{bitlen}\big(\max(-\ell-1,\,h,\,0)\big),
+\end{equation}
+where $[\ell,h]$ is the observed code range.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{\Cks{} residual sweep: $\Delta$ versus Q20 (nats/token) and the measured minimum signed width.}\label{tab:sweep}
+\begin{tabular}{rrrrrrr}
+\toprule
+Fraction bits & DeepSeek $\Delta$ & bits & SmolLM2 $\Delta$ & bits & Pythia $\Delta$ & bits\\
+\midrule
+8 & $-$0.008241 & 21 & $-$0.002931 & 23 & +0.004065 & 19\\
+10 & $-$0.003504 & 23 & $-$0.007272 & 25 & $-$0.000952 & 21\\
+12 & +0.001005 & 25 & $-$0.002383 & 27 & $-$0.000113 & 23\\
+16 & +0.000997 & 29 & $-$0.004812 & 31 & $-$0.000218 & 27\\
+20 & 0 & 33 & 0 & 35 & 0 & 31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A common \textbf{25-bit signed register with 10 fractional bits} can replay all three Q10 traces (Table~\ref{tab:sweep}). The shared minimum widths at Q8/10/12/14/16/20 are 23/25/27/29/31/35 bits. Q8 is the narrowest DeepSeek point pass and needs 21 signed bits. The data show no monotone threshold. These extrema come from wide intermediates without simulated saturation.
+
+\subsection{The +0.02 nats/token boundary}
+Our pre-stated budget was +0.02 nats/token over BF16. \textbf{Only DeepSeek came in under it, and only by point estimate.} No tested configuration had a 95\% upper endpoint below +0.02. The best upper endpoint was DeepSeek \cks@8 at +0.021009.
+
+DeepSeek k2 moved from $-$0.00728 on the four pilot openings to +0.021277 on 64 documents, a warning against selecting configurations on small samples. Equal quality to BF16 is \textbf{not established}.
+
+\subsection{Pre-registered held-out 7B/8B validation (\gradeh)}\label{sec:heldout}
+To test whether full-block Log8 generalizes to 7B--8B checkpoints on fresh documents, we ran a pre-registered GPU study on NVIDIA H100 80GB HBM3 (Protocol v1.1 \texttt{f8622d0}, frozen manifest \texttt{9ace2507...}). Each model scored 96 disjoint held-out documents (12,288 targets: 48 Wiki, 24 Code, 24 GSM8K Math) separated by within-split and cross-split 13-gram deduplication from a 128-document calibration split. Prior to evaluating any real checkpoint, the CUDA kernels passed an 8/8 bit-exact self-test against the C++ Q14/Q18 reference.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Pre-registered held-out 7B/8B results (96 disjoint docs / 12,288 targets per model).}\label{tab:heldout}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Mode & NLL & PPL (vs BF16) & Top-1 & $\Delta$Acc & \% BF16 & $\Delta$NLL & Holm ($m=12$)\\
+\midrule
+Llama-3.1-8B & \texttt{BF16} & 2.170554 & 8.7631 (+0.00\%) & 55.79\% & 0.00\,pp & 100.00\% & 0 & --\\
+Llama-3.1-8B & \texttt{INT8-full} & 2.235374 & 9.3500 (+6.70\%) & 54.61\% & $-$1.17\,pp & 97.90\% & +0.064821 & --\\
+Llama-3.1-8B & \texttt{center8} & 2.188272 & 8.9198 (+1.79\%) & 55.40\% & $-$0.39\,pp & 99.30\% & \textbf{+0.017718} & --\\
+Llama-3.1-8B & \texttt{center8-k2@10} & 2.187625 & 8.9140 (+1.72\%) & 55.51\% & $-$0.28\,pp & 99.50\% & \textbf{+0.017071} & +0.025094\\
+Llama-3.1-8B & \texttt{qat-center8} & 2.190058 & 8.9357 (+1.97\%) & 54.82\% & $-$0.97\,pp & 98.26\% & +0.019504 & +0.036519\\
+Qwen2.5-7B & \texttt{BF16} & 2.128295 & 8.4005 (+0.00\%) & 57.15\% & 0.00\,pp & 100.00\% & 0 & --\\
+Qwen2.5-7B & \texttt{INT8-full} & 2.241590 & 9.4083 (+12.00\%) & 56.08\% & $-$1.07\,pp & 98.12\% & +0.113295 & --\\
+Qwen2.5-7B & \texttt{center8} & 2.181036 & 8.8555 (+5.42\%) & 56.70\% & $-$0.46\,pp & 99.20\% & +0.052741 & --\\
+Qwen2.5-7B & \texttt{center8-k2@10} & 2.185223 & 8.8926 (+5.86\%) & 56.88\% & $-$0.27\,pp & 99.53\% & +0.056928 & +0.065538\\
+Qwen2.5-7B & \texttt{qat-center8} (\texttt{k\_proj}, R1) & 2.156658 & 8.6422 (+2.88\%) & 56.51\% & $-$0.64\,pp & 98.88\% & +0.028363 & +0.043359\\
+Qwen2.5-7B & \texttt{smooth-only} ($\alpha=0.5$, R2) & 2.148766 & 8.5743 (+2.07\%) & 56.49\% & -- & -- & +0.020471 & --\\
+Qwen2.5-7B & \textbf{\texttt{Smooth+LoRA}} (R2) & \textbf{2.131356} & \textbf{8.4263 (+0.31\%)} & 56.59\% & -- & -- & \textbf{+0.003061} & \textbf{+0.017386 (PASS)}\\
+Llama-3.1-8B & \texttt{smooth-only} ($\alpha=0.5$, R2) & 2.192374 & 8.9565 (+2.21\%) & 55.44\% & -- & -- & +0.021820 & --\\
+Llama-3.1-8B & \textbf{\texttt{Cosine LoRA}} (R2) & \textbf{2.185523} & \textbf{8.8953 (+1.51\%)} & 55.20\% & -- & -- & \textbf{+0.014970} & +0.024245\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three findings follow from Table~\ref{tab:heldout}:
+\begin{enumerate}
+\item \textbf{Zero-shot 1-byte Log8 beats matched \texttt{INT8-full} at 7B/8B.} On Llama-3.1-8B~\cite{llama3}, zero-shot \texttt{center8} ($k_2=0\%$) lands at \textbf{+0.017718} [+0.012806, +0.022764] nats/token (\textbf{3.66$\times$} smaller NLL gap than \texttt{INT8-full}, $-$0.39\,pp top-1, 99.30\% of BF16, and +0.001773 on GSM8K Math). Zero-shot \texttt{center8-k2@10} reaches \textbf{+0.017071} [+0.011659, +0.022416] ($-$0.28\,pp, 99.50\% of BF16). On Qwen2.5-7B~\cite{qwen2}, zero-shot \texttt{center8} is \textbf{2.15$\times$} better than \texttt{INT8-full} (+0.052741 vs +0.113295), and initial \texttt{k\_proj}-only QAT reached +0.028363 (3.99$\times$ better than \texttt{INT8-full}), with Run~1 Gate T1-2 returning \texttt{STOP} (0/12).
+\item \textbf{Offline channel smoothing + Cosine Rank-16 LoRA clears Gate T1-2 (\texttt{PASS}, Run~2).} On the identical frozen corpus (\texttt{9ace2507...}), exact diagonal channel smoothing (\texttt{smooth-only}, 0 grad steps, 0 HW ops) cut Qwen2.5-7B 2.58$\times$ to \textbf{+0.020471} (5.53$\times$ better than \texttt{INT8-full}, Math +0.003528). Adding domain-shuffled Cosine Rank-16 LoRA QAT across all 7 projections pushed \textbf{Qwen2.5-7B \texttt{qat-center8}} (1-byte \texttt{center8}, $k_2=0\%$) to \textbf{+0.003061} [$-$0.006572, +0.012744] (+0.31\% PPL, \textbf{37.0$\times$} better than \texttt{INT8-full}), clearing the joint $m=12$ Holm step-down test at \textbf{+0.017386} ($p=0.00040$, Holm $p=0.00480$ $\to$ \textbf{\texttt{PASS}}, literal reading \texttt{PASS}). On Llama-3.1-8B (fewer activation outliers; \texttt{smooth-only} was +0.021820), pure Cosine Rank-16 LoRA (\texttt{--smooth-alpha 0.0}) reached \textbf{+0.014970} [+0.008732, +0.021297] (\textbf{4.33$\times$} better than \texttt{INT8-full}, Wiki +0.022805, Code +0.018072, Math $-$0.003804; joint Holm upper +0.024245). \emph{Scope disclosure:} Run~2 is an exploratory follow-up on the same frozen split after Run~1 returned \texttt{STOP}; on Qwen2.5-7B, calibration-split LoRA drove Math to $-$0.047244 while Wiki reached parity (+0.012230) and Code stayed +0.035030; and \texttt{INT8-full} is our matched full-integer-block symmetric baseline rather than SmoothQuant, AWQ or FP8.
+\item \textbf{Eliminating $k_2$ flips the R2 $B=4$ energy crossover.} Because 1-byte \texttt{center8} ($k_2=0\%$) matches \texttt{center8-k2@10} on Llama-3.1-8B within 0.000647 nats and clears Gate T1-2 on Qwen2.5-7B via \texttt{qat-center8}, modeled R2 $B=4$ HBM2 energy drops from 18.0703 to \textbf{17.3382\,mJ/token} (\textbf{$-$3.23\% vs INT8}, \textbf{$-$47.67\% vs BF16}; Table~\ref{tab:v2}).
+\end{enumerate}
+
+\subsection{Head-to-head vs SmoothQuant-INT8, FP8-E4M3, fresh split and GSM8K (\gradeh)}
+To test generalization beyond the frozen 96-document split and compare against standard 8-bit baselines, we evaluated \texttt{BF16}, \texttt{INT8-full}, \texttt{SmoothQuant-INT8} (identical $\alpha=0.5$ offline diagonal smoothing, 0 grad steps), per-vector IEEE \texttt{FP8-E4M3}, zero-shot \texttt{Log8-center8}, \texttt{SmoothLog8} ($\alpha=0.5$, 0 grad steps) and \texttt{Log8-LoRA} (1-byte \texttt{center8}, $k_2=0\%$, 0 multipliers) on both \texttt{heldout\_96} and a brand-new strictly disjoint \textbf{48-document fresh split} (\texttt{fresh\_untouched\_48}, 6,144 targets: 24 WikiText-2 validation + 24 GSM8K test, 0\% 13-gram overlap with all calibration and held-out documents, SHA-256 \texttt{506b7e1e7f03...}), plus \textbf{50 untouched 4-shot greedy GSM8K test problems} (\path{LOG8_7B_BASELINES_AND_FRESH_EVAL.md}):
+\begin{itemize}
+\item \textbf{Brand-new \texttt{fresh\_untouched\_48} (Llama-3.1-8B).} \textbf{\texttt{Log8-LoRA} (0 multipliers)} reached \textbf{+0.004738} [$-$0.002306, +0.012181] nats/token (PPL 6.8092 vs un-tuned BF16 6.7770, +0.48\%)---\textbf{2.84$\times$} smaller NLL gap than \texttt{FP8-E4M3} (+0.013449 [+0.006510, +0.020822]), \textbf{10.47$\times$} smaller than \texttt{INT8-full} (+0.049604) and \textbf{13.16$\times$} smaller than \texttt{SmoothQuant-INT8} (+0.062361). \emph{Control caveat:} \texttt{Log8-LoRA} is compared against un-tuned \texttt{BF16}; until a matched \texttt{BF16+LoRA} control runs on fresh documents, part of the gain may come from the extra calibration-split training. Even zero-shot \texttt{Log8-center8} beat \texttt{FP8-E4M3} on \texttt{heldout\_96} (+0.017718 vs +0.018759) and tied it on \texttt{fresh\_untouched\_48} (+0.013762 vs +0.013449) with 0 multipliers.
+\item \textbf{Brand-new \texttt{fresh\_untouched\_48} (Qwen2.5-7B).} \textbf{\texttt{Log8-LoRA} (0 multipliers)} reached \textbf{+0.003265} [$-$0.010792, +0.016288] (PPL 6.3916 vs un-tuned BF16 6.3707, +0.33\%, matching \texttt{heldout\_96}'s +0.003061; same \texttt{BF16+LoRA} control caveat applies)---\textbf{25.1$\times$} smaller gap than \texttt{SmoothQuant-INT8} (+0.081871) and \textbf{33.7$\times$} smaller than \texttt{INT8-full} (+0.109977). Zero-grad \texttt{SmoothLog8} (+0.020225) beat \texttt{SmoothQuant-INT8} by \textbf{4.05$\times$} on \texttt{fresh\_untouched\_48} and \textbf{4.11$\times$} on \texttt{heldout\_96} (+0.020471 vs +0.084247).
+\item \textbf{4-shot GSM8K generation (50 problems).} On Llama-3.1-8B (working head-to-head), \texttt{SmoothLog8} (0 grad steps, 0 multipliers) scored \textbf{34/50 (68.0\%)}, tying \texttt{SmoothQuant-INT8} (34/50), matching \texttt{BF16} (33/50, 66.0\%) and beating \texttt{FP8-E4M3} (27/50, 54.0\%) by +14.0\,pp; zero-shot \texttt{Log8-center8} scored \textbf{31/50 (62.0\%)} and \texttt{Log8-LoRA} scored \textbf{30/50 (60.0\%)}. On Qwen2.5-7B, Log8 solved \textbf{42/50--44/50 (84.0\%--88.0\%)} (\texttt{Log8-center8} 42/50, \texttt{SmoothLog8} 44/50, \texttt{Log8-LoRA} 43/50), while preservation relative to base Qwen2.5-7B is \textbf{untested} because the \texttt{BF16} reference on this harness was broken (7/50). \emph{Mandatory disclosure:} on Qwen2.5-7B, uncentered \texttt{bfloat16} eager generation broke \texttt{BF16} (7/50), \texttt{SmoothQuant-INT8} (9/50) and naive uncentered \texttt{FP8-E4M3} (PPL 53.4, 0/50) on extreme attention-sink outliers; all head-to-head \texttt{Log8 vs FP8-E4M3} and GSM8K claims are anchored strictly to Llama-3.1-8B.
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{Physical AWS F2 FPGA silicon}\label{sec:fpga}
+
+\subsection{Direct32 Log8 v2 architecture (\grades)}
+Thirty-two independent AXI readers feed 16 HBM banks. Three changes distinguish v2 from v1.
+
+\paragraph{F1, two columns per clock.} One FIFO pop reads a 68-bit activation pair and both 256-bit weight halves, so each bank consumes \textbf{64 Log8 weights per clock}. A pair core runs two copies of the original 32-lane core through the unchanged \texttt{pe.sv}. The two partial dots are added before the single scale and round. The 16 banks issue up to 1,024 products per clock.
+
+\paragraph{F2, streamed vectors.} The vector unit caches 1,536 signed Q18 logs.
+\begin{itemize}
+\item \emph{RMSNorm} scans once for the peak and replays the cached logs through EXP.
+\item \emph{RoPE} streams cosine and sine coefficients against the cached partner at index XOR 64.
+\item \emph{SwiGLU$\to$DOWN fusion} sends each rounded SwiGLU result through the LOG pipeline during single-row decode.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Simulated system clocks, two-decision fixture.}\label{tab:clocks}
+\begin{tabular}{lrrr}
+\toprule
+Bucket & v1 & v2 & Saved\\
+\midrule
+Bank states & 8,403,296 & 5,328,592 & 3,074,704\\
+Activation preload & 1,024,474 & 522,210 & 502,264\\
+RMSNorm incl.\ final & 10,694,007 & 539,828 & 10,154,179\\
+RoPE & 4,528,851 & 315,224 & 4,213,627\\
+SwiGLU & 2,509,696 & 2,509,920 & $-$224\\
+Other & 3,565,396 & 3,565,405 & $-$9\\
+\midrule
+\textbf{Total} & \textbf{30,725,720} & \textbf{12,781,179} & \textbf{17,944,541} (2.404$\times$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ATG clocks fell from 32,296,041 to 14,639,573 (2.206$\times$), as Table~\ref{tab:clocks} shows for system clocks. Physical weight beats stayed at 96,672,352, against 169,027,168 for the 14-bit Direct32 control. Both benches selected tokens \textbf{692 then 151649}. The system trace matched an independent integer reference on all 56 layer hashes and both full 151,936-logit hashes.
+
+\textbf{Combo 1 timing closure and clean-CDC reset guards.} The physical image reported below (commit \texttt{6c10387}) adds two registers to this datapath: a \texttt{PIPE=1} activation-encode stage in \path{hardware/r1_f2/log8/core.sv} and an \texttt{R1\_SCRATCH\_L2} final 64-bit output register after the 309-bank scratch mux. It also routes shell resets through shared-capture reset guards (\path{hardware/r1_f2/reset_candidate/}). A local replay matched the archived trace byte for byte at 13,465,465 system clocks (+684,286, +5.35\%) and 15,322,210 ATG clocks (+682,637, +4.66\%).
+
+\subsection{Routed implementation (\grader)}
+The Vivado 2025.2 checkpoint \path{cl_mem_perf.2026_12_22-103717.post_route.dcp} (recipes A1/B2/C0/H0) gives:
+\begin{itemize}
+\item \textbf{Routing:} 643,598/643,598 nets routed with 0 errors.
+\item \textbf{Setup:} WNS \textbf{+0.042\,ns}, TNS 0.000\,ns, 0 of 864,607 endpoints failing.
+\item \textbf{Hold:} WHS \textbf{+0.010\,ns}, THS 0.000\,ns, 0 of 863,125 endpoints failing.
+\item \textbf{Pulse width:} WPWS 0.000\,ns, 0 of 363,158 endpoints failing.
+\item \textbf{Per-domain worst setup:} \texttt{core\_setup} (100\,MHz) \textbf{+0.848\,ns}, with the worst path touching R1 at \textbf{+1.264\,ns}; \texttt{main\_setup} (250\,MHz) +0.042\,ns; \texttt{hbm\_setup} (450\,MHz) +0.091\,ns.
+\item \textbf{Resources:} the R1 shell (\path{CL_DRAM_HBM_DMA_AXI_MSTR}) uses \textbf{236,992 LUTs (18.18\% of VU47P)}, 129,409 FFs, 638 RAMB36, 170 URAM288 and \textbf{0 DSPs}. \texttt{CL\_HBM} uses 13,859 LUTs, 31,210 FFs, 4 RAMB36 and 0 DSPs. That leaves 81.82\% of the device's LUTs unused.
+\end{itemize}
+These figures are also confirmed in the AWS AFI \texttt{timing\_summary.rpt}. The archived predecessor, Baseline~1 (\path{cl_mem_perf.2026_12_21-111440.post_route.dcp}, 21~December), routed with WNS +0.017\,ns and WHS +0.004\,ns over 641,169 nets and used 240,156 LUTs; Combo~1 uses 3,164 fewer.
+
+\subsection{Board runs (\gradep)}
+The image is private AFI \texttt{agfi-0d3124de1dfde29ed}, run on 22~December 2026 on \texttt{f2.6xlarge} with prompt 151646.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Three fresh-reload board runs.}\label{tab:board}
+\begin{tabular}{rrrrr}
+\toprule
+Run & HW cycles (100\,MHz) & \texttt{upload\_ms} & \texttt{verify\_ms} & \texttt{launch\_to\_done\_ms}\\
+\midrule
+1 & 24,417,501 & 4,215.40 & 4,318.40 & \textbf{244.314}\\
+2 & 24,419,262 & 3,765.28 & 4,409.88 & \textbf{244.502}\\
+3 & 24,419,891 & 3,718.64 & 4,442.69 & \textbf{244.411}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every run in Table~\ref{tab:board} returned status \texttt{0x2f}, tokens 692~151649, exactly 96,672,352 weight beats and zero protocol or timeout errors. Ports 0--15 delivered 3,107,636 beats each, ports 16--23 delivered 2,935,156 and ports 24--31 delivered 2,933,616.
+
+The median launch-to-done time of \textbf{244.411\,ms} is about 122.2\,ms per decision, or about 8.18 decisions/s:
+\begin{itemize}
+\item \textbf{46.52$\times$ faster} than our earlier 50\,MHz F2 diagnostic (11,371\,ms), which failed acceptance on a denied command;
+\item \textbf{4.68$\times$ slower} than the RTX~4090 baseline (52.277\,ms) on the same fixture;
+\item \textbf{+2.70\%} against Baseline~1 (237.985\,ms median, 21~December), inside the pre-registered 244--246\,ms expectation for the two added pipeline registers.
+\end{itemize}
+
+Vccint averaged \textbf{10\,W} (10\,W last, 12\,W maximum), read with \texttt{fpga-describe-local-image -S 0 -H -M}. Hardware took 24.42M cycles against 15.32M ideal-memory Combo~1 ATG cycles, a real-memory wait factor of 1.594$\times$.
+
+\textbf{We do not report joules per token.} The 10\,W is one FPGA rail during a two-decision fixture.
+
+\subsection{Signoff disclosure}
+The strict \texttt{direct32\_signoff.py} audit cleared all four R1 design blockers:
+\begin{itemize}
+\item \texttt{overridden\_dpo}${}=0$;
+\item 10,785/10,785 FIFO payload endpoints positive, worst +0.504\,ns;
+\item \texttt{REQP-1773}${}=0$ (618 wide blocks);
+\item 16 Log8 v2 pairs, one vector unit and 0 R1 DSPs.
+\end{itemize}
+
+\textbf{\texttt{r1\_scope} is clean:} \texttt{critical\_cdc}${}=0$, and all three \texttt{clock} counters are zero: 0 \texttt{no\_clock} pins, 0 constant clocks and 0 unconstrained internal endpoints.
+
+\textbf{The script still returned \texttt{verdict = "FAIL"}}, solely on \texttt{aws\_shell\_scope}: \texttt{critical\_cdc}${}=26$, \texttt{no\_clock}${}=35$, \texttt{constant\_clock}${}=0$ and \texttt{unconstrained\_internal\_endpoints}${}=883$, overlapping 883 constant-clock exclusions. Of these, \texttt{fully\_hidden\_in\_shell} counts 4 critical CDC findings, 35 \texttt{no\_clock} pins and 779 unconstrained internal endpoints.
+
+\textbf{From Baseline~1 to Combo~1.} Baseline~1 reported \texttt{critical\_cdc}${}=34$: 26 shell findings plus 8 R1 \texttt{CDC-11} fanout warnings, where single-bit shell resets or steady-state \texttt{hbm\_ready} fed two XPM synchronizers. The shared-capture reset guards cleared all eight, and the two pipeline registers raised 100\,MHz core setup slack from +0.017\,ns to \textbf{+0.848\,ns}.
+
+We publish the counter as reported.
+
+The signoff history is part of the result:
+\begin{itemize}
+\item The December~18 drain build missed 100\,MHz core setup by 1.864\,ns.
+\item A uniform FIFO stress test found 340 negative paths on a diagnostic copy.
+\item A routed review found 362 ignored data delays over budget.
+\item Baseline~1 (21~December) closed with WNS +0.017\,ns and WHS +0.004\,ns and passed 3/3 board runs at a 237.985\,ms median and 11\,W Vccint, with 8 R1 \texttt{CDC-11} warnings.
+\item A clean-CDC route without the Combo~1 registers (22~December) reached \texttt{r1\_scope.critical\_cdc}${}=0$ but missed 100\,MHz setup (WNS $-$0.133\,ns, 305 failing endpoints) and was stopped before packaging.
+\end{itemize}
+Board release stayed on hold until these were resolved.
+
+\subsection{Weight sharing across contexts (\grades{}, \grader{} \& Physical B=2 \gradep)}
+A single-bank bench feeds two or four independent contexts from one DMA pair, FIFO and header decoder. At depth 1,536 (977 clocks) and depth 8,960 (5,079 clocks), B=1, B=2 and B=4 consume identical clocks and weight beats while dots rise from 32 to 64 and 128.
+
+We wired the full dual-context system \texttt{direct32\_log8\_v2\_b2} (OCL \texttt{0x4c384433}, two lockstep executors with isolated KV apertures):
+\begin{itemize}
+\item \textbf{Sustained RTL simulation.} Two contexts decoded 2 tokens each in 13,467,348 clocks (vs 13,465,465 for B=1) on the same 96,672,352 weight beats, and 8 consecutive autoregressive steps each (16 decisions) in 54,722,873 clocks (vs 54,715,279 for B=1) on the same 386,689,408 beats---\textbf{1.9997$\times$} decisions per clock at 1$\times$ weight traffic, matching B=1 bit for bit across all 28 layers and every 151,936-logit vector. Behind the shared-DDR F2 ATG model, B=2 achieved \textbf{1.940$\times$} decisions per clock (15,792,775 clocks for 4 decisions vs 15,322,210 for 2).
+\item \textbf{VU47P routed builds and URAM288 timing closure (\grader).} Initial Vivado 2025.2 routes of \texttt{direct32\_log8\_v2\_b2} using duplicated 618-BRAM scratchpads (1,477/2,016 = 73.26\% RAMB36, 545,066 LUTs, 212 URAM, 0 R1 DSPs) passed every R1 gate (\texttt{core\_setup} +0.038\,ns, payload +0.327\,ns, WHS +0.006\,ns, \texttt{r1\_scope.critical\_cdc}${}=0$) but hit a $-$0.027\,ns shell \texttt{clk\_main\_a0} ceiling ($-$0.012\,ns after post-route \texttt{phys\_opt\_design}; \texttt{SSI\_ExtraTimingOpt} confirmed 3.584\,ns pure route delay into \texttt{CL\_ILA} trace BRAM). \textbf{Migrating B=2 scratchpad storage to \texttt{R1\_ULTRA\_SCRATCH} (78+78=156 URAM288s, commit \texttt{a131c9c}, 24 December 2026)} cut VU47P RAMB36 utilization \textbf{6.13$\times$} from 1,477 (73.26\%) down to \textbf{241 (11.95\%)}, reduced LUTs to \textbf{535,278 (41.06\%)} (383,656 FFs, 368 URAM = 38.33\%, \textbf{0 R1 DSPs}), routed all \textbf{887,157/887,157} nets with 0 errors, and \textbf{closed global timing cleanly}: \textbf{WNS = +0.038\,ns, TNS = 0.000\,ns} (0 of 971,123 failing), \textbf{WHS = +0.006\,ns, THS = 0.000\,ns} (0 of 969,641 failing), \textbf{WPWS = 0.000\,ns} (0 of 438,412 failing), \texttt{core\_setup} +0.038\,ns, payload +0.362\,ns (10,785/10,785 positive), \texttt{REQP-1773}${}=0$, \texttt{r1\_scope.critical\_cdc}${}=0$ and \texttt{r1\_scope.clock}${}=0/0/0$.
+\item \textbf{Physical \texttt{f2.6xlarge} B=2 board run (\gradep, \texttt{agfi-047528b7765ee181a}, 24 December 2026).} Across \textbf{3/3 fresh AFI clear-and-reload runs} (\texttt{R1\_BATCH=2}), the board returned \texttt{R1 PASS}, status \texttt{0x2f}, exact Context 0 tokens \texttt{692 151649}, exact Context 1 tokens \texttt{92 609} (\textbf{4 total decisions}), exact 96,672,352 HBM2 weight beats across all 32 ports (identical to B=1), and 0 PCIe/DMA/AXI/timeout errors. Wall-clock \texttt{launch\_to\_done\_ms} was 335.412, \textbf{335.676} (median, 33,507,980 HW cycles @ 100\,MHz), and 335.938\,ms---\textbf{83.9\,ms/decision} (\textbf{11.92 decisions/s}), a \textbf{1.46$\times$} (\textbf{1.456$\times$}, $-$31.33\% per-decision latency) physical throughput speedup over B=1 Combo~1 (122.2\,ms/decision, 8.18 decisions/s) on 1$\times$ weight traffic, narrowing the per-decision ratio against the BF16 RTX 4090 B=1 fixture (26.139\,ms/decision) from \textbf{4.68$\times$ to 3.21$\times$} at \textbf{9\,W average / 13\,W max Vccint} (one rail, not full board J/token). Total cycles scaled 1.372$\times$ for 2$\times$ decisions because weight reads are shared 1$\times$ while KV-cache DDR0 traffic (134,225,007 writes / 134,707,477 reads) and vector/attention phases scale with batch size. Global signoff verdict remains FAIL solely on \texttt{aws\_shell\_scope} (26 CDC, 35 \texttt{no\_clock}, 883 unconstrained endpoints).
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{R2 log-native ASIC tile and pipelined drain}\label{sec:r2}
+Power and area are \gradev; energy per token is a scenario model built on them (\gradea).
+
+\subsection{Tile}
+Each tile instantiates 256 direct v1 PEs: 64 rows times 4 contexts. One selected SRAM bank supplies 64 weights per clock, shared across the four contexts. The v2 cluster uses 138 integrated clock gates (ICGs). Within the tile, each row gates its accumulator and capture clocks independently, and two more gates qualify the read/write counters.
+
+The vector unit uses signed Q16 linear and Q9 log2 values, a 48-bit reduction, one 512-entry log table and \textbf{one shared 9-bit-address exp2 ROM}, with $\log_2 e\approx739/512$. Scalar op 6 returns the signed 25-bit residual code $\mathrm{clamp}_{25}\big((a+b+32)\gg6\big)$.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Matched mapped activity, v1 serial drain (Nangate45, 10\,ns ideal clock, zero-delay gate VCD, ICG on).}\label{tab:act}
+\begin{tabular}{lrrrr}
+\toprule
+Format & Area mm$^2$ & mW & pJ per length-16 dot & ICG saving\\
+\midrule
+Log8 v1 & 0.245921 & 30.3279 & 29.9133 & 11.2771\%\\
+INT8 & 0.299921 & 34.7868 & 34.3112 & 10.0013\%\\
+BF16-input Q14 & 0.348541 & 46.2291 & 45.5971 & 7.6991\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{v1 serial drain: leakage dominates}
+In the v1 scenario (B=4, T=2,048, HBM2, 45\,nm SRAM; Table~\ref{tab:act} gives the underlying tile activity), k2 used 41.75\% less energy than BF16-input Q14 but \textbf{3.26\% more than INT8}. Center8 saved 4.24\% against INT8. The serial vector drain serialized behind the tile, and the model charged \textbf{2.411222\,mJ/token} to idle logic alone for k2.
+
+\subsection{v2 pipelined drain}
+Cluster v2 reads two adjacent rows from the saved quartet each clock while the next quartet accumulates. The modeled changes:
+\begin{itemize}
+\item \textbf{Idle leakage} for B=4 k2 falls from \textbf{2.411222 to 0.325366\,mJ/token} ($-$2.085856, \textbf{$-$86.51\%}). Overlap alone accounts for 0.081015\,mJ/token of leakage.
+\item \textbf{Throughput} for k2 rises from 1.763 to \textbf{7.794 tokens/s (4.42$\times$)}.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{v2 energy (mJ/token, T=2,048, 45\,nm SRAM). Percentages are savings of \cks{} relative to each control; negative means higher energy.}\label{tab:v2}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{rlrrrrrrr}
+\toprule
+B & Memory & center8 & k2 & \cks & INT8 & BF16-in Q14 & vs INT8 & vs BF16\\
+\midrule
+1 & HBM2 & 63.7138 & 64.4443 & 64.4459 & 65.6284 & 122.7610 & \textbf{+1.80} & \textbf{+47.50}\\
+1 & LPDDR5 & 96.9076 & 97.9560 & 97.9582 & 98.8216 & 189.0486 & +0.87 & +48.18\\
+4 & HBM2 & 17.3382 & 18.0687 & \textbf{18.0703} & 17.9175 & 33.1306 & \textbf{$-$0.85} & \textbf{+45.46}\\
+4 & LPDDR5 & 26.1150 & 27.1634 & 27.1656 & 26.6937 & 50.6437 & $-$1.77 & +46.36\\
+8 & HBM2 & 10.9490 & 11.6795 & 11.6810 & 11.5274 & 20.3703 & $-$1.33 & +42.66\\
+32 & HBM2 & 6.1570 & 6.8875 & 6.8891 & 6.7348 & 10.8000 & $-$2.29 & +36.21\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+At B=1 the combined mode beats \textbf{both} INT8 and BF16-input Q14 (Table~\ref{tab:v2}). At B=4 it is 45.46\% below BF16 and \textbf{0.85\% above INT8}, about 0.15\,mJ/token. At larger batches the gap to INT8 widens. That gap comes from the second key byte: at B=4, k2 spends 0.481\,mJ/token more than INT8 on DRAM alone. Single-byte center8 is below INT8 at every batch shown, but its quality is worse than \cks{} on all three models.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{v2 integrated tile plus two lanes (138 ICGs, Nangate45).}\label{tab:v2area}
+\begin{tabular}{lrrrr}
+\toprule
+Cluster & Area mm$^2$ & Issue mW & Overlap mW & Issue leakage mW\\
+\midrule
+Log8 v1 PE & 0.267190 & 35.5850 & 38.2605 & 5.7347\\
+INT8 & 0.320741 & 42.9437 & 45.5308 & 7.0415\\
+BF16-input Q14 & 0.369537 & 54.8783 & 57.6389 & 8.5740\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Yosys \texttt{check -assert} rejected inferred multiplier and MACC cells in the Log8 cluster and scalar unit (Table~\ref{tab:v2area}). All numbers are pre-layout and zero-delay.
+
+\subsection{RTL-matched quality pilot}
+A Python mirror of the v2 arithmetic ran on four DeepSeek openings: 512 next tokens through all 197 projections.
+\begin{itemize}
+\item \textbf{Loss.} The BF16-parameter FP32 reference scored 4.891385 nats/token and the \cks{} mirror 4.896742, \textbf{$\Delta=+0.005357$}.
+\item \textbf{Predictions.} Correct predictions were 144 versus 143, with 456 matching.
+\item \textbf{Per-opening $\Delta$.} WikiText $-$0.004405 and +0.025493; Python $-$0.070422 and +0.070763.
+\item \textbf{Range.} Residual codes ran from $-$3,862,326 to 3,749,835, with no clipping.
+\end{itemize}
+The point estimate is below +0.02, but \textbf{two of the four openings exceeded it}.
+
+\paragraph{\grades.} Icarus matched 4,096 expanded fixture dots per format, 6,734 scalar cycles and 1,056 synthetic centered QK passes. A second run captured \textbf{28,672 real QK passes} (28 layers $\times$ 4 openings $\times$ 128 keys $\times$ 2 passes, for head zero and the final query). Icarus matched every sampled transaction with zero overflow.
+
+\paragraph{Scope.} The decoder itself ran in software. These checks sample the arithmetic and do not simulate an entire decoder in RTL.
+
+\subsection{Physical P\&R with synchronous SRAM macros (\gradef)}
+To replace the analytic 45\,nm SRAM proxy with post-layout physical evidence, we placed and routed the Log8 v2 $64\times4$ tile (\texttt{FORMAT=0}, 256 PEs, 138 ICGs) together with two 32\,KiB weight banks (16 open-source ORFS Nangate45 \texttt{fakeram45\_512x64} macros, 64\,KiB total) through OpenROAD with SPEF parasitic extraction and zero-delay post-route gate VCD replay. An Icarus bit-exact replay matched all 4,608 retired 32-bit outputs (plus 768 depth-one outputs) against the combinational baseline and integer oracle.
+\begin{itemize}
+\item \textbf{Physical layout \& timing (\texttt{route.spef}, TT 1.1\,V 25\,$^\circ$C).} On a \textbf{1,240$\times$1,240\,$\mu$m} (1.5376\,mm$^2$) die, the routed design contains 191,195 components (17,184 FFs, 138 ICGs, 2,328 CTS buffers, \textbf{0 \texttt{\$mul}/\texttt{\$macc}}), 291,658.9\,$\mu$m$^2$ logic+CTS and 276,823.0\,$\mu$m$^2$ across the 16 SRAM macros (568,481.9\,$\mu$m$^2$, 38\% utilization). Detailed routing closed 3,771,791\,$\mu$m of wire and 1,200,336 vias with \textbf{0 DRC}, \textbf{0 antenna}, \textbf{3,264/3,264} SRAM M3 pin access and 100\% VDD/VSS connectivity. Extracted timing at 10\,ns met setup at \textbf{+3.7181\,ns} and hold at \textbf{+0.0541\,ns} (\textbf{159.19\,MHz} extracted $F_{\max}$, $\text{period}_{\min}=6.28$\,ns), with \textbf{1} residual internal max-capacitance violation (\texttt{\_162045\_/ZN}, $-$3.04\,fF, down from 28 pre-ECO after post-\texttt{global\_route} \texttt{repair\_design} + \texttt{repair\_timing} + re-\texttt{global\_route}; 0 slew, 0 fanout, 0 clock-tree violations).
+\item \textbf{SPEF + VCD power (630,690 pins annotated, 0 unannotated).} Total tile power is \textbf{76.908\,mW} in issue (44.313\,mW logic+clock + 19.424\,mW macro dynamic + 13.172\,mW macro leakage) and \textbf{75.128\,mW} in overlap (44.818\,mW logic+clock + 17.135\,mW macro dynamic + 13.172\,mW macro leakage). Post-route logic+clock power (44.313\,mW) is +24.5\% above pre-layout synthesis (35.585\,mW), reflecting real CTS buffers and routed wire capacitance.
+\item \textbf{Full-decoder sensitivity (\cks, B=4, T=2,048, HBM2, 100\,MHz).} Scaling to 1,564,672 bytes of SRAM (6.909\,mm$^2$, +6.91\% vs 6.462\,mm$^2$) gives \textbf{19.078\,mJ/token} (+5.58\% vs 18.070\,mJ/token, \textbf{$-$42.4\% vs BF16} 33.131\,mJ/token) using 45\,nm low-power foundry SRAM standby leakage (0.55\,mW / 1.56\,MB), or \textbf{19.008\,mJ/token} (+5.19\%, $-$42.6\% vs BF16) using 40\,nm backup SRAM leakage (0.009\,mW). Leaving raw un-sleeped \texttt{fakeram45} Liberty leakage on all 382 equivalent macros (314.5\,mW) raises energy to \textbf{59.377\,mJ/token} (+228.59\%), demonstrating why low-leakage or sleep-gated commercial foundry SRAM is mandatory. Multi-corner timing, foundry DRC/LVS, IR drop and EM remain open.
+\end{itemize}
+
+%% ---------------------------------------------------------------------------
+\section{Multi-chip R2 fabric scaling to 70B and 671B}\label{sec:fabric}
+Everything here is \gradea, except Section~\ref{sec:shard} (\gradeb). There is no routed multi-chip system, no measured inference rate and no equal-quality result.
+
+\subsection{Fabric and schedules}
+\paragraph{On die.} A 2D mesh uses one router plus one link cycle per hop~\cite{garnet2009}, 16\,B/cycle and 0.06\,pJ/bit/hop. Each tile holds 64 complete output rows for four contexts, so \textbf{there are zero inter-tile partial sums}.
+
+\paragraph{Between dies.} Four interfaces are modeled:
+\begin{itemize}
+\item UCIe: 500\,GB/s, 2\,ns startup, 0.5\,pJ/bit;
+\item NVLink4: 450\,GB/s, 1,500\,ns startup, 3\,pJ/bit;
+\item NVLink5: 900\,GB/s, 1,500\,ns startup, 3\,pJ/bit;
+\item InfiniBand NDR: 50\,GB/s, 3,000\,ns startup, 10\,pJ/bit.
+\end{itemize}
+The NVLink and NDR startups are engineering assumptions. The model includes no contention, framing, switches or retries.
+
+\paragraph{Parallelism schedules}~\cite{megatron2019,gpipe2019,gshard2020,ringattention2023}:
+\begin{itemize}
+\item \emph{Tensor parallel (TP).} O and DOWN each need a linear Q10 $4N$-byte AllReduce, implemented as a ring ($2(P-1)$ rounds) or a binary tree ($2\lceil\log_2P\rceil$ rounds).
+\item \emph{Pipeline parallel (PP).} Log8 sends $H+4$ bytes against BF16's $2H$, 49.95\% less payload at $H=4096$.
+\item \emph{Expert parallel (EP).} All-to-All dispatch and return carry the same 1-byte vectors.
+\item \emph{Context parallel (CP).} Ring KV circulation uses 1, 1.5 or 2\,B/component for center8, \cks{} and BF16.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Aggregate decode tokens/s (NVLink4 ring, \cks, B=4, T=2,048, 64 tiles/die). A dash means insufficient HBM at 80\,GB/die.}\label{tab:scale}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & 1 & 4 & 8 & 16 & 64 & Min chips\\
+\midrule
+DeepSeek-R1-Distill-Qwen-1.5B & 82.47 & 152.85 & 170.90 & 176.96 & 106.16 & 1\\
+Llama 3 8B & 34.74 & 97.72 & 96.36 & 108.51 & 78.59 & 1\\
+Llama 3 70B & 6.00 & 18.25 & \textbf{27.45} & 26.57 & 24.07 & 1\\
+DeepSeek-V3 671B & -- & -- & -- & 5.90 & 5.07 & \textbf{10}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Decode throughput}
+For 70B at eight chips (Table~\ref{tab:scale}), a binary tree gives 28.16 tokens/s. Doubling ring bandwidth at fixed startup gives 27.46, so bandwidth is not the binding constraint in this scenario. For V3 at 16 chips, balanced EP gives 13.90 tokens/s, against 5.90 for TP and 2.98 for single-batch PP.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{mJ per decoded token across all chips (8 chips; V3 at 64 chips so that BF16 fits).}\label{tab:energy}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & Compute & SRAM & HBM & Mesh & Fabric & \textbf{\cks} & center8 & INT8/FP8 proxy & BF16\\
+\midrule
+R1 1.5B & 20.82 & 1.74 & 18.98 & 0.093 & 0.116 & 41.75 & 37.16 & 40.75 & 62.95\\
+Llama 3 8B & 43.53 & 5.88 & 66.36 & 0.249 & 0.353 & 116.37 & 108.86 & 115.91 & 195.34\\
+Llama 3 70B & 223.00 & 49.31 & 569.18 & 1.243 & 1.762 & \textbf{844.50} & 823.65 & 858.19 & 1543.62\\
+DeepSeek-V3 & 4915.53 & 145.43 & 1590.57 & 17.98 & 50.92 & \textbf{6720.43} & 6570.84 & 7586.04 & 9566.04\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Energy per token}
+Computed from the JSON grid behind Table~\ref{tab:energy}, \cks{} differs from the controls as follows:
+\begin{itemize}
+\item \textbf{Llama 3 70B:} $-1.60\%$ against the INT8/FP8 proxy and $-45.29\%$ against BF16.
+\item \textbf{DeepSeek-V3 671B:} $-11.41\%$ against the INT8/FP8 proxy and $-29.75\%$ against BF16.
+\item \textbf{R1 1.5B:} $+2.45\%$ against INT8 and $-33.68\%$ against BF16.
+\item \textbf{Llama 3 8B:} $+0.40\%$ against INT8 and $-40.43\%$ against BF16.
+\end{itemize}
+
+\paragraph{Throughput comes at a cost the energy figures do not show.} At eight chips, 70B \cks{} delivers 27.45 tokens/s, against 30.70 for INT8 and 29.20 for BF16. At 64 chips V3 delivers 5.07 against 5.10 for INT8 and 5.93 for BF16.
+
+\paragraph{Capacity.} V3 \cks{} fits in a minimum of \textbf{10 chips} under TP. INT8 and center8 fit in 9, and BF16 needs 18.
+
+FP8 is an INT8-layout proxy. V3 caches expanded heads, not compressed MLA~\cite{deepseekv3}.
+
+\subsection{Bit-exact sharded Q10 verification (\gradeb)}\label{sec:shard}
+TP truncates each unsigned Q14 magnitude by four bits to Q10. A term is then bounded by 1,024, and at depth 8,960 the sum is bounded by 9,175,040. That fits signed 25 bits at every partial subset, so no shard ever rounds a partial sum.
+
+On real DeepSeek layer-14 Q, O and MLP-DOWN weights with four seeded inputs each (seed 20261222), all \textbf{18,432 outputs} at each of \textbf{TP${}=2, 4, 8$} matched on every replica. There were \textbf{zero differing bits} in sums, Log8 bytes and float32 peaks. The maximum absolute Q10 codes were 11,566, 14,645 and 21,947.
+
+\paragraph{Scope.} This establishes partition invariance for the \emph{proposed} Q10 arithmetic only. Q10 products also have no quality evaluation.
+
+%% ---------------------------------------------------------------------------
+\section{130\,nm test chip and Tiny Tapeout shuttle submission}\label{sec:sky}
+
+\subsection{Local SKY130 P\&R study (\texttt{tt\_um\_r1\_log8\_reuse})}
+\paragraph{Synthesis.} The wrapper holds 2 lanes $\times$ 4 resident weights on the direct \texttt{pe.sv} Log8 path. Yosys mapped 914 cells and 109 flops in 7,981.4048\,$\mu$m$^2$, 52.17\% of an assumed 15,300\,$\mu$m$^2$ core.
+
+\paragraph{Physical results.}
+\begin{itemize}
+\item Routed cells occupy 9,303\,$\mu$m$^2$ (61\% utilization) before 4,775 well and substrate ties, within the $161\times111.52$\,$\mu$m outline.
+\item Detailed routing and post-fill antenna checks found zero violations.
+\item KLayout LVS matched.
+\item Expanded flat and hierarchical FEOL/BEOL DRC each reported \textbf{zero violations}.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Local SKY130 post-fill timing at 25\,MHz (40\,ns period).}\label{tab:sky}
+\begin{tabular}{lrr}
+\toprule
+Liberty corner & Setup slack (ns) & Hold slack (ns)\\
+\midrule
+tt\_025C\_1v80 & +24.5670 & +0.4218\\
+ss\_100C\_1v60 & +12.5320 & +0.9283\\
+ff\_n40C\_1v95 & +29.2278 & +0.1551\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Energy.} Table~\ref{tab:sky} gives the timing. A post-fill gate replay matched the host model on all 1,933 cycles, giving 288.044423\,$\mu$W, or \textbf{347.99367\,pJ/dot}. That is +41.97\% against the original Log8-only layout (245.11549\,pJ), $-$7.46\% against paired Log8 and $-$17.53\% against paired INT8 (421.95216\,pJ). Reuse saved 22.59\% of clocks but \textbf{cost energy} against the Log8-only control.
+
+\subsection{Official shuttle CI \& IHP 27a submission (\gradeo)}
+Both standalone shuttle packages passed pin-level verification (\grades: seed-730 micro-LLM with all 64 packed binary64 logits identical and greedy IDs 6, 4, 1, 2; DeepSeek \path{model.layers.0.self_attn.q_proj.weight} $8\times128$ slice over 2,084 clocks with \textbf{0 differing output bits}; 60-edge cocotb protocol test) and then passed \textbf{100\% green} on official Tiny Tapeout GitHub Actions (\texttt{gds}, \texttt{gl\_test}, \texttt{precheck}, \texttt{docs}, \texttt{test}, \texttt{viewer}) with \textbf{0~\texttt{\$mul}} (Table~\ref{tab:tt}).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Official Tiny Tapeout shuttle CI results (23 December 2026).}\label{tab:tt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+Field & Tiny Tapeout IHP 27a (\texttt{ttihp27a}, submitted) & Tiny Tapeout SKY 27a (\texttt{ttsky27a}, CI-verified)\\
+\midrule
+Process / top module & \texttt{ihp-sg13cmos5l} / \texttt{tt\_um\_kartar\_r1\_log8} (\texttt{ef1e859}) & \texttt{sky130A} / \texttt{tt\_um\_r1\_log8\_reuse} (\texttt{5f6ad2f})\\
+Tile footprint / clock & $1\times1$ ($202\times155$\,$\mu$m) / \textbf{50\,MHz (20\,ns)} & $1\times1$ ($161\times111.52$\,$\mu$m) / \textbf{25\,MHz (40\,ns)}\\
+Official \texttt{gds} CI run & \texttt{51332103349} (\textbf{PASS}) & \texttt{51289819399} (\textbf{PASS})\\
+Worst-corner setup / hold & \textbf{+5.121\,ns} (67.2\,MHz ceiling) / \textbf{+0.142\,ns} & \textbf{+6.973\,ns} / \textbf{+0.120\,ns}\\
+Slew / cap / lint / latches & \textbf{0 / 0 / 0 / 0} & 493 / 1 / 0 / 0\\
+Cells / area / util & 3,169 cells / 28,941.5\,$\mu$m$^2$ core / \textbf{77.83\%} & 2,490 cells / 16,493.3\,$\mu$m$^2$ cell area\\
+Post-layout power / multipliers & \textbf{0.460\,mW} (0.57\,$\mu$W leakage, $\sim$217\,GOPS/W) / \textbf{0~\texttt{\$mul}} & \textbf{0.264\,mW} (17.4\,nW leakage) / \textbf{0~\texttt{\$mul}}\\
+Gate-level sim / precheck & \texttt{gl\_test} PASS (50\,MHz) / \textbf{10/10} KLayout SG13CMOS5L DRC & \texttt{gl\_test} PASS (25\,MHz) / \textbf{19/19} Magic+KLayout\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On IHP \texttt{ihp-sg13cmos5l}, taller standard cells (3.78\,$\mu$m; 48.99\,$\mu$m$^2$ flip-flop) initially overflowed placement at 106.74\% utilization; switching to \texttt{SYNTH\_STRATEGY = "AREA 3"} and \texttt{PL\_TARGET\_DENSITY\_PCT = 80} closed at 77.83\% utilization with zero electrical violations and 50\,MHz timing margin (doubling peak rate to 100\,MOPS). Tile space has been assigned and the revision PR submitted on Tiny Tapeout IHP 27a (closing 8 March 2027).
+
+\paragraph{Pending.} Physical silicon fabrication, packaging and RP2040 demo-board bring-up remain pending shuttle completion and chip delivery.
+
+%% ---------------------------------------------------------------------------
+\section{Negative results, kill-tests, errata and limitations}\label{sec:neg}
+
+\paragraph{Graphics renderer (stopped).}
+An EML Gaussian preview renderer was compared with an independent direct FP32 shader on the same Radeon across 380 frame pairs. Direct had lower p95 latency in every trajectory. The best median paired ratio was 0.2194$\times$. At $1920\times1080$ with 4,096 primitives, direct took 699.314 and 824.464\,ms against 34962.069 and 37040.486\,ms for EML.
+
+\paragraph{Log8 v2 cutoff PE (stopped).}
+The cutoff PE was supposed to save 20--30\% area and at least 25\% energy against INT8. It saved only 7.168\% area. It used \textbf{+1.653\% more energy than INT8 on the real DeepSeek tile}, though $-$3.143\% on uniform data. All four designs failed 5\,ns pre-layout timing, and cutoff 80 raised projection loss on all three checkpoints.
+
+\paragraph{Other stopped or inconclusive lines.}
+\begin{itemize}
+\item \emph{Translinear analog.} A direct one-cell-per-gate translinear implementation lost to digital on all four comparisons.
+\item \emph{Phase~0 bug-finding study.} The study returned \textsc{insufficient\_evidence}: only 3 of 35 bug/fix pairs and 1 of 34 controls were admitted, against 10 and 5 required. We make no recall claim.
+\item \emph{Paired small chip.} On the paired SKY130 chip, Log8 used +2.18\% more energy than INT8. The Nangate45 256-row array estimate reversed the ranking (89.37 against 96.58\,pJ/dot).
+\end{itemize}
+
+\paragraph{Errata.}
+\texttt{ERRATA.md} keeps six corrections:
+\begin{itemize}
+\item E-001: QSVT rounding exceeded 1.0;
+\item E-002: surface-code hook-fault timing;
+\item E-003: so(3) product rank 9 against bracket rank 5;
+\item E-004: point probes are not universal proofs;
+\item E-005: constant overflow and DEM distance;
+\item E-006: ``EML-4S 21.9\% fewer forces'' was a step-grid artifact;
+\item E-007: covering lawbook lift (\path{COVERING_LAWBOOK_LIFT.md}) initially reported 671/675 from 10 fixed probes; adding 600 seeded probes confirmed 7 counterexamples (668/675 = 98.96\% probe-true; Lean theorems unaffected).
+\end{itemize}
+This paper adds two documentation corrections. The ``2$\times$--12$\times$'' summary is really 1.78$\times$--12.2$\times$. Some README text still says 11 bilinear kernels where commit \texttt{3954548} proves 13.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \emph{Corpus, statistics and baselines.} Run~2 cleared Gate T1-2 (\texttt{PASS}) on \texttt{Qwen2.5-7B|qat-center8} (+0.003061, Holm upper +0.017386) after Run~1 returned \texttt{STOP} (0/12), and Section~\ref{sec:heldout} confirms zero overfitting on brand-new \texttt{fresh\_untouched\_48} (+0.003265 on Qwen2.5-7B; +0.004738 on Llama-3.1-8B, beating \texttt{FP8-E4M3} 2.84$\times$) plus clean Llama-3.1-8B GSM8K generation (\texttt{SmoothLog8} 34/50 vs \texttt{FP8-E4M3} 27/50). Open disclosures: on Qwen2.5-7B, uncentered \texttt{bfloat16} eager generation degraded \texttt{BF16} (7/50) and naive \texttt{FP8-E4M3} (0/50), so \texttt{Log8 vs FP8} claims rest strictly on Llama-3.1-8B, and AWQ/W4A16 remains untested.
+\item \emph{Pre-layout, FakeRAM45 and fabricated silicon.} Post-route Nangate45 + 16$\times$\texttt{fakeram45\_512x64} P\&R is single-corner, omits commercial foundry SRAM compilation, leaves 1 residual internal max-cap pin after ECO (down from 28), and depends on low-leakage or sleep-gated foundry SRAM to avoid raw \texttt{fakeram45} leakage (59.377\,mJ/token). Tiny Tapeout IHP 27a passed official shuttle CI and is submitted, but fabricated silicon awaits delivery.
+\item \emph{The FPGA run is narrow.} Table~\ref{tab:board} is a two-decision B=1 fixture, 4.68$\times$ slower than an RTX~4090, with no board energy per token. Its R1 scope is clean, but the global signoff verdict remains FAIL on the vendor shell. B=2 URAM288 (\texttt{a131c9c}) closed global timing cleanly (WNS +0.038\,ns, WHS +0.006\,ns, \texttt{r1\_scope.critical\_cdc}${}=0$) and physical \texttt{f2.6xlarge} verification is now running.
+\item \emph{Multi-chip results are analytic.} Collectives are ideal and Q10 products are untested for quality.
+\item \emph{Novelty is unchecked.} We claim no novelty for key centering or residual key bytes until a literature check is complete. Related outlier handling exists~\cite{dettmers2022,xiao2023}.
+\end{itemize}
+
+\paragraph{Open work and R3 outlook.}
+\begin{enumerate}
+\item Complete physical \texttt{f2.6xlarge} verification of the timing-closed B=2 URAM288 build (WNS +0.038\,ns) and measure sustained multi-token decode and board power on F2.
+\item Re-evaluate Qwen2.5-7B \texttt{FP8-E4M3} with SDPA/FlashAttention + per-channel smoothing and extend held-out comparisons to AWQ and 70B checkpoints.
+\item Full-decoder RTL replay and multi-corner commercial foundry SRAM compilation for the R2 v2 datapath.
+\item Physical RP2040 bench bring-up of the submitted Tiny Tapeout IHP 27a chip upon shuttle delivery.
+\item \emph{Generalized R3 (\texttt{Sheet|Flat}) complex silicon:} \path{lean/EML/Covering.lean} (compiled, 0~\texttt{sorry}) formalizes two-sorted universal-covering semantics, and Milestone R3-1 (\path{R3_1_PE_PHYSICAL_PNR.md}) routed a unified multiplier-free Complex/Real PE (\path{pe_r3_unified.sv}, factored \texttt{LogTrig33} + dual \texttt{Exp2\_64}, \textbf{370.76\,MHz}, 0 DRC, 0~\texttt{\$mul}) in 45\,nm Nangate45 at \textbf{1.487$\times$ smaller area} (2,080.92 vs 3,094.38\,$\mu$m$^2$) and \textbf{1.404$\times$ lower Complex-MAC energy} (3.6227 vs 5.0869\,pJ) than a matched 4-multiplier \texttt{INT8$\times$2} PE (marked \texttt{CONDITIONAL} against the 2.0$\times$ gate due to the shared register/accumulator floor), with companion kill-tests confirming wins on 16k-step Complex SSMs, 2D FNO turbulence, $-$62\,dB radar, Beer--Lambert volumetric rendering (8-bit R3 beating 16-bit FP16 2.17$\times$) and thin-film wave optics while confirming FP32 remains required for triangle rasterization. A Lean model of the Log8 PE and sharding remains open.
+\end{enumerate}
+
+%% ---------------------------------------------------------------------------
+\section{Reproducibility and artifact index}\label{sec:repro}
+All commands run from the repository root. Reports live in \path{docs/research/}:
+\begin{itemize}
+\item \texttt{R1\_Q14\_MULTI\_MODEL.md}, \path{R1_FULL_BLOCK_LOG8_64DOC.md} and \path{LOG8_7B_HELDOUT_RESULTS.md}: Section~\ref{sec:llm}.
+\item \texttt{R1\_DIRECT32\_LOG8\_V2.md} and \path{R1_DIRECT32_LOG8_V2_B2.md}: Section~\ref{sec:fpga}.
+\item \texttt{R2\_SILICON\_ARCHITECTURE.md} and \path{R2_SRAM_PHYSICAL_PNR.md}: Section~\ref{sec:r2}.
+\item \texttt{R2\_MULTI\_CHIP\_FABRIC.md}: Section~\ref{sec:fabric}.
+\item \texttt{R1\_CHIP\_LOG8\_REUSE.md}, \texttt{TT\_SKY130\_SUBMISSION.md} and \path{TT_IHP27A_SUBMISSION.md}: Section~\ref{sec:sky}.
+\item \texttt{GRAPHICS\_KILLTEST.md}: Section~\ref{sec:neg}.
+\end{itemize}
+Each report has a JSON companion with unrounded values and hashes.
+
+\begin{verbatim}
+(cd lean && lake build EML && lake env lean --run scripts/AxiomAudit.lean)
+python -m experiments.eml_lm_scaling.r1_q14_multi_model /tmp/smol --projections 225 \
+    --progress /tmp/smol-progress.json --output /tmp/smol-report.json
+.venv/bin/python -m experiments.eml_lm_scaling.r1_full_block_log8 \
+    /tmp/r1-timing.DRR1XM/model FULL /tmp/R1_FULL_BLOCK_LOG8_64DOC_FULL.json \
+    --pairs 0 --validation
+python -m pytest -q tests/test_r1_direct32{,_log8,_log8_v2,_signoff}.py
+python -m hardware.r2_tile.system_energy --v2
+python -m pytest -q tests/test_r2_tile.py
+python -m hardware.r2_fabric.verify_sharded /tmp/r1-timing.DRR1XM/model
+python -m pytest -q tests/test_r2_fabric.py
+python3 -m pytest -q tests/test_tt_submission.py
+python3 docs/paper/verify_log8_paper_numbers.py
+\end{verbatim}
+
+The F2 board run requires the approved AFI and \path{hardware/r1_cloud/board.sh}. It incurs AWS charges and is not part of the offline reproduction.
+
+\section*{Related work}
+\paragraph{Logarithmic number systems.} Mitchell~\cite{mitchell1962} and Swartzlander and Alexopoulos~\cite{swartzlander1975} established logarithmic arithmetic. Miyashita et al.~\cite{miyashita2016}, Johnson's ELMA~\cite{johnson2018} and LNS-Madam~\cite{lns} applied it to neural networks. Our PE is an ELMA-style split: log-domain products, linear accumulation.
+
+\paragraph{Multiplier-free and low-bit networks.} AdderNet~\cite{addernet2020} and BitNet b1.58~\cite{bitnet2024} remove multiplications differently; we keep continuous log-coded weights.
+
+\paragraph{Quantization.} LLM.int8()~\cite{dettmers2022} and SmoothQuant~\cite{xiao2023} handle activation outliers. Key centering uses softmax shift invariance after RoPE~\cite{su2021}.
+
+\paragraph{Parallelism, energy and tools.} The fabric schedules follow Megatron-LM~\cite{megatron2019}, GPipe~\cite{gpipe2019}, GShard~\cite{gshard2020} and ring attention~\cite{ringattention2023}, applied to Llama~3~\cite{llama3} and DeepSeek-V3~\cite{deepseekv3}. Byte-centric accounting follows Horowitz~\cite{horowitz2014} and fine-grained DRAM~\cite{oconnor2017}. The tools are Lean~4~\cite{lean4}, Mathlib~\cite{mathlib2020}, OpenROAD~\cite{openroad2019} and Tiny Tapeout~\cite{tinytapeout}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2012 @@
+{
+  "plan": {
+    "checkpoint": {
+      "config.json": "d4c11e84a59c8af4d88446bba53b718f7aef740daa070ded08fd6a9a3aca4fc6",
+      "model.safetensors": "3e09001631bb18ec8a6f4522f8e6ab26a53099e69228f9822adc91bfbe27511b",
+      "special_tokens_map.json": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+      "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+      "tokenizer_config.json": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+    },
+    "architecture": "GPTNeoXForCausalLM",
+    "bos": 0,
+    "tied": false,
+    "projections": 97,
+    "biased": 96,
+    "weights": 353501184,
+    "sources": {
+      "r1_q14_multi_model.py": "f5f947953b12baa27bc6400d60b6a411f6298ec3ac99afe924d5482f9c54b8ce",
+      "r1_q14_model.py": "d662cbefc06cffbcea0349ec23e9ec4eec168bc6c1c71f0320d54c6cf059e60c",
+      "r1_q14_report.py": "8d9ffb5c2c3b30488a9029f3971c4ff551e809afc121bf30b2c934c50bc1812e",
+      "r1_log_expanded.py": "33135875fb3c89e0e8c197ca273f54cc144290ff24f92b99b1a7f9d2d481dc58",
+      "r1_q14_kernel.cpp": "221b92fc3f0d0953b8e5e51c65403dfc9c46964b8ce63c671d021b7e3f3dc757",
+      "pe.sv": "963a6a06084d5320b3102ccc1f6656153e29ed56b3ef3ad9398aa832266c7f11"
+    },
+    "batch_size": 8,
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3",
+    "threads": 8
+  },
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "code_revision": "47cd46ab7e8db6d5f5615571f039c9dd3d282cc6",
+  "seed": 20261219,
+  "draws": 10000,
+  "timing": [
+    {
+      "BF16": {
+        "seconds": 4.801475923974067,
+        "peak_kib": 2844948
+      },
+      "INT8-Q14": {
+        "seconds": 8.493534934008494,
+        "peak_kib": 2844948
+      },
+      "Log8-Q14": {
+        "seconds": 23.17306288902182,
+        "peak_kib": 3285852
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 5.016390455013607,
+        "peak_kib": 3285852
+      },
+      "INT8-Q14": {
+        "seconds": 8.983764749980764,
+        "peak_kib": 3302048
+      },
+      "Log8-Q14": {
+        "seconds": 18.061820022005122,
+        "peak_kib": 3302164
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 4.855432123993523,
+        "peak_kib": 3302164
+      },
+      "INT8-Q14": {
+        "seconds": 8.74208479799563,
+        "peak_kib": 3302164
+      },
+      "Log8-Q14": {
+        "seconds": 19.981515048013534,
+        "peak_kib": 3302164
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 4.812445340008708,
+        "peak_kib": 3302164
+      },
+      "INT8-Q14": {
+        "seconds": 7.5044637430110015,
+        "peak_kib": 3302352
+      },
+      "Log8-Q14": {
+        "seconds": 17.264970485994127,
+        "peak_kib": 3302352
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 3.838125664013205,
+        "peak_kib": 3302352
+      },
+      "INT8-Q14": {
+        "seconds": 6.379007014009403,
+        "peak_kib": 3309664
+      },
+      "Log8-Q14": {
+        "seconds": 17.718399049015716,
+        "peak_kib": 3309664
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 3.5911214259976987,
+        "peak_kib": 3309664
+      },
+      "INT8-Q14": {
+        "seconds": 6.355686325987335,
+        "peak_kib": 3310056
+      },
+      "Log8-Q14": {
+        "seconds": 16.807696655014297,
+        "peak_kib": 3310056
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 3.9381594180013053,
+        "peak_kib": 3310056
+      },
+      "INT8-Q14": {
+        "seconds": 6.533002873999067,
+        "peak_kib": 3310056
+      },
+      "Log8-Q14": {
+        "seconds": 17.561365202011075,
+        "peak_kib": 3310056
+      }
+    },
+    {
+      "BF16": {
+        "seconds": 3.8818747590121347,
+        "peak_kib": 3310056
+      },
+      "INT8-Q14": {
+        "seconds": 7.087304329004837,
+        "peak_kib": 3310056
+      },
+      "Log8-Q14": {
+        "seconds": 16.647118755994597,
+        "peak_kib": 3310056
+      }
+    }
+  ],
+  "throughput": {
+    "BF16": {
+      "seconds": 34.73502511001425,
+      "tokens_per_second": 235.84263935477085
+    },
+    "INT8-Q14": {
+      "seconds": 60.07884876799653,
+      "tokens_per_second": 136.35414406215796
+    },
+    "Log8-Q14": {
+      "seconds": 147.2159481070703,
+      "tokens_per_second": 55.646145036147516
+    }
+  },
+  "summary": {
+    "wiki": {
+      "documents": 48,
+      "tokens": 6144,
+      "scores": {
+        "BF16": {
+          "nll": 3.150391093902682,
+          "agree": 6144,
+          "agreement": 1.0,
+          "correct": 2436,
+          "accuracy": 0.396484375,
+          "perplexity": 23.34519295842295
+        },
+        "INT8-Q14": {
+          "nll": 3.191471891742237,
+          "agree": 5563,
+          "agreement": 0.9054361979166666,
+          "correct": 2401,
+          "accuracy": 0.3907877604166667,
+          "perplexity": 24.324203701810852
+        },
+        "Log8-Q14": {
+          "nll": 3.1592565768115985,
+          "agree": 5544,
+          "agreement": 0.90234375,
+          "correct": 2438,
+          "accuracy": 0.3968098958333333,
+          "perplexity": 23.55307951335157
+        }
+      },
+      "paired": {
+        "INT8-Q14 minus BF16": {
+          "lower_nll_docs": 0,
+          "nll": {
+            "delta": 0.04108079783955487,
+            "ci95": [
+              0.03490221672601159,
+              0.04745666771023285
+            ]
+          },
+          "agreement": {
+            "delta": -0.09456380208333337,
+            "ci95": [
+              -0.10237630208333337,
+              -0.08756510416666663
+            ]
+          },
+          "accuracy": {
+            "delta": -0.005696614583333315,
+            "ci95": [
+              -0.009444173177083346,
+              -0.001953125
+            ]
+          },
+          "perplexity": {
+            "delta": 0.979010743387903,
+            "ci95": [
+              0.8109853914692191,
+              1.1640579975945167
+            ]
+          }
+        },
+        "Log8-Q14 minus BF16": {
+          "lower_nll_docs": 17,
+          "nll": {
+            "delta": 0.008865482908916533,
+            "ci95": [
+              0.003695999387295246,
+              0.013831979246797464
+            ]
+          },
+          "agreement": {
+            "delta": -0.09765625,
+            "ci95": [
+              -0.10465494791666663,
+              -0.0908203125
+            ]
+          },
+          "accuracy": {
+            "delta": 0.00032552083333331483,
+            "ci95": [
+              -0.003743489583333316,
+              0.00439453125
+            ]
+          },
+          "perplexity": {
+            "delta": 0.20788655492862063,
+            "ci95": [
+              0.08569753098044401,
+              0.33157140958858095
+            ]
+          }
+        },
+        "Log8-Q14 minus INT8-Q14": {
+          "lower_nll_docs": 42,
+          "nll": {
+            "delta": -0.03221531493063834,
+            "ci95": [
+              -0.040961394184028374,
+              -0.02371023471306098
+            ]
+          },
+          "agreement": {
+            "delta": -0.0030924479166666297,
+            "ci95": [
+              -0.01106770833333337,
+              0.00520833333333337
+            ]
+          },
+          "accuracy": {
+            "delta": 0.00602213541666663,
+            "ci95": [
+              0.0011393229166666297,
+              0.010904947916666685
+            ]
+          },
+          "perplexity": {
+            "delta": -0.7711241884592823,
+            "ci95": [
+              -0.9987122406966675,
+              -0.5638284817991378
+            ]
+          }
+        }
+      }
+    },
+    "python": {
+      "documents": 16,
+      "tokens": 2048,
+      "scores": {
+        "BF16": {
+          "nll": 3.6997902344308677,
+          "agree": 2048,
+          "agreement": 1.0,
+          "correct": 780,
+          "accuracy": 0.380859375,
+          "perplexity": 40.43882079805915
+        },
+        "INT8-Q14": {
+          "nll": 3.7171638318821607,
+          "agree": 1865,
+          "agreement": 0.91064453125,
+          "correct": 783,
+          "accuracy": 0.38232421875,
+          "perplexity": 41.14752715514007
+        },
+        "Log8-Q14": {
+          "nll": 3.71884375653336,
+          "agree": 1863,
+          "agreement": 0.90966796875,
+          "correct": 784,
+          "accuracy": 0.3828125,
+          "perplexity": 41.216709995052646
+        }
+      },
+      "paired": {
+        "INT8-Q14 minus BF16": {
+          "lower_nll_docs": 5,
+          "nll": {
+            "delta": 0.017373597451292966,
+            "ci95": [
+              0.003281772726475829,
+              0.03168418925288828
+            ]
+          },
+          "agreement": {
+            "delta": -0.08935546875,
+            "ci95": [
+              -0.1015625,
+              -0.0771484375
+            ]
+          },
+          "accuracy": {
+            "delta": 0.00146484375,
+            "ci95": [
+              -0.0048828125,
+              0.00830078125
+            ]
+          },
+          "perplexity": {
+            "delta": 0.7087063570809207,
+            "ci95": [
+              0.11157072523838638,
+              1.585111342909484
+            ]
+          }
+        },
+        "Log8-Q14 minus BF16": {
+          "lower_nll_docs": 3,
+          "nll": {
+            "delta": 0.019053522102492337,
+            "ci95": [
+              0.0069321090348671175,
+              0.0310170555675195
+            ]
+          },
+          "agreement": {
+            "delta": -0.09033203125,
+            "ci95": [
+              -0.1025390625,
+              -0.078125
+            ]
+          },
+          "accuracy": {
+            "delta": 0.001953125,
+            "ci95": [
+              -0.00341796875,
+              0.0068359375
+            ]
+          },
+          "perplexity": {
+            "delta": 0.7778891969934989,
+            "ci95": [
+              0.24558306644338357,
+              1.5695463722054617
+            ]
+          }
+        },
+        "Log8-Q14 minus INT8-Q14": {
+          "lower_nll_docs": 8,
+          "nll": {
+            "delta": 0.0016799246511993715,
+            "ci95": [
+              -0.013346575142137773,
+              0.01635434847250766
+            ]
+          },
+          "agreement": {
+            "delta": -0.0009765625,
+            "ci95": [
+              -0.01806640625,
+              0.01708984375
+            ]
+          },
+          "accuracy": {
+            "delta": 0.00048828125,
+            "ci95": [
+              -0.0068359375,
+              0.00830078125
+            ]
+          },
+          "perplexity": {
+            "delta": 0.06918283991257823,
+            "ci95": [
+              -0.574493710362103,
+              0.6552885348319695
+            ]
+          }
+        }
+      }
+    },
+    "all": {
+      "documents": 64,
+      "tokens": 8192,
+      "scores": {
+        "BF16": {
+          "nll": 3.2877408790347284,
+          "agree": 8192,
+          "agreement": 1.0,
+          "correct": 3216,
+          "accuracy": 0.392578125,
+          "perplexity": 26.782290826282015
+        },
+        "INT8-Q14": {
+          "nll": 3.3228948767772177,
+          "agree": 7428,
+          "agreement": 0.90673828125,
+          "correct": 3184,
+          "accuracy": 0.388671875,
+          "perplexity": 27.74053987809687
+        },
+        "Log8-Q14": {
+          "nll": 3.299153371742039,
+          "agree": 7407,
+          "agreement": 0.9041748046875,
+          "correct": 3222,
+          "accuracy": 0.393310546875,
+          "perplexity": 27.089694308548772
+        }
+      },
+      "paired": {
+        "INT8-Q14 minus BF16": {
+          "lower_nll_docs": 5,
+          "nll": {
+            "delta": 0.035153997742489285,
+            "ci95": [
+              0.02941193336133574,
+              0.041318151751388754
+            ]
+          },
+          "agreement": {
+            "delta": -0.09326171875,
+            "ci95": [
+              -0.099609375,
+              -0.087158203125
+            ]
+          },
+          "accuracy": {
+            "delta": -0.00390625,
+            "ci95": [
+              -0.007080078125,
+              -0.0006103515625
+            ]
+          },
+          "perplexity": {
+            "delta": 0.9582490518148568,
+            "ci95": [
+              0.7618299162850944,
+              1.1831202543081834
+            ]
+          }
+        },
+        "Log8-Q14 minus BF16": {
+          "lower_nll_docs": 20,
+          "nll": {
+            "delta": 0.011412492707310484,
+            "ci95": [
+              0.006481072686498823,
+              0.016277471874638967
+            ]
+          },
+          "agreement": {
+            "delta": -0.0958251953125,
+            "ci95": [
+              -0.101806640625,
+              -0.0897216796875
+            ]
+          },
+          "accuracy": {
+            "delta": 0.000732421875,
+            "ci95": [
+              -0.0025634765625,
+              0.0040283203125
+            ]
+          },
+          "perplexity": {
+            "delta": 0.30740348226675707,
+            "ci95": [
+              0.16861518670263384,
+              0.45816592363584085
+            ]
+          }
+        },
+        "Log8-Q14 minus INT8-Q14": {
+          "lower_nll_docs": 50,
+          "nll": {
+            "delta": -0.0237415050351788,
+            "ci95": [
+              -0.031570695727126286,
+              -0.01627272485213105
+            ]
+          },
+          "agreement": {
+            "delta": -0.0025634765625,
+            "ci95": [
+              -0.010009765625,
+              0.0050048828125
+            ]
+          },
+          "accuracy": {
+            "delta": 0.004638671875,
+            "ci95": [
+              0.00048828125,
+              0.0087890625
+            ]
+          },
+          "perplexity": {
+            "delta": -0.6508455695480997,
+            "ci95": [
+              -0.8812436674173876,
+              -0.44090790930432366
+            ]
+          }
+        }
+      }
+    }
+  },
+  "documents": [
+    {
+      "domain": "wiki",
+      "source": "1",
+      "tokens": 128,
+      "ids_sha256": "fb1dbeb14d370d6b0b728818ca0d5c2c679b87ef4f3e08902d03e56524e6b043",
+      "scores": {
+        "BF16": {
+          "loss": 406.95550013365573,
+          "agree": 128,
+          "correct": 51
+        },
+        "INT8-Q14": {
+          "loss": 416.0668946558144,
+          "agree": 115,
+          "correct": 49
+        },
+        "Log8-Q14": {
+          "loss": 408.66915480751777,
+          "agree": 118,
+          "correct": 48
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "32",
+      "tokens": 128,
+      "ids_sha256": "b1a57d764e5d007e0471cb4583ef41b0632992f6a963034de5936c970715a4a1",
+      "scores": {
+        "BF16": {
+          "loss": 466.4668592289672,
+          "agree": 128,
+          "correct": 34
+        },
+        "INT8-Q14": {
+          "loss": 470.9120629539393,
+          "agree": 112,
+          "correct": 36
+        },
+        "Log8-Q14": {
+          "loss": 465.9051286850008,
+          "agree": 114,
+          "correct": 37
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "116",
+      "tokens": 128,
+      "ids_sha256": "642285c0af29c5494d2756a49b25cfcd26d00ec2702411e770dd6775688f8ea2",
+      "scores": {
+        "BF16": {
+          "loss": 442.5386051265523,
+          "agree": 128,
+          "correct": 49
+        },
+        "INT8-Q14": {
+          "loss": 446.4571951893158,
+          "agree": 117,
+          "correct": 48
+        },
+        "Log8-Q14": {
+          "loss": 447.29800106794573,
+          "agree": 117,
+          "correct": 49
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "177",
+      "tokens": 128,
+      "ids_sha256": "1c817f4bb560461fff2f2e94fb8526894fb3d14b11e8857f7a40c0a842d8534b",
+      "scores": {
+        "BF16": {
+          "loss": 427.35048221208854,
+          "agree": 128,
+          "correct": 48
+        },
+        "INT8-Q14": {
+          "loss": 428.84366242273245,
+          "agree": 112,
+          "correct": 46
+        },
+        "Log8-Q14": {
+          "loss": 432.46948989704833,
+          "agree": 109,
+          "correct": 46
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "264",
+      "tokens": 128,
+      "ids_sha256": "7b293be78b79d3740a6b85f9592336a0fe16632ba3351cac3a06529ab10082ad",
+      "scores": {
+        "BF16": {
+          "loss": 370.163705800107,
+          "agree": 128,
+          "correct": 59
+        },
+        "INT8-Q14": {
+          "loss": 374.13455723650986,
+          "agree": 119,
+          "correct": 57
+        },
+        "Log8-Q14": {
+          "loss": 369.10722295672167,
+          "agree": 118,
+          "correct": 57
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "295",
+      "tokens": 128,
+      "ids_sha256": "823b065bcabe8733d2f017956849a77c6e901071ec9c6a5a0e6a6ba14177f24c",
+      "scores": {
+        "BF16": {
+          "loss": 405.99612842855277,
+          "agree": 128,
+          "correct": 53
+        },
+        "INT8-Q14": {
+          "loss": 406.91312228445895,
+          "agree": 116,
+          "correct": 52
+        },
+        "Log8-Q14": {
+          "loss": 403.22182140272344,
+          "agree": 115,
+          "correct": 53
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "322",
+      "tokens": 128,
+      "ids_sha256": "5131a0fe88f4e6796fefb3c9ca49d7352c0e6dbcd0f31cdb3a3d6a8dc024968c",
+      "scores": {
+        "BF16": {
+          "loss": 298.98035841771343,
+          "agree": 128,
+          "correct": 61
+        },
+        "INT8-Q14": {
+          "loss": 307.8766641328257,
+          "agree": 116,
+          "correct": 60
+        },
+        "Log8-Q14": {
+          "loss": 301.20865020489146,
+          "agree": 121,
+          "correct": 62
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "447",
+      "tokens": 128,
+      "ids_sha256": "83875ee935545ed33fb9840f1cb7a65f57638347e9373f0616d957a9906c1621",
+      "scores": {
+        "BF16": {
+          "loss": 414.5226641455665,
+          "agree": 128,
+          "correct": 52
+        },
+        "INT8-Q14": {
+          "loss": 420.0810470189899,
+          "agree": 115,
+          "correct": 53
+        },
+        "Log8-Q14": {
+          "loss": 412.88876962661743,
+          "agree": 110,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "530",
+      "tokens": 128,
+      "ids_sha256": "ba768a753c614916638b13932a9257a3e5b1783bb9897595ebc5f95c53b783a2",
+      "scores": {
+        "BF16": {
+          "loss": 379.6989819650189,
+          "agree": 128,
+          "correct": 52
+        },
+        "INT8-Q14": {
+          "loss": 389.5603289963328,
+          "agree": 114,
+          "correct": 52
+        },
+        "Log8-Q14": {
+          "loss": 383.663370851893,
+          "agree": 116,
+          "correct": 54
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "704",
+      "tokens": 128,
+      "ids_sha256": "52395e3b5cfc874770a8e3051861234dcc7e29570e02f5da753a792f12bc41b3",
+      "scores": {
+        "BF16": {
+          "loss": 429.9391221442784,
+          "agree": 128,
+          "correct": 49
+        },
+        "INT8-Q14": {
+          "loss": 435.31663250603015,
+          "agree": 115,
+          "correct": 48
+        },
+        "Log8-Q14": {
+          "loss": 433.0258265399025,
+          "agree": 116,
+          "correct": 48
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "734",
+      "tokens": 128,
+      "ids_sha256": "748c586fa811a7957287b4e5bf377d3cc7623410646fc19635b62baf0ebcfe7d",
+      "scores": {
+        "BF16": {
+          "loss": 422.00321030209307,
+          "agree": 128,
+          "correct": 56
+        },
+        "INT8-Q14": {
+          "loss": 428.5025230179308,
+          "agree": 114,
+          "correct": 53
+        },
+        "Log8-Q14": {
+          "loss": 423.1015002243803,
+          "agree": 116,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "789",
+      "tokens": 128,
+      "ids_sha256": "8a542ce81d93a64f8740b7551e8d7baf7ddc191efaea2e138e508a01363de13c",
+      "scores": {
+        "BF16": {
+          "loss": 351.5028650871536,
+          "agree": 128,
+          "correct": 52
+        },
+        "INT8-Q14": {
+          "loss": 357.37573319510557,
+          "agree": 116,
+          "correct": 53
+        },
+        "Log8-Q14": {
+          "loss": 350.58661443082383,
+          "agree": 115,
+          "correct": 53
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "930",
+      "tokens": 128,
+      "ids_sha256": "d8e7ce0b24f8f09d1f33e412e7651c2107d70e1c2a6ad7de1798678beb4b9734",
+      "scores": {
+        "BF16": {
+          "loss": 360.3027346446761,
+          "agree": 128,
+          "correct": 60
+        },
+        "INT8-Q14": {
+          "loss": 364.494174754931,
+          "agree": 119,
+          "correct": 59
+        },
+        "Log8-Q14": {
+          "loss": 359.6775061931985,
+          "agree": 118,
+          "correct": 61
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "954",
+      "tokens": 128,
+      "ids_sha256": "03d379b3c04d856240c7f860cfd0adcc031a2a97ab621ff7726185e69527eda1",
+      "scores": {
+        "BF16": {
+          "loss": 412.3517420287826,
+          "agree": 128,
+          "correct": 48
+        },
+        "INT8-Q14": {
+          "loss": 414.1034539396933,
+          "agree": 116,
+          "correct": 45
+        },
+        "Log8-Q14": {
+          "loss": 412.92483256044216,
+          "agree": 122,
+          "correct": 47
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "991",
+      "tokens": 128,
+      "ids_sha256": "a4a58bb66000c786b158f7ee4d88df3b2b2b3a16003a7b69703bc9c643bec7b2",
+      "scores": {
+        "BF16": {
+          "loss": 339.53728205527295,
+          "agree": 128,
+          "correct": 61
+        },
+        "INT8-Q14": {
+          "loss": 345.5636634282855,
+          "agree": 120,
+          "correct": 62
+        },
+        "Log8-Q14": {
+          "loss": 340.48263858878636,
+          "agree": 119,
+          "correct": 60
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1009",
+      "tokens": 128,
+      "ids_sha256": "cf81557564878777abff0db1f64a5f19c15ec197533504978f703493edbb613c",
+      "scores": {
+        "BF16": {
+          "loss": 334.8162209467955,
+          "agree": 128,
+          "correct": 63
+        },
+        "INT8-Q14": {
+          "loss": 337.6611017102332,
+          "agree": 118,
+          "correct": 61
+        },
+        "Log8-Q14": {
+          "loss": 338.6397474838632,
+          "agree": 118,
+          "correct": 64
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1085",
+      "tokens": 128,
+      "ids_sha256": "2b97a8d24ca327c7aced86672726a2701b872e5ab79d984043b6176c8b800abe",
+      "scores": {
+        "BF16": {
+          "loss": 432.17759968235623,
+          "agree": 128,
+          "correct": 48
+        },
+        "INT8-Q14": {
+          "loss": 441.3696924475662,
+          "agree": 113,
+          "correct": 46
+        },
+        "Log8-Q14": {
+          "loss": 431.4665216093417,
+          "agree": 111,
+          "correct": 52
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1200",
+      "tokens": 128,
+      "ids_sha256": "8f3ecb754ed814e578d7c1456d084203094bbc37709b2657a25ade5cbd1d2f95",
+      "scores": {
+        "BF16": {
+          "loss": 578.7053631986491,
+          "agree": 128,
+          "correct": 30
+        },
+        "INT8-Q14": {
+          "loss": 580.9608323732391,
+          "agree": 119,
+          "correct": 33
+        },
+        "Log8-Q14": {
+          "loss": 578.5597236370668,
+          "agree": 114,
+          "correct": 29
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1223",
+      "tokens": 128,
+      "ids_sha256": "f62a6569564327fe95725d0209ff9fcb27327712c66d147f770ff4bb65727b75",
+      "scores": {
+        "BF16": {
+          "loss": 541.8741715890937,
+          "agree": 128,
+          "correct": 35
+        },
+        "INT8-Q14": {
+          "loss": 546.4908688843716,
+          "agree": 113,
+          "correct": 36
+        },
+        "Log8-Q14": {
+          "loss": 544.8867162708775,
+          "agree": 117,
+          "correct": 37
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1265",
+      "tokens": 128,
+      "ids_sha256": "8afd4038554ab5497445d3ba2319940d80de36995f62382c906a3816774ef428",
+      "scores": {
+        "BF16": {
+          "loss": 451.09249470732175,
+          "agree": 128,
+          "correct": 45
+        },
+        "INT8-Q14": {
+          "loss": 454.1394026116468,
+          "agree": 118,
+          "correct": 42
+        },
+        "Log8-Q14": {
+          "loss": 452.5098763513379,
+          "agree": 119,
+          "correct": 45
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1319",
+      "tokens": 128,
+      "ids_sha256": "4dc55d5dcbc30e25f2f053d66c5339fe1cbf7bca654db2a2ebf70bcc7c9c2fbc",
+      "scores": {
+        "BF16": {
+          "loss": 350.35843467595987,
+          "agree": 128,
+          "correct": 55
+        },
+        "INT8-Q14": {
+          "loss": 357.28291748743504,
+          "agree": 118,
+          "correct": 55
+        },
+        "Log8-Q14": {
+          "loss": 354.0607771612704,
+          "agree": 113,
+          "correct": 54
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1382",
+      "tokens": 128,
+      "ids_sha256": "05c04f8e3c5fe05d03c007160a1fa72874ff17a431350ef8743e43609f2f1253",
+      "scores": {
+        "BF16": {
+          "loss": 339.8326602787711,
+          "agree": 128,
+          "correct": 62
+        },
+        "INT8-Q14": {
+          "loss": 349.0340072144754,
+          "agree": 119,
+          "correct": 61
+        },
+        "Log8-Q14": {
+          "loss": 341.92988213535864,
+          "agree": 120,
+          "correct": 59
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1430",
+      "tokens": 128,
+      "ids_sha256": "dc38864985a125f7102f844c8237b8706a4988b7dc7cea83cb985171ed6fb819",
+      "scores": {
+        "BF16": {
+          "loss": 433.26926854476915,
+          "agree": 128,
+          "correct": 46
+        },
+        "INT8-Q14": {
+          "loss": 447.36072812967177,
+          "agree": 118,
+          "correct": 44
+        },
+        "Log8-Q14": {
+          "loss": 431.0145088566351,
+          "agree": 112,
+          "correct": 45
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1496",
+      "tokens": 128,
+      "ids_sha256": "7be42b90c54a4bd14d0fd1162610de7e750f81496123168ce8c34ca71d6df603",
+      "scores": {
+        "BF16": {
+          "loss": 423.84083758620545,
+          "agree": 128,
+          "correct": 42
+        },
+        "INT8-Q14": {
+          "loss": 432.0976292048581,
+          "agree": 102,
+          "correct": 41
+        },
+        "Log8-Q14": {
+          "loss": 426.81920283148065,
+          "agree": 113,
+          "correct": 44
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1652",
+      "tokens": 128,
+      "ids_sha256": "074a1cefeb1de2a0689788878a06d9d25614a371aaa464cd0c863ede9c2f0a9f",
+      "scores": {
+        "BF16": {
+          "loss": 387.69734360068105,
+          "agree": 128,
+          "correct": 53
+        },
+        "INT8-Q14": {
+          "loss": 391.34773062734166,
+          "agree": 115,
+          "correct": 52
+        },
+        "Log8-Q14": {
+          "loss": 389.65861669857986,
+          "agree": 119,
+          "correct": 51
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1731",
+      "tokens": 128,
+      "ids_sha256": "ceb845b638608d9c447690286d2e4836789f6535828407d13e0f3382bc817b49",
+      "scores": {
+        "BF16": {
+          "loss": 365.7018645924254,
+          "agree": 128,
+          "correct": 54
+        },
+        "INT8-Q14": {
+          "loss": 373.7102546417591,
+          "agree": 122,
+          "correct": 55
+        },
+        "Log8-Q14": {
+          "loss": 361.2763314417971,
+          "agree": 114,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "1833",
+      "tokens": 128,
+      "ids_sha256": "859f8492db07b70f76e73e22a10c1edfd1c3d6d6b78f256e350fabce6db4b412",
+      "scores": {
+        "BF16": {
+          "loss": 349.0821843421145,
+          "agree": 128,
+          "correct": 56
+        },
+        "INT8-Q14": {
+          "loss": 351.13277677597944,
+          "agree": 116,
+          "correct": 57
+        },
+        "Log8-Q14": {
+          "loss": 351.10357871907763,
+          "agree": 116,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2093",
+      "tokens": 128,
+      "ids_sha256": "e5a840095cbef0a1b0fb4f1871c50c56f9406e71ae7d51c059a6dd89910a6fd9",
+      "scores": {
+        "BF16": {
+          "loss": 508.2517939573445,
+          "agree": 128,
+          "correct": 33
+        },
+        "INT8-Q14": {
+          "loss": 508.9939339997072,
+          "agree": 114,
+          "correct": 31
+        },
+        "Log8-Q14": {
+          "loss": 509.7604448980419,
+          "agree": 116,
+          "correct": 32
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2159",
+      "tokens": 128,
+      "ids_sha256": "513cc96e16638371633ce39744dde46b2e90c4c10c07235917290bb2f35d8d64",
+      "scores": {
+        "BF16": {
+          "loss": 377.4055689199595,
+          "agree": 128,
+          "correct": 63
+        },
+        "INT8-Q14": {
+          "loss": 382.0361800508399,
+          "agree": 117,
+          "correct": 58
+        },
+        "Log8-Q14": {
+          "loss": 377.9461227201973,
+          "agree": 120,
+          "correct": 64
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2227",
+      "tokens": 128,
+      "ids_sha256": "1d95e7539fec098238ecdc4743a89d4e845b156c8160971d47669b9a47ec0b40",
+      "scores": {
+        "BF16": {
+          "loss": 385.71387091407087,
+          "agree": 128,
+          "correct": 51
+        },
+        "INT8-Q14": {
+          "loss": 396.4156439923099,
+          "agree": 113,
+          "correct": 49
+        },
+        "Log8-Q14": {
+          "loss": 387.0018485497567,
+          "agree": 112,
+          "correct": 51
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2249",
+      "tokens": 128,
+      "ids_sha256": "996b40e5e29238421891d4ce553237398b1af57931507a93f8583b08d5c877fe",
+      "scores": {
+        "BF16": {
+          "loss": 421.40810013964074,
+          "agree": 128,
+          "correct": 42
+        },
+        "INT8-Q14": {
+          "loss": 428.0489182708552,
+          "agree": 121,
+          "correct": 41
+        },
+        "Log8-Q14": {
+          "loss": 421.2122817931813,
+          "agree": 114,
+          "correct": 43
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2315",
+      "tokens": 128,
+      "ids_sha256": "b0914299ff911b55c0cb88b9b6584254bff4a988815621351399c5cf19846b01",
+      "scores": {
+        "BF16": {
+          "loss": 440.29868871334475,
+          "agree": 128,
+          "correct": 43
+        },
+        "INT8-Q14": {
+          "loss": 443.9989506211132,
+          "agree": 115,
+          "correct": 42
+        },
+        "Log8-Q14": {
+          "loss": 439.7576044721063,
+          "agree": 111,
+          "correct": 44
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2342",
+      "tokens": 128,
+      "ids_sha256": "15cf68e5562ebd3b8695e47c237c3b873f40415e159f284a2eebc41a81a4ca05",
+      "scores": {
+        "BF16": {
+          "loss": 406.5980047861958,
+          "agree": 128,
+          "correct": 52
+        },
+        "INT8-Q14": {
+          "loss": 407.61192571222637,
+          "agree": 119,
+          "correct": 52
+        },
+        "Log8-Q14": {
+          "loss": 406.9257068172592,
+          "agree": 117,
+          "correct": 49
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2441",
+      "tokens": 128,
+      "ids_sha256": "6a6ae01f3db4734ff5df678718e28ccce03b842219760da6e79bf764ac9abcf0",
+      "scores": {
+        "BF16": {
+          "loss": 367.0675451098941,
+          "agree": 128,
+          "correct": 56
+        },
+        "INT8-Q14": {
+          "loss": 372.7519902450731,
+          "agree": 116,
+          "correct": 55
+        },
+        "Log8-Q14": {
+          "loss": 363.49144841742236,
+          "agree": 112,
+          "correct": 54
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2565",
+      "tokens": 128,
+      "ids_sha256": "9e121f1e3f77dfbe611806321305435a4c51703c2faf8336e24ae1f9e2ebd556",
+      "scores": {
+        "BF16": {
+          "loss": 435.04146775370464,
+          "agree": 128,
+          "correct": 49
+        },
+        "INT8-Q14": {
+          "loss": 436.7499612971442,
+          "agree": 111,
+          "correct": 49
+        },
+        "Log8-Q14": {
+          "loss": 436.5139547419967,
+          "agree": 117,
+          "correct": 50
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2594",
+      "tokens": 128,
+      "ids_sha256": "cc3fbe5973d24a8e888c20e563b2ab030ffe4fe2ffe34d4acc1c98862aefeed9",
+      "scores": {
+        "BF16": {
+          "loss": 423.59520566428546,
+          "agree": 128,
+          "correct": 56
+        },
+        "INT8-Q14": {
+          "loss": 425.8214309082832,
+          "agree": 113,
+          "correct": 57
+        },
+        "Log8-Q14": {
+          "loss": 429.1906850625528,
+          "agree": 110,
+          "correct": 55
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2726",
+      "tokens": 128,
+      "ids_sha256": "5dbf06b2a263bdac3981c73c37d607840393563e7fd0be4a1e11d49677d74c7b",
+      "scores": {
+        "BF16": {
+          "loss": 364.8848031125963,
+          "agree": 128,
+          "correct": 50
+        },
+        "INT8-Q14": {
+          "loss": 370.8450619271025,
+          "agree": 116,
+          "correct": 52
+        },
+        "Log8-Q14": {
+          "loss": 365.42666787514463,
+          "agree": 117,
+          "correct": 52
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2789",
+      "tokens": 128,
+      "ids_sha256": "fdbb0c36d997c89840acf200762fb78b035b73a69bf54789c8686e587b7a6173",
+      "scores": {
+        "BF16": {
+          "loss": 442.48903565318324,
+          "agree": 128,
+          "correct": 46
+        },
+        "INT8-Q14": {
+          "loss": 449.8915593829006,
+          "agree": 116,
+          "correct": 42
+        },
+        "Log8-Q14": {
+          "loss": 440.87163537577726,
+          "agree": 112,
+          "correct": 43
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "2991",
+      "tokens": 128,
+      "ids_sha256": "99d362ba1ccb1e98dabdd4bb04fd3d764f4a394fe8750a27f075dd4e7d95d3de",
+      "scores": {
+        "BF16": {
+          "loss": 284.6792582307826,
+          "agree": 128,
+          "correct": 59
+        },
+        "INT8-Q14": {
+          "loss": 287.6297151265899,
+          "agree": 119,
+          "correct": 58
+        },
+        "Log8-Q14": {
+          "loss": 287.2699902327877,
+          "agree": 117,
+          "correct": 62
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3218",
+      "tokens": 128,
+      "ids_sha256": "c6b0e1835b127c56d1ae41063d644582dff56ceeb6b222860854b2996c3ffadd",
+      "scores": {
+        "BF16": {
+          "loss": 398.4904427784495,
+          "agree": 128,
+          "correct": 46
+        },
+        "INT8-Q14": {
+          "loss": 402.0146152084926,
+          "agree": 115,
+          "correct": 46
+        },
+        "Log8-Q14": {
+          "loss": 401.45191589929163,
+          "agree": 119,
+          "correct": 46
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3265",
+      "tokens": 128,
+      "ids_sha256": "6b6a44c2c8e4cd0c607a84a25b277bc09dfc428688da7eb2acfc9523d0da365e",
+      "scores": {
+        "BF16": {
+          "loss": 458.2347829298815,
+          "agree": 128,
+          "correct": 46
+        },
+        "INT8-Q14": {
+          "loss": 465.1073988946446,
+          "agree": 115,
+          "correct": 45
+        },
+        "Log8-Q14": {
+          "loss": 460.26704980112845,
+          "agree": 112,
+          "correct": 43
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3296",
+      "tokens": 128,
+      "ids_sha256": "218bd05484a0a22be8aaa28cb5b5e6f6968b87987b3e9e3d5bcb02b6eb7c23b1",
+      "scores": {
+        "BF16": {
+          "loss": 415.2874675546991,
+          "agree": 128,
+          "correct": 55
+        },
+        "INT8-Q14": {
+          "loss": 421.24101855354274,
+          "agree": 119,
+          "correct": 55
+        },
+        "Log8-Q14": {
+          "loss": 414.6670366435428,
+          "agree": 116,
+          "correct": 55
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3355",
+      "tokens": 128,
+      "ids_sha256": "727c6a58767b44fe5b395e32e4a8109e27f653c4b4eb4677240ee5d19881341e",
+      "scores": {
+        "BF16": {
+          "loss": 383.4030568173621,
+          "agree": 128,
+          "correct": 52
+        },
+        "INT8-Q14": {
+          "loss": 387.0589033222641,
+          "agree": 115,
+          "correct": 47
+        },
+        "Log8-Q14": {
+          "loss": 389.42815698718186,
+          "agree": 113,
+          "correct": 52
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3399",
+      "tokens": 128,
+      "ids_sha256": "fbf990262e8ad6ed0fd7b0a94bcb05e41669d71f6cee3f6d5bdacbaf2d042b22",
+      "scores": {
+        "BF16": {
+          "loss": 407.1085957926698,
+          "agree": 128,
+          "correct": 51
+        },
+        "INT8-Q14": {
+          "loss": 412.4646394679439,
+          "agree": 118,
+          "correct": 51
+        },
+        "Log8-Q14": {
+          "loss": 410.4837649933761,
+          "agree": 116,
+          "correct": 53
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3426",
+      "tokens": 128,
+      "ids_sha256": "ee2d7ca64baf231c52d02b7929d172bf8e38938826879c0f7bf8d019bac6c999",
+      "scores": {
+        "BF16": {
+          "loss": 380.0043313498609,
+          "agree": 128,
+          "correct": 49
+        },
+        "INT8-Q14": {
+          "loss": 389.1399573844392,
+          "agree": 118,
+          "correct": 50
+        },
+        "Log8-Q14": {
+          "loss": 382.8743236679584,
+          "agree": 117,
+          "correct": 50
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3454",
+      "tokens": 128,
+      "ids_sha256": "757bbcb0a1820ca300dc3f06277d7b55946f4a059282c8c8887b836d58856c56",
+      "scores": {
+        "BF16": {
+          "loss": 411.22605909896083,
+          "agree": 128,
+          "correct": 49
+        },
+        "INT8-Q14": {
+          "loss": 416.6673749880865,
+          "agree": 110,
+          "correct": 51
+        },
+        "Log8-Q14": {
+          "loss": 411.20324528735364,
+          "agree": 111,
+          "correct": 51
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3614",
+      "tokens": 128,
+      "ids_sha256": "15507954a3741e04400f6f882739d0dee0eb4aed89e74b025a5bbd594ecf0887",
+      "scores": {
+        "BF16": {
+          "loss": 375.70029839361086,
+          "agree": 128,
+          "correct": 50
+        },
+        "INT8-Q14": {
+          "loss": 380.95545791462064,
+          "agree": 118,
+          "correct": 49
+        },
+        "Log8-Q14": {
+          "loss": 377.23694298695773,
+          "agree": 116,
+          "correct": 49
+        }
+      }
+    },
+    {
+      "domain": "wiki",
+      "source": "3636",
+      "tokens": 128,
+      "ids_sha256": "966dd67d7c52c6c84e2e7c57a3a781b1ce39b8d23f6687e22f32fd3139bea3b6",
+      "scores": {
+        "BF16": {
+          "loss": 352.35581780195935,
+          "agree": 128,
+          "correct": 64
+        },
+        "INT8-Q14": {
+          "loss": 354.16900775465183,
+          "agree": 118,
+          "correct": 65
+        },
+        "Log8-Q14": {
+          "loss": 351.33556947286706,
+          "agree": 119,
+          "correct": 61
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/algebra_layer.py",
+      "tokens": 128,
+      "ids_sha256": "7b3ea0bfda659029eed8050012f1e11d18631e72bd349e8b896a8bda441e3cfc",
+      "scores": {
+        "BF16": {
+          "loss": 473.0402261503623,
+          "agree": 128,
+          "correct": 53
+        },
+        "INT8-Q14": {
+          "loss": 474.91203075496014,
+          "agree": 117,
+          "correct": 52
+        },
+        "Log8-Q14": {
+          "loss": 474.838825241226,
+          "agree": 112,
+          "correct": 53
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/algo_discovery.py",
+      "tokens": 128,
+      "ids_sha256": "53df726464adbf92c305e24872f3d1db702369cbde8ab45d4710a03b578b669a",
+      "scores": {
+        "BF16": {
+          "loss": 526.0853681048611,
+          "agree": 128,
+          "correct": 42
+        },
+        "INT8-Q14": {
+          "loss": 533.6882312101079,
+          "agree": 113,
+          "correct": 40
+        },
+        "Log8-Q14": {
+          "loss": 532.2360593436752,
+          "agree": 113,
+          "correct": 45
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/anti_circle.py",
+      "tokens": 128,
+      "ids_sha256": "880d0a7a7f903f9ae46a5bb172e9fd549625f415d1887cc2a16ef43d7898a3e6",
+      "scores": {
+        "BF16": {
+          "loss": 391.80329582327977,
+          "agree": 128,
+          "correct": 65
+        },
+        "INT8-Q14": {
+          "loss": 391.1592709220422,
+          "agree": 110,
+          "correct": 65
+        },
+        "Log8-Q14": {
+          "loss": 389.10265701418393,
+          "agree": 119,
+          "correct": 66
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/apply.py",
+      "tokens": 128,
+      "ids_sha256": "f5093e4205eef249ad2fc1bde76698204c25a348d989dab3d9c71b5cd58cef4a",
+      "scores": {
+        "BF16": {
+          "loss": 514.4427069444209,
+          "agree": 128,
+          "correct": 38
+        },
+        "INT8-Q14": {
+          "loss": 515.642983790487,
+          "agree": 118,
+          "correct": 41
+        },
+        "Log8-Q14": {
+          "loss": 521.5376264490187,
+          "agree": 112,
+          "correct": 39
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/atlas_server.py",
+      "tokens": 128,
+      "ids_sha256": "be63564aaa402942a799adb40ca0e793febe27e2215d50acb04a04e8ccf9293e",
+      "scores": {
+        "BF16": {
+          "loss": 620.0231659282872,
+          "agree": 128,
+          "correct": 37
+        },
+        "INT8-Q14": {
+          "loss": 625.2972696206998,
+          "agree": 119,
+          "correct": 36
+        },
+        "Log8-Q14": {
+          "loss": 623.7670209881617,
+          "agree": 115,
+          "correct": 38
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/bilinear_tensor_gpu.py",
+      "tokens": 128,
+      "ids_sha256": "e18d2d3fec1f7deb826d4ca9fe4a2574af8ec61b7fafc234e1b49627906be8ea",
+      "scores": {
+        "BF16": {
+          "loss": 544.4770317607909,
+          "agree": 128,
+          "correct": 40
+        },
+        "INT8-Q14": {
+          "loss": 542.9360932788404,
+          "agree": 117,
+          "correct": 43
+        },
+        "Log8-Q14": {
+          "loss": 544.1607247467036,
+          "agree": 113,
+          "correct": 41
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/boundary.py",
+      "tokens": 128,
+      "ids_sha256": "44aad2769174ef82e8b603862dc3ebf4c77838dcdc00ec1805938c4cfafa3d68",
+      "scores": {
+        "BF16": {
+          "loss": 541.3869547084905,
+          "agree": 128,
+          "correct": 37
+        },
+        "INT8-Q14": {
+          "loss": 551.7237305091694,
+          "agree": 113,
+          "correct": 37
+        },
+        "Log8-Q14": {
+          "loss": 548.6679307688028,
+          "agree": 120,
+          "correct": 37
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/canonical.py",
+      "tokens": 128,
+      "ids_sha256": "c44f3d42fabe9b5e069e8fcfc1e17af49de05226c511d0688a2d2b1955f9e419",
+      "scores": {
+        "BF16": {
+          "loss": 476.04995568824233,
+          "agree": 128,
+          "correct": 43
+        },
+        "INT8-Q14": {
+          "loss": 481.0017982426216,
+          "agree": 114,
+          "correct": 43
+        },
+        "Log8-Q14": {
+          "loss": 472.3135674147052,
+          "agree": 119,
+          "correct": 45
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/certify_compact.py",
+      "tokens": 128,
+      "ids_sha256": "1cfab66491d851eed5432ccb52851479935a9c9af2fe29c5d56c45eb8ece1245",
+      "scores": {
+        "BF16": {
+          "loss": 382.9063331265352,
+          "agree": 128,
+          "correct": 58
+        },
+        "INT8-Q14": {
+          "loss": 379.00482706360344,
+          "agree": 122,
+          "correct": 57
+        },
+        "Log8-Q14": {
+          "loss": 386.4236321769422,
+          "agree": 120,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/certify_constants.py",
+      "tokens": 128,
+      "ids_sha256": "78c689366c92e368d57b6453c5b9a5351e0cade43272f69c16d3a9a83627a10c",
+      "scores": {
+        "BF16": {
+          "loss": 371.51577121469745,
+          "agree": 128,
+          "correct": 61
+        },
+        "INT8-Q14": {
+          "loss": 376.57136302784784,
+          "agree": 117,
+          "correct": 62
+        },
+        "Log8-Q14": {
+          "loss": 371.92847984607215,
+          "agree": 118,
+          "correct": 59
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/certify_functions.py",
+      "tokens": 128,
+      "ids_sha256": "30d77df492daf1b15e4a96965dc69c5e60093265ccede5d0c16c1e4fe0b04107",
+      "scores": {
+        "BF16": {
+          "loss": 364.23971686779987,
+          "agree": 128,
+          "correct": 63
+        },
+        "INT8-Q14": {
+          "loss": 363.98446590318053,
+          "agree": 118,
+          "correct": 62
+        },
+        "Log8-Q14": {
+          "loss": 366.4638865055167,
+          "agree": 120,
+          "correct": 62
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/certify_laws.py",
+      "tokens": 128,
+      "ids_sha256": "ad97a7a955ec2f9e0656759f8f99d49e44085e9ab0b9ea4a1b98accb1c5540f0",
+      "scores": {
+        "BF16": {
+          "loss": 560.4217985041905,
+          "agree": 128,
+          "correct": 41
+        },
+        "INT8-Q14": {
+          "loss": 563.9959876465145,
+          "agree": 114,
+          "correct": 40
+        },
+        "Log8-Q14": {
+          "loss": 567.4621657791431,
+          "agree": 112,
+          "correct": 40
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/certify_registry.py",
+      "tokens": 128,
+      "ids_sha256": "5394529b546fa56e7c84267ba4a54164ad89044762d7df550640c12862cf38ac",
+      "scores": {
+        "BF16": {
+          "loss": 414.49147568091576,
+          "agree": 128,
+          "correct": 55
+        },
+        "INT8-Q14": {
+          "loss": 416.5848076508555,
+          "agree": 115,
+          "correct": 59
+        },
+        "Log8-Q14": {
+          "loss": 417.14120243961224,
+          "agree": 118,
+          "correct": 56
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/certify_trigonometry.py",
+      "tokens": 128,
+      "ids_sha256": "d4a4f89272375e4a3049b86fc697f96819d9500c758e22ada76e9f290bcb8621",
+      "scores": {
+        "BF16": {
+          "loss": 363.1290916897415,
+          "agree": 128,
+          "correct": 64
+        },
+        "INT8-Q14": {
+          "loss": 360.0827255373006,
+          "agree": 120,
+          "correct": 65
+        },
+        "Log8-Q14": {
+          "loss": 363.9156465587439,
+          "agree": 121,
+          "correct": 64
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/circuit.py",
+      "tokens": 128,
+      "ids_sha256": "99c3ba8efbfcd1711a6365f1a8ed681ba712a24b9a6c02a213130d126e533674",
+      "scores": {
+        "BF16": {
+          "loss": 502.01894531818107,
+          "agree": 128,
+          "correct": 43
+        },
+        "INT8-Q14": {
+          "loss": 502.84007539693266,
+          "agree": 122,
+          "correct": 41
+        },
+        "Log8-Q14": {
+          "loss": 502.5064500221051,
+          "agree": 114,
+          "correct": 42
+        }
+      }
+    },
+    {
+      "domain": "python",
+      "source": "eml/clifford.py",
+      "tokens": 128,
+      "ids_sha256": "d34b1a60b57145388d13413eeaf723ebf26fdeb803d5636222d2fcac35491806",
+      "scores": {
+        "BF16": {
+          "loss": 531.1385626036208,
+          "agree": 128,
+          "correct": 40
+        },
+        "INT8-Q14": {
+          "loss": 533.3258671395015,
+          "agree": 116,
+          "correct": 40
+        },
+        "Log8-Q14": {
+          "loss": 533.726138085709,
+          "agree": 117,
+          "correct": 41
+        }
+      }
+    }
+  ]
+}

@@ -66,6 +66,9 @@ def test_routed_internal_timing():
         ("bank.sv.snapshot", "module r1_parallel", "module invalid"),
         ("smoke.sv.snapshot", "module r1_f2_smoke", "module invalid"),
         ("r1_exec.sv.snapshot", "module r1_exec", "module invalid"),
+        ("qwen_fixed_qf_pe.v.snapshot", "module qf_mshift", "module invalid"),
+        ("qwen_stream_bank.sv.snapshot", "module bank", "module invalid"),
+        ("qwen_hbm_hbm_bank.sv.snapshot", "module hbm_bank", "module invalid"),
     ],
 )
 def test_reject_damaged_evidence(tmp_path, file, old, new):

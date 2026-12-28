@@ -63,3 +63,45 @@ def test_fail_closed():
         with pytest.raises(SystemExit) as exc:
             pilot.main(["--case", "gelu", "--budget", value])
         assert exc.value.code == 2
+
+
+@pytest.mark.parametrize("dtype", pilot.DTYPES)
+def test_matched_cpu_audit(dtype, tmp_path, capsys):
+    pytest.importorskip("torch")
+    output, summary = tmp_path/"audit.json", tmp_path/"audit.md"
+    assert pilot.main(["--allow-source-mismatch", "--case", "gelu", "--budget", "5e-4", "--dtype", dtype,
+                       "--size", "257", "--rounds", "2", "--calls", "1",
+                       "--rounding-model", "fast-math", "--ulp-tolerance", "3",
+                       "--json", str(output), "--markdown", str(summary)]) == 0
+    report = json.loads(output.read_text())
+    assert report == json.loads(capsys.readouterr().out)
+    assert report["device"] == "cpu" and report["dtype"] == dtype
+    assert "fast-math allows 3" in summary.read_text()
+    for key in ("baseline", "candidate"):
+        stats = report["timing_ns_per_batch"]["gelu"][key]
+        assert len(stats["raw"]) == 2 and stats["minimum"] > 0
+        e = report["sampled"]["gelu"]["rounding"][key]
+        assert e["within_tolerance"] == (e["max_ulp"] <= 3)
+
+
+def test_rounding_distance():
+    torch = pytest.importorskip("torch")
+    ref = torch.tensor([-1., -0., 1.], dtype=torch.float64)
+    actual = torch.nextafter(ref.float(), torch.ones(3))
+    assert pilot.rounding_error(torch, actual, ref, 1)["max_ulp"] == 1
+    assert not pilot.rounding_error(torch, actual, ref, 0)["within_tolerance"]
+
+
+def test_no_gpu_fallback(monkeypatch):
+    torch = pytest.importorskip("torch")
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    with pytest.raises(SystemExit) as err:
+        pilot.main(["--device", "gpu", "--case", "hardsigmoid"])
+    assert err.value.code == 2
+
+
+@pytest.mark.parametrize("flag,value", [("--ulp-tolerance", "nan"), ("--ulp-tolerance", "-1"),
+                                       ("--calls", "0"), ("--size", "1"), ("--rounds", "-1")])
+def test_bad_runtime_args(flag, value):
+    with pytest.raises(SystemExit):
+        pilot.main([flag, value])

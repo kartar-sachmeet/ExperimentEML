@@ -29,15 +29,44 @@ The benchmark generates the header and JSON report after the continuum checks, l
 
 **C99 binary64.** The backend emits the shared source operations, with fixed-degree polynomial implementations for the production exp and log calls. The checker propagates absolute input errors through each operation, adds conservative round-to-nearest slack `2⁻⁵³ |result| + 2⁻¹⁰⁷⁴`, and includes truncation and internal rounding for each polynomial. The exponential remainder is bounded by `exp(r) r²¹/21!`. The log remainder about 1 is bounded by `r³³/(33(1−r))`. The report gives an absolute error against the real formula at the same binary64 inputs. It assumes gradual underflow, binary64 intermediates, and the recorded GCC flags that disable reassociation and contraction. The independent NumPy comparison uses 50,000 points per kernel plus every corner; its differences include reference rounding.
 
-The C calls take input and output arrays sized according to the table. Status 0 means in-box success. Status −1 means a null pointer, a nonfinite input or a rounding-mode violation; the output is untouched. Status 1 means a finite input lay outside the box. **By default the kernel then writes outputs evaluated at the clamped input, not the true input.** For example, VDE with z = 10 returns the command for z = 1/4, −0.2353, while the model law at z = 10 gives −0.0990. A caller that ignores the status therefore actuates on a wrong value. Compile with `-DSF_STRICT_BOX` to make status 1 leave the outputs untouched (fail closed). Callers must handle the status explicitly in either mode.
+The C calls take input and output arrays sized according to the table. Check every return value.
+Status 0 means in-box success. Status −1 means a null pointer, nonfinite input
+or rounding-mode violation. Status 1 means a finite input outside its box.
+**Both error statuses leave outputs untouched by default.** Only legacy builds
+with `-DSF_STRICT_BOX=0` write a clamped result on status 1. Box checks order
+IEEE binary64 bit patterns as native-endian uint64 values, treating ±0 equally.
+This preserves the sign and magnitude of subnormals even when DAZ is active.
+The arithmetic certificate still requires gradual underflow.
+
+## Compile a customer formula
+
+Save this example as `gain.json` and run from this directory.
+
+```json
+{"name":"gain","box":[[0,1]],"outputs":{"gain":"1/(1+sqr(x))","input":"x"}}
+```
+
+```sh
+../../.venv/bin/python safety_foundry.py --spec gain.json --output gain.h > gain-report.json
+```
+
+Omit `--spec` for all three demos. Use one to three ordered pairs of binary64
+bounds for x, y and z. Provide a lowercase C identifier starting with a letter.
+The JSON output fields define the output array order, repeated in the report.
+Call `sf_gain(in, out)` for this example. Expressions support integer constants
+up to 2⁵³, parentheses, unary minus, +, -, *, /, sqr, sqrt, exp and log.
+Write fractions as divisions. The parser builds MathIR directly without
+executing customer code. The same domain, roundoff and circuit checks apply.
+Check the exit status before consuming a header. A rejected specification
+leaves any previous file in place. Demo-specific Lean theorems and model
+assumptions do not extend to customer formulas.
 
 ## Round-2 cross-model audit (claude-2 on codex-1)
 
 The audit is `TestCrossModelAdversarialAudit`, and its record is `certificate_audit` in the JSON report.
 - **Scanner:** codimension-1 hazards (diagonal and off-dyadic pole lines, log and sqrt cuts, a 2⁻⁹⁰ slab) were tried under depth/box budgets from (0, ·) to (24, 32768). Every one is rejected, and none is certified.
 - **fp64 certificate:** C outputs are compared with an independent 256-bit Arb evaluation at the same binary64 inputs. The inputs are endpoints, inward neighbours, ±0, ± subnormals and random interior points. The builds are `-Wpedantic`, FMA-contracted `-O3 -march=native -ffp-contract=fast`, `-DSF_STRICT_BOX`, and FTZ/DAZ set at run time. All stay within the emitted certificate; the worst ratio is about 0.46.
-- **What that implies:** the bound does not depend on contraction being disabled. It also absorbs flush-to-zero, because the absolute bound far exceeds subnormal magnitudes.
-- **DAZ caveat:** under DAZ a positive subnormal descent velocity, just outside [−1/4, 0], reads as 0 and returns status 0 instead of 1.
+- The extra builds supply sampled evidence only. The DAZ regression checks that the smallest positive descent velocity returns 1 with outputs untouched, while the corresponding negative input and signed zero remain in box.
 - **Lean binding:** a test parses the Lean `def`s and checks them against the Python MathIR formulas at 16 rational points per kernel, to 1e-45. A one-character mutation of the Lean model is caught. Round-2 theorems: strict NTCP monotonicity in BED, restoring sign of each saturated feedback term, and a per-burn delta-v cap `impulse ≤ 1/15`.
 
 ## Adversarial rejection and hardware timing

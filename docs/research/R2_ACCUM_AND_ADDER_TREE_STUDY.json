@@ -1,0 +1,1805 @@
+{
+  "study": "Items 13 & 14: Narrowed Accumulators, Capture/Drain Audit, and Small Adder Trees (4-Context Weight Sharing)",
+  "date": "2026-12-25",
+  "spend_usd": 0.0,
+  "technology": "Nangate45 45nm OpenROAD post-route + OpenRCX SPEF + extracted-parasitic SDF glitch power (200 MHz, 16 MACs/clock)",
+  "sram_models": {
+    "analytic_45nm_pj_per_bit": 0.15625,
+    "analytic_source": "hardware/r2_tile/system_energy.py (5/32 = 0.15625 pJ/bit)",
+    "fakeram45_post_route_pj_per_bit": 0.334673,
+    "fakeram45_source": "docs/research/R2_SRAM_PHYSICAL_PNR.json (171.3528 pJ / 512 b)"
+  },
+  "item13_bitwidth_audit": {
+    "log8_q14": {
+      "max_abs_term": 16384,
+      "max_abs_sum_at_16383": 268419072,
+      "exact_signed_bits_at_16383": 29,
+      "max_safe_depth_at_exact_bits": 16383,
+      "max_safe_depth_at_29b": 16383,
+      "fits_29b_at_16383": true,
+      "fits_29b_at_16384": false
+    },
+    "int8_symmetric_127": {
+      "max_abs_term": 16129,
+      "max_abs_sum_at_16383": 264241407,
+      "exact_signed_bits_at_16383": 29,
+      "max_safe_depth_at_exact_bits": 16643,
+      "max_safe_depth_at_29b": 16643,
+      "fits_29b_at_16383": true,
+      "fits_29b_at_16384": true
+    },
+    "int8_full_twos_comp": {
+      "max_abs_term": 16384,
+      "max_abs_sum_at_16383": 268419072,
+      "exact_signed_bits_at_16383": 29,
+      "max_safe_depth_at_exact_bits": 16383,
+      "max_safe_depth_at_29b": 16383,
+      "fits_29b_at_16383": true,
+      "fits_29b_at_16384": false
+    },
+    "fp8_e4m3_finite_exact": {
+      "max_abs_term": 50176,
+      "max_abs_sum_at_16383": 822033408,
+      "exact_signed_bits_at_16383": 31,
+      "max_safe_depth_at_exact_bits": 21399,
+      "max_safe_depth_at_29b": 5349,
+      "fits_29b_at_16383": false,
+      "fits_29b_at_16384": false
+    },
+    "fp8_e4m3_all256_exact": {
+      "max_abs_term": 57600,
+      "max_abs_sum_at_16383": 943660800,
+      "exact_signed_bits_at_16383": 31,
+      "max_safe_depth_at_exact_bits": 18641,
+      "max_safe_depth_at_29b": 4660,
+      "fits_29b_at_16383": false,
+      "fits_29b_at_16384": false
+    },
+    "fp8_e4m3_q14_aligned": {
+      "max_abs_term": 12544,
+      "max_abs_sum_at_16383": 205508352,
+      "exact_signed_bits_at_16383": 29,
+      "max_safe_depth_at_exact_bits": 21399,
+      "max_safe_depth_at_29b": 21399,
+      "fits_29b_at_16383": true,
+      "fits_29b_at_16384": true
+    }
+  },
+  "item13_r2_64x4_capture_and_drain_audit": {
+    "source_files": [
+      "hardware/r2_tile/tile.sv",
+      "hardware/r2_tile/cluster.sv",
+      "hardware/r2_tile/vector.sv",
+      "hardware/r1_local/pe.sv"
+    ],
+    "depth_port_edge_case": "r2_tile.depth_minus_one is 14 bits [13:0] (values 0..16383 -> depth 1..16384). At depth=16383 (depth_minus_one<=16382), Log8 max |sum| = 16383*16384 = 268,419,072 <= 2^28-1 (fits 29b). At depth=16384 (depth_minus_one=16383), all-max positive sum = +2^28 = 268,435,456 overflows 29b by +1 (either cap depth_minus_one <= 16382 or use 30b if depth=16384 must be supported without saturation).",
+    "accumulators_64x4": {
+      "count": 256,
+      "bits_before": 32,
+      "bits_after": 29,
+      "ffs_saved": 768
+    },
+    "capture_registers_64x4": {
+      "rtl_symbol": "r2_row.saved[0:3] (64 rows x 4 contexts = 256 capture regs)",
+      "count": 256,
+      "bits_before": 32,
+      "bits_after": 29,
+      "ffs_saved": 768,
+      "mux_narrowed": "64 x (4:1 mux) from 32b -> 29b; results bus 2048b -> 1856b (-192 wires); pair select 32:1 mux 64b -> 58b"
+    },
+    "drain_r2_scale_2_lanes": {
+      "rtl_symbol": "r2_cluster_v2 -> 2 x r2_scale (4 radix-16 pipeline stages each)",
+      "dot_in_bits": {
+        "before": 32,
+        "after": 29
+      },
+      "mag_bits": {
+        "before": 32,
+        "after": 28,
+        "note": "|dot| <= 268,419,072 < 2^28 for D<=16,383"
+      },
+      "acc_bits": {
+        "before": 48,
+        "after": 44,
+        "note": "28b mag * 16b exp_rom coeff"
+      },
+      "extended_shifter_bits": {
+        "before": 100,
+        "after": 96
+      },
+      "base_and_y_bits": {
+        "before": 32,
+        "after": 32,
+        "note": "Q16 post-scaled linear output MUST stay 32b"
+      },
+      "ffs_saved_2_lanes": 64
+    },
+    "total_64x4_ffs_saved": 1600,
+    "baseline_sram_pnr_total_ffs": 17184,
+    "total_ff_reduction_pct": 9.31
+  },
+  "item13_narrowing_deltas": {
+    "log8_29_vs_32": {
+      "narrow": "tile16_r2_log8_acc29",
+      "wide": "tile16_r2_log8_acc32",
+      "dff_saved": 48,
+      "area_delta_pct": -6.52,
+      "fmax_delta_pct": 9.89,
+      "zd_pj_delta_pct": -5.56,
+      "sdf_pj_delta_pct": -3.31
+    },
+    "int8_29_vs_32": {
+      "narrow": "tile16_int8_booth_acc29",
+      "wide": "tile16_int8_booth_acc32",
+      "dff_saved": 48,
+      "area_delta_pct": -5.72,
+      "fmax_delta_pct": 6.64,
+      "zd_pj_delta_pct": -4.73,
+      "sdf_pj_delta_pct": -1.84
+    },
+    "fp8_31_exact_vs_32": {
+      "narrow": "tile16_fp8_e4m3_acc31",
+      "wide": "tile16_fp8_e4m3_acc32",
+      "dff_saved": 16,
+      "area_delta_pct": -2.04,
+      "fmax_delta_pct": 3.63,
+      "zd_pj_delta_pct": -2.44,
+      "sdf_pj_delta_pct": -3.12
+    },
+    "fp8_q14_29_vs_32": {
+      "narrow": "tile16_fp8_e4m3_q14_acc29",
+      "wide": "tile16_fp8_e4m3_acc32",
+      "dff_saved": 48,
+      "area_delta_pct": -4.97,
+      "fmax_delta_pct": 7.32,
+      "zd_pj_delta_pct": -3.25,
+      "sdf_pj_delta_pct": 0.43
+    },
+    "log8_cap29_vs_cap32": {
+      "narrow": "tile16_r2_log8_cap29",
+      "wide": "tile16_r2_log8_cap32",
+      "dff_saved": 96,
+      "area_delta_pct": -5.91,
+      "fmax_delta_pct": 4.4,
+      "zd_pj_delta_pct": -4.3,
+      "sdf_pj_delta_pct": -1.92
+    },
+    "int8_cap29_vs_cap32": {
+      "narrow": "tile16_int8_booth_cap29",
+      "wide": "tile16_int8_booth_cap32",
+      "dff_saved": 96,
+      "area_delta_pct": -7.32,
+      "fmax_delta_pct": 9.18,
+      "zd_pj_delta_pct": -5.57,
+      "sdf_pj_delta_pct": -5.74
+    }
+  },
+  "item13_cross_format_comparisons": {
+    "log8_32_vs_int8_32": {
+      "narrow": "tile16_r2_log8_acc32",
+      "wide": "tile16_int8_booth_acc32",
+      "dff_saved": 0,
+      "area_delta_pct": -6.11,
+      "fmax_delta_pct": -3.51,
+      "zd_pj_delta_pct": -11.14,
+      "sdf_pj_delta_pct": -41.66
+    },
+    "log8_29_vs_int8_29": {
+      "narrow": "tile16_r2_log8_acc29",
+      "wide": "tile16_int8_booth_acc29",
+      "dff_saved": 0,
+      "area_delta_pct": -6.9,
+      "fmax_delta_pct": -0.56,
+      "zd_pj_delta_pct": -11.91,
+      "sdf_pj_delta_pct": -42.53
+    },
+    "log8_cap29_vs_int8_cap29": {
+      "narrow": "tile16_r2_log8_cap29",
+      "wide": "tile16_int8_booth_cap29",
+      "dff_saved": 0,
+      "area_delta_pct": -4.24,
+      "fmax_delta_pct": 1.39,
+      "zd_pj_delta_pct": -8.9,
+      "sdf_pj_delta_pct": -39.75
+    },
+    "log8_32_vs_fp8_32": {
+      "narrow": "tile16_r2_log8_acc32",
+      "wide": "tile16_fp8_e4m3_acc32",
+      "dff_saved": 0,
+      "area_delta_pct": 3.8,
+      "fmax_delta_pct": 3.75,
+      "zd_pj_delta_pct": 9.39,
+      "sdf_pj_delta_pct": 18.07
+    },
+    "log8_29_vs_fp8_31_exact": {
+      "narrow": "tile16_r2_log8_acc29",
+      "wide": "tile16_fp8_e4m3_acc31",
+      "dff_saved": 32,
+      "area_delta_pct": -0.95,
+      "fmax_delta_pct": 10.02,
+      "zd_pj_delta_pct": 5.89,
+      "sdf_pj_delta_pct": 17.83
+    },
+    "log8_29_vs_fp8_q14_29": {
+      "narrow": "tile16_r2_log8_acc29",
+      "wide": "tile16_fp8_e4m3_q14_acc29",
+      "dff_saved": 0,
+      "area_delta_pct": 2.1,
+      "fmax_delta_pct": 6.24,
+      "zd_pj_delta_pct": 6.77,
+      "sdf_pj_delta_pct": 13.67
+    }
+  },
+  "item14_sram_bandwidth_table": {
+    "k1": {
+      "k_fanin": 1,
+      "rows_at_16mac": 4,
+      "accumulators_at_16mac": 16,
+      "rows_at_256mac": 64,
+      "accumulators_at_256mac": 256,
+      "tile16_w_bits_per_mac": 2.0,
+      "tile16_a_bits_per_mac": 2.0,
+      "tile16_total_bits_per_mac": 4.0,
+      "tile16_sram_analytic_pj_per_mac": 0.625,
+      "tile16_sram_hybrid_pj_per_mac": 0.9818,
+      "tile16_sram_fakeram_pj_per_mac": 1.3387,
+      "tile256_w_bits_per_mac": 2.0,
+      "tile256_a_bits_per_mac": 0.125,
+      "tile256_total_bits_per_mac": 2.125,
+      "tile256_sram_analytic_pj_per_mac": 0.332,
+      "tile256_sram_hybrid_pj_per_mac": 0.6889,
+      "tile256_sram_fakeram_pj_per_mac": 0.7112
+    },
+    "k2": {
+      "k_fanin": 2,
+      "rows_at_16mac": 2,
+      "accumulators_at_16mac": 8,
+      "rows_at_256mac": 32,
+      "accumulators_at_256mac": 128,
+      "tile16_w_bits_per_mac": 2.0,
+      "tile16_a_bits_per_mac": 4.0,
+      "tile16_total_bits_per_mac": 6.0,
+      "tile16_sram_analytic_pj_per_mac": 0.9375,
+      "tile16_sram_hybrid_pj_per_mac": 1.2943,
+      "tile16_sram_fakeram_pj_per_mac": 2.008,
+      "tile256_w_bits_per_mac": 2.0,
+      "tile256_a_bits_per_mac": 0.25,
+      "tile256_total_bits_per_mac": 2.25,
+      "tile256_sram_analytic_pj_per_mac": 0.3516,
+      "tile256_sram_hybrid_pj_per_mac": 0.7084,
+      "tile256_sram_fakeram_pj_per_mac": 0.753
+    },
+    "k4": {
+      "k_fanin": 4,
+      "rows_at_16mac": 1,
+      "accumulators_at_16mac": 4,
+      "rows_at_256mac": 16,
+      "accumulators_at_256mac": 64,
+      "tile16_w_bits_per_mac": 2.0,
+      "tile16_a_bits_per_mac": 8.0,
+      "tile16_total_bits_per_mac": 10.0,
+      "tile16_sram_analytic_pj_per_mac": 1.5625,
+      "tile16_sram_hybrid_pj_per_mac": 1.9193,
+      "tile16_sram_fakeram_pj_per_mac": 3.3467,
+      "tile256_w_bits_per_mac": 2.0,
+      "tile256_a_bits_per_mac": 0.5,
+      "tile256_total_bits_per_mac": 2.5,
+      "tile256_sram_analytic_pj_per_mac": 0.3906,
+      "tile256_sram_hybrid_pj_per_mac": 0.7475,
+      "tile256_sram_fakeram_pj_per_mac": 0.8367
+    }
+  },
+  "item14_evaluations": {
+    "k2_acc29_vs_k1_acc29": {
+      "candidate": "tile16_r2_log8_k2_acc29",
+      "baseline": "tile16_r2_log8_acc29",
+      "k_fanin": 2,
+      "sram": {
+        "k_fanin": 2,
+        "rows_at_16mac": 2,
+        "accumulators_at_16mac": 8,
+        "rows_at_256mac": 32,
+        "accumulators_at_256mac": 128,
+        "tile16_w_bits_per_mac": 2.0,
+        "tile16_a_bits_per_mac": 4.0,
+        "tile16_total_bits_per_mac": 6.0,
+        "tile16_sram_analytic_pj_per_mac": 0.9375,
+        "tile16_sram_hybrid_pj_per_mac": 1.2943,
+        "tile16_sram_fakeram_pj_per_mac": 2.008,
+        "tile256_w_bits_per_mac": 2.0,
+        "tile256_a_bits_per_mac": 0.25,
+        "tile256_total_bits_per_mac": 2.25,
+        "tile256_sram_analytic_pj_per_mac": 0.3516,
+        "tile256_sram_hybrid_pj_per_mac": 0.7084,
+        "tile256_sram_fakeram_pj_per_mac": 0.753
+      },
+      "area_delta_pct": -23.25,
+      "fmax_ports_mhz": 400.56,
+      "zd_tile_delta_pct": -18.0,
+      "sdf_tile_delta_pct": 1.9,
+      "tile16_total_sdf_plus_sram_analytic_pj_per_mac": 4.4955,
+      "tile16_base_sdf_plus_sram_analytic_pj_per_mac": 4.1166,
+      "tile16_analytic_delta_pct": 9.2,
+      "tile16_total_sdf_plus_sram_hybrid_pj_per_mac": 4.8523,
+      "tile16_hybrid_delta_pct": 8.47,
+      "tile16_total_sdf_plus_sram_fakeram_pj_per_mac": 5.566,
+      "tile16_fakeram_delta_pct": 15.23,
+      "tile256_total_sdf_plus_sram_analytic_pj_per_mac": 3.9096,
+      "tile256_base_sdf_plus_sram_analytic_pj_per_mac": 3.8236,
+      "tile256_analytic_delta_pct": 2.25,
+      "tile256_total_sdf_plus_sram_hybrid_pj_per_mac": 4.2664,
+      "tile256_hybrid_delta_pct": 2.05,
+      "tile256_total_sdf_plus_sram_fakeram_pj_per_mac": 4.311,
+      "tile256_fakeram_delta_pct": 2.57,
+      "gates": {
+        "gate1_integrity": true,
+        "gate2_fmax_ge_200mhz": true,
+        "gate3_primary_16mac_ge_5pct_saving": false,
+        "gate4_area_smaller": true
+      },
+      "verdict_primary_16mac": "REJECT",
+      "secondary_256mac_sensitivity": {
+        "analytic_ge_5pct_saving": false,
+        "hybrid_ge_5pct_saving": false,
+        "fakeram_ge_5pct_saving": false,
+        "passes_all_gates_at_256mac_analytic": false
+      }
+    },
+    "k4_acc29_vs_k1_acc29": {
+      "candidate": "tile16_r2_log8_k4_acc29",
+      "baseline": "tile16_r2_log8_acc29",
+      "k_fanin": 4,
+      "sram": {
+        "k_fanin": 4,
+        "rows_at_16mac": 1,
+        "accumulators_at_16mac": 4,
+        "rows_at_256mac": 16,
+        "accumulators_at_256mac": 64,
+        "tile16_w_bits_per_mac": 2.0,
+        "tile16_a_bits_per_mac": 8.0,
+        "tile16_total_bits_per_mac": 10.0,
+        "tile16_sram_analytic_pj_per_mac": 1.5625,
+        "tile16_sram_hybrid_pj_per_mac": 1.9193,
+        "tile16_sram_fakeram_pj_per_mac": 3.3467,
+        "tile256_w_bits_per_mac": 2.0,
+        "tile256_a_bits_per_mac": 0.5,
+        "tile256_total_bits_per_mac": 2.5,
+        "tile256_sram_analytic_pj_per_mac": 0.3906,
+        "tile256_sram_hybrid_pj_per_mac": 0.7475,
+        "tile256_sram_fakeram_pj_per_mac": 0.8367
+      },
+      "area_delta_pct": -32.93,
+      "fmax_ports_mhz": 364.32,
+      "zd_tile_delta_pct": -27.22,
+      "sdf_tile_delta_pct": 17.28,
+      "tile16_total_sdf_plus_sram_analytic_pj_per_mac": 5.6576,
+      "tile16_base_sdf_plus_sram_analytic_pj_per_mac": 4.1166,
+      "tile16_analytic_delta_pct": 37.43,
+      "tile16_total_sdf_plus_sram_hybrid_pj_per_mac": 6.0144,
+      "tile16_hybrid_delta_pct": 34.45,
+      "tile16_total_sdf_plus_sram_fakeram_pj_per_mac": 7.4418,
+      "tile16_fakeram_delta_pct": 54.06,
+      "tile256_total_sdf_plus_sram_analytic_pj_per_mac": 4.4857,
+      "tile256_base_sdf_plus_sram_analytic_pj_per_mac": 3.8236,
+      "tile256_analytic_delta_pct": 17.32,
+      "tile256_total_sdf_plus_sram_hybrid_pj_per_mac": 4.8426,
+      "tile256_hybrid_delta_pct": 15.84,
+      "tile256_total_sdf_plus_sram_fakeram_pj_per_mac": 4.9318,
+      "tile256_fakeram_delta_pct": 17.35,
+      "gates": {
+        "gate1_integrity": true,
+        "gate2_fmax_ge_200mhz": true,
+        "gate3_primary_16mac_ge_5pct_saving": false,
+        "gate4_area_smaller": true
+      },
+      "verdict_primary_16mac": "REJECT",
+      "secondary_256mac_sensitivity": {
+        "analytic_ge_5pct_saving": false,
+        "hybrid_ge_5pct_saving": false,
+        "fakeram_ge_5pct_saving": false,
+        "passes_all_gates_at_256mac_analytic": false
+      }
+    },
+    "k2_acc32_vs_k1_acc32": {
+      "candidate": "tile16_r2_log8_k2_acc32",
+      "baseline": "tile16_r2_log8_acc32",
+      "k_fanin": 2,
+      "sram": {
+        "k_fanin": 2,
+        "rows_at_16mac": 2,
+        "accumulators_at_16mac": 8,
+        "rows_at_256mac": 32,
+        "accumulators_at_256mac": 128,
+        "tile16_w_bits_per_mac": 2.0,
+        "tile16_a_bits_per_mac": 4.0,
+        "tile16_total_bits_per_mac": 6.0,
+        "tile16_sram_analytic_pj_per_mac": 0.9375,
+        "tile16_sram_hybrid_pj_per_mac": 1.2943,
+        "tile16_sram_fakeram_pj_per_mac": 2.008,
+        "tile256_w_bits_per_mac": 2.0,
+        "tile256_a_bits_per_mac": 0.25,
+        "tile256_total_bits_per_mac": 2.25,
+        "tile256_sram_analytic_pj_per_mac": 0.3516,
+        "tile256_sram_hybrid_pj_per_mac": 0.7084,
+        "tile256_sram_fakeram_pj_per_mac": 0.753
+      },
+      "area_delta_pct": -26.74,
+      "fmax_ports_mhz": 409.76,
+      "zd_tile_delta_pct": -21.72,
+      "sdf_tile_delta_pct": 1.18,
+      "tile16_total_sdf_plus_sram_analytic_pj_per_mac": 4.5916,
+      "tile16_base_sdf_plus_sram_analytic_pj_per_mac": 4.2363,
+      "tile16_analytic_delta_pct": 8.39,
+      "tile16_total_sdf_plus_sram_hybrid_pj_per_mac": 4.9484,
+      "tile16_hybrid_delta_pct": 7.74,
+      "tile16_total_sdf_plus_sram_fakeram_pj_per_mac": 5.6621,
+      "tile16_fakeram_delta_pct": 14.39,
+      "tile256_total_sdf_plus_sram_analytic_pj_per_mac": 4.0057,
+      "tile256_base_sdf_plus_sram_analytic_pj_per_mac": 3.9433,
+      "tile256_analytic_delta_pct": 1.58,
+      "tile256_total_sdf_plus_sram_hybrid_pj_per_mac": 4.3625,
+      "tile256_hybrid_delta_pct": 1.45,
+      "tile256_total_sdf_plus_sram_fakeram_pj_per_mac": 4.4071,
+      "tile256_fakeram_delta_pct": 1.96,
+      "gates": {
+        "gate1_integrity": true,
+        "gate2_fmax_ge_200mhz": true,
+        "gate3_primary_16mac_ge_5pct_saving": false,
+        "gate4_area_smaller": true
+      },
+      "verdict_primary_16mac": "REJECT",
+      "secondary_256mac_sensitivity": {
+        "analytic_ge_5pct_saving": false,
+        "hybrid_ge_5pct_saving": false,
+        "fakeram_ge_5pct_saving": false,
+        "passes_all_gates_at_256mac_analytic": false
+      }
+    },
+    "k4_acc32_vs_k1_acc32": {
+      "candidate": "tile16_r2_log8_k4_acc32",
+      "baseline": "tile16_r2_log8_acc32",
+      "k_fanin": 4,
+      "sram": {
+        "k_fanin": 4,
+        "rows_at_16mac": 1,
+        "accumulators_at_16mac": 4,
+        "rows_at_256mac": 16,
+        "accumulators_at_256mac": 64,
+        "tile16_w_bits_per_mac": 2.0,
+        "tile16_a_bits_per_mac": 8.0,
+        "tile16_total_bits_per_mac": 10.0,
+        "tile16_sram_analytic_pj_per_mac": 1.5625,
+        "tile16_sram_hybrid_pj_per_mac": 1.9193,
+        "tile16_sram_fakeram_pj_per_mac": 3.3467,
+        "tile256_w_bits_per_mac": 2.0,
+        "tile256_a_bits_per_mac": 0.5,
+        "tile256_total_bits_per_mac": 2.5,
+        "tile256_sram_analytic_pj_per_mac": 0.3906,
+        "tile256_sram_hybrid_pj_per_mac": 0.7475,
+        "tile256_sram_fakeram_pj_per_mac": 0.8367
+      },
+      "area_delta_pct": -36.68,
+      "fmax_ports_mhz": 341.78,
+      "zd_tile_delta_pct": -30.52,
+      "sdf_tile_delta_pct": 12.99,
+      "tile16_total_sdf_plus_sram_analytic_pj_per_mac": 5.6429,
+      "tile16_base_sdf_plus_sram_analytic_pj_per_mac": 4.2363,
+      "tile16_analytic_delta_pct": 33.2,
+      "tile16_total_sdf_plus_sram_hybrid_pj_per_mac": 5.9997,
+      "tile16_hybrid_delta_pct": 30.62,
+      "tile16_total_sdf_plus_sram_fakeram_pj_per_mac": 7.4271,
+      "tile16_fakeram_delta_pct": 50.04,
+      "tile256_total_sdf_plus_sram_analytic_pj_per_mac": 4.471,
+      "tile256_base_sdf_plus_sram_analytic_pj_per_mac": 3.9433,
+      "tile256_analytic_delta_pct": 13.38,
+      "tile256_total_sdf_plus_sram_hybrid_pj_per_mac": 4.8279,
+      "tile256_hybrid_delta_pct": 12.27,
+      "tile256_total_sdf_plus_sram_fakeram_pj_per_mac": 4.9171,
+      "tile256_fakeram_delta_pct": 13.76,
+      "gates": {
+        "gate1_integrity": true,
+        "gate2_fmax_ge_200mhz": true,
+        "gate3_primary_16mac_ge_5pct_saving": false,
+        "gate4_area_smaller": true
+      },
+      "verdict_primary_16mac": "REJECT",
+      "secondary_256mac_sensitivity": {
+        "analytic_ge_5pct_saving": false,
+        "hybrid_ge_5pct_saving": false,
+        "fakeram_ge_5pct_saving": false,
+        "passes_all_gates_at_256mac_analytic": false
+      }
+    }
+  },
+  "shot2_v2_reproducibility": {
+    "tile16_r2_log8_acc32": {
+      "shot2_area_um2": 13374.0,
+      "our_area_um2": 13284.0,
+      "area_diff_pct": -0.67,
+      "shot2_zd_pj": 1.5319,
+      "our_zd_pj": 1.5479,
+      "shot2_sdf_pj": 3.6243,
+      "our_sdf_pj": 3.6113
+    },
+    "tile16_int8_booth_acc32": {
+      "shot2_area_um2": 14113.0,
+      "our_area_um2": 14148.0,
+      "area_diff_pct": 0.25,
+      "shot2_zd_pj": 1.7229,
+      "our_zd_pj": 1.742,
+      "shot2_sdf_pj": 6.1637,
+      "our_sdf_pj": 6.1896
+    },
+    "tile16_fp8_e4m3_acc32": {
+      "shot2_area_um2": 12825.0,
+      "our_area_um2": 12798.0,
+      "area_diff_pct": -0.21,
+      "shot2_zd_pj": 1.4096,
+      "our_zd_pj": 1.4151,
+      "shot2_sdf_pj": 3.0525,
+      "our_sdf_pj": 3.0587
+    }
+  },
+  "designs": {
+    "tile16_r2_log8_acc32": {
+      "name": "tile16_r2_log8_acc32",
+      "mapped_area_um2": 13027.616,
+      "die_um": 188,
+      "area_um2": 13284.0,
+      "area_per_mac_um2": 830.25,
+      "dff_synth": 2227,
+      "dff_routed": 578,
+      "fmax_reg_mhz": 420.34,
+      "fmax_ports_mhz": 420.34,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "edd585a9c8c24f05c37497f2ef7d8a92",
+      "zd": {
+        "total_mw": 4.95339697,
+        "pj_per_mac": 1.547936553125,
+        "groups_mw": {
+          "Sequential": [
+            0.6974995490000001,
+            0.243074101,
+            0.0456853741,
+            0.9862589650000001
+          ],
+          "Combinational": [
+            1.42599887,
+            1.65977655,
+            0.24544654300000002,
+            3.3312218700000003
+          ],
+          "Clock": [
+            0.29806199,
+            0.332810014,
+            0.005040421,
+            0.635912409
+          ],
+          "Total": [
+            2.4215614000000003,
+            2.23566196,
+            0.29617344300000004,
+            4.95339697
+          ]
+        },
+        "annotated_pins": 33407,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 11.5562,
+        "pj_per_mac": 3.6113125,
+        "groups_mw": {
+          "Sequential": [
+            0.8381871000000001,
+            0.24307410000000002,
+            0.04567856,
+            1.12694
+          ],
+          "Combinational": [
+            5.006056,
+            4.542018,
+            0.24527909999999997,
+            9.793352
+          ],
+          "Clock": [
+            0.2980654,
+            0.33281,
+            0.005040421,
+            0.6359157999999999
+          ],
+          "Total": [
+            6.1423049999999995,
+            5.117895,
+            0.29599820000000004,
+            11.5562
+          ]
+        },
+        "annotated_pins": 33407,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.333,
+      "route_odb_sha256_16": "990373a9077c31b2",
+      "gates_v_sha256_16": "317b16f88c205ad0"
+    },
+    "tile16_r2_log8_acc29": {
+      "name": "tile16_r2_log8_acc29",
+      "mapped_area_um2": 12224.03,
+      "die_um": 180,
+      "area_um2": 12418.0,
+      "area_per_mac_um2": 776.12,
+      "dff_synth": 2151,
+      "dff_routed": 530,
+      "fmax_reg_mhz": 461.92,
+      "fmax_ports_mhz": 461.92,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "edd585a9c8c24f05c37497f2ef7d8a92",
+      "zd": {
+        "total_mw": 4.67787636,
+        "pj_per_mac": 1.4618363625,
+        "groups_mw": {
+          "Sequential": [
+            0.653929135,
+            0.236122636,
+            0.0418902637,
+            0.931942021
+          ],
+          "Combinational": [
+            1.35355792,
+            1.57609268,
+            0.23116488599999999,
+            3.1608156899999997
+          ],
+          "Clock": [
+            0.274757098,
+            0.305633526,
+            0.004723680379999999,
+            0.585114292
+          ],
+          "Total": [
+            2.2822467100000003,
+            2.11785035,
+            0.277779385,
+            4.67787636
+          ]
+        },
+        "annotated_pins": 31343,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 11.173229999999998,
+        "pj_per_mac": 3.491634375,
+        "groups_mw": {
+          "Sequential": [
+            0.7838609999999999,
+            0.2361226,
+            0.04188437,
+            1.061868
+          ],
+          "Combinational": [
+            4.861971,
+            4.433251,
+            0.231038,
+            9.52626
+          ],
+          "Clock": [
+            0.2747456,
+            0.3056335,
+            0.00472368,
+            0.5851028
+          ],
+          "Total": [
+            5.920586999999999,
+            4.975001,
+            0.2776463,
+            11.173229999999998
+          ]
+        },
+        "annotated_pins": 31343,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.3885,
+      "route_odb_sha256_16": "6ddc68bb7c37faf6",
+      "gates_v_sha256_16": "88e61f1bb31e660e"
+    },
+    "tile16_int8_booth_acc32": {
+      "name": "tile16_int8_booth_acc32",
+      "mapped_area_um2": 13985.748,
+      "die_um": 192,
+      "area_um2": 14148.0,
+      "area_per_mac_um2": 884.25,
+      "dff_synth": 512,
+      "dff_routed": 578,
+      "fmax_reg_mhz": 435.61,
+      "fmax_ports_mhz": 435.61,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "12e27b38c53ee479deb9249c127ee6ae",
+      "zd": {
+        "total_mw": 5.5743102,
+        "pj_per_mac": 1.7419719375,
+        "groups_mw": {
+          "Sequential": [
+            0.695416471,
+            0.221076349,
+            0.0457121096,
+            0.96220494
+          ],
+          "Combinational": [
+            1.61209423,
+            2.09118449,
+            0.26827617,
+            3.9715548
+          ],
+          "Clock": [
+            0.297220045,
+            0.338246435,
+            0.00508678431,
+            0.6405532479999999
+          ],
+          "Total": [
+            2.6047297300000003,
+            2.65050447,
+            0.319075683,
+            5.5743102
+          ]
+        },
+        "annotated_pins": 35208,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 19.806669999999997,
+        "pj_per_mac": 6.189584375,
+        "groups_mw": {
+          "Sequential": [
+            0.9423296,
+            0.2210763,
+            0.04570598,
+            1.209112
+          ],
+          "Combinational": [
+            9.075984,
+            8.612846000000001,
+            0.2681719,
+            17.957
+          ],
+          "Clock": [
+            0.2972224,
+            0.33824639999999995,
+            0.005086784,
+            0.6405556
+          ],
+          "Total": [
+            10.315529999999999,
+            9.17217,
+            0.3189648,
+            19.806669999999997
+          ]
+        },
+        "annotated_pins": 35208,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.5532,
+      "route_odb_sha256_16": "cd50c4eabac62170",
+      "gates_v_sha256_16": "16fa9ea5953ca405"
+    },
+    "tile16_int8_booth_acc29": {
+      "name": "tile16_int8_booth_acc29",
+      "mapped_area_um2": 13153.966,
+      "die_um": 188,
+      "area_um2": 13339.0,
+      "area_per_mac_um2": 833.69,
+      "dff_synth": 509,
+      "dff_routed": 530,
+      "fmax_reg_mhz": 464.52,
+      "fmax_ports_mhz": 464.52,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "12e27b38c53ee479deb9249c127ee6ae",
+      "zd": {
+        "total_mw": 5.31046279,
+        "pj_per_mac": 1.659519621875,
+        "groups_mw": {
+          "Sequential": [
+            0.651952578,
+            0.22784080599999998,
+            0.0419169519,
+            0.9217103360000001
+          ],
+          "Combinational": [
+            1.5537381399999999,
+            1.99857634,
+            0.254453946,
+            3.80676822
+          ],
+          "Clock": [
+            0.26735384,
+            0.30989482199999996,
+            0.00473706859,
+            0.581985689
+          ],
+          "Total": [
+            2.4730444400000002,
+            2.5363094200000003,
+            0.301108579,
+            5.31046279
+          ]
+        },
+        "annotated_pins": 33335,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 19.44174,
+        "pj_per_mac": 6.07554375,
+        "groups_mw": {
+          "Sequential": [
+            0.8865217000000001,
+            0.22784079999999998,
+            0.041909300000000003,
+            1.156272
+          ],
+          "Combinational": [
+            8.920437,
+            8.528703,
+            0.2543467,
+            17.70349
+          ],
+          "Clock": [
+            0.2673584,
+            0.3098948,
+            0.004737069,
+            0.5819902
+          ],
+          "Total": [
+            10.074309999999999,
+            9.066441,
+            0.3009932,
+            19.44174
+          ]
+        },
+        "annotated_pins": 33335,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.661,
+      "route_odb_sha256_16": "a6624435d54138d1",
+      "gates_v_sha256_16": "8809000f855a137a"
+    },
+    "tile16_fp8_e4m3_acc32": {
+      "name": "tile16_fp8_e4m3_acc32",
+      "mapped_area_um2": 12625.956,
+      "die_um": 184,
+      "area_um2": 12798.0,
+      "area_per_mac_um2": 799.88,
+      "dff_synth": 2704,
+      "dff_routed": 578,
+      "fmax_reg_mhz": 405.14,
+      "fmax_ports_mhz": 405.14,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "8e11ab57ed0e553562806d1e7cba7ad2",
+      "zd": {
+        "total_mw": 4.52830084,
+        "pj_per_mac": 1.4150940125,
+        "groups_mw": {
+          "Sequential": [
+            0.665368454,
+            0.18219828799999999,
+            0.0457106798,
+            0.893277465
+          ],
+          "Combinational": [
+            1.2153080900000002,
+            1.54506601,
+            0.238243447,
+            2.99861748
+          ],
+          "Clock": [
+            0.298437109,
+            0.332965923,
+            0.00500229498,
+            0.63640537
+          ],
+          "Total": [
+            2.17911322,
+            2.0602312900000004,
+            0.288956508,
+            4.52830084
+          ]
+        },
+        "annotated_pins": 32867,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 9.787683,
+        "pj_per_mac": 3.0586509375,
+        "groups_mw": {
+          "Sequential": [
+            0.7943084,
+            0.1821983,
+            0.045707700000000004,
+            1.022214
+          ],
+          "Combinational": [
+            3.9894819999999998,
+            3.9014539999999998,
+            0.2381412,
+            8.129077
+          ],
+          "Clock": [
+            0.2984319,
+            0.3329659,
+            0.005002295,
+            0.6364001
+          ],
+          "Total": [
+            5.0822259999999995,
+            4.416605,
+            0.2888514,
+            9.787683
+          ]
+        },
+        "annotated_pins": 32867,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.1614,
+      "route_odb_sha256_16": "1451b8b4a4e9fcfb",
+      "gates_v_sha256_16": "52b56ce6b22936c4"
+    },
+    "tile16_fp8_e4m3_acc31": {
+      "name": "tile16_fp8_e4m3_acc31",
+      "mapped_area_um2": 12361.286,
+      "die_um": 180,
+      "area_um2": 12537.0,
+      "area_per_mac_um2": 783.56,
+      "dff_synth": 2604,
+      "dff_routed": 562,
+      "fmax_reg_mhz": 419.84,
+      "fmax_ports_mhz": 419.84,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "8e11ab57ed0e553562806d1e7cba7ad2",
+      "zd": {
+        "total_mw": 4.41780454,
+        "pj_per_mac": 1.38056391875,
+        "groups_mw": {
+          "Sequential": [
+            0.650891569,
+            0.168022874,
+            0.0444456055,
+            0.863360066
+          ],
+          "Combinational": [
+            1.1978148199999998,
+            1.5080421000000002,
+            0.232789564,
+            2.93864659
+          ],
+          "Clock": [
+            0.291480334,
+            0.319300801,
+            0.00501434215,
+            0.615795492
+          ],
+          "Total": [
+            2.1401858,
+            1.99536886,
+            0.28224996599999996,
+            4.41780454
+          ]
+        },
+        "annotated_pins": 32304,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 9.482611,
+        "pj_per_mac": 2.9633159375,
+        "groups_mw": {
+          "Sequential": [
+            0.7709490999999999,
+            0.1680229,
+            0.044444380000000006,
+            0.9834163000000001
+          ],
+          "Combinational": [
+            3.872614,
+            3.7781149999999997,
+            0.23268729999999999,
+            7.883416
+          ],
+          "Clock": [
+            0.291469,
+            0.3193008,
+            0.005014342000000001,
+            0.6157842
+          ],
+          "Total": [
+            4.935032,
+            4.265432000000001,
+            0.2821465,
+            9.482611
+          ]
+        },
+        "annotated_pins": 32304,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.1465,
+      "route_odb_sha256_16": "39be0c6ceee04c72",
+      "gates_v_sha256_16": "fc98234571f2cd0e"
+    },
+    "tile16_fp8_e4m3_q14_acc29": {
+      "name": "tile16_fp8_e4m3_q14_acc29",
+      "mapped_area_um2": 11968.138,
+      "die_um": 180,
+      "area_um2": 12162.0,
+      "area_per_mac_um2": 760.12,
+      "dff_synth": 2428,
+      "dff_routed": 530,
+      "fmax_reg_mhz": 434.78,
+      "fmax_ports_mhz": 434.78,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "238978293b58538dd8a1bc201f2fb01d",
+      "zd": {
+        "total_mw": 4.38127667,
+        "pj_per_mac": 1.369148959375,
+        "groups_mw": {
+          "Sequential": [
+            0.621693674,
+            0.17571373599999998,
+            0.0419149001,
+            0.8393223400000001
+          ],
+          "Combinational": [
+            1.20469823,
+            1.53219001,
+            0.22968868099999998,
+            2.96657695
+          ],
+          "Clock": [
+            0.26690602,
+            0.30380688299999997,
+            0.00466272695,
+            0.575375627
+          ],
+          "Total": [
+            2.0932979,
+            2.0117126400000003,
+            0.276266219,
+            4.38127667
+          ]
+        },
+        "annotated_pins": 31944,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 9.829573,
+        "pj_per_mac": 3.0717415625,
+        "groups_mw": {
+          "Sequential": [
+            0.7538274,
+            0.1757137,
+            0.0419142,
+            0.9714554
+          ],
+          "Combinational": [
+            4.048154,
+            4.005036,
+            0.229557,
+            8.282747
+          ],
+          "Clock": [
+            0.2668959,
+            0.3038069,
+            0.004662727,
+            0.5753654
+          ],
+          "Total": [
+            5.0688770000000005,
+            4.484563,
+            0.27613380000000004,
+            9.829573
+          ]
+        },
+        "annotated_pins": 31944,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.2435,
+      "route_odb_sha256_16": "598bedb4945c5038",
+      "gates_v_sha256_16": "183054edc5c64775"
+    },
+    "tile16_r2_log8_cap32": {
+      "name": "tile16_r2_log8_cap32",
+      "mapped_area_um2": 16673.944,
+      "die_um": 208,
+      "area_um2": 17063.0,
+      "area_per_mac_um2": 1066.44,
+      "dff_synth": 2703,
+      "dff_routed": 1090,
+      "fmax_reg_mhz": 434.04,
+      "fmax_ports_mhz": 434.04,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "f4b8dccd1a730b81e203e0dc090c9c9c",
+      "zd": {
+        "total_mw": 5.7517169,
+        "pj_per_mac": 1.79741153125,
+        "groups_mw": {
+          "Sequential": [
+            1.0962646900000002,
+            0.208311787,
+            0.0861774897,
+            1.39075401
+          ],
+          "Combinational": [
+            1.37261814,
+            1.62567035,
+            0.28329362999999996,
+            3.28158215
+          ],
+          "Clock": [
+            0.503842253,
+            0.56700682,
+            0.008528048060000001,
+            1.0793771399999998
+          ],
+          "Total": [
+            2.9727243800000003,
+            2.40099034,
+            0.37800244200000005,
+            5.7517169
+          ]
+        },
+        "annotated_pins": 40488,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 12.20922,
+        "pj_per_mac": 3.81538125,
+        "groups_mw": {
+          "Sequential": [
+            1.239412,
+            0.20831180000000002,
+            0.08616815,
+            1.533892
+          ],
+          "Combinational": [
+            4.8698939999999995,
+            4.442913,
+            0.28315019999999996,
+            9.595957
+          ],
+          "Clock": [
+            0.5038364000000001,
+            0.5670067999999999,
+            0.008528048,
+            1.079371
+          ],
+          "Total": [
+            6.613145,
+            5.21822,
+            0.3778497,
+            12.20922
+          ]
+        },
+        "annotated_pins": 40488,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.1227,
+      "route_odb_sha256_16": "f77cd24389d2f098",
+      "gates_v_sha256_16": "4ecd6b8ae82cfdae"
+    },
+    "tile16_r2_log8_cap29": {
+      "name": "tile16_r2_log8_cap29",
+      "mapped_area_um2": 15649.844,
+      "die_um": 204,
+      "area_um2": 16054.0,
+      "area_per_mac_um2": 1003.38,
+      "dff_synth": 2555,
+      "dff_routed": 994,
+      "fmax_reg_mhz": 453.12,
+      "fmax_ports_mhz": 453.12,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "f4b8dccd1a730b81e203e0dc090c9c9c",
+      "zd": {
+        "total_mw": 5.50451083,
+        "pj_per_mac": 1.720159634375,
+        "groups_mw": {
+          "Sequential": [
+            1.01551763,
+            0.20091953,
+            0.07858512250000001,
+            1.2950223200000002
+          ],
+          "Combinational": [
+            1.34149962,
+            1.58105348,
+            0.269842101,
+            3.1923952
+          ],
+          "Clock": [
+            0.47425073,
+            0.534541905,
+            0.00828384509,
+            1.01707655
+          ],
+          "Total": [
+            2.83127278,
+            2.31652404,
+            0.356713572,
+            5.50451083
+          ]
+        },
+        "annotated_pins": 38443,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 11.97442,
+        "pj_per_mac": 3.74200625,
+        "groups_mw": {
+          "Sequential": [
+            1.148525,
+            0.2009195,
+            0.07857699,
+            1.428022
+          ],
+          "Combinational": [
+            4.859164,
+            4.400452,
+            0.2697083,
+            9.529324
+          ],
+          "Clock": [
+            0.4742437,
+            0.5345419,
+            0.008283845,
+            1.01707
+          ],
+          "Total": [
+            6.481939,
+            5.135908,
+            0.356572,
+            11.97442
+          ]
+        },
+        "annotated_pins": 38443,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.1754,
+      "route_odb_sha256_16": "376149ecd897a391",
+      "gates_v_sha256_16": "45a1bdf03b6d028f"
+    },
+    "tile16_int8_booth_cap32": {
+      "name": "tile16_int8_booth_cap32",
+      "mapped_area_um2": 17666.39,
+      "die_um": 216,
+      "area_um2": 18089.0,
+      "area_per_mac_um2": 1130.56,
+      "dff_synth": 925,
+      "dff_routed": 1090,
+      "fmax_reg_mhz": 409.34,
+      "fmax_ports_mhz": 409.34,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "09ea93751b50ef8beda45c260967eaa4",
+      "zd": {
+        "total_mw": 6.39875699,
+        "pj_per_mac": 1.999611559375,
+        "groups_mw": {
+          "Sequential": [
+            1.0936057700000001,
+            0.195291374,
+            0.0862036541,
+            1.37510081
+          ],
+          "Combinational": [
+            1.57956174,
+            2.05322821,
+            0.309204857,
+            3.94199463
+          ],
+          "Clock": [
+            0.4992006,
+            0.573999889,
+            0.00844579245,
+            1.0816463
+          ],
+          "Total": [
+            3.1723713,
+            2.82252929,
+            0.403856509,
+            6.39875699
+          ]
+        },
+        "annotated_pins": 42863,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 21.08629,
+        "pj_per_mac": 6.589465625,
+        "groups_mw": {
+          "Sequential": [
+            1.35381,
+            0.1952914,
+            0.08619719,
+            1.6352980000000001
+          ],
+          "Combinational": [
+            9.318721,
+            8.741601999999999,
+            0.3090521,
+            18.36937
+          ],
+          "Clock": [
+            0.4991911,
+            0.5739999,
+            0.008445791999999999,
+            1.0816370000000002
+          ],
+          "Total": [
+            11.17169,
+            9.510908,
+            0.4036978,
+            21.08629
+          ]
+        },
+        "annotated_pins": 42863,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.2954,
+      "route_odb_sha256_16": "1f8101d5a22c5e94",
+      "gates_v_sha256_16": "34dcb88ef7569c26"
+    },
+    "tile16_int8_booth_cap29": {
+      "name": "tile16_int8_booth_cap29",
+      "mapped_area_um2": 16422.042,
+      "die_um": 208,
+      "area_um2": 16764.0,
+      "area_per_mac_um2": 1047.75,
+      "dff_synth": 845,
+      "dff_routed": 994,
+      "fmax_reg_mhz": 446.93,
+      "fmax_ports_mhz": 446.93,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "09ea93751b50ef8beda45c260967eaa4",
+      "zd": {
+        "total_mw": 6.0420399499999995,
+        "pj_per_mac": 1.888137484375,
+        "groups_mw": {
+          "Sequential": [
+            1.01306697,
+            0.188856779,
+            0.07861138150000001,
+            1.28053513
+          ],
+          "Combinational": [
+            1.50239922,
+            1.9581518099999997,
+            0.288345735,
+            3.7488970000000004
+          ],
+          "Clock": [
+            0.466896541,
+            0.537485932,
+            0.00821846606,
+            1.01260096
+          ],
+          "Total": [
+            2.9823645,
+            2.68449727,
+            0.375178002,
+            6.0420399499999995
+          ]
+        },
+        "annotated_pins": 39660,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 19.87618,
+        "pj_per_mac": 6.21130625,
+        "groups_mw": {
+          "Sequential": [
+            1.24841,
+            0.1888568,
+            0.07859931,
+            1.515866
+          ],
+          "Combinational": [
+            8.763055000000001,
+            8.296482000000001,
+            0.28819989999999995,
+            17.34774
+          ],
+          "Clock": [
+            0.4668896,
+            0.5374859,
+            0.008218465999999999,
+            1.012594
+          ],
+          "Total": [
+            10.47834,
+            9.022822999999999,
+            0.3750205,
+            19.87618
+          ]
+        },
+        "annotated_pins": 39660,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.2896,
+      "route_odb_sha256_16": "4836c4587362a3db",
+      "gates_v_sha256_16": "4da39b45bf575d11"
+    },
+    "tile16_r2_log8_k2_acc32": {
+      "name": "tile16_r2_log8_k2_acc32",
+      "mapped_area_um2": 9492.742,
+      "die_um": 160,
+      "area_um2": 9732.0,
+      "area_per_mac_um2": 608.25,
+      "dff_synth": 1644,
+      "dff_routed": 354,
+      "fmax_reg_mhz": 409.76,
+      "fmax_ports_mhz": 409.76,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "e4ed5dd0a33aa9d866368ace619374d2",
+      "zd": {
+        "total_mw": 3.87744699,
+        "pj_per_mac": 1.211702184375,
+        "groups_mw": {
+          "Sequential": [
+            0.47781481400000003,
+            0.211392748,
+            0.0279615961,
+            0.717169198
+          ],
+          "Combinational": [
+            1.1974268099999998,
+            1.38139958,
+            0.184785851,
+            2.7636122
+          ],
+          "Clock": [
+            0.183292766,
+            0.209995138,
+            0.00338063364,
+            0.396668562
+          ],
+          "Total": [
+            1.85853348,
+            1.8027859,
+            0.21612767900000002,
+            3.87744699
+          ]
+        },
+        "annotated_pins": 24720,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 11.69308,
+        "pj_per_mac": 3.6540875,
+        "groups_mw": {
+          "Sequential": [
+            0.5873252999999999,
+            0.2113927,
+            0.02795434,
+            0.8266724
+          ],
+          "Combinational": [
+            5.377325,
+            4.907746,
+            0.1846957,
+            10.46977
+          ],
+          "Clock": [
+            0.1832705,
+            0.2099951,
+            0.003380634,
+            0.3966463
+          ],
+          "Total": [
+            6.147918,
+            5.329129999999999,
+            0.2160308,
+            11.69308
+          ]
+        },
+        "annotated_pins": 24720,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.0157,
+      "route_odb_sha256_16": "bb09930375c115ba",
+      "gates_v_sha256_16": "3f754d75cd868ab2"
+    },
+    "tile16_r2_log8_k2_acc29": {
+      "name": "tile16_r2_log8_k2_acc29",
+      "mapped_area_um2": 9232.86,
+      "die_um": 160,
+      "area_um2": 9531.0,
+      "area_per_mac_um2": 595.69,
+      "dff_synth": 1596,
+      "dff_routed": 330,
+      "fmax_reg_mhz": 400.56,
+      "fmax_ports_mhz": 400.56,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "e4ed5dd0a33aa9d866368ace619374d2",
+      "zd": {
+        "total_mw": 3.8359526099999997,
+        "pj_per_mac": 1.198735190625,
+        "groups_mw": {
+          "Sequential": [
+            0.453769113,
+            0.220138842,
+            0.0260633642,
+            0.699971279
+          ],
+          "Combinational": [
+            1.19758619,
+            1.3788844199999999,
+            0.181659692,
+            2.7581302
+          ],
+          "Clock": [
+            0.177945243,
+            0.196725989,
+            0.00317963372,
+            0.377850869
+          ],
+          "Total": [
+            1.82930112,
+            1.7957490600000001,
+            0.21090236299999998,
+            3.8359526099999997
+          ]
+        },
+        "annotated_pins": 24405,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 11.38571,
+        "pj_per_mac": 3.558034375,
+        "groups_mw": {
+          "Sequential": [
+            0.5569257,
+            0.2201388,
+            0.02605452,
+            0.8031191
+          ],
+          "Combinational": [
+            5.234327,
+            4.788859,
+            0.1815735,
+            10.20476
+          ],
+          "Clock": [
+            0.1779224,
+            0.196726,
+            0.003179634,
+            0.3778281
+          ],
+          "Total": [
+            5.969178,
+            5.205723,
+            0.21080759999999998,
+            11.38571
+          ]
+        },
+        "annotated_pins": 24405,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 2.9682,
+      "route_odb_sha256_16": "efadebfa44826ff3",
+      "gates_v_sha256_16": "baae679f442c4880"
+    },
+    "tile16_r2_log8_k4_acc32": {
+      "name": "tile16_r2_log8_k4_acc32",
+      "mapped_area_um2": 7957.922,
+      "die_um": 148,
+      "area_um2": 8412.0,
+      "area_per_mac_um2": 525.75,
+      "dff_synth": 1533,
+      "dff_routed": 290,
+      "fmax_reg_mhz": 341.78,
+      "fmax_ports_mhz": 341.78,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "8e84410406dccb81423dd9bfb6ed1a94",
+      "zd": {
+        "total_mw": 3.44169629,
+        "pj_per_mac": 1.075530090625,
+        "groups_mw": {
+          "Sequential": [
+            0.42920842,
+            0.206827215,
+            0.022872222,
+            0.658907869
+          ],
+          "Combinational": [
+            1.0980791399999998,
+            1.21975993,
+            0.159100513,
+            2.47693947
+          ],
+          "Clock": [
+            0.14148898499999998,
+            0.161876509,
+            0.0024835922,
+            0.305849098
+          ],
+          "Total": [
+            1.66877802,
+            1.58846192,
+            0.184456352,
+            3.44169629
+          ]
+        },
+        "annotated_pins": 21466,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 13.05739,
+        "pj_per_mac": 4.080434375,
+        "groups_mw": {
+          "Sequential": [
+            0.5030460000000001,
+            0.18212440000000002,
+            0.022869169999999998,
+            0.7080395
+          ],
+          "Combinational": [
+            6.11101,
+            5.773517,
+            0.1590273,
+            12.04355
+          ],
+          "Clock": [
+            0.14144679999999998,
+            0.16187649999999998,
+            0.002483592,
+            0.3058069
+          ],
+          "Total": [
+            6.755501,
+            6.117509,
+            0.1843802,
+            13.05739
+          ]
+        },
+        "annotated_pins": 21466,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.7939,
+      "route_odb_sha256_16": "acbfbe37110fae1a",
+      "gates_v_sha256_16": "867a8be0ed84d605"
+    },
+    "tile16_r2_log8_k4_acc29": {
+      "name": "tile16_r2_log8_k4_acc29",
+      "mapped_area_um2": 7887.698,
+      "die_um": 148,
+      "area_um2": 8329.0,
+      "area_per_mac_um2": 520.56,
+      "dff_synth": 1528,
+      "dff_routed": 278,
+      "fmax_reg_mhz": 364.32,
+      "fmax_ports_mhz": 364.32,
+      "drc": 0,
+      "antenna_violations": 0,
+      "parity_model_rtl": "EXACT",
+      "parity_rtl_gl_zd": "EXACT",
+      "parity_rtl_gl_sdf": "EXACT",
+      "hash": "8e84410406dccb81423dd9bfb6ed1a94",
+      "zd": {
+        "total_mw": 3.40461452,
+        "pj_per_mac": 1.0639420375,
+        "groups_mw": {
+          "Sequential": [
+            0.41595581600000003,
+            0.203198797,
+            0.021923209699999998,
+            0.6410778149999999
+          ],
+          "Combinational": [
+            1.0981274499999998,
+            1.2114126,
+            0.158773357,
+            2.46831332
+          ],
+          "Clock": [
+            0.13660184,
+            0.156121168,
+            0.00249866821,
+            0.295221689
+          ],
+          "Total": [
+            1.65068533,
+            1.57073385,
+            0.183195254,
+            3.40461452
+          ]
+        },
+        "annotated_pins": 21374,
+        "unannotated_pins": 0
+      },
+      "sdf": {
+        "total_mw": 13.104289999999999,
+        "pj_per_mac": 4.095090625,
+        "groups_mw": {
+          "Sequential": [
+            0.4878008,
+            0.178496,
+            0.0219202,
+            0.688217
+          ],
+          "Combinational": [
+            6.102158,
+            5.8600270000000005,
+            0.1587073,
+            12.120890000000001
+          ],
+          "Clock": [
+            0.1365632,
+            0.1561212,
+            0.002498668,
+            0.2951831
+          ],
+          "Total": [
+            6.726516,
+            6.194642999999999,
+            0.18312609999999999,
+            13.104289999999999
+          ]
+        },
+        "annotated_pins": 21374,
+        "unannotated_pins": 0
+      },
+      "sdf_glitch_multiplier": 3.849,
+      "route_odb_sha256_16": "b89aace8ba2fcd37",
+      "gates_v_sha256_16": "68780d69468996ce"
+    }
+  }
+}

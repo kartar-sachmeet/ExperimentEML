@@ -17,16 +17,21 @@ def generate(overlay, divide=False):
     source = design / "r1/r1_r1_f2_crossing.sv"
     replace(source, ".RELATED_CLOCKS(1)", ".RELATED_CLOCKS(0)")
     replace(source, "input wire aclk,aresetn", "input wire slow,aclk,aresetn")
+    guarded = (design / "r1/r1_reset_candidate_guard.sv").exists()
+    if guarded and divide:
+        raise ValueError("guard requires the undivided HBM reference clock")
+    # Guarded native wiring supplies supervisor.ready_ref on this port.
+    ready = "    assign hbm_sync = hbm_ready;" if guarded else """    xpm_cdc_single #(.DEST_SYNC_FF(3), .SRC_INPUT_REG(0)) hbm_cross(
+        .src_clk(aclk),.src_in(hbm_ready),.dest_clk(slow),.dest_out(hbm_sync));"""
+    reset = "" if guarded else "    wire slow_rst;\n"
     replace(source, """    wire slow, slow_rst;
     wire rst = !aresetn;
     BUFGCE_DIV #(.BUFGCE_DIVIDE(3), .SIM_DEVICE("ULTRASCALE_PLUS"))
-        divider(.I(aclk),.O(slow),.CE(1'b1),.CLR(1'b0));""", """    wire slow_rst;
-    wire rst = !aresetn;
+        divider(.I(aclk),.O(slow),.CE(1'b1),.CLR(1'b0));""", reset + """    wire rst = !aresetn;
     wire ddr_sync, hbm_sync;
     xpm_cdc_single #(.DEST_SYNC_FF(3), .SRC_INPUT_REG(0)) ddr_cross(
         .src_clk(aclk),.src_in(ddr_ready),.dest_clk(slow),.dest_out(ddr_sync));
-    xpm_cdc_single #(.DEST_SYNC_FF(3), .SRC_INPUT_REG(0)) hbm_cross(
-        .src_clk(aclk),.src_in(hbm_ready),.dest_clk(slow),.dest_out(hbm_sync));""")
+""" + ready)
     if divide:
         replace(source, "input wire slow,aclk", "input wire refclk,aclk")
         replace(design / "cl_mem_perf.sv", ".slow(gen_clk_hbm_ref)", ".refclk(gen_clk_hbm_ref)")

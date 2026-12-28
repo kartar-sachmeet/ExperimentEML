@@ -16,7 +16,21 @@ module r1_swiglu(
     reg active, fetching, failed, committing, finished;
     reg [2:0] pass;
     reg [13:0] index, written;
-    // Two parent read stages, local operand capture, then six stream stages.
+    // Delay the whole request tag before the existing operand and stream stages.
+`ifdef R1_SCRATCH_L2
+    reg fetch_d;
+    reg [2:0] pass_d, lane_d;
+    always @(posedge clk) begin
+        if(rst || failed || !active || bad) begin
+            fetch_d<=0; pass_d<=0; lane_d<=0;
+        end else begin
+            fetch_d<=fetching; pass_d<=pass; lane_d<=index[2:0];
+        end
+    end
+`else
+    wire fetch_d=fetching;
+    wire [2:0] pass_d=pass, lane_d=index[2:0];
+`endif
     reg [8:0] valid;
     reg [2:0] phase [0:8], lane [0:8];
     wire [2:0] src=lane[2], dst=lane[8];
@@ -106,8 +120,8 @@ module r1_swiglu(
             end else if(bad) begin
                 failed<=1; active<=0; fetching<=0; valid<=0;
             end else begin
-                valid<={valid[7:0],fetching};
-                phase[0]<=pass; lane[0]<=index[2:0];
+                valid<={valid[7:0],fetch_d};
+                phase[0]<=pass_d; lane[0]<=lane_d;
                 for(i=1;i<9;i=i+1) begin
                     phase[i]<=phase[i-1]; lane[i]<=lane[i-1];
                 end

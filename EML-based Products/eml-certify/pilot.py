@@ -78,32 +78,152 @@ def verify(name, limits):
     return dict(target=target, pieces=records, max_abs_error=enclosure, checks=checks)
 
 
-def measure(torch, name, x):
+DTYPES = {"fp16": "float16", "bf16": "bfloat16", "fp32": "float32", "fp64": "float64"}
+
+
+def rounding_error(torch, actual, reference, tolerance):
+    """Count representable steps from a CPU float64 proxy cast to the target format."""
+    rounded = reference.to(actual.dtype)
+    integer = {2: torch.int16, 4: torch.int32, 8: torch.int64}[actual.element_size()]
+
+    def ordered(t):
+        bits = t.contiguous().view(integer).long()
+        return torch.where(bits < 0, torch.iinfo(integer).min - bits, bits)
+
+    # Convert before subtracting opposite signs to avoid signed int64 overflow.
+    a, b = ordered(actual), ordered(rounded)
+    distance = torch.where((a < 0) == (b < 0), (a-b).abs().double(),
+                           a.double().abs() + b.double().abs())
+    index = int(distance.argmax())
+    peak = float(distance[index])
+    return dict(max_ulp=peak, within_tolerance=peak <= tolerance,
+                index=index, actual=float(actual[index]), rounded_reference=float(rounded[index]),
+                max_abs_error=float((actual.double()-reference).abs().max()))
+
+
+def measure(torch, name, x, args):
     ops = torch.nn.functional
     if name == "gelu":
         pair = (ops.gelu, lambda t: ops.gelu(t, approximate="tanh"))
     else:
         pair = (torch.sigmoid, ops.hardsigmoid)
-    a, b = (fn(x) for fn in pair)
+    inputs = x.cpu().double()
+    refs = [fn(inputs) for fn in pair]
+    if args.backend == "inductor":
+        pair = [torch.compile(fn, backend="inductor", fullgraph=True) for fn in pair]
+    a, b = (fn(x).cpu() for fn in pair)
+    if not all(torch.isfinite(t).all() for t in (a, b, *refs)):
+        raise ValueError("nonfinite runtime output")
     delta = (a.double() - b.double()).abs()
     i = int(delta.argmax())
-    if not math.isfinite(float(delta[i])):
-        raise ValueError("nonfinite runtime output")
+    keys = ("baseline", "candidate")
+    rounding = {key: rounding_error(torch, t, ref, args.ulp_tolerance)
+                for key, t, ref in zip(keys, (a, b), refs)}
+    for item in rounding.values():
+        item["x"] = float(inputs[item["index"]])
+    error = float((b.double() - refs[0]).abs().max())
+    sample = dict(x=float(inputs[i]), baseline=float(a[i]), candidate=float(b[i]),
+                  sampled_max_abs_difference=float(delta[i]), rounding=rounding,
+                  candidate_max_abs_vs_reference=error)
     samples = [[], []]
-    for r in range(12):
+    for r in range(args.warmup + args.rounds):
         for j in (r % 2, 1 - r % 2):
             fn = pair[j]
+            if x.is_cuda:
+                torch.cuda.synchronize(x.device)
             start = time.perf_counter_ns()
-            for _ in range(50):
+            for _ in range(args.calls):
                 fn(x)
+            if x.is_cuda:
+                torch.cuda.synchronize(x.device)
             elapsed = time.perf_counter_ns() - start
-            if r >= 2:
-                samples[j].append(elapsed / 50)
+            if r >= args.warmup:
+                samples[j].append(elapsed / args.calls)
     timings = {key: dict(raw=values, median=statistics.median(values),
                          minimum=min(values), maximum=max(values))
-               for key, values in zip(("baseline", "candidate"), samples)}
-    return dict(x=float(x[i]), baseline=float(a[i]), candidate=float(b[i]),
-                sampled_max_abs_difference=float(delta[i])), timings
+               for key, values in zip(keys, samples)}
+    return sample, timings
+
+
+def runtime(report, args):
+    import torch
+    gpu = args.device != "cpu"
+    device = "cuda" if gpu else "cpu"
+    backend = ("rocm" if torch.version.hip else "cuda") if gpu else "cpu"
+    if gpu and (not torch.cuda.is_available() or args.device not in ("gpu", backend)):
+        raise ValueError(f"{args.device} unavailable in PyTorch {torch.__version__}")
+    if args.backend == "inductor":
+        if not gpu:
+            raise ValueError("this Inductor/Triton comparison requires a GPU")
+        import triton
+        report["triton"] = triton.__version__
+    source = Path(torch.__file__).parent / SOURCE
+    digest = hashlib.sha256(source.read_bytes()).hexdigest() if source.exists() else None
+    if digest != SOURCE_SHA and not args.allow_source_mismatch:
+        raise ValueError("PyTorch reference differs from fixture. Use --numeric-only or --allow-source-mismatch.")
+    torch.set_num_threads(1)
+    dtype = getattr(torch, DTYPES[args.dtype])
+    report.update(cpu=platform.machine(), torch=torch.__version__, build=torch.version.git_version,
+                  runtime_source_sha256=digest, fixture_match=digest == SOURCE_SHA,
+                  threads=torch.get_num_threads(), device=backend, backend=args.backend,
+                  hardware=torch.cuda.get_device_name() if gpu else platform.processor() or platform.machine(),
+                  cuda=torch.version.cuda, hip=torch.version.hip, dtype=args.dtype,
+                  grid=f"CPU float64 linspace(-6,6,{args.size}) cast to {args.dtype} on {backend}",
+                  rounding_model=dict(mode=args.rounding_model, ulp_tolerance=args.ulp_tolerance,
+                                      reference="CPU float64 operators at target inputs, cast to target dtype",
+                                      scope="sampled output tolerance only, no compiler flag changes"),
+                  sampled={}, timing_ns_per_batch={},
+                  timing_method=f"Resident wall time including dispatch and allocation, "
+                                f"{'GPU synchronized at round boundaries, ' if gpu else ''}"
+                                f"alternating order, {args.warmup} warmup + "
+                                f"{args.rounds} measured rounds of {args.calls} calls")
+    with torch.inference_mode():
+        x = torch.linspace(-6, 6, args.size, dtype=torch.float64, device="cpu").to(device, dtype)
+        for name, record in report["numeric"].items():
+            sample, times = measure(torch, name, x, args)
+            report["sampled"][name] = sample
+            report["timing_ns_per_batch"][name] = times
+            for check in record["checks"]:
+                check["sample_within_budget"] = sample["candidate_max_abs_vs_reference"] <= float(check["budget"])
+
+
+def markdown(report):
+    lines = ["# Activation substitution audit", "",
+             f"Real-formula gate exit **{report['exit']}**. Only 256-bit Arb results determine this gate.",
+             "Device samples do not certify compiled kernels.", ""]
+    if "sampled" in report:
+        model = report["rounding_model"]
+        lines += [f"PyTorch {report['torch']} · {report['backend']} · {report['hardware']} · {report['grid']}",
+                  f"Reference source matches pinned file — {report['fixture_match']}",
+                  "", report["timing_method"], "",
+                  f"Rounding comparison against {model['reference']}. "
+                  f"{model['mode']} allows {model['ulp_tolerance']} ULP. {model['scope']}.", ""]
+    for name, record in report["numeric"].items():
+        title = "GELU → tanh GELU" if name == "gelu" else "Sigmoid → hard sigmoid"
+        lines += [f"## {title} on [−6, 6]", "",
+                  f"Real maximum absolute error enclosure {record['max_abs_error']}", ""]
+        for c in record["checks"]:
+            lines.append(f"- Budget {c['budget']} — **{c['verdict']}**")
+            if "counterexample" in c:
+                point = c["counterexample"]
+                lines.append(f"  - Error {point['abs_error']} at x = {point['x']}")
+            if "reason" in c:
+                lines.append(f"  - {c['reason']}")
+            if "sample_within_budget" in c:
+                lines.append(f"  - Sample within budget — {c['sample_within_budget']}")
+        if "sampled" in report:
+            s = report["sampled"][name]
+            lines += ["", f"Peak sampled candidate error against CPU float64 baseline "
+                      f"{s['candidate_max_abs_vs_reference']:.9g}.", "",
+                      "| Operator | Median ns/batch [range] | Max abs rounding error | Max ULP (at x) | Within tolerance |",
+                      "|---|---:|---:|---:|---|"]
+            for key, t in report["timing_ns_per_batch"][name].items():
+                e = s["rounding"][key]
+                lines.append(f"| {key} | {t['median']:.1f} [{t['minimum']:.1f}, {t['maximum']:.1f}] "
+                             f"| {e['max_abs_error']:.6g} | {e['max_ulp']:g} ({e['x']:.7g}) "
+                             f"| {e['within_tolerance']} |")
+        lines.append("")
+    return "\n".join(lines)
 
 
 def gate(verdicts):
@@ -117,7 +237,28 @@ def main(argv=None):
     parser.add_argument("--case", choices=FORMULAS, help="default runs both substitutions")
     parser.add_argument("--budget", help="single decimal absolute limit for --case")
     parser.add_argument("--numeric-only", action="store_true", help="skip PyTorch execution")
+    parser.add_argument("--allow-source-mismatch", action="store_true",
+                        help="compare a different torch reference build against pinned formulas")
+    parser.add_argument("--device", choices=("cpu", "gpu", "cuda", "rocm"), default="cpu")
+    parser.add_argument("--dtype", choices=DTYPES, default="fp32")
+    parser.add_argument("--backend", choices=("eager", "inductor"), default="eager")
+    parser.add_argument("--rounding-model", choices=("nearest", "fast-math"), default="nearest")
+    parser.add_argument("--ulp-tolerance", type=float, help="override sampled output tolerance")
+    parser.add_argument("--size", type=int, default=65537)
+    parser.add_argument("--warmup", type=int, default=2)
+    parser.add_argument("--rounds", type=int, default=10)
+    parser.add_argument("--calls", type=int, default=50)
+    parser.add_argument("--json", type=Path)
+    parser.add_argument("--markdown", type=Path)
     args = parser.parse_args(argv)
+    if args.json and args.markdown and args.json.resolve() == args.markdown.resolve():
+        parser.error("choose distinct report files")
+    if min(args.size, args.rounds) < 2 or min(args.warmup, args.calls) < 1:
+        parser.error("require size and rounds >= 2, warmup and calls >= 1")
+    if args.ulp_tolerance is None:
+        args.ulp_tolerance = 4 if args.rounding_model == "fast-math" else 0
+    if not math.isfinite(args.ulp_tolerance) or args.ulp_tolerance < 0:
+        parser.error("require finite nonnegative ULP tolerance")
     if args.budget is not None:
         from decimal import Decimal, InvalidOperation
         try:
@@ -136,22 +277,18 @@ def main(argv=None):
     for name in names:
         report["numeric"][name] = verify(name, [args.budget] if args.budget else BUDGETS[name])
     if not args.numeric_only:
-        import torch
-        source = Path(torch.__file__).parent / SOURCE
-        if torch.__version__ != "2.15.0+cpu" or hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA:
-            parser.error("PyTorch source differs from fixture. Use --numeric-only for pinned formulas.")
-        torch.set_num_threads(1)
-        report.update(cpu=platform.machine(), torch=torch.__version__, build=torch.version.git_version,
-                      threads=torch.get_num_threads(), grid="float32 linspace(-6,6,65537) CPU",
-                      sampled={}, timing_ns_per_batch={},
-                      timing_method="alternating order, 2 warmup + 10 measured rounds of 50 calls")
-        with torch.inference_mode():
-            x = torch.linspace(-6, 6, 65537, dtype=torch.float32, device="cpu")
-            for name in names:
-                report["sampled"][name], report["timing_ns_per_batch"][name] = measure(torch, name, x)
+        try:
+            runtime(report, args)
+        except (ImportError, RuntimeError, ValueError) as exc:
+            parser.error(str(exc))
     report["exit"] = gate([check["verdict"] for item in report["numeric"].values()
                            for check in item["checks"]])
-    print(json.dumps(report, indent=2, allow_nan=False))
+    payload = json.dumps(report, indent=2, allow_nan=False)
+    if args.json:
+        args.json.write_text(payload + "\n")
+    if args.markdown:
+        args.markdown.write_text(markdown(report))
+    print(payload)
     return report["exit"]
 
 

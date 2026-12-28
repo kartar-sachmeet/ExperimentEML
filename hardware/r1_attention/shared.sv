@@ -43,18 +43,24 @@ module r1_shared_attention #(parameter integer DEPTH=4096) (
         (state==LOAD && t==stop && issued<(pv ? 4 : 128));
     assign rd=!local_read ? 0 : state==QUERY ? query_base+offset+32'(issued) :
         cache_base+32'({pv,upper,7'd0})+(pv ? 32'({stripe,2'b00}) : 0)+32'(issued);
-    reg [1:0] pending,part;
+`ifdef R1_SCRATCH_L2
+    localparam integer SCRATCH_LATENCY=2;
+`else
+    localparam integer SCRATCH_LATENCY=1;
+`endif
+    reg [SCRATCH_LATENCY:0] pending;
+    reg [1:0] part;
     reg [191:0] pack_data;
     always @(posedge clk) begin
-        pending<=rst ? 0 : {pending[0],local_read};
+        pending<=rst ? 0 : {pending[SCRATCH_LATENCY-1:0],local_read};
         if(rst || state!=LOAD) part<=0;
-        else if(pending[1]) begin
+        else if(pending[SCRATCH_LATENCY]) begin
             part<=part+1'b1;
             pack_data<={mem,pack_data[191:64]};
         end
     end
     wire [255:0] beat=request ? hist_line : {mem,pack_data};
-    wire line_valid=(request && hist_ready) || (pending[1] && part==3);
+    wire line_valid=(request && hist_ready) || (pending[SCRATCH_LATENCY] && part==3);
 
     // Six heads in lockstep for QK and softmax. For PV, broadcast one
     // head's rounded probability to four independent channel reductions.
@@ -141,7 +147,7 @@ module r1_shared_attention #(parameter integer DEPTH=4096) (
         always @* begin
             valid=0; op=LOG; a=raw[i]; b=0; la=lhs[31:0]; neg=lhs[32]; zero=lhs[33];
             case(state)
-                QUERY: begin valid=i==0 && pending[1]; a=mem; end
+                QUERY: begin valid=i==0 && pending[SCRATCH_LATENCY]; a=mem; end
                 LOAD: begin valid=i<4 && line_valid; a=beat[64*C+:64]; end
                 MAC: begin valid=!pv || i<4; op=DOT; end
                 REDUCE: valid=!pv && ready[0];

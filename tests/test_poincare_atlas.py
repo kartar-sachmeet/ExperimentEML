@@ -107,7 +107,7 @@ class PoincareAtlasTests(unittest.TestCase):
                 with self.assertRaises(HTTPError) as error:
                     urlopen(root + "/api/poincare-atlas?mode=unknown", timeout=10)
                 self.assertEqual(error.exception.code, 400)
-                with urlopen(root, timeout=10) as response:
+                with urlopen(root + "/workbench", timeout=10) as response:
                     self.assertIn(b'id="disk-plot"', response.read())
             finally:
                 server.shutdown()

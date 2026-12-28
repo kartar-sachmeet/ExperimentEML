@@ -40,6 +40,9 @@ def stage(overlay):
     ):
         raise ValueError("unexpected SLR1 assignment")
     floorplan.write_bytes(updated)
+    if (build / "design/r1/r1_r1_f2_direct32.sv").exists():
+        from hardware.r1_f2.direct_signoff import floorplan as add_returns
+        add_returns(floorplan)
     return build
 
 

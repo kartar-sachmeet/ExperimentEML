@@ -58,3 +58,7 @@ import EML.BigDagLaws
 import EML.RHPrimeBlocks
 import EML.RHBlockFamilies
 import EML.RHTwoAdic
+import EML.Covering
+import EML.CoveringLaws
+import EML.SpinorCover
+import EML.Tropical

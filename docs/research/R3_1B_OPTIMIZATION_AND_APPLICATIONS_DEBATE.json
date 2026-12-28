@@ -1,0 +1,159 @@
+{
+  "milestone": "R3-1b",
+  "date": "2026-12-24",
+  "spend_usd": 0.0,
+  "epistemic_grades": {
+    "post_route_silicon": "MEASURED_POST_ROUTE_NANGATE45",
+    "numerical_killtests": "SIMULATED_BITEXACT",
+    "system_amdahl_and_markets": "CROSS_MODEL_ADVERSARIAL_DEBATE"
+  },
+  "overall_verdict": "FREEZE_R3_AT_ZERO_DOLLAR_RESEARCH_PRIORITIZE_R2_AND_CERTIFY",
+  "gate_verdict": {
+    "r3_q10_24b": {
+      "passed_items": 3,
+      "total_items": 4,
+      "verdict": "FAIL_ACCURACY_SPLIT",
+      "notes": "Beats INT8x2 Booth 1.353x area / 1.538x energy and ties FP8x2 Q10 (1.055x / 1.029x), but lacks 4-decade accumulator window without k_min."
+    },
+    "r3_q14_32b": {
+      "passed_items": 1,
+      "total_items": 4,
+      "verdict": "FAIL_SILICON_VS_FP8_AND_EQUALIZED_INT8",
+      "notes": "Beats BF16x2 1.778x area / 1.726x energy + 2x operand bandwidth and beats FP8x2 by 1.76x-2.00x error; ties FP8x2 Q14 in silicon (1.014x area / 0.957x energy); equalized INT8x2 reverses static whitening/complex-linear wins unless channel scales shift dynamically per sample."
+    }
+  },
+  "post_route_nangate45_200mhz": {
+    "period_ns": 5.0,
+    "all_drc_zero": true,
+    "all_gl_exact": true,
+    "all_unannotated_pins_zero": true,
+    "designs": {
+      "row8_r3_q10_20b": {
+        "mul_cells": 0,
+        "area_um2": 14023,
+        "area_per_pe_um2": 1752.9,
+        "fmax_mhz": 343.11,
+        "power_mw": 5.621235,
+        "energy_pj_per_cmac": 3.5133
+      },
+      "row8_r3_q10_24b": {
+        "mul_cells": 0,
+        "area_um2": 14764,
+        "area_per_pe_um2": 1845.5,
+        "fmax_mhz": 317.46,
+        "power_mw": 5.843112,
+        "energy_pj_per_cmac": 3.6519
+      },
+      "row8_fp8_q10": {
+        "area_um2": 15580,
+        "area_per_pe_um2": 1947.5,
+        "fmax_mhz": 424.98,
+        "power_mw": 6.011799,
+        "energy_pj_per_cmac": 3.7574
+      },
+      "row8_int8_booth": {
+        "area_um2": 19971,
+        "area_per_pe_um2": 2496.4,
+        "fmax_mhz": 383.83,
+        "power_mw": 8.984536,
+        "energy_pj_per_cmac": 5.6153
+      },
+      "row8_r3_q14_32b": {
+        "mul_cells": 0,
+        "area_um2": 18551,
+        "area_per_pe_um2": 2318.9,
+        "fmax_mhz": 291.52,
+        "power_mw": 7.484016,
+        "energy_pj_per_cmac": 4.6775
+      },
+      "row8_fp8_q14": {
+        "area_um2": 18817,
+        "area_per_pe_um2": 2352.1,
+        "fmax_mhz": 345.92,
+        "power_mw": 7.160387,
+        "energy_pj_per_cmac": 4.4752
+      },
+      "row8_bf16_q14": {
+        "area_um2": 32988,
+        "area_per_pe_um2": 4123.5,
+        "fmax_mhz": 295.13,
+        "power_mw": 12.920914,
+        "energy_pj_per_cmac": 8.0756
+      },
+      "flat_to_sheet_reenc": {
+        "mul_cells": 0,
+        "area_um2": 1670,
+        "fmax_mhz": 311.13,
+        "power_mw": 0.661575,
+        "energy_pj_per_conversion": 3.3079
+      }
+    },
+    "ratios_baseline_over_r3": {
+      "int8_booth_over_r3_q10_24b": {"area": 1.353, "energy": 1.538},
+      "int8_booth_over_r3_q10_20b": {"area": 1.424, "energy": 1.598},
+      "int8_booth_over_r3_q14_32b": {"area": 1.077, "energy": 1.200},
+      "fp8_q10_over_r3_q10_24b": {"area": 1.055, "energy": 1.029},
+      "fp8_q14_over_r3_q14_32b": {"area": 1.014, "energy": 0.957},
+      "bf16_q14_over_r3_q14_32b": {"area": 1.778, "energy": 1.726},
+      "bf16_q14_over_r3_q10_24b": {"area": 2.234, "energy": 2.211},
+      "with_one_reenc_per_row8": {
+        "int8_booth_over_r3_q10_24b_plus_reenc_area": 1.215,
+        "fp8_q10_over_r3_q10_24b_plus_reenc_area": 0.948,
+        "bf16_q14_over_r3_q14_32b_plus_reenc_area": 1.631
+      }
+    }
+  },
+  "accuracy_adversarial_audit": {
+    "same_bin_radar_minus_40db_median_rel_err": {
+      "int8_block": 0.10981,
+      "r3_q10": 0.50536,
+      "r3_q14": 0.5075,
+      "fp8_fp32": 0.34464,
+      "bf16": 0.03869
+    },
+    "static_4dec_whitening_median_rel_err": {
+      "int8_one_exp": 0.16531,
+      "int8_equalized_claude": 0.0074,
+      "int8_equalized_codex": 0.00851,
+      "r3_q14_one_exp": 0.01958,
+      "fp8_q14_one_exp": 0.03925
+    },
+    "static_5dec_whitening_median_rel_err": {
+      "int8_one_exp": 0.52972,
+      "int8_equalized_claude": 0.0070,
+      "int8_equalized_codex": 0.00768,
+      "r3_q14_one_exp": 0.02767,
+      "fp8_q14_one_exp": 0.04884
+    },
+    "dynamic_randomized_opposing_scales_codex_counterexample": {
+      "4dec_int8_block32": 0.1246,
+      "4dec_fp8_q14": 0.0356,
+      "4dec_r3_q14": 0.0199,
+      "5dec_int8_block32": 0.3854,
+      "5dec_fp8_q14": 0.0453,
+      "5dec_r3_q14": 0.0278
+    },
+    "native_complex_linear_4b_eff_real": {
+      "int8_one_exp": 0.06899,
+      "int8_equalized_claude": 0.0129,
+      "int8_equalized_codex": 0.01055,
+      "r3_q14_one_exp": 0.02061,
+      "fp8_q14_one_exp": 0.03658
+    },
+    "exhaustive_256_angle_decoder": {
+      "Q10_pairs": 65536,
+      "Q10_rms_err": 0.0005196,
+      "Q14_pairs": 65536,
+      "Q14_rms_err": 0.0004722
+    }
+  },
+  "application_debate_verdicts": {
+    "1_real_valued_llms_r2_mode0": {"claude": "PURSUE (R2 only)", "codex": "PURSUE (R2 only)", "synthesis": "PURSUE_R2_PRIMARY_STOP_POLAR_ROPE"},
+    "2_native_complex_llms_hybrid_ssm": {"claude": "NICHE_ONLY ($0)", "codex": "PURSUE ($0 falsification)", "synthesis": "ZERO_DOLLAR_RESEARCH_TEST_FIRST"},
+    "3_edge_radar_automotive_6g": {"claude": "STOP", "codex": "STOP (conventional) / NICHE_ONLY (dynamic STAP)", "synthesis": "STOP"},
+    "4_always_on_audio_complex_ssm": {"claude": "NICHE_ONLY", "codex": "NICHE_ONLY", "synthesis": "NICHE_ONLY_PARK"},
+    "5_ultrasound_mri_reconstruction": {"claude": "STOP", "codex": "STOP", "synthesis": "STOP"},
+    "6_ar_vr_cgh_and_volumetric_3dgs": {"claude": "STOP (CGH) / NICHE_ONLY (volumetric Mode 0 IP)", "codex": "NICHE_ONLY (CGH) / PURSUE (volumetric Mode 0)", "synthesis": "STOP_CGH_DOCUMENT_MODE0_VOLUMETRIC_IP"},
+    "7_scientific_fno_whitening": {"claude": "STOP", "codex": "NICHE_ONLY (dynamic opposing scales only)", "synthesis": "STOP_STATIC_PARK_DYNAMIC_NICHE"}
+  }
+}

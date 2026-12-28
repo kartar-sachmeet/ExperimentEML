@@ -41,8 +41,8 @@ def vector(expr, symbol, size, offset=0, brackets=False):
 
 def read_kernel(name, na, nb, rank, nc):
     body = HEADER.read_text().split(f"void {name}(", 1)[1].split("\n}", 1)[0]
-    factors = re.findall(r"int64_t m\d+ = \((.*?)\) \* \((.*?)\);", body)
-    outputs = re.findall(r"out\[\d+\] = (.*?);", body)
+    factors = re.findall(r"(?:int64_t|__int128) m\d+ = \((.*?)\) \* \((.*?)\);", body)
+    outputs = re.findall(r"out\[\d+\] = (?:eml_bilinear_low64\()?(.*?);", body)
     return (
         np.array([vector(a, "a", na, brackets=True) for a, _ in factors[:rank]]),
         np.array([vector(b, "b", nb, brackets=True) for _, b in factors[:rank]]),

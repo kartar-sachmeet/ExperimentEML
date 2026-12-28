@@ -23,6 +23,12 @@ module test_r1_control;
         if (tb.card.fpga.CL.CL_DRAM_HBM_DMA_AXI_MSTR.cfg.rd) reads++;
     end
 `endif
+`ifndef R1_DIRECT_CFG
+`ifdef R1_GUARDED
+    always @(posedge tb.card.fpga.CL.gen_clk_main_a0)
+        if (tb.card.fpga.CL.CL_DRAM_HBM_DMA_AXI_MSTR.local_ack) reads++;
+`endif
+`endif
     initial begin
         logic [31:0] value;
         tb.power_up(.clk_recipe_a(ClockRecipe::A1));
@@ -31,12 +37,29 @@ module test_r1_control;
         tb.peek_ocl(.addr(32'h51c), .data(value));
         if (value !== 32'h52313634) $fatal(1,"R1 signature %h",value);
         tb.peek_ocl(.addr(32'h520), .data(value));
+`ifdef R1_BATCH4
+        if (value !== 32'h4c384434) $fatal(1,"Direct layout %h",value);
+`elsif R1_BATCH2
+        if (value !== 32'h4c384433) $fatal(1,"Direct layout %h",value);
+`elsif R1_LOG8_V2
+        if (value !== 32'h4c384432) $fatal(1,"Direct layout %h",value);
+`elsif R1_LOG8
+        if (value !== 32'h4c384431) $fatal(1,"Direct layout %h",value);
+`else
         if (value !== 32'h44333231) $fatal(1,"Direct layout %h",value);
+`endif
 `endif
 `ifdef R1_HBM32
 `ifndef R1_DIRECT_CFG
         // Match the host clock generator release after MMCM lock.
         aws_clkgen_dsrt_rst();
+`ifdef R1_GUARDED
+        fork
+            wait(tb.card.fpga.CL.r1_online === 1'b1);
+            #1000000ns $fatal(1,"guard startup timeout");
+        join_any
+        disable fork;
+`endif
 `endif
 `endif
 `ifndef R1_DIRECT32

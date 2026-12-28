@@ -45,6 +45,13 @@ def test_atlas_html_and_metadata(atlas_url):
     code, html = _get(f"{atlas_url}/")
     assert code == 200
     assert b"EML Mathematical Atlas" in html
+    assert b'href="/workbench"' in html
+    assert b"0.024245" in html
+    assert _get(f"{atlas_url}/r2_sram_layout.png")[1].startswith(b"\x89PNG")
+    assert _get(f"{atlas_url}/tt_ihp27a_layout.png")[1].startswith(b"\x89PNG")
+    assert b'id="builder"' in html and b'id="hardware"' in html
+    assert b"disk-plot" in _get(f"{atlas_url}/?workbench=1")[1]
+    assert b"fn-input" in _get(f"{atlas_url}/workbench")[1]
 
     code_api, raw = _get(f"{atlas_url}/api/atlas")
     assert code_api == 200

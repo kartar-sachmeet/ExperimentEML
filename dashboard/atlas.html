@@ -1,1033 +1,623 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EML Mathematical Atlas — Interactive Tree & Layer Discovery</title>
-  <style>
-    :root {
-      --bg: #0b1219;
-      --panel: #111b26;
-      --panel2: #162331;
-      --border: #223548;
-      --text: #e6eef7;
-      --muted: #8ea4b8;
-      --accent: #38bdf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --violet: #a78bfa;
-      --rose: #fb7185;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at 20% 0%, #132233 0%, var(--bg) 55%);
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.5;
-    }
-    .wrap { max-width: 1380px; margin: 0 auto; padding: 20px 24px 60px; }
-    header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
-    }
-    .brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
-    .brand small { color: var(--accent); font-family: var(--mono); font-size: 0.78rem; }
-    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .kpi {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
-    }
-    .kpi span { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .kpi strong { font-size: 1.5rem; font-family: var(--mono); color: var(--text); }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 1.12rem; display: flex; align-items: center; gap: 10px; }
-    .sub { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
-    .pill {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
-      font-family: var(--mono); background: #1a2c3e; color: var(--accent); border: 1px solid #2b445e;
-    }
-    .pill.green { color: var(--green); border-color: #1f5c48; background: #102a23; }
-    .pill.amber { color: var(--amber); border-color: #5c481c; background: #292010; }
-    .pill.violet { color: var(--violet); border-color: #463274; background: #1d1533; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
-    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
-    input[type="text"], input[type="number"], select {
-      background: var(--panel2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 9px 12px; font-family: var(--mono); font-size: 0.9rem;
-    }
-    button {
-      background: #0284c7; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px;
-      font-weight: 600; cursor: pointer; font-size: 0.88rem; transition: opacity 0.15s;
-    }
-    button:hover { opacity: 0.9; }
-    button.sec { background: var(--panel2); border: 1px solid var(--border); color: var(--text); }
-    button.rand { background: linear-gradient(135deg, #7c3aed, #2563eb); }
-    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-    .presets button { font-family: var(--mono); font-size: 0.78rem; padding: 5px 10px; }
-    svg { width: 100%; background: #080e14; border: 1px solid var(--border); border-radius: 10px; display: block; }
-    .ops-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 6px; margin: 12px 0;
-    }
-    .op-chip {
-      display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 7px;
-      background: var(--panel2); border: 1px solid var(--border); font-family: var(--mono); font-size: 0.8rem; cursor: pointer;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .mono { font-family: var(--mono); }
-    pre {
-      background: #080e14; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
-      font-family: var(--mono); font-size: 0.78rem; overflow-x: auto; max-height: 360px; color: #cbd5e1;
-      white-space: pre-wrap; word-break: break-word;
-    }
-    .stat-strip { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-size: 0.82rem; margin: 10px 0; }
-    .tab-bar { display: flex; gap: 8px; margin-bottom: 10px; }
-    .tab-btn.active { background: var(--accent); color: #06121b; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EML Mathematical Atlas · Kartar Labs</title>
+<meta name="description" content="Explore Experiment EML from one mathematical operator to shared programs, Log8 model tests and a submitted chip design.">
+<style>
+.results{width:100%;border-collapse:collapse;font-size:clamp(13px,1.5vw,16px);font-variant-numeric:tabular-nums}
+.results th,.results td{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.results th:first-child{text-align:left;font-weight:500}
+.results thead,.results tr.best{color:var(--mint)}
+.results th{overflow-wrap:anywhere}
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6f2e9;--dim:#b0bbb9;--line:#344345;--warm:#ffac76;--mint:#73e2c3}
+body{margin:auto;max-width:1300px;padding:0 4vw;background:#0c1417;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line);font-size:14px}
+a{color:inherit;text-underline-offset:5px}
+nav a,header>a,.step{text-decoration:none}
+a:hover,summary:hover{color:var(--warm)}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+small,.tag,label,output,.id{font:12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(50px,7.8vw,104px)/1 Georgia,serif;letter-spacing:-.055em}
+h2{font-size:clamp(34px,4vw,56px)}
+em{color:var(--warm);font-weight:normal}
+p{color:var(--dim);max-width:70ch}
+.intro{padding:40px 0 30px;align-items:end}
+.intro p{max-width:420px;margin-bottom:5px}
+.map{border:1px solid var(--line);display:grid;grid-template-columns:1.6fr 1fr;background:#111e22;border-radius:15px;overflow:hidden}
+.board{position:relative;min-height:470px;background:radial-gradient(#314145 .8px,transparent 1px) 0 0/15px 15px,#0b1619;isolation:isolate}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.step{position:absolute;transform:translate(-50%,-50%);width:26%;padding:14px 2px;text-align:center;background:#122327;border:1px solid #486166;border-radius:6px;font-size:clamp(13px,1.3vw,18px);font-weight:600}
+.id{display:block;margin-bottom:4px;font-size:11px;color:var(--tone)}
+.step[aria-current],.step:hover{border-color:var(--tone);box-shadow:0 0 28px color-mix(in srgb,var(--tone) 18%,transparent);background:var(--tone);color:#0b1619}
+.step:is([aria-current],:hover) .id{color:inherit}
+article{padding:clamp(20px,2.5vw,36px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+article h2{font-size:clamp(32px,3.5vw,48px)}
+article p{font-size:15px}
+#limit{padding-top:14px;border-top:1px solid var(--line);color:#d7deda}
+#more{margin-top:auto;color:var(--warm)}
+section{margin-top:55px;padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.stack>*+*{margin-top:18px}
+.controls{padding:24px;background:#132328;border-radius:10px}
+label{display:grid;grid-template-columns:75px 1fr 50px;gap:12px}
+input{width:100%;accent-color:var(--mint)}
+output{color:var(--ink);text-align:right}
+#answer{font:26px Georgia;color:var(--warm);text-transform:none;display:block;letter-spacing:0}
+.bar{height:14px;background:linear-gradient(to right,#263b40 66.4%,white 66.4% 66.9%,#263b40 66.9%);position:relative;margin:9px 0}
+.bar:before{display:block;content:"";height:100%;width:var(--width);background:var(--color);opacity:.8}
+img{width:100%;display:block;border-radius:8px}
+footer{margin:30px 0;border-top:1px solid var(--line);border-bottom:none}
+@media(max-width:850px){
+.map,.split{grid-template-columns:1fr;gap:0}.split>*+*{margin-top:24px}.intro p{max-width:none}
+.board{min-height:374px}.step{width:28%;padding:11px 0}.id{font-size:10px}
+article{border-left:none;border-top:1px solid var(--line)}section{margin-top:22px}
+header,nav{gap:12px}header{font-size:13px}.intro{padding:26px 0}.controls{padding:16px}
+}
+
+.plot{background:radial-gradient(ellipse,#192e34,#101d21);border-radius:12px;padding:16px}
+canvas{width:100%;display:block;height:auto}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+button,summary{cursor:pointer;font:inherit}
+button{border:1px solid #51696f;border-radius:6px;background:#1a3137;padding:8px 13px;color:var(--ink)}
+button:enabled:hover{color:var(--mint);border-color:var(--mint)}
+button:disabled{opacity:.45;cursor:default}
+summary,.actions a{color:var(--warm)}
+details{border:1px solid var(--line);padding:20px;border-radius:10px}
+details>div{padding-top:18px}
+details p{max-width:88ch}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:9px;border-top:1px solid var(--line);padding-top:15px}
+.readout output{font-size:15px;text-transform:none;letter-spacing:0}
+#flatLog{color:var(--warm)}#sheetLog{color:var(--mint)}
+#cover .controls label,.plot label{grid-template-columns:54px 1fr 50px}
+#cover .actions{gap:6px}
+#cover button{font-size:15px;padding:8px 10px}
+#explain{min-height:5em}
+@media(min-width:851px){.split{grid-template-columns:1fr 1fr;gap:4%}.split>*{min-width:0}}
+@media(max-width:460px){.readout,.readout output{font-size:13px}label{grid-template-columns:35px 1fr 45px}.actions{gap:8px}}
+
+#switch{display:none}
+.embedded{padding:0;overflow:hidden}
+.embedded header,.embedded footer,.embedded main>*{display:none}
+.embedded #switch{display:flex;padding:10px 12px 0;gap:8px}
+.embedded button{font-size:13px;padding:5px 10px}
+.embedded button[aria-pressed=true]{background:var(--mint);color:#0c1417}
+.embedded #gate,.embedded.winding #cover{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin:0;padding:8px;height:calc(100dvh - 45px);border:0}
+.embedded.winding #gate,.embedded .split .stack>p,.embedded .split small,.embedded h2,.embedded #gate .actions{display:none}
+.embedded .plot,.embedded .controls{padding:8px;margin:0}
+.embedded .split>div{min-width:0;margin:0}
+.embedded .plot{grid-column:1;grid-row:1}
+.embedded .stack>*+*{margin-top:10px}
+.embedded canvas{max-height:calc(100dvh - 105px);object-fit:contain}
+.embedded label,.embedded #cover .controls label,.embedded .plot label{grid-template-columns:auto 1fr 38px;gap:5px;font-size:11px}
+.embedded input{min-width:0}
+.embedded #answer{font-size:17px;text-align:left}
+.embedded .readout,.embedded .readout output{font-size:12px;gap:5px}
+.embedded #cover button{font-size:12px;padding:4px 7px}
+@media(max-width:500px){
+.embedded #gate,.embedded.winding #cover{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:0;padding:4px 12px 10px}
+.embedded canvas{max-height:calc(100dvh - 232px)}
+.embedded.winding canvas{max-height:calc(100dvh - 238px)}
+.embedded .plot,.embedded .controls{padding:5px}
+.embedded .stack>*+*{margin-top:6px}
+.embedded #answer{text-align:center}
+.embedded .actions{justify-content:center}
+}
+
+[hidden]{display:none!important}
+#chips{display:flex;gap:7px;flex-wrap:wrap}
+#chips button,#matrix button{border-radius:20px;padding:5px 13px;font-size:14px}
+#chips button[aria-pressed=true],#matrix button[aria-pressed=true]{background:var(--warm);color:#0c1417;border-color:var(--warm)}
+#exampleFormula{color:var(--warm);font:17px/1.4 ui-monospace,monospace}
+#exampleCoords{font:14px/1.5 ui-monospace,monospace;color:var(--dim);text-transform:none;letter-spacing:0;display:block}
+#traceRow{grid-template-columns:24px 1fr 65px}
+#matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:320px;margin-inline:auto}
+#matrix button{border-radius:5px;padding:4px}
+#gate #answer{font-size:clamp(18px,2vw,25px)}
+.embedded #chips{gap:4px;justify-content:center}
+.embedded #chips button{padding:3px 7px;white-space:nowrap;font-size:12px;min-width:26px}
+.embedded #gate #answer,.embedded #exampleFormula{font-size:15px}
+.embedded #exampleCoords{font-size:12px}
+.embedded #matrix{gap:2px}
+.embedded #matrix button{font-size:12px;padding:1px}
+.embedded .controls{margin-top:4px}
+.embedded #traceRow{grid-template-columns:15px 1fr 52px}
+@media(max-width:500px){
+ .embedded #surface{max-height:calc(100dvh - 305px)}
+ .embedded #gate:has(#matrix:not([hidden])) #surface{max-height:calc(100dvh - 352px)}
+ .embedded #exampleFormula{text-align:center}
+}
+#builder select{background:#142329;color:#fff;border:1px solid #57877e;border-radius:6px;padding:10px;font:inherit}
+#steps{padding-left:1.6em;font:15px/1.9 monospace;overflow-wrap:anywhere}
+#hardware img{display:block;width:100%;height:auto}
+#hardware button[aria-pressed=true]{color:#102025;background:var(--mint)}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <h1>EML Mathematical Atlas</h1>
-      <small>Single Operator eml(a,b) = exp(a) - Log(b) · Layered Discovery · Lean 4.19.0 + Arb</small>
-    </div>
-    <div class="row">
-      <span class="pill green" id="lean-badge">LEAN CHECKING…</span>
-      <span class="pill" id="runpod-badge">RUNPOD 4090 ARCHIVE</span>
-    </div>
-  </header>
-
-  <section class="kpi-row">
-    <div class="kpi"><span>Terms Explored (1h 4090)</span><strong id="k-terms">—</strong></div>
-    <div class="kpi"><span>Verified Identities</span><strong id="k-verified">—</strong></div>
-    <div class="kpi"><span>108-Digit Arb Passed</span><strong id="k-arb">—</strong></div>
-    <div class="kpi"><span>Identities mod 2πi</span><strong id="k-m2p">—</strong></div>
-    <div class="kpi"><span>Max Raw EML Gates</span><strong id="k-gates">—</strong></div>
-    <div class="kpi"><span>Peak Compression</span><strong id="k-comp">—</strong></div>
-  </section>
-
-  <!-- 1. VISUAL MAP OF THE EML MATHEMATICAL ATLAS -->
-  <section class="card">
-    <h2>1. Map of the EML Universe (Layers L0 → L5 & Discovered Bridges) <span class="pill">Interactive Map</span></h2>
-    <p class="sub">Click any layer node or cross-layer identity bridge below to inspect its compiled binary tree and Lean proof.</p>
-    <svg id="atlas-map" viewBox="0 0 1280 420" style="height: 410px;"></svg>
-    <div id="map-highlights" class="presets" style="margin-top: 12px;"></div>
-  </section>
-
-  <!-- 2. FUNCTION TO HUGE EML TREE EXPLORER + LEAN PROOF -->
-  <section class="card">
-    <h2>2. Put In a Function → See Its Huge EML Tree & Lean Proof</h2>
-    <p class="sub">Enter any higher-layer formula (e.g. <code>tan(arcsin(x))</code>, <code>sin(x)^2 + cos(x)^2</code>, <code>cosh(x) + sinh(x)</code>) or raw <code>eml(x, 1)</code> tree.</p>
-    <div class="row">
-      <input id="fn-input" type="text" value="tan(arcsin(x))" style="flex: 1; min-width: 260px;" placeholder="e.g. tan(arcsin(x)) or exp(x)-1 or eml(x,1)">
-      <label class="mono" style="font-size:0.8rem;">x=<input id="eval-xr" type="number" step="0.1" value="0.7" style="width:74px;">+<input id="eval-xi" type="number" step="0.1" value="0.3" style="width:74px;">i</label>
-      <button id="btn-inspect">Compile to EML Tree</button>
-    </div>
-    <div class="presets">
-      <button class="sec preset-fn" data-fn="exp(x)" data-rhs="exp(x)">exp(x) [1 gate]</button>
-      <button class="sec preset-fn" data-fn="ln(x)" data-rhs="ln(x)">ln(x) [3 gates]</button>
-      <button class="sec preset-fn" data-fn="exp(x) - 1" data-rhs="exp(x)-1">exp(x)-1 [2 gates]</button>
-      <button class="sec preset-fn" data-fn="cosh(x) + sinh(x)" data-rhs="exp(x)">cosh(x)+sinh(x) = exp(x)</button>
-      <button class="sec preset-fn" data-fn="sin(x)^2 + cos(x)^2" data-rhs="1">sin^2(x)+cos^2(x) = 1</button>
-      <button class="sec preset-fn" data-fn="tan(arcsin(x))" data-rhs="cot(arccos(x))">tan(arcsin(x)) = cot(arccos(x))</button>
-      <button class="sec preset-fn" data-fn="arctan(sinh(x))" data-rhs="arcsin(tanh(x))">Gudermannian L4</button>
-    </div>
-
-    <div class="stat-strip" id="tree-stats">Enter a function and click Compile to EML Tree…</div>
-
-    <div class="grid-2">
-      <div>
-        <div class="tab-bar">
-          <button class="sec tab-btn active" id="tab-eml-svg">Huge EML Binary Tree SVG</button>
-          <button class="sec tab-btn" id="tab-macro-svg">Macro Layer Decomposition</button>
-        </div>
-        <svg id="tree-svg" viewBox="0 0 820 440" style="height: 440px;"></svg>
-        <pre id="pretty-box" style="margin-top:10px; max-height:110px;"></pre>
-      </div>
-      <div>
-        <h3 style="margin:0 0 8px; font-size:0.98rem;">Lean 4.19.0 Kernel Proof & Identity Verifier</h3>
-        <div class="row" style="margin-bottom:8px;">
-          <input id="lean-rhs" type="text" value="cot(arccos(x))" style="flex:1;" placeholder="Target / RHS (e.g. exp(x), 1, cot(arccos(x)))">
-          <select id="lean-dom">
-            <option value="all_complex">all_complex</option>
-            <option value="off_cut">off_cut</option>
-            <option value="principal_strip">principal_strip</option>
-            <option value="x_positive">x_positive</option>
-            <option value="x_real">x_real</option>
-          </select>
-          <button id="btn-lean">Prove in Lean</button>
-        </div>
-        <div id="lean-status-strip" class="stat-strip">Click "Prove in Lean" to verify or view rendered theorem.</div>
-        <pre id="lean-source">Lean theorem source will appear here…</pre>
-        <pre id="lean-diag" style="max-height:110px; display:none;"></pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. PREDICT BY LAYER / RANDOM CUSTOM LAYER -->
-  <section class="card">
-    <h2>3. Run Your Own Predictions by Layer (or Generate a Random Layer)</h2>
-    <p class="sub">Pick a layer preset, toggle any custom operators, or click <b>Random Layer</b> to discover exact + <code>mod 2πi</code> identities and verify them with Arb + Lean.</p>
-    <div class="row">
-      <button class="sec layer-preset" data-layer="1">Layer 1 (Arith/Exp)</button>
-      <button class="sec layer-preset" data-layer="2">Layer 2 (+Hyperbolic)</button>
-      <button class="sec layer-preset" data-layer="3">Layer 3 (+Trig)</button>
-      <button class="sec layer-preset" data-layer="4">Layer 4 (+Inverse)</button>
-      <button class="rand" id="btn-random-layer">🎲 Generate & Run Random Layer</button>
-      <label class="mono" style="font-size:0.8rem;">max_ops:<select id="pred-max-ops"><option value="2" selected>2 (fast)</option><option value="3">3 (deeper)</option></select></label>
-      <label class="mono" style="font-size:0.8rem;"><input type="checkbox" id="pred-y"> include y</label>
-      <button id="btn-run-layer">Run Prediction on Selected Ops</button>
-    </div>
-
-    <div class="ops-grid" id="ops-grid"></div>
-    <div class="stat-strip" id="pred-summary">Choose operators or click Random Layer to mine live identities.</div>
-
-    <div class="grid-2">
-      <div>
-        <h3 style="margin:0 0 6px; font-size:0.95rem;">Predicted Exact / Sector Identities</h3>
-        <div style="overflow-x:auto; max-height:380px;">
-          <table>
-            <thead><tr><th>Layer</th><th>Identity</th><th>EML Gates</th><th>Domain</th><th>Action</th></tr></thead>
-            <tbody id="pred-exact-body"></tbody>
-          </table>
-        </div>
-      </div>
-      <div>
-        <h3 style="margin:0 0 6px; font-size:0.95rem;">Predicted Identities mod 2πi & Commonalities</h3>
-        <div id="m2p-comm-box" class="mono" style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;"></div>
-        <div style="overflow-x:auto; max-height:350px;">
-          <table>
-            <thead><tr><th>Status</th><th>mod 2πi Identity</th><th>k ∈ ℤ</th><th>Sites</th></tr></thead>
-            <tbody id="pred-m2p-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3b. MULTI-NOTATION PREDICTOR: CLIFFORD, DIRAC BRA-KET & QUANTUM CIRCUITS -->
-  <section class="card">
-    <h2>4. Predict Identities Across Other Notations (Clifford GA, Dirac Bra-Ket, Quantum Circuits)</h2>
-    <p class="sub">Run bottom-up layer discovery and 256-bit Arb EML certification in <b>Clifford</b> (<code>Cl(3,0)</code> + <code>Cl(1,3)</code>), <b>Dirac Bra-Ket</b> Hilbert algebra, and <b>Quantum Gate/Circuit</b> notation (exact &amp; <code>mod U(1)</code> phase).</p>
-    <div class="row" style="margin-bottom:10px;">
-      <button class="sec notation-btn" data-notation="clifford">Clifford Cl(3,0) + Cl(1,3)</button>
-      <button class="sec notation-btn" data-notation="dirac">Dirac Bra-Ket (⟨u|, |v⟩, Op)</button>
-      <button class="sec notation-btn" data-notation="quantum">Quantum Gates &amp; Circuits</button>
-      <button class="rand" id="btn-run-all-notations">Run Predictor Across All 3 Notations</button>
-      <label class="mono" style="font-size:0.8rem;">depth:<select id="not-max-ops"><option value="2" selected>2</option><option value="3">3 (deeper)</option></select></label>
-    </div>
-    <div class="stat-strip" id="not-summary">Click any notation above to run live layer prediction.</div>
-    <div style="overflow-x:auto; max-height:360px;">
-      <table>
-        <thead><tr><th>Notation</th><th>Subfamily / Type</th><th>Predicted Identity</th><th>EML Gates</th><th>Arb 256-bit Err</th></tr></thead>
-        <tbody id="not-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 5. AUTOMATED NEW ALGORITHM DISCOVERY (ORACLE HUNTER + PYTORCH/PSLQ + RESOURCE OPTIMIZER) -->
-  <section class="card">
-    <h2>5. Automated New Algorithm Discovery <span class="pill violet">Oracle Advantage · PyTorch+PSLQ · T/CNOT</span></h2>
-    <p class="sub">Synthesizes circuits from black-box task specifications beating classical query bounds, discovers exact symbolic variational angles via PyTorch + 50-digit PSLQ, and mines T/CNOT gate reductions.</p>
-    <div class="row" style="margin-bottom:10px;">
-      <button class="rand" id="btn-run-discovery">⚡ Run All 3 Algorithm Discovery Engines Live</button>
-      <span class="stat-strip" id="disc-summary">Loaded precomputed discovery benchmarks.</span>
-    </div>
-    <div class="grid-2">
-      <div>
-        <h3 style="margin:0 0 6px; font-size:0.95rem;">Oracle-Advantage &amp; PyTorch+PSLQ Algorithms (Arb Certified)</h3>
-        <div style="overflow-x:auto; max-height:320px;">
-          <table>
-            <thead><tr><th>Engine / Task</th><th>Discovered Circuit / Symbolic Law</th><th>Metric / Speedup</th><th>Arb Err</th></tr></thead>
-            <tbody id="disc-algos-body"></tbody>
-          </table>
-        </div>
-      </div>
-      <div>
-        <h3 style="margin:0 0 6px; font-size:0.95rem;">Minimum-Resource T &amp; CNOT Compiler Reductions</h3>
-        <div style="overflow-x:auto; max-height:320px;">
-          <table>
-            <thead><tr><th>Savings</th><th>Expensive Circuit ⇒ Cheaper Equivalent</th><th>Mode</th><th>Err</th></tr></thead>
-            <tbody id="disc-opt-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. CROSS-DOMAIN MATH DISCOVERY ACROSS THE BOARD -->
-  <section class="card">
-    <h2>6. Cross-Domain Math Discovery Across the Board <span class="pill green">ODEs/PDEs · 100d PSLQ · Strassen · Lie Casimirs</span></h2>
-    <p class="sub">Finds exact differential/physics equations, 100-digit PSLQ polylog/elliptic/Machin laws, PyTorch tensor-rank fast arithmetic (Gauss, Split-Complex, Strassen), and Lie Casimir / 4-variable identities certified in 256-bit Arb.</p>
-    <div class="row" style="margin-bottom:10px;">
-      <button class="rand" id="btn-run-new-math">⚡ Run Cross-Domain Math Discovery Live</button>
-      <span class="stat-strip" id="nm-summary">Loaded precomputed cross-domain math theorems.</span>
-    </div>
-    <div style="overflow-x:auto; max-height:360px;">
-      <table>
-        <thead><tr><th>Domain</th><th>Discovered Mathematical Theorem / Scheme</th><th>Precision / Savings</th><th>EML Gates</th></tr></thead>
-        <tbody id="nm-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 7. UNNAMED EXACT QUANTUM SPEEDUPS (Q_E(f) < D(f)) -->
-  <section class="card">
-    <h2>7. Unnamed Exact Quantum Speedups (Zero-Error Total Functions: Q_E(f) &lt; D(f))</h2>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
-      <button class="btn primary" id="btn-run-unnamed-q">Run Live Q_E &lt; D Discovery</button>
-      <span class="stat-strip" id="uq-summary">Loaded exhaustive n=3 &amp; zero-trust n=4 zero-error quantum speedups.</span>
-    </div>
-    <div style="overflow-x:auto; max-height:360px;">
-      <table>
-        <thead><tr><th>Class / Status</th><th>GF(2) Algebraic Normal Form (ANF)</th><th>Q_E &lt; D (Speedup)</th><th>Max &lt;phi_x|phi_y&gt; / Arb 256-bit</th></tr></thead>
-        <tbody id="uq-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 8. FOUR HIGH-DEMAND DISCOVERY BETS (LIE-TROTTER, GPU TENSORS, WILLOW-105, QUANTUM ATTENTION) -->
-  <section class="card">
-    <h2>8. Four High-Demand Discovery Bets (Lie–Trotter, Fast Tensors, 105-Qubit Willow, Quantum Attention)</h2>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
-      <button class="btn primary" id="btn-run-four-bets">Run Live 4-Bet Arb Verification</button>
-      <span class="stat-strip" id="fb-summary">Loaded verified breakthroughs across Lie-Trotter splittings, RTX 4090 tensor reductions, 105q Willow QEC, and Quantum Attention.</span>
-    </div>
-    <div style="overflow-x:auto; max-height:380px;">
-      <table>
-        <thead><tr><th>Bet / Domain</th><th>Discovered Scheme / Algorithm</th><th>Gain / Hardware Metric</th><th>Arb 256-bit Proof</th></tr></thead>
-        <tbody id="fb-body"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 9. QUANTUM ALGORITHMS & OPEN CONJECTURES -->
-  <section class="card">
-    <h2>9. Quantum Algorithm Synthesis (incl. Shor N=15) &amp; Open Conjectures EML Checker</h2>
-    <div class="grid-2">
-      <div>
-        <h3 style="margin:0 0 8px; font-size:0.95rem;">Synthesized Quantum Algorithms (Arb 256-bit)</h3>
-        <table>
-          <thead><tr><th>Algorithm</th><th>Synthesized Gates</th><th>Depth</th><th>Fid / Err</th></tr></thead>
-          <tbody id="quantum-body"></tbody>
-        </table>
-      </div>
-      <div>
-        <h3 style="margin:0 0 8px; font-size:0.95rem;">Unproven Conjectures EML Checker</h3>
-        <table>
-          <thead><tr><th>Conjecture</th><th>Gates</th><th>Checked Result</th></tr></thead>
-          <tbody id="conjecture-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. EPISTEMIC LEDGER, KHOVANSKII BOUNDS, F16 COMPRESSION & HARDWARE RTL -->
-  <section class="card" id="sec-epistemic-inspirations">
-    <h2>10. Epistemic Ledger, Khovanskii Real-Zero Bounds, F16 Compression &amp; C99/Verilog RTL</h2>
-    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:0.8rem;">
-      Machine-audited trust boundaries separating Lean 4 machine proofs, 256-bit Arb certificates, exact Clifford/Willow compilations, empirical floats, and bounded finite witnesses.
-    </p>
-    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:0.9rem;">
-      <button id="btn-verify-inspirations" style="background:#0f766e;color:#f8fafc;border:none;border-radius:6px;padding:0.45rem 0.9rem;cursor:pointer;font-weight:600;">Run Khovanskii + F16 + C99/Verilog Verification</button>
-      <span id="ledger-summary" class="mono" style="color:#cbd5e1;font-size:0.85rem;">Loading machine-audited ledger...</span>
-    </div>
-    <div style="overflow-x:auto;margin-bottom:1rem;">
-      <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
-        <thead>
-          <tr style="border-bottom:1px solid #334155;text-align:left;color:#94a3b8;">
-            <th style="padding:0.4rem;">Claim</th>
-            <th style="padding:0.4rem;">Grade</th>
-            <th style="padding:0.4rem;">Category</th>
-            <th style="padding:0.4rem;">Machine-Audited Result</th>
-          </tr>
-        </thead>
-        <tbody id="ledger-body"></tbody>
-      </table>
-    </div>
-    <div id="insp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.8rem;"></div>
-  </section>
+<header><a href="/labs/"><b>kartar<em>AI</em></b> &nbsp; / &nbsp; Labs</a>
+<nav><a href="#gate">Try EML</a><a href="#cover">Sheet / Flat</a><a href="#desmos">Desmos</a><a href="#models">Model tests</a><a href="#physical">R3 hardware</a><a href="#layout">R2 layout</a><a href="https://eml-atlas.exe.xyz/?workbench=1" id="tools">Math tools ↗</a></nav></header>
+<main>
+<div id="switch" aria-label="Choose a graph"><button id="realView" aria-pressed="true">EML surface</button><button id="complexView" aria-pressed="false">Sheet / Flat</button></div>
+<div class="row intro"><div><small>Experiment EML &nbsp; / &nbsp; 25 Dec 2026</small><h1>EML <em>Atlas</em></h1></div>
+<p>How far can one operation take us? <a href="#gate">Explore the 3D surface</a> or <a href="#cover">follow a turn on the complex plane</a>. <a href="#builder">Build an expression</a> or <a href="#hardware">inspect the hardware</a>.</p></div>
+<div class="map">
+<div class="board" aria-label="Study index" role="navigation">
+<svg viewBox="0 0 600 560" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="1.6">
+<defs><g id="rail"><path d="M0 70H600 M0 62H190L206 78H390L406 62H600 M0 78H190L206 62H390L406 78H600"/><circle cx="198" cy="70" r="4"/><circle cx="398" cy="70" r="4"/></g></defs>
+<use href="#rail" stroke="#56897f"/><use href="#rail" y="140" stroke="#657fa6"/><use href="#rail" y="280" stroke="#ad7858"/><use href="#rail" y="420" stroke="#8271a6"/>
+<path stroke="#556768" d="M100 0V560M300 0V560M500 0V560 M105 70V123L122 140V210M295 210V262L278 279V350M505 350V280L522 263V210"/>
+</svg>
 </div>
-
+<article aria-live="polite"><small id="grade"></small><h2 id="metric"></h2><p id="finding"></p><p id="limit"></p><a id="more"></a></article>
+</div>
+<noscript>Enable JavaScript for the study index and calculator. The model comparison and layout are available below.</noscript>
+<section id="gate" class="split">
+<div class="stack"><small>01 / Real inputs</small><h2>Explore the surface</h2>
+<div id="chips" role="group" aria-label="Find a value or function"></div>
+<p id="exampleNote" aria-live="polite"></p>
+<div class="controls stack">
+<div id="freeInputs" class="stack">
+<label>x <input id="a" type="range" min="-3" max="3" value="1" step=".01"><output id="av"></output></label>
+<label>y <input id="b" type="range" min=".01" max="5" value="1" step=".01"><output id="bv"></output></label>
+</div>
+<div id="exampleFormula" hidden></div>
+<label id="traceRow" hidden><span id="traceName">x</span><input id="trace" type="range" step="any"><output id="traceValue"></output></label>
+<div id="matrix" role="group" aria-label="Hilbert matrix entries" hidden></div>
+<output id="exampleCoords" hidden></output>
+<output id="answer" for="a b trace"></output>
+</div>
+<div class="actions"><button id="reset">Reset</button><a href="#desmos">Try in Desmos ↓</a></div>
+</div>
+<div class="plot stack">
+<canvas id="surface" width="960" height="720" role="img" aria-label="Rotatable wireframe of the EML surface. The orange point follows the selected x and y."></canvas>
+<label>Rotate <input id="rotation" type="range" min="-180" max="180" value="-35"><output id="degrees"></output></label>
+</div>
+</section>
+<details id="pathInfo" hidden><summary>How does this path sit on the surface?</summary><div class="stack"><p id="pathDescription"></p></div></details>
+<details id="desmos"><summary>Desmos 3D · z = eˣ − ln(y)</summary>
+<div class="stack"><p>Paste this expression into the first row of Desmos 3D. Drag the graph to rotate it.</p>
+<div class="actions"><code id="formula">z=e^{x}-\ln(y)</code><button id="copy">Copy formula</button><a target="_blank" rel="noopener" href="https://www.desmos.com/3d">Open Desmos 3D ↗</a></div></div>
+</details>
+<section id="builder" class="split">
+<div class="stack"><small>01B / Expression builder</small><h2>Chain EML gates</h2>
+<p>Each gate computes exp(left) − ln(right). Choose a previous output to reuse it. Try EML(0, y), then EML(1, G1) to see where the second logarithm stops working.</p>
+<div class="actions">EML(<select id="leftArg" aria-label="Left input"></select>, <select id="rightArg" aria-label="Right input"></select>)</div>
+<div class="actions"><button id="appendGate">Add gate</button><button id="undoGate">Undo</button><button id="clearGates">Clear</button></div></div>
+<div class="controls stack">
+<label>x <input id="bx" type="range" min="-3" max="3" value="1" step=".01"><output id="xVal"></output></label>
+<label>y <input id="by" type="range" min=".01" max="5" value="1" step=".01"><output id="yVal"></output></label>
+<ol id="steps" aria-live="polite"></ol><p id="gateHint"></p></div></section>
+<section id="cover" class="split">
+<div class="stack"><small>02 / Complex inputs</small><h2>Same point, <em>different turns</em></h2>
+<p>Trace a circle of radius one. <b>Sheet</b> remembers the entire angle. <b>Flat</b> stores the point on the plane, so its principal logarithm uses an angle in (−π, π].</p>
+<p>Start at π, then add a turn. Both positions project to −1. Watch what happens to the two logarithms.</p>
+<div class="controls stack">
+<label>Angle <input id="theta" type="range" min="-720" max="720" step="1" value="180"><output id="angle"></output></label>
+<div class="actions"><button id="minus">−1 turn</button><button id="pi">π</button><button id="plus">+1 turn</button></div>
+<div class="readout" aria-live="polite">
+<span>Point on plane</span><output id="point"></output>
+<span>Sheet log</span><output id="sheetLog"></output>
+<span>Flat log</span><output id="flatLog"></output>
+<span>Floor K</span><output id="floor"></output>
+</div></div>
+</div>
+<div class="plot stack">
+<canvas id="spiral" width="1040" height="800" role="img" aria-label="The unwrapped angle on a helix and the corresponding point on the unit circle."></canvas>
+<p id="explain"></p>
+</div>
+</section>
+<details><summary>What changes inside an EML gate?</summary>
+<div class="stack"><p>The constant 1 starts on Sheet(0). With that right input, EML(a, 1) keeps the exponent on the sheet. General subtraction returns a Flat value. Taking its logarithm can bring the branch cut back.</p>
+<p>For the unit circle, K = ⌈(θ − π) / 2π⌉. The principal angle is θ − 2πK. In Lean, the team proved that the EML logarithm template recovers the stored exponent on every sheet.</p>
+<p>We also retested 1,289 saved laws on ten fixed probes, then 600 random ones. Of 675 previously restricted laws, 668 passed every probe and seven still showed branch cuts. These sample checks help select candidates for proof.</p>
+<p>The R3 software simulator separates phase and magnitude operations from addition. Four workloads passed its checks. The fifth was conditional because linear INT8 produced less error on a static attention test with outliers. Physical R3 silicon remains untested.</p></div>
+</details>
+<section id="models" class="split">
+<div class="stack"><small>03 / Fresh evaluation · H100</small><h2>How close to BF16?</h2>
+<p>We tested 48 new documents, half from WikiText-2 and half from GSM8K. None shared a 13-token sequence with calibration or the earlier test set. Each model predicted 6,144 tokens.</p>
+<p>Log8-LoRA had the smallest mean loss increase among the formats shown. Perplexity rose by 0.33% on Qwen and 0.48% on Llama. The 95% confidence intervals for added loss include zero for both models.</p>
+<p>On Llama, simulated FP8-E4M3 added 0.013449 nats per token. We excluded the Qwen FP8 comparison because the uncentered implementation degraded sharply.</p></div>
+<div class="controls stack"><small>Extra loss vs BF16 · nats per token</small>
+<table class="results" aria-label="Fresh split, lower is better"><thead><tr><th>Format</th><th>Qwen 7B</th><th>Llama 8B</th></tr></thead>
+<tbody><tr class="best"><th scope="row">Log8-LoRA</th><td>+0.003265</td><td>+0.004738</td></tr>
+<tr><th scope="row">Log8</th><td>+0.078512</td><td>+0.013762</td></tr>
+<tr><th scope="row">SmoothLog8</th><td>+0.020225</td><td>+0.020015</td></tr>
+<tr><th scope="row">INT8</th><td>+0.109977</td><td>+0.049604</td></tr>
+<tr><th scope="row">SmoothQuant INT8</th><td>+0.081871</td><td>+0.062361</td></tr></tbody></table>
+<p>95% intervals for Log8-LoRA<br>Qwen −0.010792 to +0.016288<br>Llama −0.002306 to +0.012181</p>
+</div></section>
+<details><summary>What happened on 50 separate GSM8K questions?</summary><div class="stack">
+<p>On Llama, SmoothLog8 and SmoothQuant-INT8 each solved 34, BF16 solved 33, Log8-LoRA solved 30 and FP8 solved 27. The lowest token loss did not yield the most correct answers.</p>
+<p>Qwen solved 44 with SmoothLog8 and 43 with Log8-LoRA. The reference runs used different attention centering and produced anomalous scores. We cannot conclude that Log8 outperformed BF16. This small generation test used floating-point decoding with quantization hooks.</p>
+</div></details>
+<section id="original" class="split">
+<div class="stack"><small>04 / Original 96 documents</small><h2>The earlier threshold</h2>
+<p>Lower is better. The test required the Holm-adjusted upper bound on extra loss to fall below +0.020 nats per token across a family of 12 comparisons. None cleared it in the first run.</p>
+<p>Run 2 trained rank-16 LoRA adapters across seven projections, with channel smoothing on Qwen. Both runs used the same 96 documents covering Wikipedia, code and GSM8K math, with 12,288 targets per model.</p></div>
+<div class="controls stack">
+<small>Run 2 · Upper bounds / nats per token</small>
+<div><b>Qwen2.5-7B</b><div class="bar" style="--width:57.953%;--color:var(--mint)"></div><p>+0.017386 · Passed &nbsp; / &nbsp; Mean +0.003061</p></div>
+<div><b>Llama-3.1-8B</b><div class="bar" style="--width:80.817%;--color:var(--warm)"></div><p>+0.024245 · Above limit &nbsp; / &nbsp; Mean +0.014970</p></div>
+<div class="row"><small>0</small><small>White line · 0.020</small><small>0.030</small></div>
+</div>
+</section>
+<section id="hardware" class="split">
+<div class="stack"><small>Hardware explorer / Layouts</small><h2>From gate to tile</h2>
+<div class="actions"><button id="r1Tile" aria-pressed="true">R1 · IHP 27a</button><button id="r2Tile" aria-pressed="false">R2 · SRAM</button></div>
+<div class="stack" aria-live="polite"><h3 id="tileName">R1 · 202 × 155 µm</h3>
+<p id="tileText">We submitted this Log8 arithmetic tile to Tiny Tapeout IHP 27a on 23 December. It passed all ten prechecks at a 50 MHz design target. Fabrication and board testing are pending.</p>
+<a id="tileLink" href="https://kartar-sachmeet.github.io/tt-r1-log8-ihp27a/">Explore R1 in 3D ↗</a></div>
+<p><a href="#physical">Compare R3 with INT8 ↓</a> · <a href="/labs/collaborate/">Collaborate with us ↗</a></p></div>
+<a id="tileZoom" href="tt_ihp27a_layout.png"><img id="tileImage" loading="lazy" src="tt_ihp27a_layout.png" alt="Open the full R1 IHP 27a layout"></a></section>
+<section id="layout" class="split">
+<a href="r2_sram_layout.png"><img loading="lazy" src="r2_sram_layout.png" width="2710" height="1960" style="height:auto" alt="Open full R2 layout. Eight SRAM blocks flank each side of the central logic."></a>
+<div class="stack"><small>05 / Physical design</small><h2>Inside the R2 tile</h2><p>Two memory banks supply 256 Log8 processing elements. The routed design uses 16 proxy SRAM blocks on a 1.24 mm square die. Timing extraction puts the maximum clock at 159.19 MHz.</p>
+<p>The route passed design-rule checks. A routing repair reduced 28 capacitance violations to one. Foundry memory models and a fresh timing check are needed before fabrication.</p></div>
+</section>
+<section id="physical" class="split">
+<div class="stack"><small>06 / R3 · Nangate45</small><h2>A smaller processing element</h2>
+<p>R3 uses lookup tables and adders for complex arithmetic. Synthesis inferred zero multipliers and routing reported zero design-rule errors. The matched INT8 design uses four multipliers and reaches a higher clock.</p>
+<p>R3 reduced cell area by 32.75% and estimated energy per complex multiply-accumulate by 28.78%. Neither reached the 50% reduction target. The team classified this design as conditional.</p></div>
+<div class="controls stack"><small>Post-route comparison · one element</small>
+<table class="results" aria-label="Post-route R3 versus complex INT8"><thead><tr><th>Metric</th><th>R3</th><th>INT8 × 2</th></tr></thead>
+<tbody><tr><th scope="row">Cell area (µm²)</th><td>2,080.92</td><td>3,094.38</td></tr>
+<tr><th scope="row">Energy (pJ)</th><td>3.6227</td><td>5.0869</td></tr>
+<tr><th scope="row">Max clock (MHz)</th><td>370.76</td><td>436.29</td></tr></tbody></table>
+<p>Timing comes from the routed layout. Energy estimates use 512 simulated cycles at 200 MHz. Physical chip measurements are pending.</p></div></section>
+<section id="graphics" class="split"><div class="stack"><small>07 / Graphics simulation</small><h2>Where does phase help?</h2>
+<p>Thin-film interference depends on the relative phase of light waves. The Sheet representation tracks whole turns as well as the remaining angle. Triangle edges and depth tests require precise positions instead.</p><a href="#cover">Try a full turn ↑</a></div>
+<div class="controls stack"><small>Five simulated workloads</small>
+<p><b>Passed</b> · Thin-film interference and Beer–Lambert volume rendering</p>
+<p><b>Conditional</b> · Holographic diffraction still benefits from FP16 Fourier transforms. HDR shading needs more precision to compete with BF16.</p>
+<p><b>Stopped</b> · Triangle rasterization and depth buffering failed the negative control.</p></div></section>
+</main>
+<footer><a href="/labs/eml/">Experiment notes ↗</a><a href="https://github.com/kartar-sachmeet/ExperimentEML">Source archive ↗</a><a href="/labs/chip-design/">Chip design ↗</a></footer>
 <script>
-const SVG_NS = "http://www.w3.org/2000/svg";
-let ATLAS = null;
-let LAST_TREE_DATA = null;
-let TREE_MODE = "eml";
+const el = id => document.getElementById(id);
+if(new URLSearchParams(location.search).has('embed')){
+ document.body.classList.add('embedded');
+ function switchPlot(winding){
+   document.body.classList.toggle('winding',winding);
+   el('realView').setAttribute('aria-pressed',String(!winding));
+   el('complexView').setAttribute('aria-pressed',String(winding));
+ }
+ el('realView').onclick=()=>switchPlot(false);
+ el('complexView').onclick=()=>switchPlot(true);
+}
+const repo = 'https://github.com/kartar-sachmeet/ExperimentEML/blob/61b3096bce3b0689c051be444cbb8f8ba05d30bc/docs/research/';
+const studies = [
+ ['operator','Operator','Definition','exp(a) − Log(b)','With 1 as a constant, a single two-input operation can express elementary functions. Connect the output of a gate to another input to build a tree.','Log depends on the domain. A numerical match at a few points can miss a branch cut.','#gate','Try the gate'],
+ ['rewrite','Compiler','Lean-checked rule','241 → 214 gates','Seven applications of one checked rewrite removed 27 gate evaluations from a shared program. The longest chain stayed at 40 levels.','This counts operations. It takes a separate timing run to establish a speedup.',repo+'VERIFIED_REWRITES.md','Read the rewrite study'],
+ ['search','Search','Bounded recovery','14 → 18 of 32','The decoder recovered four more targets under a small search budget when it could reuse pieces of synthetic arithmetic.','Pieces mined from existing compiler examples added no solves. Transfer to new families remains open.',repo+'MINING_FEEDBACK.md','See the search protocol'],
+ ['device','Device test','Rejected schedule','2 changed keys','A candidate plan ran faster on a Radeon GPU, but two numerical discovery keys changed. The selector kept the original graph.','The check covers a particular batch. Matching keys alone cannot prove an identity.',repo+'HARDWARE_FEEDBACK.md','Inspect the comparison'],
+ ['log8','Log8','Representation','1 byte per weight','Log8 stores weights on a logarithmic grid. The center8 model test used no second residual byte. This hardware track explores multiplier-free arithmetic separately from the symbolic EML gate.','The model evaluation ran on a GPU. Its accuracy test says nothing about chip power.','#models','Compare the models'],
+ ['accuracy','7B / 8B','Held-out · Run 2','+0.003061','Qwen2.5-7B added 0.003061 nats of loss per token over BF16. Its adjusted upper bound passed the test.','Llama’s mean also fell below the target, but its adjusted upper bound exceeded it. Both runs reused the same evaluation set.','#original','View both bounds'],
+ ['board','R1 FPGA','Physical board · two contexts','335.676 ms','The dual-context build passed three fresh loads and made four decisions in 335.676 ms. The single-context reference took 244.411 ms for two decisions.','The 1.46× speedup is per decision on this workload. The 9 W average covers the core rail only.','/labs/chip-design/','Read the board notes'],
+ ['shuttle','IHP 27a','Submitted · 130 nm','50 MHz','The R1 Log8 tile passed all ten IHP prechecks and gate-level simulation. Its worst setup margin was +5.121 ns at the target clock.','Submission reserves a tile. Fabrication and board bring-up are pending. The separate SKY130 design passed 19 checks at a 25 MHz target.','https://github.com/kartar-sachmeet/tt-r1-log8-ihp27a','Inspect the submitted design'],
+ ['tile','R2 SRAM','Routed · Proxy memory','64 KiB','The R2 team placed and routed a 64 × 4 array with two banks of synchronous SRAM. All 3,264 memory pins were accessible.','The memory blocks use abstract timing and geometry. Power estimates depend on the memory model.','#layout','Inspect the layout'],
+ ['fresh','Fresh test','H100 · 48 documents','+0.33% / +0.48%','With one byte per weight, Log8-LoRA increased perplexity over BF16 by 0.33% on Qwen2.5-7B and 0.48% on Llama-3.1-8B.','The new sample covers Wikipedia and math. The original 96-document evaluation also included code.','#models','Compare the fresh results'],
+ ['r3','R3 logic','Post-route · Conditional','370.76 MHz','The routed R3 processing element has zero inferred multipliers. It used 32.75% less cell area than the matched complex INT8 design.','The reference clock was faster. Estimated energy savings of 28.78% fell short of the target to halve energy.','#physical','Compare the designs'],
+ ['optics','Optics','Software simulation','2 of 5 passed','Thin-film interference and volume rendering passed. Holography and high dynamic range shading produced mixed results.','Triangle rasterization failed the control test. These experiments measure numerical behavior in simulation.','#graphics','Read the graphics outcomes']
+];
 
-function el(tag, attrs = {}, text = null) {
-  const n = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (text !== null) n.textContent = text;
-  return n;
+studies.forEach(([id,name],i)=>{
+ const link=document.createElement('a');
+ const row=Math.floor(i/3);
+ link.className='step';
+ link.href='#'+id;
+ link.dataset.study=id;
+ link.innerHTML='<span class="id">'+String(i+1).padStart(2,'0')+' / '+['MATH','COMPUTE','CHIP','NEW'][row]+'</span>'+name;
+ link.style.left=((i%3+.5)*100/3)+'%';
+ link.style.top=((row+.5)*100/4)+'%';
+ link.style.setProperty('--tone',['#73e2c3','#a4c6ff','#ffac76','#d1b5ff'][row]);
+ document.querySelector('.board').append(link);
+});
+function selectStudy(){
+ const record=studies.find(s=>s[0]===location.hash.slice(1));
+ if(!record && document.querySelector('[aria-current]'))return;
+ const [id,name,grade,metric,finding,limit,url,label]=record||studies.find(s=>s[0]==='fresh');
+ document.querySelectorAll('.step').forEach(link=>{
+   if(link.dataset.study===id)link.setAttribute('aria-current','true');
+   else link.removeAttribute('aria-current');
+ });
+ el('grade').textContent=name+' / '+grade;
+ el('metric').textContent=metric;
+ el('finding').textContent=finding;
+ el('limit').textContent=limit;
+ el('more').href=url;
+ el('more').textContent=label+' ↗';
+}
+// Each example supplies a path (x,y) through z = exp(x) - log(y).
+// A level set is the inverse image of a value, not a derivation of it.
+const gateValue=(x,y)=>Math.exp(x)-Math.log(y);
+const TAU=2*Math.PI;
+const levels={
+ pi:['π',Math.PI,'At (ln π, 1) the height is π. The project also constructs π from 1 in 48 EML operations using complex intermediates, via (−πi)/(−i).'],
+ e:['e',Math.E,'EML(1, 1) gives e directly. Slide along the curve to find other pairs with the same output.'],
+ phi:['φ',(1+Math.sqrt(5))/2,'The golden ratio solves φ² = φ + 1. Each point on this contour has that height.'],
+ root:['√2',Math.SQRT2,'At x = ln(2)/2 and y = 1 the output is the positive square root of two.'],
+ zero:['0',0,'Here the exponential equals the logarithm. One example is EML(0, e) = 0.']
+};
+const waves={
+ sine:'This path encodes a sine wave in the input y. The height follows sin(t) over one period.',
+ hilbert:'The Hilbert transform shifts a cosine by a quarter cycle. Mint shows cos(t), orange shows sin(t). The surface encodes that output, not a general transform algorithm.'
+};
+const examples={
+ free:['Free','Explore any input pair with y > 0. The orange lines are the two cross sections through your point.'],
+ ...Object.fromEntries(Object.entries(levels).map(([id,[name,,note]])=>[id,[name,note]])),
+ exp:['eˣ','Set y = 1. Since ln(1) = 0, the entire highlighted slice is the exponential function.'],
+ log:['ln t','Choose x = 0 and y = e/t. Then 1 − ln(e/t) = ln t. The slider controls t, not the y coordinate.'],
+ sine:['sin t',waves.sine],
+ hilbert:['Hilbert transform',waves.hilbert],
+ matrix:['Hilbert matrix','Choose an entry in the 4 × 4 Hilbert matrix, indexed from 1. Equal entries on an anti-diagonal share a point on the y = 1 slice.']
+};
+let mode='free';
+const fixed=n=>Number(n.toFixed(5)).toString();
+const traceInput=el('trace');
+const cells=[];
+function chooseExample(id){
+ mode=id;
+ const free=id==='free', matrix=id==='matrix';
+ el('pathInfo').hidden=free;
+ el('pathDescription').textContent=levels[id]
+   ? 'For any height c, solve eˣ − ln y = c for y. The result is y = exp(eˣ − c). The slider follows the portion inside the plotted domain.'
+   : waves[id]
+   ? 'For 0 ≤ t ≤ 2π, set x = −2 + t/(2π) and y = exp(eˣ − sin t). Substitution gives EML(x, y) = sin t. This choice of inputs displays a known signal on the surface.'
+   : matrix
+   ? 'For row i and column j, use x = −ln(i + j − 1) and y = 1. The seven mint dots mark the seven distinct heights. The orange dot marks your selection.'
+   : id==='log'?'EML(0, e/t) = 1 − (1 − ln t) = ln t for t > 0.':'EML(x, 1) = eˣ − ln(1) = eˣ.';
+ el('freeInputs').hidden=!free;
+ el('traceRow').hidden=free||matrix;
+ el('matrix').hidden=!matrix;
+ el('exampleNote').textContent=examples[id][1];
+ el('exampleFormula').hidden=free;
+ el('exampleCoords').hidden=free;
+ for(const button of el('chips').children)button.setAttribute('aria-pressed',String(button.dataset.example===id));
+ if(levels[id]){
+   const [name,h]=levels[id];
+   // Intersect y = exp(exp(x)-h) with the visible rectangle.
+   const lo=h+Math.log(.01),hi=h+Math.log(5);
+   traceInput.min=lo>0?Math.max(-3,Math.log(lo)):-3;
+   traceInput.max=Math.min(3,Math.log(hi));
+   traceInput.value=h===0?0:Math.log(h);
+   el('exampleFormula').textContent='z = '+name+'   ·   y = exp(eˣ − '+name+')';
+ }else if(!free){
+   const [min,max,start,formula]={
+     exp:[-3,3,1,'EML(x, 1) = eˣ'],
+     log:[Math.E/5,8,2,'EML(0, e/t) = ln t'],
+     sine:[0,TAU,Math.PI/2,'z = sin(t)'],
+     hilbert:[0,TAU,Math.PI/2,'H[cos](t) = sin(t)'],
+     matrix:[0,15,1,'Hᵢⱼ = 1 / (i + j − 1)']
+   }[id];
+   traceInput.min=min;traceInput.max=max;traceInput.value=start;
+   el('exampleFormula').textContent=formula;
+ }
+ el('traceName').textContent=waves[id]||id==='log'?'t':'x';
+ calculate();
+}
+for(const [id,[title]] of Object.entries(examples)){
+ const button=document.createElement('button');
+ button.type='button';button.dataset.example=id;
+ const shortLabel={hilbert:'H[cos]',matrix:'Hᵢⱼ'};
+ button.textContent=document.body.classList.contains('embedded')&&shortLabel[id]||title;
+ button.setAttribute('aria-label',title);button.title=title;
+ button.onclick=()=>chooseExample(id);
+ el('chips').append(button);
+}
+function denominator(index){return Math.floor(index/4)+index%4+1}
+for(let i=0;i<16;i++){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=i===0?'1':'1/'+denominator(i);
+ button.setAttribute('aria-label','Row '+(1+Math.floor(i/4))+', column '+(1+i%4)+', '+button.textContent);
+ button.onclick=()=>{traceInput.value=i;calculate()};
+ el('matrix').append(button);cells.push(button);
+}
+function pointAt(t){
+ if(levels[mode])return [t,Math.exp(Math.exp(t)-levels[mode][1])];
+ if(mode==='exp')return [t,1];
+ if(mode==='log')return [0,Math.E/t];
+ if(mode==='matrix')return [-Math.log(denominator(t)),1];
+ if(waves[mode]){
+   const x=-2+t/TAU;
+   return [x,Math.exp(Math.exp(x)-Math.sin(t))];
+ }
+ return [el('a').valueAsNumber,el('b').valueAsNumber];
+}
+function highlight(ctx,line,project,x,y,xs,ys){
+ const orange='#ffac76',mint='#73e2c3';
+ if(mode==='free'){
+   line(xs.map(a=>project(a,y)),orange,4);
+   line(ys.map(b=>project(x,b)),orange,4);
+   return;
+ }
+ const lo=Number(traceInput.min),hi=Number(traceInput.max);
+ if(mode==='matrix'){
+   for(let n=1;n<=7;n++){
+     ctx.beginPath();ctx.arc(...project(-Math.log(n),1),7,0,TAU);
+     ctx.fillStyle=mint;ctx.fill();
+   }
+ }else{
+   const path=Array.from({length:241},(_,i)=>project(...pointAt(lo+(hi-lo)*i/240)));
+   line(path,'#101d21',13);line(path,orange,7);
+ }
+ ctx.font='bold 32px system-ui';ctx.fillStyle=orange;
+ ctx.fillText(levels[mode]?'z = '+levels[mode][0]:el('exampleFormula').textContent,25,46);
+ if(waves[mode]){
+   const graph=(t,f)=>[42+310*t/TAU,155-72*f(t)];
+   const wave=(f,color)=>line(Array.from({length:121},(_,i)=>graph(i*TAU/120,f)),color,5);
+   line([[42,155],[352,155]],'#66757a');
+   if(mode==='hilbert')wave(Math.cos,mint);
+   wave(Math.sin,orange);
+   const [u,v]=graph(traceInput.valueAsNumber,Math.sin);
+   line([[u,70],[u,241]],'#f6f2e9');
+   ctx.beginPath();ctx.arc(u,v,9,0,TAU);ctx.fillStyle='#fff';ctx.fill();
+ }
 }
 
-function renderAtlasMap(data) {
-  const svg = document.getElementById("atlas-map");
-  svg.innerHTML = "";
-  const layers = data.layers || [];
-  const colW = 1280 / Math.max(1, layers.length);
-  const colors = ["#94a3b8", "#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb7185"];
-
-  // Connecting backbone edges across layers L0 -> L5
-  for (let i = 0; i < layers.length - 1; i++) {
-    const x1 = colW * (i + 0.5), x2 = colW * (i + 1.5);
-    svg.appendChild(el("line", { x1, y1: 110, x2, y2: 110, stroke: "#284159", "stroke-width": 3, "stroke-dasharray": "6 4" }));
-  }
-
-  layers.forEach((L, idx) => {
-    const cx = colW * (idx + 0.5);
-    const col = colors[idx % colors.length];
-    const g = el("g", { style: "cursor:pointer;" });
-    g.appendChild(el("rect", {
-      x: cx - 92, y: 34, width: 184, height: 152, rx: 12,
-      fill: "#101b27", stroke: col, "stroke-width": 2
-    }));
-    g.appendChild(el("text", { x: cx, y: 60, "text-anchor": "middle", fill: col, "font-size": 13, "font-weight": 700 }, L.name.split(":")[0]));
-    g.appendChild(el("text", { x: cx, y: 78, "text-anchor": "middle", fill: "#cbd5e1", "font-size": 11 }, L.name.split(":")[1] || ""));
-    g.appendChild(el("text", { x: cx, y: 108, "text-anchor": "middle", fill: "#fff", "font-size": 20, "font-weight": 700, "font-family": "monospace" }, L.verified_count.toLocaleString()));
-    g.appendChild(el("text", { x: cx, y: 124, "text-anchor": "middle", fill: "#8ea4b8", "font-size": 10 }, "verified identities"));
-
-    const opTxt = (L.ops || []).slice(0, 6).join(", ");
-    g.appendChild(el("text", { x: cx, y: 150, "text-anchor": "middle", fill: "#7dd3fc", "font-size": 10, "font-family": "monospace" }, opTxt));
-    g.addEventListener("click", () => {
-      if (L.id >= 1 && L.id <= 4) runLayerPreset(L.id);
-    });
-    svg.appendChild(g);
-
-    // Sub-nodes for operators under each layer column
-    (L.ops || []).slice(0, 6).forEach((op, j) => {
-      const oy = 218 + j * 30;
-      svg.appendChild(el("line", { x1: cx, y1: 186, x2: cx, y2: oy, stroke: "#1f3246", "stroke-width": 1.4 }));
-      svg.appendChild(el("rect", { x: cx - 58, y: oy - 11, width: 116, height: 22, rx: 6, fill: "#132130", stroke: "#284159" }));
-      svg.appendChild(el("text", { x: cx, y: oy + 4, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 11, "font-family": "monospace" }, op));
-    });
-  });
-
-  // Render quick highlight chips
-  const hl = document.getElementById("map-highlights");
-  hl.innerHTML = "";
-  (data.highlights || []).slice(0, 14).forEach(h => {
-    const b = document.createElement("button");
-    b.className = "sec";
-    b.textContent = `[L${h.layer} · ${h.compression}x] ${h.lhs} = ${h.rhs}`;
-    b.onclick = () => loadFormulaPair(h.lhs, h.rhs, h.domain === "global" ? "all_complex" : "off_cut");
-    hl.appendChild(b);
-  });
+// Orthographic view of the real gate. Use the same coordinates for the
+// mesh and the marker, with extra samples close to the logarithm's pole.
+function drawSurface(x,y){
+ const canvas=el('surface'), ctx=canvas.getContext('2d');
+ const degrees=el('rotation').valueAsNumber;
+ el('degrees').value=degrees+'°';
+ const angle=degrees*Math.PI/180, c=Math.cos(angle), s=Math.sin(angle);
+ function project(a,b,z=Math.exp(a)-Math.log(b)){
+   const u=a*94,v=(b-2.505)*105;
+   return [480+u*c-v*s,505+(u*s+v*c)*.38-13.5*z];
+ }
+ function line(points,color,width=2){
+   ctx.beginPath();
+   for(const p of points)ctx.lineTo(...p);
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const xs=Array.from({length:49},(_,i)=>i/8-3);
+ const ys=Array.from({length:41},(_,i)=>.01+4.99*(i/40)**2);
+ for(const a of xs)line(ys.map(b=>project(a,b)),'#73e2c375');
+ for(const b of ys)line(xs.map(a=>project(a,b)),'#a4c6ff80');
+ for(const [a,b,label] of [[3,2.505,'x'],[0,5,'y'],[0,2.505,'z']]){
+   const end=project(a,b,label==='z'?24:0);
+   line([project(0,2.505,0),end],'#d4dfde88');
+   ctx.fillStyle='#ecf6f5';ctx.font='28px monospace';ctx.fillText(label,end[0]+8,end[1]-9);
+ }
+ highlight(ctx,line,project,x,y,xs,ys);
+ ctx.beginPath();ctx.arc(...project(x,y),11,0,Math.PI*2);
+ ctx.fillStyle='#ffac76';ctx.fill();ctx.strokeStyle='#111e22';ctx.stroke();
 }
-
-function layoutTreeNodes(root, isMacro) {
-  // Simple tidy binary/n-ary SVG layout
-  const nodes = [];
-  const edges = [];
-  let leafX = 0;
-  function dfs(u, depth) {
-    const ch = isMacro ? (u.children || []) : (u.kind === "eml" ? [u.left, u.right] : []);
-    let x;
-    if (ch.length === 0) {
-      x = leafX++;
-    } else {
-      const xs = ch.map(c => dfs(c, depth + 1));
-      x = (xs[0] + xs[xs.length - 1]) / 2;
-      xs.forEach((cx, idx) => edges.push({ x1: x, y1: depth, x2: cx, y2: depth + 1 }));
-    }
-    nodes.push({ x, y: depth, u });
-    return x;
-  }
-  dfs(root, 0);
-  return { nodes, edges, maxX: Math.max(1, leafX - 1), maxY: Math.max(1, ...nodes.map(n => n.y)) };
+function drawCover(){
+ // Compute in whole degrees so ±π and ±3π use the exact (-π,π] convention.
+ const d=el('theta').valueAsNumber, k=Math.ceil((d-180)/360), principal=d-360*k;
+ const rad=t=>t*Math.PI/180;
+ const rounded=n=>Number(n.toFixed(3));
+ const angleLabel=n=>n===0?'0':(n%180===0?(n===180?'':n===-180?'−':String(n/180))+'π':rounded(rad(n)).toString());
+ const logLabel=n=>n===0?'0':angleLabel(n)+'i';
+ const re=rounded(Math.cos(rad(d))),im=rounded(Math.sin(rad(d)));
+ el('angle').value=d+'°';
+ el('sheetLog').value=logLabel(d);
+ el('flatLog').value=logLabel(principal);
+ el('floor').value=String(k);
+ el('point').value=im===0?String(re):re+' '+(im<0?'−':'+')+' '+Math.abs(im)+'i';
+ el('plus').disabled=d>360;el('minus').disabled=d< -360;
+ el('explain').textContent=k===0?'Both logarithms agree in the principal strip. Move past 180° to see the flat angle wrap.':
+   'The sheet keeps '+angleLabel(d)+' radians. The flat logarithm selects '+angleLabel(principal)+' radians. Their difference is '+logLabel(360*k)+'.';
+ const ctx=el('spiral').getContext('2d');
+ ctx.clearRect(0,0,1040,800);
+ const mint='#73e2c3',orange='#ffac76',grid='#53686e';
+ ctx.textAlign='center';ctx.font='26px monospace';
+ function trace(points,color,width=2){
+   ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+ }
+ function dot([x,y],color){
+   ctx.beginPath();ctx.arc(x,y,14,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();
+   ctx.lineWidth=4;ctx.strokeStyle='#0c1417';ctx.stroke();
+ }
+ const sheet=t=>[245+172*Math.cos(rad(t)),412-0.405*t-53*Math.sin(rad(t))];
+ const flat=t=>[775+169*Math.cos(rad(t)),412-169*Math.sin(rad(t))];
+ const path=(f,start,end)=>Array.from({length:Math.abs(end-start)+1},(_,i)=>f(start+i*Math.sign(end-start)));
+ ctx.fillStyle=mint;ctx.fillText('SHEET · θ',245,46);
+ ctx.fillStyle=orange;ctx.fillText('FLAT · exp(iθ)',775,46);
+ trace([[245,88],[245,742]],grid);
+ for(const t of [-720,-360,0,360,720]){
+   const y=sheet(t)[1];
+   trace([[60,y],[428,y]],'#344345');
+   ctx.fillStyle='#c9d6d8';ctx.fillText(angleLabel(t),481,y+9);
+ }
+ trace([[556,412],[991,412]],grid);trace([[775,198],[775,627]],grid);
+ trace(path(sheet,-720,720),'#436464',5);
+ trace(path(sheet,0,d),mint,7);
+ trace(path(flat,-180,180),grid,5);
+ trace(path(flat,0,principal),orange,7);
+ ctx.fillStyle='#c9d6d8';ctx.fillText('−1',568,399);ctx.fillText('1',982,399);
+ ctx.fillText('i',775,187);ctx.fillText('−i',775,663);
+ dot(sheet(d),mint);dot(flat(d),orange);
 }
-
-function drawTreeSvg() {
-  const svg = document.getElementById("tree-svg");
-  svg.innerHTML = "";
-  if (!LAST_TREE_DATA) return;
-  const isMacro = TREE_MODE === "macro" && LAST_TREE_DATA.macro_hierarchy;
-  const root = isMacro ? LAST_TREE_DATA.macro_hierarchy : LAST_TREE_DATA.eml_tree_svg;
-  if (!root) return;
-
-  const { nodes, edges, maxX, maxY } = layoutTreeNodes(root, isMacro);
-  const W = 820, H = 440, padX = 44, padY = 34;
-  const sx = x => padX + (x / Math.max(1, maxX)) * (W - 2 * padX);
-  const sy = y => padY + (y / Math.max(1, maxY)) * (H - 2 * padY);
-
-  edges.forEach(e => {
-    svg.appendChild(el("line", { x1: sx(e.x1), y1: sy(e.y1), x2: sx(e.x2), y2: sy(e.y2), stroke: "#2d4a66", "stroke-width": 1.6 }));
-  });
-  nodes.forEach(n => {
-    const cx = sx(n.x), cy = sy(n.y);
-    const kind = n.u.kind || "macro";
-    let fill = "#1e3a5f", stroke = "#38bdf8", r = 13;
-    if (kind === "leaf") { fill = "#064e3b"; stroke = "#34d399"; r = 11; }
-    else if (kind === "collapsed") { fill = "#4c1d95"; stroke = "#a78bfa"; r = 15; }
-    else if (n.u.label === "L(·)") { fill = "#78350f"; stroke = "#fbbf24"; }
-    else if (n.u.label === "exp(·)") { fill = "#164e63"; stroke = "#22d3ee"; }
-    svg.appendChild(el("circle", { cx, cy, r, fill, stroke, "stroke-width": 1.8 }));
-    const lbl = isMacro ? `${n.u.op} (${n.u.eml_raw_gates})` : n.u.label;
-    svg.appendChild(el("text", { x: cx, y: cy + 3, "text-anchor": "middle", fill: "#f8fafc", "font-size": 9, "font-family": "monospace" }, lbl));
-  });
+el('rotation').addEventListener('input',calculate);
+el('reset').onclick=()=>{el('a').value=1;el('b').value=1;el('rotation').value=-35;chooseExample('free')};
+el('theta').oninput=drawCover;
+for(const [name,delta] of [['minus',-360],['plus',360],['pi',0]]){
+ el(name).onclick=()=>{el('theta').value=delta?el('theta').valueAsNumber+delta:180;drawCover()};
 }
-
-async function inspectFunction() {
-  const formula = document.getElementById("fn-input").value.trim();
-  const x_re = parseFloat(document.getElementById("eval-xr").value || "0.7");
-  const x_im = parseFloat(document.getElementById("eval-xi").value || "0.3");
-  document.getElementById("tree-stats").textContent = "Compiling AST into EML gates…";
-  const resp = await fetch("/api/inspect_function", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ formula, x_re, x_im }),
-  });
-  const d = await resp.json();
-  if (!resp.ok) {
-    document.getElementById("tree-stats").textContent = "Error: " + (d.error || "failed");
-    return;
-  }
-  LAST_TREE_DATA = d;
-  document.getElementById("tree-stats").innerHTML =
-    `<span class="pill">Layer L${d.layer}</span> ` +
-    `<span class="pill green">${d.eml_raw_gates} raw EML gates</span> ` +
-    `<span class="pill violet">${d.eml_dag_gates} unique DAG gates</span> ` +
-    `<span class="pill amber">${d.compression_ratio}x compression</span> ` +
-    `<span class="mono">Arb256(x)=${d.arb_256b_value || ("err: " + d.eval_error)}</span>`;
-  document.getElementById("pretty-box").textContent =
-    `Normalized: ${d.formula}\nPretty AST: ${d.pretty_preview}` +
-    (d.godel_hex_preview ? `\nGödel Hex: ${d.godel_hex_preview}` : "");
-  drawTreeSvg();
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('formula').textContent);el('copy').textContent='Copied'}
+ catch{const selection=window.getSelection();selection.selectAllChildren(el('formula'));el('copy').textContent='Copy selected text'}
+};
+function openDesmos(){
+ if(location.hash==='#desmos')el('desmos').open=true;
 }
+addEventListener('hashchange',openDesmos);
+openDesmos();
+drawCover();
 
-async function verifyLean() {
-  const lhs = document.getElementById("fn-input").value.trim();
-  const rhs = document.getElementById("lean-rhs").value.trim();
-  const domain = document.getElementById("lean-dom").value;
-  document.getElementById("lean-status-strip").textContent = "Generating theorem & checking Lean 4.19.0 kernel…";
-  const resp = await fetch("/api/lean_verify", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ lhs, rhs, domain, run_lake: true }),
-  });
-  const d = await resp.json();
-  if (!resp.ok) {
-    document.getElementById("lean-status-strip").textContent = "Error: " + d.error;
-    return;
-  }
-  const badge = d.verified ? `<span class="pill green">LEAN KERNEL VERIFIED</span>` : `<span class="pill amber">${d.status}</span>`;
-  const ax = (d.axioms && d.axioms.length) ? `axioms=[${d.axioms.join(", ")}]` : "";
-  document.getElementById("lean-status-strip").innerHTML =
-    `${badge} <span class="mono">gates=${d.lhs_gates}+${d.rhs_gates} domain=${d.domain} ${ax}</span>`;
-  document.getElementById("lean-source").textContent = d.source || "";
-  const diag = document.getElementById("lean-diag");
-  if (d.diagnostics) { diag.style.display = "block"; diag.textContent = d.diagnostics; }
-  else { diag.style.display = "none"; }
+function calculate(){
+ const t=traceInput.valueAsNumber;
+ const [a,b]=pointAt(t);
+ if(mode==='matrix')cells.forEach((cell,i)=>cell.setAttribute('aria-pressed',String(i===t)));
+ el('traceValue').value=t.toFixed(3);
+ el('exampleCoords').value='x = '+fixed(a)+'   y = '+fixed(b);
+ el('surface').setAttribute('aria-label',examples[mode][0]+'. EML at x '+fixed(a)+', y '+fixed(b)+' gives '+fixed(gateValue(a,b)));
+ drawSurface(a,b);
+ el('av').value=a.toFixed(2);
+ el('bv').value=b.toFixed(2);
+ el('answer').value=(mode==='free'?'exp(x) − ln(y) = ':'z = ')+gateValue(a,b).toFixed(5);
 }
-
-function loadFormulaPair(lhs, rhs, dom = "all_complex") {
-  document.getElementById("fn-input").value = lhs;
-  document.getElementById("lean-rhs").value = rhs;
-  if (dom) document.getElementById("lean-dom").value = dom;
-  inspectFunction();
-  verifyLean();
+const chain=[['x','y']];
+const args=[el('leftArg'),el('rightArg')];
+function runChain(){
+ const values={x:el('bx').valueAsNumber,y:el('by').valueAsNumber,0:0,1:1};
+ el('xVal').value=values.x.toFixed(2);
+ el('yVal').value=values.y.toFixed(2);
+ el('steps').replaceChildren(...chain.map(([left,right],i)=>{
+   const name='G'+(i+1), a=values[left], b=values[right];
+   const result=b>0?gateValue(a,b):NaN;
+   values[name]=Number.isFinite(result)?result:NaN;
+   const display=!Number.isFinite(a)||!Number.isFinite(b)?'Missing valid input':
+     b<=0?'Right input must be positive':Number.isFinite(result)?Number(result.toPrecision(7)):'Overflow';
+   const row=document.createElement('li');
+   row.textContent=name+' = EML('+left+', '+right+') → '+display;
+   return row;
+ }));
 }
-
-function selectedOps() {
-  return [...document.querySelectorAll(".op-chk:checked")].map(c => c.value);
+function refreshChain(){
+ const keys=['x','y','0','1',...chain.map((_,i)=>'G'+(i+1))];
+ args.forEach((menu,i)=>{
+   menu.replaceChildren(...keys.map(k=>new Option(k,k)));
+   menu.value=i?'y':chain.length?keys.at(-1):'x';
+ });
+ el('undoGate').disabled=el('clearGates').disabled=!chain.length;
+ el('appendGate').disabled=chain.length>=12;
+ el('gateHint').textContent=chain.length+' / 12 gates · Move x or y to recalculate.';
+ runChain();
 }
-
-function setSelectedOps(ops) {
-  const s = new Set(ops);
-  document.querySelectorAll(".op-chk").forEach(c => { c.checked = s.has(c.value); });
+el('appendGate').onclick=()=>{chain.push(args.map(menu=>menu.value));refreshChain()};
+el('undoGate').onclick=()=>{chain.pop();refreshChain()};
+el('clearGates').onclick=()=>{chain.length=0;refreshChain()};
+el('builder').oninput=runChain;
+refreshChain();
+const r1Fields=['tileName','tileText','tileLink'].map(el);
+const r1Copy=r1Fields.map(field=>field.textContent), viewer=el('tileLink').href;
+function showTile(r2){
+ el('r1Tile').setAttribute('aria-pressed',String(!r2));
+ el('r2Tile').setAttribute('aria-pressed',String(r2));
+ const copy=r2?['R2 · 64 KiB of proxy SRAM','Look for eight memory blocks on each side of the compute array. This Nangate45 research layout still has one capacitance violation.','See R2 timing and routing ↓']:r1Copy;
+ r1Fields.forEach((field,i)=>field.textContent=copy[i]);
+ el('tileLink').href=r2?'#layout':viewer;
+ el('tileZoom').href=el('tileImage').src=r2?'r2_sram_layout.png':'tt_ihp27a_layout.png';
+ el('tileImage').alt=r2?'Open the full R2 memory layout':'Open the full R1 IHP 27a layout';
 }
-
-function runLayerPreset(lvl) {
-  if (!ATLAS) return;
-  const ops = ATLAS.all_ops.filter(o => o.layer <= lvl || o.arity === 2).map(o => o.name);
-  setSelectedOps(ops);
-  runPrediction({ ops, layer_preset: lvl });
-}
-
-async function runPrediction(payload) {
-  document.getElementById("pred-summary").textContent = "Running higher-layer prediction + Arb 108d + mod-2πi verification…";
-  const max_ops = parseInt(document.getElementById("pred-max-ops").value, 10);
-  const include_y = document.getElementById("pred-y").checked;
-  const resp = await fetch("/api/predict_layer", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...payload, max_ops, include_y }),
-  });
-  const d = await resp.json();
-  if (!resp.ok) {
-    document.getElementById("pred-summary").textContent = "Error: " + d.error;
-    return;
-  }
-  if (d.active_ops) setSelectedOps(d.active_ops);
-  document.getElementById("pred-summary").innerHTML =
-    `<span class="pill">ops=[${d.active_ops.join(", ")}]</span> ` +
-    `<span class="mono">explored=${d.terms_explored.toLocaleString()} classes=${d.distinct_classes.toLocaleString()} ` +
-    `verified=${d.verified.length} mod2πi=${d.mod2pi_identities.length}</span>`;
-
-  const eb = document.getElementById("pred-exact-body");
-  eb.innerHTML = "";
-  d.verified.forEach(r => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill">L${r.layer}</span></td>` +
-      `<td class="mono">${r.lhs_formula} = ${r.rhs_formula}</td>` +
-      `<td class="mono">${r.lhs_tree_size}+${r.rhs_tree_size} (${r.compression_ratio}x)</td>` +
-      `<td><span class="pill green">${r.eml_label}</span></td>`;
-    const tdBtn = document.createElement("td");
-    const btn = document.createElement("button");
-    btn.className = "sec";
-    btn.textContent = "Tree + Lean";
-    btn.style.padding = "4px 8px";
-    btn.onclick = () => loadFormulaPair(r.lhs_formula, r.rhs_formula, r.eml_label === "global" ? "all_complex" : "off_cut");
-    tdBtn.appendChild(btn);
-    tr.appendChild(tdBtn);
-    eb.appendChild(tr);
-  });
-
-  const cbox = document.getElementById("m2p-comm-box");
-  const cm = d.mod2pi_commonalities || {};
-  cbox.textContent = `K-sites: ${JSON.stringify(cm.k_site_counts || {})} | k-spectrum: ${JSON.stringify(cm.winding_spectrum || {})}`;
-  const mb = document.getElementById("pred-m2p-body");
-  mb.innerHTML = "";
-  d.mod2pi_identities.forEach(m => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill violet">${m.status}</span></td>` +
-      `<td class="mono">${m.lhs_formula} ≡ ${m.rhs_formula}</td>` +
-      `<td class="mono">${JSON.stringify(m.k_set)}</td>` +
-      `<td class="mono">${m.unwinding_kind}</td>`;
-    mb.appendChild(tr);
-  });
-}
-
-async function init() {
-  const resp = await fetch("/api/atlas");
-  ATLAS = await resp.json();
-  const rt = ATLAS.runpod_totals || {};
-  document.getElementById("k-terms").textContent = (rt.terms_evaluated || 0).toLocaleString();
-  document.getElementById("k-verified").textContent = (rt.verified || 0).toLocaleString();
-  document.getElementById("k-arb").textContent = (rt.arb_passed || 0).toLocaleString();
-  document.getElementById("k-m2p").textContent = (rt.mod2pi_count || 0).toLocaleString();
-  document.getElementById("k-gates").textContent = (rt.max_raw_gates || 0).toLocaleString();
-  document.getElementById("k-comp").textContent = (rt.max_compression || 0) + "x";
-  document.getElementById("lean-badge").textContent = "LEAN: " + (ATLAS.lean_available || "unavailable");
-
-  renderAtlasMap(ATLAS);
-
-  // Operator checkboxes
-  const og = document.getElementById("ops-grid");
-  (ATLAS.all_ops || []).forEach(o => {
-    const lbl = document.createElement("label");
-    lbl.className = "op-chip";
-    lbl.innerHTML = `<input class="op-chk" type="checkbox" value="${o.name}" ${o.layer <= 3 ? "checked" : ""}><span>L${o.layer} ${o.name}</span>`;
-    og.appendChild(lbl);
-  });
-
-  // Quantum & Conjectures tables
-  const qb = document.getElementById("quantum-body");
-  (ATLAS.exp14_frontiers.quantum_algos || []).forEach(q => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="mono">${q.name}</td><td class="mono">${q.gates.join(" → ")}</td><td class="mono">${q.depth}</td><td class="mono">${q.fidelity.toFixed(6)} / ${q.arb_max_err.toExponential(1)}</td>`;
-    qb.appendChild(tr);
-  });
-  const cb = document.getElementById("conjecture-body");
-  (ATLAS.exp14_frontiers.conjectures || []).forEach(c => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><b>${c.name}</b></td><td class="mono">${c.eml_gates}</td><td>${c.verdict_summary}</td>`;
-    cb.appendChild(tr);
-  });
-
-  // Wire events
-  document.getElementById("btn-inspect").onclick = inspectFunction;
-  document.getElementById("btn-lean").onclick = verifyLean;
-  document.getElementById("tab-eml-svg").onclick = () => {
-    TREE_MODE = "eml";
-    document.getElementById("tab-eml-svg").classList.add("active");
-    document.getElementById("tab-macro-svg").classList.remove("active");
-    drawTreeSvg();
-  };
-  document.getElementById("tab-macro-svg").onclick = () => {
-    TREE_MODE = "macro";
-    document.getElementById("tab-macro-svg").classList.add("active");
-    document.getElementById("tab-eml-svg").classList.remove("active");
-    drawTreeSvg();
-  };
-  document.querySelectorAll(".preset-fn").forEach(b => {
-    b.onclick = () => loadFormulaPair(b.dataset.fn, b.dataset.rhs, "all_complex");
-  });
-  document.querySelectorAll(".layer-preset").forEach(b => {
-    b.onclick = () => runLayerPreset(parseInt(b.dataset.layer, 10));
-  });
-  document.getElementById("btn-run-layer").onclick = () => runPrediction({ ops: selectedOps() });
-  document.getElementById("btn-random-layer").onclick = () => runPrediction({
-    random_layer: true,
-    random_op_count: 8,
-    seed: Math.floor(Math.random() * 100000),
-  });
-  document.querySelectorAll(".notation-btn").forEach(b => {
-    b.onclick = () => runNotationPrediction(b.dataset.notation);
-  });
-  document.getElementById("btn-run-all-notations").onclick = () => runNotationPrediction("all");
-  document.getElementById("btn-run-discovery").onclick = runAlgorithmDiscovery;
-  document.getElementById("btn-run-new-math").onclick = runNewMathDiscovery;
-  document.getElementById("btn-run-unnamed-q").onclick = runUnnamedQuantumDiscovery;
-  document.getElementById("btn-run-four-bets").onclick = runFourBetsDiscovery;
-
-  if (ATLAS.exp16_discovery && ATLAS.exp16_discovery.counts) {
-    renderAlgorithmDiscovery(ATLAS.exp16_discovery);
-  }
-  if (ATLAS.exp17_new_math && ATLAS.exp17_new_math.counts) {
-    renderNewMath(ATLAS.exp17_new_math);
-  }
-  if (ATLAS.exp18_unnamed_quantum && ATLAS.exp18_unnamed_quantum.counts) {
-    renderUnnamedQuantum(ATLAS.exp18_unnamed_quantum);
-  }
-  if (ATLAS.exp19_all_bets && ATLAS.exp19_all_bets.bet1_lie_trotter) {
-    renderFourBets(ATLAS.exp19_all_bets);
-  }
-  inspectFunction();
-  verifyLean();
-  runNotationPrediction("all");
-}
-
-function renderNewMath(d) {
-  const c = d.counts || {};
-  document.getElementById("nm-summary").textContent =
-    `Discovered ${c.total || 0} cross-domain theorems (${c.differential_physics || 0} ODE/PDE, ${c.special_function_pslq || 0} PSLQ, ${c.fast_bilinear_algorithms || 0} Fast Bilinear, ${c.lie_and_multivar || 0} Lie/4-Var) in ${d.seconds || 0}s`;
-  const nb = document.getElementById("nm-body");
-  nb.innerHTML = "";
-  (d.differential_physics || []).forEach(x => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="mono">${x.domain}</td><td class="mono">${x.statement}</td><td class="mono">${x.arb_max_err.toExponential(1)}</td><td class="mono">${x.eml_gates}</td>`;
-    nb.appendChild(tr);
-  });
-  (d.special_function_pslq || []).forEach(x => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="mono">${x.family}</td><td class="mono">${x.discovered_identity}</td><td class="mono">100d PSLQ coeffs=${JSON.stringify(x.pslq_coeffs)}</td><td class="mono">Arb/PSLQ</td>`;
-    nb.appendChild(tr);
-  });
-  (d.fast_bilinear_algorithms || []).forEach(x => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="mono">${x.algebra}</td><td class="mono">${(x.formulas || []).slice(0, 3).join("; ")}${x.formulas && x.formulas.length > 3 ? "; …" : ""}</td><td class="mono">${x.naive_mults}→${x.discovered_mults} mults (-${x.saving_pct}%) | ${x.arb_max_err.toExponential(1)}</td><td class="mono">${x.eml_gates}</td>`;
-    nb.appendChild(tr);
-  });
-  (d.lie_and_multivar || []).forEach(x => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="mono">${x.family}</td><td class="mono">${x.lhs} = ${x.rhs}</td><td class="mono">${x.arb_max_err.toExponential(1)}</td><td class="mono">${x.eml_gates}</td>`;
-    nb.appendChild(tr);
-  });
-}
-
-async function runNewMathDiscovery() {
-  document.getElementById("nm-summary").textContent = "Running ODE/PDE + 100d PSLQ + Strassen Tensor + Lie/4-Var discovery…";
-  const r = await fetch("/api/discover_new_math", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: "{}",
-  });
-  const d = await r.json();
-  if (!r.ok || d.error) {
-    document.getElementById("nm-summary").textContent = "Error: " + (d.error || r.status);
-    return;
-  }
-  renderNewMath(d);
-}
-
-function renderUnnamedQuantum(d) {
-  const c = d.counts || {};
-  document.getElementById("uq-summary").textContent =
-    `Discovered ${c.total || 0} exact Q_E<D algorithms (${c.n3_unnamed || 0} unnamed n=3, ${c.n4_unnamed || 0} unnamed n=4, ${c.arb_256b_certified || 0} Arb-256b EML certified) in ${d.seconds || 0}s`;
-  const ub = document.getElementById("uq-body");
-  ub.innerHTML = "";
-  const rows = [...(d.n3_discovered || []), ...(d.n4_discovered || [])];
-  const seenAnf = new Set(rows.map(r => r.anf));
-  (d.higher_bit_arb_certified || []).forEach(h => {
-    if (!seenAnf.has(h.anf)) rows.push(Object.assign({ is_unnamed: true, named_status: h.name || "n>=5" }, h));
-  });
-  rows.forEach(x => {
-    const tr = document.createElement("tr");
-    const badge = x.is_unnamed ? `<span class="pill green">UNNAMED n=${x.n_bits}</span>` : `<span class="pill">${x.named_status}</span>`;
-    const cert = x.arb_256b_certified
-      ? `Arb256=${Number(x.arb_max_err).toExponential(1)} (${x.eml_gates}g)`
-      : `ip=${Number(x.max_cross_inner_product).toExponential(1)} (snapped=${x.snapped_angles}/${x.total_angles})`;
-    tr.innerHTML = `<td>${badge}</td><td class="mono">${x.anf}</td><td class="mono">Q=${x.quantum_queries} &lt; D=${x.classical_det_D} (${x.speedup}x)</td><td class="mono">${cert}</td>`;
-    ub.appendChild(tr);
-  });
-}
-
-async function runUnnamedQuantumDiscovery() {
-  document.getElementById("uq-summary").textContent = "Scanning permutation-distinct boolean classes & solving Givens SO(d) unitaries…";
-  const r = await fetch("/api/discover_unnamed_quantum", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ n3_classes_limit: 8, n3_symbolic_limit: 2, n4_classes_limit: 3 }),
-  });
-  const d = await r.json();
-  if (!r.ok || d.error) {
-    document.getElementById("uq-summary").textContent = "Error: " + (d.error || r.status);
-    return;
-  }
-  renderUnnamedQuantum(d);
-}
-
-function renderFourBets(d) {
-  const b1 = (d.bet1_lie_trotter || {}).discovered || [];
-  const b2 = ((d.bet2_bilinear_tensors || d.bet2_bilinear_live || {}).discovered) || [];
-  const b3 = d.bet3_willow_105 || {};
-  const b4 = d.bet4_quantum_attention || {};
-  document.getElementById("fb-summary").textContent =
-    `Bet1: ${b1.length} Arb Lie-Trotter schemes | Bet2: ${b2.length} Bilinear reductions | Bet3: 105q Willow d=7 verified | Bet4: Quantum Attention (-87.5% CNOTs, CosSim ${(b4.qsvt_softmax || {}).attention_head_cosine_sim_vs_classical ? b4.qsvt_softmax.attention_head_cosine_sim_vs_classical.toFixed(5) : "0.9999"})`;
-  const fb = document.getElementById("fb-body");
-  fb.innerHTML = "";
-  b1.forEach(s => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill green">Bet 1: Lie–Trotter</span></td><td class="mono">${s.name}</td><td class="mono">${s.bch5_improvement_vs_yoshida4}x BCH5 | ${s.tfim_improvement_vs_yoshida4}x TFIM | ${s.classical_improvement_vs_yoshida4}x Classical</td><td class="mono">${Number(s.arb_order_residual).toExponential(1)}</td>`;
-    fb.appendChild(tr);
-  });
-  b2.forEach(x => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill">Bet 2: Fast Tensor</span></td><td class="mono">${x.algebra}</td><td class="mono">${x.naive_mults} → ${x.discovered_mults} mults (-${x.saving_pct}%, div=${x.common_divisor})</td><td class="mono">${Number(x.arb_max_err).toExponential(1)}</td>`;
-    fb.appendChild(tr);
-  });
-  (b3.willow_surface_codes || []).forEach(sc => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill">Bet 3: Willow ${sc.physical_qubits}q</span></td><td class="mono">Surface Code d=${sc.distance} (${sc.core_qubits} core + ${sc.flag_spectator_qubits} flag)</td><td class="mono">Naive hooks=${sc.naive_parallel_hooks} (d_eff=${sc.naive_effective_distance}) → Staggered=${sc.willow_staggered_parallel_hooks} (d_eff=${sc.willow_effective_distance})</td><td class="mono">Stab=${sc.noiseless_cycle_verified}</td>`;
-    fb.appendChild(tr);
-  });
-  if (b4.bell_kernel) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill green">Bet 4: Q-Attention</span></td><td class="mono">${b4.bell_kernel.name}</td><td class="mono">Qubits ${b4.bell_kernel.textbook_swap_qubits_m2}→${b4.bell_kernel.qubits_m2}, CNOTs ${b4.bell_kernel.textbook_cswap_cnots_m2}→${b4.bell_kernel.cnot_count_m2} (-${b4.bell_kernel.cnot_reduction_pct}%)</td><td class="mono">Arb=${Number(b4.bell_kernel.arb_max_err).toExponential(1)}</td>`;
-    fb.appendChild(tr);
-  }
-  if (b4.qsvt_softmax) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill green">Bet 4: QSVT Softmax</span></td><td class="mono">${b4.qsvt_softmax.name}</td><td class="mono">CosSim=${b4.qsvt_softmax.attention_head_cosine_sim_vs_classical.toFixed(6)} | L_inf=${b4.qsvt_softmax.arb_256b_linf_err.toFixed(4)}</td><td class="mono">max≤1=${b4.qsvt_softmax.qsvt_unitary_bounded_le_1} (${b4.qsvt_softmax.arb_256b_max_val.toFixed(4)})</td>`;
-    fb.appendChild(tr);
-  }
-  (b4.n5_n6_gpu_discoveries || []).forEach(n5 => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill green">Bet 4: n=${n5.n_bits} Exact Q</span></td><td class="mono">${n5.anf}</td><td class="mono">Q=${n5.quantum_queries} &lt; D=${n5.classical_det_D} (${n5.speedup}x)</td><td class="mono">ip=${Number(n5.max_cross_inner_product).toExponential(1)}</td>`;
-    fb.appendChild(tr);
-  });
-  const d21 = (window.ATLAS && window.ATLAS.exp21_next_plays) || {};
-  const o6List = (((d21.play3_lie_trotter_radicals_o6_willow || {}).order6 || {}).discovered) || [];
-  o6List.forEach(o6 => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill green">Bet 1: Order-6</span></td><td class="mono">${o6.name}</td><td class="mono">${o6.bch7_gain_vs_yoshida6}x vs Yoshida-6 (deg7=${Number(o6.leading_error_l2_norm).toFixed(5)})</td><td class="mono">Arb=${Number(o6.arb_order_residual).toExponential(1)}</td>`;
-    fb.appendChild(tr);
-  });
-  const mcSweeps = (((d21.play4_qec_mc_and_e2e_attention || {}).surface_code_mc || {}).sweeps) || [];
-  if (mcSweeps.length) {
-    const sw = mcSweeps[mcSweeps.length - 1];
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill">Bet 3: QEC MC</span></td><td class="mono">105q Depolarizing MC (p=${sw.physical_error_rate_p}, ${sw.n_shots} shots)</td><td class="mono">Staggered Λ(3→5)=${sw.staggered_lambda_3_to_5}x, Λ(5→7)=${sw.staggered_lambda_5_to_7}x vs Naive=${sw.naive_lambda_3_to_5}x</td><td class="mono">DEM MWPM</td>`;
-    fb.appendChild(tr);
-  }
-  const e2e = (d21.play4_qec_mc_and_e2e_attention || {}).e2e_qsvt_attention;
-  if (e2e) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><span class="pill green">Bet 4: 64q E2E</span></td><td class="mono">${e2e.n_tokens}-token QSVT Attention on Willow</td><td class="mono">CosSim=${Number(e2e.e2e_cosine_sim_vs_classical).toFixed(5)} | ${e2e.willow_native_cz_count} CZ, depth=${e2e.willow_circuit_depth}</td><td class="mono">Bell err=${Number(e2e.bell_max_score_err).toExponential(1)}</td>`;
-    fb.appendChild(tr);
-  }
-}
-
-async function runFourBetsDiscovery() {
-  document.getElementById("fb-summary").textContent = "Running live 4-bet verification (Lie-Trotter + so(3) Tensor + 105q Willow + Quantum Attention)…";
-  const r = await fetch("/api/run_four_bets", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: "{}",
-  });
-  const d = await r.json();
-  if (!r.ok || d.error) {
-    document.getElementById("fb-summary").textContent = "Error: " + (d.error || r.status);
-    return;
-  }
-  renderFourBets(d);
-}
-
-function renderAlgorithmDiscovery(d) {
-  const c = d.counts || {};
-  document.getElementById("disc-summary").textContent =
-    `Found ${c.total || 0} breakthroughs (${c.oracle_advantage || 0} Oracle-Advantage, ${c.pytorch_pslq_symbolic || 0} PyTorch+PSLQ, ${c.resource_reductions || 0} T/CNOT reductions) in ${d.seconds || 0}s`;
-  const ab = document.getElementById("disc-algos-body");
-  ab.innerHTML = "";
-  (d.oracle_advantage || []).forEach(o => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><b>${o.task}</b><br><span class="pill">Oracle Hunter</span></td>` +
-      `<td class="mono">${(o.discovered_circuit || []).join(" → ")}</td>` +
-      `<td class="mono">Q=${o.quantum_queries} vs C=${o.classical_det_bound} (${o.speedup_ratio}x)</td>` +
-      `<td class="mono">${o.arb_max_err.toExponential(1)}</td>`;
-    ab.appendChild(tr);
-  });
-  (d.pytorch_pslq_symbolic || []).forEach(v => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><b>${v.task}</b><br><span class="pill green">PyTorch+PSLQ</span></td>` +
-      `<td class="mono">${v.ansatz}<br>${JSON.stringify(v.pslq_symbolic_angles)}</td>` +
-      `<td class="mono">${v.objective_value} (exact ${v.exact_symbolic_target})</td>` +
-      `<td class="mono">${v.arb_max_err.toExponential(1)}</td>`;
-    ab.appendChild(tr);
-  });
-  const ob = document.getElementById("disc-opt-body");
-  ob.innerHTML = "";
-  (d.resource_reductions || []).forEach(r => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="mono">-${r.gates_saved} ${r.resource_metric}</td>` +
-      `<td class="mono">${r.expensive_lhs} ⇒ ${r.cheaper_rhs}</td>` +
-      `<td class="mono">${r.exact_equality ? "EXACT" : "MOD U(1)"}</td>` +
-      `<td class="mono">${r.arb_max_err.toExponential(1)}</td>`;
-    ob.appendChild(tr);
-  });
-}
-
-async function runAlgorithmDiscovery() {
-  document.getElementById("disc-summary").textContent = "Running Oracle Hunter + PyTorch+PSLQ + T/CNOT Optimizer…";
-  const r = await fetch("/api/discover_algorithms", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ verify_limit: 20 }),
-  });
-  const d = await r.json();
-  if (!r.ok || d.error) {
-    document.getElementById("disc-summary").textContent = "Error: " + (d.error || r.status);
-    return;
-  }
-  renderAlgorithmDiscovery(d);
-}
-
-async function runNotationPrediction(notation) {
-  const maxOps = parseInt(document.getElementById("not-max-ops").value, 10) || 2;
-  document.getElementById("not-summary").textContent = `Running ${notation} predictor (max_ops=${maxOps})…`;
-  const r = await fetch("/api/predict_notation", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ notation, max_ops: maxOps, verify_limit: 24 }),
-  });
-  const d = await r.json();
-  if (!r.ok || d.error) {
-    document.getElementById("not-summary").textContent = "Error: " + (d.error || r.status);
-    return;
-  }
-  const rows = [];
-  if (notation === "all") {
-    for (const k of ["clifford", "dirac", "quantum"]) {
-      (d[k]?.verified || []).forEach(v => rows.push(v));
-    }
-    document.getElementById("not-summary").textContent =
-      `Verified ${d.total_verified} identities (Clifford: ${d.clifford.verified.length}, Dirac: ${d.dirac.verified.length}, Quantum: ${d.quantum.verified.length}) + ${d.total_algorithms} Quantum Algorithms in ${d.seconds}s`;
-    if (d.quantum?.algorithms?.length) {
-      const qb = document.getElementById("quantum-body");
-      qb.innerHTML = "";
-      d.quantum.algorithms.forEach(q => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td class="mono">${q.name}</td><td class="mono">${q.gates.join(" → ")}</td><td class="mono">${q.depth}</td><td class="mono">${q.fidelity.toFixed(6)} / ${q.arb_max_err.toExponential(1)}</td>`;
-        qb.appendChild(tr);
-      });
-    }
-  } else {
-    (d.verified || []).forEach(v => rows.push(v));
-    document.getElementById("not-summary").textContent =
-      `[${notation}] Explored ${d.terms_explored} expressions (${d.distinct_classes} classes) -> Verified ${rows.length} Arb 256-bit identities in ${d.seconds}s`;
-  }
-  const nb = document.getElementById("not-body");
-  nb.innerHTML = "";
-  rows.forEach(v => {
-    const tr = document.createElement("tr");
-    const phaseNote = v.global_phase && v.global_phase !== "1" ? ` (mod U(1), φ=${v.global_phase})` : "";
-    tr.innerHTML = `<td class="mono">${v.notation}</td>` +
-      `<td class="mono">${v.subfamily} / ${v.alg_type}</td>` +
-      `<td class="mono">${v.lhs} = ${v.rhs}${phaseNote}</td>` +
-      `<td class="mono">${v.eml_gates}</td>` +
-      `<td class="mono">${v.arb_max_err.toExponential(1)}</td>`;
-    nb.appendChild(tr);
-  });
-}
-
-function gradeBadge(grade) {
-  const colors = {
-    PROVED_LEAN4: "#166534",
-    CERTIFIED_ARB_256B: "#0369a1",
-    VERIFIED_EXACT_CLIFFORD: "#4338ca",
-    OPTIMIZED_EMPIRICAL_FLOAT: "#b45309",
-    BOUNDED_FINITE_CHECK: "#7f1d1d"
-  };
-  const bg = colors[grade] || "#334155";
-  return `<span class="mono" style="background:${bg};color:#f8fafc;padding:2px 6px;border-radius:4px;font-size:0.75rem;">${grade}</span>`;
-}
-
-function renderEpistemicAndInspirations(data) {
-  const led = data.epistemic_ledger || {};
-  const exp = data.exp20_inspirations || {};
-  const la = led.lean_audit || {};
-  document.getElementById("ledger-summary").textContent =
-    `Lean4: ${la.total_formal_declarations || 0} decls (sorry=${la.sorry_count ?? "?"}, axioms=${la.custom_axiom_declarations ?? "?"}) | Claims: ${(led.claims || []).length}`;
-  const lb = document.getElementById("ledger-body");
-  lb.innerHTML = "";
-  (led.claims || []).forEach(c => {
-    const tr = document.createElement("tr");
-    tr.style.borderBottom = "1px solid #1e293b";
-    tr.innerHTML = `<td class="mono" style="padding:0.35rem;">${c.id}</td>` +
-      `<td style="padding:0.35rem;">${gradeBadge(c.grade)}</td>` +
-      `<td style="padding:0.35rem;">${c.category}</td>` +
-      `<td class="mono" style="padding:0.35rem;">${c.statement}</td>`;
-    lb.appendChild(tr);
-  });
-
-  const kh = exp.khovanskii || {};
-  const f16 = exp.f16_compression || {};
-  const hw = exp.hardware_codegen || {};
-  const grid = document.getElementById("insp-grid");
-  grid.innerHTML = `
-    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:0.75rem;">
-      <strong>Khovanskii Pfaffian Bounds</strong>
-      <div class="mono" style="font-size:0.8rem;color:#94a3b8;margin-top:0.35rem;">
-        Certified: ${kh.certified_count ?? "-"} / ${kh.total_checked ?? "-"}<br>
-        ${(kh.certificates || []).slice(0, 3).map(x => `${x.name}: Z_K=${x.khovanskii_zero_bound} (${x.arb_probes_verified} probes, err=${Number(x.arb_256b_max_err).toExponential(1)})`).join("<br>")}
-      </div>
-    </div>
-    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:0.75rem;">
-      <strong>F16 Signed Exp/Ln Compression</strong>
-      <div class="mono" style="font-size:0.8rem;color:#94a3b8;margin-top:0.35rem;">
-        Operators: ${f16.f16_census ? f16.f16_census.f16_operator_count : "-"} | Max Saving: -${f16.max_saving_pct ?? "-"}%<br>
-        ${(f16.compression_benchmarks || []).slice(0, 3).map(b => `${b.circuit}: ${b.raw_total_eml_gates} -> ${b.f16_dag_gates} (-${b.saving_pct}%)`).join("<br>")}
-      </div>
-    </div>
-    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:0.75rem;">
-      <strong>C99 &amp; Verilog-2001 Codegen</strong>
-      <div class="mono" style="font-size:0.8rem;color:#94a3b8;margin-top:0.35rem;">
-        ${hw.c99_test_output || "Run verification to compile & test"}<br>
-        Verilog modules: ${(hw.verilog_rtl_files || []).length}
-      </div>
-    </div>
-  `;
-}
-
-async function loadLedger() {
-  try {
-    const r = await fetch("/api/ledger");
-    if (r.ok) renderEpistemicAndInspirations(await r.json());
-  } catch (_) {}
-}
-
-async function verifyInspirations() {
-  document.getElementById("ledger-summary").textContent = "Running Khovanskii + F16 + gcc C99/Verilog verification...";
-  const r = await fetch("/api/verify_inspirations", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-  const d = await r.json();
-  if (!r.ok || d.error) {
-    document.getElementById("ledger-summary").textContent = "Error: " + (d.error || r.status);
-    return;
-  }
-  renderEpistemicAndInspirations(d);
-}
-
-document.getElementById("btn-verify-inspirations").onclick = verifyInspirations;
-init();
-loadLedger();
+el('r1Tile').onclick=()=>showTile(false);
+el('r2Tile').onclick=()=>showTile(true);
+addEventListener('hashchange',selectStudy);
+document.querySelector('.controls').addEventListener('input',calculate);
+selectStudy();
+const requested=new URLSearchParams(location.search).get('example');
+chooseExample(Object.hasOwn(examples,requested)?requested:'free');
 </script>
 </body>
 </html>

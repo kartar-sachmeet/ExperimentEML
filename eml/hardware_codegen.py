@@ -96,15 +96,22 @@ def _format_c_lin(coeffs: np.ndarray, prefix: str, vars_list: list[str]) -> str:
     return s[2:] if s.startswith("+ ") else (s or "0LL")
 
 
+def _c99_prologue(name: str, na: int, nb: int, nc: int) -> list[str]:
+    return [
+        f"static inline void {name}(const int64_t lhs[{na}], const int64_t rhs[{nb}], int64_t out[{nc}]) {{",
+        f"    __int128 a[{na}], b[{nb}];",
+        f"    for (int i = 0; i < {na}; ++i) a[i] = lhs[i];",
+        f"    for (int i = 0; i < {nb}; ++i) b[i] = rhs[i];",
+    ]
+
+
 def _emit_c99_func(name: str, na: int, nb: int, nc: int, U: np.ndarray, V: np.ndarray, W: np.ndarray, div: int) -> str:
     rank = U.shape[0]
-    lines = [
-        f"static inline void {name}(const int64_t a[{na}], const int64_t b[{nb}], int64_t out[{nc}]) {{",
-    ]
+    lines = _c99_prologue(name, na, nb, nc)
     for r in range(rank):
         la = _format_c_lin(U[r], "a", [])
         lb = _format_c_lin(V[r], "b", [])
-        lines.append(f"    int64_t m{r} = ({la}) * ({lb});")
+        lines.append(f"    __int128 m{r} = ({la}) * ({lb});")
     for k in range(nc):
         terms = []
         for r in range(rank):
@@ -120,9 +127,9 @@ def _emit_c99_func(name: str, na: int, nb: int, nc: int, U: np.ndarray, V: np.nd
         expr = " ".join(terms)
         expr = expr[2:] if expr.startswith("+ ") else (expr or "0LL")
         if div == 1:
-            lines.append(f"    out[{k}] = {expr};")
+            lines.append(f"    out[{k}] = eml_bilinear_low64({expr});")
         else:
-            lines.append(f"    out[{k}] = ({expr}) / {div}LL;")
+            lines.append(f"    out[{k}] = eml_bilinear_low64(({expr}) / {div}LL);")
     lines.append("}")
     return "\n".join(lines)
 
@@ -221,6 +228,13 @@ def generate_and_verify_hardware_kernels() -> dict[str, Any]:
         "#define EML_FAST_BILINEAR_KERNELS_H",
         "#include <stdint.h>",
         "",
+        """/* Inputs are signed 32-bit values carried in int64_t arrays.
+ * Keep all arithmetic exact through division, then return the low 64 bits. */
+static inline int64_t eml_bilinear_low64(__int128 x) {
+    uint64_t bits = (uint64_t)x;
+    return bits <= INT64_MAX ? (int64_t)bits : -1 - (int64_t)(UINT64_MAX - bits);
+}""",
+        "",
     ]
     verilog_files: list[str] = []
     kernel_specs: list[dict[str, Any]] = []
@@ -255,7 +269,7 @@ def generate_and_verify_hardware_kernels() -> dict[str, Any]:
 
         # Reference naive C function for parity test
         ref_fn = f"{fn_name}_ref"
-        ref_lines = [f"static inline void {ref_fn}(const int64_t a[{na}], const int64_t b[{nb}], int64_t out[{nc}]) {{"]
+        ref_lines = _c99_prologue(ref_fn, na, nb, nc)
         for k in range(nc):
             terms = []
             for i in range(na):
@@ -266,7 +280,7 @@ def generate_and_verify_hardware_kernels() -> dict[str, Any]:
                     terms.append(f"+ ({val}LL * a[{i}] * b[{j}])" if abs(val) != 1 else (f"+ a[{i}]*b[{j}]" if val == 1 else f"- a[{i}]*b[{j}]"))
             expr = " ".join(terms)
             expr = expr[2:] if expr.startswith("+ ") else (expr or "0LL")
-            ref_lines.append(f"    out[{k}] = {expr};")
+            ref_lines.append(f"    out[{k}] = eml_bilinear_low64({expr});")
         ref_lines.append("}")
         c_funcs.append("\n".join(ref_lines))
         c_funcs.append("")

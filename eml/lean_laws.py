@@ -41,17 +41,31 @@ The parser is strict and only ever declines (binds nothing):
   ``Tree.var n``, ``Tree.eml a b``, ``EML.Compact.iCompactTree``,
   parentheses): any other identifier (``erase …``) or leftover text binds
   nothing;
-* the proof has no ``sorry`` / ``admit``.
+* the proof has no ``sorry`` / ``admit``;
+* every guarded variable occurs in one of the two trees, and each
+  variable's guards (and each joint group) are satisfiable: a guard the
+  rewrite can never check against a substitution, or a contradictory guard
+  set (which proves anything), binds nothing.
 
-That the parsed declarations are the compiled ones is checked against Lean
-itself: ``cross_check`` runs ``lean/scripts/ListLaws.lean`` (``lake env
-lean``), which prints every ``EML.Laws`` theorem's statement as Lean
-elaborated it, and compares names, trees and guard counts with this index.
+**Lean is the source of truth** (``laws/lean_manifest.json``).
+``lean/scripts/ListLaws.lean`` (run by ``write_manifest``, ``lake env lean``)
+prints every compiled law theorem as Lean elaborated it: module, kind, both
+trees, the ``hl``/``hr`` check, every guard as a canonical s-expression,
+and its transitive axioms (``Lean.collectAxioms``).  The index holds a
+parsed theorem only if its manifest entry agrees on all of these and its
+axioms are within ``propext, Classical.choice, Quot.sound`` (no
+``sorryAx``, even through a helper).  Normal runs read the committed
+manifest and need no Lean; ``cross_check`` (a Lean-gated test) regenerates
+it and fails on any difference.  After adding law files, rebuild them and
+run ``python -m eml.lean_laws --manifest``.
 """
 from __future__ import annotations
 
+import json
+import math
 import re
 import subprocess
+import sys
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -63,7 +77,27 @@ from eml.tree import EML, Leaf, Node, one
 
 ROOT = Path(__file__).resolve().parent.parent / "lean" / "EML"
 LEAN_PROJECT = ROOT.parent
+MANIFEST = ROOT.parent.parent / "laws" / "lean_manifest.json"
 MODULES = ("Laws", "LawsI", "Laws7")
+ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+
+# Each guard shape as the canonical s-expression ListLaws prints for it.
+_CANON = {
+    "real": "(eq (im v{n}) 0)", "rhalf": "(lt 0 (re v{n}))", "lhalf": "(lt (re v{n}) 0)",
+    "im>-pi": "(lt (neg pi) (im v{n}))", "im<pi": "(lt (im v{n}) pi)",
+    "offpos": "(or (lt (re v{n}) 0) (ne (im v{n}) 0))",
+    "offneg": "(or (lt 0 (re v{n})) (ne (im v{n}) 0))",
+    "reNZ": "(ne (re v{n}) 0)", "imNZ": "(ne (im v{n}) 0)", "re0": "(eq (re v{n}) 0)",
+}
+_HOLDS = {      # the guard predicates, for the satisfiability check
+    "real": lambda z: z.imag == 0, "rhalf": lambda z: z.real > 0,
+    "lhalf": lambda z: z.real < 0, "strip": lambda z: -math.pi < z.imag < math.pi,
+    "offpos": lambda z: z.real < 0 or z.imag != 0, "offneg": lambda z: z.real > 0 or z.imag != 0,
+    "reNZ": lambda z: z.real != 0, "imNZ": lambda z: z.imag != 0, "re0": lambda z: z.real == 0,
+}
+# Guards distinguish real signs and zero vs nonzero imaginary parts.
+# Both imaginary representatives also satisfy any required strip guard.
+_WITNESSES = tuple(complex(a, b) for a in (1, -1, 0) for b in (0, 1))
 
 _HYPS = {
     r"\(env (\d)\)\.im = 0": "real",
@@ -94,6 +128,7 @@ class LeanLaw:
     rhs: Node
     kind: str = "eq"
     joint: tuple = ()             # variable groups that must share one real sign
+    guards: tuple = ()            # each hypothesis as ListLaws' canonical s-expression
 
     def states(self, lhs: Node, rhs: Node) -> bool:
         """Does this theorem state exactly ``lhs = rhs`` (either orientation),
@@ -188,11 +223,17 @@ def _tree(s: str) -> Node:
     return node
 
 
-def _regions(hyps) -> tuple | None:
-    """``(regions, joint)`` from the guard hypotheses, or None if any guard
-    has a shape this module does not read."""
+def _and(parts: list) -> str:
+    return parts[0] if len(parts) == 1 else f"(and {parts[0]} {_and(parts[1:])})"
+
+
+def _regions(hyps, tree_vars) -> tuple | None:
+    """``(regions, joint, canonical guards)`` from the guard hypotheses, or
+    None if any guard has a shape this module does not read, names a
+    variable outside ``tree_vars`` (the variables of the two trees), or the
+    guards of a variable (or a joint group) cannot all hold."""
     out: dict = {}
-    joint = []
+    joint, canon = [], []
     for h in hyps:
         m = _JOINT.fullmatch(h)
         if m:
@@ -201,14 +242,22 @@ def _regions(hyps) -> tuple | None:
             if pos != neg or len(set(pos)) != len(pos):
                 return None
             joint.append(tuple(pos))
+            canon.append(f"(or {_and([f'(lt 0 (re v{v}))' for v in pos])} "
+                         f"{_and([f'(lt (re v{v}) 0)' for v in pos])})")
             continue
         for pat, cond in _HYPS.items():
             m = re.fullmatch(pat, h)
             if m:
                 out.setdefault(int(m.group(1)), set()).add(cond)
+                canon.append(_CANON[cond].format(n=m.group(1)))
                 break
         else:
             return None
+    # Any two groups of at least two of x, y, z overlap, so all their
+    # variables must share a single sign, even across separate hypotheses.
+    grouped = {v for g in joint for v in g}
+    if (set(out) | grouped) - tree_vars:
+        return None                     # a guard no substitution can be checked against
     res = {}
     for v, cs in out.items():
         if v > 2 or ("im>-pi" in cs) != ("im<pi" in cs):
@@ -216,10 +265,16 @@ def _regions(hyps) -> tuple | None:
         if "im>-pi" in cs:
             cs = (cs - {"im>-pi", "im<pi"}) | {"strip"}
         res[v] = frozenset(cs)
-    for g in joint:                   # the joint guard is stated on real variables
-        if any("real" not in res.get(v, ()) for v in g):
+    if any("real" not in res.get(v, ()) for v in grouped):
+        return None
+    for v, cs in res.items():         # each variable's guards can hold together
+        if not any(all(_HOLDS[c](z) for c in cs) for z in _WITNESSES):
             return None
-    return MappingProxyType(res), tuple(joint)
+    if grouped and not any(all(_HOLDS[c](complex(sign)) for v in grouped for c in res[v])
+                           for sign in (1, -1)):
+        return None
+    groups = (tuple(sorted(grouped)),) if grouped else ()
+    return MappingProxyType(res), groups, tuple(canon)
 
 
 _HEAD = re.compile(r"^(\S+) \(env : Env\)\n((?:    \(g\d+ : .*\)\n)*)"
@@ -266,11 +321,21 @@ def parse_source(src: str, rel: str, ns: str = "EML.Laws.") -> list:
         hyps = tuple(re.findall(r"^    \(g\d+ : (.*)\)$", hyp_block, re.M))
         if kind == "exp" and hyps:
             continue
-        reg = _regions(hyps)
+        tree_vars = {leaf.id - 1 for t in (lhs, rhs) for leaf in _leaves(t)
+                     if 1 <= leaf.id <= 3}
+        reg = _regions(hyps, tree_vars)
         if reg is None:
-            continue                    # a guard this module does not read: decline
-        out.append(LeanLaw(ns + name, rel, reg[0], hyps, lhs, rhs, kind, reg[1]))
+            continue                    # an unread, unused or unsatisfiable guard: decline
+        out.append(LeanLaw(ns + name, rel, reg[0], hyps, lhs, rhs, kind, reg[1], reg[2]))
     return out
+
+
+def _leaves(t):
+    if isinstance(t, Leaf):
+        yield t
+    else:
+        yield from _leaves(t.left)
+        yield from _leaves(t.right)
 
 
 def _files():
@@ -281,12 +346,51 @@ def _files():
 
 @lru_cache(maxsize=1)
 def _all() -> tuple:
+    """Every theorem the parser reads from the law files (not yet checked
+    against Lean)."""
     return tuple(law for f, rel in _files() for law in parse_source(f.read_text(), rel))
+
+
+@lru_cache(maxsize=1)
+def manifest() -> Mapping:
+    """``theorem -> entry`` from ``laws/lean_manifest.json`` (read-only);
+    empty if the file is missing (then nothing binds)."""
+    if not MANIFEST.exists():
+        return MappingProxyType({})
+    return MappingProxyType({e["theorem"]: MappingProxyType(dict(e, guards=tuple(e["guards"]),
+                                                                axioms=tuple(e["axioms"])))
+                             for e in json.loads(MANIFEST.read_text())})
+
+
+def disagreement(law: LeanLaw, entry) -> str | None:
+    """Why the parsed ``law`` and Lean's entry for it differ (None: they agree
+    and the axioms are allowed)."""
+    if entry is None:
+        return "not in the compiled environment"
+    for k, mine in (("file", law.file), ("kind", law.kind),
+                    ("lhs_hex", serialize(law.lhs).hex()), ("rhs_hex", serialize(law.rhs).hex()),
+                    ("guards", law.guards)):
+        if entry.get(k) != mine:
+            return f"{k}: parsed {mine!r}, Lean {entry.get(k)!r}"
+    if entry.get("defined") is not True:
+        return "hl / hr are not the sides' Defined"
+    if "axioms" not in entry:
+        return "missing axioms"
+    if not set(entry["axioms"]) <= ALLOWED_AXIOMS:
+        return f"axioms {sorted(set(entry['axioms']) - ALLOWED_AXIOMS)}"
+    return None
+
+
+@lru_cache(maxsize=1)
+def _bound() -> tuple:
+    """The parsed theorems Lean's manifest confirms (see ``disagreement``)."""
+    m = manifest()
+    return tuple(law for law in _all() if disagreement(law, m.get(law.theorem)) is None)
 
 
 def _build(kind: str) -> Mapping:
     out: dict = {}
-    for law in _all():
+    for law in _bound():
         if law.kind == kind:
             a, b = serialize(law.lhs).hex(), serialize(law.rhs).hex()
             out.setdefault((a, b), law)
@@ -325,22 +429,51 @@ def lookup_lifted_hex(lhs_hex: str, rhs_hex: str) -> LeanLaw | None:
 SCRIPT = LEAN_PROJECT / "scripts" / "ListLaws.lean"
 
 
-def compiled_statements(timeout: int = 3600) -> dict:
-    """``theorem -> (kind, lhs, rhs, n_guards)`` for every theorem of the
-    compiled ``EML.Laws`` / ``EML.LawsI`` / ``EML.Laws7`` modules, read from
-    Lean's elaborated statements (``lean/scripts/ListLaws.lean``).  A side
-    Lean cannot read as a Tree term comes back as ``None``."""
-    res = subprocess.run(["lake", "env", "lean", str(SCRIPT.relative_to(LEAN_PROJECT))],
+def _module_file(mod: str) -> str:
+    """``EML.LawsI.Part03`` -> ``lean/EML/LawsI/Part03.lean``."""
+    return "lean/" + mod.replace(".", "/") + ".lean"
+
+
+def compiled_manifest(timeout: int = 7200) -> list:
+    """Lean's own listing of every compiled law theorem (``ListLaws.lean``),
+    as manifest entries sorted by name.  A side Lean cannot read as a Tree
+    term has hex ``None``."""
+    res = subprocess.run(["lake", "env", "lean", "--run", str(SCRIPT.relative_to(LEAN_PROJECT))],
                          cwd=LEAN_PROJECT, capture_output=True, text=True, timeout=timeout)
     if res.returncode != 0:
         raise RuntimeError(res.stdout[-2000:] + res.stderr[-2000:])
-    out = {}
+    out = []
     for line in res.stdout.splitlines():
         if not line.startswith("LAW\t"):
             continue
-        _, name, kind, lhs, rhs, ng, defs = line.split("\t")
-        out[name] = (kind, _from_sexp(lhs), _from_sexp(rhs), int(ng), defs == "ok")
-    return out
+        _, name, mod, kind, lhs, rhs, ok, guards, axioms = line.split("\t")
+        lt, rt = _from_sexp(lhs), _from_sexp(rhs)
+        out.append({"theorem": name, "file": _module_file(mod), "kind": kind,
+                    "lhs_hex": None if lt is None else serialize(lt).hex(),
+                    "rhs_hex": None if rt is None else serialize(rt).hex(),
+                    "defined": ok == "ok",
+                    "guards": [g for g in guards.split(";") if g],
+                    "axioms": sorted(a for a in axioms.split(",") if a)})
+    if not out or len({e["theorem"] for e in out}) != len(out):
+        raise RuntimeError("Lean returned an empty or duplicate law listing")
+    return sorted(out, key=lambda e: e["theorem"])
+
+
+def write_manifest(path: Path = MANIFEST) -> dict:
+    entries = compiled_manifest()
+    Path(path).write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
+    if Path(path).resolve() == MANIFEST.resolve():
+        for cached in (manifest, _all, _bound, index, lifted_index):
+            cached.cache_clear()
+    return summary(entries)
+
+
+def summary(entries: list) -> dict:
+    from collections import Counter
+    return {"theorems": len(entries), "kinds": dict(Counter(e["kind"] for e in entries)),
+            "axioms": dict(Counter(",".join(e["axioms"]) or "(none)" for e in entries)),
+            "not_allowed": sorted(e["theorem"] for e in entries
+                                  if not set(e["axioms"]) <= ALLOWED_AXIOMS)}
 
 
 def _from_sexp(s: str):
@@ -349,38 +482,47 @@ def _from_sexp(s: str):
     def go(k):
         t = tok[k]
         if t == "(":
-            assert tok[k + 1] == "E"
+            if tok[k + 1] != "E":
+                raise ValueError(tok[k + 1])
             a, k = go(k + 2)
             b, k = go(k)
-            assert tok[k] == ")"
+            if tok[k] != ")":
+                raise ValueError(tok[k])
             return EML(a, b), k + 1
         if t == "1":
             return one(), k + 1
         if t == "I":
             return Leaf(8), k + 1
-        if t.startswith("v"):
+        if re.fullmatch(r"v[012]", t):
             return Leaf(int(t[1:]) + 1), k + 1
         raise ValueError(t)
     try:
         node, k = go(0)
         return node if k == len(tok) else None
-    except (ValueError, AssertionError, IndexError):
+    except (ValueError, IndexError):
         return None
 
 
-def cross_check(timeout: int = 3600) -> dict:
-    """Every parsed theorem (both kinds) against Lean's own statement: the
-    name must exist, and kind, both trees, the guard count and the
-    ``hl``/``hr`` binders (the sides' ``Defined``) must agree."""
-    lean = compiled_statements(timeout)
-    laws = {law.theorem: law for law in _all()}
-    missing = sorted(n for n in laws if n not in lean)
-    bad = []
-    for n, law in laws.items():
-        if n not in lean:
-            continue
-        kind, lhs, rhs, ng, defs = lean[n]
-        if (kind, lhs, rhs, ng, defs) != (law.kind, law.lhs, law.rhs, len(law.hyps), True):
-            bad.append(n)
-    return {"checked": len(laws), "lifted": sum(law.kind == "exp" for law in laws.values()),
-            "missing": missing, "mismatched": sorted(bad), "compiled": len(lean)}
+def cross_check(timeout: int = 7200) -> dict:
+    """Regenerate Lean's listing and compare: every parsed theorem against
+    its fresh entry (``disagreement``), and the fresh listing against the
+    committed manifest (a stale manifest is a failure)."""
+    fresh = compiled_manifest(timeout)
+    by_name = {e["theorem"]: dict(e, guards=tuple(e["guards"])) for e in fresh}
+    parsed = {law.theorem: law for law in _all()}
+    bad = sorted((n, why) for n, law in parsed.items()
+                 if (why := disagreement(law, by_name.get(n))) is not None)
+    committed = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else None
+    return {"checked": len(parsed), "compiled": len(fresh),
+            "lifted": sum(law.kind == "exp" for law in parsed.values()),
+            "unparsed": sorted(set(by_name) - set(parsed)),
+            "mismatched": bad, "manifest_current": committed == fresh,
+            "summary": summary(fresh)}
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--manifest"]:
+        print(json.dumps(write_manifest(), indent=1))
+    else:
+        print("usage: python -m eml.lean_laws --manifest", file=sys.stderr)
+        sys.exit(2)

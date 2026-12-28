@@ -4,6 +4,8 @@ Thirteen depth-one bilinear kernels for Python, C99, Verilog-2001, Circom, and A
 
 ## Kernel catalog
 
+[BilinearKernels.lean](../../lean/EML/BilinearKernels.lean) proves all 13 identities (`PROVED_LEAN4`) over arbitrary commutative rings. Each theorem equates the reconstructed numerator to the divisor times the reference output. Cancelling the divisor requires additional assumptions. The proofs cover the algebraic formulas. Machine arithmetic is tested separately.
+
 The exact integer coefficient check covers every input basis pair. The `CERTIFIED_ARB_256B` check also encloses the residual at a deterministic 256-bit Arb probe for each kernel. The largest residual upper bound across the 13 probes was below `1.628e-76`.
 
 | Kernel | Operation | Divisor | Reference → fast R1CS products | Reduction |
@@ -39,16 +41,23 @@ The Python verifier builds sparse matrices for `(A·w) ∘ (B·w) = C·w`. The o
 
 `rtl_area_report.json` counts operations in all 13 Verilog sources under `AST_ESTIMATE_ONLY`. `yosys_synthesis_report.json` records mapped cells under `YOSYS_XILINX_SYNTHESIS`. The Xilinx 7-series comparison uses signed 32-bit inputs and registered 64-bit outputs on both implementations.
 
-The recorded synthesis numbers describe the pre-fix v1.1.0 RTL. Re-synthesis is pending for the six width-corrected kernels: `cl30_21mult`, `cl20_7mult`, `dual_quat_24mult`, `sym2_matmul_6mult`, `winograd_f23_4mult`, and `winograd_f33_5mult`. Only the Cl(3,0) row below corresponds to a changed kernel.
+On 21 December 2026, we mapped the six corrected kernels, their pre-fix sources
+(`c41bd01`) and generated references on mid-dev-singh with Yosys 0.71+post
+(`5628c13`, `synth_xilinx -family xc7`). Each entry shows **reference / old fast → corrected fast (change from old fast)**.
+LUTs sum LUT1 through LUT6. Total cells include I/O and clock cells.
 
-| Kernel | DSP48E1, reference → fast | LUTs, reference → fast | Total cells, reference → fast |
-| :--- | ---: | ---: | ---: |
-| `cl30_21mult` | 256 → 96 | 8,032 → 11,969 | 10,722 → 14,572 |
-| `sym3_matmul_18mult` | 96 → 108 | 2,271 → 10,228 | 4,337 → 13,111 |
-| `sym4_matmul_44mult` | 232 → 184 | 6,486 → 18,903 | 10,360 → 23,821 |
-| `mat333_23mult` | 108 → 94 | 2,412 → 6,084 | 4,718 → 8,801 |
+| Kernel | DSP48E1 | LUTs | Total cells |
+| --- | ---: | ---: | ---: |
+| `cl20_7mult` | 64 / 30 → 30 (+0) | 1,856 / 2,055 → 2,043 (-12) | 2,946 / 3,142 → 3,139 (-3) |
+| `cl30_21mult` | 256 / 96 → 96 (+0) | 8,033 / 11,890 → 12,021 (+131) | 10,723 / 14,497 → 14,646 (+149) |
+| `dual_quat_24mult` | 192 / 102 → 102 (+0) | 5,529 / 14,246 → 14,452 (+206) | 7,964 / 16,951 → 17,179 (+228) |
+| `sym2_matmul_6mult` | 28 / 26 → 26 (+0) | 585 / 1,222 → 1,241 (+19) | 1,467 / 2,226 → 2,253 (+27) |
+| `winograd_f23_4mult` | 24 / 18 → 18 (+0) | 536 / 744 → 753 (+9) | 1,146 / 1,458 → 1,471 (+13) |
+| `winograd_f33_5mult` | 36 / 40 → 42 (+2) | 804 / 2,563 → 2,707 (+144) | 1,638 / 5,375 → 5,750 (+375) |
 
-LUT use rose on all four mappings. The symmetric 3×3 kernel also used more DSP48E1 cells. Counts include mapped I/O and clock cells. Results use Yosys 0.69 with `synth_xilinx -family xc7`.
+The [original four mappings](yosys_synthesis_report_v1.1.0.json) used Yosys 0.69.
+Keep those historical results separate from this matched comparison. These are
+synthesis counts only. Placement, timing and board performance remain unmeasured.
 
 ### Signed RTL arithmetic
 
@@ -69,11 +78,15 @@ The table counts input-vector pairs for which at least one exact component fell 
 | `winograd_f23_4mult` | 224 | 0.112% |
 | `sym2_matmul_6mult` | 0 | 0% observed |
 
-Icarus Verilog 13.0 ran the testbench in Verilog-2001 mode, including one vector per kernel with every input set to `-2^31`. The two parameterized modules used `W=32` for this vector and the testbench checked all 69 output bits per component.
+On 21 December 2026, mid-dev-singh passed all 19 Python width tests separately. Icarus Verilog 13.0 ran the testbench in Verilog-2001 mode, including one vector per kernel with every input set to `-2^31`. The two parameterized modules used `W=32` for this vector and the testbench checked all 69 output bits per component.
 
 ```text
 RTL_VERIFY_OK modules=13 total_scalar_checks=1751
 ```
+
+### Signed C99 arithmetic
+
+The C functions retain their `int64_t` array signatures. Each input must be in the signed 32-bit range. Both fast and reference functions use the GCC/Clang `__int128` extension and return the low 64 bits of each exact result as a signed integer, including for the two parameterized RTL counterparts. Division precedes narrowing. The full-range pytest compiles with UBSan and checks both implementations against Python integers at the endpoints and on seeded random inputs.
 
 The C99 harness reported `C99_VERIFY_OK total_scalar_checks=164000` after compilation with `-Wall -Wextra -Werror`.
 
@@ -85,7 +98,7 @@ pytest -q test_eml_fast_bilinear.py test_rtl_widths.py
 python benchmark_fhe_and_block.py
 python rtl_area_report.py
 python zk_gadgets.py
-python yosys_synth_report.py
+python yosys_synth_report.py --paired
 ```
 
-The synthesis script tries Nix first and then Yosys on `PATH`. Its fallback report contains source operation estimates. Install Icarus Verilog to enable live simulation in pytest.
+Paired synthesis needs Git history and Yosys on `PATH`. It fails closed. Without `--paired`, the original four-kernel selection tries Nix then PATH and writes `yosys_representative.json`, falling back to source estimates. Install Icarus Verilog to enable live simulation in pytest.

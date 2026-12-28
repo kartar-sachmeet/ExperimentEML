@@ -65,6 +65,45 @@ def test_c99_all_kernels(tmp_path):
     assert output.strip() == "C99_VERIFY_OK total_scalar_checks=164000"
 
 
+def test_c99_full_int32(tmp_path):
+    """Check both C implementations against unbounded Python under UBSan."""
+    source = ['#include "fast_bilinear_kernels.h"', '#include <stdio.h>', 'int main(void) {']
+    inputs, expected = [], []
+    rng = np.random.default_rng(20261221)
+    lo, hi = -(1 << 31), (1 << 31) - 1
+    for name, (_, ref, na, nb, no, _) in EFB.KERNELS.items():
+        pairs = [([x] * na, [y] * nb) for x in (lo, hi) for y in (lo, hi)]
+        pairs.append(([lo] + [0] * (na - 1), [lo] + [0] * (nb - 1)))
+        for row in rng.integers(lo, hi + 1, size=(1024, na + nb)).tolist():
+            pairs.append((row[:na], row[na:]))
+        for a, b in pairs:
+            inputs.extend(a + b)
+            expected.extend(((x + 2**63) % 2**64) - 2**63 for x in ref(a, b))
+        source.append(f"""
+    for (int trial = 0; trial < {len(pairs)}; ++trial) {{
+        int64_t a[{na}], b[{nb}], fast[{no}], naive[{no}];
+        if (fread(a, sizeof a, 1, stdin) != 1 || fread(b, sizeof b, 1, stdin) != 1) return 1;
+        {name}(a, b, fast);
+        {name}_ref(a, b, naive);
+        for (int i = 0; i < {no}; ++i) {{
+            if (fast[i] != naive[i]) {{
+                fprintf(stderr, "{name} trial %d component %d mismatch\\n", trial, i);
+                return 2;
+            }}
+        }}
+        fwrite(fast, sizeof fast, 1, stdout);
+    }}""")
+    source.append("}")
+    exe = tmp_path / "full_range"
+    subprocess.run(
+        ["gcc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", "-fsanitize=undefined",
+         "-fno-sanitize-recover=undefined", "-I", str(HERE / "c99"), "-x", "c", "-", "-o", str(exe)],
+        input="\n".join(source), text=True, check=True,
+    )
+    output = subprocess.check_output([str(exe)], input=np.asarray(inputs, dtype=np.int64).tobytes())
+    np.testing.assert_array_equal(np.frombuffer(output, dtype=np.int64), expected)
+
+
 def test_rtl_all_modules():
     modules = {p.stem: p for p in RAR.RTL_DIR.glob("*.v") if p.stem != "tb_all_kernels"}
     assert len(modules) == 13 and modules.keys() == EFB.KERNELS.keys() == RAR.NAIVE_MULTS.keys()
@@ -180,3 +219,24 @@ def test_arkworks_export_syntax():
     if rustfmt := shutil.which("rustfmt"):
         subprocess.run([rustfmt, "--edition", "2021", "--emit", "stdout", str(source)],
                        check=True, capture_output=True, text=True)
+
+
+def test_paired_xc7_report():
+    import hashlib
+    import json
+    import yosys_synth_report as synthesis
+
+    report = json.loads((HERE / "yosys_synthesis_report.json").read_text())
+    assert report["epistemic_grade"] == "YOSYS_XILINX_SYNTHESIS"
+    assert report["family"] == "xc7" and report["pre_fix_revision"] == synthesis.PRE_FIX
+    assert tuple(row["kernel"] for row in report["kernels"]) == synthesis.CORRECTED
+    for row in report["kernels"]:
+        source = (RAR.RTL_DIR / (row["kernel"] + ".v")).read_bytes()
+        assert row["fast"]["rtl_sha256"] == hashlib.sha256(source).hexdigest()
+        assert row["pre_fix_fast"]["rtl_sha256"] != row["fast"]["rtl_sha256"]
+        for key in ("reference", "fast", "pre_fix_fast"):
+            counts = row[key]
+            cells = counts["cell_types"]
+            assert counts["total_cells"] == sum(cells.values())
+            assert counts["DSP48E1"] == cells["DSP48E1"]
+            assert counts["LUTs"] == sum(cells.get(f"LUT{i}", 0) for i in range(1, 7))

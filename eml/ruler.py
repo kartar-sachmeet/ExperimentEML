@@ -97,8 +97,20 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from eml.covering import (
+    SEMANTICS_FLAT,
+    SEMANTICS_STAIRCASE,
+    VALID_SEMANTICS,
+    Lifted,
+    classify_law_covering,
+    covering_counterexample,
+    summarize_law_log_sites,
+    wide_probes,
+)
 from eml.lawlib import STRATA, VAR_SYMS, Points, leaf_values, step
-from eml.tree import EML, Leaf, Node, internal_count, is_var
+from eml.tree import EML, LEAF_IDS, LEAF_SYMBOLS, Leaf, Node, internal_count, is_var
+
+STAIRCASE_STRATA = ("staircase_sheet", "staircase_flat")
 
 REL = 1e-8
 
@@ -178,35 +190,61 @@ class Rule:
     unchecked: tuple | None = None  # strata the verifier left unchecked (None: unknown)
     lean: object = None       # the index's LeanLaw stating exactly lhs = rhs (or None)
     tier: str = "empirical"   # "sound": fires only as a Lean rule inside its Lean region
+    semantics: str = SEMANTICS_FLAT  # "flat" (Tree.eval) or "staircase" (Tree.evalR); kept separate
 
     def __post_init__(self):
         put = lambda k, v: object.__setattr__(self, k, v)   # noqa: E731
+        if self.semantics not in VALID_SEMANTICS:
+            raise ValueError(f"unknown rule semantics {self.semantics!r}; expected one of {sorted(VALID_SEMANTICS)}")
+        site_summary = summarize_law_log_sites(self.lhs, self.rhs)
+        put("log_site_summary", site_summary)
+        put("sheet_log_sites", int(site_summary["sheet_log_sites"]))
+        put("flat_log_sites", int(site_summary["flat_log_sites"]))
+        put("unmatched_flat_log_sites", site_summary["unmatched_flat_additive_sites"])
+        put("guards_needed_at_flat_sites", bool(site_summary["guards_needed_at_flat_sites"]))
         law = None
         if self.lean is not None:
-            from eml import lean_laws
-            law = lean_laws.lookup(self.lhs, self.rhs)
-            if law is None or law is not self.lean or law.kind != "eq" \
-                    or not law.states(self.lhs, self.rhs):
-                raise ValueError(f"{getattr(self.lean, 'theorem', self.lean)!s} is not the "
-                                 f"indexed theorem stating this rule's trees")
+            if self.semantics == SEMANTICS_STAIRCASE:
+                # A flat Tree.eval theorem never binds a staircase Tree.evalR rule.
+                if getattr(self.lean, "kind", None) != "evalR" or not self.lean.states(self.lhs, self.rhs):
+                    raise ValueError(f"{getattr(self.lean, 'theorem', self.lean)!s} is not a "
+                                     f"staircase (Tree.evalR) theorem stating this rule's trees")
+                law = self.lean
+            else:
+                from eml import lean_laws
+                law = lean_laws.lookup(self.lhs, self.rhs)
+                if law is None or law is not self.lean or law.kind != "eq" \
+                        or not law.states(self.lhs, self.rhs):
+                    raise ValueError(f"{getattr(self.lean, 'theorem', self.lean)!s} is not the "
+                                     f"indexed theorem stating this rule's trees")
         put("lean", law)
         put("lean_regions", None if law is None else law.regions)
         put("lean_joint", () if law is None else law.joint)
         put("profile", tuple(self.profile))
-        put("global_", set(self.profile) == set(STRATA))
-        if self.global_:
-            scope = tuple(STRATA)
-        elif not self.profile:              # holds nowhere: no scope at all
-            scope = ()
-        elif self.free and self.unchecked is not None:
-            scope = tuple(s for s in STRATA if s not in self.unchecked)
+        if self.semantics == SEMANTICS_STAIRCASE:
+            valid_strata = STAIRCASE_STRATA
+            put("global_", set(self.profile) == set(valid_strata))
+            scope = tuple(s for s in valid_strata if s in self.profile)
+            put("scope", scope)
+            put("unwinding", False)
+            # On the staircase, Sheet Log sites need no branch guard; guards are
+            # needed only when unmatched Flat additive Log sites remain.
+            put("free", self.global_ and not self.guards_needed_at_flat_sites)
         else:
-            scope = tuple(self.profile)
-        put("scope", tuple(s for s in STRATA if s in scope))
-        # Opt-in unwinding: the scope reaches beyond the held strata (unsound).
-        put("unwinding", bool(set(self.scope) - set(self.profile)))
-        # Free of the stratum guard only if its scope is every stratum.
-        put("free", set(self.scope) == set(STRATA))
+            put("global_", set(self.profile) == set(STRATA))
+            if self.global_:
+                scope = tuple(STRATA)
+            elif not self.profile:              # holds nowhere: no scope at all
+                scope = ()
+            elif self.free and self.unchecked is not None:
+                scope = tuple(s for s in STRATA if s not in self.unchecked)
+            else:
+                scope = tuple(self.profile)
+            put("scope", tuple(s for s in STRATA if s in scope))
+            # Opt-in unwinding: the scope reaches beyond the held strata (unsound).
+            put("unwinding", bool(set(self.scope) - set(self.profile)))
+            # Free of the stratum guard only if its scope is every stratum.
+            put("free", set(self.scope) == set(STRATA))
         dirs = []
         if not (self.tier == "sound" and law is None):   # no Lean theorem: never fires soundly
             for a, b in ((self.lhs, self.rhs), (self.rhs, self.lhs)):
@@ -438,7 +476,10 @@ ABS_DEPTH = 6
 
 class EGraph:
     def __init__(self, x: np.ndarray, y: np.ndarray, z: np.ndarray | None = None,
-                 context=()):
+                 context=(), semantics: str = SEMANTICS_FLAT):
+        if semantics not in VALID_SEMANTICS:
+            raise ValueError(f"unknown e-graph semantics {semantics!r}")
+        self.semantics = semantics
         self.x, self.y, self.z = x, y, z
         self.context = tuple(context)          # strata of the inputs (abstract guard)
         self._abs: dict = {}
@@ -471,9 +512,37 @@ class EGraph:
         return node if isinstance(node, str) else (self.find(node[0]), self.find(node[1]))
 
     def _value(self, node):
+        if self.semantics == SEMANTICS_STAIRCASE:
+            return self._value_staircase(node)
         if isinstance(node, str):
             return leaf_values(node, self.x, self.y, self.z)
         return step(*self.val[self.find(node[0])], *self.val[self.find(node[1])])
+
+    def _value_staircase(self, node):
+        """Two-sorted covering evaluation (``Tree.evalR``) returning
+        ``(proj_val, is_sheet, bad, raw_val)`` where ``bad`` flags overflow/log(0)."""
+        if isinstance(node, str):
+            x_v, x_sh = self.x
+            shape = x_v.shape
+            if node == "1":
+                raw = np.zeros(shape, dtype=np.complex128)
+                sh = np.ones(shape, dtype=bool)
+                return np.ones(shape, dtype=np.complex128), sh, np.zeros(shape, dtype=bool), raw
+            if node == "i":
+                raw = np.full(shape, 1j * (np.pi / 2.0), dtype=np.complex128)
+                sh = np.ones(shape, dtype=bool)
+                return np.full(shape, 1j, dtype=np.complex128), sh, np.zeros(shape, dtype=bool), raw
+            pair = {"x": self.x, "y": self.y, "z": self.z}[node]
+            if pair is None:
+                raise KeyError(f"missing staircase variable {node!r}")
+            raw, sh = pair
+            with np.errstate(all="ignore"):
+                proj = np.where(sh, np.exp(raw), raw)
+            bad = ~(np.isfinite(proj.real) & np.isfinite(proj.imag)) | (np.abs(proj) > 1e10)
+            return proj, sh, bad, raw
+        la = self.val[self.find(node[0])]
+        lb = self.val[self.find(node[1])]
+        return _staircase_step(la, lb)
 
     def add_node(self, node) -> int:
         node = self._canon(node)
@@ -502,12 +571,12 @@ class EGraph:
             return False
         if b < a:
             a, b = b, a
-        if not _close(self.val[a], self.val[b]):
+        if not _close(self.val[a], self.val[b], semantics=self.semantics):
             self.unsound_merges += 1
         self.parent[b] = a
         self.nodes[a].extend(self.nodes.pop(b))
         va, vb = self.val[a], self.val.pop(b)
-        fill = ~_good(va) & _good(vb)          # keep every evaluable probe
+        fill = ~_good(va, semantics=self.semantics) & _good(vb, semantics=self.semantics)
         if fill.any():
             self.val[a] = tuple(np.where(fill, p, q) for q, p in zip(va, vb))
         self.cost[a] = min(self.cost[a], self.cost.pop(b))
@@ -687,6 +756,11 @@ class EGraph:
         c = self.lookup(p, subst)
         if c is not None:
             return self.val[c]
+        if self.semantics == SEMANTICS_STAIRCASE:
+            if isinstance(p, Leaf):
+                return self._value_staircase(VAR_SYMS[p.id])
+            return _staircase_step(self.pattern_value(p.left, subst),
+                                   self.pattern_value(p.right, subst))
         if isinstance(p, Leaf):
             return leaf_values(VAR_SYMS[p.id], self.x, self.y, self.z)
         return step(*self.pattern_value(p.left, subst), *self.pattern_value(p.right, subst))
@@ -728,6 +802,9 @@ class EGraph:
         and does every ``joint`` group of variables share one real sign?"""
         if not self.context:
             return False
+        if any(v + 1 not in subst for v in regions) or \
+                any(v + 1 not in subst for g in joint for v in g):
+            return False                # a guard with no binding to check it against
         for s in self.context:
             for v, c in subst.items():
                 conds = regions.get(v - 1)
@@ -738,6 +815,41 @@ class EGraph:
                 if len(abss) != len(g) or not (all(a.positive for a in abss)
                                                or all(a.negative for a in abss)):
                     return False
+        return True
+
+    def proves_staircase_flat_sites(self, rule: Rule, subst: dict) -> bool:
+        """Staircase guard check: Sheet Log sites need no guard; only unmatched
+        Flat additive Log sites require verification.
+
+        If ``rule.unmatched_flat_log_sites`` is empty, no Flat-site guard is
+        needed (returns True on any non-empty staircase context inside
+        ``rule.scope``).  Otherwise, each unmatched Flat site must avoid both
+        ``log(0)`` and accidental ``Sheet(0)`` promotion (or carry a matching
+        Lean ``evalR`` guard satisfied on the context).
+        """
+        if self.semantics != SEMANTICS_STAIRCASE or not self.context:
+            return False
+        if not set(self.context) <= set(rule.scope):
+            return False
+        if not rule.guards_needed_at_flat_sites:
+            return True
+        # Unmatched Flat additive sites remain: only allow if every unmatched
+        # Flat site is provably non-zero and non-accidental-sheet-zero (never
+        # passes for E-007 additive-cut rules whose scope is empty).
+        for site in rule.unmatched_flat_log_sites:
+            # If the site is not an accidental-zero site (e.g., genuine additive
+            # cut), no probe-free staircase guard can discharge it.
+            if not site.may_hit_sheet_zero:
+                return False
+            # Evaluate the inner sheet-argument subtree v of E(u, E(v, 1)):
+            br = site.node.right
+            if isinstance(br, EML) and isinstance(br.right, Leaf) and br.right.id == 0:
+                v_proj, _, v_bad, _ = self.pattern_value(br.left, subst)
+                ev = ~v_bad
+                if not ev.any() or bool(np.any(np.abs(v_proj[ev]) <= 1e-12)):
+                    return False
+            else:
+                return False
         return True
 
     def proves(self, cs, scope) -> bool:
@@ -751,17 +863,43 @@ class EGraph:
 MIN_EVAL = 3
 
 
-def _good(u) -> np.ndarray:
+def _staircase_step(la, lb):
+    """Vectorized two-sorted ``emlR`` step matching ``eml.covering.eval_covering_vec``."""
+    lp, _lsh, lbad, _lraw = la
+    rp, rsh, rbad, rraw = lb
+    with np.errstate(all="ignore"):
+        is_one = rsh & (rraw == 0)
+        flat_zero = (~rsh) & (np.abs(rp) <= 1e-12)
+        r_log = np.where(rsh, rraw, np.where(flat_zero, np.nan, np.log(rp)))
+        out_sh = is_one
+        out_raw = np.where(is_one, lp, np.exp(lp) - r_log)
+        out_proj = np.where(out_sh, np.exp(out_raw), out_raw)
+    bad = (
+        lbad | rbad | flat_zero
+        | ~(np.isfinite(out_proj.real) & np.isfinite(out_proj.imag))
+        | (np.abs(out_proj) > 1e10)
+    )
+    return out_proj, out_sh, bad, out_raw
+
+
+def _good(u, semantics: str = SEMANTICS_FLAT) -> np.ndarray:
+    if semantics == SEMANTICS_STAIRCASE:
+        return ~u[2]
     return ~(u[2] | u[3])
 
 
-def _close(u, w) -> bool:
+def _close(u, w, semantics: str = SEMANTICS_FLAT) -> bool:
     """Agreement at every probe where both are evaluable, with at least
     ``MIN_EVAL`` and half of the probes evaluable (the identity filters
     also judge a stratum on its evaluable probes; deep exp towers overflow
     at some)."""
-    (a, _, ba, aa), (b, _, bb, ab) = u, w
-    ev = ~(ba | aa | bb | ab)
+    if semantics == SEMANTICS_STAIRCASE:
+        a, _, ba, _ = u
+        b, _, bb, _ = w
+        ev = ~(ba | bb)
+    else:
+        (a, _, ba, aa), (b, _, bb, ab) = u, w
+        ev = ~(ba | aa | bb | ab)
     if ev.sum() < max(MIN_EVAL, (len(ev) + 1) // 2):
         return False
     return bool(np.all(np.abs(a[ev] - b[ev]) <= REL * (1 + np.abs(b[ev]))))
@@ -779,6 +917,9 @@ class SatStats:
     work: int = 0
     derivability: str = "sound"      # the e-graph's mode: sound / empirical / unsound: unwinding
     applied_lean: int = 0            # instances applied as Lean rules in their Lean region
+    semantics: str = SEMANTICS_FLAT  # "flat" (Tree.eval) or "staircase" (Tree.evalR)
+    sheet_sites_unguarded: int = 0   # Sheet Log sites discharged without branch guards
+    flat_sites_guarded: int = 0      # Flat Log sites checked by guards
 
 
 def _depth(pid: int) -> int:
@@ -803,7 +944,13 @@ def _saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
     previous pass.  Instances blocked by the term-size cap are kept and
     re-checked every pass (they may since have appeared and can be merged).
     """
-    st = SatStats()
+    st = SatStats(semantics=eg.semantics)
+    for r in rules:
+        if r.semantics != eg.semantics:
+            raise ValueError(
+                f"cannot apply {r.semantics!r} rule {r.name!r} in a {eg.semantics!r} e-graph "
+                f"(flat Tree.eval and staircase Tree.evalR rules must stay separate)"
+            )
     if any(r.unwinding for r in rules) or any(m[0].unwinding for m in eg.retry.values()):
         eg.unsound = True
     t0 = time.monotonic()
@@ -865,15 +1012,35 @@ def _saturate(eg: EGraph, rules: list[Rule], budget: Budget) -> SatStats:
                 st.blocked_size += 1
                 eg.retry[key] = (r, b, c, bind, rd)
                 continue
-            lean_ok = r.lean_regions is not None and eg.proves_lean(s, r.lean_regions,
-                                                                    r.lean_joint)
-            if not lean_ok and (r.tier == "sound" or (
-                    not r.free and not eg.proves(list(s.values()), r.scope))):
-                st.blocked_guard += 1
-                continue
-            if not _close(eg.val[target], eg.pattern_value(b, s)):
-                st.blocked_numeric += 1
-                continue
+            if eg.semantics == SEMANTICS_STAIRCASE:
+                lean_ok = (
+                    r.lean is not None
+                    and getattr(r.lean, "kind", None) == "evalR"
+                    and (not r.guards_needed_at_flat_sites or eg.proves_staircase_flat_sites(r, s))
+                )
+                if not lean_ok:
+                    if r.tier == "sound":
+                        st.blocked_guard += 1
+                        continue
+                    if not r.free and not eg.proves_staircase_flat_sites(r, s):
+                        st.blocked_guard += 1
+                        continue
+                if not _close(eg.val[target], eg.pattern_value(b, s), semantics=eg.semantics):
+                    st.blocked_numeric += 1
+                    continue
+                st.sheet_sites_unguarded += r.sheet_log_sites
+                if r.guards_needed_at_flat_sites:
+                    st.flat_sites_guarded += len(r.unmatched_flat_log_sites)
+            else:
+                lean_ok = r.lean_regions is not None and eg.proves_lean(s, r.lean_regions,
+                                                                        r.lean_joint)
+                if not lean_ok and (r.tier == "sound" or (
+                        not r.free and not eg.proves(list(s.values()), r.scope))):
+                    st.blocked_guard += 1
+                    continue
+                if not _close(eg.val[target], eg.pattern_value(b, s), semantics=eg.semantics):
+                    st.blocked_numeric += 1
+                    continue
             d = eg.add_tree(b, s)
             if eg.union(target, d):
                 changed = True
@@ -915,6 +1082,106 @@ def derivable(lhs: Node, rhs: Node, profile, rules: list[Rule], budget: Budget,
     a, b = eg.add_tree(lhs), eg.add_tree(rhs)
     st = saturate(eg, rules, budget)
     return eg.equiv(a, b), st
+
+
+def staircase_probe_arrays(
+    profile: tuple[str, ...] = STAIRCASE_STRATA,
+    n_wide: int = 24,
+    seed: int = 20261224,
+) -> tuple[tuple[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]]:
+    """Vectorized covering probe arrays for a staircase ``EGraph`` context."""
+    from eml.covering import _MULTI_SHEET_PROBES
+    pool = list(_MULTI_SHEET_PROBES) + wide_probes(n_wide, seed=seed)
+    want_sheet = "staircase_sheet" in profile
+    want_flat = "staircase_flat" in profile
+    selected = [
+        env for env in pool
+        if (want_sheet and all(v.is_sheet for v in env.values()))
+        or (want_flat and not all(v.is_sheet for v in env.values()))
+    ]
+    if not selected:
+        selected = pool[:10]
+
+    def pack(sym: str) -> tuple[np.ndarray, np.ndarray]:
+        vals = np.array([env[sym].val for env in selected], dtype=np.complex128)
+        sh = np.array([env[sym].is_sheet for env in selected], dtype=bool)
+        return vals, sh
+
+    return pack("x"), pack("y"), pack("z")
+
+
+def derivable_staircase(
+    lhs: Node,
+    rhs: Node,
+    rules: list[Rule],
+    budget: Budget,
+    profile: tuple[str, ...] = STAIRCASE_STRATA,
+    n_wide: int = 24,
+) -> tuple[bool, SatStats]:
+    """Can ``lhs = rhs`` be derived on the staircase (``Tree.evalR``) from
+    ``semantics="staircase"`` rules?  Kept strictly separate from flat ``derivable``."""
+    x_p, y_p, z_p = staircase_probe_arrays(profile, n_wide=n_wide)
+    eg = EGraph(x_p, y_p, z_p, context=profile, semantics=SEMANTICS_STAIRCASE)
+    eg.cap = max(internal_count(lhs), internal_count(rhs)) + budget.slack
+    a, b = eg.add_tree(lhs), eg.add_tree(rhs)
+    st = saturate(eg, rules, budget)
+    return eg.equiv(a, b), st
+
+
+def staircase_rule_from_trees(
+    lhs: Node,
+    rhs: Node,
+    *,
+    name: str = "",
+    flat_label: str | None = None,
+    wide: int = 600,
+    lean: object = None,
+    tier: str = "empirical",
+) -> tuple[Rule, dict[str, object]]:
+    """Build a ``semantics="staircase"`` ``Rule`` via ``eml.covering``.
+
+    Keeps the flat label (``flat_label``) strictly separate from the staircase
+    label (``info["staircase_label"]``).  Any law with a confirmed covering
+    counterexample (including the 7 E-007 laws) receives ``profile=()`` so it
+    stays rejected and never fires.
+    """
+    info = classify_law_covering(lhs, rhs, flat_label=flat_label)
+    cls = str(info["covering_class"])
+    cx = None
+    if cls in ("flat_global", "staircase_lifted_global", "staircase_sheet_global"):
+        extra = wide_probes(wide)
+        tests = [e for e in extra if e["x"].is_sheet] if cls == "staircase_sheet_global" else extra
+        cx = covering_counterexample(lhs, rhs, tests)
+        if cx is not None:
+            cls = "wide_probe_counterexample"
+    if cls in ("flat_global", "staircase_lifted_global"):
+        profile: tuple[str, ...] = STAIRCASE_STRATA
+        staircase_label = "staircase_lifted_global" if cls == "staircase_lifted_global" else "staircase_from_flat_global"
+    elif cls == "staircase_sheet_global":
+        profile = ("staircase_sheet",)
+        staircase_label = "staircase_sheet_global"
+    else:
+        profile = ()
+        staircase_label = f"staircase_rejected:{cls}"
+    rule = Rule(
+        lhs,
+        rhs,
+        profile,
+        name=name,
+        lean=lean,
+        tier=tier,
+        semantics=SEMANTICS_STAIRCASE,
+    )
+    meta = {
+        "flat_label": flat_label,
+        "staircase_label": staircase_label,
+        "covering_class": cls,
+        "counterexample": cx,
+        "sheet_log_sites": rule.sheet_log_sites,
+        "flat_log_sites": rule.flat_log_sites,
+        "guards_needed_at_flat_sites": rule.guards_needed_at_flat_sites,
+    }
+    return rule, meta
 
 
 _JOB = None
