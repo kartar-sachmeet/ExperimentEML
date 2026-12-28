@@ -1,0 +1,144 @@
+{
+  "auditor": "Gemini (Round 2 Cross-Family Adversarial Auditor)",
+  "audited_report": "docs/research/EML_CERTIFY_LLAMACPP_AUDIT.md",
+  "audited_date": "2026-12-28",
+  "upstream": {
+    "repo": "ggml-org/llama.cpp",
+    "sha": "b95d4dc4cb72b8a12559b8a853e03345957bcd19",
+    "checkout_path": "/tmp/llamacpp_audit",
+    "clean_verified": true,
+    "harness_unmodified_ggml_verified": true
+  },
+  "verdict": "PASS_WITH_SURGICAL_CORRECTIONS",
+  "counts": {
+    "total_candidates": 6,
+    "confirmed_defects": 5,
+    "CONFIRMED_PR_WORTHY_UNREPORTED": 1,
+    "CONFIRMED_ALREADY_TRACKED": 3,
+    "CONFIRMED_REAL_LOW_SEVERITY": 1,
+    "DOWNGRADED_NOT_A_BUG": 1
+  },
+  "findings": {
+    "F1": {
+      "classification": "CONFIRMED_PR_WORTHY_UNREPORTED",
+      "upstream_lines_verified": [
+        "ggml/src/ggml-quants.c:1911-1914",
+        "ggml/src/ggml-quants.c:1904",
+        "ggml/src/ggml-quants.c:2018",
+        "ggml/src/ggml-quants.c:1513-1514",
+        "ggml/src/ggml-quants.c:1700-1701",
+        "ggml/src/ggml-quants.c:5603"
+      ],
+      "duplicate_check": "unreported (checked issues/prs: #34255 finiteness-only, #7313 closed NaN fix, #12557 unrelated)",
+      "root_cause": "Super-block fp16 scale d underflow caused by dividing sub-block scale unconditionally by 128 (Q6_K) or 63 (Q4_K/Q5_K). In Q4_K/Q5_K, d underflows before dmin, collapsing groups to -m1 (210% Q4_K, 252%-298% Q5_K rel RMS).",
+      "r2_additions": {
+        "q5_K_affected": true,
+        "q5_K_rel_rms": {
+          "2e-5_ref": 2.523,
+          "2e-5_imatrix": 2.523,
+          "1e-5_ref": 2.975,
+          "1e-5_imatrix": 2.975
+        },
+        "qwen3_5_9b_provenance": {
+          "file": "/home/sachmeet/Documents/Kartar/AgenticOS/models/qwen3.5-9b/model.safetensors-00001-of-00004.safetensors",
+          "tensor": "model.language_model.embed_tokens.weight",
+          "shape": [248320, 4096],
+          "dtype": "BF16",
+          "total_shard_superblocks": 10305536,
+          "tiny_superblocks_below_1.25e-4": 48,
+          "recoverable_superblocks": 32,
+          "recoverable_rows": {
+            "107517": {"max_abs": 1.389e-5, "q6_K": 1.0, "q6_K_hand": 0.0237, "q5_K": 1.5697, "q4_K": 1.2301, "q2_K": 0.1063},
+            "233708": {"max_abs": 5.674e-5, "q6_K": 1.0, "q6_K_hand": 0.0179, "q5_K": 0.0185, "q4_K": 0.0631, "q2_K": 0.0718}
+          },
+          "floor_limited_superblocks": 16,
+          "floor_limited_row": {
+            "178519": {"max_abs": 6.426e-8, "note": "near fp16 subnormal floor 2^-24 = 5.96e-8; all formats and encode_q6_K output zeros"}
+          }
+        }
+      }
+    },
+    "F2": {
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "upstream_tracking": ["PR #21652 (open)", "PR #22571 (open)"],
+      "upstream_lines_verified": [
+        "ggml/src/ggml-cpu/arch/x86/quants.c:452",
+        "ggml/src/ggml-cpu/arch/x86/quants.c:968",
+        "ggml/src/ggml-cpu/arch/x86/quants.c:1378",
+        "ggml/src/ggml-quants.c:330"
+      ],
+      "reproduced": true
+    },
+    "F3": {
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "upstream_tracking": ["PR #34819 (open)", "PR #23759 (closed)"],
+      "upstream_lines_verified": [
+        "ggml/src/ggml-cpu/unary-ops.cpp:76-78",
+        "ggml/src/ggml-cpu/unary-ops.cpp:23-25"
+      ],
+      "reproduced": true
+    },
+    "F4": {
+      "classification": "DOWNGRADED_NOT_A_BUG",
+      "upstream_lines_verified": [
+        "ggml/src/ggml-cpu/ops.cpp:4186-4188",
+        "ggml/src/ggml-cpu/ops.cpp:4198-4202",
+        "ggml/src/ggml-cpu/vec.h:1694-1700"
+      ],
+      "upstream_precedent": "Issue #30171 (CUDA all-NaN on constant rows) closed WONTFIX by JohannesGaessler for lack of concrete use case",
+      "falsification": {
+        "example_768x1000.1_ggml_eps_1e-5": 0.019297417253255844,
+        "example_768x1000.1_numpy_fp32_eps_1e-5": 0.019297417253255844,
+        "example_768x1000.1_ggml_eps_1e-12": 0.9998657703399658,
+        "example_768x1000.1_numpy_fp32_eps_1e-12": 0.9998657703399658,
+        "random_4000_n768_eps_1e-5_ggml_wrong": 208,
+        "random_4000_n768_eps_1e-5_numpy_fp32_wrong": 936,
+        "random_4000_n768_eps_1e-12_ggml_wrong": 478,
+        "random_4000_n768_eps_1e-12_numpy_fp32_wrong": 2186,
+        "reason": "Expected IEEE-754 fp32 sum/n rounding at the discontinuous var=0 LayerNorm singularity."
+      }
+    },
+    "F5": {
+      "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+      "upstream_lines_verified": [
+        "ggml/src/ggml-quants.c:675-677",
+        "ggml/src/ggml-quants.c:725-727",
+        "ggml/src/ggml-quants.c:1896-1905",
+        "ggml/src/ggml-quants.c:5603"
+      ],
+      "duplicate_check": "unreported",
+      "r2_addition": "Q3_K imatrix path (quantize_row_q3_K_impl, :1378-1398) also silently zeroes 1e20 weights and passes validation; Q6_K imatrix emits nonfinite and is rejected."
+    },
+    "F6": {
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "upstream_tracking": ["Issue #34497 (open)"],
+      "upstream_lines_verified": [
+        "ggml/src/ggml-cpu/ops.cpp:6398-6407",
+        "ggml/src/ggml-cpu/ops.cpp:6562",
+        "ggml/src/ggml-cuda/rope.cu:114"
+      ],
+      "reproduced": true
+    }
+  },
+  "baselines_and_arb": {
+    "random_20seed_verified": true,
+    "float64_catches_all_confirmed": true,
+    "arb_unique_findings": 0,
+    "arb_f64_unary_tie_breaks_verified": 590,
+    "arb_continuum_expf_poly_bound_sound": true,
+    "unary_luts": {
+      "fp16_bf16_conversions_errors": 0,
+      "gelu_fp32_lut_intentional_max_abs_err": 0.00097345,
+      "gelu_erf_fp32_cutoff_x_minus_5_5_rel_err": 0.5694,
+      "gelu_erf_fp32_cutoff_x_minus_5_5_abs_err": 5.947e-8,
+      "silu_gelu_quick_exp_tanh_sigmoid_elu_softplus_pass": true
+    }
+  },
+  "surgical_fixes_applied": [
+    "Downgraded F4 to DOWNGRADED_NOT_A_BUG in EML_CERTIFY_LLAMACPP_AUDIT.{md,json} and run_audit.py",
+    "Added q5_K to common.py and expanded F1 evidence and citations to include Q5_K",
+    "Refined Qwen3.5-9B witness provenance (32 recoverable superblocks vs 16 fp16-floor superblocks)",
+    "Added Q3_K imatrix detail to F5, corrected q8_0 delta to 4.1e-6, clarified closed PR #29817 scope, noted gelu_erf x=-5.5 cutoff",
+    "Added 4 R2 adversarial regression tests in tests/test_eml_certify_llamacpp.py"
+  ]
+}

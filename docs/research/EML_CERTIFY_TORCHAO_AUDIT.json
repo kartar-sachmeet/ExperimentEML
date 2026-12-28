@@ -1,0 +1,1178 @@
+{
+  "upstream": {
+    "repo": "https://github.com/pytorch/ao",
+    "sha": "3e2683f61744f8de603b58414ce5ef837eb593d9",
+    "path": "/tmp/torchao_audit",
+    "imported_from": "/tmp/torchao_audit/torchao/__init__.py"
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.16.0+cu132",
+    "python_flint": "0.9.0",
+    "arb_dps": 80,
+    "gpu": null,
+    "execution_mode": "CPU PyTorch (direct literal upstream torchao, zero shims)"
+  },
+  "limits": [
+    "CPU PyTorch only (no GPU): CUDA/Triton/MSLK kernels (mxfp8_quantize_cuda, triton_to_mxfp8_dim0/dim1, mslk_quantize_nvfp4, torch._scaled_mm) were not executed.",
+    "All audited primitives executed directly against literal upstream /tmp/torchao_audit Python/PyTorch code with zero shims.",
+    "At pinned SHA 3e2683f6, NF4Tensor lives at torchao/quantization/quantize_/workflows/nf4/nf4_tensor.py (exported as torchao.quantization.to_nf4); torchao/dtypes/ and choose_qparams_affine_floatx do not exist at this SHA.",
+    "Findings have not been filed as GitHub issues or confirmed by torchao maintainers."
+  ],
+  "totals": {
+    "findings": 11,
+    "reproduced": 11,
+    "random_20seed_caught": 2,
+    "float64_catches": 3,
+    "arb_catches": 3,
+    "arb_unique_findings": 0,
+    "oracle_evaluated_findings": 3,
+    "unreported": 6,
+    "partially_tracked": 1,
+    "tracked": 4,
+    "passed_checks": 16,
+    "total_checks": 16
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "family": "B",
+      "class": "B1/B5",
+      "severity": "medium-high",
+      "title": "_choose_scale_float8 / Float8Tensor.from_hp / Float8FakeQuantizer emit scale=0 and NaN on zero rows and small normal fp16/bf16 rows",
+      "where": [
+        "torchao/quantization/quant_primitives.py:2234-2249",
+        "torchao/quantization/quant_primitives.py:2321",
+        "torchao/quantization/quantize_/workflows/float8/float8_tensor.py:235-242",
+        "torchao/quantization/qat/fake_quantizer.py:90-98",
+        "torchao/quantization/qat/fake_quantizer.py:139-146"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "all_zero_Float8Tensor": {
+          "fp32_e4m3fn": {
+            "scale0": 0.0,
+            "qdata_nan": 64,
+            "dq_nan": 64,
+            "total": 64
+          },
+          "fp32_e5m2": {
+            "scale0": 0.0,
+            "qdata_nan": 64,
+            "dq_nan": 64,
+            "total": 64
+          },
+          "bf16_e4m3fn": {
+            "scale0": 0.0,
+            "qdata_nan": 64,
+            "dq_nan": 64,
+            "total": 64
+          },
+          "bf16_e5m2": {
+            "scale0": 0.0,
+            "qdata_nan": 64,
+            "dq_nan": 64,
+            "total": 64
+          },
+          "fp16_e4m3fn": {
+            "scale0": 0.0,
+            "qdata_nan": 64,
+            "dq_nan": 64,
+            "total": 64
+          },
+          "fp16_e5m2": {
+            "scale0": 0.0,
+            "qdata_nan": 64,
+            "dq_nan": 64,
+            "total": 64
+          }
+        },
+        "exhaustive_fp16_sweep": {
+          "e4m3fn": {
+            "amax_patterns": 31743,
+            "rows_with_zero_scale": 224,
+            "rows_with_nan": 224,
+            "largest_bad_amax": 1.33514404296875e-05
+          },
+          "e5m2": {
+            "amax_patterns": 31743,
+            "rows_with_zero_scale": 5888,
+            "rows_with_nan": 5888,
+            "largest_bad_amax": 0.001708984375
+          }
+        },
+        "exhaustive_bf16_sweep": {
+          "e4m3fn": {
+            "amax_patterns": 32639,
+            "rows_with_zero_scale": 224,
+            "rows_with_nan": 224,
+            "largest_bad_amax": 2.0571151139390031e-38
+          },
+          "e5m2": {
+            "amax_patterns": 32639,
+            "rows_with_zero_scale": 1120,
+            "rows_with_nan": 1120,
+            "largest_bad_amax": 2.633107345841924e-36
+          }
+        },
+        "qat_reach": {
+          "Float8FakeQuantizer_fp32_zero_nan": 64,
+          "Int4WeightFakeQuantizer_fp16_zero_with_hp_value_lb_1e-12_nan": 128
+        },
+        "cross_path_float8_utils_zero_fp16_finite": true
+      },
+      "upstream_tracking": {
+        "status": "tracked",
+        "references": [
+          "pytorch/ao#4713 (open issue: Float8Tensor zero inputs quantize to NaN)",
+          "pytorch/ao#5229 (open issue: _choose_scale_float8 NaN on all-zero rows)",
+          "pytorch/ao#4714 (open PR)",
+          "pytorch/ao#5234 (open PR)"
+        ],
+        "note": "All vectors are covered by PR #5234, which upcasts to fp32 before the clamp and divide (its thread names the fp16 e5m2 and hp_value_lb=1e-12 cases). PR #4714 does not fix fp16."
+      },
+      "r2_classification": "CONFIRMED_ALREADY_TRACKED"
+    },
+    {
+      "id": "F2",
+      "family": "D",
+      "class": "B2/B5",
+      "severity": "high",
+      "title": "IntxFakeQuantizer asymmetric PerGroup/PerAxis truncates tinygemm FLOAT zero_point to int32 and feeds it to INT-domain fake quant",
+      "where": [
+        "torchao/quantization/qat/fake_quantizer.py:313-332",
+        "torchao/quantization/utils.py:229-268"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 20,
+        "of": 20,
+        "detected": true
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "int4_PerGroup_8": {
+          "shifted_max_err": 4.345365047454834,
+          "shifted_ref_max_err": 0.15367770195007324,
+          "shifted_disagree_vs_ref": 4.345365047454834,
+          "zeromean_max_err": 0.7229832410812378
+        },
+        "int4_PerAxis_0": {
+          "shifted_max_err": 4.141356468200684,
+          "shifted_ref_max_err": 0.17004108428955078,
+          "shifted_disagree_vs_ref": 4.141356468200684,
+          "zeromean_max_err": 0.4920976161956787
+        },
+        "int4_PerTensor": {
+          "shifted_max_err": 0.17391300201416016,
+          "shifted_ref_max_err": 0.17391300201416016,
+          "shifted_disagree_vs_ref": 0.0,
+          "zeromean_max_err": 0.15557719767093658
+        },
+        "int8_PerGroup_8": {
+          "shifted_max_err": 3.626662254333496,
+          "shifted_ref_max_err": 0.009360551834106445,
+          "shifted_disagree_vs_ref": 3.626662254333496,
+          "zeromean_max_err": 0.8102430105209351
+        },
+        "int8_PerAxis_0": {
+          "shifted_max_err": 3.3331212997436523,
+          "shifted_ref_max_err": 0.009917259216308594,
+          "shifted_disagree_vs_ref": 3.3331212997436523,
+          "zeromean_max_err": 0.6107709407806396
+        },
+        "int8_PerTensor": {
+          "shifted_max_err": 0.010208606719970703,
+          "shifted_ref_max_err": 0.010208606719970703,
+          "shifted_disagree_vs_ref": 0.0,
+          "zeromean_max_err": 0.00926065444946289
+        },
+        "uint4_PerGroup_8": {
+          "shifted_max_err": 3.2088534832000732,
+          "shifted_ref_max_err": 0.15367770195007324,
+          "shifted_disagree_vs_ref": 3.2088534832000732,
+          "zeromean_max_err": 2.5095443725585938
+        },
+        "uint4_PerAxis_0": {
+          "shifted_max_err": 2.1784989833831787,
+          "shifted_ref_max_err": 0.17004108428955078,
+          "shifted_disagree_vs_ref": 2.1784989833831787,
+          "zeromean_max_err": 2.5095443725585938
+        },
+        "uint4_PerTensor": {
+          "shifted_max_err": 0.17391300201416016,
+          "shifted_ref_max_err": 0.17391300201416016,
+          "shifted_disagree_vs_ref": 0.0,
+          "zeromean_max_err": 0.15557719767093658
+        },
+        "uint8_PerGroup_8": {
+          "shifted_max_err": 3.0003461837768555,
+          "shifted_ref_max_err": 0.009360551834106445,
+          "shifted_disagree_vs_ref": 3.0003461837768555,
+          "zeromean_max_err": 2.5095443725585938
+        },
+        "uint8_PerAxis_0": {
+          "shifted_max_err": 1.4857261180877686,
+          "shifted_ref_max_err": 0.009917259216308594,
+          "shifted_disagree_vs_ref": 1.4857261180877686,
+          "zeromean_max_err": 2.5095443725585938
+        },
+        "uint8_PerTensor": {
+          "shifted_max_err": 0.010208606719970703,
+          "shifted_ref_max_err": 0.010208606719970703,
+          "shifted_disagree_vs_ref": 0.0,
+          "zeromean_max_err": 0.00926065444946289
+        },
+        "const5_fp32_out0": 0.00012199999764561653,
+        "fp16_scale_allzero_nan_count": 64
+      },
+      "upstream_tracking": {
+        "status": "tracked",
+        "references": [
+          "pytorch/ao#5193 (open issue: Asymmetric per-channel and per-group IntxFakeQuantizer returns wrong values)",
+          "pytorch/ao#5194 (open PR: Fix integer zero points for asymmetric grouped QAT)"
+        ],
+        "note": "Tracked in open issue #5193."
+      },
+      "r2_classification": "CONFIRMED_ALREADY_TRACKED"
+    },
+    {
+      "id": "F3",
+      "family": "A",
+      "class": "B2",
+      "severity": "medium",
+      "title": "SYMMETRIC_NO_CLIPPING_ERR divides by quant_min=0 and quant_max instead of (q - zero_point) on uint8/uint4",
+      "where": [
+        "torchao/quantization/quant_primitives.py:1505-1509",
+        "torchao/quantization/quant_primitives.py:1594-1598"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 20,
+        "of": 20,
+        "detected": true
+      },
+      "float64_catches": true,
+      "arb_catches": true,
+      "arb_unique": false,
+      "evidence": {
+        "fp32_uint8": {
+          "pos_got_scale": 0.0117647061124444,
+          "pos_f64_ref_scale": 0.023622047244094488,
+          "pos_arb_ref_scale": 0.023622047244094488,
+          "pos_zp": 128,
+          "pos_x_max": 3.0,
+          "pos_dq_max": 1.4941176176071167,
+          "pos_max_err": 1.5058823823928833,
+          "allneg_got_scale": 1.1754943508222875e-38,
+          "allneg_dq_min": -1.504632769052528e-36,
+          "allneg_max_err": 4.0,
+          "with_min_max_allneg_scale": 1.1754943508222875e-38,
+          "with_min_max_zp_dtype": "torch.float32"
+        },
+        "fp32_uint4": {
+          "pos_got_scale": 0.20000000298023224,
+          "pos_f64_ref_scale": 0.42857142857142855,
+          "pos_arb_ref_scale": 0.42857142857142855,
+          "pos_zp": 8,
+          "pos_x_max": 3.0,
+          "pos_dq_max": 1.399999976158142,
+          "pos_max_err": 1.600000023841858,
+          "allneg_got_scale": 1.1754943508222875e-38,
+          "allneg_dq_min": -9.4039548065783e-38,
+          "allneg_max_err": 4.0,
+          "with_min_max_allneg_scale": 1.1754943508222875e-38,
+          "with_min_max_zp_dtype": "torch.float32"
+        },
+        "bf16_uint8": {
+          "pos_got_scale": 0.01177978515625,
+          "pos_f64_ref_scale": 0.023622047244094488,
+          "pos_arb_ref_scale": 0.023622047244094488,
+          "pos_zp": 128,
+          "pos_x_max": 3.0,
+          "pos_dq_max": 1.4921875,
+          "pos_max_err": 1.5078125,
+          "allneg_got_scale": 1.1754943508222875e-38,
+          "allneg_dq_min": -1.504632769052528e-36,
+          "allneg_max_err": 4.0,
+          "with_min_max_allneg_scale": 1.1754943508222875e-38,
+          "with_min_max_zp_dtype": "torch.bfloat16"
+        },
+        "bf16_uint4": {
+          "pos_got_scale": 0.2001953125,
+          "pos_f64_ref_scale": 0.42857142857142855,
+          "pos_arb_ref_scale": 0.42857142857142855,
+          "pos_zp": 8,
+          "pos_x_max": 3.0,
+          "pos_dq_max": 1.3984375,
+          "pos_max_err": 1.6015625,
+          "allneg_got_scale": 1.1754943508222875e-38,
+          "allneg_dq_min": -9.4039548065783e-38,
+          "allneg_max_err": 4.0,
+          "with_min_max_allneg_scale": 1.1754943508222875e-38,
+          "with_min_max_zp_dtype": "torch.bfloat16"
+        },
+        "fp16_uint8": {
+          "pos_got_scale": 0.0117645263671875,
+          "pos_f64_ref_scale": 0.023622047244094488,
+          "pos_arb_ref_scale": 0.023622047244094488,
+          "pos_zp": 128,
+          "pos_x_max": 3.0,
+          "pos_dq_max": 1.494140625,
+          "pos_max_err": 1.505859375,
+          "allneg_got_scale": 6.103515625e-05,
+          "allneg_dq_min": -0.0078125,
+          "allneg_max_err": 3.9921875,
+          "with_min_max_allneg_scale": 6.103515625e-05,
+          "with_min_max_zp_dtype": "torch.float16"
+        },
+        "fp16_uint4": {
+          "pos_got_scale": 0.199951171875,
+          "pos_f64_ref_scale": 0.42857142857142855,
+          "pos_arb_ref_scale": 0.42857142857142855,
+          "pos_zp": 8,
+          "pos_x_max": 3.0,
+          "pos_dq_max": 1.3994140625,
+          "pos_max_err": 1.6005859375,
+          "allneg_got_scale": 6.103515625e-05,
+          "allneg_dq_min": -0.00048828125,
+          "allneg_max_err": 3.99951171875,
+          "with_min_max_allneg_scale": 6.103515625e-05,
+          "with_min_max_zp_dtype": "torch.float16"
+        }
+      },
+      "upstream_tracking": {
+        "status": "tracked",
+        "references": [
+          "pytorch/ao#5078 (closed unmerged PR: Fix SYMMETRIC_NO_CLIPPING_ERR scale for unsigned dtypes)",
+          "pytorch/ao#5231 (open PR: raises ValueError for SYMMETRIC_NO_CLIPPING_ERR unless quant_min < 0 < quant_max)"
+        ],
+        "note": "Open PR #5231 rejects this exact input class; PR #5078 (the computational fix) was closed by its author without merge. Live at pinned SHA."
+      },
+      "r2_classification": "CONFIRMED_ALREADY_TRACKED"
+    },
+    {
+      "id": "F4",
+      "family": "C",
+      "class": "B1/B2",
+      "severity": "medium",
+      "title": "Two-level NVFP4 produces all-NaN on all-zero tensors and corrupts zeros to -1.5*scale on normal tensors with amax < 7.9e-36",
+      "where": [
+        "torchao/prototype/mx_formats/nvfp4_tensor.py:769",
+        "torchao/prototype/mx_formats/nvfp4_tensor.py:837",
+        "torchao/prototype/mx_formats/nvfp4_tensor.py:844-845",
+        "torchao/prototype/custom_fp_utils.py:93-130"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "fp32": {
+          "allzero_per_tensor_scale": 0.0,
+          "allzero_scale_nan_count": 4,
+          "allzero_dequant_nan_count": 64,
+          "allzero_total": 64,
+          "small_normal_amax": 1.0000000359391298e-36,
+          "small_normal_per_tensor_scale": 3.720237228012741e-40,
+          "small_normal_inv_pts_is_inf": true,
+          "small_normal_zero_slots_corrupted": 16,
+          "small_normal_zero_slot_dequant_value": -2.4999994172245617e-37,
+          "small_normal_nonzero_slot_dequant_value": 9.999997668898247e-37
+        },
+        "bf16": {
+          "allzero_per_tensor_scale": 0.0,
+          "allzero_scale_nan_count": 4,
+          "allzero_dequant_nan_count": 64,
+          "allzero_total": 64,
+          "small_normal_amax": 9.991701981989444e-37,
+          "small_normal_per_tensor_scale": 3.717154371391226e-40,
+          "small_normal_inv_pts_is_inf": true,
+          "small_normal_zero_slots_corrupted": 16,
+          "small_normal_zero_slot_dequant_value": -2.497925495497361e-37,
+          "small_normal_nonzero_slot_dequant_value": 9.991701981989444e-37
+        },
+        "exhaustive_bf16_small_amax": {
+          "total_positive_bf16": 32639,
+          "total_inv_pts_inf": 1320,
+          "normal_bf16_inv_pts_inf": 1193,
+          "largest_bad_bf16_amax": 7.899322037525772e-36
+        },
+        "f32_to_f4_of_zero_times_inf": -1.5
+      },
+      "upstream_tracking": {
+        "status": "tracked",
+        "references": [
+          "pytorch/ao#5002 (open PR: Fix NaN from all-zero input in two-level scaling)",
+          "pytorch/ao#5002 comment, 2026-12-28T03:29:09Z (same amax=1e-36 zero-slot corruption, same -2.5e-37 values)"
+        ],
+        "note": "Round 1 wrongly called this unreported. The PR diff fixes the all-zero NaN only; the clamp requested in review fixes both halves."
+      },
+      "r2_classification": "CONFIRMED_ALREADY_TRACKED"
+    },
+    {
+      "id": "F5",
+      "family": "C",
+      "class": "B1",
+      "severity": "low",
+      "title": "to_mx(ScaleCalculationMode.EVEN) overflows int32 bit-addition to +inf -> E8M0 255 (NaN) on finite bf16/fp32 blocks",
+      "where": [
+        "torchao/prototype/mx_formats/mx_tensor.py:310-355"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "fp32_e4m3fn": {
+          "input_max": 3.3800000765064914e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 247,
+          "floor_e8m0_u8": 246,
+          "floor_dq_finite": true
+        },
+        "fp32_e5m2": {
+          "input_max": 3.3800000765064914e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 240,
+          "floor_e8m0_u8": 239,
+          "floor_dq_finite": true
+        },
+        "fp32_fp6_e2m3": {
+          "input_max": 3.3800000765064914e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 253,
+          "floor_e8m0_u8": 252,
+          "floor_dq_finite": true
+        },
+        "fp32_fp6_e3m2": {
+          "input_max": 3.3800000765064914e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 251,
+          "floor_e8m0_u8": 250,
+          "floor_dq_finite": true
+        },
+        "fp32_fp4_e2m1": {
+          "input_max": 3.3800000765064914e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 253,
+          "floor_e8m0_u8": 252,
+          "floor_dq_finite": true
+        },
+        "bf16_e4m3fn": {
+          "input_max": 3.3762391092936863e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 247,
+          "floor_e8m0_u8": 246,
+          "floor_dq_finite": true
+        },
+        "bf16_e5m2": {
+          "input_max": 3.3762391092936863e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 240,
+          "floor_e8m0_u8": 239,
+          "floor_dq_finite": true
+        },
+        "bf16_fp6_e2m3": {
+          "input_max": 3.3762391092936863e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 253,
+          "floor_e8m0_u8": 252,
+          "floor_dq_finite": true
+        },
+        "bf16_fp6_e3m2": {
+          "input_max": 3.3762391092936863e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 251,
+          "floor_e8m0_u8": 250,
+          "floor_dq_finite": true
+        },
+        "bf16_fp4_e2m1": {
+          "input_max": 3.3762391092936863e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32,
+          "even_dq_total": 32,
+          "expected_e8m0_u8_no_overflow": 253,
+          "floor_e8m0_u8": 252,
+          "floor_dq_finite": true
+        },
+        "fp4_bf16_threshold_3_06e38": {
+          "input_max": 3.0572243903053065e+38,
+          "even_e8m0_u8": 255,
+          "even_dq_nan_count": 32
+        }
+      },
+      "upstream_tracking": {
+        "status": "unreported",
+        "references": [],
+        "note": "0 matching issues or PRs found in pytorch/ao for ScaleCalculationMode.EVEN int32 overflow to E8M0 255 (NaN)."
+      },
+      "r2_classification": "CONFIRMED_REAL_LOW_SEVERITY"
+    },
+    {
+      "id": "F6",
+      "family": "A",
+      "class": "B1",
+      "severity": "low",
+      "title": "ASYMMETRIC choose_qparams_affine overflows (max - min) to +inf on finite inputs, yielding all-NaN dequantization",
+      "where": [
+        "torchao/quantization/quant_primitives.py:1360",
+        "torchao/quantization/quant_primitives.py:1431",
+        "torchao/quantization/quant_primitives.py:1513",
+        "torchao/quantization/quant_primitives.py:1602"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": true,
+      "arb_catches": true,
+      "arb_unique": false,
+      "evidence": {
+        "fp16": {
+          "input_mag": 40000.0,
+          "dtype_max": 65504.0,
+          "got_scale": "inf",
+          "got_scale_is_inf": true,
+          "dequant_nan_count": 4,
+          "fake_quant_nan_count": 4,
+          "tinygemm_scale_is_inf": true,
+          "tinygemm_dequant_nan_count": 4,
+          "f64_ref_scale": 313.72549019607845,
+          "arb_ref_scale": 313.72549019607845,
+          "true_scale_fits_in_dtype": true
+        },
+        "bf16": {
+          "input_mag": 1.9938419936773738e+38,
+          "dtype_max": 3.3895313892515355e+38,
+          "got_scale": "inf",
+          "got_scale_is_inf": true,
+          "dequant_nan_count": 4,
+          "fake_quant_nan_count": 4,
+          "tinygemm_scale_is_inf": true,
+          "tinygemm_dequant_nan_count": 4,
+          "f64_ref_scale": 1.563797642099901e+36,
+          "arb_ref_scale": 1.563797642099901e+36,
+          "true_scale_fits_in_dtype": true
+        },
+        "fp32": {
+          "input_mag": 1.9999999360571385e+38,
+          "dtype_max": 3.4028234663852886e+38,
+          "got_scale": "inf",
+          "got_scale_is_inf": true,
+          "dequant_nan_count": 4,
+          "fake_quant_nan_count": 4,
+          "tinygemm_scale_is_inf": true,
+          "tinygemm_dequant_nan_count": 4,
+          "f64_ref_scale": 1.5686274008291283e+36,
+          "arb_ref_scale": 1.5686274008291283e+36,
+          "true_scale_fits_in_dtype": true
+        }
+      },
+      "upstream_tracking": {
+        "status": "unreported",
+        "references": [],
+        "note": "0 matching issues or PRs found in pytorch/ao for ASYMMETRIC (max - min) overflow to inf -> NaN."
+      },
+      "r2_classification": "CONFIRMED_REAL_LOW_SEVERITY"
+    },
+    {
+      "id": "F7",
+      "family": "A",
+      "class": "B1/B2/B5",
+      "severity": "medium",
+      "title": "quantize_affine computes input * (1.0 / scale) in fp16; scales < 1.527e-5 overflow reciprocal to inf, collapsing nonzeros to +/-127 and turning zeros to NaN",
+      "where": [
+        "torchao/quantization/quant_primitives.py:514",
+        "torchao/quantization/quant_api.py:1390-1411",
+        "torchao/quantization/quant_primitives.py:746",
+        "torchao/quantization/quant_primitives.py:1559",
+        "torchao/quantization/utils.py:179",
+        "torchao/quantization/utils.py:251"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": true,
+      "arb_catches": true,
+      "arb_unique": false,
+      "evidence": {
+        "fp16_amax_sweep_total": 31743,
+        "fp16_rows_with_inf_reciprocal_or_zero_scale": 6139,
+        "largest_bad_fp16_amax": 0.0019483566284179688,
+        "demo_scale_fp16": 7.867813110351562e-06,
+        "demo_inv_scale_fp16": "inf",
+        "demo_x_elem2": 0.00010001659393310547,
+        "demo_q_got": 127,
+        "demo_q_expected_f64": 13,
+        "demo_q_expected_arb": 13,
+        "demo_q_raw_zero_elem": "nan",
+        "demo_dq_zero_elem": 0.0,
+        "demo_fq_zero_elem": "nan",
+        "cross_path_dq_vs_fq_disagrees": true,
+        "choose_qparams_fp32_to_scale_fp16_zero_scale": 0.0,
+        "groupwise_fp16_zero_fq_int_domain_has_nan": true,
+        "groupwise_fp16_zero_fq_float_domain_has_nan": false
+      },
+      "upstream_tracking": {
+        "status": "partially_tracked",
+        "references": [
+          "pytorch/ao#5241 (open PR: fixes every failing row of dynamically_quantize_per_channel, 6,139 -> 0)"
+        ],
+        "note": "The dynamically_quantize_per_channel caller is tracked. Unreported: the public IntxWeightOnlyConfig(scale_dtype=fp16) and Int8DynamicActivationIntxWeightConfig(weight_scale_dtype=fp16) path via quant_api.py:1390-1411. Related open PR #5242 floors mixed scale_dtype eps in pt2e only."
+      },
+      "r2_classification": "CONFIRMED_PR_WORTHY_UNREPORTED"
+    },
+    {
+      "id": "F8",
+      "family": "A",
+      "class": "B2",
+      "severity": "low",
+      "title": "_choose_qparams_affine_dont_preserve_zero clamps the INT zero_point, so any row whose range excludes zero is wrong (constant rows erased to ~0)",
+      "where": [
+        "torchao/quantization/quant_primitives.py:1431-1435"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "fp32": {
+          "input_const": 5.0,
+          "scale": 1.1754943508222875e-38,
+          "zero_point": -128,
+          "quant": 127,
+          "dequant": 2.997510594596833e-36,
+          "abs_err": 5.0
+        },
+        "bf16": {
+          "input_const": 5.0,
+          "scale": 1.1754943508222875e-38,
+          "zero_point": -128,
+          "quant": 127,
+          "dequant": 2.997510594596833e-36,
+          "abs_err": 5.0
+        },
+        "fp16": {
+          "input_const": 5.0,
+          "scale": 6.103515625e-05,
+          "zero_point": -128,
+          "quant": 127,
+          "dequant": 0.01556396484375,
+          "abs_err": 4.98443603515625
+        }
+      },
+      "upstream_tracking": {
+        "status": "unreported",
+        "references": [],
+        "note": "0 matching issues or PRs for constant nonzero row erasure (open PR #4871 only covers all-ones block_size scalar collapse)."
+      },
+      "r2_classification": "CONFIRMED_REAL_LOW_SEVERITY"
+    },
+    {
+      "id": "F9",
+      "family": "D",
+      "class": "B1/B2",
+      "severity": "low",
+      "title": "to_nf4 overflows 2*scaler_absmax -> NaN on large finite inputs; all-zero blocks encode as nf4[0]=-1.0 (error stays within ordinary double-quant error)",
+      "where": [
+        "torchao/quantization/quantize_/workflows/nf4/nf4_tensor.py:762",
+        "torchao/quantization/quantize_/workflows/nf4/nf4_tensor.py:800",
+        "torchao/quantization/quantize_/workflows/nf4/nf4_tensor.py:822",
+        "torchao/quantization/quantize_/workflows/nf4/nf4_tensor.py:878-879"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "zero_block_true_value": 0.0,
+        "zero_block_dequant_value": 0.24814414978027344,
+        "zero_block_packed_byte": 0,
+        "expected_zero_packed_byte": 119,
+        "scaler_overflow": {
+          "fp16": {
+            "input_max": 64992.0,
+            "quantization_factor_block0": 0.0,
+            "dequant_nan_count": 1024,
+            "total": 4096
+          },
+          "bf16": {
+            "input_max": 1.9938419936773738e+38,
+            "quantization_factor_block0": 0.0,
+            "dequant_nan_count": 1024,
+            "total": 4096
+          },
+          "fp32": {
+            "input_max": 1.9999999360571385e+38,
+            "quantization_factor_block0": 0.0,
+            "dequant_nan_count": 1024,
+            "total": 4096
+          }
+        }
+      },
+      "upstream_tracking": {
+        "status": "unreported",
+        "references": [],
+        "note": "0 matching issues or PRs found in pytorch/ao for to_nf4 zero-block -1.0 bias or double_quantize_scalers 2*scaler_absmax overflow."
+      },
+      "r2_classification": "CONFIRMED_REAL_LOW_SEVERITY"
+    },
+    {
+      "id": "F10",
+      "family": "A",
+      "class": "B1",
+      "severity": "low",
+      "title": "_choose_qparams_and_quantize_scale_only_sinq produces NaN on zero/constant rows (fp16 1e-8 underflows to 0.0; fp32 diverges via /1e-8); no in-repo caller outside its unit test",
+      "where": [
+        "torchao/quantization/quant_primitives.py:2170",
+        "torchao/quantization/quant_primitives.py:2179",
+        "torchao/quantization/quant_primitives.py:2185",
+        "torchao/quantization/quant_primitives.py:2191"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 5,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "all_zero_fp16": {
+          "scale_row_nan_count": 4,
+          "scale_col_nan_count": 64,
+          "scale_row_total": 4,
+          "scale_col_total": 64
+        },
+        "constant_fp16": {
+          "scale_row_nan_count": 4,
+          "scale_col_nan_count": 64,
+          "scale_row_total": 4,
+          "scale_col_total": 64
+        },
+        "single_const_row_fp16": {
+          "scale_row_nan_count": 4,
+          "scale_col_nan_count": 64,
+          "scale_row_total": 4,
+          "scale_col_total": 64
+        },
+        "fp32_all_zero_finite": true,
+        "fp32_constant_scale_row_nan_count": 4,
+        "fp32_constant_scale_col_nan_count": 64
+      },
+      "upstream_tracking": {
+        "status": "unreported",
+        "references": [],
+        "note": "0 matching issues or PRs found in pytorch/ao for SINQ fp16 clamp(min=1e-8) underflow to NaN."
+      },
+      "r2_classification": "CONFIRMED_REAL_LOW_SEVERITY"
+    },
+    {
+      "id": "F11",
+      "family": "D",
+      "class": "B2/B3",
+      "severity": "medium",
+      "title": "AffineQuantizedMSEObserver.line_search forces symmetric [-thres, +thres] under MappingType.ASYMMETRIC, worsening MSE 3.6x on one-sided tensors",
+      "where": [
+        "torchao/quantization/observer.py:358-367"
+      ],
+      "reproduced": true,
+      "random_20seed": {
+        "seeds_flagging": 0,
+        "of": 20,
+        "detected": false
+      },
+      "float64_catches": null,
+      "arb_catches": null,
+      "arb_unique": false,
+      "evidence": {
+        "input_range": [
+          1.0012359619140625,
+          1.9970664978027344
+        ],
+        "minmax_observer_min_max_row0": [
+          1.0223257541656494,
+          1.9970664978027344
+        ],
+        "mse_observer_min_max_row0": [
+          -1.8772424459457397,
+          1.8772424459457397
+        ],
+        "minmax_observer_mse": 0.0014950059121474624,
+        "mse_observer_mse": 0.005448810290545225,
+        "mse_degradation_ratio": 3.6446747442747056
+      },
+      "upstream_tracking": {
+        "status": "unreported",
+        "references": [],
+        "note": "0 matching issues or PRs found in pytorch/ao for AffineQuantizedMSEObserver symmetric search under ASYMMETRIC mapping."
+      },
+      "r2_classification": "CONFIRMED_PR_WORTHY_UNREPORTED"
+    }
+  ],
+  "passed": [
+    {
+      "family": "A",
+      "check": "choose_qparams_affine + quantize/dequantize_affine (MappingType.SYMMETRIC, int8/uint8/int4/uint4, fp32/bf16/fp16) on zeros, constants, subnormals",
+      "passed": true
+    },
+    {
+      "family": "A",
+      "check": "SYMMETRIC_NO_CLIPPING_ERR on signed int8/int4 (fp32/bf16/fp16) on zeros, constants, randn",
+      "passed": true
+    },
+    {
+      "family": "A",
+      "check": "ASYMMETRIC choose_qparams_affine (preserve_zero=True) on normal-range zeros and constant rows",
+      "passed": true
+    },
+    {
+      "family": "B",
+      "check": "float8_utils.amax_to_scale exhaustive fp16 (31,744) + bf16 (32,640) x {e4m3fn, e5m2} vs float64 and 256-bit Arb (<= 0.5 ULP)",
+      "passed": true,
+      "checked": 128768,
+      "f64_mismatches": 0,
+      "arb_mismatches": 0
+    },
+    {
+      "family": "B",
+      "check": "float8_utils.to_fp8_saturated finite saturation on extremes, zeros, subnormals",
+      "passed": true
+    },
+    {
+      "family": "B",
+      "check": "float8_scaling_utils.hp_tensor_to_float8_dynamic on all-zero and subnormal fp32/bf16/fp16",
+      "passed": true
+    },
+    {
+      "family": "C",
+      "check": "to_mx(ScaleCalculationMode.RCEIL) exhaustive bf16 (32,639) x 5 elem_dtypes vs exact float64 and 256-bit Arb",
+      "passed": true,
+      "checked": 163195,
+      "f64_mismatches": 0,
+      "arb_mismatches": 0
+    },
+    {
+      "family": "C",
+      "check": "_f32_to_floatx_unpacked / _floatx_unpacked_to_f32 (fp4_e2m1, fp6_e2m3, fp6_e3m2) exhaustive fp16 + exact midpoint +/- 1 fp32 ULP nearest-even",
+      "passed": true,
+      "checked": 95439,
+      "mismatches": 0
+    },
+    {
+      "family": "C",
+      "check": "to_mx(ScaleCalculationMode.FLOOR) + to_dtype on zeros, -0.0, constants, subnormals, 3.38e38 across all 5 elem_dtypes",
+      "passed": true
+    },
+    {
+      "family": "C",
+      "check": "Single-level NVFP4Tensor.to_nvfp4 (per_tensor_scale=None) on zeros, constants, subnormals, 3.38e38",
+      "passed": true
+    },
+    {
+      "family": "C",
+      "check": "get_fp_scale & _e8m0_scale_to_reciprocal_fp32 exhaustive 256/256 E8M0 byte encodings",
+      "passed": true,
+      "checked": 256
+    },
+    {
+      "family": "C",
+      "check": "pack_uint4 / unpack_uint4 exhaustive 256 nibble pairs",
+      "passed": true,
+      "checked": 256
+    },
+    {
+      "family": "D",
+      "check": "IntxFakeQuantizer symmetric (PerTensor, PerGroup, PerAxis) on fp32/bf16 normal-range randn",
+      "passed": true
+    },
+    {
+      "family": "D",
+      "check": "AffineQuantizedMinMaxObserver single-dtype multi-batch calibration (SYMMETRIC, fp32/bf16/fp16)",
+      "passed": true
+    },
+    {
+      "family": "D",
+      "check": "to_nf4 (NF4Tensor) on ordinary normal-range randn weights (fp32/bf16/fp16)",
+      "passed": true
+    },
+    {
+      "family": "D",
+      "check": "Int4WeightFakeQuantizer(activation_dtype=bf16) on normal-range zeros and randn (fp32/bf16/fp16)",
+      "passed": true
+    }
+  ],
+  "arb_analysis": {
+    "arb_dps": 80,
+    "amax_to_scale_double_rounding_check": {
+      "checked": 128768,
+      "disagreements": 0,
+      "undecided_ties": 0
+    },
+    "continuum_proofs": {
+      "amax_to_scale_e4m3fn": {
+        "domain": [
+          1e-12,
+          3.4028234663852886e+38
+        ],
+        "dyadic_octaves_verified": 168,
+        "scale_lower_bound": 1.316553748591079e-36,
+        "scale_upper_bound": 448000001835008.0,
+        "proved_max_rel_error_bound": 5.960464488641293e-08,
+        "strictly_positive_and_finite_on_continuum": true
+      },
+      "amax_to_scale_e5m2": {
+        "domain": [
+          1e-12,
+          3.4028234663852886e+38
+        ],
+        "dyadic_octaves_verified": 168,
+        "scale_lower_bound": 1.6851887981965812e-34,
+        "scale_upper_bound": 5.734400023488102e+16,
+        "proved_max_rel_error_bound": 5.960464488641293e-08,
+        "strictly_positive_and_finite_on_continuum": true
+      }
+    },
+    "rceil_fp32_boundary_arb_check": {
+      "e4m3fn": {
+        "boundary_fp32_points_checked": 1407,
+        "arb_mismatches": 0
+      },
+      "e5m2": {
+        "boundary_fp32_points_checked": 1407,
+        "arb_mismatches": 0
+      },
+      "fp4_e2m1": {
+        "boundary_fp32_points_checked": 1407,
+        "arb_mismatches": 0
+      },
+      "fp6_e2m3": {
+        "boundary_fp32_points_checked": 1407,
+        "arb_mismatches": 0
+      },
+      "fp6_e3m2": {
+        "boundary_fp32_points_checked": 1407,
+        "arb_mismatches": 0
+      }
+    },
+    "arb_unique_findings": 0,
+    "honest_summary": "No finding needs Arb: all 11 repros detect their defect with plain torch assertions, and a float64/Arb reference was evaluated for only 3 (F3, F6, F7; all ties). Arb additionally proved zero double-rounding mismatches across 128,768 fp16/bf16 amax_to_scale evaluations, verified 0 exact-boundary RCEIL mismatches across 5 MX formats. The amax_to_scale range over [1e-12, 3.4028e38] is an Arb enclosure, but follows from monotonicity and two endpoints; the 5.96e-8 relative error is the standard rounding-model constant (2^-53 + 2^-24), not an Arb result."
+  },
+  "auxiliary_notes": {
+    "fake_quantize_affine_cachemask_all_true_on_outliers": true,
+    "minmax_observer_sticky_bf16_dtype": "torch.bfloat16",
+    "minmax_observer_sticky_truncated_max": 1.0
+  },
+  "r2_evidence": {
+    "F1": {
+      "e4m3fn": {
+        "current": {
+          "nan_rows": 224,
+          "rows_nan_or_rel_err_over_5pct": 1034
+        },
+        "pr_5234": {
+          "nan_rows": 0,
+          "rows_nan_or_rel_err_over_5pct": 0
+        },
+        "pr_4714": {
+          "nan_rows": 224,
+          "rows_nan_or_rel_err_over_5pct": 1034
+        }
+      },
+      "e5m2": {
+        "current": {
+          "nan_rows": 5888,
+          "rows_nan_or_rel_err_over_5pct": 8026
+        },
+        "pr_5234": {
+          "nan_rows": 0,
+          "rows_nan_or_rel_err_over_5pct": 0
+        },
+        "pr_4714": {
+          "nan_rows": 5888,
+          "rows_nan_or_rel_err_over_5pct": 8026
+        }
+      }
+    },
+    "F3": {
+      "qat_uint8_PerTensor_no_clipping_max_err": 1.7119386196136475,
+      "qat_int8_PerTensor_no_clipping_max_err": 0.01340697705745697,
+      "lead_qat_uint8_PerGroup_symmetric_max_err": 2.6133224964141846,
+      "lead_qat_uint8_PerTensor_symmetric_max_err": 0.013374567031860352
+    },
+    "F4": {
+      "amax_0": {
+        "current": {
+          "nan": 32,
+          "corrupted_zero_slots": 0
+        },
+        "pr_5002_diff": {
+          "nan": 0,
+          "corrupted_zero_slots": 0
+        },
+        "pr_5002_review_clamp": {
+          "nan": 0,
+          "corrupted_zero_slots": 0
+        }
+      },
+      "amax_1e-36": {
+        "current": {
+          "nan": 0,
+          "corrupted_zero_slots": 31
+        },
+        "pr_5002_diff": {
+          "nan": 0,
+          "corrupted_zero_slots": 31
+        },
+        "pr_5002_review_clamp": {
+          "nan": 0,
+          "corrupted_zero_slots": 0
+        }
+      }
+    },
+    "F5": {
+      "even": {
+        "e8m0_u8": 255,
+        "nan": 32,
+        "inf": 0
+      },
+      "rceil": {
+        "e8m0_u8": 247,
+        "nan": 0,
+        "inf": 1
+      }
+    },
+    "F6": {
+      "ordinary_nan": 0,
+      "one_sided_60000_nan": 0,
+      "spread_80000_nan": 8
+    },
+    "F7": {
+      "dynamically_quantize_per_channel_nan_rows_current": 6139,
+      "dynamically_quantize_per_channel_nan_rows_pr_5241": 0,
+      "small_row_amax": 0.0004130998859182,
+      "IntxWeightOnlyConfig_default_scale": {
+        "small_row_distinct_codes": 54,
+        "small_row_rel_err": 0.0056589082814753056,
+        "row0_rel_err": 0.007423041388392448
+      },
+      "IntxWeightOnlyConfig_fp16_scale": {
+        "small_row_distinct_codes": 2,
+        "small_row_rel_err": 1.6817071437835693,
+        "row0_rel_err": 0.007412075065076351
+      },
+      "Int8DynamicActivationIntxWeightConfig_default_scale": {
+        "small_row_distinct_codes": 54,
+        "small_row_rel_err": 0.0056589082814753056,
+        "row0_rel_err": 0.007423041388392448
+      },
+      "Int8DynamicActivationIntxWeightConfig_fp16_scale": {
+        "small_row_distinct_codes": 2,
+        "small_row_rel_err": 1.6817071437835693,
+        "row0_rel_err": 0.007412075065076351
+      }
+    },
+    "F8": {
+      "range_1_2_dont_preserve_zero_max_err": 1.0223257541656494,
+      "range_1_2_preserve_zero_max_err": 0.0037137269973754883,
+      "range_5_6_dont_preserve_zero_max_err": 5.02232551574707,
+      "range_5_6_preserve_zero_max_err": 0.011705398559570312
+    },
+    "F9": {
+      "round1_zero_block_err": 0.24814414978027344,
+      "round1_ordinary_neighbour_block_err": 0.34814414381980896,
+      "realistic_zero_row_err": 0.0,
+      "realistic_mean_abs_err": 0.0014491965994238853
+    },
+    "F10": {
+      "nan_seeds_of_20": {
+        "4x64": 5,
+        "8x64": 0,
+        "32x64": 0,
+        "128x256": 0
+      },
+      "one_zero_row_fp16_nan_scale_rows": [
+        512,
+        512
+      ]
+    },
+    "F11": {
+      "relu": {
+        "seeds_worse_than_minmax_of_20": 20,
+        "mean_mse_ratio": 2.8715985301615876
+      },
+      "gelu": {
+        "seeds_worse_than_minmax_of_20": 20,
+        "mean_mse_ratio": 2.5917165685864214
+      },
+      "sigmoid": {
+        "seeds_worse_than_minmax_of_20": 20,
+        "mean_mse_ratio": 3.4734562321508746
+      },
+      "randn_control": {
+        "seeds_worse_than_minmax_of_20": 0,
+        "mean_mse_ratio": 0.7926753105527231
+      }
+    },
+    "passed_check_accuracy": {
+      "int8_fp32_max_err_in_steps": 0.5000097155570984,
+      "int8_bf16_max_err_in_steps": 1.1137255430221558,
+      "int8_fp16_max_err_in_steps": 0.5697503685951233
+    }
+  }
+}

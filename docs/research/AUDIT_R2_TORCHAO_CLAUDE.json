@@ -1,0 +1,316 @@
+{
+  "auditor": "Claude (Round 2, cross-family)",
+  "audited": "Gemini Round 1 eml-certify audit of pytorch/ao",
+  "date": "2026-12-28",
+  "upstream_sha": "3e2683f61744f8de603b58414ce5ef837eb593d9",
+  "verdict": "PASS_WITH_CORRECTIONS",
+  "counts": {
+    "CONFIRMED_PR_WORTHY_UNREPORTED": 2,
+    "CONFIRMED_ALREADY_TRACKED": 4,
+    "CONFIRMED_REAL_LOW_SEVERITY": 5,
+    "DOWNGRADED_NOT_A_BUG": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "severity_r1": "medium-high",
+      "severity_r2": "medium-high",
+      "reproduced": true,
+      "upstream_references": [
+        "pytorch/ao#4713 (open issue: Float8Tensor zero inputs quantize to NaN)",
+        "pytorch/ao#5229 (open issue: _choose_scale_float8 NaN on all-zero rows)",
+        "pytorch/ao#4714 (open PR)",
+        "pytorch/ao#5234 (open PR)"
+      ],
+      "reason": "Default Float8 path, real. Open PR #5234 also covers the fp16 vectors Round 1 called additional; #4714 does not.",
+      "evidence": {
+        "e4m3fn": {
+          "current": {
+            "nan_rows": 224,
+            "rows_nan_or_rel_err_over_5pct": 1034
+          },
+          "pr_5234": {
+            "nan_rows": 0,
+            "rows_nan_or_rel_err_over_5pct": 0
+          },
+          "pr_4714": {
+            "nan_rows": 224,
+            "rows_nan_or_rel_err_over_5pct": 1034
+          }
+        },
+        "e5m2": {
+          "current": {
+            "nan_rows": 5888,
+            "rows_nan_or_rel_err_over_5pct": 8026
+          },
+          "pr_5234": {
+            "nan_rows": 0,
+            "rows_nan_or_rel_err_over_5pct": 0
+          },
+          "pr_4714": {
+            "nan_rows": 5888,
+            "rows_nan_or_rel_err_over_5pct": 8026
+          }
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "severity_r1": "high",
+      "severity_r2": "high",
+      "reproduced": true,
+      "upstream_references": [
+        "pytorch/ao#5193 (open issue: Asymmetric per-channel and per-group IntxFakeQuantizer returns wrong values)",
+        "pytorch/ao#5194 (open PR: Fix integer zero points for asymmetric grouped QAT)"
+      ],
+      "reason": "Real on ordinary data, QAT-only. Round 1 missed the open fix, PR #5194.",
+      "evidence": null
+    },
+    {
+      "id": "F3",
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "severity_r1": "medium-high",
+      "severity_r2": "medium",
+      "reproduced": true,
+      "upstream_references": [
+        "pytorch/ao#5078 (closed unmerged PR: Fix SYMMETRIC_NO_CLIPPING_ERR scale for unsigned dtypes)",
+        "pytorch/ao#5231 (open PR: raises ValueError for SYMMETRIC_NO_CLIPPING_ERR unless quant_min < 0 < quant_max)"
+      ],
+      "reason": "Real; config path rejects unsigned dtypes, but QAT PerTensor uint8 reaches it. Round 1 missed open PR #5231, which rejects this input.",
+      "evidence": {
+        "qat_uint8_PerTensor_no_clipping_max_err": 1.7119386196136475,
+        "qat_int8_PerTensor_no_clipping_max_err": 0.01340697705745697,
+        "lead_qat_uint8_PerGroup_symmetric_max_err": 2.6133224964141846,
+        "lead_qat_uint8_PerTensor_symmetric_max_err": 0.013374567031860352
+      }
+    },
+    {
+      "id": "F4",
+      "classification": "CONFIRMED_ALREADY_TRACKED",
+      "severity_r1": "medium",
+      "severity_r2": "medium",
+      "reproduced": true,
+      "upstream_references": [
+        "pytorch/ao#5002 (open PR: Fix NaN from all-zero input in two-level scaling)",
+        "pytorch/ao#5002 comment, 2026-12-28T03:29:09Z (same amax=1e-36 zero-slot corruption, same -2.5e-37 values)"
+      ],
+      "reason": "Round 1's 'unreported' was false. Open PR #5002 covers the all-zero NaN; a comment on it reports the 1e-36 case with identical values.",
+      "evidence": {
+        "amax_0": {
+          "current": {
+            "nan": 32,
+            "corrupted_zero_slots": 0
+          },
+          "pr_5002_diff": {
+            "nan": 0,
+            "corrupted_zero_slots": 0
+          },
+          "pr_5002_review_clamp": {
+            "nan": 0,
+            "corrupted_zero_slots": 0
+          }
+        },
+        "amax_1e-36": {
+          "current": {
+            "nan": 0,
+            "corrupted_zero_slots": 31
+          },
+          "pr_5002_diff": {
+            "nan": 0,
+            "corrupted_zero_slots": 31
+          },
+          "pr_5002_review_clamp": {
+            "nan": 0,
+            "corrupted_zero_slots": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "F5",
+      "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+      "severity_r1": "medium-low",
+      "severity_r2": "low",
+      "reproduced": true,
+      "upstream_references": [],
+      "reason": "Opt-in EVEN mode, block max near fp32 max. With a correct scale the maximum still decodes to inf; the avoidable harm is NaN in the other elements.",
+      "evidence": {
+        "even": {
+          "e8m0_u8": 255,
+          "nan": 32,
+          "inf": 0
+        },
+        "rceil": {
+          "e8m0_u8": 247,
+          "nan": 0,
+          "inf": 1
+        }
+      }
+    },
+    {
+      "id": "F6",
+      "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+      "severity_r1": "medium-low",
+      "severity_r2": "low",
+      "reproduced": true,
+      "upstream_references": [],
+      "reason": "Reachable through a public fp16 config, but only when a token's activation span exceeds 65504.",
+      "evidence": {
+        "ordinary_nan": 0,
+        "one_sided_60000_nan": 0,
+        "spread_80000_nan": 8
+      }
+    },
+    {
+      "id": "F7",
+      "classification": "CONFIRMED_PR_WORTHY_UNREPORTED",
+      "severity_r1": "medium",
+      "severity_r2": "medium",
+      "reproduced": true,
+      "upstream_references": [
+        "pytorch/ao#5241 (open PR: fixes every failing row of dynamically_quantize_per_channel, 6,139 -> 0)"
+      ],
+      "reason": "Round 1's headline caller is fully fixed by open PR #5241 (6139 -> 0 failing rows). The same root cause is live and unreported through two public configs with fp16 weight scales.",
+      "evidence": {
+        "dynamically_quantize_per_channel_nan_rows_current": 6139,
+        "dynamically_quantize_per_channel_nan_rows_pr_5241": 0,
+        "small_row_amax": 0.0004130998859182,
+        "IntxWeightOnlyConfig_default_scale": {
+          "small_row_distinct_codes": 54,
+          "small_row_rel_err": 0.0056589082814753056,
+          "row0_rel_err": 0.007423041388392448
+        },
+        "IntxWeightOnlyConfig_fp16_scale": {
+          "small_row_distinct_codes": 2,
+          "small_row_rel_err": 1.6817071437835693,
+          "row0_rel_err": 0.007412075065076351
+        },
+        "Int8DynamicActivationIntxWeightConfig_default_scale": {
+          "small_row_distinct_codes": 54,
+          "small_row_rel_err": 0.0056589082814753056,
+          "row0_rel_err": 0.007423041388392448
+        },
+        "Int8DynamicActivationIntxWeightConfig_fp16_scale": {
+          "small_row_distinct_codes": 2,
+          "small_row_rel_err": 1.6817071437835693,
+          "row0_rel_err": 0.007412075065076351
+        }
+      }
+    },
+    {
+      "id": "F8",
+      "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+      "severity_r1": "low-medium",
+      "severity_r2": "low",
+      "reproduced": true,
+      "upstream_references": [],
+      "reason": "Private helper, never a default. Round 1 understated the mechanism: every range excluding zero fails, not only constants.",
+      "evidence": {
+        "range_1_2_dont_preserve_zero_max_err": 1.0223257541656494,
+        "range_1_2_preserve_zero_max_err": 0.0037137269973754883,
+        "range_5_6_dont_preserve_zero_max_err": 5.02232551574707,
+        "range_5_6_preserve_zero_max_err": 0.011705398559570312
+      }
+    },
+    {
+      "id": "F9",
+      "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+      "severity_r1": "medium-low",
+      "severity_r2": "low",
+      "reproduced": true,
+      "upstream_references": [],
+      "reason": "Zero-block 'corruption' retracted: its error (0.248) is below that of ordinary neighbour blocks (0.348). The overflow is real but needs a deviation above dtype_max/2.",
+      "evidence": {
+        "round1_zero_block_err": 0.24814414978027344,
+        "round1_ordinary_neighbour_block_err": 0.34814414381980896,
+        "realistic_zero_row_err": 0.0,
+        "realistic_mean_abs_err": 0.0014491965994238853
+      }
+    },
+    {
+      "id": "F10",
+      "classification": "CONFIRMED_REAL_LOW_SEVERITY",
+      "severity_r1": "low-medium",
+      "severity_r2": "low",
+      "reproduced": true,
+      "upstream_references": [],
+      "reason": "Private, no caller outside its unit test. The 5/20 randn rate is specific to 4-row inputs (0/20 from 8 rows). The overflowing factor is scale_row, not scale_col.",
+      "evidence": {
+        "nan_seeds_of_20": {
+          "4x64": 5,
+          "8x64": 0,
+          "32x64": 0,
+          "128x256": 0
+        },
+        "one_zero_row_fp16_nan_scale_rows": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "F11",
+      "classification": "CONFIRMED_PR_WORTHY_UNREPORTED",
+      "severity_r1": "low-medium",
+      "severity_r2": "medium",
+      "reproduced": true,
+      "upstream_references": [],
+      "reason": "Round 1 understated it: fails on 20/20 seeds for ReLU, GELU and sigmoid. Public module, small fix, no matching issue or PR.",
+      "evidence": {
+        "relu": {
+          "seeds_worse_than_minmax_of_20": 20,
+          "mean_mse_ratio": 2.8715985301615876
+        },
+        "gelu": {
+          "seeds_worse_than_minmax_of_20": 20,
+          "mean_mse_ratio": 2.5917165685864214
+        },
+        "sigmoid": {
+          "seeds_worse_than_minmax_of_20": 20,
+          "mean_mse_ratio": 3.4734562321508746
+        },
+        "randn_control": {
+          "seeds_worse_than_minmax_of_20": 0,
+          "mean_mse_ratio": 0.7926753105527231
+        }
+      }
+    }
+  ],
+  "retracted_or_corrected_claims": [
+    "F4 'unreported': false (PR #5002)",
+    "F7 '#5241 fixes the zero row only': false, it fixes all 6139 failing rows",
+    "F9 zero-block bias as corruption: retracted, within ordinary double-quantization error",
+    "F10 '5/20 randn seeds' as ordinary behaviour, and scale_col as the overflowing factor",
+    "float64_catches = arb_catches = 11: hard-coded flags; a reference was evaluated for 3 findings",
+    "'proved continuum bounds that float64 sampling cannot establish': monotonicity plus two endpoints; the error bound is a standard constant"
+  ],
+  "baseline_and_oracle_checks": {
+    "randn_20seed_detected": 2,
+    "arb_unique_findings": 0,
+    "arb_unique_basis": "all 11 repros detect the defect with plain torch assertions",
+    "oracle_evaluated_findings": [
+      "F3",
+      "F6",
+      "F7"
+    ],
+    "amax_to_scale_double_rounding": {
+      "checked": 128768,
+      "disagreements": 0,
+      "undecided_ties": 0
+    },
+    "passed_check_accuracy": {
+      "int8_fp32_max_err_in_steps": 0.5000097155570984,
+      "int8_bf16_max_err_in_steps": 1.1137255430221558,
+      "int8_fp16_max_err_in_steps": 0.5697503685951233
+    }
+  },
+  "unpromoted_lead": "IntxFakeQuantizeConfig(torch.uint8, PerGroup) with SYMMETRIC mapping uses zero_point 0 on [0, 255], so negatives become 0 (max error 2.61 on randn). Needs its own duplicate and intent check.",
+  "limits": [
+    "CPU only; no CUDA, Triton or MSLK kernel was run",
+    "Upstream PR fixes were emulated from their formulas, not by checking out the PR branches",
+    "Duplicate search covers GitHub issues, PRs and the threads of related PRs, not Meta-internal trackers",
+    "Nothing was filed upstream or committed"
+  ]
+}

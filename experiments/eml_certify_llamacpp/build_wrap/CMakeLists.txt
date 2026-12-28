@@ -1,0 +1,15 @@
+# Builds upstream ggml as a subproject, the way llama.cpp's own top-level CMakeLists.txt does.
+# (A standalone configure of ggml/ fails at this commit: ggml.pc.in is not in the llama.cpp tree.)
+cmake_minimum_required(VERSION 3.14)
+project(ggml_audit C CXX)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(GGML_LLAMAFILE_DEFAULT ON)  # llama.cpp CMakeLists.txt:167-169
+add_subdirectory(${GGML_SRC} ggml)
+add_library(audit_harness SHARED ${HARNESS})
+target_include_directories(audit_harness PRIVATE ${GGML_SRC}/src ${GGML_SRC}/src/ggml-cpu)
+target_link_libraries(audit_harness PRIVATE ggml ggml-cpu ggml-base)
+if(NOT BUILD_SHARED_LIBS)
+  target_link_options(audit_harness PRIVATE -Wl,-Bsymbolic)
+endif()
