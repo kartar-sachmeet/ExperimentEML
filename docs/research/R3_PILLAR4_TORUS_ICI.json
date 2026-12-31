@@ -1,0 +1,88 @@
+{
+  "pillar": "R3_Pillar4_DirectConnect_Torus_ICI",
+  "sim_result": "PASS PILLAR4 8-chip ICI torus: AllReduce(8/8) + PeakMax(8/8) + FaultBypass(7/8) verified (0 differing bits, 16-cycle latency)\n/repo/hardware/r3_tpu_ici/tb_ici_8chip.sv:127: $finish called at 546000 (1ps)",
+  "zero_mul_asserted": true,
+  "r3_ici_router_512b_nangate45": {
+    "yosys_nangate45": {
+      "area_um2": 13356.924,
+      "area_mm2": 0.013357,
+      "seq_area_um2": 4644.094,
+      "seq_pct": 34.77
+    },
+    "opensta_10ns": {
+      "arrival_ns": 1.3351,
+      "slack_10ns_ns": 8.6235,
+      "fmax_mhz": 749.01,
+      "sta_vectorless_total_mw": 1.5286,
+      "sta_leakage_mw": 0.2886
+    },
+    "peak_port_bandwidth_gbs": 47.94,
+    "area_pct_of_16x16_mxu": 5.95
+  },
+  "multichip_collective_model": {
+    "llama3_70b_tp8_b4_t2048": [
+      {
+        "fabric": "R2_NVLink4_1D_Ring_1500ns",
+        "rounds_per_collective": 14,
+        "alpha_ns": 1500.0,
+        "bw_gbs": 450.0,
+        "collective_ms_per_step": 6.808,
+        "hbm_compute_ms_per_step": 138.918,
+        "total_step_ms": 145.725,
+        "aggregate_tokens_per_s_B4": 27.45
+      },
+      {
+        "fabric": "R2_NVLink5_1D_Ring_1500ns_2xBW",
+        "rounds_per_collective": 14,
+        "alpha_ns": 1500.0,
+        "bw_gbs": 900.0,
+        "collective_ms_per_step": 6.767,
+        "hbm_compute_ms_per_step": 138.918,
+        "total_step_ms": 145.685,
+        "aggregate_tokens_per_s_B4": 27.46
+      },
+      {
+        "fabric": "R3_ICI_2D_Torus_Board_100ns_R2_compute",
+        "rounds_per_collective": 8,
+        "alpha_ns": 100.0,
+        "bw_gbs": 450.0,
+        "collective_ms_per_step": 0.341,
+        "hbm_compute_ms_per_step": 138.918,
+        "total_step_ms": 139.259,
+        "aggregate_tokens_per_s_B4": 28.72
+      },
+      {
+        "fabric": "R3_ICI_2D_Torus_UCIe_15ns_R2_compute",
+        "rounds_per_collective": 8,
+        "alpha_ns": 15.0,
+        "bw_gbs": 500.0,
+        "collective_ms_per_step": 0.115,
+        "hbm_compute_ms_per_step": 138.918,
+        "total_step_ms": 139.033,
+        "aggregate_tokens_per_s_B4": 28.77
+      },
+      {
+        "fabric": "R3_Full_MXLog4_plus_2D_Torus_ICI_100ns",
+        "rounds_per_collective": 8,
+        "alpha_ns": 100.0,
+        "bw_gbs": 450.0,
+        "collective_ms_per_step": 0.341,
+        "hbm_compute_ms_per_step": 92.033,
+        "total_step_ms": 92.374,
+        "aggregate_tokens_per_s_B4": 43.3
+      },
+      {
+        "fabric": "R3_Full_MXLog4_plus_2D_Torus_UCIe_15ns",
+        "rounds_per_collective": 8,
+        "alpha_ns": 15.0,
+        "bw_gbs": 500.0,
+        "collective_ms_per_step": 0.115,
+        "hbm_compute_ms_per_step": 92.033,
+        "total_step_ms": 92.148,
+        "aggregate_tokens_per_s_B4": 43.41
+      }
+    ],
+    "collective_latency_speedup_2d_ici_board_x": 19.96,
+    "collective_latency_speedup_2d_ici_ucie_x": 59.2
+  }
+}

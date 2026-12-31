@@ -1,0 +1,118 @@
+{
+  "pillar": "R3_Pillar6_Unified_VLIW_Chip",
+  "primary_baseline": "fp8_e4m3",
+  "sim_result": "PASS PILLAR6 UNIFIED R3 CHIP: checked=4608 Q16+4608 Log8+8 SparseCore descriptors (0 differing bits, DMA=1152B, cyc=345, multi>=3=302, mxu=318, vpu=303, ici=303, sc=264)\n/repo/hardware/r3_tpu_vliw/tb_r3_chip.sv:211: $finish called at 3466000 (1ps)",
+  "zero_mul_asserted_entire_chip": true,
+  "vliw_compiler_program": {
+    "schedule": {
+      "total_cycles": 344,
+      "num_tiles": 6,
+      "batch_B": 48,
+      "mxu_N": 16,
+      "zero_bubbles_verified": true,
+      "mxu_west_utilization_pct": 100.0,
+      "cyc_dma_active": 96,
+      "cyc_mxu_active": 318,
+      "cyc_ici_active": 303,
+      "cyc_vpu_active": 303,
+      "cyc_sc_active": 264,
+      "cyc_multi_issue_ge3_slots": 302,
+      "multi_issue_pct": 87.79,
+      "sparsecore_100pct_hidden": true,
+      "expected_dma_bytes": 1152,
+      "raw_1byte_dma_bytes": 1536,
+      "hbm_weight_byte_saving_pct": 25.0
+    },
+    "sc_chip_capacity": 4,
+    "sc_top8_experts": [
+      103,
+      7,
+      19,
+      157,
+      147,
+      3,
+      205,
+      2
+    ],
+    "sc_max_chip_load": 3,
+    "dense_outputs_per_col": 288,
+    "total_dense_q16_outputs": 4608,
+    "total_dense_log8_outputs": 4608
+  },
+  "unified_r3_chip_top_16x16_nangate45": {
+    "yosys_nangate45": {
+      "cells": 5,
+      "pe_area_um2": 1667.641,
+      "area_um2": 426916.168,
+      "area_mm2": 0.426916,
+      "seq_area_um2": 120031.968,
+      "seq_pct": 28.12,
+      "wire_bits": null
+    },
+    "opensta_10ns": {
+      "arrival_ns": 3.1544,
+      "slack_10ns_ns": 6.8122,
+      "fmax_mhz": 317.02,
+      "sta_vectorless_total_mw": 49.7641,
+      "sta_leakage_mw": 9.5418
+    },
+    "subsystem_area_breakdown_mm2": {
+      "pillar1_mxu_16x16_log8": 0.224308,
+      "pillar2_vpu_16lanes": 0.177344,
+      "pillar3_dma_unpack16": 0.002439,
+      "pillar4_ici_router_512b": 0.013357,
+      "pillar5_sparsecore": 0.004378,
+      "pillar6_vliw_balance_and_telemetry_glue": 0.00509,
+      "measured_unified_total_mm2": 0.426916
+    },
+    "vs_equivalent_fp8_e4m3_16x16_tile": {
+      "r3_area_mm2": 0.426916,
+      "fp8_e4m3_area_mm2": 0.468455,
+      "area_saving_pct": 8.87,
+      "r3_power_mw": 49.7641,
+      "fp8_e4m3_power_mw": 60.5773,
+      "power_saving_pct": 17.85
+    }
+  },
+  "scaled_tpu_class_128x128_core_nangate45_projection": {
+    "pe_count": 16384,
+    "vpu_lanes": 128,
+    "dma_unpack_lanes": 128,
+    "ici_512b_slices": 10,
+    "sparsecores": 2,
+    "r3_breakdown_mm2": {
+      "mxu_128x128_log8": 14.356,
+      "vpu_128lanes": 1.419,
+      "dma_128lanes": 0.0195,
+      "ici_10slices": 0.1336,
+      "sparsecore_2x": 0.0088,
+      "vliw_glue": 0.0407,
+      "r3_total_logic_mm2": 15.977
+    },
+    "fp8_e4m3_total_logic_mm2": 18.636,
+    "logic_area_saving_vs_fp8_pct": 14.27,
+    "r3_total_logic_power_w": 2.273,
+    "fp8_e4m3_total_logic_power_w": 2.965,
+    "logic_power_saving_vs_fp8_pct": 23.34,
+    "uncore_area_share_pct": {
+      "mxu_pct": 89.85,
+      "vpu_pct": 8.88,
+      "dma_ici_sc_glue_combined_pct": 1.27
+    }
+  },
+  "master_end_to_end_scorecard_vs_fp8_e4m3": {
+    "mxu_area_saving_pct": 15.63,
+    "mxu_fmax_gain_pct": 21.35,
+    "mxu_power_saving_pct": 24.84,
+    "sqnr_1byte_gaussian_delta_db": 0.41,
+    "sqnr_1byte_heavy_tail_delta_db": 0.72,
+    "deepseek_1_5b_b1_energy_saving_pct": 35.02,
+    "llama3_70b_tp8_energy_saving_pct": 30.82,
+    "llama3_70b_tp8_collective_speedup_board_x": 19.96,
+    "llama3_70b_tp8_collective_speedup_ucie_x": 59.2,
+    "llama3_70b_tp8_b4_tok_s_r3": 43.3,
+    "llama3_70b_tp8_b4_tok_s_r2_nvlink4": 27.45,
+    "deepseek_v3_671b_ep16_b32_balanced_speedup_x": 2.11,
+    "deepseek_v3_671b_ep16_b32_skew_s1_speedup_x": 2.07
+  }
+}

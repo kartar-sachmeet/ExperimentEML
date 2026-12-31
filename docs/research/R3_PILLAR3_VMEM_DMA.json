@@ -1,0 +1,108 @@
+{
+  "pillar": "R3_Pillar3_VMEM_AsyncDMA_MXLog4",
+  "sim_result": "PASS PILLAR3 checked=512 zero-bubble DMA->MXU outputs (MX4=128B + RAW8=256B = 384B, 0 differing bits)\n/repo/hardware/r3_tpu_dma/tb_dma_mxu.sv:170: $finish called at 1026000 (1ps)",
+  "zero_mul_asserted": true,
+  "r3_dma_unpack16_nangate45": {
+    "yosys_nangate45": {
+      "area_um2": 2438.688,
+      "area_mm2": 0.002439,
+      "seq_area_um2": 646.646,
+      "seq_pct": 26.52
+    },
+    "opensta_10ns": {
+      "arrival_ns": 0.5547,
+      "slack_10ns_ns": 9.4048,
+      "fmax_mhz": 1802.78,
+      "sta_vectorless_total_mw": 0.2804,
+      "sta_leakage_mw": 0.0542
+    },
+    "area_pct_of_mxu": 1.09
+  },
+  "quantization_sqnr_benchmark": {
+    "gaussian": {
+      "fp8_e4m3_1.00B_sqnr_db": 31.13,
+      "log8_1.00B_sqnr_db": 31.54,
+      "log8_vs_fp8_sqnr_delta_db": 0.41,
+      "mxfp4_e2m1_g32_0.53125B_sqnr_db": 18.98,
+      "mx_log4_g32_0.53125B_sqnr_db": 20.04,
+      "mx_log4_vs_mxfp4_sqnr_delta_db": 1.06
+    },
+    "heavy_tail_t4_llm_like": {
+      "fp8_e4m3_1.00B_sqnr_db": 31.08,
+      "log8_1.00B_sqnr_db": 31.8,
+      "log8_vs_fp8_sqnr_delta_db": 0.72,
+      "mxfp4_e2m1_g32_0.53125B_sqnr_db": 19.37,
+      "mx_log4_g32_0.53125B_sqnr_db": 18.67,
+      "mx_log4_vs_mxfp4_sqnr_delta_db": -0.7
+    }
+  },
+  "system_energy_projection": {
+    "primary_baseline": "fp8_e4m3",
+    "deepseek_1_5b_hbm2": [
+      {
+        "B": 1,
+        "r2_k2_mj": 64.4443,
+        "fp8_e4m3_mj": 65.6284,
+        "bf16_mj": 122.761,
+        "r3_mxlog4_dma_mxu_mj": 42.6485,
+        "hbm_weight_saved_vs_fp8_mj": 22.9799,
+        "sram_reread_saved_vs_fp8_mj": 0.0,
+        "r3_vs_fp8_saving_pct": 35.02,
+        "r3_vs_bf16_saving_pct": 65.26
+      },
+      {
+        "B": 4,
+        "r2_k2_mj": 18.0687,
+        "fp8_e4m3_mj": 17.9175,
+        "bf16_mj": 33.1306,
+        "r3_mxlog4_dma_mxu_mj": 12.1725,
+        "hbm_weight_saved_vs_fp8_mj": 5.745,
+        "sram_reread_saved_vs_fp8_mj": 0.0,
+        "r3_vs_fp8_saving_pct": 32.06,
+        "r3_vs_bf16_saving_pct": 63.26
+      },
+      {
+        "B": 8,
+        "r2_k2_mj": 11.6795,
+        "fp8_e4m3_mj": 11.5274,
+        "bf16_mj": 20.3703,
+        "r3_mxlog4_dma_mxu_mj": 8.4137,
+        "hbm_weight_saved_vs_fp8_mj": 2.8725,
+        "sram_reread_saved_vs_fp8_mj": 0.2412,
+        "r3_vs_fp8_saving_pct": 27.01,
+        "r3_vs_bf16_saving_pct": 58.7
+      },
+      {
+        "B": 16,
+        "r2_k2_mj": 8.4848,
+        "fp8_e4m3_mj": 8.3323,
+        "bf16_mj": 13.9901,
+        "r3_mxlog4_dma_mxu_mj": 6.5343,
+        "hbm_weight_saved_vs_fp8_mj": 1.4362,
+        "sram_reread_saved_vs_fp8_mj": 0.3618,
+        "r3_vs_fp8_saving_pct": 21.58,
+        "r3_vs_bf16_saving_pct": 53.29
+      },
+      {
+        "B": 32,
+        "r2_k2_mj": 6.8875,
+        "fp8_e4m3_mj": 6.7348,
+        "bf16_mj": 10.8,
+        "r3_mxlog4_dma_mxu_mj": 5.5946,
+        "hbm_weight_saved_vs_fp8_mj": 0.7181,
+        "sram_reread_saved_vs_fp8_mj": 0.4221,
+        "r3_vs_fp8_saving_pct": 16.93,
+        "r3_vs_bf16_saving_pct": 48.2
+      }
+    ],
+    "llama3_70b_tp8_b4_t2048": {
+      "r2_center8_k2_total_mj": 844.5,
+      "fp8_e4m3_total_mj": 858.19,
+      "bf16_total_mj": 1543.62,
+      "r3_mxlog4_total_mj_est": 593.71,
+      "hbm_energy_saved_mj": 250.79,
+      "r3_vs_fp8_saving_pct": 30.82,
+      "r3_vs_bf16_saving_pct": 61.54
+    }
+  }
+}

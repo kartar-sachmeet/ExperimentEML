@@ -1,0 +1,187 @@
+{
+  "pillar": "R3_Pillar1_Systolic_MXU_16x16",
+  "primary_baseline": "fp8_e4m3",
+  "pe_count": 256,
+  "formats": {
+    "log8": {
+      "sim_result": "PASS FMT=0 checked=512 zero-bubble outputs (0 differing bits)\n/repo/hardware/r3_tpu_mxu/tb_mxu.sv:129: $finish called at 826000 (1ps)",
+      "zero_mul_asserted": true,
+      "yosys_nangate45": {
+        "cells": 5,
+        "pe_area_um2": 876.204,
+        "area_um2": 224308.224,
+        "area_mm2": 0.224308,
+        "seq_area_um2": 65985.024,
+        "seq_pct": 29.42,
+        "wire_bits": null
+      },
+      "opensta_10ns": {
+        "arrival_ns": 1.5956,
+        "slack_10ns_ns": 8.3657,
+        "fmax_mhz": 626.72,
+        "sta_vectorless_total_mw": 32.7105,
+        "sta_leakage_mw": 5.1854
+      },
+      "r2_256pe_broadcast_baseline": {
+        "area_mm2": 0.245921,
+        "pe_count": 256,
+        "max_slack_10ns_ns": 5.5178,
+        "broadcast_fanout": 64
+      },
+      "area_ratio_vs_r2_tile": 0.9121,
+      "systolic_data_wire_fanout": 1
+    },
+    "fp8_e4m3": {
+      "sim_result": "PASS FMT=3 checked=512 zero-bubble outputs (0 differing bits)\n/repo/hardware/r3_tpu_mxu/tb_mxu.sv:133: $finish called at 826000 (1ps)",
+      "zero_mul_asserted": false,
+      "yosys_nangate45": {
+        "cells": 5,
+        "pe_area_um2": 1038.464,
+        "area_um2": 265846.784,
+        "area_mm2": 0.265847,
+        "seq_area_um2": 65985.024,
+        "seq_pct": 24.82,
+        "wire_bits": null
+      },
+      "opensta_10ns": {
+        "arrival_ns": 1.9363,
+        "slack_10ns_ns": 8.0219,
+        "fmax_mhz": 516.45,
+        "sta_vectorless_total_mw": 43.5237,
+        "sta_leakage_mw": 6.1404
+      },
+      "r2_256pe_broadcast_baseline": {
+        "area_mm2": null,
+        "pe_count": 256,
+        "max_slack_10ns_ns": null,
+        "broadcast_fanout": null
+      },
+      "area_ratio_vs_r2_tile": null,
+      "systolic_data_wire_fanout": 1
+    },
+    "int8": {
+      "sim_result": "PASS FMT=1 checked=512 zero-bubble outputs (0 differing bits)\n/repo/hardware/r3_tpu_mxu/tb_mxu.sv:129: $finish called at 826000 (1ps)",
+      "zero_mul_asserted": false,
+      "yosys_nangate45": {
+        "cells": 5,
+        "pe_area_um2": 1406.342,
+        "area_um2": 360023.552,
+        "area_mm2": 0.360024,
+        "seq_area_um2": 65985.024,
+        "seq_pct": 18.33,
+        "wire_bits": null
+      },
+      "opensta_10ns": {
+        "arrival_ns": 1.5239,
+        "slack_10ns_ns": 8.445,
+        "fmax_mhz": 656.21,
+        "sta_vectorless_total_mw": 47.3767,
+        "sta_leakage_mw": 8.0962
+      },
+      "r2_256pe_broadcast_baseline": {
+        "area_mm2": 0.299921,
+        "pe_count": 256,
+        "max_slack_10ns_ns": 5.0317,
+        "broadcast_fanout": 64
+      },
+      "area_ratio_vs_r2_tile": 1.2004,
+      "systolic_data_wire_fanout": 1
+    },
+    "bf16": {
+      "sim_result": "PASS FMT=2 checked=512 zero-bubble outputs (0 differing bits)\n/repo/hardware/r3_tpu_mxu/tb_mxu.sv:129: $finish called at 826000 (1ps)",
+      "zero_mul_asserted": false,
+      "yosys_nangate45": {
+        "cells": 5,
+        "pe_area_um2": 1423.632,
+        "area_um2": 364449.792,
+        "area_mm2": 0.36445,
+        "seq_area_um2": 93768.192,
+        "seq_pct": 25.73,
+        "wire_bits": null
+      },
+      "opensta_10ns": {
+        "arrival_ns": 2.1632,
+        "slack_10ns_ns": 7.8025,
+        "fmax_mhz": 462.28,
+        "sta_vectorless_total_mw": 35.082,
+        "sta_leakage_mw": 8.1982
+      },
+      "r2_256pe_broadcast_baseline": {
+        "area_mm2": 0.348541,
+        "pe_count": 256,
+        "max_slack_10ns_ns": 5.4526,
+        "broadcast_fanout": 64
+      },
+      "area_ratio_vs_r2_tile": 1.0456,
+      "systolic_data_wire_fanout": 1
+    }
+  },
+  "mxu_format_comparison": {
+    "primary_baseline": "fp8_e4m3",
+    "log8_vs_fp8_area_saving_pct": 15.63,
+    "log8_vs_fp8_power_saving_pct": 24.84,
+    "log8_vs_fp8_leakage_saving_pct": 15.55,
+    "log8_vs_int8_area_saving_pct": 37.7,
+    "log8_vs_bf16_area_saving_pct": 38.45,
+    "log8_fmax_mhz": 626.72,
+    "fp8_fmax_mhz": 516.45,
+    "int8_fmax_mhz": 656.21,
+    "bf16_fmax_mhz": 462.28
+  },
+  "sram_reread_model_1_5b": [
+    {
+      "B": 1,
+      "r2_sram_weight_reads_per_token": 1.0,
+      "r3_mxu_sram_weight_reads_per_token": 1.0,
+      "sram_weight_read_reduction_x": 1.0,
+      "r2_sram_weight_mj_per_tok": 1.9295,
+      "r3_mxu_sram_weight_mj_per_tok": 1.9295,
+      "hbm_weight_1byte_mj_per_tok": 49.0238
+    },
+    {
+      "B": 4,
+      "r2_sram_weight_reads_per_token": 0.25,
+      "r3_mxu_sram_weight_reads_per_token": 0.25,
+      "sram_weight_read_reduction_x": 1.0,
+      "r2_sram_weight_mj_per_tok": 0.4824,
+      "r3_mxu_sram_weight_mj_per_tok": 0.4824,
+      "hbm_weight_1byte_mj_per_tok": 12.2559
+    },
+    {
+      "B": 8,
+      "r2_sram_weight_reads_per_token": 0.25,
+      "r3_mxu_sram_weight_reads_per_token": 0.125,
+      "sram_weight_read_reduction_x": 2.0,
+      "r2_sram_weight_mj_per_tok": 0.4824,
+      "r3_mxu_sram_weight_mj_per_tok": 0.2412,
+      "hbm_weight_1byte_mj_per_tok": 6.128
+    },
+    {
+      "B": 16,
+      "r2_sram_weight_reads_per_token": 0.25,
+      "r3_mxu_sram_weight_reads_per_token": 0.0625,
+      "sram_weight_read_reduction_x": 4.0,
+      "r2_sram_weight_mj_per_tok": 0.4824,
+      "r3_mxu_sram_weight_mj_per_tok": 0.1206,
+      "hbm_weight_1byte_mj_per_tok": 3.064
+    },
+    {
+      "B": 32,
+      "r2_sram_weight_reads_per_token": 0.25,
+      "r3_mxu_sram_weight_reads_per_token": 0.03125,
+      "sram_weight_read_reduction_x": 8.0,
+      "r2_sram_weight_mj_per_tok": 0.4824,
+      "r3_mxu_sram_weight_mj_per_tok": 0.0603,
+      "hbm_weight_1byte_mj_per_tok": 1.532
+    },
+    {
+      "B": 64,
+      "r2_sram_weight_reads_per_token": 0.25,
+      "r3_mxu_sram_weight_reads_per_token": 0.01562,
+      "sram_weight_read_reduction_x": 16.0,
+      "r2_sram_weight_mj_per_tok": 0.4824,
+      "r3_mxu_sram_weight_mj_per_tok": 0.0301,
+      "hbm_weight_1byte_mj_per_tok": 0.766
+    }
+  ]
+}

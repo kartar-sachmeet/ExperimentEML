@@ -1,0 +1,48 @@
+{
+  "pillar": "R3_Pillar2_Fused_MXU_16Lane_VPU",
+  "sim_result": "PASS PILLAR2 checked=512 fused MXU+VPU Q16+Log8 outputs (0 differing bits)\n/repo/hardware/r3_tpu_vpu/tb_mxu_vpu.sv:154: $finish called at 946000 (1ps)",
+  "zero_mul_asserted_entire_core": true,
+  "r3_vpu_lane_1lane": {
+    "yosys_nangate45": {
+      "area_um2": 11083.954,
+      "area_mm2": 0.011084,
+      "seq_area_um2": 2749.376,
+      "seq_pct": 24.81
+    },
+    "opensta_10ns": {
+      "arrival_ns": 3.2657,
+      "slack_10ns_ns": 6.7006,
+      "fmax_mhz": 306.21,
+      "sta_vectorless_total_mw": 1.2597,
+      "sta_leakage_mw": 0.2396
+    }
+  },
+  "r3_mxu_vpu_core_256pe_16lane": {
+    "yosys_nangate45": {
+      "area_um2": 402404.8,
+      "area_mm2": 0.402405,
+      "seq_area_um2": 109975.04,
+      "seq_pct": 27.33
+    },
+    "opensta_10ns": {
+      "arrival_ns": 2.9538,
+      "slack_10ns_ns": 7.0055,
+      "fmax_mhz": 338.55,
+      "sta_vectorless_total_mw": 50.4577,
+      "sta_leakage_mw": 9.0625
+    }
+  },
+  "comparison_vs_r2_v2": {
+    "r3_drain_results_per_clock": 16,
+    "r2_v2_drain_results_per_clock": 2,
+    "drain_bandwidth_gain_x": 8.0,
+    "r3_fused_core_mm2": 0.402405,
+    "r2_v2_log8_2lane_plus_scalar_mm2": 0.274924,
+    "r2_v2_int8_2lane_plus_scalar_mm2": 0.328475,
+    "r2_v2_bf16_2lane_plus_scalar_mm2": 0.377271,
+    "r3_16lane_vs_r2_bf16_2lane_area_saving_pct": -6.66,
+    "r3_16lane_vs_r2_int8_2lane_area_saving_pct": -22.51,
+    "vpu_16lanes_area_overhead_over_mxu_mm2": 0.178097,
+    "scalar_serialization_stalls": 0
+  }
+}
