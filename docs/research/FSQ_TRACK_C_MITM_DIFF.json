@@ -1,0 +1,617 @@
+{
+  "mitm": {
+    "FlatMitmDecoder": {
+      "hits": {
+        "strip": {
+          "exp_sum": true,
+          "log_product": true,
+          "product": true,
+          "ratio": true,
+          "power": true,
+          "eml": true,
+          "add": true,
+          "sub": true,
+          "mul": true,
+          "div": true
+        },
+        "floor": {
+          "floor-2": false,
+          "floor-1": false,
+          "floor1": false,
+          "floor2": false
+        },
+        "scaled": {
+          "negative": false,
+          "log_exp_diff": true,
+          "diff": true,
+          "shifted": false,
+          "log_diff": true,
+          "reverse": false
+        }
+      },
+      "solved": 13,
+      "total": 20,
+      "build_ms": 26.036,
+      "ms_per_target": 60.019,
+      "sheet_rows": 24,
+      "collision_pct": 33.333333333333336,
+      "stats": {
+        "aliases": 8,
+        "EXACT": 1208,
+        "checked": 333,
+        "FAMILY_2PI_I": 120,
+        "INFEASIBLE": 24,
+        "rejected": 320
+      },
+      "floor_recovered": 0,
+      "floor_total": 4
+    },
+    "TypedMitmDecoder": {
+      "hits": {
+        "strip": {
+          "exp_sum": true,
+          "log_product": true,
+          "product": true,
+          "ratio": true,
+          "power": true,
+          "eml": true,
+          "add": true,
+          "sub": true,
+          "mul": true,
+          "div": true
+        },
+        "floor": {
+          "floor-2": true,
+          "floor-1": true,
+          "floor1": true,
+          "floor2": true
+        },
+        "scaled": {
+          "negative": true,
+          "log_exp_diff": true,
+          "diff": true,
+          "shifted": true,
+          "log_diff": true,
+          "reverse": true
+        }
+      },
+      "solved": 20,
+      "total": 20,
+      "build_ms": 6.693,
+      "ms_per_target": 10.548,
+      "sheet_rows": 24,
+      "collision_pct": 0.0,
+      "stats": {
+        "EXACT": 341,
+        "checked": 20,
+        "FAMILY_2PI_I": 96,
+        "INFEASIBLE": 10
+      },
+      "floor_recovered": 4,
+      "floor_total": 4
+    }
+  },
+  "diffusion": {
+    "seed": 73,
+    "train": 1038,
+    "heldout": 251,
+    "steps": 320,
+    "flat": {
+      "draws": 192,
+      "syntax": 192,
+      "all_pass": 61,
+      "all_congruent": 57,
+      "pass": 59,
+      "jet_pass": 59,
+      "congruent": 55,
+      "novel": 35,
+      "strict_novel": 31,
+      "reflexive": 2,
+      "syntax_pct": 100.0,
+      "pass_pct": 30.7292,
+      "congruent_pct": 28.6458,
+      "jet_pass_pct": 30.7292,
+      "novel_pct": 18.2292,
+      "strict_novel_pct": 16.1458,
+      "all_pass_pct": 31.7708,
+      "all_congruent_pct": 29.6875,
+      "normalized_unique": 43,
+      "normalized_new": [
+        [
+          "eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1)), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(1, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, x), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, x), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, 1), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, 1), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(x, 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(x, 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(y, eml(eml(eml(1, eml(eml(1, eml(y, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, eml(eml(eml(x, 1), i), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, eml(eml(eml(x, 1), i), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(i, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(i, 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(x, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(x, 1)), 1))"
+        ],
+        [
+          "eml(1, x)",
+          "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1)), 1)), x)"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, 1), 1)), 1)), eml(eml(eml(x, 1), 1), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, i), 1)), 1)), eml(eml(eml(x, i), 1), 1))"
+        ]
+      ],
+      "unique": 49,
+      "unique_novel": 32,
+      "laws": [
+        [
+          "eml(1, eml(eml(1, eml(eml(1, i), 1)), 1))",
+          "eml(x, eml(eml(x, eml(eml(1, i), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(1, eml(eml(i, x), 1)), 1))",
+          "eml(x, eml(eml(x, eml(eml(i, x), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(1, i), 1))",
+          "eml(i, eml(eml(i, i), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(1, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, x), x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, x), x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(i, 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(i, 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, x), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, x), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, 1), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, 1), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, i), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, i), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(x, 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(x, 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(y, eml(eml(eml(1, eml(eml(1, eml(y, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(x, i), i), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(x, i), i), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(x, x), i), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(x, x), i), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, eml(eml(eml(x, 1), i), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, eml(eml(eml(x, 1), i), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(i, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(i, 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(x, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(x, 1)), 1))"
+        ],
+        [
+          "eml(1, x)",
+          "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1)), 1)), x)"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, 1), 1)), 1)), eml(eml(eml(x, 1), 1), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, i), 1)), 1)), eml(eml(eml(x, i), 1), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(x, 1), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1))",
+          "eml(x, eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, eml(eml(x, i), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, x), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(i, eml(eml(i, x), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, x), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, eml(eml(x, x), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))"
+        ],
+        [
+          "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1)), 1)",
+          "eml(x, x)"
+        ]
+      ],
+      "new": [
+        [
+          "eml(1, eml(eml(1, eml(eml(1, i), 1)), 1))",
+          "eml(x, eml(eml(x, eml(eml(1, i), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(1, eml(eml(i, x), 1)), 1))",
+          "eml(x, eml(eml(x, eml(eml(i, x), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(1, i), 1))",
+          "eml(i, eml(eml(i, i), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(1, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(x, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1))), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, x), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, x), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, 1), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(i, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(x, 1), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(x, 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(x, 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(y, eml(eml(eml(1, eml(eml(1, eml(y, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, i), i)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1), eml(eml(eml(1, eml(eml(1, eml(eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(i, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, i)), 1)), 1)), i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(i, 1), x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, eml(eml(eml(x, 1), i), 1))), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, eml(eml(eml(x, 1), i), 1))), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(i, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, i)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(i, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(i, 1)), 1))"
+        ],
+        [
+          "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(x, 1)), 1))",
+          "eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(x, 1)), 1))"
+        ],
+        [
+          "eml(1, x)",
+          "eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(x, 1)), 1)), eml(1, 1)), 1)), x)"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, 1), 1)), 1)), eml(eml(eml(x, 1), 1), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(1, 1)), 1)), eml(eml(1, 1), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, i), 1)), 1)), eml(eml(eml(x, i), 1), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1))",
+          "eml(x, eml(eml(x, eml(eml(eml(1, eml(eml(1, eml(eml(1, 1), 1)), 1)), eml(eml(1, eml(eml(1, eml(1, x)), 1)), 1)), 1)), 1))"
+        ],
+        [
+          "eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, i), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1))",
+          "eml(eml(1, eml(eml(1, eml(eml(x, eml(eml(x, i), 1)), 1)), 1)), eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(i, x), 1)), 1)), eml(eml(1, eml(eml(1, eml(x, x)), 1)), 1))), 1)), 1))"
+        ]
+      ],
+      "train_s": 18.404,
+      "final_loss": 1.164807677268982,
+      "params": 66499
+    },
+    "typed": {
+      "draws": 192,
+      "syntax": 192,
+      "reflexive": 47,
+      "all_pass": 49,
+      "all_congruent": 49,
+      "pass": 2,
+      "congruent": 2,
+      "jet_pass": 2,
+      "strict_novel": 1,
+      "novel": 1,
+      "syntax_pct": 100.0,
+      "pass_pct": 1.0417,
+      "congruent_pct": 1.0417,
+      "jet_pass_pct": 1.0417,
+      "novel_pct": 0.5208,
+      "strict_novel_pct": 0.5208,
+      "all_pass_pct": 25.5208,
+      "all_congruent_pct": 25.5208,
+      "normalized_unique": 2,
+      "normalized_new": [
+        [
+          "eml(eml(x, 1), eml(eml(1, eml(eml(1, i), 1)), 1))",
+          "eml(eml(x, 1), i)"
+        ]
+      ],
+      "unique": 2,
+      "unique_novel": 1,
+      "laws": [
+        [
+          "eml(eml(1, eml(eml(1, i), 1)), 1)",
+          "i"
+        ],
+        [
+          "eml(eml(x, 1), eml(eml(x, eml(eml(x, i), 1)), 1))",
+          "eml(eml(x, 1), i)"
+        ]
+      ],
+      "new": [
+        [
+          "eml(eml(x, 1), eml(eml(x, eml(eml(x, i), 1)), 1))",
+          "eml(eml(x, 1), i)"
+        ]
+      ],
+      "train_s": 20.225,
+      "final_loss": 0.7588339447975159,
+      "params": 66499
+    },
+    "seconds": 65.401
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "total_elapsed_s": 130.881,
+  "stage1_generation": {
+    "elapsed_s": 13.161,
+    "diffusion_train_steps": 320,
+    "diffusion_final_loss": 0.9587,
+    "diffusion_draws": 384,
+    "diffusion_valid_syntax": 384,
+    "reflexive_skipped": 2,
+    "already_in_corpus_skipped": 107,
+    "unique_novel_candidates": 285,
+    "by_source": {
+      "flat_diffusion": 261,
+      "fsq_whisker_strictification": 11,
+      "principal_floor_forgetting": 4,
+      "fsq_flat_collision_mining": 9
+    }
+  },
+  "stage2_typed_mitm": {
+    "elapsed_s": 0.102,
+    "solved": 7,
+    "total": 7,
+    "sheet_alias_collisions": 0,
+    "dilog_jet_fsq_match_err": 2.237726045655905e-16,
+    "details": [
+      {
+        "name": "floor_shift_plus2",
+        "category": "exact_floor",
+        "solved": true,
+        "ms": 6.07
+      },
+      {
+        "name": "floor_shift_minus2",
+        "category": "exact_floor",
+        "solved": true,
+        "ms": 6.46
+      },
+      {
+        "name": "scaled_log_exp_diff",
+        "category": "scaled",
+        "solved": true,
+        "ms": 20.53
+      },
+      {
+        "name": "scaled_log_sheet_diff_rev",
+        "category": "scaled",
+        "solved": true,
+        "ms": 16.77
+      },
+      {
+        "name": "eml_fs_mixed",
+        "category": "strip",
+        "solved": true,
+        "ms": 17.12
+      },
+      {
+        "name": "pow_sf_sheet",
+        "category": "strip",
+        "solved": true,
+        "ms": 7.23
+      },
+      {
+        "name": "dilog_jet_num_log_1_minus_s",
+        "category": "nonelem_jet",
+        "solved": true,
+        "ms": 16.44
+      }
+    ]
+  },
+  "pre_egraph_classifications": {
+    "FALSE": 213,
+    "UNKNOWN": 4,
+    "FLAT_GLOBAL": 22,
+    "STAIRCASE_ONLY": 42,
+    "STRICTLY_FLAT_ONLY": 4
+  },
+  "stage3_rust_fsq_egraph": {
+    "elapsed_s": 1.927,
+    "rust_wall_s": 0.412,
+    "slack": 2,
+    "tested_in_rust": 57,
+    "skipped_size_or_3var": 7,
+    "derived_from_n6_filtered": 51,
+    "non_derivable_survivors": 13,
+    "unsound_merges": 0,
+    "derived_names_sample": [
+      "ens_diff_108",
+      "ens_diff_109",
+      "ens_diff_110",
+      "ens_diff_112",
+      "ens_diff_115",
+      "ens_diff_121",
+      "ens_diff_122",
+      "ens_diff_124",
+      "ens_diff_126",
+      "ens_diff_128",
+      "ens_diff_139",
+      "ens_diff_143",
+      "ens_diff_153",
+      "ens_diff_157",
+      "ens_diff_161"
+    ]
+  },
+  "stage4_nonelem_collapse": {
+    "elapsed_s": 2.213,
+    "differential_and_functional": {
+      "euler_dilog_reflection": {
+        "jet_err": 0.0,
+        "val_err": 2.208992998456301e-81,
+        "passed": true
+      },
+      "landen_dilog": {
+        "jet_err": 6.169663166245946e-81,
+        "val_err": 5.433324455763588e-82,
+        "passed": true
+      },
+      "abel_5term_pentagon": {
+        "val_err": 3.2944368572595385e-83,
+        "passed": true
+      },
+      "lambert_w_multibranch": {
+        "implicit_err": 3.8010435240408656e-81,
+        "jet_err": 5.784548827317859e-43,
+        "passed": true
+      },
+      "gamma_scaled_stirling_and_identities": {
+        "z500_w_re": 2605.1156836950895,
+        "z500_r_re": 1.0001666805341012,
+        "z500_in_rhp_cut_free": true,
+        "reflection_err": 2.981403241142651e-81,
+        "duplication_err": 2.1084395886461046e-81,
+        "passed": true
+      },
+      "erf_sheet_jet_collapse": {
+        "jet_err": 3.6111724009404297e-41,
+        "passed": true
+      },
+      "bessel_j0_holonomic_ode": {
+        "ode_err": 1.0624239631488414e-81,
+        "passed": true
+      }
+    },
+    "zeta_euler_rhp": {
+      "primes_checked": 46,
+      "s_points_checked": 3,
+      "min_re_euler_factor": 0.6897368131138679,
+      "all_factors_in_rhp_cut_free": true,
+      "max_trunc_err_re_gt_1_5": 0.008044350854807265
+    },
+    "elementary_fsq_to_eml": {
+      "lambert_w0_halley3": {
+        "domain": "w = log(x) in [0.2, 20.0] (x in [1.22, 4.85e8])",
+        "fsq_dag_nodes": 50,
+        "lowered_eml_dag_gates": 226,
+        "max_rel_err": 2.0882554260520813e-16,
+        "passed": true
+      },
+      "gamma_stirling_scaled": {
+        "domain": "z in [4, 500] (Gamma(500) ~ 10^1132, zero overflow!)",
+        "fsq_dag_nodes": 38,
+        "lowered_eml_dag_gates": 542,
+        "max_abs_log_err": 3.819677907301866e-10,
+        "z500_valid_no_overflow": true,
+        "passed": true
+      },
+      "erf_as7126_cut_free": {
+        "domain": "x in [0, 5]",
+        "fsq_dag_nodes": 34,
+        "lowered_eml_dag_gates": 2658,
+        "cut_sites": 0,
+        "max_abs_err": 1.3868543502493225e-07,
+        "passed": true
+      }
+    }
+  },
+  "stage5_lean_flat_discharge": {
+    "elapsed_s": 50.836,
+    "attempted": 2,
+    "lean_proved_count": 2,
+    "lean_failed_count": 0,
+    "module_build_ok": true,
+    "axioms_strictly_standard": true,
+    "proved_theorems": [
+      {
+        "theorem": "EML.EnsembleFlatLaws.ens_flat_1",
+        "candidate_name": "ens_diff_242",
+        "source": "flat_diffusion",
+        "lhs": "E E x E E x E E i E i x 1 1 1",
+        "rhs": "E E i E i x 1",
+        "lhs_size": 7,
+        "rhs_size": 3,
+        "egraph_derived_from_n6": false
+      },
+      {
+        "theorem": "EML.EnsembleFlatLaws.ens_flat_2",
+        "candidate_name": "ens_whisker_R_eml_right",
+        "source": "fsq_whisker_strictification",
+        "lhs": "E E y E E y x 1 z",
+        "rhs": "E E 1 E E 1 x 1 z",
+        "lhs_size": 4,
+        "rhs_size": 4,
+        "egraph_derived_from_n6": null
+      }
+    ]
+  },
+  "novel_flat_global_nonderivable_count": 2,
+  "novel_strictly_flat_only_count": 4,
+  "novel_staircase_only_count": 42,
+  "diffusion_verified_flat_global": [
+    {
+      "name": "ens_diff_242",
+      "lhs": "E E x E E x E E i E i x 1 1 1",
+      "rhs": "E E i E i x 1",
+      "lhs_size": 7,
+      "rhs_size": 3,
+      "egraph_derived_from_n6": false
+    }
+  ],
+  "strictly_flat_only_examples": [
+    {
+      "name": "ens_flat_only_log_exp_2pii",
+      "lhs_size": 52,
+      "rhs_size": 4,
+      "staircase_cx_shift": 1
+    },
+    {
+      "name": "ens_flat_only_eml_y_exp_2pii",
+      "lhs_size": 50,
+      "rhs_size": 2,
+      "staircase_cx_shift": -1
+    },
+    {
+      "name": "ens_flat_only_eml_1_exp_2pii",
+      "lhs_size": 50,
+      "rhs_size": 2,
+      "staircase_cx_shift": -1
+    },
+    {
+      "name": "ens_flat_only_log_exp_eml_2pii",
+      "lhs_size": 53,
+      "rhs_size": 5,
+      "staircase_cx_shift": 1
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "constants": {
+    "e-1": {
+      "size": 2,
+      "expr": "eml(1, eml(1, 1))"
+    },
+    "0": {
+      "size": 3,
+      "expr": "eml(1, eml(eml(1, 1), 1))"
+    }
+  },
+  "identities": [
+    {
+      "name": "diff_of_squares_inv_y",
+      "lhs_size": 10,
+      "rhs_size": 27,
+      "max_size": 27,
+      "lhs": "eml(1, eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), y), eml(eml(eml(1, 1), 1), 1)))",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, eml(eml(1, y), eml(eml(eml(1, 1), 1), 1)))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, y)), 1)), eml(eml(1, 1), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))",
+      "max_err_200dps": "1.73146e-201",
+      "verified_200dps": true,
+      "in_V_AbBij": false,
+      "in_V_AbBij_plus_Hom": false,
+      "escapes_5_axioms": true
+    },
+    {
+      "name": "diff_of_squares_exp_x",
+      "lhs_size": 12,
+      "rhs_size": 17,
+      "max_size": 17,
+      "lhs": "eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, 1)), 1)), eml(1, 1)))",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, eml(x, eml(1, 1)))), 1)), eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))",
+      "max_err_200dps": "1.63303e-201",
+      "verified_200dps": true,
+      "in_V_AbBij": false,
+      "in_V_AbBij_plus_Hom": false,
+      "escapes_5_axioms": true
+    },
+    {
+      "name": "bilinear_factor_ex_ey_pure_minus",
+      "lhs_size": 20,
+      "rhs_size": 9,
+      "max_size": 20,
+      "lhs": "eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(y, 1)), 1)), eml(eml(x, 1), 1))), 1)), eml(eml(y, eml(1, 1)), 1)))",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, eml(x, eml(1, 1)))), 1)), eml(y, eml(1, 1)))",
+      "max_err_200dps": "7.34861e-201",
+      "verified_200dps": true,
+      "in_V_AbBij": false,
+      "in_V_AbBij_plus_Hom": false,
+      "escapes_5_axioms": true
+    },
+    {
+      "name": "diff_of_cubes_exp_x",
+      "lhs_size": 17,
+      "rhs_size": 35,
+      "max_size": 35,
+      "lhs": "eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, 1))), 1)), eml(x, 1)), 1)), eml(1, 1)))",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, eml(x, eml(1, 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))",
+      "max_err_200dps": "8.16513e-201",
+      "verified_200dps": true,
+      "in_V_AbBij": false,
+      "in_V_AbBij_plus_Hom": false,
+      "escapes_5_axioms": true
+    },
+    {
+      "name": "wilkie_cyclotomic_core_exp_x",
+      "lhs_size": 61,
+      "rhs_size": 57,
+      "max_size": 61,
+      "lhs": "eml(eml(1, eml(eml(1, eml(1, eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, 1)), 1)), 1))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, 1)), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))",
+      "rhs": "eml(eml(1, eml(eml(1, eml(1, eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1))), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))), 1)), eml(eml(1, eml(eml(eml(1, eml(eml(1, eml(eml(1, eml(eml(1, eml(1, eml(x, 1))), 1)), eml(x, 1))), 1)), eml(x, 1)), 1)), eml(eml(eml(1, eml(eml(1, eml(1, eml(1, 1))), 1)), eml(eml(1, 1), 1)), 1)))",
+      "max_err_200dps": "3.26605e-201",
+      "verified_200dps": true,
+      "in_V_AbBij": false,
+      "in_V_AbBij_plus_Hom": false,
+      "escapes_5_axioms": true
+    }
+  ]
+}

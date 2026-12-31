@@ -59,6 +59,14 @@ import EML.RHPrimeBlocks
 import EML.RHBlockFamilies
 import EML.RHTwoAdic
 import EML.Covering
+import EML.CoveringScaled
 import EML.CoveringLaws
+import EML.FlatDiscovered
+import EML.EnsembleFlatLaws
 import EML.SpinorCover
 import EML.Tropical
+import EML.WilkieFrontier
+import EML.DistributiveFrontier
+import EML.PostHomFrontier
+import EML.Spacetime4D
+import EML.MathPhysFrontier

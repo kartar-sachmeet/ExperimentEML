@@ -1,0 +1,51 @@
+{
+  "smeft_phi6_general_d": {
+    "phi": "A/sqrt(a**2 + r**2)",
+    "pde": "phi'' + ((d-1)/r) phi' = ((3-d)/A^2) phi^3 - (3 a^2 / A^4) phi^5",
+    "d4_specialization": "phi'' + (3/r) phi' = -(1/A^2) phi^3 - (3 a^2 / A^4) phi^5",
+    "d3_pure_phi6_talenti": "phi'' + (2/r) phi' = -(3 a^2 / A^4) phi^5",
+    "symbolic_residual": "0"
+  },
+  "smeft_phi6_tricritical_kink": {
+    "phi": "sqrt(1 + tanh(x))",
+    "ode": "phi'' = phi - 2 phi^3 + (3/4) phi^5 = V'(phi), V(phi) = (1/8) phi^2 (phi^2 - 2)^2",
+    "symbolic_residual": "0"
+  },
+  "yang_mills_3plus1_self_similar_blowup": {
+    "ansatz": "w(y) = (1 + p y^2) / (1 + q y^2), y = r / (T - t)",
+    "solutions": [
+      {
+        "q": "p"
+      },
+      {
+        "p": "-sqrt(3)*I",
+        "q": "-6/7 + 3*sqrt(3)*I/7"
+      },
+      {
+        "p": "sqrt(3)*I",
+        "q": "-6/7 - 3*sqrt(3)*I/7"
+      }
+    ]
+  },
+  "ymh_bps_protogenov_family": {
+    "K": "c*r/sinh(c*r + delta)",
+    "H": "c*r*coth(c*r + delta) - 1",
+    "res_K": "0",
+    "res_H": "0"
+  },
+  "bogomolny_polynomial_obstruction": [
+    {
+      "params": {
+        "a1": "(-b1**2 - 3)/(4*b3)",
+        "a2": "1/2 - b1/2",
+        "a3": "0",
+        "b2": "-4*b3/(b1**2 + 3)",
+        "b4": "(-16*b3**2 + (b1**2 + 3)**2)/(4*b3*(b1**2 + 3))"
+      },
+      "rKp": "H*K*(-b1**2 - 3)/(4*b3) + K*(1/2 - b1/2)",
+      "rHp": "H**2*(-16*b3**2 + (b1**2 + 3)**2)/(4*b3*(b1**2 + 3)) + H*b1 - 4*K**2*b3/(b1**2 + 3) + b3",
+      "induced_r2Hpp_minus_2HK2": "(H**3*(b1**2 + 3)*(b1**8 + 12*b1**6 - 32*b1**4*b3**2 + 54*b1**4 - 192*b1**2*b3**2 + 108*b1**2 + 256*b3**4 - 288*b3**2 + 81)/8 + H**2*b3*(b1**4 + 6*b1**2 + 9)*(b1**5 - b1**4 + 6*b1**3 - 6*b1**2 - 16*b1*b3**2 + 9*b1 + 16*b3**2 - 9)/4 + 2*H*K**2*b3**2*(b1**2 + 3)*(b1**4 + 6*b1**2 + 9) + 2*H*K**2*b3**2*(b1**2 + 3)*(-b1**4 - 6*b1**2 + 16*b3**2 - 9) + H*b3*(b1**4 + 6*b1**2 + 9)*(H*b1**5 + 6*H*b1**3 - 16*H*b1*b3**2 + 9*H*b1 + b1**4*b3 + 6*b1**2*b3 - 16*b3**3 + 9*b3)/2 + b3**2*(b1**2 + 3)*(b1**4 + 6*b1**2 + 9)*(-2*H*K**2 + H*b1**2 - H*b1 + b1*b3 - b3))/(b3**2*(b1**2 + 3)*(b1**4 + 6*b1**2 + 9))"
+    }
+  ],
+  "verify_200dps_smeft_d4_err": "0.0"
+}
